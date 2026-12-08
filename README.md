@@ -14,19 +14,27 @@ Vivarth, com as fotos reais dos produtos.
   com a logo Vivarth e busca "O que você procura hoje?", navegação dourada,
   carrossel com fotos reais, faixa de benefícios (frete grátis a partir de
   R$ 149,99), prateleiras Para Você, Nossas Linhas, Vivarth Gold da Vez,
-  Descontos Especiais e Últimos Vistos.
+  Descontos Especiais e Últimos Vistos (só aparece quando há produtos
+  vistos nesta visita). Cada produto aparece uma só vez nas prateleiras
+  da página inicial — Para Você, Gold da Vez e Descontos usam produtos
+  diferentes.
 - Loja completa: abas por categoria (Perfumes, Body Splash, Cuidados com a
   Pele, Saúde, Cuidados com o Cabelo, Perfumes Premium, Kits e Presentes,
-  Linhas e Outlet), busca, cards com selo -50% de consultor, preço antigo
+  Linhas e Outlet), busca, cards com selo -50%, preço antigo
   riscado, preço atual, parcelamento em até 3x e botão COMPRAR, detalhe do
-  produto com fotos e miniaturas, sacola com barra de frete grátis e checkout
-  simulado (Pix ou cartão).
+  produto com fotos e miniaturas, sacola com barra de frete grátis
+  ("Faltam R$ X para frete grátis") e finalização com Pix ou cartão.
+  Preço de consultor e PV só aparecem dentro do Escritório Virtual, para
+  consultores logados. Produtos sem preço ou sem foto aparecem como
+  "Em breve", sem botão COMPRAR, até o dono preencher preço e foto.
 - Fotos reais dos produtos: Body Splash N-00, Thermo Pro+ (2 fotos), Creatine
   Gummies (2 fotos) e Bumby (5 fotos). As fotos estão embutidas no
   `index.html` como data URI (base64), porque a API de arquivos do GitHub
   usada aqui só aceita conteúdo em texto — o arquivo fica maior, mas as
   fotos são as reais e abrem em qualquer navegador. Os perfumes Vivarth Gold
-  ainda não têm foto real enviada; usam um marcador até a foto chegar.
+  ainda não têm foto real enviada; usam um marcador uniforme "VIVARTH —
+  FOTO EM BREVE" até a foto chegar. O mesmo vale para os perfumes Premium
+  e os kits.
 - Preços reais: Body Splash R$ 59,99 / R$ 29,99 consultor, 30 PV;
   Vivarth Gold Nº 00–99 R$ 119,99 / R$ 59,99 consultor, 60 PV. Thermo Pro+,
   Creatine Gummies e Bumby estão com preço a atualizar.
@@ -55,6 +63,11 @@ Vivarth, com as fotos reais dos produtos.
   de nome completo, data de nascimento, telefone, e-mail e currículo.
 - Feito no Brasil, com fragrâncias importadas, em sua maioria de Dubai
   (perfumes árabes).
+- Guia de Fragrâncias Vivarth Gold (Nº 00–05, por família, ocasião e
+  intensidade — campos a preencher pelo dono) e rodapé completo com FAQ,
+  Política de Privacidade, Termos de Uso, Trocas e Devoluções, Rastrear
+  Pedido, WhatsApp e redes sociais. CNPJ e endereço estão como
+  "a preencher" no rodapé — o dono precisa informar.
 
 ## O que é demonstração e o que NÃO é real aqui
 
