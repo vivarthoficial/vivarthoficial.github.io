@@ -3,257 +3,226 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vivarth - Transforme sua Vida</title>
+<title>Vivarth — Beleza que transforma. Oportunidade que realiza.</title>
+<meta name="description" content="Vivarth: perfumes, Body Splash, cuidados com a pele e saúde. Feito no Brasil, com fragrâncias importadas, em sua maioria de Dubai. Compre sem cadastro ou seja um consultor.">
 <style>
-  body {margin:0; font-family: Arial, sans-serif; background-color:#111; color:#fff;}
-  h1,h2 {color:#FFD700; margin-bottom:15px;}
-  p {margin-bottom:15px;}
-  .section {padding:60px 20px; text-align:center;}
-
-  /* Carrosséis e caixas */
-  .carousel-container, .products-container, .kits-container {display:flex; overflow-x:auto; scroll-behavior:smooth; padding:20px 0;}
-  .carousel-container::-webkit-scrollbar, .products-container::-webkit-scrollbar, .kits-container::-webkit-scrollbar{display:none;}
-
-  .box, .kit-box, .info-box {background:#222; border-radius:12px; padding:20px; margin:10px; min-width:180px; text-align:center; cursor:pointer;}
-  .box img, .kit-box img {width:100%; border-radius:12px; margin-bottom:10px;}
-
-  .products-container img {width:250px; border-radius:12px; margin-right:20px;}
-  .comparison-item {flex:0 0 300px; text-align:center;}
-  .comparison-item img {width:100%; border-radius:12px;}
-
-  /* Formulário */
-  .form-section {display:none; flex-direction:column; align-items:center; padding:40px 20px; background:#222; border-radius:12px; max-width:600px; margin:20px auto;}
-  .form-section input, .form-section select {width:90%; padding:10px; margin:10px 0; border-radius:8px; border:none;}
-  .form-section label {display:block; text-align:left; margin-top:10px;}
-  .form-section button {padding:15px 25px; background:#FFD700; color:#111; border:none; border-radius:12px; cursor:pointer; margin-top:20px;}
-
-  /* Pagamento */
-  .payment-section {display:none; flex-direction:column; align-items:center; padding:40px 20px; background:#222; border-radius:12px; max-width:600px; margin:20px auto;}
-  .payment-section img {width:200px; margin:20px 0;}
-  .pix-code {background:#111; color:#fff; padding:15px; border-radius:12px; width:100%; word-break:break-all; margin-bottom:10px;}
-  .copy-btn {padding:10px 20px; background:#FFD700; color:#111; border:none; border-radius:12px; cursor:pointer;}
-
-  @media(max-width:768px){
-    .comparison-item{flex:0 0 80%;}
-    .box, .kit-box, .info-box{min-width:150px;}
-    .products-container img{width:80%;}
-  }
+:root{--gold:#c9a227;--gold2:#ffc700;--black:#111;--navy:#14213d;--beige:#f5efe3;--bg:#fff;--mut:#666;--line:#e8e2d4;--green:#25d366}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#222;background:#fff}
+a{color:inherit;text-decoration:none}button{cursor:pointer;font-family:inherit}
+.topbar{background:var(--beige);font-size:13px;padding:8px 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.topbar b{color:#8a6d00}.topbar a{font-weight:700}
+header{background:#fff;padding:14px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;max-width:1200px;margin:0 auto}
+.logo{font-size:30px;font-weight:900;letter-spacing:3px}.logo span{color:var(--gold)}
+.search{flex:1;min-width:220px;display:flex}.search input{flex:1;padding:12px;border:2px solid var(--beige);border-radius:20px 0 0 20px;outline:none}.search button{border:none;background:var(--gold);color:#fff;padding:0 18px;border-radius:0 20px 20px 0;font-weight:700}
+.hbtn{border:1px solid var(--line);background:#fff;padding:10px 14px;border-radius:20px;font-weight:700}
+.hbtn.cart{background:var(--black);color:#fff}
+nav{background:var(--gold2);overflow-x:auto;white-space:nowrap}
+nav div{max-width:1200px;margin:0 auto;display:flex}
+nav a{padding:13px 16px;font-weight:800;font-size:14px;text-transform:uppercase}
+nav a:hover,nav a.on{background:#111;color:#fff}
+.hero{max-width:1200px;margin:16px auto;padding:0 16px}
+.slide{display:none;border-radius:14px;padding:48px 28px;color:#fff;background:linear-gradient(120deg,#111,#3a2f00 60%,#8a6d00)}
+.slide.on{display:block}.slide h1{font-size:34px;margin:0 0 10px;max-width:620px}.slide p{max-width:560px}
+.slide .cta{display:inline-block;background:var(--gold2);color:#111;padding:13px 22px;border-radius:30px;font-weight:900;margin-top:12px}
+.dots{text-align:center;margin-top:8px}.dots button{border:none;width:10px;height:10px;border-radius:50%;margin:3px;background:#ccc}.dots button.on{background:#111}
+.benefits{max-width:1200px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.benefits div{border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center;font-size:13px;font-weight:700}
+.premium{background:#111;color:#fff;margin:24px 0;padding:26px 16px;text-align:center}
+.premium b{color:var(--gold2)}.premium h2{margin:0 0 8px}
+main{max-width:1200px;margin:0 auto;padding:0 16px 40px}
+section{margin:26px 0}h2{font-size:24px;margin:0 0 4px}.sub{color:var(--mut);margin:0 0 14px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tabs button{border:1px solid var(--line);background:#fff;padding:9px 14px;border-radius:20px;font-weight:700}.tabs button.on{background:#111;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.ph{height:180px;display:flex;align-items:center;justify-content:center;font-size:54px;background:linear-gradient(135deg,#f7f0d8,#fff);position:relative}
+.badge{position:absolute;top:10px;left:10px;background:#111;color:#fff;padding:5px 8px;border-radius:5px;font-size:12px;font-weight:900}
+.card .bd{padding:12px;flex:1;display:flex;flex-direction:column}
+.card h3{font-size:15px;margin:0 0 6px}.old{color:#999;text-decoration:line-through;font-size:13px}.price{font-size:20px;font-weight:900}.pv{font-size:12px;color:var(--mut)}
+.buy{margin-top:auto;background:var(--gold2);border:none;padding:12px;border-radius:25px;font-weight:900;width:100%;margin-top:10px}
+.buy:disabled{background:#ddd;color:#888}
+.lines{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.line{border-radius:12px;padding:22px;color:#fff;background:linear-gradient(135deg,#111,#6b5600)}
+.line.gold{background:linear-gradient(135deg,#8a6d00,#d4af37);color:#111}
+.view{display:none}.view.on{display:block}
+form{max-width:560px;display:grid;gap:10px}input,select,textarea{padding:12px;border:1px solid #ccc;border-radius:8px;font-size:15px;width:100%}
+.btn{background:#111;color:#fff;border:none;padding:14px;border-radius:30px;font-weight:900}
+.btn.gold{background:var(--gold2);color:#111}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.step{border:1px solid var(--line);border-radius:12px;padding:16px}
+table{width:100%;border-collapse:collapse}th,td{border:1px solid var(--line);padding:9px;text-align:left;font-size:14px}th{background:#111;color:#fff}
+details{border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0}
+footer{background:#faf6ec;padding:30px 16px;margin-top:30px}
+.foot{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.foot small{color:#999}.tiny{font-size:11px;color:#bbb}
+.wa{position:fixed;right:16px;bottom:16px;background:var(--green);color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;z-index:20}
+.drawer{position:fixed;right:0;top:0;bottom:0;width:340px;max-width:92vw;background:#fff;box-shadow:-4px 0 20px rgba(0,0,0,.2);padding:18px;display:none;z-index:30;overflow:auto}
+.drawer.on{display:block}.note{background:#fff8db;border:1px solid #f0d97a;padding:12px;border-radius:10px;font-size:13px}
+@media(max-width:700px){.benefits{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}.slide h1{font-size:26px}}
 </style>
 </head>
 <body>
+<div class="topbar"><span>Frete <b>GRÁTIS</b> nas compras a partir de <b>R$ 149,99</b> para todo o Brasil</span><span><a href="#/consultor">SEJA UM CONSULTOR</a> &nbsp;|&nbsp; <a href="#/divulgador">SEJA UM DIVULGADOR</a></span></div>
+<header>
+<a class="logo" href="#/">V<span>VIVARTH</span></a>
+<div class="search"><input id="q" placeholder="O que você procura hoje?" oninput="render()"><button onclick="render()">Buscar</button></div>
+<button class="hbtn" onclick="go('#/consultor')">Minha conta</button>
+<button class="hbtn cart" onclick="toggleCart(true)">Sacola (<span id="cartN">0</span>)</button>
+</header>
+<nav><div>
+<a href="#/" data-nav="loja">Lançamentos</a><a href="#/?cat=Perfumes">Perfumes</a><a href="#/?cat=Body Splash">Body Splash</a><a href="#/?cat=Cuidados com a Pele">Cuidados com a Pele</a><a href="#/?cat=Saúde">Saúde</a><a href="#/?cat=Cuidados com o Cabelo">Cuidados com o Cabelo</a><a href="#/?cat=Kits">Kits e Presentes</a><a href="#/?cat=Linhas">Linhas</a><a href="#/?cat=Outlet">Outlet</a>
+</div></nav>
 
-<!-- Banner Principal -->
-<section class="section" style="background-image:url('banner2.jpeg'); background-size:cover; background-position:center; height:400px;">
-</section>
+<!-- LOJA -->
+<div id="view-loja" class="view on">
+<div class="hero">
+<div class="slide on"><h1>Vivarth Gold — a linha numerada Nº 00 a 99</h1><p>Perfumes feitos no Brasil, com fragrâncias importadas, em sua maioria de Dubai. Dois lançamentos por semana: um masculino e um feminino.</p><a class="cta" href="#/?cat=Perfumes">COMPRAR AGORA</a></div>
+<div class="slide"><h1>Body Splash por R$ 59,99</h1><p>O produto mais barato da Vivarth. Fragrância de longa duração, 200 ml, masculino e feminino.</p><a class="cta" href="#/?cat=Body Splash">VER BODY SPLASH</a></div>
+<div class="slide"><h1>Compre sem cadastro. Receba em casa.</h1><p>Você não precisa se cadastrar para comprar. Pague com Pix ou cartão e receba em casa.</p><a class="cta" href="#/?cat=Perfumes">COMEÇAR A COMPRAR</a></div>
+<div class="dots"><button class="on" onclick="slide(0)"></button><button onclick="slide(1)"></button><button onclick="slide(2)"></button></div>
+</div>
+<div class="benefits"><div>Parcele em até 3x sem juros</div><div>Frete grátis acima de R$ 149,99</div><div>Envio rápido para todo o Brasil</div><div>Pix e cartão de crédito</div></div>
+<div class="premium"><h2>Feito no Brasil. <b>Fragrâncias importadas de Dubai.</b></h2><p>Perfumes árabes, Body Splash árabes, creme corporal árabe e kits de banho, higiene e saúde. Um site premium, feito para passar autoridade e despertar o interesse em fazer parte do negócio.</p></div>
+<main>
+<section><h2>Para Você</h2><p class="sub">Os mais procurados da Vivarth, com 50% de desconto para consultores.</p><div class="grid" id="shelfPara"></div></section>
+<section><h2>Nossas Linhas</h2><p class="sub">Conheça cada linha e escolha a sua.</p><div class="lines">
+<div class="line gold"><h3>Vivarth Gold</h3><p>Perfumes numerados Nº 00 a 99. R$ 119,99.</p><a href="#/?cat=Perfumes"><b>Conhecer a linha →</b></a></div>
+<div class="line"><h3>Body Splash</h3><p>Masculino e feminino. R$ 59,99.</p><a href="#/?cat=Body Splash"><b>Conhecer a linha →</b></a></div>
+<div class="line"><h3>Saúde</h3><p>Thermo Pro+ e Creatine Gummies.</p><a href="#/?cat=Saúde"><b>Conhecer a linha →</b></a></div>
+<div class="line"><h3>Cuidados com a Pele</h3><p>Bumby, creme corporal firmador.</p><a href="#/?cat=Cuidados com a Pele"><b>Conhecer a linha →</b></a></div>
+</div></section>
+<section><h2>Produtos</h2><p class="sub">Filtre por categoria ou busque pelo nome.</p>
+<div class="tabs" id="tabs"></div><div class="grid" id="grid"></div></section>
+<section><h2>Vivarth Gold da Vez</h2><p class="sub">Lançamentos da semana — um masculino e um feminino. <a href="#/?cat=Perfumes"><b>VER TUDO</b></a></p><div class="grid" id="shelfGold"></div></section>
+<section><h2>Descontos Especiais</h2><p class="sub">Preço de consultor é metade do preço público. Exemplo: compre por R$ 59,99 e venda por R$ 119,99.</p><div class="grid" id="shelfDesc"></div></section>
+<section><h2>Últimos Vistos</h2><p class="sub" id="lastSeen">Você ainda não viu nenhum produto nesta visita.</p><div class="grid" id="shelfLast"></div></section>
+</main>
+</div>
 
-<!-- Frase Chamativa -->
-<section class="section">
-  <h1>Você já imaginou transformar sua vida?</h1>
-  <p>Conquistar viagens, prêmios e lucros de 100% vendendo produtos de alta demanda.</p>
-</section>
+<!-- CONSULTOR -->
+<div id="view-consultor" class="view"><main>
+<h1>O que você faria com R$ 1.000 a mais em uma semana?</h1>
+<p>Exemplo: 2 vendas por dia. Compre por <b>R$ 59,99</b>, venda por <b>R$ 119,99</b> e lucre <b>R$ 60,00</b> por perfume. É um exemplo, não uma promessa de ganho.</p>
+<button class="btn gold" onclick="document.getElementById('lead').scrollIntoView({behavior:'smooth'})">Quero me cadastrar grátis</button>
+<h2 id="lead">Comece seu cadastro</h2>
+<p class="note">Cadastro gratuito. Os dados passam por validação. Depois você escolhe o kit e a forma de pagamento (Pix ou cartão, sem boleto).</p>
+<form onsubmit="return saveLead(event,'consultor')">
+<input required placeholder="CPF" name="cpf"><input required placeholder="Nome completo" name="nome"><label>Data de nascimento<input required type="date" name="nascimento"></label><input required placeholder="Celular / WhatsApp" name="celular"><input required type="email" placeholder="E-mail" name="email"><input placeholder="Código do consultor que indicou (opcional)" name="indicador">
+<button class="btn">Validar e continuar</button><p id="leadOk"></p></form>
+<h2>3 passos para virar consultor</h2>
+<div class="steps"><div class="step"><b>1. Escolha o kit inicial</b><p>Básico, Intermediário ou Premium, conforme seu objetivo.</p></div><div class="step"><b>2. Ative com metade do preço</b><p>No primeiro pedido, você paga metade e já tem produtos para pronta-entrega.</p></div><div class="step"><b>3. Venda no presencial ou no digital</b><p>Loja virtual própria, catálogo no WhatsApp ou venda pessoal.</p></div></div>
+<h2>Simulador de lucro</h2><p>Quantos Vivarth Gold você venderia por dia?</p>
+<label>Perfumes por dia: <input type="number" id="simQ" value="2" min="0" max="50" oninput="sim()"></label>
+<label>Dias: <input type="number" id="simD" value="7" min="1" max="30" oninput="sim()"></label>
+<p id="simOut"></p>
+<h2>Kits de entrada</h2>
+<table><tr><th>Kit</th><th>PV</th><th>Começa como</th></tr><tr><td>Básico</td><td>150 PV</td><td>Iniciante</td></tr><tr><td>Intermediário</td><td>300 PV</td><td>Revendedor</td></tr><tr><td>Premium</td><td>600 PV</td><td>Líder</td></tr></table>
+<p>Valores dos kits ainda serão atualizados. O PV é travado no preço público, não no valor pago.</p>
+<h2>Plano de carreira</h2>
+<table><tr><th>Nível</th><th>Pontos (PP + PG acumulados)</th><th>Prêmio</th></tr>
+<tr><td>Iniciante</td><td>0</td><td>Pin</td></tr><tr><td>Revendedor</td><td>300</td><td>Pin</td></tr><tr><td>Líder</td><td>600</td><td>Pin + certificado</td></tr><tr><td>Líder Bronze</td><td>1.200</td><td>Kit de mostruário</td></tr><tr><td>Líder Prata</td><td>2.500</td><td>Kit especial</td></tr><tr><td>Líder Ouro</td><td>5.000</td><td>Viagem nacional*</td></tr><tr><td>Esmeralda</td><td>10.000</td><td>Viagem nacional*</td></tr><tr><td>Rubi</td><td>20.000</td><td>Cruzeiro*</td></tr><tr><td>Safira</td><td>40.000</td><td>Viagem internacional*</td></tr><tr><td>Embaixador Vivarth</td><td>80.000</td><td>Carro*</td></tr></table>
+<p>* Prêmios a confirmar: sem nome de carro e sem destino definidos. Só serão divulgados depois de custeados pela empresa.</p>
+<p><b>Como você ganha:</b> revenda 50%, bônus de indicação 10% do kit e unilevel 5% / 3% / 2% em 3 níveis. Fechamento no dia 30; a empresa paga entre os dias 5 e 15, direto na conta ou Pix no seu nome e CPF, sem pedido de saque.</p>
+<h2>Perguntas frequentes</h2>
+<details><summary>Como me cadastro?</summary><p>Preencha o formulário acima, escolha o kit e pague com Pix ou cartão. O Escritório Virtual é liberado na confirmação do pagamento.</p></details>
+<details><summary>O que preciso para começar?</summary><p>CPF válido, ser maior de 18 anos e comprar um dos três kits de entrada.</p></details>
+<details><summary>Quanto posso lucrar?</summary><p>Na revenda, 50%: compre por metade do preço público e venda pelo preço público. Os valores de exemplo não são promessa de ganho.</p></details>
+<details><summary>Preciso indicar alguém para entrar?</summary><p>Não. Você pode entrar sem indicação; nesse caso, ninguém ganha bônus por você e sua rede começa a partir de você.</p></details>
+<button class="btn gold" onclick="document.getElementById('lead').scrollIntoView({behavior:'smooth'})">Comece a vender agora</button>
+</main></div>
 
-<!-- Pergunta Persuasiva -->
-<section class="section" style="background-color:#111;">
-  <h1>Quais são os seus sonhos?</h1>
-  <div class="carousel-container">
-    <div class="box"><h2>Aposentadoria confortável</h2></div>
-    <div class="box"><h2>Viajar pelo mundo</h2></div>
-    <div class="box"><h2>Comprar casa própria</h2></div>
-    <div class="box"><h2>Ter um carro de luxo</h2></div>
-    <div class="box"><h2>Liberdade financeira</h2></div>
-  </div>
-</section>
+<!-- DIVULGADOR -->
+<div id="view-divulgador" class="view"><main>
+<h1>Seja um Divulgador Vivarth</h1><p>Receba amostras e divulgue os produtos nas suas redes. Você não precisa comprar kit nem vender para se cadastrar como divulgador.</p>
+<form onsubmit="return saveLead(event,'divulgador')">
+<input required placeholder="Nome completo" name="nome"><input required placeholder="Telefone / WhatsApp" name="celular"><input required placeholder="Endereço completo para envio" name="endereco">
+<input placeholder="Link do Facebook" name="facebook"><input placeholder="Link do Instagram" name="instagram"><input placeholder="Link do TikTok" name="tiktok"><input placeholder="Link do Kwai" name="kwai">
+<button class="btn">Enviar cadastro de divulgador</button><p id="divOk"></p></form>
+<p class="note">A Vivarth seleciona os divulgadores e envia os produtos para divulgação.</p>
+</main></div>
 
-<!-- Benefícios -->
-<section class="section" style="background-color:#111;">
-  <h1>Benefícios e Formas de Ganho</h1>
-  <div class="carousel-container">
-    <div class="box"><h2>100% de lucro</h2><p>Vendendo produtos, você garante lucro total.</p></div>
-    <div class="box"><h2>Bônus por indicação</h2><p>Indique amigos e aumente seus ganhos instantaneamente.</p></div>
-    <div class="box"><h2>Bonificações por metas</h2><p>Alcance metas e receba premiações incríveis.</p></div>
-    <div class="box"><h2>Prêmios mensais</h2><p>Participe de sorteios exclusivos e viagens incríveis.</p></div>
-    <div class="box"><h2>Pontos que valem dinheiro</h2><p>Acumule pontos com suas vendas e equipe.</p></div>
-  </div>
-</section>
+<!-- TRABALHE CONOSCO -->
+<div id="view-trabalho" class="view"><main>
+<h1>Trabalhe Conosco</h1><p>Envie seus dados e seu currículo para seleção de pessoas para trabalhar na empresa e na fábrica.</p>
+<form onsubmit="return saveLead(event,'trabalho')">
+<input required placeholder="Nome completo" name="nome"><label>Data de nascimento<input required type="date" name="nascimento"></label><input required placeholder="Telefone" name="celular"><input required type="email" placeholder="E-mail" name="email"><label>Currículo (PDF)<input type="file" accept=".pdf,.doc,.docx" name="curriculo"></label>
+<button class="btn">Enviar currículo</button><p id="trOk"></p></form>
+</main></div>
 
-<!-- Sobre a Empresa -->
-<section class="section">
-  <h1>Sobre a Vivarth</h1>
-  <p>A Vivarth surge com foco em produtos exclusivos, de alta qualidade e acessíveis, que todos podem ter acesso.</p>
-  <p>Temos um portfólio com mais de 100 produtos à sua escolha, com lançamentos semanais.</p>
-</section>
+<footer><div class="foot">
+<div><b>VIVARTH</b><p>Beleza que transforma. Oportunidade que realiza.<br>Feito no Brasil, com fragrâncias importadas, em sua maioria de Dubai.</p></div>
+<div><b>Comprar</b><p><a href="#/?cat=Perfumes">Perfumes</a><br><a href="#/?cat=Body Splash">Body Splash</a><br><a href="#/?cat=Saúde">Saúde</a><br><a href="#/?cat=Cuidados com a Pele">Cuidados com a Pele</a></p></div>
+<div><b>Empreender</b><p><a href="#/consultor">Seja um Consultor</a><br><a href="#/divulgador">Seja um Divulgador</a><br><a href="#/consultor">Plano de carreira</a></p></div>
+<div><b>Pague com</b><p>Pix e cartão de crédito.<br>Sem boleto.<br>Frete grátis a partir de R$ 149,99.</p></div>
+</div><p style="text-align:center"><a class="tiny" href="#/trabalhe-conosco">Trabalhe Conosco</a></p>
+<p style="text-align:center;color:#999;font-size:12px">Site estático de demonstração. Pagamento simulado — nenhum pedido real é cobrado aqui. Cadastros e pedidos são salvos no navegador e, quando o Supabase for configurado, também no banco de dados (ver README.md).</p>
+</footer>
+<a class="wa" href="https://wa.me/5551920012441" aria-label="WhatsApp">💬</a>
+<div class="drawer" id="drawer"><h2>Sacola</h2><div id="cartItems"></div><p id="cartTotal"></p>
+<h3>Finalizar (simulado)</h3><p class="note">Pagamento simulado com Pix ou cartão. Nenhum valor é cobrado nesta versão estática.</p>
+<label>Nome<input id="ckNome" placeholder="Nome completo"></label><br><br>
+<label>Endereço<input id="ckEnd" placeholder="Endereço de entrega"></label><br><br>
+<select id="ckPay"><option>Pix</option><option>Cartão de crédito</option></select><br><br>
+<button class="btn" onclick="checkout()">Confirmar pedido (simulado)</button>
+<p id="ckOk"></p><button class="hbtn" onclick="toggleCart(false)">Fechar</button></div>
 
-<!-- Produtos (Perfumes) -->
-<section class="section" style="background-color:#111;">
-  <h1>Perfumes de Nicho</h1>
-  <p>Perfumes exclusivos com inspiração nos maiores perfumes do mundo e qualidade incomparável.</p>
-  <div class="products-container">
-    <img src="01.jpeg" alt="Perfume 1">
-    <img src="02.jpeg" alt="Perfume 2">
-    <img src="03.jpeg" alt="Perfume 3">
-  </div>
-</section>
-
-<!-- Estrutura de Níveis -->
-<section class="section">
-  <h1>Estrutura de Níveis</h1>
-  <img src="pins.jpeg" alt="Estrutura de Níveis" style="width:80%; max-width:600px; border-radius:12px; margin-top:20px;">
-  <p>Cada nível alcança reconhecimento, bônus e novas oportunidades. Comece com qualquer kit e suba de nível conforme sua dedicação.</p>
-</section>
-
-<!-- Bônus Inteligente -->
-<section class="section" style="background-color:#111;">
-  <h1>Bônus Inteligente</h1>
-  <img src="bonusinteligente03.jpeg" alt="Bônus Inteligente" style="width:80%; max-width:600px; border-radius:12px; margin-top:20px;">
-  <p>Diferente de todas as empresas, você ganha pontos das duas equipes simultaneamente.</p>
-</section>
-
-<!-- Bônus da Equipe -->
-<section class="section">
-  <h1>Bônus da Equipe</h1>
-  <img src="pontos01.jpeg" alt="Bônus da Equipe" style="width:80%; max-width:600px; border-radius:12px; margin-top:20px;">
-  <p>Sua equipe gera pontos que valem dinheiro. Quanto mais pessoas entram, mais você ganha.</p>
-</section>
-
-<!-- Premiações -->
-<section class="section" style="background-color:#111;">
-  <h1>Premiações e Conquistas</h1>
-  <p>Alcançando o nível Diamante, ganha uma viagem exclusiva em um cruzeiro.</p>
-  <p>Chegando no Diamante Elite, ganha viagem dos seus sonhos + iPhone.</p>
-  <p>Chegando no Diamante Supremo, você ganha um carro de luxo 100% elétrico.</p>
-  <p>Chegando no Diamante Imperial, ganha viagem dos sonhos para a Disney com acompanhante.</p>
-  <p>Além disso, participe de sorteios semanais de premiações em dinheiro, produtos e viagens.</p>
-  <div class="products-container">
-    <img src="cruzeiro01.jpeg" alt="Cruzeiro">
-    <img src="viagens07.jpeg" alt="Viagem">
-    <img src="carro01.jpeg" alt="Carro">
-    <img src="disney01.jpeg" alt="Disney">
-  </div>
-</section>
-
-<!-- Nova Caixinha Persuasiva -->
-<section class="section" style="background-color:#111;">
-  <div class="info-box">
-    <h2>Acompanhamento Completo</h2>
-    <p style="color:#FFD700;">Aqui na Vivarth você tem acompanhamento do início ao fim e a oportunidade de participar de eventos exclusivos, online e presenciais, além de treinamentos semanais que te ajudam a alcançar resultados reais.</p>
-  </div>
-</section>
-
-<!-- Kits -->
-<section class="section" style="background-color:#111;">
-  <h1>Escolha um dos três kits e comece a mudar a sua vida ainda hoje</h1>
-  <p>Aproveite a oportunidade! Frete grátis para todo o Brasil.</p>
-  <div class="kits-container">
-    <div class="kit-box" onclick="selectKit('kit1')">
-      <img src="kit01.jpeg" alt="Kit 1">
-      <h2>Kit Inicial</h2>
-      <p>Compre R$300 em produtos, ganhe R$500 em produtos + 500 pontos acumulativos.</p>
-    </div>
-    <div class="kit-box" onclick="selectKit('kit2')">
-      <img src="kit02.jpeg" alt="Kit 2">
-      <h2>Kit Intermediário</h2>
-      <p>Compre R$500 em produtos, ganhe R$700 em produtos + 700 pontos.</p>
-    </div>
-    <div class="kit-box" onclick="selectKit('kit3')">
-      <img src="kit03.jpeg" alt="Kit 3">
-      <h2>Kit Avançado</h2>
-      <p>Compre R$1.000 em produtos, ganhe R$1.300 em produtos + 1.100 pontos.</p>
-    </div>
-  </div>
-</section>
-
-<!-- Formulário -->
-<section class="form-section" id="form-section">
-  <h1>Preencha seus dados</h1>
-  <label>Teve indicação de algum consultor?</label>
-  <select id="consultor">
-    <option value="nao">Não</option>
-    <option value="sim">Sim</option>
-  </select>
-  <input type="text" id="nome-consultor" placeholder="Nome ou código do consultor" style="display:none;">
-  
-  <label>Nome completo</label>
-  <input type="text" id="nome" required>
-  
-  <label>Data de nascimento</label>
-  <input type="date" id="nascimento" required>
-  
-  <label>CPF</label>
-  <input type="text" id="cpf" required>
-  
-  <label>Endereço completo</label>
-  <input type="text" id="endereco" placeholder="Rua, número, complemento" required>
-  
-  <label>CEP</label>
-  <input type="text" id="cep" required>
-  
-  <label>Cidade</label>
-  <input type="text" id="cidade" required>
-  
-  <label>Telefone</label>
-  <input type="tel" id="telefone" required>
-  
-  <label>E-mail</label>
-  <input type="email" id="email" required>
-  
-  <button onclick="showPayment()">Enviar e Prosseguir</button>
-</section>
-
-<!-- Pagamento -->
-<section class="payment-section" id="payment-section">
-  <h1>Pagamento via Pix</h1>
-  <p>Use o QR Code ou copie o código abaixo:</p>
-  <img id="pix-image" src="" alt="QR Code">
-  <div class="pix-code" id="pix-code"></div>
-  <button class="copy-btn" onclick="copyPix()">Copiar Código Pix</button>
-
-  <!-- Mensagem final -->
-  <div class="info-box" style="background:#111; color:#FFD700; margin-top:20px; text-align:center;">
-    <h2>Obrigado por fazer parte da Vivarth</h2>
-    <p>Entre em contato com o suporte pelo WhatsApp: <strong>+55 51 92001-2441</strong><br>
-    para tirar suas dúvidas e garantir sua vaga no treinamento.</p>
-  </div>
-</section>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-let selectedKit = 'kit1';
-
-function selectKit(kit){
-  selectedKit = kit;
-  document.getElementById('form-section').style.display='flex';
-  window.scrollTo({ top: document.getElementById('form-section').offsetTop, behavior:'smooth' });
+// Configuração do backend (gratuito): crie um projeto em https://supabase.com
+// e preencha abaixo. Sem as chaves, o site salva tudo no navegador (localStorage).
+const SUPABASE_URL = ""; // ex.: https://xxxx.supabase.co
+const SUPABASE_ANON_KEY = "";
+let sb = null;
+if (window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY) { try { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); } catch(e){} }
+async function saveRecord(table, row){
+  const key = 'vivarth_'+table;
+  const all = JSON.parse(localStorage.getItem(key)||'[]'); all.push(Object.assign({created_at:new Date().toISOString()}, row)); localStorage.setItem(key, JSON.stringify(all));
+  if (sb) { try { await sb.from(table).insert([row]); } catch(e){ console.warn('Supabase indisponível, salvo localmente', e); } }
+  return all.length;
 }
-
-document.getElementById('consultor').addEventListener('change', function(){
-  document.getElementById('nome-consultor').style.display = this.value==='sim'?'block':'none';
-});
-
-function showPayment(){
-  const nome = document.getElementById('nome').value;
-  if(!nome){alert('Preencha seu nome antes de prosseguir.'); return;}
-  document.getElementById('form-section').style.display='none';
-  document.getElementById('payment-section').style.display='flex';
-  window.scrollTo({ top: document.getElementById('payment-section').offsetTop, behavior:'smooth' });
-
-  const pixImage = document.getElementById('pix-image');
-  const pixCode = document.getElementById('pix-code');
-
-  if(selectedKit==='kit1'){
-    pixImage.src='pagamento01.jpeg';
-    pixCode.textContent='00020126560014br.gov.bcb.pix0114419934770001000216pagamento kit 015204000053039865406300.005802BR592541.993.477 MAICON AURELIO6008BRASILIA62070503***6304DFA1';
-  } else if(selectedKit==='kit2'){
-    pixImage.src='pagamento02.jpeg';
-    pixCode.textContent='00020126460014br.gov.bcb.pix0114419934770001000206kit 025204000053039865406500.005802BR592541.993.477 MAICON AURELIO6008BRASILIA62070503***63042CEB';
-  } else if(selectedKit==='kit3'){
-    pixImage.src='pagamento03.jpeg';
-    pixCode.textContent='00020126360014br.gov.bcb.pix01144199347700010052040000530398654071000.005802BR592541.993.477 MAICON AURELIO6008BRASILIA62070503***6304FC8E';
-  }
+const PRODUCTS = [
+ {id:'bs00',name:'Body Splash Vivarth N-00 — Amadeirado Masculino 200 ml',cat:'Body Splash',price:59.99,consult:29.99,pv:30,icon:'🧴',desc:'Fragrância de longa duração.'},
+ {id:'bs01',name:'Body Splash Vivarth N-01 — Feminino 200 ml',cat:'Body Splash',price:59.99,consult:29.99,pv:30,icon:'🧴',desc:'Em breve — lançamento da semana.'},
+ {id:'bs02',name:'Body Splash Árabe — Feminino 200 ml',cat:'Body Splash',price:59.99,consult:29.99,pv:30,icon:'🧴',desc:'Fragrância árabe importada.'},
+ {id:'gold00',name:'Vivarth Gold Nº 00 — Perfume 100 ml',cat:'Perfumes',price:119.99,consult:59.99,pv:60,icon:'🌟',desc:'Linha numerada Nº 00 a 99.'},
+ {id:'gold01',name:'Vivarth Gold Nº 01 — Perfume 100 ml',cat:'Perfumes',price:119.99,consult:59.99,pv:60,icon:'🌟',desc:'Linha numerada Nº 00 a 99.'},
+ {id:'gold02',name:'Vivarth Gold Nº 02 — Perfume 100 ml',cat:'Perfumes',price:119.99,consult:59.99,pv:60,icon:'🌟',desc:'Linha numerada Nº 00 a 99.'},
+ {id:'gold03',name:'Vivarth Gold Nº 03 — Perfume 100 ml',cat:'Perfumes',price:119.99,consult:59.99,pv:60,icon:'🌟',desc:'Linha numerada Nº 00 a 99.'},
+ {id:'gold04',name:'Vivarth Gold Nº 04 — Perfume 100 ml',cat:'Perfumes',price:119.99,consult:59.99,pv:60,icon:'🌟',desc:'Linha numerada Nº 00 a 99.'},
+ {id:'gold05',name:'Vivarth Gold Nº 05 — Perfume 100 ml',cat:'Perfumes',price:119.99,consult:59.99,pv:60,icon:'🌟',desc:'Linha numerada Nº 00 a 99.'},
+ {id:'prem01',name:'Perfume Premium Vivarth — Autoral 100 ml',cat:'Perfumes Premium',price:null,consult:null,pv:null,icon:'💎',desc:'Perfume premium autoral. Preço a atualizar.'},
+ {id:'prem02',name:'Perfume Premium Vivarth — Árabe 100 ml',cat:'Perfumes Premium',price:null,consult:null,pv:null,icon:'💎',desc:'Perfume premium árabe. Preço a atualizar.'},
+ {id:'thermo',name:'Thermo Pro+ — Suplemento em cápsulas, 30 cápsulas',cat:'Saúde',price:null,consult:null,pv:null,icon:'💊',desc:'Extrato de laranja moro, psyllium e cafeína.'},
+ {id:'creatina',name:'Creatine Gummies — Creatina em gomas, 60 gomas, frutas vermelhas, 5 g por porção',cat:'Saúde',price:null,consult:null,pv:null,icon:'🍬',desc:'Mais força e desempenho muscular.'},
+ {id:'bumby',name:'Bumby — Creme Corporal Firmador 250 g, tecnologia Thermo',cat:'Cuidados com a Pele',price:null,consult:null,pv:null,icon:'🧴',desc:'Glow, firmeza e hidratação profunda.'},
+ {id:'kitb',name:'Kit Básico Vivarth — 150 PV',cat:'Kits',price:null,consult:null,pv:150,icon:'🎁',desc:'Valores do kit a atualizar. Começa como Iniciante.'},
+ {id:'kiti',name:'Kit Intermediário Vivarth — 300 PV',cat:'Kits',price:null,consult:null,pv:300,icon:'🎁',desc:'Valores do kit a atualizar. Começa como Revendedor.'},
+ {id:'kitp',name:'Kit Premium Vivarth — 600 PV',cat:'Kits',price:null,consult:null,pv:600,icon:'🎁',desc:'Valores do kit a atualizar. Começa como Líder.'}
+];
+const CATS=['Todos','Perfumes','Body Splash','Cuidados com a Pele','Saúde','Cuidados com o Cabelo','Perfumes Premium','Kits','Linhas','Outlet'];
+let cart=JSON.parse(localStorage.getItem('vivarth_cart')||'[]');
+let seen=JSON.parse(localStorage.getItem('vivarth_seen')||'[]');
+const br=v=>v==null?'Preço a atualizar':'R$ '+v.toFixed(2).replace('.',',');
+function card(p){return `<div class="card"><div class="ph"><span class="badge">-50% consultor</span>${p.icon}</div><div class="bd"><h3>${p.name}</h3><p style="font-size:13px;color:#666">${p.desc}</p><span class="old">${p.price?'de R$ '+(p.price*2).toFixed(2).replace('.',','):''}</span><span class="price">${br(p.price)}</span><span class="pv">${p.pv?p.pv+' PV':''} ${p.consult?'· consultor '+br(p.consult):''}</span><button class="buy" ${p.price?'':'disabled'} onclick="add('${p.id}')">COMPRAR</button></div></div>`}
+function render(){
+ const q=(document.getElementById('q').value||'').toLowerCase();
+ const cat=new URLSearchParams(location.hash.split('?')[1]||'').get('cat')||'Todos';
+ document.getElementById('tabs').innerHTML=CATS.map(c=>`<button class="${c===cat?'on':''}" onclick="go('#/?cat='+encodeURIComponent(c))">${c}</button>`).join('');
+ const list=PRODUCTS.filter(p=>(cat==='Todos'||cat==='Linhas'||cat==='Outlet'||cat==='Lançamentos'||p.cat===cat)&&(!q||p.name.toLowerCase().includes(q)));
+ document.getElementById('grid').innerHTML=list.length?list.map(card).join(''):'<p>Nenhum produto nesta categoria ainda. Em breve.</p>';
+ document.getElementById('shelfPara').innerHTML=PRODUCTS.slice(0,4).map(card).join('');
+ document.getElementById('shelfGold').innerHTML=PRODUCTS.filter(p=>p.cat==='Perfumes').slice(0,4).map(card).join('');
+ document.getElementById('shelfDesc').innerHTML=PRODUCTS.filter(p=>p.price).map(card).join('');
+ document.getElementById('shelfLast').innerHTML=seen.map(id=>PRODUCTS.find(p=>p.id===id)).filter(Boolean).map(card).join('');
+ document.getElementById('cartN').textContent=cart.reduce((a,i)=>a+i.qty,0);
 }
-
-function copyPix(){
-  navigator.clipboard.writeText(document.getElementById('pix-code').textContent).then(()=>{alert('Código Pix copiado!');});
-}
+function add(id){const p=PRODUCTS.find(x=>x.id===id);if(!p||!p.price)return;const it=cart.find(x=>x.id===id);if(it)it.qty++;else cart.push({id,qty:1});localStorage.setItem('vivarth_cart',JSON.stringify(cart));if(!seen.includes(id)){seen.unshift(id);seen=seen.slice(0,4);localStorage.setItem('vivarth_seen',JSON.stringify(seen));}document.getElementById('lastSeen').textContent='Você viu estes produtos nesta visita.';render();toggleCart(true);}
+function toggleCart(open){document.getElementById('drawer').classList.toggle('on',open);if(open){document.getElementById('cartItems').innerHTML=cart.length?cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);return `<p>${p.name} — ${i.qty}x ${br(p.price)}</p>`}).join(''):'<p>Sacola vazia.</p>';const t=cart.reduce((a,i)=>a+i.qty*(PRODUCTS.find(x=>x.id===i.id).price||0),0);document.getElementById('cartTotal').innerHTML='<b>Total: '+br(t)+'</b>'+(t>=149.99?' — frete grátis!':' — frete grátis a partir de R$ 149,99');}}
+async function checkout(){const nome=document.getElementById('ckNome').value;if(!nome||!cart.length){document.getElementById('ckOk').textContent='Informe seu nome e adicione produtos à sacola.';return;}const t=cart.reduce((a,i)=>a+i.qty*(PRODUCTS.find(x=>x.id===i.id).price||0),0);await saveRecord('orders',{customer_name:nome,address:document.getElementById('ckEnd').value,payment:document.getElementById('ckPay').value,total:t,items:cart,status:'simulado'});document.getElementById('ckOk').textContent='Pedido simulado registrado! Nenhum valor foi cobrado. Pagamento: '+document.getElementById('ckPay').value+'.';cart=[];localStorage.setItem('vivarth_cart','[]');render();}
+async function saveLead(e,type){e.preventDefault();const d={};new FormData(e.target).forEach((v,k)=>d[k]=v);const table=type==='consultor'?'consultants':type==='divulgador'?'promoters':'job_applications';await saveRecord(table,d);const msg='Cadastro enviado e salvo! '+(sb?'Salvo no Supabase.':'Salvo neste navegador (localStorage). Configure o Supabase no README para salvar no servidor.');if(type==='consultor')document.getElementById('leadOk').textContent=msg;if(type==='divulgador')document.getElementById('divOk').textContent=msg;if(type==='trabalho')document.getElementById('trOk').textContent=msg;e.target.reset();return false;}
+function sim(){const q=+document.getElementById('simQ').value||0,d=+document.getElementById('simD').value||0;document.getElementById('simOut').innerHTML=`<b>${q} por dia × ${d} dias = ${q*d} perfumes.</b> Lucro de exemplo: R$ ${(q*d*60).toFixed(2).replace('.',',')} (R$ 60,00 por perfume). Exemplo, não promessa.`}
+function slide(n){document.querySelectorAll('.slide').forEach((s,i)=>s.classList.toggle('on',i===n));document.querySelectorAll('.dots button').forEach((b,i)=>b.classList.toggle('on',i===n));}
+function go(h){location.hash=h;}
+function route(){const h=location.hash||'#/';const view=h.startsWith('#/consultor')?'consultor':h.startsWith('#/divulgador')?'divulgador':h.startsWith('#/trabalhe')?'trabalho':'loja';document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));document.getElementById('view-'+view).classList.add('on');render();sim();window.scrollTo(0,0);}
+window.addEventListener('hashchange',route);route();setInterval(()=>{const cur=[...document.querySelectorAll('.slide')].findIndex(s=>s.classList.contains('on'));slide((cur+1)%3)},6000);
 </script>
-
 </body>
 </html>
