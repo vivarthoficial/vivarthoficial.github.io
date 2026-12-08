@@ -44,23 +44,33 @@ Vivarth, com as fotos reais dos produtos.
   Creatine Gummies e Bumby estão com preço a atualizar.
 - Seja um Consultor: "O que você faria com R$ 1.000 a mais em uma semana?",
   2 vendas/dia (compra R$ 59,99, vende R$ 119,99, lucra R$ 60,00), cadastro
-  completo (CPF, nome, data de nascimento, celular, e-mail, senha e código
-  do indicador), 3 passos, simulador de lucro, kits Básico 150 PV /
+  básico (nome, endereço, e-mail, telefone, CPF, data de nascimento, senha
+  criada na hora e código do indicador opcional) com foto do documento e do
+  rosto, escolha do kit, pagamento do kit (Pix ou cartão, simulado),
+  aprovação dos documentos pelo dono e liberação do ID e do Escritório
+  Virtual. 4 passos, simulador de lucro, kits Básico 150 PV /
   Intermediário 300 PV / Premium 600 PV, escada Iniciante 0, Revendedor 300,
   Líder 600, Líder Bronze 1.200, Líder Prata 2.500, Líder Ouro 5.000,
   Esmeralda 10.000, Rubi 20.000, Safira 40.000, Embaixador Vivarth 80.000 PV
   (PP+PG), fechamento dia 30, pagamento dias 5–15, FAQ. Prêmios no topo
   (cruzeiro, viagem internacional, carro) estão marcados como "a confirmar",
-  sem nome de carro nem destino.
-- Cadastro com código e ID: ao se cadastrar, cada consultor recebe um
-  código Vivarth (ex.: VIV1001) e um link de indicação
+  sem nome de carro nem destino. Exemplo — regra a confirmar: rede vendeu
+  R$ 50.000, comissão R$ 5.000 (10%); o percentual ainda será confirmado no
+  plano e não é uma regra definitiva.
+- Código Vivarth (ID) e link de indicação: o ID (ex.: VIV1001) só é emitido
+  depois da aprovação dos documentos pelo dono e da confirmação do pagamento
+  do kit. Com o ID, a pessoa recebe o link de indicação
   `?indicador=VIV1001`, que preenche o padrinho automaticamente para quem
-  entra por ele.
+  entra por ele. Antes disso, não há ID nem link de indicação.
 - Escritório Virtual: login com código Vivarth (ID) + senha, mostrando
   pontos PP e PG, nível e progresso na escada, ganhos do mês (revenda 50%,
-  indicação 10%, unilevel 5%/3%/2%), link de indicação, rede em 3 níveis,
+  indicação 10%, unilevel 5%/3%/2%), vendas próprias, vendas do grupo,
+  pessoas cadastradas, rede binária (braço esquerdo / braço direito), vendas
+  de cada indicado e comissões, link de indicação, rede em 3 níveis,
   pedidos, dados de recebimento (banco/Pix no nome e CPF da pessoa) e
-  verificação de documentos (foto do documento e do rosto).
+  verificação de documentos (foto do documento e do rosto). Exemplo — regra
+  a confirmar: rede vendeu R$ 50.000, comissão R$ 5.000 (10%); o percentual
+  ainda será confirmado no plano e não é uma regra definitiva.
 - Seja um Divulgador: só um link pequeno e discreto no rodapé (como Trabalhe
   Conosco), sem banner, seção grande nem aba no topo. O formulário (nome,
   telefone, endereço, Facebook, Instagram, TikTok e Kwai) continua em
@@ -84,7 +94,73 @@ Vivarth, com as fotos reais dos produtos.
 - **Sem o Supabase configurado, cadastros, pedidos, pontos e comissões são
   salvos só no navegador de cada visitante** (localStorage, tabelas
   `vivarth_consultants`, `vivarth_promoters`, `vivarth_job_applications`,
+## Cadastro de consultor — fluxo com aprovação do dono
+
+1. **Cadastro básico** (Seja um Consultor): nome, endereço, e-mail, telefone,
+   CPF, data de nascimento, senha criada na hora pela própria pessoa, código
+   do indicador (opcional) e fotos do documento e do rosto. O login e a senha
+   do Escritório Virtual são criados neste cadastro — mas o acesso só é
+   liberado no passo 5.
+2. **Escolha do kit** (3 kits, a organizar): Básico (150 PV), Intermediário
+   (300 PV) ou Premium (600 PV). Valores dos kits ainda serão atualizados.
+3. **Pagamento do kit** (Pix ou cartão, sem boleto). O pagamento é
+   **simulado** por enquanto: nenhum valor é cobrado e nenhum gateway está
+   ligado.
+4. **Pagamento confirmado → liberação automática.** Com o pagamento confirmado
+   e os documentos aprovados, o Escritório Virtual é liberado automaticamente
+   e a pessoa recebe o **ID Vivarth** (ex.: VIV1001) e os dados de login. A
+   mensagem de confirmação com ID e login é **simulada por enquanto** — aparece
+   na tela (e-mail de confirmação simulado). O envio real de e-mail só
+   acontece quando Supabase + gateway + e-mail forem ligados.
+5. **Aprovação de documentos pelo dono.** O cadastro fica **em análise** até o
+   dono aprovar os documentos na Área do Dono, antes ou junto com o pagamento.
+   Se o pagamento for confirmado antes da aprovação, o ID só é emitido quando
+   o dono aprovar — e aí a liberação é automática. Se o dono reprovar, o motivo
+   aparece no status do cadastro. O status é visível o tempo todo: em "Seja um
+   Consultor → Acompanhe seu cadastro" (com o CPF) e no Escritório Virtual.
+6. **Link de indicação.** Com o ID emitido, a pessoa tem o link
+   `?indicador=VIV1001` e pode indicar outras pessoas.
+
+Status do cadastro: `Em análise / Aguardando aprovação` → `Aprovado —
+aguardando pagamento do kit` → `Pagamento confirmado — aguardando aprovação
+dos documentos` (quando o pagamento vem antes) → `Ativo — ID emitido`. Ou
+`Não aprovado`, com motivo.
+
+### Como o dono aprova (Área do Dono)
+
+1. No rodapé do site, clique no link pequeno **Área do Dono** (ou abra
+   `https://vivarthoficial.github.io/#/area-do-dono`).
+2. Digite o código do dono. O código de demonstração é `VIVARTH-DONO` — está
+   na constante `OWNER_CODE` no topo do `<script>` em `index.html`.
+   **Troque-o antes de divulgar o site.** A proteção é só no navegador
+   (demonstração); em produção a aprovação precisa de um painel com login de
+   verdade.
+3. A lista mostra os cadastros em análise primeiro, com nome, CPF, endereço,
+   e-mail, telefone, indicador, kit, status, documentos (fotos) e pagamento.
+4. Confira a foto do documento e a foto do rosto e clique em **Aprovar
+   cadastro** ou **Rejeitar cadastro** (na rejeição, escreva o motivo — a
+   pessoa vê o motivo ao consultar o status).
+5. Se o pagamento do kit já estiver confirmado, o **ID Vivarth é emitido
+   automaticamente na hora da aprovação** e o Escritório Virtual é liberado.
+   Se ainda não houver pagamento, o cadastro fica "Aprovado — aguardando
+   pagamento do kit" e o ID é emitido automaticamente quando o pagamento for
+   confirmado.
+
+### Rede binária no Escritório Virtual
+
+Os indicados diretos aparecem divididos em **braço esquerdo** e **braço
+direito**, com as vendas de cada indicado (pedidos, valor e PV), além das
+vendas próprias e das vendas do grupo. Distribuição de demonstração: 1º, 3º
+e 5º indicados no braço esquerdo; 2º, 4º e 6º no braço direito. A regra de
+posicionamento será definida pelo dono.
+
   `vivarth_orders`). Isso é demonstração, não um banco compartilhado: um
+- **O pagamento do kit é simulado.** O botão de pagar só registra "pagamento
+  confirmado (simulado)": nenhum valor é cobrado e nenhum gateway está ligado.
+- **O e-mail de confirmação com ID e login é simulado.** Depois da liberação,
+  a mensagem com o ID e os dados de login aparece na tela. Nenhum e-mail ou
+  WhatsApp real é enviado. O envio real depende de Supabase + gateway +
+  serviço de e-mail ligados.
   consultor cadastrado num celular não aparece em outro aparelho até o
   Supabase ser ligado. Os códigos VIV são sequenciais por navegador até lá.
 - **A senha do Escritório Virtual é guardada como um hash simples de
@@ -94,12 +170,23 @@ Vivarth, com as fotos reais dos produtos.
 ## Backend gratuito — Supabase (como ligar)
 
 O código já está pronto para o Supabase. Para ligar, de graça no início:
+- **A Área do Dono usa um código de demonstração** (`VIVARTH-DONO`, em
+  `OWNER_CODE` em `index.html`). Qualquer pessoa que leia o arquivo vê o
+  código. Em produção, use login de verdade com papel de administrador.
+- **As fotos dos documentos ficam só no navegador** (demonstração) até o
+  Supabase Storage ser ligado; o dono as vê na Área do Dono neste mesmo
+  navegador. Na versão com Supabase, as fotos vão para o Storage e o banco
+  guarda só o link.
 
 1. Crie uma conta em https://supabase.com e um projeto novo (plano Free).
 2. No painel do projeto, vá em **SQL Editor** e rode o arquivo `supabase.sql`
    deste repositório. Ele cria as tabelas `consultants` (com código Vivarth,
-   padrinho e hash de senha), `promoters`, `job_applications`, `orders`
-   (com código do consultor) e `points_ledger`.
+   padrinho, hash de senha, endereço, kit, status de aprovação e status de
+   pagamento), `promoters`, `job_applications`, `orders`
+   (com código do consultor) e `points_ledger`. Se o banco já foi criado com
+   a versão anterior do arquivo, rode o `supabase.sql` de novo: os comandos
+   `alter table ... add column if not exists` no final acrescentam as colunas
+   novas sem apagar os dados.
 3. Em **Project Settings → API**, copie a **Project URL** e a chave
    **anon public**.
 4. Em `index.html`, preencha `SUPABASE_URL` e `SUPABASE_ANON_KEY` no topo do

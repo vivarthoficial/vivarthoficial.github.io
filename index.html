@@ -130,13 +130,19 @@ footer{background:#faf6ec;padding:30px 16px;margin-top:30px}
 <p>Exemplo: 2 vendas por dia. Compre por <b>R$ 59,99</b>, venda por <b>R$ 119,99</b> e lucre <b>R$ 60,00</b> por perfume. É um exemplo, não uma promessa de ganho.</p>
 <button class="btn gold" onclick="document.getElementById('lead').scrollIntoView({behavior:'smooth'})">Quero me cadastrar grátis</button>
 <h2 id="lead">Comece seu cadastro de consultor</h2>
-<p class="note">Cadastro gratuito. Os dados passam por validação. Depois você escolhe o kit e a forma de pagamento (Pix ou cartão, sem boleto). Ao concluir, você recebe seu <b>código Vivarth (ID)</b> e seu link de indicação.</p>
+<p class="note">O cadastro <b>não é aprovado na hora</b>. Passo 1: cadastro básico com seus dados e as fotos do documento e do rosto. Passo 2: escolha do kit. Passo 3: pagamento do kit (Pix ou cartão, sem boleto). O cadastro fica <b>em análise</b> até o dono aprovar os documentos. Com os documentos aprovados e o pagamento confirmado, você recebe seu <b>código Vivarth (ID)</b>, seu link de indicação e o acesso ao Escritório Virtual. Acompanhe tudo com o CPF em "Acompanhe seu cadastro", abaixo.</p>
 <form onsubmit="return registerConsultant(event)">
-<input required placeholder="CPF" name="cpf"><input required placeholder="Nome completo" name="nome"><label>Data de nascimento<input required type="date" name="nascimento"></label><input required placeholder="Celular / WhatsApp" name="celular"><input required type="email" placeholder="E-mail" name="email"><input required type="password" placeholder="Crie uma senha para o Escritório Virtual" name="senha" minlength="4"><input placeholder="Código do consultor que indicou (opcional)" name="indicador" id="leadIndicador">
-<button class="btn">Validar e continuar</button><p id="leadOk"></p></form>
+<input required placeholder="Nome completo" name="nome"><input required placeholder="Endereço completo" name="endereco"><input required type="email" placeholder="E-mail" name="email"><input required placeholder="Telefone / WhatsApp" name="celular"><input required placeholder="CPF" name="cpf"><label>Data de nascimento<input required type="date" name="nascimento"></label><input required type="password" placeholder="Crie uma senha para o Escritório Virtual" name="senha" minlength="4"><input placeholder="Código do consultor que indicou (opcional)" name="indicador" id="leadIndicador"><label>Foto do documento<input required type="file" accept="image/*" id="regDoc"></label><label>Foto do rosto<input required type="file" accept="image/*" id="regFace"></label>
+<button class="btn">Criar meu cadastro</button><p id="leadOk"></p></form>
 <div id="newIdBox" style="display:none" class="note"></div>
+<div id="kitStep" style="display:none" class="note"><h2>Passo 2 — Escolha seu kit de entrada</h2><p>Escolha um dos 3 kits. Valores dos kits ainda serão atualizados. O PV é travado no preço público, não no valor pago.</p><div class="steps"><div class="step"><b>Kit Básico</b><p>150 PV — começa como Iniciante.</p><button class="btn gold" onclick="chooseKit('Básico')">Escolher Básico</button></div><div class="step"><b>Kit Intermediário</b><p>300 PV — começa como Revendedor.</p><button class="btn gold" onclick="chooseKit('Intermediário')">Escolher Intermediário</button></div><div class="step"><b>Kit Premium</b><p>600 PV — começa como Líder.</p><button class="btn gold" onclick="chooseKit('Premium')">Escolher Premium</button></div></div><p id="kitOk"></p></div>
+<div id="payStep" style="display:none" class="note"><h2>Passo 3 — Pagamento do kit</h2><p>Kit escolhido: <b id="payKitName"></b>. Pague com Pix ou cartão, sem boleto.</p><p><button class="btn gold" onclick="payKitCurrent('Pix')">Pagar com Pix (simulado)</button> <button class="btn" onclick="payKitCurrent('Cartão de crédito')">Pagar com cartão (simulado)</button></p><p style="font-size:12px;color:#666">Pagamento simulado por enquanto: nenhum valor é cobrado e nenhum gateway está ligado. Na versão final, a confirmação virá do gateway de pagamento.</p><p id="payOk"></p></div>
+<h2>Já se cadastrou? Acompanhe seu cadastro</h2>
+<p class="note">Digite o CPF do cadastro para ver o status: em análise, kit escolhido, pagamento, aprovação dos documentos e liberação do ID.</p>
+<form onsubmit="return checkStatus(event)"><input required placeholder="CPF do cadastro" id="statusCpf"><button class="btn">Ver meu status</button></form>
+<div id="statusBox" style="margin-top:12px"></div>
 <h2>3 passos para virar consultor</h2>
-<div class="steps"><div class="step"><b>1. Escolha o kit inicial</b><p>Básico, Intermediário ou Premium, conforme seu objetivo.</p></div><div class="step"><b>2. Ative com metade do preço</b><p>No primeiro pedido, você paga metade e já tem produtos para pronta-entrega.</p></div><div class="step"><b>3. Venda no presencial ou no digital</b><p>Loja virtual própria, catálogo no WhatsApp ou venda pessoal.</p></div></div>
+<div class="steps"><div class="step"><b>1. Cadastre-se</b><p>Dados, senha criada na hora, foto do documento e foto do rosto. Status: Em análise / Aguardando aprovação.</p></div><div class="step"><b>2. Escolha o kit</b><p>Básico, Intermediário ou Premium, conforme seu objetivo.</p></div><div class="step"><b>3. Pague o kit</b><p>Pix ou cartão, sem boleto. Pagamento simulado por enquanto.</p></div><div class="step"><b>4. Receba seu ID</b><p>Com os documentos aprovados e o pagamento confirmado, você recebe seu código Vivarth (ID) e o Escritório Virtual é liberado.</p></div></div>
 <h2>Simulador de lucro</h2><p>Quantos Vivarth Gold você venderia por dia?</p>
 <label>Perfumes por dia: <input type="number" id="simQ" value="2" min="0" max="50" oninput="sim()"></label>
 <label>Dias: <input type="number" id="simD" value="7" min="1" max="30" oninput="sim()"></label>
@@ -149,12 +155,14 @@ footer{background:#faf6ec;padding:30px 16px;margin-top:30px}
 <tr><td>Iniciante</td><td>0</td><td>Pin</td></tr><tr><td>Revendedor</td><td>300</td><td>Pin</td></tr><tr><td>Líder</td><td>600</td><td>Pin + certificado</td></tr><tr><td>Líder Bronze</td><td>1.200</td><td>Kit de mostruário</td></tr><tr><td>Líder Prata</td><td>2.500</td><td>Kit especial</td></tr><tr><td>Líder Ouro</td><td>5.000</td><td>Viagem nacional*</td></tr><tr><td>Esmeralda</td><td>10.000</td><td>Viagem nacional*</td></tr><tr><td>Rubi</td><td>20.000</td><td>Cruzeiro*</td></tr><tr><td>Safira</td><td>40.000</td><td>Viagem internacional*</td></tr><tr><td>Embaixador Vivarth</td><td>80.000</td><td>Carro*</td></tr></table>
 <p>* Prêmios a confirmar: sem nome de carro e sem destino definidos. Só serão divulgados depois de custeados pela empresa.</p>
 <p><b>Como você ganha:</b> revenda 50%, bônus de indicação 10% do primeiro pedido de cada indicado e unilevel 5% / 3% / 2% em 3 níveis. Fechamento no dia 30; a empresa paga entre os dias 5 e 15, direto na conta ou Pix no seu nome e CPF, sem pedido de saque.</p>
+<p class="note"><b>Exemplo — regra a confirmar:</b> se a sua rede vender R$ 50.000 em um mês, a comissão seria de R$ 5.000 (10%). Este percentual ainda será confirmado no plano de comissões — não é uma regra definitiva.</p>
 <h2>Perguntas frequentes</h2>
-<details><summary>Como me cadastro?</summary><p>Preencha o formulário acima, escolha o kit e pague com Pix ou cartão. O Escritório Virtual é liberado na confirmação do pagamento.</p></details>
+<details><summary>Como me cadastro?</summary><p>Preencha o cadastro básico (nome, endereço, e-mail, telefone, CPF, data de nascimento e senha), envie a foto do documento e a foto do rosto, escolha o kit e pague com Pix ou cartão. O cadastro fica em análise até o dono aprovar os documentos. Com os documentos aprovados e o pagamento confirmado, você recebe seu ID Vivarth e o Escritório Virtual é liberado.</p></details>
 <details><summary>O que preciso para começar?</summary><p>CPF válido, ser maior de 18 anos e comprar um dos três kits de entrada.</p></details>
 <details><summary>Quanto posso lucrar?</summary><p>Na revenda, 50%: compre por metade do preço público e venda pelo preço público. Os valores de exemplo não são promessa de ganho.</p></details>
 <details><summary>Preciso indicar alguém para entrar?</summary><p>Não. Você pode entrar sem indicação; nesse caso, ninguém ganha bônus por você e sua rede começa a partir de você.</p></details>
-<details><summary>Como funciona meu código e meu link?</summary><p>Ao se cadastrar você recebe um código Vivarth, por exemplo VIV1001, e um link de indicação. Quem se cadastrar pelo seu link fica na sua rede automaticamente, com você como padrinho.</p></details>
+<details><summary>Como funciona meu código e meu link?</summary><p>Depois da aprovação dos documentos e da confirmação do pagamento do kit, você recebe um código Vivarth, por exemplo VIV1001, e um link de indicação (?indicador=VIV1001). Quem se cadastrar pelo seu link fica na sua rede automaticamente, com você como padrinho. Antes disso, não há ID nem link de indicação.</p></details>
+<details><summary>E se meus documentos não forem aprovados?</summary><p>O motivo da rejeição aparece quando você consulta o status com o CPF em "Acompanhe seu cadastro". Confira os dados e os documentos e faça um novo cadastro, se quiser.</p></details>
 <button class="btn gold" onclick="document.getElementById('lead').scrollIntoView({behavior:'smooth'})">Comece a vender agora</button>
 </main></div>
 
@@ -166,7 +174,7 @@ footer{background:#faf6ec;padding:30px 16px;margin-top:30px}
 <form onsubmit="return officeLogin(event)">
 <input required placeholder="Seu código Vivarth — ex.: VIV1001" id="loginId"><input required type="password" placeholder="Sua senha" id="loginPass">
 <button class="btn">Entrar no Escritório Virtual</button><p id="loginOk"></p></form>
-<p class="note">Ainda não tem código? <a href="#/consultor"><b>Cadastre-se como consultor</b></a> e receba seu ID na hora.</p>
+<p class="note">Ainda não tem código? <a href="#/consultor"><b>Cadastre-se como consultor</b></a>. O código Vivarth (ID) é emitido depois da aprovação dos documentos e da confirmação do pagamento do kit. Acompanhe seu cadastro com o CPF em Seja um Consultor.</p>
 </div>
 <div id="officeDash" style="display:none">
 <p><b id="offName"></b> — <span id="offCode"></span> &nbsp; <button class="hbtn" onclick="officeLogout()">Sair</button></p>
@@ -180,6 +188,14 @@ footer{background:#faf6ec;padding:30px 16px;margin-top:30px}
 <h2>De onde vêm seus ganhos</h2>
 <table><tr><th>Origem</th><th>Valor</th></tr><tr><td>Lucro de revenda (50% das suas vendas)</td><td id="offResale">R$ 0,00</td></tr><tr><td>Bônus de indicação (10% do 1º pedido de cada indicado)</td><td id="offIndic">R$ 0,00</td></tr><tr><td>Unilevel — nível 1 (5%)</td><td id="offU1">R$ 0,00</td></tr><tr><td>Unilevel — nível 2 (3%)</td><td id="offU2">R$ 0,00</td></tr><tr><td>Unilevel — nível 3 (2%)</td><td id="offU3">R$ 0,00</td></tr></table>
 <p style="font-size:13px;color:#666">Fechamento no dia 30. A empresa paga entre os dias 5 e 15, direto na conta ou Pix no seu nome e CPF, sem pedido de saque. Valores calculados a partir dos pedidos registrados na sua conta.</p>
+<h2>Suas vendas e as vendas do grupo</h2>
+<table><tr><th></th><th>Valor</th><th>PV</th></tr><tr><td>Suas vendas</td><td id="offMySales">R$ 0,00</td><td id="offMySalesPV">0 PV</td></tr><tr><td>Vendas do grupo (sua rede)</td><td id="offGroupSales">R$ 0,00</td><td id="offGroupPV">0 PV</td></tr><tr><td><b>Total (você + grupo)</b></td><td id="offAllSales"><b>R$ 0,00</b></td><td id="offAllPV">0 PV</td></tr></table>
+<p class="note"><b>Exemplo — regra a confirmar:</b> se a sua rede vender R$ 50.000 em um mês, a comissão seria de R$ 5.000 (10%). Este percentual ainda será confirmado no plano de comissões — não é uma regra definitiva.</p>
+<h2>Sua rede — braço esquerdo / braço direito</h2>
+<p class="note">Rede binária: seus indicados diretos são distribuídos entre o braço esquerdo e o braço direito. Distribuição de demonstração: 1º, 3º e 5º indicados no braço esquerdo; 2º, 4º e 6º no braço direito. A regra de posicionamento será definida pelo dono.</p>
+<div class="steps"><div class="step"><b>Braço esquerdo</b><div id="offArmL"><p>Ninguém neste braço ainda.</p></div></div><div class="step"><b>Braço direito</b><div id="offArmR"><p>Ninguém neste braço ainda.</p></div></div></div>
+<h2>Vendas de cada indicado</h2>
+<div id="offRefSales"><p>Você ainda não tem indicados.</p></div>
 <h2>Seu link de indicação</h2>
 <p class="note"><span id="offLink"></span><br><button class="btn gold" style="margin-top:8px" onclick="copyLink()">Copiar meu link</button> <button class="btn" style="margin-top:8px" onclick="shareWhats()">Divulgar no WhatsApp</button></p>
 <h2>Sua rede</h2>
@@ -197,6 +213,23 @@ footer{background:#faf6ec;padding:30px 16px;margin-top:30px}
 <label>Foto do documento<input type="file" accept="image/*" id="docFront"></label>
 <label>Foto do rosto<input type="file" accept="image/*" id="docFace"></label>
 <button class="btn">Enviar documentos</button><p id="docOk"></p></form>
+</div>
+</main></div>
+
+<!-- ÁREA DO DONO -->
+<div id="view-dono" class="view"><main>
+<h1>Área do Dono — Aprovação de consultores</h1>
+<p class="sub">Só o dono da Vivarth aprova cadastros de consultores. O ID Vivarth só é emitido quando os documentos são aprovados e o pagamento do kit é confirmado.</p>
+<div id="ownerLogin">
+<form onsubmit="return ownerLogin(event)">
+<input required type="password" placeholder="Código do dono" id="ownerCode">
+<button class="btn">Entrar na Área do Dono</button><p id="ownerOk"></p></form>
+<p class="note">O código do dono está em <b>OWNER_CODE</b> no arquivo <b>index.html</b>. Troque-o antes de divulgar o site — a proteção é só no navegador (demonstração).</p>
+</div>
+<div id="ownerDash" style="display:none">
+<p><button class="hbtn" onclick="ownerLogout()">Sair da Área do Dono</button> <button class="hbtn" onclick="renderOwner()">Atualizar lista</button></p>
+<p class="note">Cadastros em análise aparecem primeiro. Aprove ou rejeite cada cadastro depois de conferir a foto do documento e a foto do rosto. Se o pagamento do kit já estiver confirmado, o ID Vivarth é emitido automaticamente na hora da aprovação e o Escritório Virtual é liberado.</p>
+<div id="ownerList"><p>Nenhum cadastro ainda.</p></div>
 </div>
 </main></div>
 
@@ -238,7 +271,7 @@ footer{background:#faf6ec;padding:30px 16px;margin-top:30px}
 <div><b>Ajuda</b><p><a href="#/faq">Perguntas Frequentes (FAQ)</a><br><a href="#/trocas">Trocas e Devoluções</a><br><a href="#/rastrear">Rastrear Pedido</a></p></div>
 <div><b>Institucional</b><p><a href="#/privacidade">Política de Privacidade</a><br><a href="#/termos">Termos de Uso</a></p></div>
 <div><b>Contato</b><p><a href="https://wa.me/5551920012441">WhatsApp: (51) 92001-2441</a><br>Instagram, Facebook, TikTok e Kwai — links a preencher.<br><b>Pague com</b><br>Pix e cartão de crédito.<br>Sem boleto.<br>Frete grátis a partir de R$ 149,99.</p></div>
-</div><p style="text-align:center"><a class="tiny" href="#/trabalhe-conosco">Trabalhe Conosco</a> &nbsp;·&nbsp; <a class="tiny" href="#/divulgador">Seja um Divulgador</a></p>
+</div><p style="text-align:center"><a class="tiny" href="#/trabalhe-conosco">Trabalhe Conosco</a> &nbsp;·&nbsp; <a class="tiny" href="#/divulgador">Seja um Divulgador</a> &nbsp;·&nbsp; <a class="tiny" href="#/area-do-dono">Área do Dono</a></p>
 <div class="legal">Preços e ofertas válidos enquanto durarem os estoques. Frete grátis para compras a partir de R$ 149,99 para todo o Brasil. Parcelamento em até 3x sem juros no cartão de crédito. Pagamento com Pix ou cartão de crédito, sem boleto.<br>Valores de exemplo do plano de consultor não são promessa de ganho. CNPJ e endereço a preencher.</div>
 <p style="text-align:center;color:#999;font-size:12px">© Vivarth — Todos os direitos reservados.</p></footer>
 <a class="wa" href="https://wa.me/5551920012441" aria-label="WhatsApp">💬</a>
@@ -257,6 +290,12 @@ footer{background:#faf6ec;padding:30px 16px;margin-top:30px}
 // Configuração do servidor (opcional).
 const SUPABASE_URL = "";
 const SUPABASE_ANON_KEY = "";
+// Código da Área do Dono (demonstração — troque antes de usar de verdade).
+// Esta proteção é só no navegador: qualquer pessoa que leia este arquivo vê o código.
+// Em produção, a aprovação precisa ser feita num painel com login de verdade
+// (por exemplo, Supabase Auth com papel de administrador), nunca com um código no site.
+const OWNER_CODE = "VIVARTH-DONO";
+let currentCpf = null;
 let sb = null;
 if (window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY) { try { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); } catch(e){} }
 function ls(k, d){ try { return JSON.parse(localStorage.getItem(k)||JSON.stringify(d)); } catch(e){ return d; } }
@@ -346,22 +385,126 @@ function applyCoupon(){var v=(document.getElementById('ckCoupon').value||'').tri
 function copyCoupon(){var c='VIVARTH10';if(navigator.clipboard)navigator.clipboard.writeText(c);alert('Cupom copiado: '+c);}
 function toggleCart(open){document.getElementById('drawer').classList.toggle('on',open);if(open){document.getElementById('cartItems').innerHTML=cart.length?cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);return '<p>'+p.name+' — '+i.qty+'x '+br(p.price)+'</p>'}).join(''):'<p>Sacola vazia.</p>';const t=cart.reduce((a,i)=>a+i.qty*(PRODUCTS.find(x=>x.id===i.id).price||0),0);const disc=couponOn?Math.round(t*0.10*100)/100:0;const tt=t-disc;document.getElementById('cartTotal').innerHTML=(disc?'<p>Desconto VIVARTH10: -'+br(disc)+'</p>':'')+'<b>Total: '+br(tt)+'</b>';document.getElementById('shipBar').style.width=Math.min(100,tt/149.99*100)+'%';document.getElementById('shipInfo').innerHTML=tt>=149.99?'<p class="note">Você ganhou <b>frete grátis</b>!</p>':'<p style="font-size:13px">Faltam '+br(149.99-tt)+' para o frete grátis.</p>';}}
 async function checkout(){const nome=document.getElementById('ckNome').value;if(!nome||!cart.length){document.getElementById('ckOk').textContent='Informe seu nome e adicione produtos à sacola.';return;}const t=cart.reduce((a,i)=>a+i.qty*(PRODUCTS.find(x=>x.id===i.id).price||0),0);const disc=couponOn?Math.round(t*0.10*100)/100:0;const total=t-disc;const items=cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);return {id:i.id,qty:i.qty,price:p.price,pv:p.pv||0};});await saveRecord('orders',{customer_name:nome,address:document.getElementById('ckEnd').value,payment:document.getElementById('ckPay').value,total:total,items:items,consultant_code:session?session.code:null,coupon:couponOn?'VIVARTH10':null,discount:disc,status:'aguardando pagamento'});document.getElementById('ckOk').textContent='Pedido registrado! Você receberá a confirmação e o código de rastreio após a confirmação do pagamento: '+document.getElementById('ckPay').value+'.';cart=[];lsSet('vivarth_cart',[]);couponOn=false;render();if(session)renderOffice();}
-async function registerConsultant(e){e.preventDefault();const d={};new FormData(e.target).forEach((v,k)=>d[k]=v);
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function statusLabel(c){
+  if(!c) return '';
+  if(c.code && !c.status) return 'Ativo — ID emitido';
+  if(c.status==='rejeitado') return 'Não aprovado';
+  if(c.code) return 'Ativo — ID emitido';
+  if(c.status==='aprovado' && c.payment_status==='confirmado') return 'Pagamento confirmado — aguardando emissão do ID';
+  if(c.status==='aprovado' && c.payment_status==='aguardando pagamento') return 'Aprovado — aguardando pagamento do kit';
+  if(c.status==='aprovado') return 'Aprovado — escolha o kit';
+  if(c.payment_status==='confirmado') return 'Pagamento confirmado — aguardando aprovação dos documentos';
+  if(c.payment_status==='aguardando pagamento') return 'Em análise — aguardando pagamento do kit';
+  return 'Em análise / Aguardando aprovação';
+}
+function progressHtml(c){
+  function st(done, label){ return '<p>'+(done?'✅ ':'⏳ ')+label+'</p>'; }
+  let h='<div class="note" style="margin-top:8px"><b>Seu progresso:</b>';
+  h+=st(true,'1. Cadastro recebido');
+  h+=st(!!c.kit,'2. Kit escolhido'+(c.kit?' — '+esc(c.kit):' — falta escolher o kit'));
+  h+=st(c.payment_status==='confirmado','3. Pagamento do kit confirmado'+(c.payment_status==='confirmado'?' ('+esc(c.payment_method||'')+', simulado)':' — falta pagar o kit'));
+  h+=st(c.status==='aprovado','4. Documentos aprovados pelo dono'+(c.status==='pendente'?' — em análise':c.status==='rejeitado'?' — não aprovado':''));
+  h+=st(!!c.code,'5. ID Vivarth emitido e Escritório Virtual liberado'+(c.code?' — seu ID é '+esc(c.code):''));
+  return h+'</div>';
+}
+function nextCode(){ const cons=ls('vivarth_consultants',[]); let max=1000; cons.forEach(function(c){ const n=parseInt(String(c.code||'').replace('VIV',''),10); if(n>max) max=n; }); return 'VIV'+(max+1); }
+function updateConsultant(cpf, patch){
+  const cons=ls('vivarth_consultants',[]);
+  const rec=cons.find(function(x){ return x.cpf===cpf; });
+  if(!rec) return null;
+  Object.assign(rec, patch); lsSet('vivarth_consultants', cons);
+  if(sb){ try { sb.from('consultants').update(patch).eq('cpf', cpf); } catch(e){} }
+  return rec;
+}
+// Emite o ID automaticamente quando os documentos estão aprovados E o pagamento confirmado.
+function maybeIssueId(cpf){
+  const cons=ls('vivarth_consultants',[]);
+  const rec=cons.find(function(x){ return x.cpf===cpf; });
+  if(!rec||rec.code) return rec?rec.code:null;
+  if(rec.status==='aprovado' && rec.payment_status==='confirmado'){
+    rec.code=nextCode(); rec.id_issued_at=new Date().toISOString();
+    lsSet('vivarth_consultants',cons);
+    if(sb){ try{ sb.from('consultants').update({code:rec.code,id_issued_at:rec.id_issued_at}).eq('cpf',cpf); }catch(e){} }
+    return rec.code;
+  }
+  return null;
+}
+function readFileDataURL(file){ return new Promise(function(res){ if(!file){ res(null); return; } if(file.size>300000){ res(null); return; } const r=new FileReader(); r.onload=function(){ res(r.result); }; r.onerror=function(){ res(null); }; r.readAsDataURL(file); }); }
+async function registerConsultant(e){e.preventDefault();const d={};new FormData(e.target).forEach(function(v,k){ d[k]=v; });
+ const docFile=document.getElementById('regDoc').files[0];
+ const faceFile=document.getElementById('regFace').files[0];
+ if(!docFile||!faceFile){ document.getElementById('leadOk').textContent='Envie a foto do documento e a foto do rosto para concluir o cadastro.'; return false; }
  const cons=ls('vivarth_consultants',[]);
- const dup=cons.find(c=>c.cpf===d.cpf);
- if(dup){ document.getElementById('leadOk').textContent='Este CPF já está cadastrado. Seu código Vivarth é '+dup.code+'. Entre no Escritório Virtual com ele.'; return false; }
- const code='VIV'+(1001+cons.length);
- const rec={code:code,cpf:d.cpf,nome:d.nome,nascimento:d.nascimento,celular:d.celular,email:d.email,pass_hash:hashPass(d.senha),sponsor_code:(d.indicador||'').toUpperCase().trim()||null,docs_status:'pendente'};
+ const dup=cons.find(function(c){ return c.cpf===d.cpf; });
+ if(dup){ currentCpf=dup.cpf; document.getElementById('leadOk').textContent='Este CPF já está cadastrado. Status: '+statusLabel(dup)+'. Acompanhe com o CPF abaixo.'; showStatus(dup); return false; }
+ const docPhoto=await readFileDataURL(docFile);
+ const facePhoto=await readFileDataURL(faceFile);
+ const rec={code:null,cpf:d.cpf,nome:d.nome,endereco:d.endereco||'',nascimento:d.nascimento,celular:d.celular,email:d.email,pass_hash:hashPass(d.senha),sponsor_code:(d.indicador||'').toUpperCase().trim()||null,kit:null,status:'pendente',docs_status:'em análise',payment_status:'aguardando kit',payment_method:null,doc_name:docFile.name,face_name:faceFile.name,doc_photo:docPhoto,face_photo:facePhoto,rejection_reason:null,approved_at:null,payment_confirmed_at:null,id_issued_at:null};
  cons.push(rec); lsSet('vivarth_consultants',cons);
- await saveRecord('consultants',{code:code,cpf:d.cpf,nome:d.nome,nascimento:d.nascimento,celular:d.celular,email:d.email,indicador:rec.sponsor_code});
- session={code:code,nome:d.nome}; lsSet('vivarth_session',session);
- document.getElementById('leadOk').textContent='Cadastro concluído! Seu código Vivarth (ID) é '+code+'.';
+ await saveRecord('consultants',{code:null,cpf:d.cpf,nome:d.nome,endereco:rec.endereco,nascimento:d.nascimento,celular:d.celular,email:d.email,indicador:rec.sponsor_code,kit:null,status:'pendente',docs_status:'em análise',payment_status:'aguardando kit'});
+ currentCpf=d.cpf;
+ document.getElementById('leadOk').textContent='Cadastro recebido! Status: Em análise / Aguardando aprovação. Agora escolha seu kit no passo 2 abaixo.';
  const box=document.getElementById('newIdBox'); box.style.display='block';
- box.innerHTML='<b>Seu código Vivarth: '+code+'</b><br>Seu link de indicação: '+referralLink(code)+'<br><button class="btn gold" style="margin-top:8px" onclick="go(\'#/escritorio\')">Abrir meu Escritório Virtual</button>';
+ box.innerHTML='Cadastro de <b>'+esc(d.nome)+'</b> recebido. <b>Você ainda não tem ID Vivarth.</b><br>Status: <b>Em análise / Aguardando aprovação</b>'+progressHtml(rec);
+ const ks=document.getElementById('kitStep'); if(ks){ ks.style.display='block'; ks.scrollIntoView({behavior:'smooth'}); }
  e.target.reset(); return false;}
+function chooseKit(kit){
+  if(!currentCpf){ document.getElementById('kitOk').textContent='Faça o cadastro primeiro.'; return; }
+  const c=updateConsultant(currentCpf,{kit:kit,payment_status:'aguardando pagamento'});
+  if(!c) return;
+  const ks=document.getElementById('kitStep'); if(ks) ks.style.display='none';
+  const ps=document.getElementById('payStep'); if(ps){ ps.style.display='block'; document.getElementById('payKitName').textContent=kit; }
+  const ko=document.getElementById('kitOk'); if(ko) ko.textContent='Kit '+kit+' escolhido. Agora pague o kit abaixo.';
+  showStatus(c);
+  if(ps) ps.scrollIntoView({behavior:'smooth'});
+}
+function payKitCurrent(method){
+  if(!currentCpf) return;
+  const c=updateConsultant(currentCpf,{payment_status:'confirmado',payment_method:method,payment_confirmed_at:new Date().toISOString()});
+  if(!c) return;
+  const issued=maybeIssueId(currentCpf);
+  const ps=document.getElementById('payStep'); if(ps) ps.style.display='none';
+  const po=document.getElementById('payOk'); if(po) po.textContent=issued?('Pagamento confirmado (simulado). Seu ID Vivarth é '+issued+'!'):('Pagamento confirmado (simulado). Falta só a aprovação dos documentos pelo dono — seu ID será emitido automaticamente quando ele aprovar.');
+  showStatus(ls('vivarth_consultants',[]).find(function(x){ return x.cpf===currentCpf; }));
+}
+function showStatus(c){
+  const box=document.getElementById('statusBox'); if(!box) return;
+  let h='<p><b>'+esc(c.nome)+'</b> — CPF '+esc(c.cpf)+'<br>Kit: <b>'+esc(c.kit||'—')+'</b><br>Status do cadastro: <b>'+statusLabel(c)+'</b></p>';
+  h+=progressHtml(c);
+  if(c.status==='rejeitado'){ h+='<p>Seu cadastro <b>não foi aprovado</b>'+(c.rejection_reason?': '+esc(c.rejection_reason):'.')+' Confira os dados e documentos e faça um novo cadastro, se quiser.</p>'; }
+  else if(!c.kit){ h+='<p><b>Passo 2 — escolha seu kit:</b></p><p><button class="btn gold" onclick="chooseKit(\'Básico\')">Kit Básico (150 PV)</button> <button class="btn gold" onclick="chooseKit(\'Intermediário\')">Kit Intermediário (300 PV)</button> <button class="btn gold" onclick="chooseKit(\'Premium\')">Kit Premium (600 PV)</button></p>'; }
+  else if(c.payment_status!=='confirmado'){ h+='<p><b>Passo 3 — pague o kit ('+esc(c.kit)+'):</b> Pix ou cartão, sem boleto.</p><p><button class="btn gold" onclick="payKitCurrent(\'Pix\')">Pagar com Pix (simulado)</button> <button class="btn" onclick="payKitCurrent(\'Cartão de crédito\')">Pagar com cartão (simulado)</button></p><p style="font-size:12px;color:#666">Pagamento simulado por enquanto: nenhum valor é cobrado e nenhum gateway está ligado.</p>'; }
+  else if(!c.code){ h+='<p><b>Pagamento confirmado (simulado).</b> Falta só a aprovação dos documentos pelo dono da Vivarth. Quando ele aprovar, seu ID Vivarth é emitido automaticamente aqui mesmo.</p>'; }
+  if(c.code){ h+='<div class="note" style="border:1px dashed #c9a227;padding:10px;margin-top:8px"><b>E-mail de confirmação (simulado):</b><br>Olá '+esc(c.nome)+', seu cadastro foi aprovado e o pagamento do kit foi confirmado. Seu código Vivarth (ID) é <b>'+esc(c.code)+'</b>. Acesse o Escritório Virtual com este ID e a senha criada no cadastro.<br><span style="font-size:12px;color:#666">Nenhum e-mail real foi enviado. O envio real de e-mail com ID e dados de login só acontece quando Supabase + gateway + e-mail forem ligados.</span></div><p>Seu link de indicação: '+esc(referralLink(c.code))+'</p><p><button class="btn gold" onclick="go(\'#/escritorio\')">Abrir meu Escritório Virtual</button></p>'; }
+  box.innerHTML=h;
+}
+function checkStatus(e){ e.preventDefault(); const cpf=document.getElementById('statusCpf').value.trim(); const c=ls('vivarth_consultants',[]).find(function(x){ return x.cpf===cpf; }); const box=document.getElementById('statusBox'); if(!c){ box.innerHTML='<p>Nenhum cadastro encontrado com este CPF neste navegador. Confira o CPF ou faça o cadastro acima.</p>'; return false; } currentCpf=c.cpf; showStatus(c); return false; }
+let ownerAuthed=false; try { ownerAuthed=sessionStorage.getItem('vivarth_owner')==='1'; } catch(e){}
+function ownerLogin(e){ e.preventDefault(); if(document.getElementById('ownerCode').value===OWNER_CODE){ ownerAuthed=true; try{ sessionStorage.setItem('vivarth_owner','1'); }catch(err){} renderOwner(); } else { document.getElementById('ownerOk').textContent='Código do dono incorreto.'; } return false; }
+function ownerLogout(){ ownerAuthed=false; try{ sessionStorage.removeItem('vivarth_owner'); }catch(err){} renderOwner(); }
+function renderOwner(){ const login=document.getElementById('ownerLogin'), dash=document.getElementById('ownerDash'); if(!login||!dash) return; login.style.display=ownerAuthed?'none':'block'; dash.style.display=ownerAuthed?'block':'none'; if(!ownerAuthed) return;
+  const cons=ls('vivarth_consultants',[]);
+  const order={pendente:0,aprovado:1,rejeitado:2};
+  cons.sort(function(a,b){ return (order[a.status]||9)-(order[b.status]||9); });
+  const list=document.getElementById('ownerList');
+  if(!cons.length){ list.innerHTML='<p>Nenhum cadastro ainda.</p>'; return; }
+  list.innerHTML=cons.map(function(c){
+    let h='<div style="border:1px solid #e8e2d4;border-radius:10px;padding:12px;margin:10px 0">';
+    h+='<p><b>'+esc(c.nome)+'</b> — CPF '+esc(c.cpf)+'<br>Endereço: '+esc(c.endereco||'—')+'<br>E-mail: '+esc(c.email)+' — Celular/WhatsApp: '+esc(c.celular)+'<br>Nascimento: '+esc(c.nascimento||'—')+' — Indicador (padrinho): '+(esc(c.sponsor_code)||'—')+' — Kit: <b>'+esc(c.kit||'—')+'</b><br>Status: <b>'+statusLabel(c)+'</b> — Documentos: <b>'+esc(c.docs_status||'pendente')+'</b> — Pagamento: <b>'+esc(c.payment_status||'—')+'</b>'+(c.payment_method?' ('+esc(c.payment_method)+', simulado)':'')+(c.code?' — ID: <b>'+esc(c.code)+'</b>':'')+(c.rejection_reason?'<br>Motivo da rejeição: '+esc(c.rejection_reason):'')+'</p>';
+    h+='<p style="font-size:13px">Documento: '+(c.doc_photo?'<br><img src="'+c.doc_photo+'" alt="Foto do documento" style="max-width:220px;border:1px solid #ddd">':esc(c.doc_name||'não enviado'))+'<br>Rosto: '+(c.face_photo?'<br><img src="'+c.face_photo+'" alt="Foto do rosto" style="max-width:220px;border:1px solid #ddd">':esc(c.face_name||'não enviado'))+'</p>';
+    h+='<p style="font-size:12px;color:#666">As fotos acima só aparecem neste navegador (demonstração). Na versão com Supabase, as fotos ficam no Supabase Storage e o dono as vê aqui pelo link salvo no banco.</p>';
+    if(c.status==='pendente'){ h+='<button class="btn gold" onclick="approveConsultant(\''+esc(c.cpf)+'\')">Aprovar cadastro</button> <button class="btn" onclick="rejectConsultant(\''+esc(c.cpf)+'\')">Rejeitar cadastro</button><p style="font-size:12px;color:#666">Se o pagamento do kit já estiver confirmado, o ID Vivarth é emitido automaticamente na hora da aprovação.</p>'; }
+    if(c.status==='aprovado' && c.code){ h+='<p>ID emitido: <b>'+esc(c.code)+'</b> — link: '+esc(referralLink(c.code))+'</p>'; }
+    return h+'</div>';
+  }).join('');
+}
+function approveConsultant(cpf){ const c=updateConsultant(cpf,{status:'aprovado',docs_status:'aprovado',approved_at:new Date().toISOString()}); if(!c) return; const issued=maybeIssueId(cpf); renderOwner(); if(issued){ alert('Cadastro aprovado e ID emitido automaticamente: '+issued); } }
+function rejectConsultant(cpf){ const reason=prompt('Motivo da rejeição (opcional — a pessoa vê este motivo ao consultar o status):',''); if(reason===null) return; updateConsultant(cpf,{status:'rejeitado',docs_status:'rejeitado',rejection_reason:(reason||'').trim()||null}); renderOwner(); }
 function officeLogin(e){e.preventDefault();const id=document.getElementById('loginId').value.trim().toUpperCase();const pass=document.getElementById('loginPass').value;
  const c=ls('vivarth_consultants',[]).find(x=>x.code===id);
  if(!c||c.pass_hash!==hashPass(pass)){ document.getElementById('loginOk').textContent='Código ou senha incorretos. Confira e tente de novo.'; return false; }
+ if(!c.code||(c.payment_status&&c.payment_status!=='confirmado')){ document.getElementById('loginOk').textContent='Seu Escritório Virtual ainda não está liberado: '+statusLabel(c)+'. Acompanhe seu cadastro em Seja um Consultor, com o seu CPF.'; return false; }
  session={code:c.code,nome:c.nome}; lsSet('vivarth_session',session); renderOffice(); return false;}
 function officeLogout(){ session=null; lsSet('vivarth_session',null); document.getElementById('officeDash').style.display='none'; document.getElementById('officeLogin').style.display='block'; }
 function downline(code, maxLevel){ const cons=ls('vivarth_consultants',[]); const levels=[[],[],[]]; let frontier=[code];
@@ -396,10 +539,22 @@ function renderOffice(){ const me=session?ls('vivarth_consultants',[]).find(x=>x
  document.getElementById('offResale').textContent=br(resale); document.getElementById('offIndic').textContent=br(indic);
  document.getElementById('offU1').textContent=br(u1); document.getElementById('offU2').textContent=br(u2); document.getElementById('offU3').textContent=br(u3);
  document.getElementById('offLink').textContent=referralLink(me.code);
- document.getElementById('offDocs').innerHTML='Status: <b>'+(me.docs_status||'pendente')+'</b> — '+(me.docs_status==='em análise'?'documentos enviados, aguardando validação.':'envie a foto do documento e a foto do rosto para concluir a verificação.');
+ document.getElementById('offDocs').innerHTML='Documentos: <b>'+(me.docs_status||'pendente')+'</b> — '+(me.docs_status==='aprovado'?'documentos aprovados pelo dono.':me.docs_status==='rejeitado'?'documentos não aprovados. Confira o motivo no status do cadastro.':me.docs_status==='em análise'?'documentos enviados, aguardando aprovação do dono.':'envie a foto do documento e a foto do rosto para concluir a verificação.');
  const net=levels.flat();
- document.getElementById('offNetwork').innerHTML=net.length?('<table><tr><th>Nível</th><th>Consultor</th><th>Código</th><th>Pedidos</th><th>PV</th></tr>'+levels.map((lv,i)=>lv.map(c=>{const co=orders.filter(o=>o.consultant_code===c.code);return '<tr><td>'+(i+1)+'</td><td>'+c.nome+'</td><td>'+c.code+'</td><td>'+co.length+'</td><td>'+pvOf(co)+' PV</td></tr>'}).join('')).join('')+'</table>'):'<p>Você ainda não tem indicados. Divulgue seu link de indicação.</p>';
+ document.getElementById('offNetwork').innerHTML=net.length?('<table><tr><th>Nível</th><th>Consultor</th><th>Código</th><th>Pedidos</th><th>Vendas</th><th>PV</th></tr>'+levels.map((lv,i)=>lv.map(c=>{const co=orders.filter(o=>o.consultant_code===c.code);return '<tr><td>'+(i+1)+'</td><td>'+esc(c.nome)+'</td><td>'+esc(c.code)+'</td><td>'+co.length+'</td><td>'+br(totOf(co))+'</td><td>'+pvOf(co)+' PV</td></tr>'}).join('')).join('')+'</table>'):'<p>Você ainda não tem indicados. Divulgue seu link de indicação.</p>';
  document.getElementById('offOrders').innerHTML=myOrders.length?('<table><tr><th>Data</th><th>Total</th><th>Pagamento</th><th>PV</th></tr>'+myOrders.map(o=>'<tr><td>'+(o.created_at||'').slice(0,10)+'</td><td>'+br(o.total)+'</td><td>'+o.payment+'</td><td>'+pvOf([o])+' PV</td></tr>').join('')+'</table>'):'<p>Nenhum pedido registrado ainda. Compre na loja logado com seu código para somar pontos.</p>';
+ const groupOrders=orders.filter(function(o){ return levels.flat().some(function(c){ return c.code===o.consultant_code; }); });
+ document.getElementById('offMySales').textContent=br(totOf(myOrders));
+ document.getElementById('offMySalesPV').textContent=pp+' PV';
+ document.getElementById('offGroupSales').textContent=br(totOf(groupOrders));
+ document.getElementById('offGroupPV').textContent=pg+' PV';
+ document.getElementById('offAllSales').textContent=br(totOf(myOrders)+totOf(groupOrders));
+ document.getElementById('offAllPV').textContent=(pp+pg)+' PV';
+ const direct=levels[0];
+ const armHtml=function(list){ return list.length?list.map(function(c){ const co=orders.filter(function(o){ return o.consultant_code===c.code; }); return '<p><b>'+esc(c.nome)+'</b> ('+esc(c.code)+')<br>'+co.length+' pedido(s) — '+br(totOf(co))+' — '+pvOf(co)+' PV</p>'; }).join(''):'<p>Ninguém neste braço ainda.</p>'; };
+ document.getElementById('offArmL').innerHTML=armHtml(direct.filter(function(c,i){ return i%2===0; }));
+ document.getElementById('offArmR').innerHTML=armHtml(direct.filter(function(c,i){ return i%2===1; }));
+ document.getElementById('offRefSales').innerHTML=direct.length?('<table><tr><th>Indicado</th><th>Código</th><th>Braço</th><th>Pedidos</th><th>Vendas</th><th>PV</th></tr>'+direct.map(function(c,i){ const co=orders.filter(function(o){ return o.consultant_code===c.code; }); return '<tr><td>'+esc(c.nome)+'</td><td>'+esc(c.code)+'</td><td>'+(i%2===0?'Esquerdo':'Direito')+'</td><td>'+co.length+'</td><td>'+br(totOf(co))+'</td><td>'+pvOf(co)+' PV</td></tr>'; }).join('')+'</table>'):'<p>Você ainda não tem indicados. Divulgue seu link de indicação.</p>';
 }
 function copyLink(){ const t=document.getElementById('offLink').textContent; if(navigator.clipboard) navigator.clipboard.writeText(t); alert('Link copiado: '+t); }
 function shareWhats(){ const t=document.getElementById('offLink').textContent; window.open('https://wa.me/?text='+encodeURIComponent('Conheça a Vivarth e ganhe 50% revendendo: '+t),'_blank'); }
@@ -412,10 +567,10 @@ function sim(){const q=+document.getElementById('simQ').value||0,d=+document.get
 function slide(n){document.querySelectorAll('.slide').forEach((s,i)=>s.classList.toggle('on',i===n));document.querySelectorAll('.dots button').forEach((b,i)=>b.classList.toggle('on',i===n));}
 function go(h){location.hash=h;}
 function setQ(v){var q=document.getElementById('q');if(q)q.value=v;render();window.scrollTo(0,0);}
-function route(){const h=location.hash||'#/';const view=h.startsWith('#/consultor')?'consultor':h.startsWith('#/escritorio')?'escritorio':h.startsWith('#/divulgador')?'divulgador':h.startsWith('#/trabalhe')?'trabalho':h.startsWith('#/faq')?'faq':h.startsWith('#/privacidade')?'privacidade':h.startsWith('#/termos')?'termos':h.startsWith('#/trocas')?'trocas':h.startsWith('#/rastrear')?'rastrear':'loja';document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));document.getElementById('view-'+view).classList.add('on');
+function route(){const h=location.hash||'#/';const view=h.startsWith('#/consultor')?'consultor':h.startsWith('#/area-do-dono')?'dono':h.startsWith('#/escritorio')?'escritorio':h.startsWith('#/divulgador')?'divulgador':h.startsWith('#/trabalhe')?'trabalho':h.startsWith('#/faq')?'faq':h.startsWith('#/privacidade')?'privacidade':h.startsWith('#/termos')?'termos':h.startsWith('#/trocas')?'trocas':h.startsWith('#/rastrear')?'rastrear':'loja';document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));document.getElementById('view-'+view).classList.add('on');
  const ind=parseIndicador();
  if(ind){ const banner=document.getElementById('sponsorBanner'); banner.style.display='block'; document.getElementById('sponsorText').innerHTML='Você foi indicado por <b>'+ind+'</b>. Cadastre-se como consultor e ele será seu padrinho — você começa na rede dele.'; const li=document.getElementById('leadIndicador'); if(li&&!li.value) li.value=ind; }
- render(); if(view==='escritorio') renderOffice(); if(view==='consultor') sim(); window.scrollTo(0,0);}
+ render(); if(view==='escritorio') renderOffice(); if(view==='dono') renderOwner(); if(view==='consultor') sim(); window.scrollTo(0,0);}
 window.addEventListener('hashchange',route);route();setInterval(()=>{const cur=[...document.querySelectorAll('.slide')].findIndex(s=>s.classList.contains('on'));slide((cur+1)%4)},6000);
 </script>
 </body>
