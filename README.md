@@ -10,14 +10,17 @@ Vivarth, com as fotos reais dos produtos.
 
 ## O que tem neste site
 
-- Página inicial 100% loja: faixa bege com SEJA UM CONSULTOR, cabeçalho branco
-  com a logo Vivarth e busca "O que você procura hoje?", navegação dourada,
-  carrossel com fotos reais, faixa de benefícios (frete grátis a partir de
-  R$ 149,99), prateleiras Para Você, Nossas Linhas, Vivarth Gold da Vez,
-  Descontos Especiais e Últimos Vistos (só aparece quando há produtos
-  vistos nesta visita). Cada produto aparece uma só vez nas prateleiras
-  da página inicial — Para Você, Gold da Vez e Descontos usam produtos
-  diferentes.
+- Página inicial 100% loja, nesta ordem: faixa de frete grátis com SEJA UM
+  CONSULTOR, cabeçalho branco com a logo Vivarth e busca "O que você procura
+  hoje?", navegação dourada por departamento, carrossel com fotos reais,
+  Para Você (título centralizado) com a faixa de benefícios junto, Nossas
+  Linhas com foto e "Conhecer a linha", Vivarth Gold da Vez!, Descontos
+  Especiais, banner LANÇAMENTOS seguido da prateleira de lançamentos, cupom
+  VIVARTH10 e Últimos Vistos (só aparece quando há produtos vistos nesta
+  visita). Cada produto aparece uma só vez nas prateleiras da página
+  inicial. A grade completa de Produtos só aparece quando o visitante abre
+  um departamento no menu ou faz uma busca — no resto do tempo, a página
+  inicial mostra só as prateleiras.
 - Loja completa: abas por categoria (Perfumes, Body Splash, Cuidados com a
   Pele, Saúde, Cuidados com o Cabelo, Perfumes Premium, Kits e Presentes,
   Linhas e Outlet), busca, cards com selo -50%, preço antigo
@@ -25,14 +28,15 @@ Vivarth, com as fotos reais dos produtos.
   produto com fotos e miniaturas, sacola com barra de frete grátis
   ("Faltam R$ X para frete grátis") e finalização com Pix ou cartão.
   Preço de consultor e PV só aparecem dentro do Escritório Virtual, para
-  consultores logados. Produtos sem preço ou sem foto aparecem como
+  consultores logados. Cupom VIVARTH10 dá 10% OFF na primeira compra e é
+  aplicado na sacola antes de finalizar o pedido. Produtos sem preço ou sem foto aparecem como
   "Em breve", sem botão COMPRAR, até o dono preencher preço e foto.
 - Fotos reais dos produtos: Body Splash N-00, Thermo Pro+ (2 fotos), Creatine
-  Gummies (2 fotos) e Bumby (5 fotos). As fotos estão embutidas no
-  `index.html` como data URI (base64), porque a API de arquivos do GitHub
-  usada aqui só aceita conteúdo em texto — o arquivo fica maior, mas as
-  fotos são as reais e abrem em qualquer navegador. Os perfumes Vivarth Gold
-  ainda não têm foto real enviada; usam um marcador uniforme "VIVARTH —
+  Gummies (2 fotos) e Bumby (5 fotos), embutidas no `index.html` como data URI
+  (base64) — o arquivo fica maior, mas as fotos são as reais e abrem em
+  qualquer navegador. Vivarth Gold Nº 00, Nº 01 e Nº 02 usam as fotos reais
+  `01.jpeg`, `02.jpeg` e `03.jpeg` do repositório. Os perfumes Vivarth Gold
+  Nº 03–05 ainda não têm foto real enviada; usam um marcador uniforme "VIVARTH —
   FOTO EM BREVE" até a foto chegar. O mesmo vale para os perfumes Premium
   e os kits.
 - Preços reais: Body Splash R$ 59,99 / R$ 29,99 consultor, 30 PV;
@@ -57,17 +61,20 @@ Vivarth, com as fotos reais dos produtos.
   indicação 10%, unilevel 5%/3%/2%), link de indicação, rede em 3 níveis,
   pedidos, dados de recebimento (banco/Pix no nome e CPF da pessoa) e
   verificação de documentos (foto do documento e do rosto).
-- Seja um Divulgador: nome, telefone, endereço, Facebook, Instagram, TikTok
-  e Kwai.
+- Seja um Divulgador: só um link pequeno e discreto no rodapé (como Trabalhe
+  Conosco), sem banner, seção grande nem aba no topo. O formulário (nome,
+  telefone, endereço, Facebook, Instagram, TikTok e Kwai) continua em
+  `#/divulgador` e os cadastros vão para a tabela `promoters` (navegador e
+  Supabase), de onde o dono seleciona os divulgadores.
 - Trabalhe Conosco: só um link pequeno e discreto no rodapé, com formulário
   de nome completo, data de nascimento, telefone, e-mail e currículo.
 - Feito no Brasil, com fragrâncias importadas, em sua maioria de Dubai
   (perfumes árabes).
-- Guia de Fragrâncias Vivarth Gold (Nº 00–05, por família, ocasião e
-  intensidade — campos a preencher pelo dono) e rodapé completo com FAQ,
-  Política de Privacidade, Termos de Uso, Trocas e Devoluções, Rastrear
-  Pedido, WhatsApp e redes sociais. CNPJ e endereço estão como
-  "a preencher" no rodapé — o dono precisa informar.
+- Rodapé bege completo com logo, FAQ, Política de Privacidade, Termos de Uso,
+  Trocas e Devoluções, Rastrear Pedido, WhatsApp e redes sociais, e faixa
+  legal com as condições das ofertas (preços, frete grátis, parcelamento,
+  Pix/cartão). CNPJ e endereço estão como "a preencher" no rodapé — o dono
+  precisa informar.
 
 ## O que é demonstração e o que NÃO é real aqui
 
@@ -123,11 +130,13 @@ antes de liberar pagamentos e comissões.
 Edite `index.html` neste repositório e faça o push para a branch principal.
 O GitHub Pages publica a nova versão em poucos minutos. Preços, produtos e
 textos estão no array `PRODUCTS` no final do arquivo. Para trocar uma foto,
-substitua o data URI correspondente no array `PRODUCTS` (ou no hero).
+substitua o data URI correspondente no array `PRODUCTS` (ou no hero); os Vivarth Gold Nº 00–02
+usam os arquivos `01.jpeg`, `02.jpeg` e `03.jpeg` do repositório.
 
 ## Arquivos
 
 - `index.html` — site completo (loja, consultor, Escritório Virtual,
   divulgador, trabalhe conosco, sacola).
+- `01.jpeg`, `02.jpeg`, `03.jpeg` — fotos reais dos perfumes Vivarth Gold Nº 00, Nº 01 e Nº 02.
 - `supabase.sql` — tabelas do banco de dados gratuito.
 - `README.md` — este documento.
