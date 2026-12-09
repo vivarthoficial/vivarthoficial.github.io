@@ -6,7 +6,7 @@
 <title>Vivarth — Beleza que transforma. Oportunidade que realiza.</title>
 <meta name="description" content="Vivarth: perfumes Vivarth Gold, Body Splash, cuidados com a pele e saúde. Feito no Brasil, com fragrâncias importadas, em sua maioria de Dubai. Compre sem cadastro ou seja um consultor.">
 <link rel="canonical" href="https://vivarthoficial.github.io/">
-<link rel="icon" type="image/jpeg" href="img/logo-vivarth.jpg">
+<link rel="icon" type="image/png" href="img/favicon.png">
 <meta name="theme-color" content="#111111">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vivarth">
@@ -29,7 +29,7 @@ a{color:inherit;text-decoration:none}button{cursor:pointer;font-family:inherit}
 .topbar{background:var(--beige);font-size:13px;padding:8px 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .topbar b{color:#8a6d00}.topbar a{font-weight:700}
 header{position:sticky;top:0;z-index:25;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.06);padding:14px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;max-width:1200px;margin:0 auto}
-.brand{display:inline-flex;align-items:center;gap:10px}.brand .vmark{font-family:Georgia,'Times New Roman',serif;font-size:46px;line-height:.9;color:var(--gold);font-weight:700}.brand .vname{font-size:26px;font-weight:900;letter-spacing:5px;color:#111}.logoimg{background:#111;border-radius:10px;padding:6px 10px;display:inline-flex;align-items:center}.logoimg img{height:42px;display:block}.logoimg.big img{height:64px}.popsearch{max-width:1200px;margin:0 auto;padding:8px 16px 0;font-size:13px;color:var(--mut)}.popsearch b{color:#111}.popsearch a{color:#8a6d00;font-weight:700;margin:0 3px}
+.brand{display:inline-flex;align-items:center;gap:10px}.brand .vmark{font-family:Georgia,'Times New Roman',serif;font-size:46px;line-height:.9;color:var(--gold);font-weight:700}.brand .vname{font-size:26px;font-weight:900;letter-spacing:5px;color:#111}.logoimg{background:#111;border-radius:12px;padding:10px 16px;display:inline-flex;align-items:center}.logoimg img{display:block;height:auto}.brand .logoimg{padding:7px 14px}.brand .logoimg img{height:40px;width:auto}.logoimg.big{padding:16px 26px}.logoimg.big img{width:190px;max-width:60vw}.logoimg.foot img{width:150px}.viewlogo{margin:6px 0 14px}.viewlogo img{height:44px;width:auto}.popsearch{max-width:1200px;margin:0 auto;padding:8px 16px 0;font-size:13px;color:var(--mut)}.popsearch b{color:#111}.popsearch a{color:#8a6d00;font-weight:700;margin:0 3px}
 .search{flex:1;min-width:220px;display:flex}.search input{flex:1;padding:12px;border:2px solid var(--beige);border-radius:20px 0 0 20px;outline:none}.search button{border:none;background:var(--gold);color:#fff;padding:0 18px;border-radius:0 20px 20px 0;font-weight:700}
 .hbtn{border:1px solid var(--line);background:#fff;padding:10px 14px;border-radius:20px;font-weight:700}
 .hbtn.cart{background:var(--black);color:#fff}
@@ -193,7 +193,7 @@ footer{background:#faf6ec;padding:30px 16px;margin-top:30px}
 <body>
 <div class="topbar"><span>Frete <b>GRÁTIS</b> nas compras a partir de <b>R$ 149,99</b> para todo o Brasil</span><span><a href="#/consultor">SEJA UM CONSULTOR</a></span></div>
 <header>
-<button class="hbtn menuBtn" onclick="document.querySelector('nav').classList.toggle('open')" aria-label="Abrir menu">☰</button><a class="brand" href="#/" aria-label="Vivarth"><span class="vmark">V</span><span class="vname">VIVARTH</span></a>
+<button class="hbtn menuBtn" onclick="document.querySelector('nav').classList.toggle('open')" aria-label="Abrir menu">☰</button><a class="brand" href="#/" aria-label="Vivarth — página inicial"><span class="logoimg"><img src="img/logo-oficial-horizontal.png" alt="Vivarth"></span></a>
 <div class="search"><input id="q" type="search" aria-label="Buscar produtos" placeholder="O que você procura hoje?" oninput="render()"><button onclick="render()" aria-label="Buscar">Buscar</button></div>
 <button class="hbtn" onclick="showFavs()" aria-label="Favoritos">♡ Favoritos (<span id="favN">0</span>)</button><button class="hbtn" onclick="go('#/escritorio')">Minha conta / Escritório Virtual</button>
 <button class="hbtn cart" onclick="toggleCart(true)">Sacola (<span id="cartN">0</span>)</button>
@@ -235,7 +235,7 @@ footer{background:#faf6ec;padding:30px 16px;margin-top:30px}
 <!-- CONSULTOR -->
 <div id="view-consultor" class="view"><main>
 <!-- Fotos de pessoas com produto e vídeos próprios entram depois (material futuro do Maicon). -->
-<div class="lp-logo"><span class="logoimg big"><img src="img/logo-vivarth.jpg" alt="Vivarth"></span></div>
+<div class="lp-logo"><a href="#/" aria-label="Vivarth — página inicial"><span class="logoimg big"><img src="img/logo-oficial.png" alt="Vivarth"></span></a></div>
 <div class="lp-hero" data-media-slot="hero-consultor">
 <img src="01.jpeg" alt="Perfume Vivarth Gold Nº 00">
 <h1>Seja consultor Vivarth</h1>
@@ -318,6 +318,7 @@ footer{background:#faf6ec;padding:30px 16px;margin-top:30px}
 
 <!-- ESCRITÓRIO VIRTUAL -->
 <div id="view-escritorio" class="view"><main>
+<div class="viewlogo"><a href="#/" aria-label="Vivarth — página inicial"><span class="logoimg"><img src="img/logo-oficial-horizontal.png" alt="Vivarth"></span></a></div>
 <h1>Escritório Virtual</h1>
 <p class="sub" id="officeSub">Entre com seu código Vivarth (ID) e sua senha.</p>
 <div id="officeLogin">
@@ -374,6 +375,7 @@ footer{background:#faf6ec;padding:30px 16px;margin-top:30px}
 
 <!-- ÁREA DO DONO -->
 <div id="view-dono" class="view"><main>
+<div class="viewlogo"><a href="#/" aria-label="Vivarth — página inicial"><span class="logoimg"><img src="img/logo-oficial-horizontal.png" alt="Vivarth"></span></a></div>
 <h1>Área do Dono</h1><p class="sub">Aprovação de documentos dos consultores.</p>
 <div id="ownerLogin">
 <form onsubmit="return ownerLogin(event)">
@@ -391,6 +393,7 @@ footer{background:#faf6ec;padding:30px 16px;margin-top:30px}
 
 <!-- NOVA SENHA (convite do dono / recuperação) -->
 <div id="view-nova-senha" class="view"><main>
+<div class="viewlogo"><a href="#/" aria-label="Vivarth — página inicial"><span class="logoimg"><img src="img/logo-oficial-horizontal.png" alt="Vivarth"></span></a></div>
 <h1>Defina sua senha</h1>
 <p class="sub">Você chegou por um convite ou link de recuperação da Vivarth. Crie sua senha para entrar na Área do Dono ou no Escritório Virtual com seu e-mail.</p>
 <form id="npForm" onsubmit="return submitNewPassword(event)">
@@ -435,7 +438,7 @@ footer{background:#faf6ec;padding:30px 16px;margin-top:30px}
 <div id="view-rastrear" class="view"><main><h1>Rastrear Pedido</h1><p>Digite o código de rastreio enviado após a confirmação do pagamento.</p><form onsubmit="document.getElementById('trcOk').textContent='Digite o código enviado após a confirmação do pagamento. Se ainda não recebeu o código, fale com a Vivarth pelo WhatsApp.';return false"><input required placeholder="Código do pedido ou de rastreio"><button class="btn">Rastrear</button><p id="trcOk"></p></form></main></div>
 
 <footer><div class="foot">
-<div><div class="logoimg" style="margin-bottom:10px"><img src="img/logo-vivarth.jpg" alt="Vivarth"></div><b>VIVARTH</b><p>Beleza que transforma. Oportunidade que realiza.</p></div>
+<div><a href="#/" aria-label="Vivarth — página inicial"><span class="logoimg foot" style="margin-bottom:10px"><img src="img/logo-oficial.png" alt="Vivarth"></span></a><p>Beleza que transforma. Oportunidade que realiza.</p></div>
 <div><b>Comprar</b><p><a href="#/?cat=Perfumes">Perfumes</a><br><a href="#/?cat=Body Splash">Body Splash</a><br><a href="#/?cat=Saúde">Saúde</a><br><a href="#/?cat=Cuidados com a Pele">Cuidados com a Pele</a><br><a href="#/?cat=Kits">Kits e Presentes</a></p></div>
 <div><b>Empreender</b><p><a href="#/consultor">Seja um Consultor</a><br><a href="#/escritorio">Escritório Virtual</a></p></div>
 <div><b>Ajuda</b><p><a href="#/faq">Perguntas Frequentes (FAQ)</a><br><a href="#/trocas">Trocas e Devoluções</a><br><a href="#/rastrear">Rastrear Pedido</a></p></div>
