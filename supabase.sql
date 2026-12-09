@@ -29,8 +29,10 @@
 --     só existem nas RPCs abaixo, com checagem no servidor.
 --   * Dono/admin é quem estiver na tabela `admins` (pelo e-mail do
 --     login Supabase Auth). Só admin aprova/rejeita cadastro.
---   * ID Vivarth (VIV1001, VIV1002, ...) sai de uma sequence no
---     servidor, só com documentos aprovados + pagamento confirmado.
+--   * ID Vivarth aleatório (VIV + 6 dígitos, único, com nova
+--     tentativa em colisão) é emitido no servidor logo após o
+--     pagamento do kit. Documentos/endereço são pendência no
+--     Escritório e só bloqueiam o saque das comissões.
 --   * Fotos de documento/rosto vão para o bucket PRIVADO
 --     `documentos`, na pasta do próprio usuário; o dono vê por
 --     signed URL temporária. O banco guarda só o caminho.
@@ -46,7 +48,7 @@
 create extension if not exists pgcrypto;
 
 -- ---------------------------------------------------------------------
--- Sequências: ID Vivarth e número do pedido
+-- Sequência: número do pedido (ID Vivarth é aleatório, ver maybe_issue_id)
 -- ---------------------------------------------------------------------
 create sequence if not exists public.vivarth_code_seq start with 1001;
 create sequence if not exists public.vivarth_order_seq start with 1001;
@@ -80,9 +82,9 @@ create table if not exists public.consultants (
   sponsor_id uuid references public.consultants (id) on delete set null,
   kit text check (kit is null or kit in ('Básico', 'Intermediário', 'Premium')),
   status text not null default 'pendente'
-    check (status in ('pendente', 'aprovado', 'rejeitado')),
-  docs_status text not null default 'em análise'
-    check (docs_status in ('em análise', 'aprovado', 'rejeitado')),
+    check (status in ('pendente', 'aprovado', 'ativo', 'rejeitado')),
+  docs_status text not null default 'pendente'
+    check (docs_status in ('pendente', 'em análise', 'aprovado', 'rejeitado')),
   payment_status text not null default 'aguardando kit'
     check (payment_status in ('aguardando kit', 'aguardando pagamento', 'confirmado')),
   payment_method text check (payment_method is null or payment_method in ('Pix', 'Cartão de crédito')),
@@ -108,6 +110,28 @@ create index if not exists consultants_sponsor_id_idx
   on public.consultants (sponsor_id);
 create index if not exists consultants_status_idx
   on public.consultants (status, created_at);
+
+-- Migração idempotente para banco já existente (fluxo novo):
+-- status 'ativo' (pagou o kit, ID emitido) e docs 'pendente'
+-- (documento enviado depois, pelo Escritório).
+alter table public.consultants
+  drop constraint if exists consultants_status_check;
+alter table public.consultants
+  add constraint consultants_status_check
+  check (status in ('pendente', 'aprovado', 'ativo', 'rejeitado'));
+alter table public.consultants
+  drop constraint if exists consultants_docs_status_check;
+alter table public.consultants
+  add constraint consultants_docs_status_check
+  check (docs_status in ('pendente', 'em análise', 'aprovado', 'rejeitado'));
+alter table public.consultants
+  alter column docs_status set default 'pendente';
+update public.consultants
+   set docs_status = 'pendente'
+ where docs_status = 'em análise' and doc_path is null and face_path is null;
+update public.consultants
+   set status = 'ativo'
+ where code is not null and status = 'aprovado';
 
 -- ---------------------------------------------------------------------
 -- Pedidos
@@ -139,14 +163,42 @@ create index if not exists orders_buyer_idx
 -- Pontos/comissões são calculados na leitura (RPC office_summary) a
 -- partir dos pedidos nesta fase. A tabela de ledger fica para quando
 -- houver fechamento mensal de verdade (dia 30 / pagamento dias 5–15).
+-- Ledger de pontos/comissões: estrutura pronta para o fechamento
+-- mensal e para as regras definitivas de bônus/carreira. Nesta fase
+-- o extrato do Escritório é calculado na leitura (office_summary)
+-- a partir de pedidos + kits, nos mesmos formatos daqui.
 create table if not exists public.points_ledger (
   id bigint generated always as identity primary key,
   consultant_id uuid references public.consultants (id) on delete cascade,
   order_id uuid references public.orders (id) on delete cascade,
+  source_consultant_id uuid references public.consultants (id) on delete set null,
   pv integer not null default 0,
-  kind text check (kind is null or kind in ('PP', 'PG')),
+  amount numeric(12,2) not null default 0,
+  level integer,
+  kind text check (kind is null or kind in
+    ('PP', 'PG', 'revenda', 'indicacao', 'unilevel', 'kit')),
+  description text,
+  status text not null default 'registrado'
+    check (status in ('registrado', 'bloqueado', 'liberado', 'pago')),
   created_at timestamptz not null default now()
 );
+alter table public.points_ledger
+  add column if not exists source_consultant_id uuid
+    references public.consultants (id) on delete set null;
+alter table public.points_ledger
+  add column if not exists amount numeric(12,2) not null default 0;
+alter table public.points_ledger
+  add column if not exists level integer;
+alter table public.points_ledger
+  add column if not exists description text;
+alter table public.points_ledger
+  add column if not exists status text not null default 'registrado';
+alter table public.points_ledger
+  drop constraint if exists points_ledger_kind_check;
+alter table public.points_ledger
+  add constraint points_ledger_kind_check
+  check (kind is null or kind in
+    ('PP', 'PG', 'revenda', 'indicacao', 'unilevel', 'kit'));
 
 -- ---------------------------------------------------------------------
 -- Divulgadores e trabalhe conosco (insert público, leitura só admin)
@@ -234,29 +286,64 @@ begin
 end;
 $$;
 
--- Emite o ID se (e somente se) documentos aprovados + pagamento
--- confirmado. Uso interno das RPCs; não é executável pelo cliente.
+-- Kits de exemplo (mesma tabela do index.html; trocar nos dois lugares).
+create or replace function public.kit_pv(p_kit text)
+returns integer language sql immutable as $$
+  select case p_kit when 'Básico' then 150
+                    when 'Intermediário' then 300
+                    when 'Premium' then 600 else 0 end;
+$$;
+create or replace function public.kit_price(p_kit text)
+returns numeric language sql immutable as $$
+  select case p_kit when 'Básico' then 149.97
+                    when 'Intermediário' then 299.94
+                    when 'Premium' then 599.88 else 0 end;
+$$;
+
+-- Emite ID aleatório único (VIV + 6 dígitos) logo após o pagamento
+-- do kit. Documentos NÃO travam a emissão. Uso interno das RPCs.
 create or replace function public.maybe_issue_id(p_consultant_id uuid)
 returns text
 language plpgsql security definer set search_path = public
 as $$
 declare
   v_code text;
+  v_try integer := 0;
 begin
-  update public.consultants
-     set code = 'VIV' || nextval('public.vivarth_code_seq')::text,
-         id_issued_at = now()
-   where id = p_consultant_id
-     and code is null
-     and status = 'aprovado'
-     and payment_status = 'confirmado'
-  returning code into v_code;
-
-  if v_code is null then
-    select code into v_code from public.consultants where id = p_consultant_id;
+  select code into v_code from public.consultants where id = p_consultant_id;
+  if v_code is not null then
+    return v_code;
   end if;
-  return v_code;
+  if not exists (select 1 from public.consultants
+                  where id = p_consultant_id
+                    and kit is not null
+                    and payment_status = 'confirmado') then
+    return null;
+  end if;
+  loop
+    v_try := v_try + 1;
+    v_code := 'VIV' || (100000 + floor(random() * 900000)::integer)::text;
+    begin
+      update public.consultants
+         set code = v_code, status = 'ativo', id_issued_at = now()
+       where id = p_consultant_id and code is null;
+      return v_code;
+    exception when unique_violation then
+      if v_try >= 50 then raise; end if; -- colisão: tenta outro número
+    end;
+  end loop;
 end;
+$$;
+
+-- Nome do patrocinador pelo ID (para "Você foi indicado por ...").
+-- Retorna SÓ nome + ID; nada de CPF, e-mail ou telefone.
+create or replace function public.sponsor_by_code(p_code text)
+returns jsonb
+language sql stable security definer set search_path = public
+as $$
+  select jsonb_build_object('code', c.code, 'nome', c.nome)
+    from public.consultants c
+   where c.code = upper(trim(coalesce(p_code, '')));
 $$;
 
 -- ---------------------------------------------------------------------
@@ -352,10 +439,11 @@ begin
                                then payment_status
                                else 'aguardando pagamento' end
    where auth_user_id = auth.uid()
+     and (payment_status <> 'confirmado' or kit = p_kit)
   returning * into v_row;
   if v_row.id is null then
-    raise exception 'Cadastro não encontrado. Faça login com o e-mail do cadastro.'
-      using errcode = '28000';
+    raise exception 'Kit já pago não pode ser trocado por aqui.'
+      using errcode = '22023';
   end if;
   return to_jsonb(v_row);
 end;
@@ -409,9 +497,10 @@ begin
          face_path = coalesce(p_face_path, face_path),
          docs_status = case when docs_status = 'aprovado' then docs_status
                             else 'em análise' end,
-         status = case when status = 'rejeitado' then 'pendente' else status end,
-         rejection_reason = case when status = 'rejeitado' then null
-                                 else rejection_reason end
+         status = case when status = 'rejeitado' and code is not null then 'ativo'
+                       when status = 'rejeitado' then 'pendente'
+                       else status end,
+         rejection_reason = null
    where auth_user_id = v_uid
   returning * into v_row;
   if v_row.id is null then
@@ -444,6 +533,27 @@ begin
 end;
 $$;
 
+create or replace function public.update_my_address(p_endereco text)
+returns jsonb
+language plpgsql security definer set search_path = public
+as $$
+declare
+  v_row public.consultants;
+begin
+  if char_length(trim(coalesce(p_endereco, ''))) < 5 then
+    raise exception 'Informe o endereço completo.' using errcode = '22023';
+  end if;
+  update public.consultants
+     set endereco = trim(p_endereco)
+   where auth_user_id = auth.uid()
+  returning * into v_row;
+  if v_row.id is null then
+    raise exception 'Cadastro não encontrado.' using errcode = '28000';
+  end if;
+  return to_jsonb(v_row);
+end;
+$$;
+
 -- ---------------------------------------------------------------------
 -- RPCs do dono/admin
 -- ---------------------------------------------------------------------
@@ -457,13 +567,15 @@ begin
   end if;
   return coalesce((
     select jsonb_agg(to_jsonb(c) order by
-             case c.status when 'pendente' then 0 when 'aprovado' then 1 else 2 end,
+             case c.docs_status when 'em análise' then 0 when 'pendente' then 1 when 'rejeitado' then 2 else 3 end,
              c.created_at)
       from public.consultants c
   ), '[]'::jsonb);
 end;
 $$;
 
+-- Dono aprova os DOCUMENTOS (libera o saque). O ID já foi emitido
+-- no pagamento do kit; aprovar documento não é pré-requisito dele.
 create or replace function public.admin_approve_consultant(p_id uuid)
 returns jsonb
 language plpgsql security definer set search_path = public
@@ -475,10 +587,10 @@ begin
     raise exception 'Acesso restrito ao dono da Vivarth.' using errcode = '42501';
   end if;
   update public.consultants
-     set status = 'aprovado',
-         docs_status = 'aprovado',
+     set docs_status = 'aprovado',
          rejection_reason = null,
-         approved_at = coalesce(approved_at, now())
+         approved_at = coalesce(approved_at, now()),
+         status = case when code is not null then 'ativo' else 'aprovado' end
    where id = p_id
   returning * into v_row;
   if v_row.id is null then
@@ -490,6 +602,8 @@ begin
 end;
 $$;
 
+-- Dono rejeita os DOCUMENTOS: consultor continua ativo/vendendo,
+-- só o saque fica bloqueado até enviar documento válido.
 create or replace function public.admin_reject_consultant(p_id uuid, p_reason text default null)
 returns jsonb
 language plpgsql security definer set search_path = public
@@ -501,14 +615,13 @@ begin
     raise exception 'Acesso restrito ao dono da Vivarth.' using errcode = '42501';
   end if;
   update public.consultants
-     set status = 'rejeitado',
-         docs_status = 'rejeitado',
-         rejection_reason = nullif(trim(coalesce(p_reason, '')), '')
+     set docs_status = 'rejeitado',
+         rejection_reason = nullif(trim(coalesce(p_reason, '')), ''),
+         status = case when code is not null then 'ativo' else 'rejeitado' end
    where id = p_id
-     and code is null
   returning * into v_row;
   if v_row.id is null then
-    raise exception 'Cadastro não encontrado ou já com ID emitido.' using errcode = '22023';
+    raise exception 'Cadastro não encontrado.' using errcode = '22023';
   end if;
   return to_jsonb(v_row);
 end;
@@ -530,7 +643,8 @@ as $$
            'payment_method', c.payment_method,
            'code', c.code,
            'rejection_reason', c.rejection_reason,
-           'has_documents', (c.doc_path is not null and c.face_path is not null)
+           'has_documents', (c.doc_path is not null and c.face_path is not null),
+           'has_address', (c.endereco is not null and trim(c.endereco) <> '')
          )
     from public.consultants c
    where c.cpf = regexp_replace(coalesce(p_cpf, ''), '\D', '', 'g')
@@ -629,9 +743,14 @@ $$;
 
 -- ---------------------------------------------------------------------
 -- RPC: resumo do Escritório Virtual (só o próprio consultor).
--- Rede em 3 níveis sem CPF/e-mail/telefone dos indicados.
--- Ganhos: revenda 50%, indicação 10% do 1º pedido de cada direto,
--- unilevel 5%/3%/2% — mesmos percentuais que o site já mostra.
+-- Genealogia SEM limite de níveis (recursiva, só a própria
+-- descendência, sem CPF/e-mail/telefone dos indicados).
+-- PP = compras próprias + kit próprio. PG = kits + compras de toda
+-- a descendência. Comissões (regras atuais do site, a confirmar):
+-- revenda 50%, indicação 10% do kit de cada direto,
+-- unilevel 5%/3%/2% sobre kit+compras dos níveis 1–3.
+-- Saldo só fica disponível para saque com documento aprovado;
+-- antes disso aparece como bloqueado. Extrato calculado na leitura.
 -- ---------------------------------------------------------------------
 create or replace function public.office_summary()
 returns jsonb
@@ -651,53 +770,130 @@ begin
   end if;
 
   with recursive network as (
-    select c.id, c.code, c.nome, 1 as level, c.created_at
+    select c.id, c.code, c.nome, c.sponsor_code, c.kit,
+           c.payment_status, c.payment_confirmed_at, c.created_at, 1 as level
       from public.consultants c
      where c.sponsor_id = v_me.id and c.code is not null
     union all
-    select c.id, c.code, c.nome, n.level + 1, c.created_at
+    select c.id, c.code, c.nome, c.sponsor_code, c.kit,
+           c.payment_status, c.payment_confirmed_at, c.created_at, n.level + 1
       from public.consultants c
       join network n on c.sponsor_id = n.id
-     where c.code is not null and n.level < 3
+     where c.code is not null
   ),
   member_sales as (
-    select n.id, n.code, n.nome, n.level, n.created_at,
+    select n.id, n.code, n.nome, n.sponsor_code, n.kit, n.level, n.created_at,
            count(o.id) as orders_count,
-           coalesce(sum(o.total), 0) as sales,
-           coalesce(sum(o.pv_total), 0) as pv
+           coalesce(sum(o.total), 0)
+             + case when n.payment_status = 'confirmado'
+                    then public.kit_price(n.kit) else 0 end as sales,
+           coalesce(sum(o.pv_total), 0)
+             + case when n.payment_status = 'confirmado'
+                    then public.kit_pv(n.kit) else 0 end as pv,
+           case when n.payment_status = 'confirmado'
+                then public.kit_price(n.kit) else 0 end as kit_value,
+           case when n.payment_status = 'confirmado'
+                then public.kit_pv(n.kit) else 0 end as kit_pv,
+           n.payment_confirmed_at
       from network n
       left join public.orders o on o.consultant_code = n.code
-     group by n.id, n.code, n.nome, n.level, n.created_at
+     group by n.id, n.code, n.nome, n.sponsor_code, n.kit, n.level,
+              n.created_at, n.payment_status, n.payment_confirmed_at
   ),
   my_orders as (
     select * from public.orders where consultant_code = v_me.code
   ),
-  first_orders as (
-    select distinct on (o.consultant_code) o.consultant_code, o.total
+  totals as (
+    select
+      (select coalesce(sum(pv_total), 0) from my_orders)
+        + case when v_me.payment_status = 'confirmado'
+               then public.kit_pv(v_me.kit) else 0 end as pp,
+      (select coalesce(sum(pv), 0) from member_sales) as pg,
+      (select coalesce(sum(total), 0) from my_orders)
+        + case when v_me.payment_status = 'confirmado'
+               then public.kit_price(v_me.kit) else 0 end as my_sales,
+      (select coalesce(sum(sales), 0) from member_sales) as group_sales,
+      round((select coalesce(sum(total), 0) from my_orders) * 0.50, 2) as resale,
+      round((select coalesce(sum(kit_value), 0) from member_sales
+              where level = 1) * 0.10, 2) as indication,
+      round((select coalesce(sum(sales), 0) from member_sales
+              where level = 1) * 0.05, 2) as unilevel1,
+      round((select coalesce(sum(sales), 0) from member_sales
+              where level = 2) * 0.03, 2) as unilevel2,
+      round((select coalesce(sum(sales), 0) from member_sales
+              where level = 3) * 0.02, 2) as unilevel3
+  ),
+  ledger as (
+    select o.created_at, 'revenda' as kind, 0 as level, o.pv_total as pv,
+           round(o.total * 0.50, 2) as amount,
+           'Venda pelo seu link (' || o.order_no || ')' as description
+      from my_orders o
+    union all
+    select coalesce(m.payment_confirmed_at, m.created_at), 'kit', m.level,
+           m.kit_pv,
+           round(m.kit_value * (case m.level when 1 then 0.15
+                                             when 2 then 0.03
+                                             when 3 then 0.02
+                                             else 0 end), 2),
+           'Kit de ' || m.nome || ' (' || coalesce(m.kit, '') || ')'
+      from member_sales m
+     where m.kit_value > 0
+    union all
+    select o.created_at, 'unilevel', m.level, o.pv_total,
+           round(o.total * (case m.level when 1 then 0.05
+                                         when 2 then 0.03
+                                         when 3 then 0.02
+                                         else 0 end), 2),
+           'Compra da rede — ' || m.nome
       from public.orders o
-      join member_sales m on m.code = o.consultant_code and m.level = 1
-     order by o.consultant_code, o.created_at
+      join member_sales m on m.code = o.consultant_code
   )
   select jsonb_build_object(
     'profile', to_jsonb(v_me),
     'active', true,
-    'pp', (select coalesce(sum(pv_total), 0) from my_orders),
-    'pg', (select coalesce(sum(pv), 0) from member_sales),
-    'my_sales', (select coalesce(sum(total), 0) from my_orders),
-    'group_sales', (select coalesce(sum(sales), 0) from member_sales),
+    'pp', t.pp,
+    'pg', t.pg,
+    'my_sales', t.my_sales,
+    'group_sales', t.group_sales,
     'earnings', jsonb_build_object(
-      'resale', round((select coalesce(sum(total), 0) from my_orders) * 0.50, 2),
-      'indication', round((select coalesce(sum(total), 0) from first_orders) * 0.10, 2),
-      'unilevel1', round((select coalesce(sum(sales), 0) from member_sales where level = 1) * 0.05, 2),
-      'unilevel2', round((select coalesce(sum(sales), 0) from member_sales where level = 2) * 0.03, 2),
-      'unilevel3', round((select coalesce(sum(sales), 0) from member_sales where level = 3) * 0.02, 2)
+      'resale', t.resale,
+      'indication', t.indication,
+      'unilevel1', t.unilevel1,
+      'unilevel2', t.unilevel2,
+      'unilevel3', t.unilevel3
     ),
+    'balance_total', t.resale + t.indication + t.unilevel1
+                     + t.unilevel2 + t.unilevel3,
+    'balance_available', case when v_me.docs_status = 'aprovado'
+                              then t.resale + t.indication + t.unilevel1
+                                   + t.unilevel2 + t.unilevel3
+                              else 0 end,
+    'balance_blocked', case when v_me.docs_status = 'aprovado' then 0
+                            else t.resale + t.indication + t.unilevel1
+                                 + t.unilevel2 + t.unilevel3 end,
+    'network_count', (select count(*) from member_sales),
+    'level_counts', coalesce((
+      select jsonb_agg(jsonb_build_object('level', lc.level, 'count', lc.cnt)
+                       order by lc.level)
+        from (select level, count(*) as cnt
+                from member_sales group by level) lc
+    ), '[]'::jsonb),
     'network', coalesce((
       select jsonb_agg(jsonb_build_object(
-               'nome', m.nome, 'code', m.code, 'level', m.level,
-               'orders_count', m.orders_count, 'sales', m.sales, 'pv', m.pv)
+               'nome', m.nome, 'code', m.code,
+               'sponsor_code', m.sponsor_code, 'level', m.level,
+               'kit', m.kit, 'orders_count', m.orders_count,
+               'sales', m.sales, 'pv', m.pv)
              order by m.level, m.created_at)
         from member_sales m
+    ), '[]'::jsonb),
+    'ledger', coalesce((
+      select jsonb_agg(jsonb_build_object(
+               'created_at', l.created_at, 'kind', l.kind,
+               'level', l.level, 'pv', l.pv, 'amount', l.amount,
+               'description', l.description)
+             order by l.created_at desc)
+        from (select * from ledger order by created_at desc limit 100) l
     ), '[]'::jsonb),
     'orders', coalesce((
       select jsonb_agg(jsonb_build_object(
@@ -707,7 +903,8 @@ begin
              order by o.created_at desc)
         from my_orders o
     ), '[]'::jsonb)
-  ) into v_result;
+  ) into v_result
+  from totals t;
 
   return v_result;
 end;
@@ -821,6 +1018,15 @@ grant execute on function public.admin_reject_consultant(uuid, text) to authenti
 revoke all on function public.office_summary() from public, anon;
 grant execute on function public.office_summary() to authenticated;
 
+revoke all on function public.kit_pv(text) from public, anon, authenticated;
+revoke all on function public.kit_price(text) from public, anon, authenticated;
+
+revoke all on function public.update_my_address(text) from public, anon;
+grant execute on function public.update_my_address(text) to authenticated;
+
+revoke all on function public.sponsor_by_code(text) from public;
+grant execute on function public.sponsor_by_code(text) to anon, authenticated;
+
 revoke all on function public.registration_status(text, date) from public;
 grant execute on function public.registration_status(text, date) to anon, authenticated;
 
@@ -875,6 +1081,20 @@ create policy documentos_delete_own_or_admin on storage.objects
 -- (em especial create_order) ficarem visíveis na API sem esperar o
 -- cache expirar. Sem isto, a chamada pode voltar 404 PGRST202 mesmo
 -- com a função e os grants corretos no banco.
+-- Cadastros antigos que já pagaram o kit e aguardavam aprovação de
+-- documentos recebem o ID agora (documento vira pendência).
+do $$
+declare r record;
+begin
+  for r in select id from public.consultants
+            where code is null and kit is not null
+              and payment_status = 'confirmado'
+  loop
+    perform public.maybe_issue_id(r.id);
+  end loop;
+end;
+$$;
+
 notify pgrst, 'reload schema';
 
 -- Fim. Depois de rodar, confira no Table Editor se as tabelas existem
