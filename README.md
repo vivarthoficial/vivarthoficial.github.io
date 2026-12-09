@@ -62,7 +62,9 @@ Vivarth, com as fotos reais dos produtos.
   do kit. Com o ID, a pessoa recebe o link de indicação
   `?indicador=VIV1001`, que preenche o padrinho automaticamente para quem
   entra por ele. Antes disso, não há ID nem link de indicação.
-- Escritório Virtual: login com código Vivarth (ID) + senha, mostrando
+- Escritório Virtual: com o Supabase ligado, login com e-mail + senha
+  (o ID Vivarth aparece dentro); sem Supabase (demonstração), login com
+  código Vivarth (ID) + senha. Mostra
   pontos PP e PG, nível e progresso na escada, ganhos do mês (revenda 50%,
   indicação 10%, unilevel 5%/3%/2%), vendas próprias, vendas do grupo,
   pessoas cadastradas, rede binária (braço esquerdo / braço direito), vendas
@@ -91,28 +93,28 @@ Vivarth, com as fotos reais dos produtos.
 - **Não há pagamento real.** O checkout é simulado (Pix ou cartão) e nenhum
   valor é cobrado. Para vender de verdade, ligue um gateway (Mercado Pago,
   PagBank, Stripe ou Asaas) e troque a função `checkout()` em `index.html`.
-- **Sem o Supabase configurado, cadastros, pedidos, pontos e comissões são
-  salvos só no navegador de cada visitante** (localStorage, tabelas
-  `vivarth_consultants`, `vivarth_promoters`, `vivarth_job_applications`,
-  `vivarth_orders`). Isso é demonstração, não um banco compartilhado: um
-  consultor cadastrado num celular não aparece em outro aparelho até o
-  Supabase ser ligado. Os códigos VIV são sequenciais por navegador até lá.
+- **Sem o Supabase configurado** (`SUPABASE_URL`/`SUPABASE_ANON_KEY`
+  vazios no `index.html`), cadastros, pedidos, pontos e comissões são
+  salvos só no navegador de cada visitante (localStorage). Isso é
+  demonstração, não um banco compartilhado. **Com o Supabase ligado**
+  (ver seção própria abaixo), o banco vira a fonte oficial: cadastro,
+  aprovação, ID, pedidos, rede e pontos valem entre aparelhos.
 - **O pagamento do kit é simulado.** O botão de pagar só registra "pagamento
   confirmado (simulado)": nenhum valor é cobrado e nenhum gateway está ligado.
-- **O e-mail de confirmação com ID e login é simulado.** Depois da liberação,
-  a mensagem com o ID e os dados de login aparece na tela. Nenhum e-mail ou
-  WhatsApp real é enviado. O envio real depende de Supabase + gateway +
-  serviço de e-mail ligados.
-- **A senha do Escritório Virtual é guardada como um hash simples de
-  demonstração.** Em produção, use Supabase Auth (ou outro provedor de
-  autenticação) e nunca guarde senha em texto ou hash fraco.
-- **A Área do Dono usa um código de demonstração** (em `OWNER_CODE` em
-  `index.html`). Qualquer pessoa que leia o arquivo vê o código. Em produção,
-  use login de verdade com papel de administrador.
-- **As fotos dos documentos ficam só no navegador** (demonstração) até o
-  Supabase Storage ser ligado; o dono as vê na Área do Dono neste mesmo
-  navegador. Na versão com Supabase, as fotos vão para o Storage e o banco
-  guarda só o link.
+- **E-mail de confirmação com o ID:** no modo demonstração ele é simulado
+  na tela. Com o Supabase ligado, o ID aparece na tela de status e no
+  Escritório Virtual; um e-mail automático com o ID ainda depende de
+  ligar um serviço de e-mail (o Supabase Auth envia confirmação de
+  cadastro e recuperação de senha, não o ID Vivarth).
+- **Senha:** com o Supabase ligado, quem guarda a senha é o Supabase
+  Auth (nunca o site). Sem Supabase, a senha do demo é um hash simples
+  no navegador — só para testar.
+- **Área do Dono:** com o Supabase ligado, o dono entra com e-mail +
+  senha de administrador (tabela `admins`). Sem Supabase, vale o código
+  de demonstração em `OWNER_CODE`, visível para quem lê o arquivo.
+- **Documentos:** com o Supabase ligado, as fotos vão para o bucket
+  privado `documentos` do Storage e o dono as vê por link temporário.
+  Sem Supabase, ficam só no navegador.
 
 ## Cadastro de consultor — fluxo com aprovação do dono
 
@@ -137,7 +139,8 @@ Vivarth, com as fotos reais dos produtos.
    Se o pagamento for confirmado antes da aprovação, o ID só é emitido quando
    o dono aprovar — e aí a liberação é automática. Se o dono reprovar, o motivo
    aparece no status do cadastro. O status é visível o tempo todo: em "Seja um
-   Consultor → Acompanhe seu cadastro" (com o CPF) e no Escritório Virtual.
+   Consultor → Acompanhe seu cadastro" e no Escritório Virtual. Com o
+   Supabase ligado, a consulta sem login exige CPF + data de nascimento.
 6. **Link de indicação.** Com o ID emitido, a pessoa tem o link
    `?indicador=VIV1001` e pode indicar outras pessoas.
 
@@ -150,11 +153,10 @@ dos documentos` (quando o pagamento vem antes) → `Ativo — ID emitido`. Ou
 
 1. No rodapé do site, clique no link pequeno **Área do Dono** (ou abra
    `https://vivarthoficial.github.io/#/area-do-dono`).
-2. Digite o código do dono (constante `OWNER_CODE` no `<script>` de
-   `index.html`; o valor não fica mais escrito neste README).
-   **Troque-o antes de divulgar o site.** A proteção é só no navegador
-   (demonstração); em produção a aprovação precisa de um painel com login de
-   verdade.
+2. Com o Supabase ligado, entre com o e-mail + senha de administrador
+   (ver seção Supabase). Sem Supabase (demonstração), digite o código
+   do dono da constante `OWNER_CODE` no `<script>` de `index.html` —
+   proteção só no navegador, visível para quem lê o arquivo.
 3. A lista mostra os cadastros em análise primeiro, com nome, CPF, endereço,
    e-mail, telefone, indicador, kit, status, documentos (fotos) e pagamento.
 4. Confira a foto do documento e a foto do rosto e clique em **Aprovar
@@ -174,34 +176,98 @@ vendas próprias e das vendas do grupo. Distribuição de demonstração: 1º, 3
 e 5º indicados no braço esquerdo; 2º, 4º e 6º no braço direito. A regra de
 posicionamento será definida pelo dono.
 
-## Backend gratuito — Supabase (como ligar)
+## Supabase de verdade (como ligar)
 
-O código já está pronto para o Supabase. Para ligar, de graça no início:
+O código já está pronto: com `SUPABASE_URL` e `SUPABASE_ANON_KEY`
+preenchidos no topo do `<script>` do `index.html`, o Supabase vira a
+fonte oficial (Auth, banco com RLS, Storage privado). Com os dois
+vazios, o site roda em modo demonstração, tudo no navegador.
 
-1. Crie uma conta em https://supabase.com e um projeto novo (plano Free).
-2. No painel do projeto, vá em **SQL Editor** e rode o arquivo `supabase.sql`
-   deste repositório. Ele cria as tabelas `consultants` (com código Vivarth,
-   padrinho, hash de senha, endereço, kit, status de aprovação e status de
-   pagamento), `promoters`, `job_applications`, `orders`
-   (com código do consultor) e `points_ledger`. Se o banco já foi criado com
-   a versão anterior do arquivo, rode o `supabase.sql` de novo: os comandos
-   `alter table ... add column if not exists` no final acrescentam as colunas
-   novas sem apagar os dados.
-3. Em **Project Settings → API**, copie a **Project URL** e a chave
-   **anon public**.
-4. Em `index.html`, preencha `SUPABASE_URL` e `SUPABASE_ANON_KEY` no topo do
-   `<script>` e faça o push novamente. A partir daí, cada cadastro e pedido
-   também é gravado no Supabase, além do navegador.
-5. Para ver os dados, abra **Table Editor** no Supabase.
+Passo a passo (uma vez só):
 
-Alternativa: Firebase (plano Spark, gratuito no início) — precisaria trocar
-o cliente Supabase pelo SDK do Firebase; a estrutura de tabelas é a mesma
-do `supabase.sql`.
+1. Crie a conta em https://supabase.com e um projeto novo (plano
+   Free), região **South America (São Paulo)**. Guarde a senha do
+   banco que o Supabase pedir — ela não vai no site.
+2. Abra o arquivo `supabase.sql` deste repositório e confira o e-mail do dono
+   `vivarthoficial@gmail.com` na tabela `admins`
+   (é esse e-mail que terá permissão de administrador).
+3. No painel do projeto, vá em **SQL Editor**, cole o `supabase.sql`
+   inteiro e rode. Ele cria tabelas, RLS, RPCs e o bucket privado
+   `documentos`. Rodar de novo não apaga dados.
+4. Em **Authentication → Providers → Email**, deixe **"Confirm
+   email" desligado** para testar (cadastro já entra logado e sobe os
+   documentos na hora). O site também trata o caso ligado — a pessoa
+   confirma o e-mail, faz login e conclui o cadastro — mas o fluxo
+   fica mais simples desligado. Antes de divulgar para valer, avalie
+   ligar: sem confirmação, alguém pode cadastrar com e-mail de outra
+   pessoa (a aprovação do dono continua barrando o ID).
+5. Em **Authentication → URL Configuration**:
+   - Site URL: `https://vivarthoficial.github.io/`
+   - Redirect URLs: `https://vivarthoficial.github.io/**`
+6. Crie o login do dono em **Authentication → Users → Add user**:
+   mesmo e-mail do passo 2, uma senha forte, e marque para confirmar
+   automaticamente ("Auto Confirm User"). É com esse e-mail + senha
+   que o dono entra na Área do Dono do site.
+7. Em **Project Settings → API**, copie a **Project URL** e a chave
+   **pública** (publishable / anon). Preencha `SUPABASE_URL` e
+   `SUPABASE_ANON_KEY` no `index.html` e publique. **Nunca** coloque
+   a chave `service_role`/secret no site — ela ignora toda a
+   segurança do banco.
+8. Teste o fluxo completo (abaixo) antes de divulgar o link.
 
-**Segurança:** a chave `anon` é pública por desenho do Supabase; nunca coloque
-a chave `service_role` no site. Para produção, ative Row Level Security (RLS)
-com políticas restritas, use Supabase Auth e valide os dados no servidor
-antes de liberar pagamentos e comissões.
+Como fica cada fluxo com o Supabase ligado:
+
+- **Cadastro de consultor:** cria usuário no Supabase Auth
+  (e-mail + senha), grava o perfil no banco (CPF único, padrinho pelo
+  código do indicador, que precisa existir) e sobe documento/rosto
+  para o bucket privado, na pasta do próprio usuário.
+- **Kit e pagamento:** escolha do kit e confirmação de pagamento
+  (ainda simulada) são registradas por RPC no servidor. O consultor
+  não consegue se aprovar nem emitir o próprio ID.
+- **Aprovação do dono:** Área do Dono com login de administrador;
+  lista os cadastros do banco, mostra os documentos por link
+  temporário (signed URL) e aprova/rejeita via RPC. Com documentos
+  aprovados + pagamento confirmado, o ID `VIV1001`, `VIV1002`, ...
+  é emitido por uma sequência no servidor.
+- **Escritório Virtual:** login por e-mail + senha; pontos PP/PG,
+  rede em 3 níveis, vendas, ganhos e pedidos vêm do banco
+  (RPC `office_summary`), sem expor CPF/e-mail dos indicados.
+- **Compra:** pedido gravado no banco com número sequencial
+  (`VIV-1001`...), itens, total, PV e o código do consultor do link
+  `?indicador=` (ou do comprador logado). Subtotal, desconto do
+  cupom e PV são recalculados no servidor a partir dos itens — mas
+  preço/PV de cada item ainda vêm do catálogo no `index.html`.
+  Antes de cobrar de verdade, catálogo e pagamento precisam ir para
+  o servidor (gateway + webhook).
+- **Status do cadastro:** logado, a pessoa vê o status completo.
+  Sem login, a consulta exige CPF **e** data de nascimento e devolve
+  só o status.
+- **Divulgador / Trabalhe Conosco:** qualquer um envia; só o admin
+  lê (pelo Table Editor do Supabase, por enquanto).
+
+Segurança: RLS ligado em todas as tabelas; anônimo não lê CPF,
+e-mail nem documentos; consultor só lê o próprio perfil e não muda
+status, padrinho, código nem comissões. A chave pública no site é
+normal — quem protege os dados são as políticas do banco.
+
+Testes manuais depois de ligar (nessa ordem):
+
+1. Abrir o site num celular, cadastrar um consultor de teste com
+   fotos reais de documento/rosto, escolher kit e "pagar" (simulado).
+2. Num outro aparelho/navegador, entrar na Área do Dono com o login
+   de administrador, ver o cadastro e as fotos, e aprovar.
+3. Voltar ao primeiro aparelho: o ID deve ter sido emitido; entrar
+   no Escritório Virtual com e-mail + senha e conferir o link de
+   indicação.
+4. Abrir o link de indicação numa janela anônima, comprar um produto
+   e conferir se o pedido aparece no Escritório do consultor
+   somando PV.
+5. Cadastrar um segundo consultor pelo link do primeiro, aprovar, e
+   conferir se ele aparece na rede (braço esquerdo/direito).
+6. Testar rejeição com motivo e a consulta de status com CPF + data
+   de nascimento numa janela anônima.
+7. Tentar cadastrar o mesmo CPF/e-mail de novo: o site deve barrar
+   com mensagem clara.
 
 ## Domínio vivarth.com.br (quando comprar)
 
