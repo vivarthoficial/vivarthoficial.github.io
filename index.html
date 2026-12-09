@@ -52,6 +52,8 @@ nav a:hover,nav a.on{background:#111;color:#fff}
 main{max-width:1200px;margin:0 auto;padding:0 16px 40px}
 section{margin:26px 0}h2{font-size:24px;margin:0 0 4px}.sub{color:var(--mut);margin:0 0 14px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tabs button{border:1px solid var(--line);background:#fff;padding:9px 14px;border-radius:20px;font-weight:700}.tabs button.on{background:#111;color:#fff}
+.goldNums{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px;margin:12px 0}.goldNumBtn{border:1px solid var(--line);background:#fff;padding:10px 4px;border-radius:10px;font-weight:900;font-size:15px;cursor:pointer}.goldNumBtn.has{background:#fff8db;border-color:var(--gold2)}.goldNumBtn.soon{color:#999;border-style:dashed}.goldNumBtn.on{background:#111;color:#fff;border-color:#111}
+.goldDetail{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff;display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}.goldDetail .gd-ph{width:180px;height:220px;flex:none;background:#faf6ec;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center}.goldDetail .gd-ph img{width:100%;height:100%;object-fit:cover}.goldDetail .gd-bd{flex:1;min-width:220px}.goldDetail h3{margin:0 0 6px;font-size:20px}.goldDetail .gd-soon{color:#888;font-weight:700}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
 .card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:box-shadow .2s}.card:hover{box-shadow:0 8px 24px rgba(0,0,0,.12)}:focus-visible{outline:3px solid #8a6d00;outline-offset:2px}.qtybtn{border:1px solid var(--line);background:#fff;width:30px;height:30px;border-radius:50%;font-weight:900}
 .ph{height:200px;display:flex;align-items:center;justify-content:center;background:#faf6ec;position:relative;overflow:hidden;cursor:pointer}
@@ -311,7 +313,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 </div></section>
 <section id="secProdutos" style="display:none"><h2>Produtos</h2>
 <div class="tabs" id="tabs"></div><div class="grid" id="grid"></div></section>
-<section id="secGold"><h2>Vivarth Gold</h2><p class="sub">Perfumes numerados, inspirados nas fragrâncias importadas de grife. Alta fixação, com duração de até 8 horas na pele. Preço único R$ 119,99 — consultor compra com o desconto do kit (até 50%). Frascos iguais: só mudam a fragrância e o número.</p><div class="tabs" id="goldTabs"><button type="button" class="on" onclick="goldTab('M',this)">Masculino — Nº 00 a 50</button><button type="button" onclick="goldTab('F',this)">Feminino — Nº 51 a 99</button></div><div class="grid" id="goldGrid"></div><p class="sub" id="goldNote"></p></section>
+<section id="secGold"><h2>Vivarth Gold</h2><p class="sub">Perfumes numerados, inspirados nas fragrâncias importadas de grife. Alta fixação, com duração de até 8 horas na pele. Preço único R$ 119,99 — consultor compra com o desconto do kit (até 50%). Frascos iguais: só mudam a fragrância e o número.</p><div class="tabs" id="goldTabs"><button type="button" class="on" onclick="goldTab('M',this)">Masculino — Nº 00 a 50</button><button type="button" onclick="goldTab('F',this)">Feminino — Nº 51 a 99</button></div><p class="sub">Escolha o número do perfume que você quer:</p><div class="goldNums" id="goldNums"></div><div id="goldDetail"></div><p class="sub" id="goldNote"></p></section>
 <section><h2>Descontos Especiais <a class="verTudo" href="#/?cat=Outlet">VER TUDO →</a></h2><div class="grid" id="shelfDesc"></div></section>
 <div class="launch-banner"><h2>LANÇAMENTOS</h2></div>
 <section><div class="grid" id="shelfNew" style="margin-top:14px"></div></section>
@@ -1014,14 +1016,33 @@ function lineLabel(p){ return p.line||(p.cat==='Perfumes'?'Vivarth Gold':p.cat);
 function notifyLaunch(id){ const p=PRODUCTS.find(function(x){ return x.id===id; }); if(!p) return; const list=ls('vivarth_notify',[]); if(!list.includes(id)){ list.push(id); lsSet('vivarth_notify',list); } alert('Pronto! Você será avisado quando “'+p.name+'” lançar.'); render(); }
 function card(p){var notified=p.comingSoon&&ls('vivarth_notify',[]).includes(p.id);var buy=p.comingSoon?'<button class="buy" onclick="notifyLaunch(\''+p.id+'\')">'+(notified?'Aviso ativado ✓':'Avise-me quando lançar')+'</button>':(p.price?'<button class="buy" onclick="add(\''+p.id+'\',1)">COMPRAR</button>':'<span class="soon">Em breve</span>');var ep=effPrice(p);var cb=isConsultBuy(p);return '<div class="card"><div class="ph" onclick="openModal(\''+p.id+'\')"><button class="fav'+(favs.includes(p.id)?' on':'')+'" aria-label="Favoritar" onclick="toggleFav(\''+p.id+'\',event)">'+(favs.includes(p.id)?'♥':'♡')+'</button>'+(p.price?(cb?'<span class="badge">-'+Math.round(myDisc()*100)+'% consultor</span>':''):'<span class="badge">Em breve</span>')+photoHtml(p)+'</div><div class="bd"><span class="line-label">'+lineLabel(p)+'</span><h3 onclick="openModal(\''+p.id+'\')">'+p.name+'</h3><span class="old">'+(cb?'de '+br(p.price):'')+'</span><span class="price">'+br(ep)+'</span><span style="font-size:12px;color:#666">'+(cb?'preço de consultor • ':'')+inst(ep)+'</span>'+buy+'</div></div>'}
 let goldTabSex='M';
+let goldSelNum=null;
+function goldPad(n){ return (n<10?'0':'')+n; }
+function goldFind(sex,num){ return PRODUCTS.find(function(p){ return p.goldSex===sex && p.goldNum===num; }); }
 function goldTab(sex,btn){ goldTabSex=sex;
+ var lo=sex==='M'?0:51, hi=sex==='M'?50:99;
+ if(goldSelNum==null||goldSelNum<lo||goldSelNum>hi) goldSelNum=null;
  var tabs=document.querySelectorAll('#goldTabs button');
  tabs.forEach(function(b,i){ b.classList.toggle('on',(sex==='M'&&i===0)||(sex==='F'&&i===1)); });
- var list=PRODUCTS.filter(function(p){ return p.goldSex===sex; }).sort(function(a,b){ return (a.goldNum||0)-(b.goldNum||0); });
- var g=document.getElementById('goldGrid');
- if(g) g.innerHTML=list.length?list.map(card).join(''):'<p>Em breve: os números desta linha, conforme a tabelinha da Vivarth.</p>';
- var n=document.getElementById('goldNote');
- if(n) n.textContent=list.length?('Mostrando '+list.length+' número(s) disponível(is). Os demais números chegam conforme a tabelinha da Vivarth.'):'Em breve: os números desta linha, conforme a tabelinha da Vivarth.';
+ var start=sex==='M'?0:51, end=sex==='M'?50:99, nums=document.getElementById('goldNums');
+ if(nums){ var h='';
+  for(var n=start;n<=end;n++){ var p=goldFind(sex,n);
+   h+='<button type="button" class="goldNumBtn '+(p?'has':'soon')+'" data-num="'+n+'" onclick="goldShow('+n+')">'+goldPad(n)+'</button>'; }
+  nums.innerHTML=h; }
+ var d=document.getElementById('goldDetail');
+ if(d){ if(goldSelNum!=null) goldShow(goldSelNum);
+  else d.innerHTML='<p class="sub" style="margin:0">Clique em um número acima para ver o perfume.</p>'; }
+ var note=document.getElementById('goldNote');
+ if(note) note.textContent='Números com fundo dourado já estão disponíveis para compra. Os demais chegam conforme a tabelinha da Vivarth.';
+}
+function goldShow(num){ goldSelNum=num;
+ var btns=document.querySelectorAll('#goldNums .goldNumBtn');
+ btns.forEach(function(b){ b.classList.toggle('on',parseInt(b.getAttribute('data-num'),10)===num); });
+ var d=document.getElementById('goldDetail'); if(!d) return;
+ var sex=goldTabSex, p=goldFind(sex,num), label='Vivarth Gold Nº '+goldPad(num), sexLabel=sex==='M'?'Masculino':'Feminino';
+ if(!p){ d.innerHTML='<div class="goldDetail"><div class="gd-ph"><span class="phold">VIVARTH<small>FOTO EM BREVE</small></span></div><div class="gd-bd"><h3>'+label+' — '+sexLabel+'</h3><p class="gd-soon">Em breve</p><p>Foto em breve — o Maicon vai enviar a foto deste número.</p><p class="sub">Preço único da linha Gold: R$ 119,99.</p></div></div>'; return; }
+ var ep=effPrice(p), cb=isConsultBuy(p), photo=(p.photos&&p.photos.length&&p.photos[0].indexOf('img/')===0)?'<img src="'+p.photos[0]+'" alt="'+label+'">':'<span class="phold">VIVARTH<small>FOTO EM BREVE</small></span>';
+ d.innerHTML='<div class="goldDetail"><div class="gd-ph">'+photo+'</div><div class="gd-bd"><span class="line-label">Vivarth Gold • '+sexLabel+'</span><h3>'+label+'</h3><p>'+(p.desc||'')+'</p><p>'+(cb?'<span class="old">de '+br(p.price)+'</span><br>':'')+'<span class="price">'+br(ep)+'</span> <span style="font-size:12px;color:#666">'+(cb?'preço de consultor • ':'')+inst(ep)+(p.pv?' • '+p.pv+' PV':'')+'</span></p><p><button class="btn gold" onclick="add(\''+p.id+'\',1)">COMPRAR</button> <button class="hbtn" onclick="openModal(\''+p.id+'\')">Ver detalhes</button></p></div></div>';
 }
 function render(){
  const q=(document.getElementById('q').value||'').toLowerCase();

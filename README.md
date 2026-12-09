@@ -61,8 +61,11 @@ Vivarth, com as fotos reais dos produtos.
   feminino; consultor paga conforme o desconto do kit (30/40/50%). Alta fixação, com duração de
   até 8 horas na pele. Números 00 a 50 = masculino, 51 a 99 = feminino; frascos iguais, só mudam
   a fragrância e o número. A seção Gold na home tem abas Masculino (Nº 00 a 50) e Feminino
-  (Nº 51 a 99); hoje só existem os Nº 00–05 (todos masculinos) — os demais números entram depois,
-  conforme a tabelinha que o Maicon vai divulgar. Nenhuma fragrância/referência foi inventada.
+  (Nº 51 a 99) com uma grade de números clicáveis: a pessoa escolhe o número e só então vê a
+  foto, o preço e o botão COMPRAR daquele número — sem rolar por todas as fotos. Números ainda
+  sem produto no catálogo aparecem como “em breve” (sem compra); hoje só existem os Nº 00–05
+  (todos masculinos) — os demais números entram depois, conforme a tabelinha e as fotos que o
+  Maicon vai enviar uma por uma. Nenhuma fragrância/referência foi inventada.
 - Preços reais: Body Splash R$ 59,99 (consultor: R$ 41,99 com kit Básico, R$ 35,99 com Intermediário, R$ 29,99 com Premium), 30 PV;
   Vivarth Gold Nº 00–99 R$ 119,99 (consultor: R$ 83,99 / R$ 71,99 / R$ 59,99), 60 PV. Thermo Pro+,
   Creatine Gummies e Bumby estão com preço a atualizar.
