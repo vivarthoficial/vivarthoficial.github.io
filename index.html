@@ -415,7 +415,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 
 <section>
 <h2>Formas de ganho</h2>
-<p class="sub">Dezenove formas de ganhar como consultor Vivarth — cada uma com a sua regra.</p>
+<p class="sub">Vinte formas de ganhar como consultor Vivarth — cada uma com a sua regra.</p>
 <div class="lp-benefits">
 <div class="lp-benefit"><span class="ic">%</span><div><h3>1. Revenda com desconto</h3><p>Compre com 20% (Básico), 30% (Intermediário) ou 50% (Premium) de desconto e venda a preço cheio.</p></div></div>
 <div class="lp-benefit"><span class="ic">R$</span><div><h3>2. Bônus de indicação</h3><p>Valor fixo por indicado direto que entra com kit: R$ 50 (Básico), R$ 200 (Intermediário) ou R$ 500 (Premium).</p></div></div>
@@ -436,6 +436,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <div class="lp-benefit"><span class="ic">🛒</span><div><h3>17. Bônus de indicação de cliente</h3><p>Cliente (não consultor) que compra pelo seu link gera cashback maior naquela compra: a taxa do seu kit + 5 pontos percentuais. Regra inicial, a confirmar.</p></div></div>
 <div class="lp-benefit"><span class="ic">🎲</span><div><h3>18. Sorteio mensal</h3><p>Todo consultor ativo no mês concorre a um prêmio — perfume, kit ou viagem. O prêmio é a definir a cada mês.</p></div></div>
 <div class="lp-benefit"><span class="ic">🎓</span><div><h3>19. Bônus de treinamento</h3><p>Quem treina e forma um novo Líder na rede ganha R$ 300,00 quando ele sobe de nível. Valor inicial, a confirmar — o bônus só entra no saldo depois que o dono aprova o treinamento registrado. E cada treinamento ou reunião comprovado com o link do Instagram vale 50 pontos de atividade no mês; juntando 200 pontos de atividade no mês, você ganha R$ 20,00 em cashback para trocar por produtos. Regra inicial, a confirmar.</p></div></div>
+<div class="lp-benefit"><span class="ic">📍</span><div><h3>20. Bônus de território (Pioneiro da Cidade)</h3><p>O primeiro consultor a cadastrar alguém numa cidade onde ninguém foi cadastrado ainda vira o Pioneiro daquela cidade. Durante 12 meses, do dia 1 ao dia 30 de cada mês, ele ganha 1% de TODAS as vendas fechadas naquela cidade naquele mês — mesmo de quem não foi ele que indicou. Exemplos: a cidade vendeu R$ 10.000,00 no mês → R$ 100,00 para o pioneiro; R$ 50.000,00 → R$ 500,00; R$ 1.000.000,00 → R$ 10.000,00. Quando o pioneiro cadastra o primeiro consultor da cidade com o kit Premium, ganha também um bônus único de R$ 500,00 e o selo “Pioneiro da Cidade” no Escritório. A regra vale por cidade, não por bairro. Regra inicial, a confirmar.</p></div></div>
 </div>
 <p style="font-size:12px;color:#666;text-align:center">Valores iniciais marcados como tais, a confirmar. Os valores variam conforme suas vendas e sua rede — não é garantia de renda.</p>
 <button type="button" class="lp-cta" onclick="scrollLead()">Quero me cadastrar</button>
@@ -507,7 +508,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <p class="note" id="loginIdHint" style="display:none">Entrando com o ID: use o código Vivarth (VIV + números) e a senha criada no cadastro.</p>
 </div>
 <div id="officeDash" style="display:none">
-<div class="off-topbar"><span><b id="offNameTop"></b> &nbsp;·&nbsp; ID <span class="idchip" id="offCodeTop"></span></span><span id="offLevelBadge" style="background:#c9a227;color:#fff;border-radius:20px;padding:2px 10px;font-weight:800;font-size:13px"></span><span id="offKitTop" style="font-weight:800;color:#ffd94d"></span><button class="hbtn" onclick="officeLogout()">Sair</button></div>
+<div class="off-topbar"><span><b id="offNameTop"></b> &nbsp;·&nbsp; ID <span class="idchip" id="offCodeTop"></span></span><span id="offLevelBadge" style="background:#c9a227;color:#fff;border-radius:20px;padding:2px 10px;font-weight:800;font-size:13px"></span><span id="offPioneerBadge" style="display:none;background:#137333;color:#fff;border-radius:20px;padding:2px 10px;font-weight:800;font-size:13px">📍 Pioneiro da Cidade</span><span id="offKitTop" style="font-weight:800;color:#ffd94d"></span><button class="hbtn" onclick="officeLogout()">Sair</button></div>
 <div class="off-welcome">
 <h2>Seja bem-vindo(a) ao Grupo Vivarth</h2>
 <div class="avatar" id="offAvatar">👤</div>
@@ -623,7 +624,10 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <tr><td>Bônus de indicação de cliente — cliente (não consultor) que compra pelo seu link: cashback com a taxa do seu kit + 5 pontos percentuais (regra inicial, a confirmar; saldo em produtos, não vai para saque)</td><td id="offClientReferral">R$ 0,00</td></tr>
 <tr><td>Sorteio mensal — todo consultor ativo no mês concorre (prêmio a definir por mês: perfume, kit ou viagem)</td><td id="offRaffle">a definir</td></tr>
 <tr><td>Bônus de treinamento — quem treina e forma um novo Líder na rede ganha R$ 300,00 quando ele sobe (valor inicial, a confirmar; só entra no saldo após aprovação do dono)</td><td id="offTraining">R$ 0,00</td></tr>
+<tr><td>Bônus de território (Pioneiro da Cidade) — 1% de todas as vendas fechadas na sua cidade no mês, durante 12 meses, + bônus único de R$ 500,00 quando o primeiro consultor da cidade entra com o kit Premium (regra inicial, a confirmar; vale por cidade, não por bairro)</td><td id="offTerritory">R$ 0,00</td></tr>
 <tr><td>Cashback por atividade — cada treinamento/reunião comprovado com link do Instagram vale 50 pontos de atividade no mês; com 200 pontos no mês, R$ 20,00 em cashback para trocar por produtos (regra inicial, a confirmar; saldo em produtos, não vai para saque)</td><td id="offActivityCashback">R$ 0,00</td></tr></table>
+<h2>Suas cidades pioneiras</h2>
+<div id="offTerritoryBox"><p>Você ainda não é pioneiro de nenhuma cidade.</p></div>
 <h2>Trilha de cada bônus</h2>
 <p style="font-size:13px;color:#666">Cada bônus mostra aqui como foi gerado — quem, quando e qual pedido ou indicação. Sem origem registrada, o valor não aparece: fica R$ 0,00 até acontecer de verdade.</p>
 <div id="offBonusTrails"><p>Nenhum bônus com origem registrada neste mês.</p></div>
@@ -1377,6 +1381,159 @@ function teamChampionBonusValue(){ return TEAM_CHAMPION_BONUS; }
 function trainingBonusValue(){ return TRAINING_BONUS; }
 function clientReferralCashbackRate(kit){ return Math.round((cashbackRate(kit)+0.05)*100)/100; }
 function clientReferralCashback(kit,linkSales){ return Math.round((linkSales||0)*0.05*100)/100; }
+// ===== 20ª forma de ganho: Bônus de território (Pioneiro da Cidade) (2026-12-09) =====
+// Regra inicial, A CONFIRMAR pelo Maicon. Vale por cidade, não por bairro.
+// O primeiro consultor a cadastrar alguém numa cidade onde ninguém foi
+// cadastrado ainda vira o Pioneiro daquela cidade. Durante 12 meses, do
+// dia 1 ao dia 30 de cada mês, ele ganha 1% de TODAS as vendas fechadas
+// naquela cidade naquele mês — mesmo de quem não foi ele que indicou.
+// Exemplos: cidade vendeu R$ 10.000,00 no mês → R$ 100,00 para o pioneiro;
+// R$ 50.000,00 → R$ 500,00; R$ 1.000.000,00 → R$ 10.000,00.
+// Quando o pioneiro cadastra o primeiro consultor da cidade com o kit
+// Premium, ganha também um bônus único de R$ 500,00 e o selo
+// "Pioneiro da Cidade" no Escritório.
+// A cidade vem do cadastro/endereço do consultor: campo Cidade dos dados
+// complementares (salvo em vivarth_extra_<código>), campo cidade do
+// cadastro, ou o endereço. Sem cidade registrada, a cidade é
+// "cidade não informada" — nunca inventada.
+// No banco (Supabase) ainda não há coluna de cidade nem apuração de
+// vendas por cidade: o cálculo aqui usa os dados deste aparelho e, com o
+// Supabase ligado, só o que o resumo do Escritório já traz. A apuração
+// oficial por cidade no banco fica pendente (ver supabase.sql).
+const TERRITORY_RATE=0.01, TERRITORY_MONTHS=12, TERRITORY_PREMIUM_BONUS=500;
+function consultantCity(c){
+  if(!c) return null;
+  if(c.cidade&&String(c.cidade).trim()) return String(c.cidade).trim();
+  if(c.city&&String(c.city).trim()) return String(c.city).trim();
+  try{
+    var fb=c.code?ls('vivarth_extra_'+c.code,{}):null;
+    if(fb&&fb.cidade&&String(fb.cidade).trim()) return String(fb.cidade).trim();
+  }catch(e){}
+  // Endereço composto pelos dados complementares: "..., Cidade/UF - CEP ...".
+  var addr=String(c.endereco||c.address||'');
+  var m=addr.match(/,\s*([^,\-\/]+?)\s*\/[A-Za-z]{2}\b/);
+  if(m&&m[1].trim()) return m[1].trim();
+  return null;
+}
+function cityLabel(c){ return consultantCity(c)||'cidade não informada'; }
+function normCity(s){ return String(s||'').trim().toLowerCase(); }
+function monthsBetweenYm(fromYm,toYm){
+  var a=String(fromYm||'').split('-'), b=String(toYm||'').split('-');
+  if(a.length<2||b.length<2) return 999;
+  return (parseInt(b[0],10)-parseInt(a[0],10))*12+(parseInt(b[1],10)-parseInt(a[1],10));
+}
+function territoryActiveSince(firstCreatedAt,ym){
+  if(!firstCreatedAt) return false;
+  var d=monthsBetweenYm(String(firstCreatedAt).slice(0,7),ym||currentYm());
+  return d>=0&&d<TERRITORY_MONTHS;
+}
+function territoryMonthsLeft(firstCreatedAt,ym){
+  if(!firstCreatedAt) return 0;
+  return Math.max(0,TERRITORY_MONTHS-monthsBetweenYm(String(firstCreatedAt).slice(0,7),ym||currentYm()));
+}
+// Primeiro consultor confirmado de uma cidade (por data de cadastro).
+function firstConsultantOfCity(city,consultants){
+  var list=(consultants||[]).filter(function(c){
+    return c&&c.code&&c.payment_status==='confirmado'&&normCity(consultantCity(c))===normCity(city)&&normCity(city)!=='';
+  }).sort(function(a,b){
+    var d=String(a.created_at||'').localeCompare(String(b.created_at||''));
+    return d!==0?d:String(a.code).localeCompare(String(b.code));
+  });
+  return list.length?list[0]:null;
+}
+// Pioneiro da cidade: quem cadastrou o primeiro consultor dela. Se o
+// primeiro consultor entrou sem patrocinador, ele mesmo é o pioneiro.
+function pioneerOfCity(city,consultants){
+  var first=firstConsultantOfCity(city,consultants);
+  if(!first) return null;
+  if(first.sponsor_code&&first.sponsor_code!==first.code){
+    var sp=(consultants||[]).find(function(c){ return c.code===first.sponsor_code; });
+    if(sp) return sp;
+    return {code:first.sponsor_code,nome:first.sponsor_code};
+  }
+  return first;
+}
+function pioneerCitiesOf(code,consultants){
+  if(!code) return [];
+  var cities=[];
+  (consultants||[]).forEach(function(c){
+    var city=consultantCity(c);
+    if(!city||cities.some(function(x){ return normCity(x)===normCity(city); })) return;
+    var p=pioneerOfCity(city,consultants);
+    if(p&&p.code===code) cities.push(city);
+  });
+  return cities;
+}
+// Bônus único de R$ 500,00 por cidade: o pioneiro cadastrou o primeiro
+// consultor da cidade com o kit Premium (kit confirmado). Uma vez por cidade.
+function territoryPioneerBonus(me,consultants){
+  if(!me) return 0;
+  return pioneerCitiesOf(me.code,consultants).reduce(function(total,city){
+    var first=firstConsultantOfCity(city,consultants);
+    if(first&&first.kit==='Premium'&&first.payment_status==='confirmado') return total+TERRITORY_PREMIUM_BONUS;
+    return total;
+  },0);
+}
+function hasPioneerSeal(me,consultants){ return territoryPioneerBonus(me,consultants)>0; }
+// 1% das vendas da cidade no mês (pedidos de consultores da cidade +
+// kits confirmados na cidade naquele mês). Pedidos de visitante sem
+// cidade registrada não entram — zero honesto, nada inventado.
+function territoryBonus(citySales){ return Math.round((Number(citySales)||0)*TERRITORY_RATE*100)/100; }
+function citySalesInMonth(city,orders,consultants,ym){
+  ym=ym||currentYm();
+  var byCode={};
+  (consultants||[]).forEach(function(c){ if(c&&c.code) byCode[c.code]=c; });
+  var total=0;
+  (orders||[]).forEach(function(o){
+    if(!o||String(o.created_at||'').slice(0,7)!==ym) return;
+    var buyerCode=o.buyer_code||(o.self_purchase?o.consultant_code:null);
+    var buyer=buyerCode?byCode[buyerCode]:null;
+    if(buyer&&normCity(consultantCity(buyer))===normCity(city)) total+=Number(o.total)||0;
+  });
+  (consultants||[]).forEach(function(c){
+    if(c&&c.payment_status==='confirmado'&&String(c.payment_confirmed_at||'').slice(0,7)===ym
+      &&normCity(consultantCity(c))===normCity(city)) total+=kitOf(c.kit).price;
+  });
+  return Math.round(total*100)/100;
+}
+function territorySummary(me,consultants,orders,ym){
+  ym=ym||currentYm();
+  if(!me) return {cities:[],monthly:0,premium:0,total:0,seal:false};
+  var cities=pioneerCitiesOf(me.code,consultants).map(function(city){
+    var first=firstConsultantOfCity(city,consultants);
+    var active=territoryActiveSince(first&&first.created_at,ym);
+    var sales=active?citySalesInMonth(city,orders,consultants,ym):0;
+    return {city:city,first:first,active:active,
+      monthsLeft:territoryMonthsLeft(first&&first.created_at,ym),
+      sales:sales,bonus:active?territoryBonus(sales):0,
+      premium:first&&first.kit==='Premium'&&first.payment_status==='confirmado'};
+  });
+  var monthly=cities.reduce(function(a,c){ return a+c.bonus; },0);
+  var premium=territoryPioneerBonus(me,consultants);
+  return {cities:cities,monthly:monthly,premium:premium,total:Math.round((monthly+premium)*100)/100,seal:premium>0};
+}
+function renderTerritory(me,consultants,orders,ym){
+  var sum=territorySummary(me,consultants,orders,ym);
+  var set=function(id,t){ var el=document.getElementById(id); if(el) el.textContent=t; };
+  set('offTerritory',br(sum.total));
+  var badge=document.getElementById('offPioneerBadge');
+  if(badge) badge.style.display=sum.seal?'inline-block':'none';
+  var box=document.getElementById('offTerritoryBox');
+  if(box){
+    if(!me){ box.innerHTML='<p>Você ainda não é pioneiro de nenhuma cidade.</p>'; }
+    else if(!sum.cities.length){
+      box.innerHTML='<p>Você ainda não é pioneiro de nenhuma cidade. O primeiro consultor a cadastrar alguém numa cidade onde ninguém foi cadastrado ainda vira o Pioneiro daquela cidade — e ganha 1% de todas as vendas da cidade por 12 meses. Regra inicial, a confirmar; vale por cidade, não por bairro.</p>';
+    }else{
+      box.innerHTML='<table><tr><th>Cidade pioneira</th><th>Vendas da cidade no mês</th><th>Seu 1%</th><th>Validade</th></tr>'
+        +sum.cities.map(function(c){
+          return '<tr><td>'+esc(c.city)+'</td><td>'+br(c.sales)+'</td><td>'+br(c.bonus)+'</td><td>'+(c.active?('ativo — faltam '+c.monthsLeft+' mês(es) dos 12'):'encerrado (12 meses completos)')+'</td></tr>';
+        }).join('')+'</table>'
+        +'<p style="font-size:13px;color:#666">Exemplos: cidade vendeu R$ 10.000,00 no mês → R$ 100,00 para o pioneiro; R$ 50.000,00 → R$ 500,00; R$ 1.000.000,00 → R$ 10.000,00. O 1% vale sobre TODAS as vendas da cidade no mês, mesmo de quem não foi você que indicou, do dia 1 ao dia 30.</p>'
+        +(sum.premium>0?'<p>🏅 <b>Selo Pioneiro da Cidade:</b> você cadastrou o primeiro consultor de '+(sum.cities.filter(function(c){ return c.premium; }).map(function(c){ return esc(c.city); }).join(', ')||'uma cidade')+' com o kit Premium — bônus único de <b>'+br(sum.premium)+'</b>.</p>':'<p style="font-size:13px;color:#666">Selo Pioneiro da Cidade: cadastre o primeiro consultor de uma cidade com o kit Premium para ganhar o bônus único de R$ 500,00 e o selo no Escritório.</p>');
+    }
+  }
+  return sum;
+}
 // Anti-fraude: autoindicação — o patrocinador é a própria pessoa
 // (mesmo CPF ou mesmo e-mail). Sem bônus e sem vínculo nesse caso.
 function isSelfReferral(sponsorCode,registrant){
@@ -1606,7 +1763,8 @@ function bonusTrailEntries(entries){
     {name:'16. Participação nos lucros',value:'a definir',origin:'A partir de Diamante Vivarth — percentual a definir, sem valor por enquanto.'},
     {name:'17. Bônus de indicação de cliente',value:first('cliente')?br(Number(first('cliente').amount)||0):'R$ 0,00',origin:first('cliente')?fmt(first('cliente')):'Sem compra de cliente pelo link registrada neste mês — R$ 0,00.'},
     {name:'18. Sorteio mensal',value:'a definir',origin:'Prêmio do mês a definir — todo consultor ativo concorre.'},
-    {name:'19. Bônus de treinamento',value:first('treinamento')?br(find('treinamento').reduce(function(a,e){return a+(Number(e.amount)||0);},0)):'R$ 0,00',origin:first('treinamento')?find('treinamento').map(fmt).join(' | '):'Sem treinamento aprovado pelo dono neste mês — R$ 0,00. Registre na aba Minha rede.'}
+    {name:'19. Bônus de treinamento',value:first('treinamento')?br(find('treinamento').reduce(function(a,e){return a+(Number(e.amount)||0);},0)):'R$ 0,00',origin:first('treinamento')?find('treinamento').map(fmt).join(' | '):'Sem treinamento aprovado pelo dono neste mês — R$ 0,00. Registre na aba Minha rede.'},
+    {name:'20. Bônus de território (Pioneiro da Cidade)',value:first('territorio')?br(find('territorio').reduce(function(a,e){return a+(Number(e.amount)||0);},0)):'R$ 0,00',origin:first('territorio')?find('territorio').map(fmt).join(' | '):'Sem cidade pioneira com vendas neste mês — R$ 0,00. 1% das vendas da cidade por 12 meses + R$ 500,00 únicos quando o primeiro consultor da cidade entra com o kit Premium. Regra inicial, a confirmar.'}
   ];
 }
 function renderBonusTrails(entries,extra){
@@ -1631,7 +1789,8 @@ function renderPotential(me,entries,directCount){
    +'<p style="margin:4px 0">⭐ <b>Liderança:</b> '+(isLeader?('você já recebe 1% das vendas da sua rede ('+lvl.name+').'):'a partir de Líder, 1% das vendas da sua rede inteira, todo mês.')+'</p>'
    +'<p style="margin:4px 0">🛍️ <b>Primeiro pedido:</b> quando um novo consultor seu faz o primeiro pedido depois do kit, você ganha um bônus extra — Básico R$ 10,00 • Intermediário R$ 50,00 • Premium R$ 100,00 (regra inicial, a confirmar).</p>'
    +'<p style="margin:4px 0">✅ <b>Ativação:</b> ativando o mês com 200 pontos, você ganha 5% de volta em produtos sobre a ativação ('+br(activationBonus(200))+'). E quando subir de nível no mês, ganha um bônus único em dinheiro — de R$ 50,00 (Vendedor) a R$ 10.000,00 (Lenda), valores iniciais a confirmar.</p>'
-   +'<p style="margin:4px 0">🔁 <b>Recompra:</b> cliente que compra de novo pelo seu link gera cashback dobrado naquele mês. Bônus de meta mensal da equipe: a definir.</p>';
+   +'<p style="margin:4px 0">🔁 <b>Recompra:</b> cliente que compra de novo pelo seu link gera cashback dobrado naquele mês. Bônus de meta mensal da equipe: a definir.</p>'
+   +'<p style="margin:4px 0">📍 <b>Território (Pioneiro da Cidade):</b> cadastre o primeiro consultor de uma cidade e ganhe 1% de todas as vendas da cidade por 12 meses — cidade com R$ 10.000,00 em vendas no mês rende R$ 100,00 para você. Se o primeiro consultor da cidade entrar com o kit Premium, bônus único de R$ 500,00 e o selo Pioneiro da Cidade. Regra inicial, a confirmar; vale por cidade, não por bairro.</p>';
 }
 // ===== Cadastro rápido de indicado (2026-12-09) =====
 // Pré-cadastro curto na aba Minha rede: o consultor cadastra alguém na
@@ -2227,7 +2386,7 @@ function networkHtml(net){
   const bySponsor={}; net.forEach(function(c){ (bySponsor[c.sponsor_code]=bySponsor[c.sponsor_code]||[]).push(c); });
   const roots=net.filter(function(c){ return c.level===1; });
   const node=function(c){ const kids=bySponsor[c.code]||[];
-    const head='<b>'+esc(c.nome)+'</b> — '+esc(c.code)+' • nível '+c.level+' • '+(c.pv||0)+' PV • '+br(Number(c.sales)||0);
+    const head='<b>'+esc(c.nome)+'</b> — '+esc(c.code)+' • nível '+c.level+' • '+(c.pv||0)+' PV • '+br(Number(c.sales)||0)+' • '+esc(cityLabel(c));
     if(!kids.length) return '<li><div style="border:1px solid #e8e2d4;border-radius:12px;padding:10px 12px;background:#fff">'+head+'</div></li>';
     return '<li><details '+(c.level<=2?'open':'')+'><summary>'+head+' ('+kids.length+' indicado(s))</summary><ul class="tree">'+kids.map(node).join('')+'</ul></details></li>'; };
   return '<ul class="tree" style="padding-left:0">'+roots.map(node).join('')+'</ul>';
@@ -2311,16 +2470,21 @@ async function renderOfficeSb(){
   renderQuickList(me.code);
   var directSb=net.filter(function(c){ return c.level===1; });
   var extraSb=renderExtraGains(me,{linkSales:linkSalesSb,direct:directSb});
+  var terrSb=renderTerritory(me,[me].concat(net),orders);
   var ledgerSb=(s.ledger||[]).concat(trainingLedgerEntries(me.code));
+  terrSb.cities.forEach(function(tc){
+    if(tc.bonus>0) ledgerSb.push({created_at:new Date().toISOString(),kind:'territorio',description:'Bônus de território — 1% das vendas de '+tc.city+' no mês',level:'—',pv:0,amount:tc.bonus,origin:'Cidade pioneira '+tc.city+': vendas de '+br(tc.sales)+' no mês × 1% = '+br(tc.bonus)+' (mês '+(TERRITORY_MONTHS-tc.monthsLeft+1)+' de 12).'});
+  });
+  if(terrSb.premium>0) ledgerSb.push({created_at:new Date().toISOString(),kind:'territorio',description:'Bônus de território — primeiro consultor da cidade com kit Premium (único)',level:'—',pv:0,amount:terrSb.premium,origin:'Você cadastrou o primeiro consultor de '+terrSb.cities.filter(function(tc){ return tc.premium; }).map(function(tc){ return tc.city; }).join(', ')+' com o kit Premium — bônus único de '+br(terrSb.premium)+' + selo Pioneiro da Cidade.'});
   var kickSb=kickstartQualifying(me,directSb);
   if(kickSb) ledgerSb.push({created_at:kickSb.created_at,kind:'arranque',description:'Bônus de arranque (72h) — primeiro direto',level:1,pv:0,amount:KICKSTART_BONUS,origin:'Primeiro direto '+kickSb.nome+' ('+kickSb.code+') em '+String(kickSb.created_at).slice(0,10)+', dentro de 72h após o seu cadastro.'});
   if(extraSb.clientReferral>0) ledgerSb.push({created_at:new Date().toISOString(),kind:'cliente',description:'Bônus de indicação de cliente — cashback extra 5 p.p.',level:'—',pv:0,amount:extraSb.clientReferral,origin:'Compras avulsas de clientes pelo seu link neste mês: '+br(linkSalesSb)+' × 5 pontos percentuais (saldo em produtos).'});
   renderTrainings(); renderTrainingGoal(me);
   document.getElementById('offLead').textContent=br(leadSb);
-  document.getElementById('offTotal').textContent=br(balanceTotal+leadSb+extraSb.money);
-  const _oa2=document.getElementById('offAvailable'); if(_oa2) _oa2.textContent=br(balanceAvailable+(me.docs_status==='aprovado'?(leadSb+extraSb.money):0));
-  const _ob2=document.getElementById('offBlocked'); if(_ob2) _ob2.textContent=br((Number(s.balance_blocked)||0)+(me.docs_status==='aprovado'?0:(leadSb+extraSb.money)));
-  renderWithdraw(me,balanceAvailable+(me.docs_status==='aprovado'?(leadSb+extraSb.money):0),me.docs_status==='aprovado');
+  document.getElementById('offTotal').textContent=br(balanceTotal+leadSb+extraSb.money+terrSb.total);
+  const _oa2=document.getElementById('offAvailable'); if(_oa2) _oa2.textContent=br(balanceAvailable+(me.docs_status==='aprovado'?(leadSb+extraSb.money+terrSb.total):0));
+  const _ob2=document.getElementById('offBlocked'); if(_ob2) _ob2.textContent=br((Number(s.balance_blocked)||0)+(me.docs_status==='aprovado'?0:(leadSb+extraSb.money+terrSb.total)));
+  renderWithdraw(me,balanceAvailable+(me.docs_status==='aprovado'?(leadSb+extraSb.money+terrSb.total):0),me.docs_status==='aprovado');
   document.getElementById('offNetwork').innerHTML=networkHtml(net);
   document.getElementById('offLevelCounts').innerHTML=levelCountsHtml(s.level_counts);
   document.getElementById('offLedger').innerHTML=ledgerHtml(ledgerSb);
@@ -2337,7 +2501,7 @@ async function renderOfficeSb(){
   renderPotential(me,s.ledger||[],direct.length);
   document.getElementById('offNetworkCount').textContent=net.length;
   document.getElementById('offRefOrders').textContent=net.reduce((a,c)=>a+(Number(c.orders_count)||0),0);
-  document.getElementById('offRefSales').innerHTML=direct.length?('<table><tr><th>Indicado</th><th>Código</th><th>Pedidos</th><th>Vendas</th><th>PV</th></tr>'+direct.map((c,i)=>'<tr><td>'+esc(c.nome)+'</td><td>'+esc(c.code)+'</td><td>'+c.orders_count+'</td><td>'+br(Number(c.sales))+'</td><td>'+c.pv+' PV</td></tr>').join('')+'</table>'):'<p>Você ainda não tem indicados. Divulgue seu link de indicação.</p>';
+  document.getElementById('offRefSales').innerHTML=direct.length?('<table><tr><th>Indicado</th><th>Código</th><th>Cidade</th><th>Pedidos</th><th>Vendas</th><th>PV</th></tr>'+direct.map((c,i)=>'<tr><td>'+esc(c.nome)+'</td><td>'+esc(c.code)+'</td><td>'+esc(cityLabel(c))+'</td><td>'+c.orders_count+'</td><td>'+br(Number(c.sales))+'</td><td>'+c.pv+' PV</td></tr>').join('')+'</table>'):'<p>Você ainda não tem indicados. Divulgue seu link de indicação.</p>';
   const setVal=(id,v)=>{ const el=document.getElementById(id); if(el&&v) el.value=v; };
   setVal('payBank',me.payment_bank); setVal('payAg',me.payment_agency);
   setVal('payAcc',me.payment_account); setVal('payPix',me.payment_pix);
@@ -2354,7 +2518,7 @@ function renderOffice(){ if(sb){ return renderOfficeSb(); } const me=session?ls(
  const net=[]; levels.forEach(function(lv,i){ lv.forEach(function(c){
    const co=orders.filter(o=>o.consultant_code===c.code); const k=kitOf(c.kit);
    const kitPv=c.payment_status==='confirmado'?k.pv:0, kitVal=c.payment_status==='confirmado'?k.price:0;
-   net.push({nome:c.nome,code:c.code,cpf:c.cpf,email:c.email,sponsor_code:c.sponsor_code,level:i+1,kit:c.kit,payment_status:c.payment_status,orders_count:co.length,
+   net.push({nome:c.nome,code:c.code,cpf:c.cpf,email:c.email,sponsor_code:c.sponsor_code,level:i+1,kit:c.kit,payment_status:c.payment_status,orders_count:co.length,cidade:consultantCity(c),
      sales:totOf(co)+kitVal,order_sales:totOf(co),pv:pvOf(co)+kitPv,kit_pv:kitPv,kit_value:kitVal,created_at:c.created_at}); }); });
  const pg=net.reduce((a,c)=>a+c.pv,0);
  const netSales=net.reduce((a,c)=>a+(Number(c.sales)||0),0);
@@ -2375,7 +2539,8 @@ function renderOffice(){ if(sb){ return renderOfficeSb(); } const me=session?ls(
  // sponsor null e self_purchase, então não entra aqui).
  var linkSalesDemo=linkSalesAvulsas(orders.filter(function(o){ return o.sponsor_code===me.code; }));
  var extraDemo=renderExtraGains(me,{linkSales:linkSalesDemo,direct:direct});
- const tot=resale+indic+u1+u2+u3+lead+extraDemo.money;
+ var terrDemo=renderTerritory(me,dedupeConsultants(),orders);
+ const tot=resale+indic+u1+u2+u3+lead+extraDemo.money+terrDemo.total;
  const approved=me.docs_status==='aprovado';
  document.getElementById('offName').textContent=me.nome; document.getElementById('offCode').textContent=me.code;
  const kl=document.getElementById('offKitLine'); if(kl) kl.textContent='Kit '+me.kit+' — '+Math.round(discRate*100)+'% de desconto nas suas compras';
@@ -2419,6 +2584,10 @@ function renderOffice(){ if(sb){ return renderOfficeSb(); } const me=session?ls(
  var kickDemo=kickstartQualifying(me,direct);
  if(kickDemo) entries.push({created_at:kickDemo.created_at,kind:'arranque',description:'Bônus de arranque (72h) — primeiro direto',level:1,pv:0,amount:KICKSTART_BONUS,origin:'Primeiro direto '+kickDemo.nome+' ('+kickDemo.code+') em '+String(kickDemo.created_at).slice(0,10)+', dentro de 72h após o seu cadastro.'});
  if(extraDemo.clientReferral>0) entries.push({created_at:new Date().toISOString(),kind:'cliente',description:'Bônus de indicação de cliente — cashback extra 5 p.p.',level:'—',pv:0,amount:extraDemo.clientReferral,origin:'Compras avulsas de clientes pelo seu link neste mês: '+br(linkSalesDemo)+' × 5 pontos percentuais (saldo em produtos).'});
+ terrDemo.cities.forEach(function(tc){
+   if(tc.bonus>0) entries.push({created_at:new Date().toISOString(),kind:'territorio',description:'Bônus de território — 1% das vendas de '+tc.city+' no mês',level:'—',pv:0,amount:tc.bonus,origin:'Cidade pioneira '+tc.city+': vendas de '+br(tc.sales)+' no mês × 1% = '+br(tc.bonus)+' (mês '+(TERRITORY_MONTHS-tc.monthsLeft+1)+' de 12).'});
+ });
+ if(terrDemo.premium>0) entries.push({created_at:new Date().toISOString(),kind:'territorio',description:'Bônus de território — primeiro consultor da cidade com kit Premium (único)',level:'—',pv:0,amount:terrDemo.premium,origin:'Você cadastrou o primeiro consultor de '+terrDemo.cities.filter(function(tc){ return tc.premium; }).map(function(tc){ return tc.city; }).join(', ')+' com o kit Premium — bônus único de '+br(terrDemo.premium)+' + selo Pioneiro da Cidade.'});
  trainingLedgerEntries(me.code).forEach(function(e){ entries.push(e); });
  entries.sort(function(a,b){ return String(b.created_at||'').localeCompare(String(a.created_at||'')); });
  document.getElementById('offLedger').innerHTML=ledgerHtml(entries);
@@ -2435,7 +2604,7 @@ function renderOffice(){ if(sb){ return renderOfficeSb(); } const me=session?ls(
  document.getElementById('offAllPV').textContent=(pp+pg)+' PV';
  document.getElementById('offNetworkCount').textContent=net.length;
  document.getElementById('offRefOrders').textContent=net.reduce((a,c)=>a+c.orders_count,0);
- document.getElementById('offRefSales').innerHTML=direct.length?('<table><tr><th>Indicado</th><th>Código</th><th>Pedidos</th><th>Vendas</th><th>PV</th></tr>'+direct.map(function(c){ return '<tr><td>'+esc(c.nome)+'</td><td>'+esc(c.code)+'</td><td>'+c.orders_count+'</td><td>'+br(c.sales)+'</td><td>'+c.pv+' PV</td></tr>'; }).join('')+'</table>'):'<p>Você ainda não tem indicados. Divulgue seu link de indicação.</p>';
+ document.getElementById('offRefSales').innerHTML=direct.length?('<table><tr><th>Indicado</th><th>Código</th><th>Cidade</th><th>Pedidos</th><th>Vendas</th><th>PV</th></tr>'+direct.map(function(c){ return '<tr><td>'+esc(c.nome)+'</td><td>'+esc(c.code)+'</td><td>'+esc(cityLabel(c))+'</td><td>'+c.orders_count+'</td><td>'+br(c.sales)+'</td><td>'+c.pv+' PV</td></tr>'; }).join('')+'</table>'):'<p>Você ainda não tem indicados. Divulgue seu link de indicação.</p>';
 }
 // ===== Escritório Virtual v2: abas, boas-vindas, foto, dados, ativação =====
 let loginTab='id';
@@ -2708,6 +2877,7 @@ function simPotential(){
    +'<p style="margin:6px 0">• <b>Liderança:</b> a partir de Líder, 1% das vendas da sua rede inteira, todo mês.</p>'
    +'<p style="margin:6px 0">• <b>Primeiro pedido:</b> quando cada direto fizer o primeiro pedido depois do kit, você ganha um bônus extra — R$ 10,00 (Básico), R$ 50,00 (Intermediário) ou R$ 100,00 (Premium), conforme o kit dele (regra inicial, a confirmar).</p>'
    +'<p style="margin:6px 0">• <b>Ativação:</b> ativando o mês com 200 pontos, 5% volta em produtos ('+br(activationBonus(200))+'). E a recompra pelo seu link dobra o cashback naquele mês.</p>'
+   +'<p style="margin:6px 0">• <b>Território (Pioneiro da Cidade):</b> o primeiro a cadastrar alguém numa cidade onde ninguém foi cadastrado ainda ganha 1% de todas as vendas da cidade por 12 meses — R$ 10.000,00 em vendas no mês rendem R$ 100,00; R$ 50.000,00 rendem R$ 500,00; R$ 1.000.000,00 rendem R$ 10.000,00. Se o primeiro consultor da cidade entrar com o kit Premium, bônus único de R$ 500,00 e o selo Pioneiro da Cidade (regra inicial, a confirmar).</p>'
    +'<p style="margin:6px 0">• <b>Revenda:</b> sua margem nos produtos acima é de até 50% com o kit Premium.</p>';
 }
 document.addEventListener('click',function(e){ const sum=e.target.closest?e.target.closest('details.faqItem > summary'):null; if(!sum) return;
