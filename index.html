@@ -1124,6 +1124,7 @@ function sbMsg(error, fallback){
   if(/consultants_cpf_key|duplicate key.*cpf/i.test(m)) return 'Este CPF já está cadastrado.';
   if(/consultants_email|duplicate key.*email/i.test(m)) return 'Este e-mail já está cadastrado.';
   if(/Failed to fetch|NetworkError|Load failed/i.test(m)) return 'Sem conexão com o servidor. Confira sua internet e tente de novo.';
+  if(/Database error querying schema/i.test(m)) return 'Não conseguimos entrar com este cadastro no momento. Tente de novo em instantes; se persistir, entre com o e-mail do cadastro na aba E-mail.';
   return m||fallback||'Algo deu errado. Tente de novo.';
 }
 function sbUi(){
