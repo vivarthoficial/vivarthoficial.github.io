@@ -1630,15 +1630,17 @@ function paintCashback(kit,s,sbPending,code){
   lastCashbackVal=s.available; lastCashbackRate=rate; lastCashbackPending=s.pending;
   var el=document.getElementById('offCashback'); if(el) el.textContent=br(s.available);
   var box=document.getElementById('offCashbackBox'); if(!box) return s;
-  var rows=s.entries.length?('<table><tr><th>Pedido</th><th>Data da compra</th><th>Venda pelo link</th><th>Cashback</th><th>Liberação</th></tr>'
-    +s.entries.map(function(e){
-      return '<tr><td>'+esc(e.order_no)+'</td><td>'+esc(e.date)+'</td><td>'+br(e.sales)+'</td><td>'+br(e.amount)+'</td><td>'+(e.available?'<b>disponível</b>':(e.daysLeft==null?'sem data — a liberar':'a liberar em '+e.daysLeft+' dia(s) ('+esc(e.availableDate||'')+')'))+'</td></tr>';
-    }).join('')+'</table>'):'';
-  box.innerHTML='<p>Cashback <b>disponível</b> para trocar por produtos: <b>'+br(s.available)+'</b> • A liberar (carência de 30 dias): <b>'+br(s.pending)+'</b> • Total gerado: '+br(s.total)+(s.used>0?' • Já usado: '+br(s.used):'')+'</p>'
-    +'<p style="font-size:13px;color:#666">Regra: '+Math.round(rate*100)+'% das compras avulsas feitas pelo seu link (kit '+esc(kit||'—')+'). Cada compra libera 30 dias depois da data dela. O kit nunca gera cashback. Não vale para saque em dinheiro.</p>'
+  var kpi=function(label,val){ return '<div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:14px;text-align:center"><div style="font-size:14px;color:#666">'+label+'</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin-top:4px">'+val+'</div></div>'; };
+  var rows=s.entries.length?s.entries.map(function(e){
+      var lib=e.available?'<span style="background:#e6f4ea;color:#137333;border-radius:20px;padding:2px 10px;font-size:13px;font-weight:700">disponível</span>':(e.daysLeft==null?'sem data — a liberar':'<span style="background:#fff3cd;color:#7a5c00;border-radius:20px;padding:2px 10px;font-size:13px;font-weight:700">a liberar em '+e.daysLeft+' dia(s)</span>');
+      return '<div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px;margin-bottom:12px"><div style="font-size:16px;font-weight:700">Pedido '+esc(e.order_no)+'</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0">'+br(e.amount)+'</div><div style="font-size:14px;line-height:1.6;color:#444">'+esc(e.date)+' • Venda pelo link '+br(e.sales)+'<br>'+lib+(e.availableDate?' ('+esc(e.availableDate)+')':'')+'</div></div>';
+    }).join(''):'';
+  box.innerHTML='<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px">'
+    +kpi('Disponível',br(s.available))+kpi('A liberar (30 dias)',br(s.pending))+kpi('Total gerado',br(s.total)+(s.used>0?' • Já usado: '+br(s.used):''))+'</div>'
+    +'<p style="font-size:14px;color:#666">Regra: '+Math.round(rate*100)+'% das compras avulsas feitas pelo seu link (kit '+esc(kit||'—')+'). Cada compra libera 30 dias depois da data dela. O kit nunca gera cashback. Não vale para saque em dinheiro.</p>'
     +rows
-    +(s.available>0?'<form onsubmit="return submitUseCashback()" style="margin-top:8px"><label style="font-size:13px">Usar cashback disponível para trocar por produtos: R$ <input id="cbUseAmount" type="number" min="0.01" step="0.01" max="'+s.available+'" placeholder="0,00" style="width:110px"> <button class="btn gold" type="submit">Usar cashback</button></label> <span id="cbUseOk" style="font-size:13px"></span><br><small style="color:#666">Só o valor disponível pode ser usado — o que ainda está na carência de 30 dias não entra.</small></form>':'<p style="font-size:13px;color:#666">Sem cashback disponível para usar no momento.</p>')
-    +'<p style="font-size:13px;color:#666">Bônus de recompra: quando um cliente compra de novo pelo seu link, o cashback dobra naquele mês — com o seu kit, a taxa na recompra é de '+Math.round(rebuyCashbackRate(kit)*100)+'%. A recompra segue a mesma carência de 30 dias.</p>'
+    +(s.available>0?'<form onsubmit="return submitUseCashback()" style="margin-top:8px"><label style="font-size:14px">Usar cashback disponível para trocar por produtos: R$ <input id="cbUseAmount" type="number" min="0.01" step="0.01" max="'+s.available+'" placeholder="0,00" style="width:110px"> <button class="btn gold" type="submit">Usar cashback</button></label> <span id="cbUseOk" style="font-size:14px"></span><br><small style="color:#666">Só o valor disponível pode ser usado — o que ainda está na carência de 30 dias não entra.</small></form>':'<p style="font-size:14px;color:#666">Sem cashback disponível para usar no momento.</p>')
+    +'<p style="font-size:14px;color:#666">Bônus de recompra: quando um cliente compra de novo pelo seu link, o cashback dobra naquele mês — com o seu kit, a taxa na recompra é de '+Math.round(rebuyCashbackRate(kit)*100)+'%. A recompra segue a mesma carência de 30 dias.</p>'
     +(sbPending?'<p class="note">Cashback calculado aqui no painel: o resumo do banco (office_summary) ainda não separa as vendas pelo link das compras próprias — a inclusão no banco está pendente.</p>':'')
     +(s.aggregate?'<p class="note">Sem separação por pedido no resumo do banco: o total ('+br(s.total)+') está como "a liberar" até a atualização do SQL do Supabase devolver cada compra com a data dela. Nada foi dado como disponível sem a data da compra.</p>':'');
   return s;
@@ -1861,12 +1863,11 @@ function renderTerritory(me,consultants,orders,ym){
     else if(!sum.cities.length){
       box.innerHTML='<p>Você ainda não é pioneiro de nenhuma cidade. O primeiro consultor a cadastrar alguém numa cidade onde ninguém foi cadastrado ainda vira o Pioneiro daquela cidade — e ganha 1% de todas as vendas da cidade por 12 meses. Regra inicial, a confirmar; vale por cidade, não por bairro.</p>';
     }else{
-      box.innerHTML='<table><tr><th>Cidade pioneira</th><th>Vendas da cidade no mês</th><th>Seu 1%</th><th>Validade</th></tr>'
-        +sum.cities.map(function(c){
-          return '<tr><td>'+esc(c.city)+'</td><td>'+br(c.sales)+'</td><td>'+br(c.bonus)+'</td><td>'+(c.active?('ativo — faltam '+c.monthsLeft+' mês(es) dos 12'):'encerrado (12 meses completos)')+'</td></tr>';
-        }).join('')+'</table>'
-        +'<p style="font-size:13px;color:#666">Exemplos: cidade vendeu R$ 10.000,00 no mês → R$ 100,00 para o pioneiro; R$ 50.000,00 → R$ 500,00; R$ 1.000.000,00 → R$ 10.000,00. O 1% vale sobre TODAS as vendas da cidade no mês, mesmo de quem não foi você que indicou, do dia 1 ao dia 30.</p>'
-        +(sum.premium>0?'<p>🏅 <b>Selo Pioneiro da Cidade:</b> você cadastrou o primeiro consultor de '+(sum.cities.filter(function(c){ return c.premium; }).map(function(c){ return esc(c.city); }).join(', ')||'uma cidade')+' com o kit Premium — bônus único de <b>'+br(sum.premium)+'</b>.</p>':'<p style="font-size:13px;color:#666">Selo Pioneiro da Cidade: cadastre o primeiro consultor de uma cidade com o kit Premium para ganhar o bônus único de R$ 500,00 e o selo no Escritório.</p>');
+      box.innerHTML=sum.cities.map(function(c){
+          return '<div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px;margin-bottom:12px"><div style="font-size:16px;font-weight:700">🏙️ '+esc(c.city)+'</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0">Seu 1%: '+br(c.bonus)+'</div><div style="font-size:14px;line-height:1.6;color:#444">Vendas da cidade no mês: '+br(c.sales)+'<br>'+(c.active?('Ativo — faltam '+c.monthsLeft+' mês(es) dos 12'):'Encerrado (12 meses completos)')+'</div></div>';
+        }).join('')
+        +'<p style="font-size:14px;color:#666">Exemplos: cidade vendeu R$ 10.000,00 no mês → R$ 100,00 para o pioneiro; R$ 50.000,00 → R$ 500,00; R$ 1.000.000,00 → R$ 10.000,00. O 1% vale sobre TODAS as vendas da cidade no mês, mesmo de quem não foi você que indicou, do dia 1 ao dia 30.</p>'
+        +(sum.premium>0?'<p style="font-size:15px">🏅 <b>Selo Pioneiro da Cidade:</b> você cadastrou o primeiro consultor de '+(sum.cities.filter(function(c){ return c.premium; }).map(function(c){ return esc(c.city); }).join(', ')||'uma cidade')+' com o kit Premium — bônus único de <b>'+br(sum.premium)+'</b>.</p>':'<p style="font-size:14px;color:#666">Selo Pioneiro da Cidade: cadastre o primeiro consultor de uma cidade com o kit Premium para ganhar o bônus único de R$ 500,00 e o selo no Escritório.</p>');
     }
   }
   return sum;
@@ -2818,10 +2819,12 @@ function networkHtml(net,orders,ordersComplete){
   const roots=net.filter(function(c){ return c.level===1; });
   const node=function(c){ const kids=bySponsor[c.code]||[];
     var pp=personMonthPP(c,orders,ordersComplete), b=personBonus(c);
-    const head='<b>'+esc(c.nome)+'</b> — '+esc(c.code)+' • nível '+c.level+(c.level===1?' • Linha '+lineOf(c):'')+' • kit '+esc(c.kit||'—')+' • '+(c.pv||0)+' PV • '+br(Number(c.sales)||0)+' • '+esc(cityLabel(c))
-      +'<br><small style="color:#555">'+esc(contactLabel(c))+' • '+(pp==null?'Ativação do mês: —':(pp>=200?'<b>Ativa neste mês</b> ('+pp+' PP)':'Não ativa neste mês ('+pp+'/200 PP)'))+' • '+(Number(c.orders_count)||0)+' pedido(s) • Bônus gerado para você: '+(b?br(b.total):'—')+'</small>';
-    if(!kids.length) return '<li><div style="border:1px solid #e8e2d4;border-radius:12px;padding:10px 12px;background:#fff">'+head+'</div></li>';
-    return '<li><details '+(c.level<=2?'open':'')+'><summary>'+head+' ('+kids.length+' indicado(s))</summary><ul class="tree">'+kids.map(node).join('')+'</ul></details></li>'; };
+    var badge=pp==null?'Ativação do mês: —':(pp>=200?'<span style="background:#e6f4ea;color:#137333;border-radius:20px;padding:2px 10px;font-size:13px;font-weight:700">Ativa neste mês ('+pp+' PP)</span>':'<span style="background:#f1f1f1;color:#555;border-radius:20px;padding:2px 10px;font-size:13px;font-weight:700">Não ativa ('+pp+'/200 PP)</span>');
+    const head='<div style="font-size:16px;font-weight:700">'+esc(c.nome)+'</div>'
+      +'<div style="font-size:14px;line-height:1.6;color:#444">'+esc(c.code)+' • nível '+c.level+(c.level===1?' • Linha '+lineOf(c):'')+' • kit '+esc(c.kit||'—')+' • '+(c.pv||0)+' PV • '+br(Number(c.sales)||0)+' • '+esc(cityLabel(c))+'</div>'
+      +'<div style="font-size:14px;line-height:1.6;color:#555">'+esc(contactLabel(c))+'<br>'+badge+' • '+(Number(c.orders_count)||0)+' pedido(s) • Bônus gerado para você: '+(b?br(b.total):'—')+'</div>';
+    if(!kids.length) return '<li><div style="border:1px solid #e8e2d4;border-radius:12px;padding:14px 16px;background:#fff;margin-bottom:10px">'+head+'</div></li>';
+    return '<li><details '+(c.level<=2?'open':'')+'><summary style="border:1px solid #e8e2d4;border-radius:12px;padding:14px 16px;background:#fff;margin-bottom:10px;cursor:pointer">'+head+'<div style="font-size:14px;color:#7a5c00;margin-top:4px">'+kids.length+' indicado(s) — toque para ver</div></summary><ul class="tree">'+kids.map(node).join('')+'</ul></details></li>'; };
   return '<ul class="tree" style="padding-left:0">'+roots.map(node).join('')+'</ul>';
 }
 // Lista completa da rede (Maicon, 2026-12-09): TODOS os indicados, sem
@@ -2862,12 +2865,17 @@ function personBonus(c){
 }
 function networkTableHtml(net,orders,ordersComplete){
   if(!net.length) return '<p>Você ainda não tem indicados. Divulgue seu link de indicação.</p>';
-  var rows=net.map(function(c){
+  var cards=net.map(function(c){
     var pp=personMonthPP(c,orders,ordersComplete), b=personBonus(c);
-    return '<tr data-netname="'+esc(((c.nome||'')+' '+(c.code||'')).toLowerCase())+'"><td>'+esc(c.code||'—')+'</td><td>'+esc(c.nome||'—')+'</td><td>'+esc(contactLabel(c))+'</td><td>'+esc(c.kit||'—')+'</td><td>'+esc(cityLabel(c))+'</td><td>'+c.level+'º</td><td>'+(pp==null?'—':(pp>=200?'<b>Ativa</b> ('+pp+' PP)':'Não ativa ('+pp+'/200 PP)'))+'</td><td>'+(Number(c.orders_count)||0)+'</td><td>'+br(Number(c.sales)||0)+'</td><td>'+(b?br(b.total):'—')+'</td></tr>';
+    var badge=pp==null?'Ativação do mês: —':(pp>=200?'<span style="background:#e6f4ea;color:#137333;border-radius:20px;padding:2px 10px;font-size:13px;font-weight:700">Ativa neste mês ('+pp+' PP)</span>':'<span style="background:#f1f1f1;color:#555;border-radius:20px;padding:2px 10px;font-size:13px;font-weight:700">Não ativa ('+pp+'/200 PP)</span>');
+    return '<div data-netname="'+esc(((c.nome||'')+' '+(c.code||'')).toLowerCase())+'" style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px;margin-bottom:12px">'
+      +'<div style="font-size:16px;font-weight:700">'+esc(c.nome||'—')+'</div>'
+      +'<div style="font-size:14px;color:#666;margin-top:2px">'+esc(c.code||'—')+' • kit '+esc(c.kit||'—')+' • Nível '+c.level+'º • '+esc(cityLabel(c))+'</div>'
+      +'<div style="font-size:20px;font-weight:800;color:#7a5c00;margin:8px 0 4px">Bônus gerado: '+(b?br(b.total):'—')+'</div>'
+      +'<div style="font-size:14px;line-height:1.6;color:#444">'+badge+'<br>'+(Number(c.orders_count)||0)+' pedido(s) • Vendas '+br(Number(c.sales)||0)+'<br>'+esc(contactLabel(c))+'</div></div>';
   }).join('');
-  return '<div style="max-height:480px;overflow:auto"><table><tr><th>ID Vivarth</th><th>Nome</th><th>Contato</th><th>Kit</th><th>Cidade</th><th>Nível</th><th>Ativa no mês</th><th>Pedidos</th><th>Vendas</th><th>Bônus gerado p/ você</th></tr>'+rows+'</table></div>'
-    +'<p style="font-size:13px;color:#666">Bônus gerado = bônus de indicação do kit (só direto com pagamento confirmado: R$ 50 / R$ 200 / R$ 500) + unilevel sobre as compras avulsas (5% / 3% / 2% por nível). Liderança (1% a partir de Líder) é sobre a rede toda e aparece na aba Ganhos, não por pessoa.</p>';
+  return '<div style="max-height:560px;overflow:auto">'+cards+'</div>'
+    +'<p style="font-size:14px;color:#666">Bônus gerado = bônus de indicação do kit (só direto com pagamento confirmado: R$ 50 / R$ 200 / R$ 500) + unilevel sobre as compras avulsas (5% / 3% / 2% por nível). Liderança (1% a partir de Líder) é sobre a rede toda e aparece na aba Ganhos, não por pessoa.</p>';
 }
 function renderNetworkTable(net,orders,ordersComplete){
   var el=document.getElementById('offRefSales'); if(!el) return;
@@ -2878,10 +2886,10 @@ function renderNetworkTable(net,orders,ordersComplete){
 function filterNetwork(){
   var q=(document.getElementById('offNetFilter').value||'').toLowerCase().trim();
   var n=0, shown=0;
-  document.querySelectorAll('#offRefSales tr[data-netname]').forEach(function(tr){
+  document.querySelectorAll('#offRefSales [data-netname]').forEach(function(el){
     n++;
-    var ok=!q||tr.getAttribute('data-netname').indexOf(q)>=0;
-    tr.style.display=ok?'':'none'; if(ok) shown++;
+    var ok=!q||el.getAttribute('data-netname').indexOf(q)>=0;
+    el.style.display=ok?'':'none'; if(ok) shown++;
   });
   var c=document.getElementById('offNetCount'); if(c) c.textContent=n?(shown+' de '+n+' pessoa(s) na rede'+(q?' — filtro: "'+q+'"':'')):'';
 }
