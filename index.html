@@ -576,6 +576,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 </div>
 <form onsubmit="return officeLogin(event)">
 <input required placeholder="Seu código Vivarth — ex.: VIV483920" id="loginId" autocomplete="username"><input required type="password" placeholder="Sua senha" id="loginPass" autocomplete="current-password">
+<label style="display:flex;align-items:center;gap:8px;font-size:14px;margin:8px 0"><input type="checkbox" id="loginRemember" style="width:auto"> Lembrar de mim neste aparelho</label>
 <button class="btn">Entrar no Escritório Virtual</button><p id="loginOk"></p>
 <p><a href="#/escritorio" onclick="forgotPasswordLink();return false"><b>Esqueci minha senha</b></a></p></form>
 <p class="note">Ainda não é consultor? <a href="#/consultor"><b>Cadastre-se aqui</b></a>.<br>Precisa de ajuda com o acesso? Fale com a Vivarth pelo WhatsApp.</p>
@@ -1128,10 +1129,10 @@ function sbMsg(error, fallback){
 function sbUi(){
   if(!sb) return;
   const sub=document.getElementById('officeSub');
-  if(sub) sub.textContent='Entre com seu e-mail e sua senha.';
-  try{ setLoginTab('email'); }catch(e){}
+  if(sub) sub.textContent='Entre com seu ID Vivarth e sua senha.';
+  try{ setLoginTab('id'); }catch(e){}
   const li=document.getElementById('loginId');
-  if(li){ li.type='email'; li.placeholder='Seu e-mail do cadastro'; li.autocomplete='username'; }
+  if(li){ li.type='text'; li.placeholder='Seu código Vivarth — ex.: VIV483920'; li.autocomplete='username'; }
   const fw=document.getElementById('forgotWrap'); if(fw) fw.style.display='block';
   const oe=document.getElementById('ownerEmail');
   if(oe){ oe.style.display='block'; oe.required=true; }
@@ -2651,9 +2652,17 @@ async function officeLogin(e){e.preventDefault();
  if(sb){
    if(loginTab==='id'){
      const code=raw.toUpperCase();
-     const map=ls('vivarth_code_email',{});
-     const email=map[code];
-     if(!email){ out.textContent='Não encontramos o e-mail deste ID neste aparelho. Entre com o e-mail do cadastro na aba E-mail.'; return false; }
+     let email=(ls('vivarth_code_email',{})||{})[code];
+     if(!email){
+       // O ID pode ter sido criado em outro aparelho (ou direto no
+       // banco): buscar o e-mail dele no servidor antes de desistir.
+       out.textContent='Buscando seu e-mail pelo ID...';
+       try{
+         const er=await sb.rpc('email_by_code',{p_code:code});
+         if(!er.error&&er.data) { email=String(er.data).toLowerCase(); storeCodeEmail(code,email); }
+       }catch(e){}
+     }
+     if(!email){ out.textContent='Não encontramos um cadastro com este ID. Confira o código ou entre com o e-mail do cadastro na aba E-mail.'; return false; }
      const r=await sb.auth.signInWithPassword({email:email,password:pass});
      if(r.error){ out.textContent=sbMsg(r.error); return false; }
      sbUser=r.data.user;
@@ -2667,6 +2676,7 @@ async function officeLogin(e){e.preventDefault();
    const p=await sbRefreshProfile();
    if(!p){ out.textContent='Login feito, mas ainda não há cadastro de consultor neste e-mail. Conclua o cadastro em Seja um Consultor com este mesmo e-mail.'; go('#/consultor'); return false; }
    if(!p.code){ out.textContent='Seu Escritório Virtual ainda não está liberado: '+statusLabel(p)+'. Veja seu progresso abaixo.'; go('#/consultor'); showStatus(p); return false; }
+   applyRememberMe();
    renderOffice(); return false;
  }
  if(loginTab==='email'){
@@ -2674,12 +2684,14 @@ async function officeLogin(e){e.preventDefault();
    const c=ls('vivarth_consultants',[]).find(function(x){ return String(x.email||'').toLowerCase()===email; });
    if(!c||c.pass_hash!==hashPass(pass)){ out.textContent='E-mail ou senha incorretos. Confira e tente de novo.'; return false; }
    if(!c.code||(c.payment_status&&c.payment_status!=='confirmado')){ out.textContent='Seu Escritório Virtual ainda não está liberado: '+statusLabel(c)+'. Acompanhe seu cadastro em Seja um Consultor, com o seu CPF.'; return false; }
+   applyRememberMe();
    session={code:c.code,nome:c.nome}; lsSet('vivarth_session',session); renderOffice(); return false;
  }
  const id=raw.toUpperCase();
  const c2=ls('vivarth_consultants',[]).find(function(x){ return x.code===id; });
  if(!c2||c2.pass_hash!==hashPass(pass)){ out.textContent='Código ou senha incorretos. Confira e tente de novo.'; return false; }
  if(!c2.code||(c2.payment_status&&c2.payment_status!=='confirmado')){ out.textContent='Seu Escritório Virtual ainda não está liberado: '+statusLabel(c2)+'. Acompanhe seu cadastro em Seja um Consultor, com o seu CPF.'; return false; }
+ applyRememberMe();
  session={code:c2.code,nome:c2.nome}; lsSet('vivarth_session',session); renderOffice(); return false;}
 async function officeLogout(){ session=null; officeCode=''; lsSet('vivarth_session',null);
  if(sb){ await sb.auth.signOut(); sbUser=null; sbProfile=null; sbIsAdmin=false; ownerAuthed=false; }
@@ -2880,14 +2892,14 @@ async function saveAddress(e){ e.preventDefault();
   document.getElementById('addrOk').textContent='Endereço salvo.'; renderOffice(); return false; }
 async function renderOfficeSb(){
   const dash=document.getElementById('officeDash'), login=document.getElementById('officeLogin');
-  if(!sbUser){ dash.style.display='none'; login.style.display='block'; return; }
+  if(!sbUser){ dash.style.display='none'; login.style.display='block'; prefillOfficeLogin(); return; }
   login.style.display='none'; dash.style.display='block';
   const _nm=document.getElementById('offName'); if(_nm) _nm.textContent='Carregando seu Escritório...';
   const r=await sb.rpc('office_summary');
-  if(r.error||!r.data){ dash.style.display='none'; login.style.display='block';
+  if(r.error||!r.data){ dash.style.display='none'; login.style.display='block'; prefillOfficeLogin();
     document.getElementById('loginOk').textContent=r.error?sbMsg(r.error):'Entre com seu e-mail e senha.'; return; }
   const s=r.data, me=s.profile; sbProfile=me;
-  if(!s.active){ dash.style.display='none'; login.style.display='block';
+  if(!s.active){ dash.style.display='none'; login.style.display='block'; prefillOfficeLogin();
     document.getElementById('loginOk').textContent='Seu Escritório Virtual ainda não está liberado: '+statusLabel(me)+'. Acompanhe em Seja um Consultor.'; return; }
   session={code:me.code,nome:me.nome};
   storeCodeEmail(me.code, sbUser&&sbUser.email);
@@ -2990,7 +3002,7 @@ async function renderOfficeSb(){
   setVal('payBank',me.payment_bank); setVal('payAg',me.payment_agency);
   setVal('payAcc',me.payment_account); setVal('payPix',me.payment_pix);
 }
-function renderOffice(){ if(sb){ return renderOfficeSb(); } const me=session?ls('vivarth_consultants',[]).find(x=>x.code===session.code):null; if(!me){ document.getElementById('officeDash').style.display='none'; document.getElementById('officeLogin').style.display='block'; return; }
+function renderOffice(){ if(sb){ return renderOfficeSb(); } const me=session?ls('vivarth_consultants',[]).find(x=>x.code===session.code):null; if(!me){ document.getElementById('officeDash').style.display='none'; document.getElementById('officeLogin').style.display='block'; prefillOfficeLogin(); return; }
  document.getElementById('officeLogin').style.display='none'; document.getElementById('officeDash').style.display='block';
  const orders=ls('vivarth_orders',[]);
  const pvOf=list=>list.reduce((a,o)=>a+(o.items||[]).reduce((x,i)=>x+((!isKitItem(i))?i.qty*(i.pv||0):0),0),0);
@@ -3105,6 +3117,28 @@ function setLoginTab(t){ loginTab=t;
   if(li){ if(t==='email'){ li.type='email'; li.placeholder='Seu e-mail do cadastro'; li.autocomplete='username'; }
     else { li.type='text'; li.placeholder='Seu código Vivarth — ex.: VIV483920'; li.autocomplete='username'; } }
   const hint=document.getElementById('loginIdHint'); if(hint) hint.style.display=(t==='id'?'block':'none');
+}
+// "Lembrar de mim": guarda só o ID ou o e-mail digitado (nunca a senha)
+// para pré-preencher na próxima visita. A sessão do Supabase já persiste
+// o login, então quem marcou entra direto no Escritório.
+function applyRememberMe(){
+  const cb=document.getElementById('loginRemember');
+  try{
+    if(cb&&cb.checked){
+      const v=(document.getElementById('loginId').value||'').trim();
+      if(v) lsSet('vivarth_login_remember',{tab:loginTab,value:v});
+    } else {
+      localStorage.removeItem('vivarth_login_remember');
+    }
+  }catch(e){}
+}
+function prefillOfficeLogin(){
+  try{
+    const r=ls('vivarth_login_remember',null); if(!r||!r.value) return;
+    const cb=document.getElementById('loginRemember'); if(cb) cb.checked=true;
+    if(r.tab&&r.tab!==loginTab) setLoginTab(r.tab);
+    const f=document.getElementById('loginId'); if(f&&!f.value) f.value=r.value;
+  }catch(e){}
 }
 function officeTab(name){
   document.querySelectorAll('#offTabs button').forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-tab')===name); });
