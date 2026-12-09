@@ -42,13 +42,22 @@ Vivarth, com as fotos reais dos produtos.
 - Preços reais: Body Splash R$ 59,99 / R$ 29,99 consultor, 30 PV;
   Vivarth Gold Nº 00–99 R$ 119,99 / R$ 59,99 consultor, 60 PV. Thermo Pro+,
   Creatine Gummies e Bumby estão com preço a atualizar.
-- Seja um Consultor: "O que você faria com R$ 1.000 a mais em uma semana?",
-  2 vendas/dia (compra R$ 59,99, vende R$ 119,99, lucra R$ 60,00), cadastro
-  básico (nome, endereço, e-mail, telefone, CPF, data de nascimento, senha
-  criada na hora e código do indicador opcional) com foto do documento e do
-  rosto, escolha do kit, pagamento do kit (Pix ou cartão, simulado),
-  aprovação dos documentos pelo dono e liberação do ID e do Escritório
-  Virtual. 4 passos, simulador de lucro, kits Básico 150 PV /
+- Seja um Consultor: landing page de recrutamento em coluna central
+  mobile-first (logo, hero escuro com margem de revenda de 50% e CTA,
+  formulário logo no topo, 3 passos, simulador, benefícios, kits, plano de
+  carreira, FAQ em acordeão e CTAs repetidos voltando ao formulário).
+  Formulário na ordem CPF, nome, nascimento, celular/WhatsApp, e-mail,
+  endereço, senha, código do indicador opcional (oculto quando vem pelo
+  link, com bloco "Patrocinador • ID VIVxxxx"), fotos do documento e do
+  rosto e aceite obrigatório da Política de Privacidade, com erros por
+  campo. Depois: escolha do kit, pagamento do kit (Pix ou cartão,
+  simulado), aprovação dos documentos pelo dono e liberação do ID e do
+  Escritório Virtual. Simulador por produto (foto, preço de venda,
+  quantidade −/+ e ganho estimado de 50% do total, com aviso de que é
+  estimativa sem garantia; só produtos com preço conhecido). Sem
+  depoimentos fictícios: fotos de pessoas com produto e vídeos próprios
+  entram depois, nos espaços já marcados no código
+  (`data-media-slot`). Kits Básico 150 PV /
   Intermediário 300 PV / Premium 600 PV, escada Iniciante 0, Revendedor 300,
   Líder 600, Líder Bronze 1.200, Líder Prata 2.500, Líder Ouro 5.000,
   Esmeralda 10.000, Rubi 20.000, Safira 40.000, Embaixador Vivarth 80.000 PV
