@@ -131,7 +131,7 @@ footer{background:#faf6ec;padding:30px 16px;margin-top:30px}
 <p>Exemplo: 2 vendas por dia. Compre por <b>R$ 59,99</b>, venda por <b>R$ 119,99</b> e lucre <b>R$ 60,00</b> por perfume. É um exemplo, não uma promessa de ganho.</p>
 <button class="btn gold" onclick="document.getElementById('lead').scrollIntoView({behavior:'smooth'})">Quero me cadastrar</button>
 <h2 id="lead">Comece seu cadastro de consultor</h2>
-<p class="note">O cadastro <b>não é aprovado na hora</b>. Passo 1: cadastro básico com seus dados e as fotos do documento e do rosto. Passo 2: escolha do kit. Passo 3: pagamento do kit (Pix ou cartão, sem boleto). O cadastro fica <b>em análise</b> até o dono aprovar os documentos. Com os documentos aprovados e o pagamento confirmado, você recebe seu <b>código Vivarth (ID)</b>, seu link de indicação e o acesso ao Escritório Virtual. Acompanhe tudo com o CPF em "Acompanhe seu cadastro", abaixo.</p>
+<p class="note">O cadastro <b>não é aprovado na hora</b>. Passo 1: cadastro básico com seus dados e as fotos do documento e do rosto. Passo 2: escolha do kit. Passo 3: pagamento do kit (Pix ou cartão, sem boleto). O cadastro fica <b>em análise</b> até o dono aprovar os documentos. Com os documentos aprovados e o pagamento confirmado, você recebe seu <b>código Vivarth (ID)</b>, seu link de indicação e o acesso ao Escritório Virtual. Acompanhe tudo em "Acompanhe seu cadastro", abaixo.</p>
 <form onsubmit="return registerConsultant(event)">
 <input required placeholder="Nome completo" name="nome"><input required placeholder="Endereço completo" name="endereco"><input required type="email" placeholder="E-mail" name="email"><input required placeholder="Telefone / WhatsApp" name="celular"><input required placeholder="CPF" name="cpf"><label>Data de nascimento<input required type="date" name="nascimento"></label><input required type="password" placeholder="Crie uma senha (mínimo 6 caracteres)" name="senha" minlength="6" autocomplete="new-password"><input placeholder="Código do consultor que indicou (opcional)" name="indicador" id="leadIndicador"><label>Foto do documento<input required type="file" accept="image/*" id="regDoc"></label><label>Foto do rosto<input required type="file" accept="image/*" id="regFace"></label>
 <button class="btn">Criar meu cadastro</button><p id="leadOk"></p></form>
@@ -139,8 +139,8 @@ footer{background:#faf6ec;padding:30px 16px;margin-top:30px}
 <div id="kitStep" style="display:none" class="note"><h2>Passo 2 — Escolha seu kit de entrada</h2><p>Escolha um dos 3 kits. Valores dos kits ainda serão atualizados. O PV é travado no preço público, não no valor pago.</p><div class="steps"><div class="step"><b>Kit Básico</b><p>150 PV — começa como Iniciante.</p><button class="btn gold" onclick="chooseKit('Básico')">Escolher Básico</button></div><div class="step"><b>Kit Intermediário</b><p>300 PV — começa como Revendedor.</p><button class="btn gold" onclick="chooseKit('Intermediário')">Escolher Intermediário</button></div><div class="step"><b>Kit Premium</b><p>600 PV — começa como Líder.</p><button class="btn gold" onclick="chooseKit('Premium')">Escolher Premium</button></div></div><p id="kitOk"></p></div>
 <div id="payStep" style="display:none" class="note"><h2>Passo 3 — Pagamento do kit</h2><p>Kit escolhido: <b id="payKitName"></b>. Pague com Pix ou cartão, sem boleto.</p><p><button class="btn gold" onclick="payKitCurrent('Pix')">Pagar com Pix (simulado)</button> <button class="btn" onclick="payKitCurrent('Cartão de crédito')">Pagar com cartão (simulado)</button></p><p style="font-size:12px;color:#666">Pagamento simulado por enquanto: nenhum valor é cobrado e nenhum gateway está ligado. Na versão final, a confirmação virá do gateway de pagamento.</p><p id="payOk"></p></div>
 <h2>Já se cadastrou? Acompanhe seu cadastro</h2>
-<p class="note">Digite o CPF do cadastro para ver o status: em análise, kit escolhido, pagamento, aprovação dos documentos e liberação do ID.</p>
-<form onsubmit="return checkStatus(event)"><input required placeholder="CPF do cadastro" id="statusCpf"><button class="btn">Ver meu status</button></form>
+<p class="note" id="statusNote">Digite o CPF do cadastro para ver o status: em análise, kit escolhido, pagamento, aprovação dos documentos e liberação do ID.</p>
+<form onsubmit="return checkStatus(event)"><input required placeholder="CPF do cadastro" id="statusCpf"><label id="statusNascWrap" style="display:none">Data de nascimento<input type="date" id="statusNasc"></label><button class="btn">Ver meu status</button></form>
 <div id="statusBox" style="margin-top:12px"></div>
 <h2>4 passos para virar consultor</h2>
 <div class="steps"><div class="step"><b>1. Cadastre-se</b><p>Dados, senha criada na hora, foto do documento e foto do rosto. Status: Em análise / Aguardando aprovação.</p></div><div class="step"><b>2. Escolha o kit</b><p>Básico, Intermediário ou Premium, conforme seu objetivo.</p></div><div class="step"><b>3. Pague o kit</b><p>Pix ou cartão, sem boleto. Pagamento simulado por enquanto.</p></div><div class="step"><b>4. Receba seu ID</b><p>Com os documentos aprovados e o pagamento confirmado, você recebe seu código Vivarth (ID) e o Escritório Virtual é liberado.</p></div></div>
@@ -170,11 +170,11 @@ footer{background:#faf6ec;padding:30px 16px;margin-top:30px}
 <!-- ESCRITÓRIO VIRTUAL -->
 <div id="view-escritorio" class="view"><main>
 <h1>Escritório Virtual</h1>
-<p class="sub">Entre com seu código Vivarth (ID) e sua senha para ver seus pontos, ganhos, pedidos e sua rede.</p>
+<p class="sub" id="officeSub">Entre com seu código Vivarth (ID) e sua senha para ver seus pontos, ganhos, pedidos e sua rede.</p>
 <div id="officeLogin">
 <form onsubmit="return officeLogin(event)">
 <input required placeholder="Seu código Vivarth — ex.: VIV1001" id="loginId" autocomplete="username"><input required type="password" placeholder="Sua senha" id="loginPass" autocomplete="current-password">
-<button class="btn">Entrar no Escritório Virtual</button><p id="loginOk"></p></form>
+<button class="btn">Entrar no Escritório Virtual</button><p id="loginOk"></p><p id="forgotWrap" style="display:none"><a href="#/escritorio" onclick="forgotPassword();return false"><b>Esqueci minha senha</b></a></p></form>
 <p class="note">Ainda não tem código? <a href="#/consultor"><b>Cadastre-se como consultor</b></a>. O código Vivarth (ID) é emitido depois da aprovação dos documentos e da confirmação do pagamento do kit. Acompanhe seu cadastro com o CPF em Seja um Consultor.</p>
 </div>
 <div id="officeDash" style="display:none">
@@ -223,14 +223,29 @@ footer{background:#faf6ec;padding:30px 16px;margin-top:30px}
 <p class="sub">Só o dono da Vivarth aprova cadastros de consultores. O ID Vivarth só é emitido quando os documentos são aprovados e o pagamento do kit é confirmado.</p>
 <div id="ownerLogin">
 <form onsubmit="return ownerLogin(event)">
-<input required type="password" placeholder="Código do dono" id="ownerCode">
+<input type="email" placeholder="E-mail do dono" id="ownerEmail" autocomplete="username" style="display:none">
+<input required type="password" placeholder="Código do dono" id="ownerCode" autocomplete="current-password">
 <button class="btn">Entrar na Área do Dono</button><p id="ownerOk"></p></form>
-<p class="note">Área restrita ao dono da Vivarth.</p>
+<p class="note" id="ownerNote">Área restrita ao dono da Vivarth.</p>
 </div>
 <div id="ownerDash" style="display:none">
 <p><button class="hbtn" onclick="ownerLogout()">Sair da Área do Dono</button> <button class="hbtn" onclick="renderOwner()">Atualizar lista</button></p>
 <p class="note">Cadastros em análise aparecem primeiro. Aprove ou rejeite cada cadastro depois de conferir a foto do documento e a foto do rosto. Se o pagamento do kit já estiver confirmado, o ID Vivarth é emitido automaticamente na hora da aprovação e o Escritório Virtual é liberado.</p>
 <div id="ownerList"><p>Nenhum cadastro ainda.</p></div>
+</div>
+</main></div>
+
+<!-- NOVA SENHA (convite do dono / recuperação) -->
+<div id="view-nova-senha" class="view"><main>
+<h1>Defina sua senha</h1>
+<p class="sub">Você chegou por um convite ou link de recuperação da Vivarth. Crie sua senha para entrar na Área do Dono ou no Escritório Virtual com seu e-mail.</p>
+<form id="npForm" onsubmit="return submitNewPassword(event)">
+<label>Nova senha<input required type="password" id="npPass" minlength="6" autocomplete="new-password" placeholder="Pelo menos 6 caracteres"></label>
+<label>Repita a nova senha<input required type="password" id="npPass2" minlength="6" autocomplete="new-password" placeholder="Repita a senha"></label>
+<button class="btn" id="npBtn">Salvar nova senha</button><p id="npOk"></p></form>
+<div id="npDone" style="display:none">
+<p class="note"><b>Senha definida com sucesso.</b> Agora entre com seu e-mail e a nova senha:</p>
+<p><button class="btn" onclick="go('#/area-do-dono')">Entrar na Área do Dono</button> <button class="btn gold" onclick="go('#/escritorio')">Entrar no Escritório Virtual</button></p>
 </div>
 </main></div>
 
@@ -289,15 +304,32 @@ footer{background:#faf6ec;padding:30px 16px;margin-top:30px}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-// Configuração do servidor (opcional).
-const SUPABASE_URL = "";
-const SUPABASE_ANON_KEY = "";
-// Código da Área do Dono (demonstração — troque antes de usar de verdade).
-// Esta proteção é só no navegador: qualquer pessoa que leia este arquivo vê o código.
-// Em produção, a aprovação precisa ser feita num painel com login de verdade
-// (por exemplo, Supabase Auth com papel de administrador), nunca com um código no site.
+// Configuração do Supabase (deixe vazio para rodar em modo demonstração,
+// com tudo salvo só neste navegador). Para ligar de verdade, preencha com a
+// Project URL e a chave PÚBLICA (publishable / anon) do projeto — ver README.
+// NUNCA coloque aqui a chave service_role/secret.
+const SUPABASE_URL = "https://ayjhtartapdlsuynfqwm.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_NrM6Av7TxUeEOU6GmSILmg_rfIw_S-_";
+// Código da Área do Dono usado SOMENTE no modo demonstração (sem Supabase).
+// Com o Supabase ligado, o dono entra com e-mail + senha de admin e este
+// código não é usado. No demo ele é visível para quem lê o arquivo.
 const OWNER_CODE = "VIVARTH-DONO";
 let currentCpf = null;
+// Convite/recuperação do Supabase chega com tokens no fragmento da URL
+// (#access_token=...&type=invite ou type=recovery). Capturar ANTES de
+// criar o cliente, porque o supabase-js consome/limpa esse fragmento
+// ao detectar a sessão.
+const SB_AUTH_LINK = (function(){
+  try{
+    const h=location.hash.charAt(0)==='#'?location.hash.slice(1):location.hash;
+    const p=new URLSearchParams(h);
+    const type=p.get('type')||'';
+    const err=p.get('error_code')||p.get('error')||'';
+    if(type==='invite'||type==='recovery'||err)
+      return {type:type,error:err,desc:p.get('error_description')||''};
+  }catch(e){}
+  return null;
+})();
 let sb = null;
 if (window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY) { try { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); } catch(e){} }
 function ls(k, d){ try { return JSON.parse(localStorage.getItem(k)||JSON.stringify(d)); } catch(e){ return d; } }
@@ -305,7 +337,6 @@ function lsSet(k, v){ localStorage.setItem(k, JSON.stringify(v)); }
 async function saveRecord(table, row){
   const key = 'vivarth_'+table;
   const all = ls(key, []); all.push(Object.assign({created_at:new Date().toISOString()}, row)); lsSet(key, all);
-  if (sb) { try { await sb.from(table).insert([row]); } catch(e){ console.warn('Servidor indisponível, salvo localmente', e); } }
   return all.length;
 }
 // Código de indicação: ?indicador=VIV1001 na URL (antes ou depois do #)
@@ -328,6 +359,201 @@ function dedupeConsultants(){ const cons=ls('vivarth_consultants',[]); const by=
 function referralLink(code){ return location.origin + location.pathname + '?indicador=' + code + '#/consultor'; }
 function hashPass(s){ let h=7; for (let i=0;i<s.length;i++){ h=(h*31 + s.charCodeAt(i))>>>0; } return 'h'+h.toString(36); }
 const LADDER=[['Iniciante',0],['Revendedor',300],['Líder',600],['Líder Bronze',1200],['Líder Prata',2500],['Líder Ouro',5000],['Esmeralda',10000],['Rubi',20000],['Safira',40000],['Embaixador Vivarth',80000]];
+
+// ===== Supabase de verdade (só quando SUPABASE_URL/ANON preenchidos) =====
+// Com sb ativo, o banco é a fonte oficial: Auth (e-mail+senha), perfil,
+// documentos no Storage privado, pedidos, rede e aprovação do dono.
+// Sem sb, nada muda: continua o modo demonstração em localStorage.
+let sbUser=null, sbProfile=null, sbIsAdmin=false;
+function sbMsg(error, fallback){
+  const m=(error&&error.message)||'';
+  if(/already registered|already exists|User already/i.test(m)) return 'Este e-mail já está cadastrado. Entre no Escritório Virtual com ele ou use "Esqueci minha senha".';
+  if(/Invalid login credentials/i.test(m)) return 'E-mail ou senha incorretos. Confira e tente de novo.';
+  if(/Email not confirmed/i.test(m)) return 'Confirme seu e-mail pelo link que enviamos e depois faça login.';
+  if(/Password should be at least/i.test(m)) return 'A senha precisa ter pelo menos 6 caracteres.';
+  if(/same.*password|different from the old/i.test(m)) return 'A nova senha precisa ser diferente da senha anterior.';
+  if(/Auth session missing|session.*missing|not authenticated/i.test(m)) return 'Este link expirou ou já foi usado. Peça um novo convite ou use "Esqueci minha senha" para receber outro link.';
+  if(/expired|invalid.*token|otp_expired/i.test(m)) return 'Este link expirou ou já foi usado. Peça um novo convite ou use "Esqueci minha senha" para receber outro link.';
+  if(/consultants_cpf_key|duplicate key.*cpf/i.test(m)) return 'Este CPF já está cadastrado.';
+  if(/consultants_email|duplicate key.*email/i.test(m)) return 'Este e-mail já está cadastrado.';
+  if(/Failed to fetch|NetworkError|Load failed/i.test(m)) return 'Sem conexão com o servidor. Confira sua internet e tente de novo.';
+  return m||fallback||'Algo deu errado. Tente de novo.';
+}
+function sbUi(){
+  if(!sb) return;
+  const sub=document.getElementById('officeSub');
+  if(sub) sub.textContent='Entre com seu e-mail e sua senha para ver seu ID Vivarth, pontos, ganhos, pedidos e sua rede.';
+  const li=document.getElementById('loginId');
+  if(li){ li.type='email'; li.placeholder='Seu e-mail do cadastro'; li.autocomplete='username'; }
+  const fw=document.getElementById('forgotWrap'); if(fw) fw.style.display='block';
+  const oe=document.getElementById('ownerEmail');
+  if(oe){ oe.style.display='block'; oe.required=true; }
+  const oc=document.getElementById('ownerCode'); if(oc) oc.placeholder='Senha do dono';
+  const on=document.getElementById('ownerNote');
+  if(on) on.textContent='Área restrita ao dono da Vivarth. Entre com o e-mail e a senha de administrador cadastrados no Supabase.';
+  const nw=document.getElementById('statusNascWrap');
+  if(nw){ nw.style.display='block'; const n=document.getElementById('statusNasc'); if(n) n.required=true; }
+  const sn=document.getElementById('statusNote');
+  if(sn) sn.textContent='Digite o CPF e a data de nascimento do cadastro para ver o status. Se você já fez login, seu status completo aparece aqui também.';
+}
+async function sbRefreshProfile(){
+  if(!sb||!sbUser){ sbProfile=null; return null; }
+  const r=await sb.rpc('my_profile');
+  if(r.error){ console.warn(r.error); return null; }
+  sbProfile=r.data||null;
+  if(sbProfile&&sbProfile.code) session={code:sbProfile.code,nome:sbProfile.nome};
+  return sbProfile;
+}
+function showNewPassword(expired){
+  if(location.hash!=='#/nova-senha') location.hash='#/nova-senha';
+  const form=document.getElementById('npForm');
+  const done=document.getElementById('npDone');
+  const out=document.getElementById('npOk');
+  if(done) done.style.display='none';
+  if(expired){
+    if(form) form.style.display='none';
+    if(out) out.textContent='Este link expirou ou já foi usado. Peça um novo convite ou use "Esqueci minha senha" no Escritório Virtual para receber outro link.';
+  }else{
+    if(form) form.style.display='block';
+  }
+}
+async function submitNewPassword(e){
+  e.preventDefault();
+  if(!sb) return false;
+  const pass=document.getElementById('npPass').value||'';
+  const pass2=document.getElementById('npPass2').value||'';
+  const out=document.getElementById('npOk');
+  const btn=document.getElementById('npBtn');
+  if(pass.length<6){ out.textContent='A senha precisa ter pelo menos 6 caracteres.'; return false; }
+  if(pass!==pass2){ out.textContent='As senhas não são iguais. Digite a mesma senha nos dois campos.'; return false; }
+  btn.disabled=true; out.textContent='Salvando sua nova senha...';
+  try{
+    const s=await sb.auth.getSession();
+    const user=(s.data&&s.data.session)?s.data.session.user:null;
+    if(!user){ showNewPassword(true); return false; }
+    const r=await sb.auth.updateUser({password:pass});
+    if(r.error){ out.textContent=sbMsg(r.error,'Não foi possível salvar a nova senha. Tente de novo.'); return false; }
+    // Limpa os tokens da URL e encerra a sessão do convite: a pessoa
+    // entra de novo com e-mail + nova senha, como no uso normal.
+    try{ history.replaceState(null,'',location.pathname+location.search+'#/nova-senha'); }catch(err){}
+    try{ await sb.auth.signOut(); }catch(err){}
+    sbUser=null; sbProfile=null; sbIsAdmin=false; ownerAuthed=false;
+    document.getElementById('npForm').style.display='none';
+    document.getElementById('npDone').style.display='block';
+    out.textContent='';
+  }catch(err){
+    out.textContent=sbMsg(err,'Não foi possível salvar a nova senha. Tente de novo.');
+  }finally{
+    btn.disabled=false;
+  }
+  return false;
+}
+async function sbInit(){
+  if(!sb) return;
+  sbUi();
+  // Rede de segurança: se o supabase-js avisar recuperação de senha,
+  // mostra a tela de nova senha mesmo sem o fragmento capturado.
+  try{
+    sb.auth.onAuthStateChange(function(event){
+      if(event==='PASSWORD_RECOVERY') showNewPassword(false);
+    });
+  }catch(e){}
+  try{
+    const s=await sb.auth.getSession();
+    sbUser=(s.data&&s.data.session)?s.data.session.user:null;
+    if(SB_AUTH_LINK){
+      // Link de convite/recuperação (ou expirado): prioridade é definir
+      // a senha, não cair na loja com a sessão do convite aberta.
+      showNewPassword(!!SB_AUTH_LINK.error||!sbUser);
+      return;
+    }
+    if(sbUser){
+      await sbRefreshProfile();
+      const a=await sb.rpc('my_is_admin');
+      sbIsAdmin=!!(a&&a.data);
+      if(sbIsAdmin){ ownerAuthed=true; }
+      render(); renderOffice(); renderOwner();
+    }
+  }catch(e){
+    console.warn('Supabase indisponível',e);
+    if(SB_AUTH_LINK) showNewPassword(true);
+  }
+}
+async function forgotPassword(){
+  if(!sb) return;
+  const email=(document.getElementById('loginId').value||'').trim();
+  const out=document.getElementById('loginOk');
+  if(!email||email.indexOf('@')<0){ out.textContent='Digite seu e-mail no campo acima e toque em "Esqueci minha senha" de novo.'; return; }
+  // Redireciona para a raiz (sem hash de rota): o link volta com os
+  // tokens no fragmento e a tela #/nova-senha assume a partir daí.
+  const r=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+  out.textContent=r.error?sbMsg(r.error):'Enviamos um link para redefinir a senha para '+email+'. Confira sua caixa de entrada e o spam.';
+}
+function dataUrlToBlob(dataUrl){
+  const parts=dataUrl.split(','); const mime=(parts[0].match(/:(.*?);/)||[])[1]||'image/jpeg';
+  const bin=atob(parts[1]); const arr=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
+  return new Blob([arr],{type:mime});
+}
+async function sbUploadDoc(file,kind){
+  if(!file) return null;
+  const dataUrl=await readFileDataURL(file);
+  const body=dataUrl?dataUrlToBlob(dataUrl):file;
+  const path=sbUser.id+'/'+kind+'-'+Date.now()+'.jpg';
+  const r=await sb.storage.from('documentos').upload(path,body,{upsert:true,contentType:'image/jpeg'});
+  if(r.error) throw r.error;
+  return path;
+}
+async function sbRegister(d,docFile,faceFile){
+  const out=document.getElementById('leadOk');
+  const email=String(d.email||'').trim().toLowerCase();
+  try{
+    const s=await sb.auth.getSession();
+    sbUser=(s.data&&s.data.session)?s.data.session.user:null;
+    if(sbUser&&String(sbUser.email||'').toLowerCase()!==email){
+      await sb.auth.signOut(); sbUser=null; sbProfile=null;
+    }
+    if(!sbUser){
+      const r=await sb.auth.signUp({email:email,password:d.senha,
+        options:{emailRedirectTo:location.origin+location.pathname+'#/escritorio'}});
+      if(r.error){ out.textContent=sbMsg(r.error); return false; }
+      if(r.data&&r.data.user&&Array.isArray(r.data.user.identities)&&r.data.user.identities.length===0){
+        out.textContent='Este e-mail já está cadastrado. Entre no Escritório Virtual com ele para acompanhar seu cadastro.'; return false;
+      }
+      if(!r.data||!r.data.session){
+        out.textContent='Cadastro criado! Confirme seu e-mail pelo link que enviamos, depois entre no Escritório Virtual e conclua o cadastro aqui com o mesmo e-mail.'; return false;
+      }
+      sbUser=r.data.session.user;
+    }
+    let profile=await sbRefreshProfile();
+    if(!profile){
+      const r=await sb.rpc('create_consultant_profile',{
+        p_nome:d.nome,p_endereco:d.endereco||'',p_cpf:d.cpf,
+        p_nascimento:d.nascimento,p_celular:d.celular||'',
+        p_sponsor_code:(d.indicador||'').toUpperCase().trim()||null});
+      if(r.error){ out.textContent=sbMsg(r.error,'Não foi possível concluir o cadastro.'); return false; }
+      profile=r.data; sbProfile=profile;
+    }
+    currentCpf=profile.cpf;
+    let docsOk=true;
+    try{
+      const docPath=await sbUploadDoc(docFile,'documento');
+      const facePath=await sbUploadDoc(faceFile,'rosto');
+      const u=await sb.rpc('update_my_documents',{p_doc_path:docPath,p_face_path:facePath});
+      if(u.error) throw u.error;
+      profile=u.data; sbProfile=profile;
+    }catch(e){ docsOk=false; console.warn(e); }
+    out.textContent=docsOk
+      ? 'Cadastro recebido! Status: Em análise / Aguardando aprovação. Agora escolha seu kit no passo 2 abaixo.'
+      : 'Cadastro recebido, mas as fotos não subiram agora. Escolha o kit abaixo e reenvie as fotos quando entrar no Escritório Virtual.';
+    const box=document.getElementById('newIdBox'); box.style.display='block';
+    box.innerHTML='Cadastro de <b>'+esc(profile.nome)+'</b> recebido. <b>Você ainda não tem ID Vivarth.</b><br>Status: <b>'+statusLabel(profile)+'</b>'+progressHtml(profile);
+    const ks=document.getElementById('kitStep');
+    if(!profile.kit&&ks){ ks.style.display='block'; ks.scrollIntoView({behavior:'smooth'}); }
+    showStatus(profile);
+    return true;
+  }catch(e){ out.textContent=sbMsg(e,'Não foi possível concluir o cadastro.'); return false; }
+}
 const PRODUCTS = [
  {id:'bs00',name:'Body Splash Vivarth N-00 — Amadeirado Masculino 200 ml',cat:'Body Splash',price:59.99,consult:29.99,pv:30,icon:'🧴',photos:['img/body-splash-n00.jpg'],desc:'Body Splash masculino amadeirado, 200 ml, fragrância de longa duração. O produto mais barato da Vivarth.'},
  {id:'bs01',name:'Body Splash Vivarth N-01 — Feminino 200 ml',cat:'Body Splash',price:59.99,consult:29.99,pv:30,icon:'🧴',photos:[],desc:'Body Splash feminino, 200 ml. Lançamento da semana — foto real em breve.'},
@@ -406,7 +632,14 @@ function applyCoupon(){var v=(document.getElementById('ckCoupon').value||'').tri
 function copyCoupon(){var c='VIVARTH10';if(navigator.clipboard)navigator.clipboard.writeText(c);alert('Cupom copiado: '+c);}
 function toggleCart(open){document.getElementById('drawer').classList.toggle('on',open);if(open){document.getElementById('cartItems').innerHTML=cart.length?cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);return '<p><b>'+p.name+'</b><br>'+br(p.price)+' &nbsp;<button class="qtybtn" aria-label="Diminuir" onclick="changeQty(\''+i.id+'\',-1)">−</button> '+i.qty+' <button class="qtybtn" aria-label="Aumentar" onclick="changeQty(\''+i.id+'\',1)">+</button> &nbsp;<button class="hbtn" onclick="changeQty(\''+i.id+'\',-999)">Remover</button></p>'}).join(''):'<p>Sacola vazia.</p>';
 const sp=session?session.code:parseIndicador();const cs=document.getElementById('cartSponsor');if(cs){cs.style.display=sp?'block':'none';cs.textContent=sp?('Compra pelo consultor '+sp+' — a venda fica registrada para ele.') :'';}const t=cart.reduce((a,i)=>a+i.qty*(PRODUCTS.find(x=>x.id===i.id).price||0),0);const disc=couponOn?Math.round(t*0.10*100)/100:0;const tt=t-disc;document.getElementById('cartTotal').innerHTML=(disc?'<p>Desconto VIVARTH10: -'+br(disc)+'</p>':'')+'<b>Total: '+br(tt)+'</b>';document.getElementById('shipBar').style.width=Math.min(100,tt/149.99*100)+'%';document.getElementById('shipInfo').innerHTML=tt>=149.99?'<p class="note">Você ganhou <b>frete grátis</b>!</p>':'<p style="font-size:13px">Faltam '+br(149.99-tt)+' para o frete grátis.</p>';}}
-async function checkout(){const nome=document.getElementById('ckNome').value.trim();const end=document.getElementById('ckEnd').value.trim();if(!nome||!end||!cart.length){document.getElementById('ckOk').textContent='Informe seu nome, o endereço de entrega e adicione produtos à sacola.';return;}const t=cart.reduce((a,i)=>a+i.qty*(PRODUCTS.find(x=>x.id===i.id).price||0),0);const disc=couponOn?Math.round(t*0.10*100)/100:0;const total=t-disc;const items=cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);return {id:i.id,qty:i.qty,price:p.price,pv:p.pv||0};});const orderNo='VIV-'+Date.now().toString(36).toUpperCase();const sponsor=session?session.code:(parseIndicador()||null);await saveRecord('orders',{order_no:orderNo,customer_name:nome,address:end,payment:document.getElementById('ckPay').value,total:total,items:items,consultant_code:sponsor,sponsor_code:sponsor,coupon:couponOn?'VIVARTH10':null,discount:disc,status:'aguardando pagamento'});document.getElementById('ckOk').textContent='Pedido '+orderNo+' registrado! Pagamento escolhido: '+document.getElementById('ckPay').value+' (demonstração — ainda não é cobrado). Guarde o número do pedido.';if(couponOn)lsSet('vivarth_coupon_used',true);cart=[];lsSet('vivarth_cart',[]);couponOn=false;render();if(session)renderOffice();}
+async function checkout(){const nome=document.getElementById('ckNome').value.trim();const end=document.getElementById('ckEnd').value.trim();if(!nome||!end||!cart.length){document.getElementById('ckOk').textContent='Informe seu nome, o endereço de entrega e adicione produtos à sacola.';return;}const t=cart.reduce((a,i)=>a+i.qty*(PRODUCTS.find(x=>x.id===i.id).price||0),0);const disc=couponOn?Math.round(t*0.10*100)/100:0;const total=t-disc;const items=cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);return {id:i.id,qty:i.qty,price:p.price,pv:p.pv||0};});const sponsor=session?session.code:(parseIndicador()||null);
+if(sb){
+  const r=await sb.rpc('create_order',{p_customer_name:nome,p_address:end,p_payment:document.getElementById('ckPay').value,p_items:items,p_coupon:couponOn?'VIVARTH10':null,p_consultant_code:sponsor});
+  if(r.error){ document.getElementById('ckOk').textContent=sbMsg(r.error,'Não foi possível registrar o pedido. Tente de novo.'); return; }
+  document.getElementById('ckOk').textContent='Pedido '+r.data.order_no+' registrado! Total '+br(Number(r.data.total))+'. Pagamento escolhido: '+document.getElementById('ckPay').value+' (demonstração — ainda não é cobrado). Guarde o número do pedido.';
+  if(couponOn)lsSet('vivarth_coupon_used',true);cart=[];lsSet('vivarth_cart',[]);couponOn=false;render();if(session)renderOffice();return;
+}
+const orderNo='VIV-'+Date.now().toString(36).toUpperCase();await saveRecord('orders',{order_no:orderNo,customer_name:nome,address:end,payment:document.getElementById('ckPay').value,total:total,items:items,consultant_code:sponsor,sponsor_code:sponsor,coupon:couponOn?'VIVARTH10':null,discount:disc,status:'aguardando pagamento'});document.getElementById('ckOk').textContent='Pedido '+orderNo+' registrado! Pagamento escolhido: '+document.getElementById('ckPay').value+' (demonstração — ainda não é cobrado). Guarde o número do pedido.';if(couponOn)lsSet('vivarth_coupon_used',true);cart=[];lsSet('vivarth_cart',[]);couponOn=false;render();if(session)renderOffice();}
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function statusLabel(c){
   if(!c) return '';
@@ -436,7 +669,6 @@ function updateConsultant(cpf, patch){ cpf=onlyDigits(cpf);
   const rec=cons.find(function(x){ return onlyDigits(x.cpf)===cpf; });
   if(!rec) return null;
   Object.assign(rec, patch); lsSet('vivarth_consultants', cons);
-  if(sb){ try { sb.from('consultants').update(patch).eq('cpf', cpf); } catch(e){} }
   return rec;
 }
 // Emite o ID automaticamente quando os documentos estão aprovados E o pagamento confirmado.
@@ -447,7 +679,6 @@ function maybeIssueId(cpf){ cpf=onlyDigits(cpf);
   if(rec.status==='aprovado' && rec.payment_status==='confirmado'){
     rec.code=nextCode(); rec.id_issued_at=new Date().toISOString();
     lsSet('vivarth_consultants',cons);
-    if(sb){ try{ sb.from('consultants').update({code:rec.code,id_issued_at:rec.id_issued_at}).eq('cpf',cpf); }catch(e){} }
     return rec.code;
   }
   return null;
@@ -475,6 +706,7 @@ async function registerConsultant(e){e.preventDefault();const d={};new FormData(
  if(!(idade>=18)){ document.getElementById('leadOk').textContent='É preciso ser maior de 18 anos para ser consultor.'; return false; }
  const ind=(d.indicador||'').toUpperCase().trim();
  if(ind&&!/^VIV\d{1,10}$/.test(ind)){ document.getElementById('leadOk').textContent='Código do indicador inválido. Ele tem o formato VIV1001 — ou deixe em branco.'; return false; }
+ if(sb){ const ok=await sbRegister(d,docFile,faceFile); if(ok) e.target.reset(); return false; }
  const cons=dedupeConsultants();
  const dup=cons.find(function(c){ return onlyDigits(c.cpf)===d.cpf; });
  if(dup){ currentCpf=dup.cpf; document.getElementById('leadOk').textContent='Este CPF já está cadastrado. Status: '+statusLabel(dup)+'. Acompanhe com o CPF abaixo.'; showStatus(dup); return false; }
@@ -482,14 +714,24 @@ async function registerConsultant(e){e.preventDefault();const d={};new FormData(
  const facePhoto=await readFileDataURL(faceFile);
  const rec={code:null,cpf:d.cpf,nome:d.nome,endereco:d.endereco||'',nascimento:d.nascimento,celular:d.celular,email:d.email,pass_hash:hashPass(d.senha),sponsor_code:(d.indicador||'').toUpperCase().trim()||null,kit:null,status:'pendente',docs_status:'em análise',payment_status:'aguardando kit',payment_method:null,doc_name:docFile.name,face_name:faceFile.name,doc_photo:docPhoto,face_photo:facePhoto,rejection_reason:null,approved_at:null,payment_confirmed_at:null,id_issued_at:null};
  cons.push(rec); lsSet('vivarth_consultants',cons);
- if(sb){ try{ await sb.from('consultants').insert([{code:null,cpf:d.cpf,nome:d.nome,endereco:rec.endereco,nascimento:d.nascimento,celular:d.celular,email:d.email,sponsor_code:rec.sponsor_code,kit:null,status:'pendente',docs_status:'em análise',payment_status:'aguardando kit'}]); }catch(e){ console.warn('Servidor indisponível, salvo localmente',e); } }
  currentCpf=d.cpf;
  document.getElementById('leadOk').textContent='Cadastro recebido! Status: Em análise / Aguardando aprovação. Agora escolha seu kit no passo 2 abaixo.';
  const box=document.getElementById('newIdBox'); box.style.display='block';
  box.innerHTML='Cadastro de <b>'+esc(d.nome)+'</b> recebido. <b>Você ainda não tem ID Vivarth.</b><br>Status: <b>Em análise / Aguardando aprovação</b>'+progressHtml(rec);
  const ks=document.getElementById('kitStep'); if(ks){ ks.style.display='block'; ks.scrollIntoView({behavior:'smooth'}); }
  e.target.reset(); return false;}
-function chooseKit(kit){
+async function chooseKit(kit){
+  if(sb){
+    if(!sbUser){ document.getElementById('kitOk').textContent='Faça login com o e-mail do cadastro para escolher o kit.'; return; }
+    const r=await sb.rpc('choose_kit',{p_kit:kit});
+    if(r.error){ document.getElementById('kitOk').textContent=sbMsg(r.error); return; }
+    sbProfile=r.data;
+    const ks=document.getElementById('kitStep'); if(ks) ks.style.display='none';
+    const ps=document.getElementById('payStep'); if(ps){ ps.style.display='block'; document.getElementById('payKitName').textContent=kit; }
+    showStatus(sbProfile);
+    if(ps) ps.scrollIntoView({behavior:'smooth'});
+    return;
+  }
   if(!currentCpf){ document.getElementById('kitOk').textContent='Faça o cadastro primeiro.'; return; }
   const c=updateConsultant(currentCpf,{kit:kit,payment_status:'aguardando pagamento'});
   if(!c) return;
@@ -499,7 +741,18 @@ function chooseKit(kit){
   showStatus(c);
   if(ps) ps.scrollIntoView({behavior:'smooth'});
 }
-function payKitCurrent(method){
+async function payKitCurrent(method){
+  if(sb){
+    if(!sbUser) return;
+    const r=await sb.rpc('confirm_kit_payment_simulated',{p_method:method});
+    const po=document.getElementById('payOk');
+    if(r.error){ if(po) po.textContent=sbMsg(r.error); return; }
+    sbProfile=r.data;
+    const ps=document.getElementById('payStep'); if(ps) ps.style.display='none';
+    if(po) po.textContent=sbProfile.code?('Pagamento confirmado (simulado). Seu ID Vivarth é '+sbProfile.code+'! Entre no Escritório Virtual com seu e-mail e senha.'):('Pagamento confirmado (simulado). Falta só a aprovação dos documentos pelo dono — seu ID será emitido automaticamente quando ele aprovar.');
+    showStatus(sbProfile);
+    return;
+  }
   if(!currentCpf) return;
   const c=updateConsultant(currentCpf,{payment_status:'confirmado',payment_method:method,payment_confirmed_at:new Date().toISOString()});
   if(!c) return;
@@ -513,17 +766,44 @@ function showStatus(c){
   let h='<p><b>'+esc(c.nome)+'</b> — CPF '+esc(c.cpf)+'<br>Kit: <b>'+esc(c.kit||'—')+'</b><br>Status do cadastro: <b>'+statusLabel(c)+'</b></p>';
   h+=progressHtml(c);
   if(c.status==='rejeitado'){ h+='<p>Seu cadastro <b>não foi aprovado</b>'+(c.rejection_reason?': '+esc(c.rejection_reason):'.')+' Confira os dados e documentos e faça um novo cadastro, se quiser.</p>'; }
+  else if(sb&&!sbUser&&!c.code){ h+='<p>Para continuar (escolher kit e pagar), <a href="#/escritorio"><b>entre com seu e-mail e senha</b></a>.</p>'; }
   else if(!c.kit){ h+='<p><b>Passo 2 — escolha seu kit:</b></p><p><button class="btn gold" onclick="chooseKit(\'Básico\')">Kit Básico (150 PV)</button> <button class="btn gold" onclick="chooseKit(\'Intermediário\')">Kit Intermediário (300 PV)</button> <button class="btn gold" onclick="chooseKit(\'Premium\')">Kit Premium (600 PV)</button></p>'; }
   else if(c.payment_status!=='confirmado'){ h+='<p><b>Passo 3 — pague o kit ('+esc(c.kit)+'):</b> Pix ou cartão, sem boleto.</p><p><button class="btn gold" onclick="payKitCurrent(\'Pix\')">Pagar com Pix (simulado)</button> <button class="btn" onclick="payKitCurrent(\'Cartão de crédito\')">Pagar com cartão (simulado)</button></p><p style="font-size:12px;color:#666">Pagamento simulado por enquanto: nenhum valor é cobrado e nenhum gateway está ligado.</p>'; }
   else if(!c.code){ h+='<p><b>Pagamento confirmado (simulado).</b> Falta só a aprovação dos documentos pelo dono da Vivarth. Quando ele aprovar, seu ID Vivarth é emitido automaticamente aqui mesmo.</p>'; }
-  if(c.code){ h+='<div class="note" style="border:1px dashed #c9a227;padding:10px;margin-top:8px"><b>E-mail de confirmação (simulado):</b><br>Olá '+esc(c.nome)+', seu cadastro foi aprovado e o pagamento do kit foi confirmado. Seu código Vivarth (ID) é <b>'+esc(c.code)+'</b>. Acesse o Escritório Virtual com este ID e a senha criada no cadastro.<br><span style="font-size:12px;color:#666">Nenhum e-mail real foi enviado. O envio real de e-mail com ID e dados de login só acontece quando Supabase + gateway + e-mail forem ligados.</span></div><p>Seu link de indicação: '+esc(referralLink(c.code))+'</p><p><button class="btn gold" onclick="go(\'#/escritorio\')">Abrir meu Escritório Virtual</button></p>'; }
+  if(c.code){ h+=sb
+    ? '<div class="note" style="border:1px dashed #c9a227;padding:10px;margin-top:8px"><b>Cadastro aprovado!</b><br>Seu código Vivarth (ID) é <b>'+esc(c.code)+'</b>. Acesse o Escritório Virtual com seu <b>e-mail e senha</b> do cadastro.</div><p>Seu link de indicação: '+esc(referralLink(c.code))+'</p><p><button class="btn gold" onclick="go(\'#/escritorio\')">Abrir meu Escritório Virtual</button></p>'
+    : '<div class="note" style="border:1px dashed #c9a227;padding:10px;margin-top:8px"><b>E-mail de confirmação (simulado):</b><br>Olá '+esc(c.nome)+', seu cadastro foi aprovado e o pagamento do kit foi confirmado. Seu código Vivarth (ID) é <b>'+esc(c.code)+'</b>. Acesse o Escritório Virtual com este ID e a senha criada no cadastro.<br><span style="font-size:12px;color:#666">Nenhum e-mail real foi enviado no modo demonstração.</span></div><p>Seu link de indicação: '+esc(referralLink(c.code))+'</p><p><button class="btn gold" onclick="go(\'#/escritorio\')">Abrir meu Escritório Virtual</button></p>'; }
   box.innerHTML=h;
 }
-function checkStatus(e){ e.preventDefault(); const cpf=onlyDigits(document.getElementById('statusCpf').value); const c=dedupeConsultants().find(function(x){ return onlyDigits(x.cpf)===cpf; }); const box=document.getElementById('statusBox'); if(!c){ box.innerHTML='<p>Nenhum cadastro encontrado com este CPF neste navegador. Confira o CPF ou faça o cadastro acima.</p>'; return false; } currentCpf=c.cpf; showStatus(c); return false; }
-let ownerAuthed=false; try { ownerAuthed=sessionStorage.getItem('vivarth_owner')==='1'; } catch(e){}
-function ownerLogin(e){ e.preventDefault(); if(document.getElementById('ownerCode').value===OWNER_CODE){ ownerAuthed=true; try{ sessionStorage.setItem('vivarth_owner','1'); }catch(err){} renderOwner(); } else { document.getElementById('ownerOk').textContent='Código do dono incorreto.'; } return false; }
-function ownerLogout(){ ownerAuthed=false; try{ sessionStorage.removeItem('vivarth_owner'); }catch(err){} renderOwner(); }
-function renderOwner(){ const login=document.getElementById('ownerLogin'), dash=document.getElementById('ownerDash'); if(!login||!dash) return; login.style.display=ownerAuthed?'none':'block'; dash.style.display=ownerAuthed?'block':'none'; if(!ownerAuthed) return;
+async function checkStatus(e){ e.preventDefault(); const cpf=onlyDigits(document.getElementById('statusCpf').value); const box=document.getElementById('statusBox');
+ if(sb){
+   if(sbUser){ const p=await sbRefreshProfile(); if(p){ currentCpf=p.cpf; showStatus(p); return false; } }
+   const nasc=document.getElementById('statusNasc').value;
+   if(!nasc){ box.innerHTML='<p>Informe também sua data de nascimento para consultar o status.</p>'; return false; }
+   const r=await sb.rpc('registration_status',{p_cpf:cpf,p_nascimento:nasc});
+   if(r.error){ box.innerHTML='<p>'+esc(sbMsg(r.error))+'</p>'; return false; }
+   if(!r.data){ box.innerHTML='<p>Nenhum cadastro encontrado com este CPF e data de nascimento. Confira os dados ou faça o cadastro acima.</p>'; return false; }
+   showStatus(Object.assign({nome:'Seu cadastro',cpf:cpf},r.data)); return false;
+ }
+ const c=dedupeConsultants().find(function(x){ return onlyDigits(x.cpf)===cpf; }); if(!c){ box.innerHTML='<p>Nenhum cadastro encontrado com este CPF neste navegador. Confira o CPF ou faça o cadastro acima.</p>'; return false; } currentCpf=c.cpf; showStatus(c); return false; }
+let ownerAuthed=false; try { ownerAuthed=!sb&&sessionStorage.getItem('vivarth_owner')==='1'; } catch(e){}
+async function ownerLogin(e){ e.preventDefault();
+ if(sb){
+   const email=document.getElementById('ownerEmail').value.trim().toLowerCase();
+   const pass=document.getElementById('ownerCode').value;
+   const r=await sb.auth.signInWithPassword({email:email,password:pass});
+   if(r.error){ document.getElementById('ownerOk').textContent=sbMsg(r.error); return false; }
+   sbUser=r.data.user;
+   const a=await sb.rpc('my_is_admin'); sbIsAdmin=!!(a&&a.data);
+   if(!sbIsAdmin){ ownerAuthed=false; document.getElementById('ownerOk').textContent='Este e-mail não tem permissão de dono. Confira o e-mail de administrador cadastrado.'; renderOwner(); return false; }
+   ownerAuthed=true; await sbRefreshProfile(); renderOwner(); return false;
+ }
+ if(document.getElementById('ownerCode').value===OWNER_CODE){ ownerAuthed=true; try{ sessionStorage.setItem('vivarth_owner','1'); }catch(err){} renderOwner(); } else { document.getElementById('ownerOk').textContent='Código do dono incorreto.'; } return false; }
+async function ownerLogout(){ ownerAuthed=false; sbIsAdmin=false; try{ sessionStorage.removeItem('vivarth_owner'); }catch(err){}
+ if(sb){ await sb.auth.signOut(); sbUser=null; sbProfile=null; session=null; }
+ renderOwner(); }
+async function renderOwner(){ const login=document.getElementById('ownerLogin'), dash=document.getElementById('ownerDash'); if(!login||!dash) return; login.style.display=ownerAuthed?'none':'block'; dash.style.display=ownerAuthed?'block':'none'; if(!ownerAuthed) return;
+  if(sb){ return renderOwnerSb(); }
   const cons=dedupeConsultants();
   const order={pendente:0,aprovado:1,rejeitado:2};
   cons.sort(function(a,b){ return (order[a.status]||9)-(order[b.status]||9); });
@@ -533,24 +813,117 @@ function renderOwner(){ const login=document.getElementById('ownerLogin'), dash=
     let h='<div style="border:1px solid #e8e2d4;border-radius:10px;padding:12px;margin:10px 0">';
     h+='<p><b>'+esc(c.nome)+'</b> — CPF '+esc(c.cpf)+'<br>Endereço: '+esc(c.endereco||'—')+'<br>E-mail: '+esc(c.email)+' — Celular/WhatsApp: '+esc(c.celular)+'<br>Nascimento: '+esc(c.nascimento||'—')+' — Indicador (padrinho): '+(esc(c.sponsor_code)||'—')+' — Kit: <b>'+esc(c.kit||'—')+'</b><br>Status: <b>'+statusLabel(c)+'</b> — Documentos: <b>'+esc(c.docs_status||'pendente')+'</b> — Pagamento: <b>'+esc(c.payment_status||'—')+'</b>'+(c.payment_method?' ('+esc(c.payment_method)+', simulado)':'')+(c.code?' — ID: <b>'+esc(c.code)+'</b>':'')+(c.rejection_reason?'<br>Motivo da rejeição: '+esc(c.rejection_reason):'')+'</p>';
     h+='<p style="font-size:13px">Documento: '+(c.doc_photo?'<br><img src="'+c.doc_photo+'" alt="Foto do documento" style="max-width:220px;border:1px solid #ddd">':esc(c.doc_name||'não enviado'))+'<br>Rosto: '+(c.face_photo?'<br><img src="'+c.face_photo+'" alt="Foto do rosto" style="max-width:220px;border:1px solid #ddd">':esc(c.face_name||'não enviado'))+'</p>';
-    h+='<p style="font-size:12px;color:#666">As fotos acima só aparecem neste navegador (demonstração). Na versão com Supabase, as fotos ficam no Supabase Storage e o dono as vê aqui pelo link salvo no banco.</p>';
+    h+='<p style="font-size:12px;color:#666">As fotos acima só aparecem neste navegador (modo demonstração).</p>';
     if(c.status==='pendente'){ h+='<button class="btn gold" onclick="approveConsultant(\''+esc(c.cpf)+'\')">Aprovar cadastro</button> <button class="btn" onclick="rejectConsultant(\''+esc(c.cpf)+'\')">Rejeitar cadastro</button><p style="font-size:12px;color:#666">Se o pagamento do kit já estiver confirmado, o ID Vivarth é emitido automaticamente na hora da aprovação.</p>'; }
     if(c.status==='aprovado' && c.code){ h+='<p>ID emitido: <b>'+esc(c.code)+'</b> — link: '+esc(referralLink(c.code))+'</p>'; }
     return h+'</div>';
   }).join('');
 }
-function approveConsultant(cpf){ const c=updateConsultant(cpf,{status:'aprovado',docs_status:'aprovado',approved_at:new Date().toISOString()}); if(!c) return; const issued=maybeIssueId(cpf); renderOwner(); if(issued){ alert('Cadastro aprovado e ID emitido automaticamente: '+issued); } }
-function rejectConsultant(cpf){ const reason=prompt('Motivo da rejeição (opcional — a pessoa vê este motivo ao consultar o status):',''); if(reason===null) return; updateConsultant(cpf,{status:'rejeitado',docs_status:'rejeitado',rejection_reason:(reason||'').trim()||null}); renderOwner(); }
-function officeLogin(e){e.preventDefault();const id=document.getElementById('loginId').value.trim().toUpperCase();const pass=document.getElementById('loginPass').value;
+async function renderOwnerSb(){
+  const list=document.getElementById('ownerList');
+  list.innerHTML='<p>Carregando cadastros...</p>';
+  const r=await sb.rpc('admin_list_consultants');
+  if(r.error){ list.innerHTML='<p>'+esc(sbMsg(r.error))+'</p>'; return; }
+  const cons=r.data||[];
+  if(!cons.length){ list.innerHTML='<p>Nenhum cadastro ainda.</p>'; return; }
+  const parts=[];
+  for(const c of cons){
+    let docImg='não enviado', faceImg='não enviado';
+    if(c.doc_path){ const s=await sb.storage.from('documentos').createSignedUrl(c.doc_path,600); if(s.data) docImg='<br><img src="'+esc(s.data.signedUrl)+'" alt="Foto do documento" style="max-width:220px;border:1px solid #ddd">'; }
+    if(c.face_path){ const s=await sb.storage.from('documentos').createSignedUrl(c.face_path,600); if(s.data) faceImg='<br><img src="'+esc(s.data.signedUrl)+'" alt="Foto do rosto" style="max-width:220px;border:1px solid #ddd">'; }
+    let h='<div style="border:1px solid #e8e2d4;border-radius:10px;padding:12px;margin:10px 0">';
+    h+='<p><b>'+esc(c.nome)+'</b> — CPF '+esc(c.cpf)+'<br>Endereço: '+esc(c.endereco||'—')+'<br>E-mail: '+esc(c.email)+' — Celular/WhatsApp: '+esc(c.celular||'—')+'<br>Nascimento: '+esc(c.nascimento||'—')+' — Indicador (padrinho): '+(esc(c.sponsor_code)||'—')+' — Kit: <b>'+esc(c.kit||'—')+'</b><br>Status: <b>'+statusLabel(c)+'</b> — Documentos: <b>'+esc(c.docs_status||'pendente')+'</b> — Pagamento: <b>'+esc(c.payment_status||'—')+'</b>'+(c.payment_method?' ('+esc(c.payment_method)+', simulado)':'')+(c.code?' — ID: <b>'+esc(c.code)+'</b>':'')+(c.rejection_reason?'<br>Motivo da rejeição: '+esc(c.rejection_reason):'')+'</p>';
+    h+='<p style="font-size:13px">Documento: '+docImg+'<br>Rosto: '+faceImg+'</p>';
+    if(c.status==='pendente'){ h+='<button class="btn gold" onclick="approveConsultant(\''+esc(c.id)+'\')">Aprovar cadastro</button> <button class="btn" onclick="rejectConsultant(\''+esc(c.id)+'\')">Rejeitar cadastro</button><p style="font-size:12px;color:#666">Se o pagamento do kit já estiver confirmado, o ID Vivarth é emitido automaticamente na hora da aprovação.</p>'; }
+    if(c.status==='aprovado'&&c.code){ h+='<p>ID emitido: <b>'+esc(c.code)+'</b> — link: '+esc(referralLink(c.code))+'</p>'; }
+    parts.push(h+'</div>');
+  }
+  list.innerHTML=parts.join('');
+}
+async function approveConsultant(id){
+  if(sb){ const r=await sb.rpc('admin_approve_consultant',{p_id:id});
+    if(r.error){ alert(sbMsg(r.error)); return; }
+    renderOwner(); if(r.data&&r.data.code) alert('Cadastro aprovado e ID emitido automaticamente: '+r.data.code); return; }
+  const c=updateConsultant(id,{status:'aprovado',docs_status:'aprovado',approved_at:new Date().toISOString()}); if(!c) return; const issued=maybeIssueId(id); renderOwner(); if(issued){ alert('Cadastro aprovado e ID emitido automaticamente: '+issued); } }
+async function rejectConsultant(id){ const reason=prompt('Motivo da rejeição (opcional — a pessoa vê este motivo ao consultar o status):',''); if(reason===null) return;
+  if(sb){ const r=await sb.rpc('admin_reject_consultant',{p_id:id,p_reason:(reason||'').trim()||null});
+    if(r.error){ alert(sbMsg(r.error)); return; } renderOwner(); return; }
+  updateConsultant(id,{status:'rejeitado',docs_status:'rejeitado',rejection_reason:(reason||'').trim()||null}); renderOwner(); }
+async function officeLogin(e){e.preventDefault();
+ if(sb){
+   const email=document.getElementById('loginId').value.trim().toLowerCase();
+   const pass=document.getElementById('loginPass').value;
+   const r=await sb.auth.signInWithPassword({email:email,password:pass});
+   if(r.error){ document.getElementById('loginOk').textContent=sbMsg(r.error); return false; }
+   sbUser=r.data.user;
+   const a=await sb.rpc('my_is_admin'); sbIsAdmin=!!(a&&a.data); if(sbIsAdmin) ownerAuthed=true;
+   const p=await sbRefreshProfile();
+   if(!p){ document.getElementById('loginOk').textContent='Login feito, mas ainda não há cadastro de consultor neste e-mail. Conclua o cadastro em Seja um Consultor com este mesmo e-mail.'; go('#/consultor'); return false; }
+   if(!p.code){ document.getElementById('loginOk').textContent='Seu Escritório Virtual ainda não está liberado: '+statusLabel(p)+'. Veja seu progresso abaixo.'; go('#/consultor'); showStatus(p); return false; }
+   renderOffice(); return false;
+ }
+ const id=document.getElementById('loginId').value.trim().toUpperCase();const pass=document.getElementById('loginPass').value;
  const c=ls('vivarth_consultants',[]).find(x=>x.code===id);
  if(!c||c.pass_hash!==hashPass(pass)){ document.getElementById('loginOk').textContent='Código ou senha incorretos. Confira e tente de novo.'; return false; }
  if(!c.code||(c.payment_status&&c.payment_status!=='confirmado')){ document.getElementById('loginOk').textContent='Seu Escritório Virtual ainda não está liberado: '+statusLabel(c)+'. Acompanhe seu cadastro em Seja um Consultor, com o seu CPF.'; return false; }
  session={code:c.code,nome:c.nome}; lsSet('vivarth_session',session); renderOffice(); return false;}
-function officeLogout(){ session=null; lsSet('vivarth_session',null); document.getElementById('officeDash').style.display='none'; document.getElementById('officeLogin').style.display='block'; }
+async function officeLogout(){ session=null; lsSet('vivarth_session',null);
+ if(sb){ await sb.auth.signOut(); sbUser=null; sbProfile=null; sbIsAdmin=false; ownerAuthed=false; }
+ document.getElementById('officeDash').style.display='none'; document.getElementById('officeLogin').style.display='block'; }
 function downline(code, maxLevel){ const cons=dedupeConsultants(); const levels=[[],[],[]]; let frontier=[code];
  for(let l=0;l<3;l++){ const next=[]; cons.forEach(c=>{ if(c.code&&c.sponsor_code&&frontier.includes(c.sponsor_code)){ levels[l].push(c); next.push(c.code); } }); frontier=next; }
  return levels; }
-function renderOffice(){ const me=session?ls('vivarth_consultants',[]).find(x=>x.code===session.code):null; if(!me){ document.getElementById('officeDash').style.display='none'; document.getElementById('officeLogin').style.display='block'; return; }
+async function renderOfficeSb(){
+  const dash=document.getElementById('officeDash'), login=document.getElementById('officeLogin');
+  if(!sbUser){ dash.style.display='none'; login.style.display='block'; return; }
+  const r=await sb.rpc('office_summary');
+  if(r.error||!r.data){ dash.style.display='none'; login.style.display='block';
+    document.getElementById('loginOk').textContent=r.error?sbMsg(r.error):'Entre com seu e-mail e senha.'; return; }
+  const s=r.data, me=s.profile; sbProfile=me;
+  if(!s.active){ dash.style.display='none'; login.style.display='block';
+    document.getElementById('loginOk').textContent='Seu Escritório Virtual ainda não está liberado: '+statusLabel(me)+'. Acompanhe em Seja um Consultor.'; return; }
+  session={code:me.code,nome:me.nome};
+  login.style.display='none'; dash.style.display='block';
+  const pp=Number(s.pp)||0, pg=Number(s.pg)||0, total=pp+pg;
+  let level='Iniciante'; LADDER.forEach(l=>{ if(total>=l[1]) level=l[0]; });
+  const idx=LADDER.findIndex(l=>l[0]===level), next=idx<LADDER.length-1?LADDER[idx+1]:null;
+  const earn=s.earnings||{};
+  const resale=Number(earn.resale)||0, indic=Number(earn.indication)||0;
+  const u1=Number(earn.unilevel1)||0, u2=Number(earn.unilevel2)||0, u3=Number(earn.unilevel3)||0;
+  document.getElementById('offName').textContent=me.nome;
+  document.getElementById('offCode').textContent=me.code;
+  document.getElementById('offTotal').textContent=br(resale+indic+u1+u2+u3);
+  document.getElementById('offPP').textContent=pp+' PV';
+  document.getElementById('offPG').textContent=pg+' PV';
+  document.getElementById('offLevel').textContent=level;
+  document.getElementById('offNext').textContent=next?('Faltam '+(next[1]-total)+' PV para '+next[0]):'Você chegou ao topo da escada!';
+  document.getElementById('offBar').style.width=(next?Math.min(100,total/next[1]*100):100)+'%';
+  document.getElementById('offResale').textContent=br(resale);
+  document.getElementById('offIndic').textContent=br(indic);
+  document.getElementById('offU1').textContent=br(u1);
+  document.getElementById('offU2').textContent=br(u2);
+  document.getElementById('offU3').textContent=br(u3);
+  document.getElementById('offLink').textContent=referralLink(me.code);
+  document.getElementById('offDocs').innerHTML='Documentos: <b>'+esc(me.docs_status||'pendente')+'</b> — '+(me.docs_status==='aprovado'?'documentos aprovados pelo dono.':me.docs_status==='rejeitado'?'documentos não aprovados. Confira o motivo no status do cadastro.':'documentos enviados, aguardando aprovação do dono.');
+  const net=s.network||[], orders=s.orders||[];
+  document.getElementById('offNetwork').innerHTML=net.length?('<table><tr><th>Nível</th><th>Consultor</th><th>Código</th><th>Pedidos</th><th>Vendas</th><th>PV</th></tr>'+net.map(c=>'<tr><td>'+c.level+'</td><td>'+esc(c.nome)+'</td><td>'+esc(c.code)+'</td><td>'+c.orders_count+'</td><td>'+br(Number(c.sales))+'</td><td>'+c.pv+' PV</td></tr>').join('')+'</table>'):'<p>Você ainda não tem indicados. Divulgue seu link de indicação.</p>';
+  document.getElementById('offOrders').innerHTML=orders.length?('<table><tr><th>Pedido</th><th>Data</th><th>Total</th><th>Pagamento</th><th>PV</th></tr>'+orders.map(o=>'<tr><td>'+esc(o.order_no)+'</td><td>'+String(o.created_at||'').slice(0,10)+'</td><td>'+br(Number(o.total))+'</td><td>'+esc(o.payment)+'</td><td>'+o.pv_total+' PV</td></tr>').join('')+'</table>'):'<p>Nenhum pedido registrado ainda. Compre na loja logado ou divulgue seu link para somar pontos.</p>';
+  document.getElementById('offMySales').textContent=br(Number(s.my_sales)||0);
+  document.getElementById('offMySalesPV').textContent=pp+' PV';
+  document.getElementById('offGroupSales').textContent=br(Number(s.group_sales)||0);
+  document.getElementById('offGroupPV').textContent=pg+' PV';
+  document.getElementById('offAllSales').textContent=br((Number(s.my_sales)||0)+(Number(s.group_sales)||0));
+  document.getElementById('offAllPV').textContent=total+' PV';
+  const direct=net.filter(c=>c.level===1);
+  const armHtml=list=>list.length?list.map(c=>'<p><b>'+esc(c.nome)+'</b> ('+esc(c.code)+')<br>'+c.orders_count+' pedido(s) — '+br(Number(c.sales))+' — '+c.pv+' PV</p>').join(''):'<p>Ninguém neste braço ainda.</p>';
+  document.getElementById('offArmL').innerHTML=armHtml(direct.filter((c,i)=>i%2===0));
+  document.getElementById('offArmR').innerHTML=armHtml(direct.filter((c,i)=>i%2===1));
+  document.getElementById('offRefSales').innerHTML=direct.length?('<table><tr><th>Indicado</th><th>Código</th><th>Braço</th><th>Pedidos</th><th>Vendas</th><th>PV</th></tr>'+direct.map((c,i)=>'<tr><td>'+esc(c.nome)+'</td><td>'+esc(c.code)+'</td><td>'+(i%2===0?'Esquerdo':'Direito')+'</td><td>'+c.orders_count+'</td><td>'+br(Number(c.sales))+'</td><td>'+c.pv+' PV</td></tr>').join('')+'</table>'):'<p>Você ainda não tem indicados. Divulgue seu link de indicação.</p>';
+  const setVal=(id,v)=>{ const el=document.getElementById(id); if(el&&v) el.value=v; };
+  setVal('payBank',me.payment_bank); setVal('payAg',me.payment_agency);
+  setVal('payAcc',me.payment_account); setVal('payPix',me.payment_pix);
+}
+function renderOffice(){ if(sb){ return renderOfficeSb(); } const me=session?ls('vivarth_consultants',[]).find(x=>x.code===session.code):null; if(!me){ document.getElementById('officeDash').style.display='none'; document.getElementById('officeLogin').style.display='block'; return; }
  document.getElementById('officeLogin').style.display='none'; document.getElementById('officeDash').style.display='block';
  const orders=ls('vivarth_orders',[]);
  const pvOf=list=>list.reduce((a,o)=>a+(o.items||[]).reduce((x,i)=>x+i.qty*(i.pv||0),0),0);
@@ -598,26 +971,56 @@ function renderOffice(){ const me=session?ls('vivarth_consultants',[]).find(x=>x
 }
 function copyLink(){ const t=document.getElementById('offLink').textContent; if(navigator.clipboard) navigator.clipboard.writeText(t); alert('Link copiado: '+t); }
 function shareWhats(){ const t=document.getElementById('offLink').textContent; window.open('https://wa.me/?text='+encodeURIComponent('Conheça a Vivarth e ganhe 50% revendendo: '+t),'_blank'); }
-function savePayment(e){ e.preventDefault(); if(!session) return false; const cons=dedupeConsultants();
+async function savePayment(e){ e.preventDefault();
+ if(sb){ if(!sbUser) return false;
+   const r=await sb.rpc('save_payment_details',{p_bank:document.getElementById('payBank').value,p_agency:document.getElementById('payAg').value,p_account:document.getElementById('payAcc').value,p_pix:document.getElementById('payPix').value});
+   document.getElementById('recvOk').textContent=r.error?sbMsg(r.error):'Dados de recebimento salvos. O pagamento será feito entre os dias 5 e 15, após o fechamento do dia 30.';
+   if(!r.error) sbProfile=r.data;
+   return false; }
+ if(!session) return false; const cons=dedupeConsultants();
  const rec=cons.find(x=>x.code===session.code); rec.payment={bank:document.getElementById('payBank').value,ag:document.getElementById('payAg').value,acc:document.getElementById('payAcc').value,pix:document.getElementById('payPix').value}; lsSet('vivarth_consultants',cons);
  document.getElementById('recvOk').textContent='Dados de recebimento salvos. O pagamento será feito entre os dias 5 e 15, após o fechamento do dia 30.'; return false; }
-async function saveDocs(e){ e.preventDefault(); if(!session) return false;
+async function saveDocs(e){ e.preventDefault();
  const docFile=document.getElementById('docFront').files[0], faceFile=document.getElementById('docFace').files[0];
  if(!docFile&&!faceFile){ document.getElementById('docOk').textContent='Escolha a foto do documento e/ou a foto do rosto antes de enviar.'; return false; }
+ if(sb){ if(!sbUser) return false;
+   try{
+     const docPath=docFile?await sbUploadDoc(docFile,'documento'):null;
+     const facePath=faceFile?await sbUploadDoc(faceFile,'rosto'):null;
+     const r=await sb.rpc('update_my_documents',{p_doc_path:docPath,p_face_path:facePath});
+     if(r.error) throw r.error;
+     sbProfile=r.data;
+     document.getElementById('docOk').textContent='Documentos enviados. Status: em análise.';
+     renderOffice();
+   }catch(err){ document.getElementById('docOk').textContent=sbMsg(err,'Não foi possível enviar os documentos.'); }
+   return false; }
+ if(!session) return false;
  const cons=dedupeConsultants(); const rec=cons.find(x=>x.code===session.code);
  if(rec){ if(docFile) rec.doc_photo=await readFileDataURL(docFile); if(faceFile) rec.face_photo=await readFileDataURL(faceFile);
    rec.docs_status='em análise'; if(rec.status==='rejeitado') rec.status='pendente'; lsSet('vivarth_consultants',cons); }
  document.getElementById('docOk').textContent='Documentos enviados. Status: em análise.'; renderOffice(); return false; }
-async function saveLead(e,type){e.preventDefault();const d={};new FormData(e.target).forEach((v,k)=>d[k]=v);const table=type==='divulgador'?'promoters':'job_applications';await saveRecord(table,d);const msg='Cadastro enviado! Nossa equipe vai analisar e entrar em contato.';if(type==='divulgador')document.getElementById('divOk').textContent=msg;if(type==='trabalho')document.getElementById('trOk').textContent=msg;e.target.reset();return false;}
+async function saveLead(e,type){e.preventDefault();const d={};new FormData(e.target).forEach((v,k)=>d[k]=v);const table=type==='divulgador'?'promoters':'job_applications';
+ if(sb){
+   const row=type==='divulgador'
+     ? {nome:d.nome,celular:d.celular||null,endereco:d.endereco||null,facebook:d.facebook||null,instagram:d.instagram||null,tiktok:d.tiktok||null,kwai:d.kwai||null}
+     : {nome:d.nome,nascimento:d.nascimento||null,celular:d.celular||null,email:d.email||null,curriculo_nome:(d.curriculo&&d.curriculo.name)?d.curriculo.name:null};
+   const r=await sb.from(table).insert([row]);
+   const msg=r.error?sbMsg(r.error,'Não foi possível enviar. Tente de novo.'):'Cadastro enviado! Nossa equipe vai analisar e entrar em contato.';
+   if(type==='divulgador')document.getElementById('divOk').textContent=msg;
+   if(type==='trabalho')document.getElementById('trOk').textContent=msg;
+   if(!r.error)e.target.reset();
+   return false;
+ }
+ await saveRecord(table,d);const msg='Cadastro enviado! Nossa equipe vai analisar e entrar em contato.';if(type==='divulgador')document.getElementById('divOk').textContent=msg;if(type==='trabalho')document.getElementById('trOk').textContent=msg;e.target.reset();return false;}
 function sim(){const q=+document.getElementById('simQ').value||0,d=+document.getElementById('simD').value||0;document.getElementById('simOut').innerHTML='<b>'+q+' por dia × '+d+' dias = '+(q*d)+' perfumes.</b> Lucro de exemplo: R$ '+((q*d*60).toFixed(2).replace('.',','))+' (R$ 60,00 por perfume). Exemplo, não promessa.'}
 function slide(n){document.querySelectorAll('.slide').forEach((s,i)=>s.classList.toggle('on',i===n));document.querySelectorAll('.dots button').forEach((b,i)=>b.classList.toggle('on',i===n));}
 function go(h){location.hash=h;}
 function setQ(v){var q=document.getElementById('q');if(q)q.value=v;render();window.scrollTo(0,0);}
-function route(){const h=location.hash||'#/';const view=h.startsWith('#/consultor')?'consultor':h.startsWith('#/area-do-dono')?'dono':h.startsWith('#/escritorio')?'escritorio':h.startsWith('#/divulgador')?'divulgador':h.startsWith('#/trabalhe')?'trabalho':h.startsWith('#/faq')?'faq':h.startsWith('#/privacidade')?'privacidade':h.startsWith('#/termos')?'termos':h.startsWith('#/trocas')?'trocas':h.startsWith('#/rastrear')?'rastrear':'loja';document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));document.getElementById('view-'+view).classList.add('on');
+function route(){const h=location.hash||'#/';const view=h.startsWith('#/nova-senha')?'nova-senha':h.startsWith('#/consultor')?'consultor':h.startsWith('#/area-do-dono')?'dono':h.startsWith('#/escritorio')?'escritorio':h.startsWith('#/divulgador')?'divulgador':h.startsWith('#/trabalhe')?'trabalho':h.startsWith('#/faq')?'faq':h.startsWith('#/privacidade')?'privacidade':h.startsWith('#/termos')?'termos':h.startsWith('#/trocas')?'trocas':h.startsWith('#/rastrear')?'rastrear':'loja';document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));document.getElementById('view-'+view).classList.add('on');
  const ind=parseIndicador();
  if(ind){ const banner=document.getElementById('sponsorBanner'); banner.style.display='block'; document.getElementById('sponsorText').innerHTML='Você foi indicado pelo consultor <b>'+esc(ind)+'</b>. Cadastre-se como consultor e ele será seu padrinho — você começa na rede dele.'; const li=document.getElementById('leadIndicador'); if(li&&!li.value) li.value=ind; }
  render(); if(view==='escritorio') renderOffice(); if(view==='dono') renderOwner(); if(view==='consultor') sim(); window.scrollTo(0,0);}
-window.addEventListener('hashchange',route);route(); if(!ls('vivarth_cookies_ok',false)) document.getElementById('cookieBar').classList.add('on');setInterval(()=>{const cur=[...document.querySelectorAll('.slide')].findIndex(s=>s.classList.contains('on'));slide((cur+1)%4)},6000);
+window.addEventListener('hashchange',route);route(); sbInit(); if(!ls('vivarth_cookies_ok',false)) document.getElementById('cookieBar').classList.add('on');setInterval(()=>{const cur=[...document.querySelectorAll('.slide')].findIndex(s=>s.classList.contains('on'));slide((cur+1)%4)},6000);
 </script>
 </body>
 </html>
