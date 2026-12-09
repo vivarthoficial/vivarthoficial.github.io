@@ -60,9 +60,10 @@ Vivarth, com as fotos reais dos produtos.
   nome e fragrâncias próprios da Vivarth. Preço único R$ 119,99 para todos os Gold, masculino ou
   feminino; consultor paga conforme o desconto do kit (30/40/50%). Alta fixação, com duração de
   até 8 horas na pele. Números 00 a 50 = masculino, 51 a 99 = feminino; frascos iguais, só mudam
-  a fragrância e o número. A seção Gold na home tem abas Masculino (Nº 00 a 50) e Feminino
-  (Nº 51 a 99) com uma grade de números clicáveis: a pessoa escolhe o número e só então vê a
-  foto, o preço e o botão COMPRAR daquele número — sem rolar por todas as fotos. Números ainda
+  a fragrância e o número. A seção Gold na home é enxuta: apresentação curta, foto do Gold Nº 00
+  e abas Masculino (Nº 00 a 50) e Feminino (Nº 51 a 99) com um campo para a pessoa digitar o
+  número que quer e pesquisar — sem grade de números e sem rolar por todas as fotos. Ao pesquisar,
+  ela vê a foto, o preço e o botão COMPRAR daquele número. Números ainda
   sem produto no catálogo aparecem como “em breve” (sem compra); hoje só existem os Nº 00–05
   (todos masculinos) — os demais números entram depois, conforme a tabelinha e as fotos que o
   Maicon vai enviar uma por uma. Nenhuma fragrância/referência foi inventada.
