@@ -27,7 +27,7 @@
 *{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#222;background:#fff}
 a{color:inherit;text-decoration:none}button{cursor:pointer;font-family:inherit}
 .topbar{background:var(--beige);font-size:13px;padding:8px 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.topbar b{color:#8a6d00}.topbar a{font-weight:700}
+.topbar b{color:#8a6d00}.topbar a{font-weight:700}.topbar .office-link{font-weight:600;font-size:12px;text-decoration:underline;opacity:.85}
 header{position:sticky;top:0;z-index:25;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.06);padding:14px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;max-width:1200px;margin:0 auto}
 .brand{display:inline-flex;align-items:center;gap:10px}.brand .vmark{font-family:Georgia,'Times New Roman',serif;font-size:46px;line-height:.9;color:var(--gold);font-weight:700}.brand .vname{font-size:26px;font-weight:900;letter-spacing:5px;color:#111}.logoimg{background:transparent;border-radius:12px;padding:2px 0;display:inline-flex;align-items:center}.logoimg img{display:block;height:auto}.brand .logoimg{padding:2px 0}.brand .logoimg img{height:40px;width:auto}.logoimg.big{padding:4px 0}.logoimg.big img{width:190px;max-width:60vw}.logoimg.foot img{width:150px}.viewlogo{margin:6px 0 14px}.viewlogo img{height:44px;width:auto}.popsearch{max-width:1200px;margin:0 auto;padding:8px 16px 0;font-size:13px;color:var(--mut)}.popsearch b{color:#111}.popsearch a{color:#8a6d00;font-weight:700;margin:0 3px}
 .search{flex:1;min-width:220px;display:flex}.search input{flex:1;padding:12px;border:2px solid var(--beige);border-radius:20px 0 0 20px;outline:none}.search button{border:none;background:var(--gold);color:#fff;padding:0 18px;border-radius:0 20px 20px 0;font-weight:700}
@@ -113,7 +113,8 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 #view-consultor section{margin:64px 0}
 #view-consultor h2{font-size:32px;text-align:center}
 #view-consultor .sub{text-align:center}
-.lp-logo{text-align:left;padding:18px 0 8px}
+.lp-logo{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0 8px}
+.lp-office-link{font-size:13px;font-weight:700;text-decoration:underline;white-space:nowrap;color:#111}
 .lp-logo img{height:44px;width:auto}
 .lp-hero-form{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:stretch;margin:8px 0 0}
 .lp-hero{position:relative;background:#111;color:#fff;border-radius:22px;padding:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:480px}
@@ -277,7 +278,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 </style>
 </head>
 <body>
-<div class="topbar"><span>Frete <b>GRÁTIS</b> nas compras a partir de <b>R$ 149,99</b> para todo o Brasil</span><span><a href="#/consultor">SEJA UM CONSULTOR</a></span></div>
+<div class="topbar"><span>Frete <b>GRÁTIS</b> nas compras a partir de <b>R$ 149,99</b> para todo o Brasil</span><span><a href="#/consultor">SEJA UM CONSULTOR</a> &nbsp;·&nbsp; <a class="office-link" href="#/escritorio">Escritório Virtual</a></span></div>
 <header>
 <button class="hbtn menuBtn" onclick="document.querySelector('nav').classList.toggle('open')" aria-label="Abrir menu">☰</button><a class="brand" href="#/" aria-label="Vivarth — página inicial"><span class="logoimg"><img src="img/logo-oficial-horizontal.png" alt="Vivarth"></span></a>
 <div class="search"><input id="q" type="search" aria-label="Buscar produtos" placeholder="O que você procura hoje?" oninput="render()"><button onclick="render()" aria-label="Buscar">Buscar</button></div>
@@ -322,7 +323,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <!-- CONSULTOR -->
 <div id="view-consultor" class="view"><main>
 <!-- Depoimentos em vídeo e foto de duas pessoas conversando/fazendo negócio são material futuro do Maicon: os 3 slots do carrossel estão prontos e marcados como "Vídeo em breve", sem inventar depoimento. -->
-<div class="lp-logo"><a href="#/" aria-label="Vivarth — página inicial"><img src="img/logo-oficial-horizontal.png" alt="Vivarth"></a></div>
+<div class="lp-logo"><a href="#/" aria-label="Vivarth — página inicial"><img src="img/logo-oficial-horizontal.png" alt="Vivarth"></a><a class="lp-office-link" href="#/escritorio">Escritório Virtual</a></div>
 
 <section class="lp-hero-form" style="margin-top:0">
 <div class="lp-hero">
