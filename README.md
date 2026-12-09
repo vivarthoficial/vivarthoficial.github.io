@@ -42,30 +42,25 @@ Vivarth, com as fotos reais dos produtos.
 - Preços reais: Body Splash R$ 59,99 / R$ 29,99 consultor, 30 PV;
   Vivarth Gold Nº 00–99 R$ 119,99 / R$ 59,99 consultor, 60 PV. Thermo Pro+,
   Creatine Gummies e Bumby estão com preço a atualizar.
-- Seja um Consultor: landing page de recrutamento em coluna central
-  mobile-first (logo, hero escuro com margem de revenda de 50% e CTA,
-  formulário logo no topo, 3 passos, simulador, benefícios, kits, plano de
-  carreira, FAQ em acordeão e CTAs repetidos voltando ao formulário).
-  Formulário na ordem CPF, nome, nascimento, celular/WhatsApp, e-mail,
-  endereço, senha, código do indicador opcional (oculto quando vem pelo
-  link, com bloco "Patrocinador • ID VIVxxxx"), fotos do documento e do
-  rosto e aceite obrigatório da Política de Privacidade, com erros por
-  campo. Depois: escolha do kit, pagamento do kit (Pix ou cartão,
+- Seja um Consultor: página enxuta de cadastro em coluna central
+  mobile-first (hero curto, formulário direto no topo, 3 passos curtos,
+  simulador, 6 benefícios de uma frase, FAQ curto e CTAs repetidos).
+  Quem chega já foi convencido pelo patrocinador: sem plano de carreira,
+  prêmios, kits detalhados ou explicações longas na página — carreira,
+  premiações e bônus serão definidos depois. Formulário na ordem CPF,
+  nome, nascimento, celular/WhatsApp, e-mail, endereço, senha, código do
+  indicador opcional (oculto quando vem pelo link, com bloco
+  "Patrocinador • ID VIVxxxx"), fotos do documento e do rosto e aceite
+  obrigatório da Política de Privacidade, com erros por campo. Depois:
+  escolha de um dos 3 kits (Básico 150 PV, Intermediário 300 PV, Premium
+  600 PV; valores a atualizar), pagamento do kit (Pix ou cartão,
   simulado), aprovação dos documentos pelo dono e liberação do ID e do
-  Escritório Virtual. Simulador por produto (foto, preço de venda,
-  quantidade −/+ e ganho estimado de 50% do total, com aviso de que é
+  Escritório Virtual. Status do cadastro fica num link pequeno expansível
+  ("Já se cadastrou? Acompanhe aqui"). Simulador por produto (foto, preço
+  de venda, quantidade −/+ e ganho estimado de 50%, com aviso de
   estimativa sem garantia; só produtos com preço conhecido). Sem
   depoimentos fictícios: fotos de pessoas com produto e vídeos próprios
-  entram depois, nos espaços já marcados no código
-  (`data-media-slot`). Kits Básico 150 PV /
-  Intermediário 300 PV / Premium 600 PV, escada Iniciante 0, Revendedor 300,
-  Líder 600, Líder Bronze 1.200, Líder Prata 2.500, Líder Ouro 5.000,
-  Esmeralda 10.000, Rubi 20.000, Safira 40.000, Embaixador Vivarth 80.000 PV
-  (PP+PG), fechamento dia 30, pagamento dias 5–15, FAQ. Prêmios no topo
-  (cruzeiro, viagem internacional, carro) estão marcados como "a confirmar",
-  sem nome de carro nem destino. Exemplo — regra a confirmar: rede vendeu
-  R$ 50.000, comissão R$ 5.000 (10%); o percentual ainda será confirmado no
-  plano e não é uma regra definitiva.
+  entram depois.
 - Código Vivarth (ID) e link de indicação: o ID (ex.: VIV1001) só é emitido
   depois da aprovação dos documentos pelo dono e da confirmação do pagamento
   do kit. Com o ID, a pessoa recebe o link de indicação
@@ -73,15 +68,20 @@ Vivarth, com as fotos reais dos produtos.
   entra por ele. Antes disso, não há ID nem link de indicação.
 - Escritório Virtual: com o Supabase ligado, login com e-mail + senha
   (o ID Vivarth aparece dentro); sem Supabase (demonstração), login com
-  código Vivarth (ID) + senha. Mostra
-  pontos PP e PG, nível e progresso na escada, ganhos do mês (revenda 50%,
-  indicação 10%, unilevel 5%/3%/2%), vendas próprias, vendas do grupo,
-  pessoas cadastradas, rede binária (braço esquerdo / braço direito), vendas
-  de cada indicado e comissões, link de indicação, rede em 3 níveis,
-  pedidos, dados de recebimento (banco/Pix no nome e CPF da pessoa) e
-  verificação de documentos (foto do documento e do rosto). Exemplo — regra
-  a confirmar: rede vendeu R$ 50.000, comissão R$ 5.000 (10%); o percentual
-  ainda será confirmado no plano e não é uma regra definitiva.
+  código Vivarth (ID) + senha. Cards de saldo a receber, pontos PP e PG,
+  pedidos indicados e pessoas na rede; link de indicação (copiar/
+  WhatsApp); **Comprar com desconto** (produtos com preço definido, preço
+  público riscado e preço de consultor, sacola e checkout pelo preço de
+  consultor, pedido ligado ao consultor logado — Thermo Pro+, Creatine
+  Gummies e Bumby entram quando tiverem preço); **Indicar produtos**
+  (copiar link e WhatsApp por produto, no formato
+  `?indicador=VIV1001#/produto/gold00`, que abre o produto já com o
+  consultor vinculado e a compra rastreada); comissões registradas
+  (revenda, indicação e unilevel dos dados existentes, sem regra nova de
+  bônus/carreira), vendas próprias e do grupo, rede em 3 níveis sem
+  expor CPF/e-mail de indicados, vendas de cada indicado, pedidos, dados
+  de recebimento e verificação de documentos. Sem seção de prêmios ou
+  plano de carreira por enquanto.
 - Seja um Divulgador: só um link pequeno e discreto no rodapé (como Trabalhe
   Conosco), sem banner, seção grande nem aba no topo. O formulário (nome,
   telefone, endereço, Facebook, Instagram, TikTok e Kwai) continua em
@@ -177,14 +177,12 @@ dos documentos` (quando o pagamento vem antes) → `Ativo — ID emitido`. Ou
    pagamento do kit" e o ID é emitido automaticamente quando o pagamento for
    confirmado.
 
-### Rede binária no Escritório Virtual
+### Rede no Escritório Virtual
 
-Os indicados diretos aparecem divididos em **braço esquerdo** e **braço
-direito**, com as vendas de cada indicado (pedidos, valor e PV), além das
-vendas próprias e das vendas do grupo. Distribuição de demonstração: 1º, 3º
-e 5º indicados no braço esquerdo; 2º, 4º e 6º no braço direito. A regra de
-posicionamento será definida pelo dono.
-
+O Escritório mostra pessoas na rede, pedidos indicados, vendas de cada
+indicado (pedidos, valor e PV), rede em até 3 níveis e as vendas próprias
+e do grupo. Posicionamento binário (braços) e plano de carreira/prêmios
+serão definidos depois, com calma.
 ## Supabase de verdade (como ligar)
 
 O código já está pronto: com `SUPABASE_URL` e `SUPABASE_ANON_KEY`

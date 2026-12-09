@@ -84,7 +84,7 @@ footer{background:#faf6ec;padding:30px 16px;margin-top:30px}
 /* ===== Seja Consultor: landing de recrutamento (coluna central) ===== */
 #view-consultor{background:#f7f1e3;padding:0 0 8px}
 #view-consultor main{max-width:560px;padding:0 16px 40px}
-#view-consultor section{margin:30px 0}
+#view-consultor section{margin:24px 0}
 #view-consultor h2{font-size:24px;text-align:center}
 #view-consultor .sub{text-align:center}
 .lp-logo{text-align:center;padding:20px 0 14px}
@@ -141,7 +141,22 @@ footer{background:#faf6ec;padding:30px 16px;margin-top:30px}
 #view-consultor details.faqItem summary::after{content:"▾";color:#8a6d00;font-weight:900}
 #view-consultor details.faqItem[open] summary::after{content:"▴"}
 #view-consultor details.faqItem p{color:#444;line-height:1.55}
-@media(max-width:700px){#view-consultor main{padding:0 12px 36px}.lp-hero h1{font-size:26px}.sim-grid{gap:10px}.lp-card{padding:18px}}
+.lp-status{background:#fff;border-radius:16px;padding:14px 18px;margin:18px 0;box-shadow:0 3px 12px rgba(0,0,0,.05)}
+.lp-status summary{font-weight:800;cursor:pointer;color:#8a6d00}
+.lp-status form{margin-top:12px}
+.off-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:12px 0 24px}
+.off-item{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.off-item .off-ph{height:130px;background:#faf6ec;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.off-item .off-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.off-item .off-bd{padding:12px;display:flex;flex-direction:column;gap:5px;flex:1}
+.off-item h3{font-size:14px;margin:0;line-height:1.35}
+.off-item .old{font-size:13px}
+.off-item .price{font-size:19px}
+.off-item .off-actions{margin-top:auto;display:grid;gap:7px;padding-top:8px}
+.off-item .off-actions .btn{padding:11px}
+.off-item .off-row{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.off-item .off-row .hbtn{padding:10px 6px;font-size:13px}
+@media(max-width:700px){#view-consultor main{padding:0 12px 36px}.lp-hero h1{font-size:26px}.sim-grid{gap:10px}.lp-card{padding:18px}.off-grid{grid-template-columns:1fr 1fr;gap:10px}}
 </style>
 </head>
 <body>
@@ -188,109 +203,86 @@ footer{background:#faf6ec;padding:30px 16px;margin-top:30px}
 
 <!-- CONSULTOR -->
 <div id="view-consultor" class="view"><main>
-<!-- Estrutura pronta para fotos de pessoas com produto e vídeos próprios
-     (material futuro do Maicon): trocar a imagem do hero e adicionar a
-     seção de vídeos entre o simulador e os benefícios, sem depoimento fictício. -->
+<!-- Fotos de pessoas com produto e vídeos próprios entram depois (material futuro do Maicon). -->
 <div class="lp-logo"><span class="logoimg big"><img src="img/logo-vivarth.jpg" alt="Vivarth"></span></div>
 <div class="lp-hero" data-media-slot="hero-consultor">
 <img src="01.jpeg" alt="Perfume Vivarth Gold Nº 00">
-<h1>Revenda com 50% de margem e construa sua rede</h1>
-<p>Compre os produtos Vivarth pela metade do preço público, venda no seu ritmo — presencial ou pelo seu link de indicação — e acompanhe pontos, pedidos e comissões no Escritório Virtual. O resultado depende das suas vendas: aqui não há ganho garantido.</p>
+<h1>Seja consultor Vivarth</h1>
+<p>Revenda com 50% de margem, no seu ritmo.</p>
 <button type="button" class="lp-cta" onclick="scrollLead()">Quero me cadastrar</button>
 </div>
 
 <div class="lp-card" id="cadastroCard">
-<h2 id="lead">Comece seu cadastro de consultor</h2>
-<p class="sub" style="text-align:left">Preencha seus dados para validação. O cadastro fica <b>em análise</b> até o dono aprovar os documentos; com a aprovação e o pagamento do kit, você recebe seu <b>código Vivarth (ID)</b>, seu link de indicação e o acesso ao Escritório Virtual.</p>
-<div class="lp-steps-progress" aria-hidden="true"><span>1. Dados</span><span>2. Kit</span><span>3. Pagamento</span><span>4. Aprovação e ID</span></div>
+<h2 id="lead">Comece seu cadastro</h2>
+<p class="sub" style="text-align:left">Preencha seus dados para validação.</p>
 <form id="leadForm" onsubmit="return registerConsultant(event)" novalidate>
-<p class="lp-form-sec">Seus dados</p>
 <label>CPF<input required placeholder="000.000.000-00" name="cpf" id="leadCpf" inputmode="numeric" autocomplete="off"><span class="ferr" id="err-cpf"></span></label>
 <label>Nome completo<input required placeholder="Seu nome completo" name="nome" id="leadNome" autocomplete="name"><span class="ferr" id="err-nome"></span></label>
 <label>Data de nascimento<input required type="date" name="nascimento" id="leadNascimento"><span class="ferr" id="err-nascimento"></span></label>
 <label>Celular / WhatsApp<input required placeholder="(00) 00000-0000" name="celular" id="leadCelular" type="tel" autocomplete="tel"><span class="ferr" id="err-celular"></span></label>
 <label>E-mail<input required type="email" placeholder="voce@exemplo.com" name="email" id="leadEmail" autocomplete="email"><span class="ferr" id="err-email"></span></label>
-<p class="lp-form-sec">Endereço e acesso</p>
 <label>Endereço completo<input required placeholder="Rua, número, bairro, cidade/UF" name="endereco" id="leadEndereco" autocomplete="street-address"><span class="ferr" id="err-endereco"></span></label>
 <label>Crie uma senha<input required type="password" placeholder="Mínimo 6 caracteres" name="senha" id="leadSenha" minlength="6" autocomplete="new-password"><span class="ferr" id="err-senha"></span></label>
-<label id="indicadorWrap">Código do consultor que indicou (opcional)<input placeholder="Ex.: VIV1001" name="indicador" id="leadIndicador"><span class="ferr" id="err-indicador"></span></label>
-<p class="lp-form-sec">Documentos para aprovação</p>
+<label id="indicadorWrap">Código de quem indicou (opcional)<input placeholder="Ex.: VIV1001" name="indicador" id="leadIndicador"><span class="ferr" id="err-indicador"></span></label>
 <label>Foto do documento<input required type="file" accept="image/*" id="regDoc"><span class="ferr" id="err-doc"></span></label>
 <label>Foto do rosto<input required type="file" accept="image/*" id="regFace"><span class="ferr" id="err-face"></span></label>
-<label class="lp-check"><input required type="checkbox" name="privacidade" id="leadPrivacidade"><span>Li e concordo com a <a href="#/privacidade">Política de Privacidade</a> e autorizo o uso dos meus dados e documentos para análise e criação do meu cadastro de consultor.</span></label>
+<label class="lp-check"><input required type="checkbox" name="privacidade" id="leadPrivacidade"><span>Concordo com a <a href="#/privacidade">Política de Privacidade</a> e autorizo o uso dos meus dados para o cadastro.</span></label>
 <span class="ferr" id="err-privacidade"></span>
 <div id="sponsorBlock"><span id="sponsorAvatar" aria-hidden="true">V</span><span><b>Seu patrocinador</b><small id="sponsorBlockText">Patrocinador • ID</small></span></div>
 <button type="submit" class="lp-cta">Validar e continuar</button>
 <p id="leadOk" role="status"></p></form>
 <div id="newIdBox" style="display:none" class="note"></div>
 </div>
-<div id="kitStep" style="display:none" class="note"><h2>Passo 2 — Escolha seu kit de entrada</h2><p>Escolha um dos 3 kits. Valores dos kits ainda serão atualizados. O PV é travado no preço público, não no valor pago.</p><div class="steps"><div class="step"><b>Kit Básico</b><p>150 PV — começa como Iniciante.</p><button class="btn gold" onclick="chooseKit('Básico')">Escolher Básico</button></div><div class="step"><b>Kit Intermediário</b><p>300 PV — começa como Revendedor.</p><button class="btn gold" onclick="chooseKit('Intermediário')">Escolher Intermediário</button></div><div class="step"><b>Kit Premium</b><p>600 PV — começa como Líder.</p><button class="btn gold" onclick="chooseKit('Premium')">Escolher Premium</button></div></div><p id="kitOk"></p></div>
-<div id="payStep" style="display:none" class="note"><h2>Passo 3 — Pagamento do kit</h2><p>Kit escolhido: <b id="payKitName"></b>. Pague com Pix ou cartão, sem boleto.</p><p><button class="btn gold" onclick="payKitCurrent('Pix')">Pagar com Pix (simulado)</button> <button class="btn" onclick="payKitCurrent('Cartão de crédito')">Pagar com cartão (simulado)</button></p><p style="font-size:12px;color:#666">Pagamento simulado por enquanto: nenhum valor é cobrado e nenhum gateway está ligado. Na versão final, a confirmação virá do gateway de pagamento.</p><p id="payOk"></p></div>
+<div id="kitStep" style="display:none" class="note"><h2>Escolha seu kit</h2><div class="steps"><div class="step"><b>Kit Básico</b><p>150 PV</p><button class="btn gold" onclick="chooseKit('Básico')">Escolher Básico</button></div><div class="step"><b>Kit Intermediário</b><p>300 PV</p><button class="btn gold" onclick="chooseKit('Intermediário')">Escolher Intermediário</button></div><div class="step"><b>Kit Premium</b><p>600 PV</p><button class="btn gold" onclick="chooseKit('Premium')">Escolher Premium</button></div></div><p style="font-size:12px;color:#666">Valores dos kits a atualizar.</p><p id="kitOk"></p></div>
+<div id="payStep" style="display:none" class="note"><h2>Pagamento do kit</h2><p>Kit escolhido: <b id="payKitName"></b>. Pix ou cartão, sem boleto.</p><p><button class="btn gold" onclick="payKitCurrent('Pix')">Pagar com Pix (simulado)</button> <button class="btn" onclick="payKitCurrent('Cartão de crédito')">Pagar com cartão (simulado)</button></p><p style="font-size:12px;color:#666">Pagamento simulado por enquanto: nenhum valor é cobrado.</p><p id="payOk"></p></div>
 
-<div class="lp-card">
-<h2 style="text-align:left">Já se cadastrou? Acompanhe seu cadastro</h2>
-<p class="note" id="statusNote">Digite o CPF do cadastro para ver o status: em análise, kit escolhido, pagamento, aprovação dos documentos e liberação do ID.</p>
+<details class="lp-status" id="statusDetails">
+<summary>Já se cadastrou? Acompanhe aqui</summary>
+<p class="note" id="statusNote">Digite o CPF do cadastro para ver o status.</p>
 <form onsubmit="return checkStatus(event)"><label>CPF do cadastro<input required placeholder="000.000.000-00" id="statusCpf" inputmode="numeric"></label><label id="statusNascWrap" style="display:none">Data de nascimento<input type="date" id="statusNasc"></label><button type="submit" class="btn">Ver meu status</button></form>
 <div id="statusBox" style="margin-top:12px"></div>
-</div>
+</details>
 
 <section>
-<h2>3 passos para ser consultor Vivarth</h2>
-<p class="sub">Simples, online e no seu ritmo.</p>
-<div class="lp-step"><span class="num">1</span><div><h3>Escolha seu kit de entrada</h3><p>Básico (150 PV), Intermediário (300 PV) ou Premium (600 PV), conforme seu objetivo e o tamanho do estoque que quer começar.</p></div></div>
-<div class="lp-step"><span class="num">2</span><div><h3>Envie os documentos e aguarde a aprovação</h3><p>Foto do documento e do rosto para análise do dono. Com os documentos aprovados e o kit pago, seu ID Vivarth, seu link de indicação e o Escritório Virtual são liberados.</p></div></div>
-<div class="lp-step"><span class="num">3</span><div><h3>Venda presencial ou digital</h3><p>Revenda com 50% de margem, compartilhe seu link de indicação pelo WhatsApp e acompanhe pedidos, pontos e rede no Escritório Virtual.</p></div></div>
+<h2>3 passos para começar</h2>
+<div class="lp-step"><span class="num">1</span><div><h3>Escolha seu kit</h3><p>Básico, Intermediário ou Premium.</p></div></div>
+<div class="lp-step"><span class="num">2</span><div><h3>Envie os documentos</h3><p>Após a aprovação e o pagamento, seu ID é liberado.</p></div></div>
+<div class="lp-step"><span class="num">3</span><div><h3>Comece a vender</h3><p>Presencial ou pelo seu link de indicação.</p></div></div>
 <button type="button" class="lp-cta" onclick="scrollLead()">Fazer meu cadastro</button>
 </section>
 
 <section>
-<h2>Simule seu ganho de revenda</h2>
-<p class="sub">Escolha as quantidades e veja na hora quanto seria sua margem de 50% sobre essas vendas.</p>
+<h2>Simule seu ganho</h2>
+<p class="sub">Escolha as quantidades e veja sua margem de 50%.</p>
 <div class="sim-result"><small>Ganho estimado</small><b id="simTotal">R$ 0,00</b><span id="simOut">Selecione produtos abaixo para simular.</span></div>
 <div class="sim-grid" id="simGrid" data-media-slot="simulador-produtos"></div>
-<p style="font-size:12px;color:#666;text-align:center">Estimativa de margem de revenda (50% do preço público). Não é promessa nem garantia de ganho: o resultado depende das suas vendas.</p>
-<button type="button" class="lp-cta" onclick="scrollLead()">Quero começar a vender</button>
+<p style="font-size:12px;color:#666;text-align:center">Estimativa de margem, sem garantia de ganho.</p>
+<button type="button" class="lp-cta" onclick="scrollLead()">Quero começar</button>
 </section>
 
 <section>
-<h2>Por que ser consultor Vivarth</h2>
-<p class="sub">O que você recebe ao entrar para a rede.</p>
+<h2>Por que ser consultor</h2>
 <div class="lp-benefits">
-<div class="lp-benefit"><span class="ic">%</span><div><h3>Revenda com 50% de margem</h3><p>Compre pela metade do preço público e venda pelo preço público, como no simulador acima.</p></div></div>
-<div class="lp-benefit"><span class="ic">▦</span><div><h3>Kits para cada objetivo</h3><p>Básico, Intermediário e Premium, com 150, 300 e 600 PV para você começar no seu ritmo.</p></div></div>
-<div class="lp-benefit"><span class="ic">ID</span><div><h3>ID e link de indicação próprios</h3><p>Seu código Vivarth e seu link rastreável: quem se cadastra ou compra por ele fica registrado na sua rede.</p></div></div>
-<div class="lp-benefit"><span class="ic">◉</span><div><h3>Escritório Virtual completo</h3><p>Acompanhe pedidos, pontos PP e PG, rede, indicados e comissões em um só lugar.</p></div></div>
-<div class="lp-benefit"><span class="ic">↗</span><div><h3>Venda presencial ou pelo link</h3><p>Atenda pessoalmente ou compartilhe seu link pelo WhatsApp e redes sociais, nos seus horários.</p></div></div>
-<div class="lp-benefit"><span class="ic">★</span><div><h3>Plano de carreira por pontos</h3><p>Níveis de Iniciante a Embaixador Vivarth conforme seus pontos acumulados. Prêmios a confirmar, conforme o plano abaixo.</p></div></div>
+<div class="lp-benefit"><span class="ic">%</span><div><h3>50% de margem</h3><p>Compre pela metade do preço público.</p></div></div>
+<div class="lp-benefit"><span class="ic">▦</span><div><h3>3 kits de entrada</h3><p>Comece no tamanho do seu objetivo.</p></div></div>
+<div class="lp-benefit"><span class="ic">ID</span><div><h3>ID e link próprios</h3><p>Suas indicações ficam registradas para você.</p></div></div>
+<div class="lp-benefit"><span class="ic">◉</span><div><h3>Escritório Virtual</h3><p>Pedidos, pontos, rede e comissões em um só lugar.</p></div></div>
+<div class="lp-benefit"><span class="ic">↗</span><div><h3>Venda como quiser</h3><p>Presencial ou pelo link, nos seus horários.</p></div></div>
+<div class="lp-benefit"><span class="ic">★</span><div><h3>Indique e acompanhe</h3><p>Veja cadastros e compras vindos do seu link.</p></div></div>
 </div>
 <button type="button" class="lp-cta" onclick="scrollLead()">Fazer meu cadastro</button>
-</section>
-
-<section>
-<h2>Kits de entrada</h2>
-<table><tr><th>Kit</th><th>PV</th><th>Começa como</th></tr><tr><td>Básico</td><td>150 PV</td><td>Iniciante</td></tr><tr><td>Intermediário</td><td>300 PV</td><td>Revendedor</td></tr><tr><td>Premium</td><td>600 PV</td><td>Líder</td></tr></table>
-<p>Valores dos kits ainda serão atualizados. O PV é travado no preço público, não no valor pago.</p>
-<h2>Plano de carreira</h2>
-<table><tr><th>Nível</th><th>Pontos (PP + PG acumulados)</th><th>Prêmio</th></tr>
-<tr><td>Iniciante</td><td>0</td><td>Pin</td></tr><tr><td>Revendedor</td><td>300</td><td>Pin</td></tr><tr><td>Líder</td><td>600</td><td>Pin + certificado</td></tr><tr><td>Líder Bronze</td><td>1.200</td><td>Kit de mostruário</td></tr><tr><td>Líder Prata</td><td>2.500</td><td>Kit especial</td></tr><tr><td>Líder Ouro</td><td>5.000</td><td>Viagem nacional*</td></tr><tr><td>Esmeralda</td><td>10.000</td><td>Viagem nacional*</td></tr><tr><td>Rubi</td><td>20.000</td><td>Cruzeiro*</td></tr><tr><td>Safira</td><td>40.000</td><td>Viagem internacional*</td></tr><tr><td>Embaixador Vivarth</td><td>80.000</td><td>Carro*</td></tr></table>
-<p>* Prêmios a confirmar: sem nome de carro e sem destino definidos. Só serão divulgados depois de custeados pela empresa.</p>
-<p><b>Como você ganha:</b> revenda 50%, bônus de indicação 10% do primeiro pedido de cada indicado e unilevel 5% / 3% / 2% em 3 níveis. Fechamento no dia 30; a empresa paga entre os dias 5 e 15, direto na conta ou Pix no seu nome e CPF, sem pedido de saque.</p>
-<p class="note"><b>Exemplo — regra a confirmar:</b> se a sua rede vender R$ 50.000 em um mês, a comissão seria de R$ 5.000 (10%). Este percentual ainda será confirmado no plano de comissões — não é uma regra definitiva.</p>
-
 </section>
 
 <section>
 <h2>Tire suas dúvidas</h2>
-<p class="sub">As perguntas mais comuns de quem quer começar.</p>
-<details class="faqItem" open><summary aria-expanded="true">Como me cadastro para ser consultor?</summary><p>Preencha o formulário no topo desta página (dados, endereço, senha e fotos do documento e do rosto), escolha um kit e pague. O cadastro fica em análise até o dono aprovar os documentos. Com a aprovação e o pagamento confirmado, você recebe seu ID Vivarth, seu link de indicação e o acesso ao Escritório Virtual.</p></details>
-<details class="faqItem"><summary aria-expanded="false">O que preciso para começar?</summary><p>CPF válido, ser maior de 18 anos, celular/WhatsApp, e-mail, endereço e as fotos do documento e do rosto para a análise de aprovação.</p></details>
-<details class="faqItem"><summary aria-expanded="false">Quais são os kits e como pago?</summary><p>São 3 kits de entrada: Básico (150 PV, começa como Iniciante), Intermediário (300 PV, Revendedor) e Premium (600 PV, Líder). Os valores dos kits ainda serão atualizados. O pagamento é com Pix ou cartão, sem boleto — no momento, o pagamento no site é simulado e nenhum valor é cobrado.</p></details>
-<details class="faqItem"><summary aria-expanded="false">Quanto posso lucrar na revenda?</summary><p>A margem de revenda é de 50%: você compra pela metade do preço público e vende pelo preço público. Por exemplo, um Vivarth Gold de R$ 119,99 sai por R$ 59,99 para o consultor. É uma margem sobre o que você vender, não uma promessa de ganho.</p></details>
-<details class="faqItem"><summary aria-expanded="false">Quando recebo meu ID e meu link?</summary><p>Depois que o dono aprovar seus documentos e o pagamento do kit estiver confirmado. Aí seu código Vivarth (ex.: VIV1001) é emitido, seu link de indicação (?indicador=VIV1001) passa a valer e o Escritório Virtual é liberado. Antes disso, acompanhe o status nesta página.</p></details>
-<details class="faqItem"><summary aria-expanded="false">O que é o Escritório Virtual?</summary><p>É a sua área de consultor: você entra com seu e-mail e senha e vê seu ID, pontos PP e PG, nível, pedidos, indicados, rede e comissões, além de copiar e divulgar seu link de indicação.</p></details>
-<details class="faqItem"><summary aria-expanded="false">Preciso indicar alguém para entrar?</summary><p>Não. Você pode entrar sem indicação e começar vendendo os produtos. Se entrar pelo link de um consultor, ele vira seu patrocinador e você começa na rede dele; depois, com seu próprio link, você também pode indicar novas pessoas.</p></details>
-<details class="faqItem"><summary aria-expanded="false">Já tenho cadastro. Como acompanho ou volto a vender?</summary><p>Use “Acompanhe seu cadastro” nesta página para ver o status, ou entre no Escritório Virtual com seu e-mail e senha. Se esqueceu a senha, use “Esqueci minha senha” na tela do Escritório.</p></details>
-<details class="faqItem"><summary aria-expanded="false">E se meus documentos não forem aprovados?</summary><p>O motivo aparece quando você consulta o status do cadastro. Confira os dados e as fotos e faça um novo cadastro, se quiser. Para outras dúvidas, fale com a Vivarth pelos canais de atendimento no rodapé do site.</p></details>
+<details class="faqItem" open><summary aria-expanded="true">Como me cadastro?</summary><p>Preencha o formulário acima, escolha um kit e pague. Após a aprovação dos documentos, seu ID é liberado.</p></details>
+<details class="faqItem"><summary aria-expanded="false">O que preciso para começar?</summary><p>CPF válido, maior de 18 anos, celular, e-mail, endereço e fotos do documento e do rosto.</p></details>
+<details class="faqItem"><summary aria-expanded="false">Quais são os kits?</summary><p>Básico (150 PV), Intermediário (300 PV) e Premium (600 PV). Valores a atualizar; pagamento por Pix ou cartão, hoje simulado.</p></details>
+<details class="faqItem"><summary aria-expanded="false">Quanto ganho na revenda?</summary><p>50% de margem: um Vivarth Gold de R$ 119,99 sai por R$ 59,99 para você. Sem promessa de ganho.</p></details>
+<details class="faqItem"><summary aria-expanded="false">Quando recebo meu ID e link?</summary><p>Depois da aprovação dos documentos e da confirmação do pagamento do kit.</p></details>
+<details class="faqItem"><summary aria-expanded="false">O que é o Escritório Virtual?</summary><p>Sua área para ver ID, link, saldo, pontos, rede, pedidos e comprar com desconto.</p></details>
+<details class="faqItem"><summary aria-expanded="false">Já tenho cadastro. E agora?</summary><p>Acompanhe pelo CPF em “Já se cadastrou?” ou entre no Escritório Virtual com e-mail e senha.</p></details>
+<details class="faqItem"><summary aria-expanded="false">E se não for aprovado?</summary><p>O motivo aparece na consulta de status. Confira os dados e tente novamente, se quiser.</p></details>
 <button type="button" class="lp-cta" onclick="scrollLead()">Comece agora</button>
 </section>
 </main></div>
@@ -308,25 +300,27 @@ footer{background:#faf6ec;padding:30px 16px;margin-top:30px}
 <div id="officeDash" style="display:none">
 <p><b id="offName"></b> — <span id="offCode"></span> &nbsp; <button class="hbtn" onclick="officeLogout()">Sair</button></p>
 <div class="kpi">
-<div><span>Ganhos do mês</span><b id="offTotal">R$ 0,00</b><span style="font-size:12px;color:#666">revenda + indicação + unilevel</span></div>
+<div><span>Saldo a receber</span><b id="offTotal">R$ 0,00</b><span style="font-size:12px;color:#666">comissões registradas</span></div>
 <div><span>Pontos pessoais (PP)</span><b id="offPP">0 PV</b></div>
 <div><span>Pontos de grupo (PG)</span><b id="offPG">0 PV</b></div>
-<div><span>Seu nível</span><b id="offLevel">Iniciante</b><span style="font-size:12px;color:#666" id="offNext"></span></div>
-</div>
-<div class="progress"><div id="offBar" style="width:0%"></div></div>
-<h2>De onde vêm seus ganhos</h2>
-<table><tr><th>Origem</th><th>Valor</th></tr><tr><td>Lucro de revenda (50% das suas vendas)</td><td id="offResale">R$ 0,00</td></tr><tr><td>Bônus de indicação (10% do 1º pedido de cada indicado)</td><td id="offIndic">R$ 0,00</td></tr><tr><td>Unilevel — nível 1 (5%)</td><td id="offU1">R$ 0,00</td></tr><tr><td>Unilevel — nível 2 (3%)</td><td id="offU2">R$ 0,00</td></tr><tr><td>Unilevel — nível 3 (2%)</td><td id="offU3">R$ 0,00</td></tr></table>
-<p style="font-size:13px;color:#666">Fechamento no dia 30. A empresa paga entre os dias 5 e 15, direto na conta ou Pix no seu nome e CPF, sem pedido de saque. Valores calculados a partir dos pedidos registrados na sua conta.</p>
-<h2>Suas vendas e as vendas do grupo</h2>
-<table><tr><th></th><th>Valor</th><th>PV</th></tr><tr><td>Suas vendas</td><td id="offMySales">R$ 0,00</td><td id="offMySalesPV">0 PV</td></tr><tr><td>Vendas do grupo (sua rede)</td><td id="offGroupSales">R$ 0,00</td><td id="offGroupPV">0 PV</td></tr><tr><td><b>Total (você + grupo)</b></td><td id="offAllSales"><b>R$ 0,00</b></td><td id="offAllPV">0 PV</td></tr></table>
-<p class="note"><b>Exemplo — regra a confirmar:</b> se a sua rede vender R$ 50.000 em um mês, a comissão seria de R$ 5.000 (10%). Este percentual ainda será confirmado no plano de comissões — não é uma regra definitiva.</p>
-<h2>Sua rede — braço esquerdo / braço direito</h2>
-<p class="note">Rede binária: seus indicados diretos são distribuídos entre o braço esquerdo e o braço direito. Distribuição de demonstração: 1º, 3º e 5º indicados no braço esquerdo; 2º, 4º e 6º no braço direito. A regra de posicionamento será definida pelo dono.</p>
-<div class="steps"><div class="step"><b>Braço esquerdo</b><div id="offArmL"><p>Ninguém neste braço ainda.</p></div></div><div class="step"><b>Braço direito</b><div id="offArmR"><p>Ninguém neste braço ainda.</p></div></div></div>
-<h2>Vendas de cada indicado</h2>
-<div id="offRefSales"><p>Você ainda não tem indicados.</p></div>
+<div><span>Pedidos indicados</span><b id="offRefOrders">0</b></div>
+<div><span>Pessoas na rede</span><b id="offNetworkCount">0</b></div>
+</div></div>
 <h2>Seu link de indicação</h2>
 <p class="note"><span id="offLink"></span><br><button class="btn gold" style="margin-top:8px" onclick="copyLink()">Copiar meu link</button> <button class="btn" style="margin-top:8px" onclick="shareWhats()">Divulgar no WhatsApp</button></p>
+<h2>Comprar com desconto</h2>
+<p class="sub">Preço de consultor, direto na sua sacola.</p>
+<div class="off-grid" id="offShop"></div>
+<h2>Indicar produtos</h2>
+<p class="sub">Compartilhe o produto já com o seu ID. Quem comprar por esse link fica registrado para você.</p>
+<div class="off-grid" id="offShare"></div>
+<h2>De onde vêm suas comissões</h2>
+<table><tr><th>Origem</th><th>Valor</th></tr><tr><td>Lucro de revenda (50% das suas vendas)</td><td id="offResale">R$ 0,00</td></tr><tr><td>Bônus de indicação (10% do 1º pedido de cada indicado)</td><td id="offIndic">R$ 0,00</td></tr><tr><td>Unilevel — nível 1 (5%)</td><td id="offU1">R$ 0,00</td></tr><tr><td>Unilevel — nível 2 (3%)</td><td id="offU2">R$ 0,00</td></tr><tr><td>Unilevel — nível 3 (2%)</td><td id="offU3">R$ 0,00</td></tr></table>
+<p style="font-size:13px;color:#666">Valores calculados a partir dos pedidos registrados. Forma e prazo de pagamento serão confirmados pela Vivarth.</p>
+<h2>Suas vendas e as vendas do grupo</h2>
+<table><tr><th></th><th>Valor</th><th>PV</th></tr><tr><td>Suas vendas</td><td id="offMySales">R$ 0,00</td><td id="offMySalesPV">0 PV</td></tr><tr><td>Vendas do grupo (sua rede)</td><td id="offGroupSales">R$ 0,00</td><td id="offGroupPV">0 PV</td></tr><tr><td><b>Total (você + grupo)</b></td><td id="offAllSales"><b>R$ 0,00</b></td><td id="offAllPV">0 PV</td></tr></table>
+<h2>Vendas de cada indicado</h2>
+<div id="offRefSales"><p>Você ainda não tem indicados.</p></div>
 <h2>Sua rede</h2>
 <div id="offNetwork"><p>Você ainda não tem indicados.</p></div>
 <h2>Seus pedidos</h2>
@@ -485,8 +479,24 @@ function dedupeConsultants(){ const cons=ls('vivarth_consultants',[]); const by=
     if(!old || (c.code&&!old.code) || (c.pass_hash&&!old.pass_hash)) by[k]=Object.assign({},old,c); });
   const out=Object.values(by); if(out.length!==cons.length) lsSet('vivarth_consultants',out); return out; }
 function referralLink(code){ return location.origin + location.pathname + '?indicador=' + code + '#/consultor'; }
+function productLink(code,id){ return location.origin + location.pathname + '?indicador=' + code + '#/produto/' + id; }
+let officeCode='';
+function myOfficeCode(){ return officeCode||(session&&session.code)||''; }
+function copyProductLink(id){ const code=myOfficeCode(); if(!code) return; const t=productLink(code,id); if(navigator.clipboard) navigator.clipboard.writeText(t); alert('Link do produto copiado: '+t); }
+function shareProductWhats(id){ const code=myOfficeCode(); const p=PRODUCTS.find(x=>x.id===id); if(!code||!p) return; window.open('https://wa.me/?text='+encodeURIComponent('Conheça '+p.name+' na Vivarth: '+productLink(code,id)),'_blank'); }
+function renderOfficeProducts(){
+  const shop=document.getElementById('offShop'), share=document.getElementById('offShare');
+  if(!shop||!share) return;
+  const items=PRODUCTS.filter(function(p){ return p.price&&p.consult; });
+  const ph=function(p){ return (p.photos&&p.photos[0])?'<img loading="lazy" src="'+p.photos[0]+'" alt="'+esc(p.name)+'">':'<span class="phold">VIVARTH<small>FOTO EM BREVE</small></span>'; };
+  shop.innerHTML=items.map(function(p){
+    return '<div class="off-item"><div class="off-ph">'+ph(p)+'</div><div class="off-bd"><h3>'+esc(p.name)+'</h3><span class="old">'+br(p.price)+'</span><span class="price">'+br(p.consult)+'</span><span style="font-size:12px;color:#666">preço de consultor'+(p.pv?' • '+p.pv+' PV':'')+'</span><div class="off-actions"><button type="button" class="btn gold" onclick="addConsult(\''+p.id+'\')">Comprar com desconto</button></div></div></div>';
+  }).join('')+'<p style="font-size:12px;color:#666">Thermo Pro+, Creatine Gummies e Bumby entram aqui quando os preços forem definidos.</p>';
+  share.innerHTML=items.map(function(p){
+    return '<div class="off-item"><div class="off-ph">'+ph(p)+'</div><div class="off-bd"><h3>'+esc(p.name)+'</h3><span class="price">'+br(p.price)+'</span><span style="font-size:12px;color:#666">preço para seu cliente</span><div class="off-actions"><div class="off-row"><button type="button" class="hbtn" onclick="copyProductLink(\''+p.id+'\')">Copiar link</button><button type="button" class="hbtn" onclick="shareProductWhats(\''+p.id+'\')">WhatsApp</button></div></div></div></div>';
+  }).join('');
+}
 function hashPass(s){ let h=7; for (let i=0;i<s.length;i++){ h=(h*31 + s.charCodeAt(i))>>>0; } return 'h'+h.toString(36); }
-const LADDER=[['Iniciante',0],['Revendedor',300],['Líder',600],['Líder Bronze',1200],['Líder Prata',2500],['Líder Ouro',5000],['Esmeralda',10000],['Rubi',20000],['Safira',40000],['Embaixador Vivarth',80000]];
 
 // ===== Supabase de verdade (só quando SUPABASE_URL/ANON preenchidos) =====
 // Com sb ativo, o banco é a fonte oficial: Auth (e-mail+senha), perfil,
@@ -697,9 +707,9 @@ const PRODUCTS = [
  {id:'thermo',name:'Thermo Pro+ — Suplemento em cápsulas, 30 cápsulas',cat:'Saúde',price:null,consult:null,pv:null,icon:'💊',photos:['img/thermo-pro-1.jpg','img/thermo-pro-2.jpg'],desc:'Extrato de laranja moro, psyllium e cafeína. Acelera o metabolismo, mais energia e disposição. Preço a atualizar.'},
  {id:'creatina',name:'Creatine Gummies — Creatina em gomas, 60 gomas, frutas vermelhas, 5 g por porção',cat:'Saúde',price:null,consult:null,pv:null,icon:'🍬',photos:['img/creatine-gummies-1.jpg','img/creatine-gummies-2.jpg'],desc:'Creatina monohidratada em gomas, sabor frutas vermelhas. Mais força e potência, desempenho muscular, praticidade no dia a dia. Preço a atualizar.'},
  {id:'bumby',name:'Bumby — Creme Corporal Firmador 250 g, tecnologia Thermo',cat:'Cuidados com a Pele',price:null,consult:null,pv:null,icon:'🧴',photos:['img/bumby-1.jpg','img/bumby-2.jpg','img/bumby-3.jpg','img/bumby-4.jpg','img/bumby-5.jpg'],desc:'Creme corporal firmador com tecnologia Thermo e sensação de aquecimento. Glow, firmeza e autoestima, hidratação profunda e textura aveludada. Cafeína, centella asiática, niacinamida e pantenol. Preço a atualizar.'},
- {id:'kitb',name:'Kit Básico Vivarth — 150 PV',cat:'Kits',price:null,consult:null,pv:150,icon:'🎁',photos:[],desc:'Valores do kit a atualizar. Começa como Iniciante.'},
- {id:'kiti',name:'Kit Intermediário Vivarth — 300 PV',cat:'Kits',price:null,consult:null,pv:300,icon:'🎁',photos:[],desc:'Valores do kit a atualizar. Começa como Revendedor.'},
- {id:'kitp',name:'Kit Premium Vivarth — 600 PV',cat:'Kits',price:null,consult:null,pv:600,icon:'🎁',photos:[],desc:'Valores do kit a atualizar. Começa como Líder.'}
+ {id:'kitb',name:'Kit Básico Vivarth — 150 PV',cat:'Kits',price:null,consult:null,pv:150,icon:'🎁',photos:[],desc:'Valores do kit a atualizar.'},
+ {id:'kiti',name:'Kit Intermediário Vivarth — 300 PV',cat:'Kits',price:null,consult:null,pv:300,icon:'🎁',photos:[],desc:'Valores do kit a atualizar.'},
+ {id:'kitp',name:'Kit Premium Vivarth — 600 PV',cat:'Kits',price:null,consult:null,pv:600,icon:'🎁',photos:[],desc:'Valores do kit a atualizar.'}
 ];
 const CATS=['Todos','Perfumes','Body Splash','Cuidados com a Pele','Saúde','Cuidados com o Cabelo','Perfumes Premium','Kits','Linhas','Outlet'];
 let cart=ls('vivarth_cart',[]);
@@ -745,7 +755,7 @@ function openModal(id){ const p=PRODUCTS.find(x=>x.id===id); if(!p) return; moda
  document.getElementById('mPv').textContent='';
  document.getElementById('mInst').textContent=inst(p.price);
  document.getElementById('mBuy').disabled=!p.price;
- document.getElementById('mBuy').onclick=function(){ add(id, +document.getElementById('mQty').value||1); closeModal(); }; document.getElementById('mAdd').disabled=!p.price; document.getElementById('mAdd').onclick=function(){ const q=Math.max(1,Math.min(20,parseInt(document.getElementById('mQty').value,10)||1)); const it=cart.find(x=>x.id===id); if(it)it.qty=Math.min(20,it.qty+q); else cart.push({id:id,qty:q}); lsSet('vivarth_cart',cart); render(); closeModal(); alert('Produto adicionado à sacola.'); };
+ document.getElementById('mBuy').onclick=function(){ add(id, +document.getElementById('mQty').value||1); closeModal(); }; document.getElementById('mAdd').disabled=!p.price; document.getElementById('mAdd').onclick=function(){ const q=Math.max(1,Math.min(20,parseInt(document.getElementById('mQty').value,10)||1)); const it=cart.find(x=>x.id===id&&!x.consult); if(it)it.qty=Math.min(20,it.qty+q); else cart.push({id:id,qty:q}); lsSet('vivarth_cart',cart); render(); closeModal(); alert('Produto adicionado à sacola.'); };
  showModalPhoto(); document.getElementById('modal').classList.add('on'); render();
 }
 function showModalPhoto(){ const p=PRODUCTS.find(x=>x.id===modalId); const img=document.getElementById('mImg');
@@ -754,13 +764,15 @@ function showModalPhoto(){ const p=PRODUCTS.find(x=>x.id===modalId); const img=d
  } else { img.style.display='none'; document.getElementById('mThumbs').innerHTML='<span class="phold">VIVARTH</span><p style="font-size:13px;color:#666">Foto em breve.</p>'; }
 }
 function closeModal(){ document.getElementById('modal').classList.remove('on'); }
-function add(id,qty){const p=PRODUCTS.find(x=>x.id===id);if(!p||!p.price)return;qty=Math.max(1,Math.min(20,parseInt(qty,10)||1));const it=cart.find(x=>x.id===id);if(it)it.qty+=qty;else cart.push({id,qty:qty});lsSet('vivarth_cart',cart);if(!seen.includes(id)){seen.unshift(id);seen=seen.slice(0,4);lsSet('vivarth_seen',seen);}document.getElementById('lastSeen').textContent='Você viu estes produtos nesta visita.';render();toggleCart(true);}
-function changeQty(id,delta){const it=cart.find(x=>x.id===id);if(!it)return;it.qty+=delta;if(it.qty<1)cart=cart.filter(x=>x.id!==id);if(it.qty>20)it.qty=20;lsSet('vivarth_cart',cart);render();toggleCart(true);}
-function applyCoupon(){var v=(document.getElementById('ckCoupon').value||'').trim().toUpperCase();if(v==='VIVARTH10'&&(ls('vivarth_coupon_used',false)||ls('vivarth_orders',[]).length)){couponOn=false;document.getElementById('couponOk').textContent='Este cupom é só para a primeira compra e já foi usado neste aparelho.';}else if(v==='VIVARTH10'){couponOn=true;document.getElementById('couponOk').textContent='Cupom VIVARTH10 aplicado: 10% OFF na sua primeira compra.';}else{couponOn=false;document.getElementById('couponOk').textContent='Cupom inválido. Confira o código e tente de novo.';}toggleCart(true);}
+function cartPrice(i){ const p=PRODUCTS.find(x=>x.id===i.id); if(!p) return 0; return (i.consult&&p.consult)?p.consult:(p.price||0); }
+function addConsult(id){ const p=PRODUCTS.find(x=>x.id===id); if(!p||!p.consult||!myOfficeCode()) return; const it=cart.find(x=>x.id===id&&x.consult); if(it)it.qty=Math.min(20,it.qty+1); else cart.push({id:id,qty:1,consult:true}); lsSet('vivarth_cart',cart); render(); toggleCart(true); }
+function add(id,qty){const p=PRODUCTS.find(x=>x.id===id);if(!p||!p.price)return;qty=Math.max(1,Math.min(20,parseInt(qty,10)||1));const it=cart.find(x=>x.id===id&&!x.consult);if(it)it.qty+=qty;else cart.push({id,qty:qty});lsSet('vivarth_cart',cart);if(!seen.includes(id)){seen.unshift(id);seen=seen.slice(0,4);lsSet('vivarth_seen',seen);}document.getElementById('lastSeen').textContent='Você viu estes produtos nesta visita.';render();toggleCart(true);}
+function changeQty(id,delta,consult){const it=cart.find(x=>x.id===id&&!!x.consult===!!consult);if(!it)return;it.qty+=delta;if(it.qty<1)cart=cart.filter(x=>x!==it);if(it.qty>20)it.qty=20;lsSet('vivarth_cart',cart);render();toggleCart(true);}
+function applyCoupon(){var v=(document.getElementById('ckCoupon').value||'').trim().toUpperCase();if(cart.some(i=>i.consult)){couponOn=false;document.getElementById('couponOk').textContent='O cupom não vale para produtos com preço de consultor.';toggleCart(true);return;}if(v==='VIVARTH10'&&(ls('vivarth_coupon_used',false)||ls('vivarth_orders',[]).length)){couponOn=false;document.getElementById('couponOk').textContent='Este cupom é só para a primeira compra e já foi usado neste aparelho.';}else if(v==='VIVARTH10'){couponOn=true;document.getElementById('couponOk').textContent='Cupom VIVARTH10 aplicado: 10% OFF na sua primeira compra.';}else{couponOn=false;document.getElementById('couponOk').textContent='Cupom inválido. Confira o código e tente de novo.';}toggleCart(true);}
 function copyCoupon(){var c='VIVARTH10';if(navigator.clipboard)navigator.clipboard.writeText(c);alert('Cupom copiado: '+c);}
-function toggleCart(open){document.getElementById('drawer').classList.toggle('on',open);if(open){document.getElementById('cartItems').innerHTML=cart.length?cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);return '<p><b>'+p.name+'</b><br>'+br(p.price)+' &nbsp;<button class="qtybtn" aria-label="Diminuir" onclick="changeQty(\''+i.id+'\',-1)">−</button> '+i.qty+' <button class="qtybtn" aria-label="Aumentar" onclick="changeQty(\''+i.id+'\',1)">+</button> &nbsp;<button class="hbtn" onclick="changeQty(\''+i.id+'\',-999)">Remover</button></p>'}).join(''):'<p>Sacola vazia.</p>';
-const sp=session?session.code:parseIndicador();const cs=document.getElementById('cartSponsor');if(cs){cs.style.display=sp?'block':'none';cs.textContent=sp?('Compra pelo consultor '+sp+' — a venda fica registrada para ele.') :'';}const t=cart.reduce((a,i)=>a+i.qty*(PRODUCTS.find(x=>x.id===i.id).price||0),0);const disc=couponOn?Math.round(t*0.10*100)/100:0;const tt=t-disc;document.getElementById('cartTotal').innerHTML=(disc?'<p>Desconto VIVARTH10: -'+br(disc)+'</p>':'')+'<b>Total: '+br(tt)+'</b>';document.getElementById('shipBar').style.width=Math.min(100,tt/149.99*100)+'%';document.getElementById('shipInfo').innerHTML=tt>=149.99?'<p class="note">Você ganhou <b>frete grátis</b>!</p>':'<p style="font-size:13px">Faltam '+br(149.99-tt)+' para o frete grátis.</p>';}}
-async function checkout(){const nome=document.getElementById('ckNome').value.trim();const end=document.getElementById('ckEnd').value.trim();if(!nome||!end||!cart.length){document.getElementById('ckOk').textContent='Informe seu nome, o endereço de entrega e adicione produtos à sacola.';return;}const t=cart.reduce((a,i)=>a+i.qty*(PRODUCTS.find(x=>x.id===i.id).price||0),0);const disc=couponOn?Math.round(t*0.10*100)/100:0;const total=t-disc;const items=cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);return {id:i.id,qty:i.qty,price:p.price,pv:p.pv||0};});const sponsor=session?session.code:(parseIndicador()||null);
+function toggleCart(open){document.getElementById('drawer').classList.toggle('on',open);if(open){document.getElementById('cartItems').innerHTML=cart.length?cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);const cf=i.consult?1:0;return '<p><b>'+p.name+'</b>'+(i.consult?' <span style="color:#8a6d00;font-weight:800">(preço de consultor)</span>':'')+'<br>'+br(cartPrice(i))+' &nbsp;<button class="qtybtn" aria-label="Diminuir" onclick="changeQty(\''+i.id+'\',-1,'+cf+')">−</button> '+i.qty+' <button class="qtybtn" aria-label="Aumentar" onclick="changeQty(\''+i.id+'\',1,'+cf+')">+</button> &nbsp;<button class="hbtn" onclick="changeQty(\''+i.id+'\',-999,'+cf+')">Remover</button></p>'}).join(''):'<p>Sacola vazia.</p>';
+const sp=session?session.code:parseIndicador();const cs=document.getElementById('cartSponsor');if(cs){cs.style.display=sp?'block':'none';cs.textContent=sp?('Compra pelo consultor '+sp+' — a venda fica registrada para ele.') :'';}const t=cart.reduce((a,i)=>a+i.qty*cartPrice(i),0);const pub=cart.filter(i=>!i.consult).reduce((a,i)=>a+i.qty*cartPrice(i),0);const disc=couponOn?Math.round(pub*0.10*100)/100:0;const tt=t-disc;document.getElementById('cartTotal').innerHTML=(disc?'<p>Desconto VIVARTH10: -'+br(disc)+'</p>':'')+'<b>Total: '+br(tt)+'</b>';document.getElementById('shipBar').style.width=Math.min(100,tt/149.99*100)+'%';document.getElementById('shipInfo').innerHTML=tt>=149.99?'<p class="note">Você ganhou <b>frete grátis</b>!</p>':'<p style="font-size:13px">Faltam '+br(149.99-tt)+' para o frete grátis.</p>';}}
+async function checkout(){const nome=document.getElementById('ckNome').value.trim();const end=document.getElementById('ckEnd').value.trim();if(!nome||!end||!cart.length){document.getElementById('ckOk').textContent='Informe seu nome, o endereço de entrega e adicione produtos à sacola.';return;}const t=cart.reduce((a,i)=>a+i.qty*cartPrice(i),0);const pub=cart.filter(i=>!i.consult).reduce((a,i)=>a+i.qty*cartPrice(i),0);const disc=couponOn?Math.round(pub*0.10*100)/100:0;const total=t-disc;const items=cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);return {id:i.id,qty:i.qty,price:cartPrice(i),pv:p.pv||0,consult:!!i.consult};});const sponsor=session?session.code:(parseIndicador()||null);
 if(sb){
   const r=await sb.rpc('create_order',{p_customer_name:nome,p_address:end,p_payment:document.getElementById('ckPay').value,p_items:items,p_coupon:couponOn?'VIVARTH10':null,p_consultant_code:sponsor});
   if(r.error){ document.getElementById('ckOk').textContent=sbMsg(r.error,'Não foi possível registrar o pedido. Tente de novo.'); return; }
@@ -1007,7 +1019,7 @@ async function officeLogin(e){e.preventDefault();
  if(!c||c.pass_hash!==hashPass(pass)){ document.getElementById('loginOk').textContent='Código ou senha incorretos. Confira e tente de novo.'; return false; }
  if(!c.code||(c.payment_status&&c.payment_status!=='confirmado')){ document.getElementById('loginOk').textContent='Seu Escritório Virtual ainda não está liberado: '+statusLabel(c)+'. Acompanhe seu cadastro em Seja um Consultor, com o seu CPF.'; return false; }
  session={code:c.code,nome:c.nome}; lsSet('vivarth_session',session); renderOffice(); return false;}
-async function officeLogout(){ session=null; lsSet('vivarth_session',null);
+async function officeLogout(){ session=null; officeCode=''; lsSet('vivarth_session',null);
  if(sb){ await sb.auth.signOut(); sbUser=null; sbProfile=null; sbIsAdmin=false; ownerAuthed=false; }
  document.getElementById('officeDash').style.display='none'; document.getElementById('officeLogin').style.display='block'; }
 function downline(code, maxLevel){ const cons=dedupeConsultants(); const levels=[[],[],[]]; let frontier=[code];
@@ -1025,8 +1037,7 @@ async function renderOfficeSb(){
   session={code:me.code,nome:me.nome};
   login.style.display='none'; dash.style.display='block';
   const pp=Number(s.pp)||0, pg=Number(s.pg)||0, total=pp+pg;
-  let level='Iniciante'; LADDER.forEach(l=>{ if(total>=l[1]) level=l[0]; });
-  const idx=LADDER.findIndex(l=>l[0]===level), next=idx<LADDER.length-1?LADDER[idx+1]:null;
+  officeCode=me.code;
   const earn=s.earnings||{};
   const resale=Number(earn.resale)||0, indic=Number(earn.indication)||0;
   const u1=Number(earn.unilevel1)||0, u2=Number(earn.unilevel2)||0, u3=Number(earn.unilevel3)||0;
@@ -1035,15 +1046,13 @@ async function renderOfficeSb(){
   document.getElementById('offTotal').textContent=br(resale+indic+u1+u2+u3);
   document.getElementById('offPP').textContent=pp+' PV';
   document.getElementById('offPG').textContent=pg+' PV';
-  document.getElementById('offLevel').textContent=level;
-  document.getElementById('offNext').textContent=next?('Faltam '+(next[1]-total)+' PV para '+next[0]):'Você chegou ao topo da escada!';
-  document.getElementById('offBar').style.width=(next?Math.min(100,total/next[1]*100):100)+'%';
   document.getElementById('offResale').textContent=br(resale);
   document.getElementById('offIndic').textContent=br(indic);
   document.getElementById('offU1').textContent=br(u1);
   document.getElementById('offU2').textContent=br(u2);
   document.getElementById('offU3').textContent=br(u3);
   document.getElementById('offLink').textContent=referralLink(me.code);
+  renderOfficeProducts();
   document.getElementById('offDocs').innerHTML='Documentos: <b>'+esc(me.docs_status||'pendente')+'</b> — '+(me.docs_status==='aprovado'?'documentos aprovados pelo dono.':me.docs_status==='rejeitado'?'documentos não aprovados. Confira o motivo no status do cadastro.':'documentos enviados, aguardando aprovação do dono.');
   const net=s.network||[], orders=s.orders||[];
   document.getElementById('offNetwork').innerHTML=net.length?('<table><tr><th>Nível</th><th>Consultor</th><th>Código</th><th>Pedidos</th><th>Vendas</th><th>PV</th></tr>'+net.map(c=>'<tr><td>'+c.level+'</td><td>'+esc(c.nome)+'</td><td>'+esc(c.code)+'</td><td>'+c.orders_count+'</td><td>'+br(Number(c.sales))+'</td><td>'+c.pv+' PV</td></tr>').join('')+'</table>'):'<p>Você ainda não tem indicados. Divulgue seu link de indicação.</p>';
@@ -1055,10 +1064,9 @@ async function renderOfficeSb(){
   document.getElementById('offAllSales').textContent=br((Number(s.my_sales)||0)+(Number(s.group_sales)||0));
   document.getElementById('offAllPV').textContent=total+' PV';
   const direct=net.filter(c=>c.level===1);
-  const armHtml=list=>list.length?list.map(c=>'<p><b>'+esc(c.nome)+'</b> ('+esc(c.code)+')<br>'+c.orders_count+' pedido(s) — '+br(Number(c.sales))+' — '+c.pv+' PV</p>').join(''):'<p>Ninguém neste braço ainda.</p>';
-  document.getElementById('offArmL').innerHTML=armHtml(direct.filter((c,i)=>i%2===0));
-  document.getElementById('offArmR').innerHTML=armHtml(direct.filter((c,i)=>i%2===1));
-  document.getElementById('offRefSales').innerHTML=direct.length?('<table><tr><th>Indicado</th><th>Código</th><th>Braço</th><th>Pedidos</th><th>Vendas</th><th>PV</th></tr>'+direct.map((c,i)=>'<tr><td>'+esc(c.nome)+'</td><td>'+esc(c.code)+'</td><td>'+(i%2===0?'Esquerdo':'Direito')+'</td><td>'+c.orders_count+'</td><td>'+br(Number(c.sales))+'</td><td>'+c.pv+' PV</td></tr>').join('')+'</table>'):'<p>Você ainda não tem indicados. Divulgue seu link de indicação.</p>';
+  document.getElementById('offNetworkCount').textContent=net.length;
+  document.getElementById('offRefOrders').textContent=net.reduce((a,c)=>a+(Number(c.orders_count)||0),0);
+  document.getElementById('offRefSales').innerHTML=direct.length?('<table><tr><th>Indicado</th><th>Código</th><th>Pedidos</th><th>Vendas</th><th>PV</th></tr>'+direct.map((c,i)=>'<tr><td>'+esc(c.nome)+'</td><td>'+esc(c.code)+'</td><td>'+c.orders_count+'</td><td>'+br(Number(c.sales))+'</td><td>'+c.pv+' PV</td></tr>').join('')+'</table>'):'<p>Você ainda não tem indicados. Divulgue seu link de indicação.</p>';
   const setVal=(id,v)=>{ const el=document.getElementById(id); if(el&&v) el.value=v; };
   setVal('payBank',me.payment_bank); setVal('payAg',me.payment_agency);
   setVal('payAcc',me.payment_account); setVal('payPix',me.payment_pix);
@@ -1072,10 +1080,7 @@ function renderOffice(){ if(sb){ return renderOfficeSb(); } const me=session?ls(
  const pp=pvOf(myOrders);
  const levels=downline(me.code,3);
  const pg=pvOf(orders.filter(o=>levels.flat().some(c=>c.code===o.consultant_code)));
- const total=pvOf(myOrders)+pg;
- let level='Iniciante', next=null;
- LADDER.forEach(l=>{ if(total>=l[1]) level=l[0]; });
- const idx=LADDER.findIndex(l=>l[0]===level); next=idx<LADDER.length-1?LADDER[idx+1]:null;
+ officeCode=me.code;
  const resale=totOf(myOrders)*0.5;
  const firstBy={}; orders.forEach(o=>{ if(o.consultant_code&&!(o.consultant_code in firstBy)) firstBy[o.consultant_code]=o; });
  const indic=levels[0].reduce((a,c)=>a+(firstBy[c.code]?firstBy[c.code].total*0.10:0),0);
@@ -1086,12 +1091,10 @@ function renderOffice(){ if(sb){ return renderOfficeSb(); } const me=session?ls(
  document.getElementById('offName').textContent=me.nome; document.getElementById('offCode').textContent=me.code;
  document.getElementById('offTotal').textContent=br(tot);
  document.getElementById('offPP').textContent=pp+' PV'; document.getElementById('offPG').textContent=pg+' PV';
- document.getElementById('offLevel').textContent=level;
- document.getElementById('offNext').textContent=next?('Faltam '+(next[1]-total)+' PV para '+next[0]):'Você chegou ao topo da escada!';
- document.getElementById('offBar').style.width=(next?Math.min(100,total/next[1]*100):100)+'%';
  document.getElementById('offResale').textContent=br(resale); document.getElementById('offIndic').textContent=br(indic);
  document.getElementById('offU1').textContent=br(u1); document.getElementById('offU2').textContent=br(u2); document.getElementById('offU3').textContent=br(u3);
  document.getElementById('offLink').textContent=referralLink(me.code);
+ renderOfficeProducts();
  document.getElementById('offDocs').innerHTML='Documentos: <b>'+(me.docs_status||'pendente')+'</b> — '+(me.docs_status==='aprovado'?'documentos aprovados pelo dono.':me.docs_status==='rejeitado'?'documentos não aprovados. Confira o motivo no status do cadastro.':me.docs_status==='em análise'?'documentos enviados, aguardando aprovação do dono.':'envie a foto do documento e a foto do rosto para concluir a verificação.');
  const net=levels.flat();
  document.getElementById('offNetwork').innerHTML=net.length?('<table><tr><th>Nível</th><th>Consultor</th><th>Código</th><th>Pedidos</th><th>Vendas</th><th>PV</th></tr>'+levels.map((lv,i)=>lv.map(c=>{const co=orders.filter(o=>o.consultant_code===c.code);return '<tr><td>'+(i+1)+'</td><td>'+esc(c.nome)+'</td><td>'+esc(c.code)+'</td><td>'+co.length+'</td><td>'+br(totOf(co))+'</td><td>'+pvOf(co)+' PV</td></tr>'}).join('')).join('')+'</table>'):'<p>Você ainda não tem indicados. Divulgue seu link de indicação.</p>';
@@ -1104,22 +1107,21 @@ function renderOffice(){ if(sb){ return renderOfficeSb(); } const me=session?ls(
  document.getElementById('offAllSales').textContent=br(totOf(myOrders)+totOf(groupOrders));
  document.getElementById('offAllPV').textContent=(pp+pg)+' PV';
  const direct=levels[0];
- const armHtml=function(list){ return list.length?list.map(function(c){ const co=orders.filter(function(o){ return o.consultant_code===c.code; }); return '<p><b>'+esc(c.nome)+'</b> ('+esc(c.code)+')<br>'+co.length+' pedido(s) — '+br(totOf(co))+' — '+pvOf(co)+' PV</p>'; }).join(''):'<p>Ninguém neste braço ainda.</p>'; };
- document.getElementById('offArmL').innerHTML=armHtml(direct.filter(function(c,i){ return i%2===0; }));
- document.getElementById('offArmR').innerHTML=armHtml(direct.filter(function(c,i){ return i%2===1; }));
- document.getElementById('offRefSales').innerHTML=direct.length?('<table><tr><th>Indicado</th><th>Código</th><th>Braço</th><th>Pedidos</th><th>Vendas</th><th>PV</th></tr>'+direct.map(function(c,i){ const co=orders.filter(function(o){ return o.consultant_code===c.code; }); return '<tr><td>'+esc(c.nome)+'</td><td>'+esc(c.code)+'</td><td>'+(i%2===0?'Esquerdo':'Direito')+'</td><td>'+co.length+'</td><td>'+br(totOf(co))+'</td><td>'+pvOf(co)+' PV</td></tr>'; }).join('')+'</table>'):'<p>Você ainda não tem indicados. Divulgue seu link de indicação.</p>';
+ document.getElementById('offNetworkCount').textContent=net.length;
+ document.getElementById('offRefOrders').textContent=orders.filter(function(o){ return net.some(function(c){ return c.code===o.consultant_code; }); }).length;
+ document.getElementById('offRefSales').innerHTML=direct.length?('<table><tr><th>Indicado</th><th>Código</th><th>Pedidos</th><th>Vendas</th><th>PV</th></tr>'+direct.map(function(c,i){ const co=orders.filter(function(o){ return o.consultant_code===c.code; }); return '<tr><td>'+esc(c.nome)+'</td><td>'+esc(c.code)+'</td><td>'+co.length+'</td><td>'+br(totOf(co))+'</td><td>'+pvOf(co)+' PV</td></tr>'; }).join('')+'</table>'):'<p>Você ainda não tem indicados. Divulgue seu link de indicação.</p>';
 }
 function copyLink(){ const t=document.getElementById('offLink').textContent; if(navigator.clipboard) navigator.clipboard.writeText(t); alert('Link copiado: '+t); }
 function shareWhats(){ const t=document.getElementById('offLink').textContent; window.open('https://wa.me/?text='+encodeURIComponent('Conheça a Vivarth e ganhe 50% revendendo: '+t),'_blank'); }
 async function savePayment(e){ e.preventDefault();
  if(sb){ if(!sbUser) return false;
    const r=await sb.rpc('save_payment_details',{p_bank:document.getElementById('payBank').value,p_agency:document.getElementById('payAg').value,p_account:document.getElementById('payAcc').value,p_pix:document.getElementById('payPix').value});
-   document.getElementById('recvOk').textContent=r.error?sbMsg(r.error):'Dados de recebimento salvos. O pagamento será feito entre os dias 5 e 15, após o fechamento do dia 30.';
+   document.getElementById('recvOk').textContent=r.error?sbMsg(r.error):'Dados de recebimento salvos.';
    if(!r.error) sbProfile=r.data;
    return false; }
  if(!session) return false; const cons=dedupeConsultants();
  const rec=cons.find(x=>x.code===session.code); rec.payment={bank:document.getElementById('payBank').value,ag:document.getElementById('payAg').value,acc:document.getElementById('payAcc').value,pix:document.getElementById('payPix').value}; lsSet('vivarth_consultants',cons);
- document.getElementById('recvOk').textContent='Dados de recebimento salvos. O pagamento será feito entre os dias 5 e 15, após o fechamento do dia 30.'; return false; }
+ document.getElementById('recvOk').textContent='Dados de recebimento salvos.'; return false; }
 async function saveDocs(e){ e.preventDefault();
  const docFile=document.getElementById('docFront').files[0], faceFile=document.getElementById('docFace').files[0];
  if(!docFile&&!faceFile){ document.getElementById('docOk').textContent='Escolha a foto do documento e/ou a foto do rosto antes de enviar.'; return false; }
@@ -1169,10 +1171,10 @@ document.addEventListener('click',function(e){ const sum=e.target.closest?e.targ
 function slide(n){document.querySelectorAll('.slide').forEach((s,i)=>s.classList.toggle('on',i===n));document.querySelectorAll('.dots button').forEach((b,i)=>b.classList.toggle('on',i===n));}
 function go(h){location.hash=h;}
 function setQ(v){var q=document.getElementById('q');if(q)q.value=v;render();window.scrollTo(0,0);}
-function route(){const h=location.hash||'#/';const view=h.startsWith('#/nova-senha')?'nova-senha':h.startsWith('#/consultor')?'consultor':h.startsWith('#/area-do-dono')?'dono':h.startsWith('#/escritorio')?'escritorio':h.startsWith('#/divulgador')?'divulgador':h.startsWith('#/trabalhe')?'trabalho':h.startsWith('#/faq')?'faq':h.startsWith('#/privacidade')?'privacidade':h.startsWith('#/termos')?'termos':h.startsWith('#/trocas')?'trocas':h.startsWith('#/rastrear')?'rastrear':'loja';document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));document.getElementById('view-'+view).classList.add('on');
+function route(){const h=location.hash||'#/';const prodMatch=h.match(/^#\/produto\/([a-z0-9]+)/i);const view=prodMatch?'loja':h.startsWith('#/nova-senha')?'nova-senha':h.startsWith('#/consultor')?'consultor':h.startsWith('#/area-do-dono')?'dono':h.startsWith('#/escritorio')?'escritorio':h.startsWith('#/divulgador')?'divulgador':h.startsWith('#/trabalhe')?'trabalho':h.startsWith('#/faq')?'faq':h.startsWith('#/privacidade')?'privacidade':h.startsWith('#/termos')?'termos':h.startsWith('#/trocas')?'trocas':h.startsWith('#/rastrear')?'rastrear':'loja';document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));document.getElementById('view-'+view).classList.add('on');
  const ind=parseIndicador();
  if(ind){ const banner=document.getElementById('sponsorBanner'); banner.style.display='block'; document.getElementById('sponsorText').innerHTML='Você foi indicado pelo consultor <b>'+esc(ind)+'</b>. Cadastre-se como consultor e ele será seu padrinho — você começa na rede dele.'; const li=document.getElementById('leadIndicador'); if(li) li.value=ind; const sbk=document.getElementById('sponsorBlock'); if(sbk){ sbk.classList.add('on'); document.getElementById('sponsorBlockText').textContent='Patrocinador • ID '+ind; } const iw=document.getElementById('indicadorWrap'); if(iw) iw.style.display='none'; }
- render(); if(view==='escritorio') renderOffice(); if(view==='dono') renderOwner(); if(view==='consultor'){ renderSim(); sim(); } window.scrollTo(0,0);}
+ render(); if(view==='escritorio') renderOffice(); if(view==='dono') renderOwner(); if(view==='consultor'){ renderSim(); sim(); } window.scrollTo(0,0); if(prodMatch) openModal(prodMatch[1].toLowerCase());}
 window.addEventListener('hashchange',route);route(); sbInit(); if(!ls('vivarth_cookies_ok',false)) document.getElementById('cookieBar').classList.add('on');setInterval(()=>{const cur=[...document.querySelectorAll('.slide')].findIndex(s=>s.classList.contains('on'));slide((cur+1)%4)},6000);
 </script>
 </body>
