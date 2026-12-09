@@ -5,6 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Vivarth — Beleza que transforma. Oportunidade que realiza.</title>
 <meta name="description" content="Vivarth: perfumes Vivarth Gold, Body Splash, cuidados com a pele e saúde. Feito no Brasil, com fragrâncias importadas, em sua maioria de Dubai. Compre sem cadastro ou seja um consultor.">
+<link rel="canonical" href="https://vivarthoficial.github.io/">
+<link rel="icon" type="image/jpeg" href="img/logo-vivarth.jpg">
+<meta name="theme-color" content="#111111">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vivarth">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Vivarth — Beleza que transforma. Oportunidade que realiza.">
+<meta property="og:description" content="Perfumes, Body Splash, cuidados com a pele e saúde. Compre sem cadastro ou seja um consultor Vivarth.">
+<meta property="og:url" content="https://vivarthoficial.github.io/">
+<meta property="og:image" content="https://vivarthoficial.github.io/img/og-vivarth.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vivarth">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vivarth — Beleza que transforma. Oportunidade que realiza.">
+<meta name="twitter:description" content="Perfumes, Body Splash, cuidados com a pele e saúde. Compre sem cadastro ou seja um consultor Vivarth.">
+<meta name="twitter:image" content="https://vivarthoficial.github.io/img/og-vivarth.jpg">
 <style>
 :root{--gold:#c9a227;--gold2:#ffc700;--black:#111;--beige:#f5efe3;--bg:#fff;--mut:#666;--line:#e8e2d4;--green:#25d366}
 *{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#222;background:#fff}
@@ -20,12 +37,14 @@ nav{background:var(--gold2);overflow-x:auto;white-space:nowrap}
 nav div{max-width:1200px;margin:0 auto;display:flex}
 nav a{padding:13px 16px;font-weight:800;font-size:14px;text-transform:uppercase}
 nav a:hover,nav a.on{background:#111;color:#fff}
-.hero{max-width:100%;margin:16px 0 0;padding:0}
-.slide{display:none;border-radius:0;padding:36px max(28px,calc((100vw - 1200px)/2));color:#fff;background:linear-gradient(120deg,#111,#3a2f00 60%,#8a6d00)}
-.slide.on{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.slide h1{font-size:32px;margin:0 0 10px;max-width:620px}.slide p{max-width:560px}
-.slide .cta{display:inline-block;background:var(--gold2);color:#111;padding:13px 22px;border-radius:30px;font-weight:900;margin-top:12px}
-.slide img{max-height:230px;border-radius:12px;max-width:100%}
+.hero{max-width:100%;margin:16px 0 0;padding:0;position:relative}
+.slide{display:none;position:relative;min-height:440px;color:#fff;overflow:hidden;background:#111}
+.slide.on{display:block}
+.slide img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.slide .ov{position:relative;z-index:2;min-height:440px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:36px max(28px,calc((100vw - 1200px)/2));background:linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,0) 55%)}
+.slide h1{font-size:34px;margin:0 0 6px;max-width:560px;text-shadow:0 2px 12px rgba(0,0,0,.5)}.slide p{margin:0;max-width:480px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.slide .cta{display:inline-block;background:var(--gold2);color:#111;padding:13px 22px;border-radius:30px;font-weight:900;margin-top:14px}
+@media(max-width:700px){.slide,.slide .ov{min-height:400px}.slide h1{font-size:26px}}
 .dots{text-align:center;margin-top:8px}.dots button{border:none;width:10px;height:10px;border-radius:50%;margin:3px;background:#ccc}.dots button.on{background:#111}
 .benefits{max-width:1200px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .benefits div{border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center;font-size:13px;font-weight:700}
@@ -188,10 +207,10 @@ footer{background:#faf6ec;padding:30px 16px;margin-top:30px}
 <!-- LOJA -->
 <div id="view-loja" class="view on">
 <div class="hero">
-<div class="slide on"><div><h1>Vivarth Gold — a linha numerada Nº 00 a 99</h1><p>Perfumes numerados, feitos no Brasil.</p><a class="cta" href="#/?cat=Perfumes">COMPRAR AGORA</a></div><img src="01.jpeg" alt="Vivarth Gold Nº 00"></div>
-<div class="slide"><div><h1>Body Splash por R$ 59,99</h1><p>200 ml, masculino e feminino.</p><a class="cta" href="#/?cat=Body Splash">VER BODY SPLASH</a></div><img src="img/body-splash-n00.jpg" alt="Body Splash Vivarth"></div>
-<div class="slide"><div><h1>Bumby — glow, firmeza e autoestima</h1><p>Creme corporal firmador 250 g.</p><a class="cta" href="#/?cat=Cuidados com a Pele">VER BUMBY</a></div><img src="img/bumby-1.jpg" alt="Bumby creme corporal firmador"></div>
-<div class="slide"><div><h1>Compre sem cadastro</h1><p>Pix ou cartão, direto na sua casa.</p><a class="cta" href="#/?cat=Perfumes">COMEÇAR A COMPRAR</a></div><img src="img/creatine-gummies-1.jpg" alt="Creatine Gummies Vivarth"></div>
+<div class="slide on"><img class="bg" src="img/banner-eclipse.jpg" alt="Perfume Vivarth com flor e eclipse" style="object-position:center 38%"><div class="ov"><h1>Vivarth Gold</h1><p>A linha numerada Nº 00 a 99.</p><a class="cta" href="#/?cat=Perfumes">COMPRAR AGORA</a></div></div>
+<div class="slide"><img class="bg" src="img/banner-lancamento.jpg" alt="Lançamento exclusivo Vivarth" style="object-position:center 32%"><div class="ov"><a class="cta" href="#/?cat=Perfumes">VER LANÇAMENTOS</a></div></div>
+<div class="slide"><img class="bg" src="img/banner-exotico.jpg" alt="Perfume Vivarth com ingredientes naturais" style="object-position:center 45%"><div class="ov"><h1>Fragrâncias que marcam presença</h1><a class="cta" href="#/?cat=Perfumes">CONHECER</a></div></div>
+<div class="slide"><img class="bg" src="img/body-splash-n00.jpg" alt="Body Splash Vivarth" style="object-position:center 40%"><div class="ov"><h1>Body Splash por R$ 59,99</h1><p>200 ml, masculino e feminino.</p><a class="cta" href="#/?cat=Body Splash">VER BODY SPLASH</a></div></div>
 <div class="dots"><button class="on" onclick="slide(0)" aria-label="Banner 1"></button><button onclick="slide(1)" aria-label="Banner 2"></button><button onclick="slide(2)" aria-label="Banner 3"></button><button onclick="slide(3)" aria-label="Banner 4"></button></div>
 </div>
 <main>
