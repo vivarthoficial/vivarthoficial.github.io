@@ -25,8 +25,13 @@ Vivarth, com as fotos reais dos produtos.
   Pele, Saúde, Cuidados com o Cabelo, Perfumes Premium, Kits e Presentes,
   Linhas e Outlet), busca, cards com selo -50%, preço antigo
   riscado, preço atual, parcelamento em até 3x e botão COMPRAR, detalhe do
-  produto com fotos e miniaturas, sacola com barra de frete grátis
-  ("Faltam R$ X para frete grátis") e finalização com Pix ou cartão.
+  produto com fotos e miniaturas, breadcrumb, código, progresso de frete
+  grátis, campo de CEP com estimativa honesta (frete/prazo confirmados na
+  finalização), abas Descrição / Entrega e troca / Pagamento, similares e
+  barra fixa de compra no celular. Com `?indicador=` válido, a faixa
+  superior mostra o nome do consultor vinculado. Sacola em gaveta com
+  barra de frete grátis e finalização com Pix ou cartão. Textos da loja,
+  do cadastro e do Escritório foram enxugados no padrão da referência.
   Preço de consultor e PV só aparecem dentro do Escritório Virtual, para
   consultores logados. Cupom VIVARTH10 dá 10% OFF na primeira compra e é
   aplicado na sacola antes de finalizar o pedido. Produtos sem preço ou sem foto aparecem como

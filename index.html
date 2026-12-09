@@ -163,6 +163,11 @@ footer{background:#faf6ec;padding:30px 16px;margin-top:30px}
 .pend-item{display:flex;justify-content:space-between;gap:12px;border:1px solid #e8e2d4;border-radius:12px;padding:12px;margin:8px 0;background:#fff}
 .pend-item b.ok{color:#137333}.pend-item b.wait{color:#8a6d00}
 .tree{list-style:none;padding-left:18px}.tree>li{margin:8px 0}.tree details{border:1px solid #e8e2d4;border-radius:12px;padding:10px 12px;background:#fff}
+.ptabs{display:flex;gap:8px;margin:16px 0 8px;flex-wrap:wrap}.ptabs button{border:1px solid var(--line);background:#fff;padding:9px 14px;border-radius:20px;font-weight:800}.ptabs button.on{background:#111;color:#fff}.ptab{display:none;color:#444;line-height:1.55}.ptab.on{display:block}
+.cepRow{display:flex;gap:8px;margin:10px 0}.cepRow input{flex:1}.cepRow button{white-space:nowrap}
+.stickyBuy{display:none}
+.payChips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.payChips span{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;font-weight:800;font-size:12px}
+@media(max-width:700px){.stickyBuy{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;background:#fff;border-top:1px solid var(--line);padding:10px 14px;gap:12px;align-items:center;box-shadow:0 -4px 18px rgba(0,0,0,.12)}.stickyBuy b{font-size:19px}.stickyBuy button{flex:1;background:var(--gold2);border:none;padding:14px;border-radius:25px;font-weight:900}.stickyBuy button:disabled{background:#ddd;color:#888}body.modalOpen .wa{display:none}}
 @media(max-width:700px){#view-consultor main{padding:0 12px 36px}.lp-hero h1{font-size:26px}.sim-grid{gap:10px}.lp-card{padding:18px}.off-grid{grid-template-columns:1fr 1fr;gap:10px}}
 </style>
 </head>
@@ -183,27 +188,27 @@ footer{background:#faf6ec;padding:30px 16px;margin-top:30px}
 <!-- LOJA -->
 <div id="view-loja" class="view on">
 <div class="hero">
-<div class="slide on"><div><h1>Vivarth Gold — a linha numerada Nº 00 a 99</h1><p>Perfumes feitos no Brasil, com fragrâncias importadas, em sua maioria de Dubai. Dois lançamentos por semana: um masculino e um feminino.</p><a class="cta" href="#/?cat=Perfumes">COMPRAR AGORA</a></div><img src="01.jpeg" alt="Vivarth Gold Nº 00"></div>
-<div class="slide"><div><h1>Body Splash por R$ 59,99</h1><p>O produto mais barato da Vivarth. Fragrância de longa duração, 200 ml, masculino e feminino.</p><a class="cta" href="#/?cat=Body Splash">VER BODY SPLASH</a></div><img src="img/body-splash-n00.jpg" alt="Body Splash Vivarth"></div>
-<div class="slide"><div><h1>Bumby — glow, firmeza e autoestima</h1><p>Creme corporal firmador 250 g, com tecnologia Thermo e sensação de aquecimento.</p><a class="cta" href="#/?cat=Cuidados com a Pele">VER BUMBY</a></div><img src="img/bumby-1.jpg" alt="Bumby creme corporal firmador"></div>
-<div class="slide"><div><h1>Compre sem cadastro. Receba em casa.</h1><p>Você não precisa se cadastrar para comprar. Pague com Pix ou cartão e receba em casa.</p><a class="cta" href="#/?cat=Perfumes">COMEÇAR A COMPRAR</a></div><img src="img/creatine-gummies-1.jpg" alt="Creatine Gummies Vivarth"></div>
+<div class="slide on"><div><h1>Vivarth Gold — a linha numerada Nº 00 a 99</h1><p>Perfumes numerados, feitos no Brasil.</p><a class="cta" href="#/?cat=Perfumes">COMPRAR AGORA</a></div><img src="01.jpeg" alt="Vivarth Gold Nº 00"></div>
+<div class="slide"><div><h1>Body Splash por R$ 59,99</h1><p>200 ml, masculino e feminino.</p><a class="cta" href="#/?cat=Body Splash">VER BODY SPLASH</a></div><img src="img/body-splash-n00.jpg" alt="Body Splash Vivarth"></div>
+<div class="slide"><div><h1>Bumby — glow, firmeza e autoestima</h1><p>Creme corporal firmador 250 g.</p><a class="cta" href="#/?cat=Cuidados com a Pele">VER BUMBY</a></div><img src="img/bumby-1.jpg" alt="Bumby creme corporal firmador"></div>
+<div class="slide"><div><h1>Compre sem cadastro</h1><p>Pix ou cartão, direto na sua casa.</p><a class="cta" href="#/?cat=Perfumes">COMEÇAR A COMPRAR</a></div><img src="img/creatine-gummies-1.jpg" alt="Creatine Gummies Vivarth"></div>
 <div class="dots"><button class="on" onclick="slide(0)" aria-label="Banner 1"></button><button onclick="slide(1)" aria-label="Banner 2"></button><button onclick="slide(2)" aria-label="Banner 3"></button><button onclick="slide(3)" aria-label="Banner 4"></button></div>
 </div>
 <main>
-<section><h2 class="center">Para Você</h2><p class="sub center">Os mais procurados da Vivarth. <a href="#/?cat=Perfumes"><b>VER TUDO →</b></a></p><div class="benefits"><div>Parcele em até 3x sem juros</div><div>Frete grátis acima de R$ 149,99</div><div>Envio rápido para todo Brasil</div><div>Pix e cartão de crédito</div></div><div class="grid" id="shelfPara" style="margin-top:14px"></div></section>
-<section id="secLinhas"><h2>Nossas Linhas</h2><p class="sub">Conheça cada linha e escolha a sua.</p><div class="lines">
+<section><h2 class="center">Para Você</h2><p class="sub center"><a href="#/?cat=Perfumes"><b>VER TUDO →</b></a></p><div class="benefits"><div>Parcele em até 3x sem juros</div><div>Frete grátis acima de R$ 149,99</div><div>Envio rápido para todo Brasil</div><div>Pix e cartão de crédito</div></div><div class="grid" id="shelfPara" style="margin-top:14px"></div></section>
+<section id="secLinhas"><h2>Nossas Linhas</h2><div class="lines">
 <div class="line gold"><img src="01.jpeg" alt="Vivarth Gold Nº 00"><h3>Vivarth Gold</h3><p>Perfumes numerados Nº 00 a 99. R$ 119,99.</p><a href="#/?cat=Perfumes"><b>Conhecer a linha →</b></a></div>
 <div class="line"><img src="img/body-splash-n00.jpg" alt="Body Splash Vivarth N-00"><h3>Body Splash</h3><p>Masculino e feminino. R$ 59,99.</p><a href="#/?cat=Body Splash"><b>Conhecer a linha →</b></a></div>
 <div class="line"><img src="img/thermo-pro-1.jpg" alt="Thermo Pro+"><h3>Saúde</h3><p>Thermo Pro+ e Creatine Gummies.</p><a href="#/?cat=Saúde"><b>Conhecer a linha →</b></a></div>
 <div class="line"><img src="img/bumby-1.jpg" alt="Bumby"><h3>Cuidados com a Pele</h3><p>Bumby, creme corporal firmador.</p><a href="#/?cat=Cuidados com a Pele"><b>Conhecer a linha →</b></a></div>
 </div></section>
-<section id="secProdutos" style="display:none"><h2>Produtos</h2><p class="sub">Filtre por categoria ou busque pelo nome. Clique na foto para ver detalhes.</p>
+<section id="secProdutos" style="display:none"><h2>Produtos</h2>
 <div class="tabs" id="tabs"></div><div class="grid" id="grid"></div></section>
-<section><h2>Vivarth Gold da Vez!</h2><p class="sub">Lançamentos da semana — um masculino e um feminino. <a href="#/?cat=Perfumes"><b>VER TUDO</b></a></p><div class="grid" id="shelfGold"></div></section>
-<section><h2>Descontos Especiais <a class="verTudo" href="#/?cat=Outlet">VER TUDO →</a></h2><p class="sub">Ofertas da semana com preço especial.</p><div class="grid" id="shelfDesc"></div></section>
-<div class="launch-banner"><h2>LANÇAMENTOS</h2><p>As novidades da Vivarth — novos números Vivarth Gold, saúde e cuidados.</p></div>
+<section><h2>Vivarth Gold da Vez!</h2><p class="sub"><a href="#/?cat=Perfumes"><b>VER TUDO</b></a></p><div class="grid" id="shelfGold"></div></section>
+<section><h2>Descontos Especiais <a class="verTudo" href="#/?cat=Outlet">VER TUDO →</a></h2><div class="grid" id="shelfDesc"></div></section>
+<div class="launch-banner"><h2>LANÇAMENTOS</h2></div>
 <section><div class="grid" id="shelfNew" style="margin-top:14px"></div></section>
-<section class="coupon"><h2>Cupom VIVARTH10</h2><p>10% OFF na sua primeira compra. Digite o cupom na sacola antes de finalizar o pedido.</p><div class="code">VIVARTH10</div><br><button class="btn" onclick="copyCoupon()">Copiar cupom</button><p style="font-size:12px;color:#5c4a00">Válido para a primeira compra. Não cumulativo com outros cupons.</p></section>
+<section class="coupon"><h2>10% OFF na primeira compra</h2><div class="code">VIVARTH10</div><br><button class="btn" onclick="copyCoupon()">Copiar cupom</button></section>
 <section id="secLast" style="display:none"><h2>Últimos Vistos</h2><p class="sub" id="lastSeen">Produtos que você viu nesta visita.</p><div class="grid" id="shelfLast"></div></section>
 </main>
 </div>
@@ -223,7 +228,7 @@ footer{background:#faf6ec;padding:30px 16px;margin-top:30px}
 <h2 id="lead">1. Escolha seu kit</h2>
 <div class="kit-grid" id="kitGrid"></div>
 <h2>2. Seus dados</h2>
-<p class="sub" style="text-align:left">Só o básico. Documento e foto do rosto você envia depois, pelo Escritório Virtual.</p>
+<p class="sub" style="text-align:left">Só o básico. Documentos depois, pelo Escritório.</p>
 <form id="leadForm" onsubmit="return registerConsultant(event)" novalidate>
 <label>CPF<input required placeholder="000.000.000-00" name="cpf" id="leadCpf" inputmode="numeric" autocomplete="off"><span class="ferr" id="err-cpf"></span></label>
 <label>Nome completo<input required placeholder="Seu nome completo" name="nome" id="leadNome" autocomplete="name"><span class="ferr" id="err-nome"></span></label>
@@ -239,7 +244,7 @@ footer{background:#faf6ec;padding:30px 16px;margin-top:30px}
 <p id="leadOk" role="status"></p></form>
 <div id="newIdBox" style="display:none" class="note"></div>
 </div>
-<div id="payStep" style="display:none" class="note"><h2>Pagamento do kit</h2><p>Kit escolhido: <b id="payKitName"></b> — <b id="payKitPrice"></b>. Pix ou cartão, sem boleto. Pagou, seu ID e seu Escritório Virtual são liberados na hora.</p><p><button class="btn gold" onclick="payKitCurrent('Pix')">Pagar com Pix (simulado)</button> <button class="btn" onclick="payKitCurrent('Cartão de crédito')">Pagar com cartão (simulado)</button></p><p style="font-size:12px;color:#666">Pagamento simulado por enquanto: nenhum valor é cobrado.</p><p id="payOk"></p></div>
+<div id="payStep" style="display:none" class="note"><h2>Pagamento do kit</h2><p>Kit <b id="payKitName"></b> — <b id="payKitPrice"></b>. Pagou, seu ID é liberado na hora.</p><p><button class="btn gold" onclick="payKitCurrent('Pix')">Pagar com Pix (simulado)</button> <button class="btn" onclick="payKitCurrent('Cartão de crédito')">Pagar com cartão (simulado)</button></p><p style="font-size:12px;color:#666">Pagamento simulado por enquanto.</p><p id="payOk"></p></div>
 
 <details class="lp-status" id="statusDetails">
 <summary>Já se cadastrou? Acompanhe aqui</summary>
@@ -295,12 +300,12 @@ footer{background:#faf6ec;padding:30px 16px;margin-top:30px}
 <!-- ESCRITÓRIO VIRTUAL -->
 <div id="view-escritorio" class="view"><main>
 <h1>Escritório Virtual</h1>
-<p class="sub" id="officeSub">Entre com seu código Vivarth (ID) e sua senha para ver seus pontos, ganhos, pedidos e sua rede.</p>
+<p class="sub" id="officeSub">Entre com seu código Vivarth (ID) e sua senha.</p>
 <div id="officeLogin">
 <form onsubmit="return officeLogin(event)">
 <input required placeholder="Seu código Vivarth — ex.: VIV1001" id="loginId" autocomplete="username"><input required type="password" placeholder="Sua senha" id="loginPass" autocomplete="current-password">
 <button class="btn">Entrar no Escritório Virtual</button><p id="loginOk"></p><p id="forgotWrap" style="display:none"><a href="#/escritorio" onclick="forgotPassword();return false"><b>Esqueci minha senha</b></a></p></form>
-<p class="note">Ainda não tem código? <a href="#/consultor"><b>Cadastre-se como consultor</b></a>. O código Vivarth (ID) é emitido logo após o pagamento do kit. Documentos são enviados depois, como pendência no Escritório. Acompanhe seu cadastro com o CPF em Seja um Consultor.</p>
+<p class="note">Ainda não é consultor? <a href="#/consultor"><b>Cadastre-se aqui</b></a>.</p>
 </div>
 <div id="officeDash" style="display:none">
 <p><b id="offName"></b> — <span id="offCode"></span> &nbsp; <button class="hbtn" onclick="officeLogout()">Sair</button></p>
@@ -324,13 +329,12 @@ footer{background:#faf6ec;padding:30px 16px;margin-top:30px}
 <h2>Comprar com desconto</h2>
 <p class="sub">Preço de consultor, direto na sua sacola.</p>
 <div class="off-grid" id="offShop"></div>
-<h2>Indicar produtos</h2>
-<p class="sub">Compartilhe o produto já com o seu ID. Quem comprar por esse link fica registrado para você.</p>
+<h2>Indicar produtos</h2><p class="sub">Link já com o seu ID.</p>
 <div class="off-grid" id="offShare"></div>
-<h2>De onde vêm suas comissões</h2>
+<h2>Comissões</h2>
 <table><tr><th>Origem</th><th>Valor</th></tr><tr><td>Lucro de revenda (50% das suas vendas)</td><td id="offResale">R$ 0,00</td></tr><tr><td>Bônus de indicação (10% do kit de cada indicado direto)</td><td id="offIndic">R$ 0,00</td></tr><tr><td>Unilevel — nível 1 (5%)</td><td id="offU1">R$ 0,00</td></tr><tr><td>Unilevel — nível 2 (3%)</td><td id="offU2">R$ 0,00</td></tr><tr><td>Unilevel — nível 3 (2%)</td><td id="offU3">R$ 0,00</td></tr></table>
-<p style="font-size:13px;color:#666">Valores calculados a partir dos pedidos registrados. Forma e prazo de pagamento serão confirmados pela Vivarth.</p>
-<h2>Suas vendas e as vendas do grupo</h2>
+<p style="font-size:13px;color:#666">Forma e prazo de pagamento a confirmar.</p>
+<h2>Vendas</h2>
 <table><tr><th></th><th>Valor</th><th>PV</th></tr><tr><td>Suas vendas</td><td id="offMySales">R$ 0,00</td><td id="offMySalesPV">0 PV</td></tr><tr><td>Vendas do grupo (sua rede)</td><td id="offGroupSales">R$ 0,00</td><td id="offGroupPV">0 PV</td></tr><tr><td><b>Total (você + grupo)</b></td><td id="offAllSales"><b>R$ 0,00</b></td><td id="offAllPV">0 PV</td></tr></table>
 <h2>Vendas de cada indicado</h2>
 <div id="offRefSales"><p>Você ainda não tem indicados.</p></div>
@@ -345,14 +349,13 @@ footer{background:#faf6ec;padding:30px 16px;margin-top:30px}
 <form onsubmit="return savePayment(event)">
 <input required placeholder="Banco" id="payBank"><input required placeholder="Agência" id="payAg"><input required placeholder="Conta" id="payAcc"><input required placeholder="Chave Pix" id="payPix">
 <button class="btn">Salvar dados de recebimento</button><p id="recvOk"></p></form>
-<p style="font-size:13px;color:#666">Os dados precisam estar no seu nome e CPF, iguais aos do cadastro. Sem isso, o pagamento não é liberado.</p>
+<p style="font-size:13px;color:#666">Dados no seu nome e CPF, iguais aos do cadastro.</p>
 </div>
 </main></div>
 
 <!-- ÁREA DO DONO -->
 <div id="view-dono" class="view"><main>
-<h1>Área do Dono — Aprovação de consultores</h1>
-<p class="sub">O ID é emitido após o pagamento do kit. Aqui o dono confere e aprova os documentos enviados depois, pelo Escritório.</p>
+<h1>Área do Dono</h1><p class="sub">Aprovação de documentos dos consultores.</p>
 <div id="ownerLogin">
 <form onsubmit="return ownerLogin(event)">
 <input type="email" placeholder="E-mail do dono" id="ownerEmail" autocomplete="username" style="display:none">
@@ -362,7 +365,7 @@ footer{background:#faf6ec;padding:30px 16px;margin-top:30px}
 </div>
 <div id="ownerDash" style="display:none">
 <p><button class="hbtn" onclick="ownerLogout()">Sair da Área do Dono</button> <button class="hbtn" onclick="renderOwner()">Atualizar lista</button></p>
-<p class="note">Quem enviou documentos aparece primeiro. Aprove ou rejeite os documentos; isso libera ou bloqueia o saque das comissões, sem travar cadastro, compra e indicação.</p>
+<p class="note">Quem enviou documentos aparece primeiro.</p>
 <div id="ownerList"><p>Nenhum cadastro ainda.</p></div>
 </div>
 </main></div>
@@ -383,17 +386,17 @@ footer{background:#faf6ec;padding:30px 16px;margin-top:30px}
 
 <!-- DIVULGADOR -->
 <div id="view-divulgador" class="view"><main>
-<h1>Seja um Divulgador Vivarth</h1><p>Receba amostras e divulgue os produtos nas suas redes. Você não precisa comprar kit nem vender para se cadastrar como divulgador.</p>
+<h1>Seja um Divulgador Vivarth</h1><p>Receba amostras e divulgue nas suas redes.</p>
 <form onsubmit="return saveLead(event,'divulgador')">
 <input required placeholder="Nome completo" name="nome"><input required placeholder="Telefone / WhatsApp" name="celular"><input required placeholder="Endereço completo para envio" name="endereco">
 <input placeholder="Link do Facebook" name="facebook"><input placeholder="Link do Instagram" name="instagram"><input placeholder="Link do TikTok" name="tiktok"><input placeholder="Link do Kwai" name="kwai">
 <button class="btn">Enviar cadastro de divulgador</button><p id="divOk"></p></form>
-<p class="note">A Vivarth seleciona os divulgadores e envia os produtos para divulgação.</p>
+
 </main></div>
 
 <!-- TRABALHE CONOSCO -->
 <div id="view-trabalho" class="view"><main>
-<h1>Trabalhe Conosco</h1><p>Envie seus dados e seu currículo para seleção de pessoas para trabalhar na empresa e na fábrica.</p>
+<h1>Trabalhe Conosco</h1><p>Envie seus dados e seu currículo.</p>
 <form onsubmit="return saveLead(event,'trabalho')">
 <input required placeholder="Nome completo" name="nome"><label>Data de nascimento<input required type="date" name="nascimento"></label><input required placeholder="Telefone" name="celular"><input required type="email" placeholder="E-mail" name="email"><label>Currículo (PDF)<input type="file" accept=".pdf,.doc,.docx" name="curriculo"></label>
 <button class="btn">Enviar currículo</button><p id="trOk"></p></form>
@@ -413,26 +416,35 @@ footer{background:#faf6ec;padding:30px 16px;margin-top:30px}
 <div id="view-rastrear" class="view"><main><h1>Rastrear Pedido</h1><p>Digite o código de rastreio enviado após a confirmação do pagamento.</p><form onsubmit="document.getElementById('trcOk').textContent='Digite o código enviado após a confirmação do pagamento. Se ainda não recebeu o código, fale com a Vivarth pelo WhatsApp.';return false"><input required placeholder="Código do pedido ou de rastreio"><button class="btn">Rastrear</button><p id="trcOk"></p></form></main></div>
 
 <footer><div class="foot">
-<div><div class="logoimg" style="margin-bottom:10px"><img src="img/logo-vivarth.jpg" alt="Vivarth"></div><b>VIVARTH</b><p>Beleza que transforma. Oportunidade que realiza.<br>Feito no Brasil, com fragrâncias importadas, em sua maioria de Dubai.</p></div>
+<div><div class="logoimg" style="margin-bottom:10px"><img src="img/logo-vivarth.jpg" alt="Vivarth"></div><b>VIVARTH</b><p>Beleza que transforma. Oportunidade que realiza.</p></div>
 <div><b>Comprar</b><p><a href="#/?cat=Perfumes">Perfumes</a><br><a href="#/?cat=Body Splash">Body Splash</a><br><a href="#/?cat=Saúde">Saúde</a><br><a href="#/?cat=Cuidados com a Pele">Cuidados com a Pele</a><br><a href="#/?cat=Kits">Kits e Presentes</a></p></div>
 <div><b>Empreender</b><p><a href="#/consultor">Seja um Consultor</a><br><a href="#/escritorio">Escritório Virtual</a></p></div>
 <div><b>Ajuda</b><p><a href="#/faq">Perguntas Frequentes (FAQ)</a><br><a href="#/trocas">Trocas e Devoluções</a><br><a href="#/rastrear">Rastrear Pedido</a></p></div>
 <div><b>Institucional</b><p><a href="#/privacidade">Política de Privacidade</a><br><a href="#/termos">Termos de Uso</a></p></div>
-<div><b>Contato</b><p><a href="https://wa.me/5551920012441">WhatsApp: (51) 92001-2441</a><br><b>Pague com</b><br>Pix e cartão de crédito.<br>Sem boleto.<br>Frete grátis a partir de R$ 149,99.</p></div>
+<div><b>Contato</b><p><a href="https://wa.me/5551920012441">WhatsApp: (51) 92001-2441</a><br><b>Pague com</b><span class="payChips"><span>Pix</span><span>Cartão</span><span>Até 3x</span></span></p></div>
 </div><p style="text-align:center"><a class="tiny" href="#/trabalhe-conosco">Trabalhe Conosco</a> &nbsp;·&nbsp; <a class="tiny" href="#/divulgador">Seja um Divulgador</a> &nbsp;·&nbsp; <a class="tiny" href="#/area-do-dono">Área do Dono</a></p>
-<div class="legal">Preços e ofertas válidos enquanto durarem os estoques. Frete grátis para compras a partir de R$ 149,99 para todo o Brasil. Parcelamento em até 3x sem juros no cartão de crédito. Pagamento com Pix ou cartão de crédito, sem boleto.<br>Valores de exemplo do plano de consultor não são promessa de ganho.</div>
+<div class="legal">Frete grátis a partir de R$ 149,99. Pix ou cartão em até 3x, sem boleto. Valores de exemplo não são promessa de ganho.</div>
 <p style="text-align:center;color:#999;font-size:12px">© Vivarth — Todos os direitos reservados.</p></footer>
 <a class="wa" href="https://wa.me/5551920012441" aria-label="WhatsApp">💬</a>
 <div class="cookie" id="cookieBar"><span>Usamos cookies para lembrar sua sacola, seus favoritos e o consultor que indicou você. Veja nossa <a href="#/privacidade" style="text-decoration:underline">Política de Privacidade</a>.</span><button class="btn gold" onclick="acceptCookies()">Entendi</button></div>
 <div class="drawer" id="drawer"><h2>Sacola</h2><div id="shipInfo"></div><div class="shipbar"><div id="shipBar" style="width:0%"></div></div><div id="cartItems"></div><p id="cartTotal"></p>
 <p><label>Cupom de desconto<br><input id="ckCoupon" placeholder="Digite seu cupom" style="margin-top:4px"></label> <button class="hbtn" onclick="applyCoupon()">Aplicar</button></p><p id="couponOk" style="font-size:13px"></p>
-<h3>Finalizar pedido</h3><p class="note" id="cartSponsor" style="display:none"></p><p class="note">Pague com Pix ou cartão. Frete grátis a partir de R$ 149,99.<br><span style="font-size:12px;color:#666">Demonstração: o pagamento ainda não é cobrado de verdade.</span></p>
+<h3>Finalizar pedido</h3><p class="note" id="cartSponsor" style="display:none"></p><p class="note">Pix ou cartão em até 3x. <span style="font-size:12px;color:#666">Pagamento simulado por enquanto.</span></p>
 <label>Nome<input id="ckNome" placeholder="Nome completo"></label><br><br>
 <label>Endereço<input id="ckEnd" placeholder="Endereço de entrega"></label><br><br>
 <select id="ckPay"><option>Pix</option><option>Cartão de crédito</option></select><br><br>
 <button class="btn" onclick="checkout()">Confirmar pedido</button>
 <p id="ckOk"></p><button class="hbtn" onclick="toggleCart(false)">Fechar</button></div>
-<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="box"><div><img class="main" id="mImg" alt=""><div class="thumbs" id="mThumbs"></div></div><div><p style="font-size:12px;color:#888;margin:0" id="mCrumb"></p><h2 id="mName" style="margin-top:4px"></h2><p style="font-size:12px;color:#888" id="mCode"></p><p id="mDesc"></p><p><span class="old" id="mOld"></span><br><span class="price" id="mPrice" style="font-size:26px"></span></p><p id="mPv"></p><p id="mInst"></p><label>Quantidade: <input type="number" id="mQty" value="1" min="1" max="20" style="width:80px"></label><br><br><button class="btn gold" id="mBuy">COMPRAR AGORA</button> <button class="hbtn" id="mAdd">Adicionar à sacola</button> <button class="hbtn" onclick="closeModal()">Fechar</button><p class="note" style="margin-top:12px">Frete grátis a partir de R$ 149,99. Pague com Pix ou cartão.<br>Cupom de primeira compra: <b>VIVARTH10</b> <button class="hbtn" onclick="copyCoupon()">Copiar</button></p><div id="mSimilar"></div></div></div></div>
+<div class="stickyBuy" id="stickyBuy" style="display:none"><b id="stickyPrice"></b><button type="button" id="stickyBtn" onclick="document.getElementById('mBuy').click()">COMPRAR AGORA</button></div>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="box"><div><img class="main" id="mImg" alt=""><div class="thumbs" id="mThumbs"></div></div><div><p style="font-size:12px;color:#888;margin:0" id="mCrumb"></p><h2 id="mName" style="margin-top:4px"></h2><p style="font-size:12px;color:#888" id="mCode"></p><p id="mDesc"></p><p><span class="old" id="mOld"></span><br><span class="price" id="mPrice" style="font-size:26px"></span></p><p id="mPv"></p><p id="mInst"></p><label>Quantidade: <input type="number" id="mQty" value="1" min="1" max="20" style="width:80px"></label><br><br><button class="btn gold" id="mBuy">COMPRAR AGORA</button> <button class="hbtn" id="mAdd">Adicionar à sacola</button> <button class="hbtn" onclick="closeModal()">Fechar</button><div id="mShip"></div><div class="shipbar"><div id="mShipBar" style="width:0%"></div></div>
+<div class="cepRow"><input id="mCep" inputmode="numeric" placeholder="Seu CEP" maxlength="9" aria-label="CEP para estimar a entrega"><button type="button" class="hbtn" onclick="cepEstimate()">Calcular</button></div>
+<p id="mCepOut" style="font-size:13px;color:#555;margin:0"></p>
+<p class="note" style="margin-top:12px">Pix ou cartão em até 3x. Cupom <b>VIVARTH10</b> <button class="hbtn" onclick="copyCoupon()">Copiar</button></p>
+<div class="ptabs"><button type="button" class="on" onclick="ptab(0,this)">Descrição</button><button type="button" onclick="ptab(1,this)">Entrega e troca</button><button type="button" onclick="ptab(2,this)">Pagamento</button></div>
+<div class="ptab on" id="ptab0"></div>
+<div class="ptab" id="ptab1">Frete grátis a partir de R$ 149,99. Troca ou devolução em até 7 dias corridos após o recebimento, com o produto lacrado e sem sinais de uso.</div>
+<div class="ptab" id="ptab2">Pix ou cartão de crédito em até 3x sem juros. Sem boleto. Cupom VIVARTH10: 10% OFF na primeira compra.</div>
+<div id="mSimilar"></div></div></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -530,7 +542,7 @@ function sbMsg(error, fallback){
 function sbUi(){
   if(!sb) return;
   const sub=document.getElementById('officeSub');
-  if(sub) sub.textContent='Entre com seu e-mail e sua senha para ver seu ID Vivarth, pontos, ganhos, pedidos e sua rede.';
+  if(sub) sub.textContent='Entre com seu e-mail e sua senha.';
   const li=document.getElementById('loginId');
   if(li){ li.type='email'; li.placeholder='Seu e-mail do cadastro'; li.autocomplete='username'; }
   const fw=document.getElementById('forgotWrap'); if(fw) fw.style.display='block';
@@ -538,7 +550,7 @@ function sbUi(){
   if(oe){ oe.style.display='block'; oe.required=true; }
   const oc=document.getElementById('ownerCode'); if(oc) oc.placeholder='Senha do dono';
   const on=document.getElementById('ownerNote');
-  if(on) on.textContent='Área restrita ao dono da Vivarth. Entre com o e-mail e a senha de administrador cadastrados no Supabase.';
+  if(on) on.textContent='Área restrita ao dono da Vivarth.';
   const nw=document.getElementById('statusNascWrap');
   if(nw){ nw.style.display='block'; const n=document.getElementById('statusNasc'); if(n) n.required=true; }
   const sn=document.getElementById('statusNote');
@@ -693,20 +705,20 @@ async function sbRegister(d){
   }catch(e){ out.textContent=sbMsg(e,'Não foi possível concluir o cadastro.'); return false; }
 }
 const PRODUCTS = [
- {id:'bs00',name:'Body Splash Vivarth N-00 — Amadeirado Masculino 200 ml',cat:'Body Splash',price:59.99,consult:29.99,pv:30,icon:'🧴',photos:['img/body-splash-n00.jpg'],desc:'Body Splash masculino amadeirado, 200 ml, fragrância de longa duração. O produto mais barato da Vivarth.'},
- {id:'bs01',name:'Body Splash Vivarth N-01 — Feminino 200 ml',cat:'Body Splash',price:59.99,consult:29.99,pv:30,icon:'🧴',photos:[],desc:'Body Splash feminino, 200 ml. Lançamento da semana — foto real em breve.'},
+ {id:'bs00',name:'Body Splash Vivarth N-00 — Amadeirado Masculino 200 ml',cat:'Body Splash',price:59.99,consult:29.99,pv:30,icon:'🧴',photos:['img/body-splash-n00.jpg'],desc:'Body Splash masculino amadeirado, 200 ml.'},
+ {id:'bs01',name:'Body Splash Vivarth N-01 — Feminino 200 ml',cat:'Body Splash',price:59.99,consult:29.99,pv:30,icon:'🧴',photos:[],desc:'Body Splash feminino, 200 ml.'},
  {id:'bs02',name:'Body Splash Árabe — Feminino 200 ml',cat:'Body Splash',price:59.99,consult:29.99,pv:30,icon:'🧴',photos:[],desc:'Body Splash com fragrância árabe importada de Dubai.'},
- {id:'gold00',name:'Vivarth Gold Nº 00 — Masculino 100 ml',cat:'Perfumes',price:119.99,consult:59.99,pv:60,icon:'🌟',photos:['01.jpeg'],desc:'Linha numerada Vivarth Gold Nº 00 a 99. Dois lançamentos por semana: um masculino e um feminino.'},
+ {id:'gold00',name:'Vivarth Gold Nº 00 — Masculino 100 ml',cat:'Perfumes',price:119.99,consult:59.99,pv:60,icon:'🌟',photos:['01.jpeg'],desc:'Perfume masculino 100 ml, linha numerada Vivarth Gold.'},
  {id:'gold01',name:'Vivarth Gold Nº 01 — Feminino 100 ml',cat:'Perfumes',price:119.99,consult:59.99,pv:60,icon:'🌟',photos:['02.jpeg'],desc:'Linha numerada Vivarth Gold Nº 00 a 99.'},
  {id:'gold02',name:'Vivarth Gold Nº 02 — Masculino 100 ml',cat:'Perfumes',price:119.99,consult:59.99,pv:60,icon:'🌟',photos:['03.jpeg'],desc:'Linha numerada Vivarth Gold Nº 00 a 99.'},
  {id:'gold03',name:'Vivarth Gold Nº 03 — Perfume 100 ml',cat:'Perfumes',price:119.99,consult:59.99,pv:60,icon:'🌟',photos:[],desc:'Linha numerada Vivarth Gold Nº 00 a 99.'},
  {id:'gold04',name:'Vivarth Gold Nº 04 — Perfume 100 ml',cat:'Perfumes',price:119.99,consult:59.99,pv:60,icon:'🌟',photos:[],desc:'Linha numerada Vivarth Gold Nº 00 a 99.'},
  {id:'gold05',name:'Vivarth Gold Nº 05 — Perfume 100 ml',cat:'Perfumes',price:119.99,consult:59.99,pv:60,icon:'🌟',photos:[],desc:'Linha numerada Vivarth Gold Nº 00 a 99.'},
- {id:'prem01',name:'Perfume Premium Vivarth — Autoral 100 ml',cat:'Perfumes Premium',price:null,consult:null,pv:null,icon:'💎',photos:[],desc:'Perfume premium autoral, mais caro. Preço a atualizar.'},
- {id:'prem02',name:'Perfume Premium Vivarth — Árabe 100 ml',cat:'Perfumes Premium',price:null,consult:null,pv:null,icon:'💎',photos:[],desc:'Perfume premium com fragrância árabe. Preço a atualizar.'},
- {id:'thermo',name:'Thermo Pro+ — Suplemento em cápsulas, 30 cápsulas',cat:'Saúde',price:null,consult:null,pv:null,icon:'💊',photos:['img/thermo-pro-1.jpg','img/thermo-pro-2.jpg'],desc:'Extrato de laranja moro, psyllium e cafeína. Acelera o metabolismo, mais energia e disposição. Preço a atualizar.'},
- {id:'creatina',name:'Creatine Gummies — Creatina em gomas, 60 gomas, frutas vermelhas, 5 g por porção',cat:'Saúde',price:null,consult:null,pv:null,icon:'🍬',photos:['img/creatine-gummies-1.jpg','img/creatine-gummies-2.jpg'],desc:'Creatina monohidratada em gomas, sabor frutas vermelhas. Mais força e potência, desempenho muscular, praticidade no dia a dia. Preço a atualizar.'},
- {id:'bumby',name:'Bumby — Creme Corporal Firmador 250 g, tecnologia Thermo',cat:'Cuidados com a Pele',price:null,consult:null,pv:null,icon:'🧴',photos:['img/bumby-1.jpg','img/bumby-2.jpg','img/bumby-3.jpg','img/bumby-4.jpg','img/bumby-5.jpg'],desc:'Creme corporal firmador com tecnologia Thermo e sensação de aquecimento. Glow, firmeza e autoestima, hidratação profunda e textura aveludada. Cafeína, centella asiática, niacinamida e pantenol. Preço a atualizar.'},
+ {id:'prem01',name:'Perfume Premium Vivarth — Autoral 100 ml',cat:'Perfumes Premium',price:null,consult:null,pv:null,icon:'💎',photos:[],desc:'Perfume premium autoral 100 ml.'},
+ {id:'prem02',name:'Perfume Premium Vivarth — Árabe 100 ml',cat:'Perfumes Premium',price:null,consult:null,pv:null,icon:'💎',photos:[],desc:'Perfume premium com fragrância árabe, 100 ml.'},
+ {id:'thermo',name:'Thermo Pro+ — Suplemento em cápsulas, 30 cápsulas',cat:'Saúde',price:null,consult:null,pv:null,icon:'💊',photos:['img/thermo-pro-1.jpg','img/thermo-pro-2.jpg'],desc:'Extrato de laranja moro, psyllium e cafeína. 30 cápsulas.'},
+ {id:'creatina',name:'Creatine Gummies — Creatina em gomas, 60 gomas, frutas vermelhas, 5 g por porção',cat:'Saúde',price:null,consult:null,pv:null,icon:'🍬',photos:['img/creatine-gummies-1.jpg','img/creatine-gummies-2.jpg'],desc:'Creatina monohidratada em gomas, frutas vermelhas. 60 gomas.'},
+ {id:'bumby',name:'Bumby — Creme Corporal Firmador 250 g, tecnologia Thermo',cat:'Cuidados com a Pele',price:null,consult:null,pv:null,icon:'🧴',photos:['img/bumby-1.jpg','img/bumby-2.jpg','img/bumby-3.jpg','img/bumby-4.jpg','img/bumby-5.jpg'],desc:'Creme corporal firmador 250 g, tecnologia Thermo. Cafeína, centella asiática, niacinamida e pantenol.'},
  {id:'kitb',name:'Kit Básico Vivarth — 150 PV',cat:'Kits',price:299.97,consult:149.97,pv:150,icon:'🎁',photos:[],desc:'2× Vivarth Gold + 1× Body Splash.'},
  {id:'kiti',name:'Kit Intermediário Vivarth — 300 PV',cat:'Kits',price:599.94,consult:299.94,pv:300,icon:'🎁',photos:[],desc:'4× Vivarth Gold + 2× Body Splash.'},
  {id:'kitp',name:'Kit Premium Vivarth — 600 PV',cat:'Kits',price:1199.88,consult:599.88,pv:600,icon:'🎁',photos:[],desc:'8× Vivarth Gold + 4× Body Splash.'}
@@ -780,13 +792,17 @@ function render(){
 let modalId=null, modalPhoto=0;
 function openModal(id){ const p=PRODUCTS.find(x=>x.id===id); if(!p) return; modalId=id; modalPhoto=0;
  if(!seen.includes(id)){seen.unshift(id);seen=seen.slice(0,4);lsSet('vivarth_seen',seen);}
- document.getElementById('mName').textContent=p.name; document.getElementById('mDesc').textContent=p.desc; document.getElementById('mCrumb').textContent='Início › '+p.cat; document.getElementById('mCode').textContent='Código do produto: '+p.id.toUpperCase(); const sim=PRODUCTS.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,3); document.getElementById('mSimilar').innerHTML=sim.length?'<h3>Você também pode gostar</h3>'+sim.map(x=>'<p><a href="#/?cat='+encodeURIComponent(x.cat)+'" onclick="openModal(\''+x.id+'\');return false"><b>'+x.name+'</b></a> — '+br(x.price)+'</p>').join(''):'';
+ document.getElementById('mName').textContent=p.name; document.getElementById('mDesc').textContent=''; document.getElementById('ptab0').textContent=p.desc; document.getElementById('mCepOut').textContent=''; document.getElementById('mCrumb').textContent='Início › '+p.cat; document.getElementById('mCode').textContent='Código do produto: '+p.id.toUpperCase(); const sim=PRODUCTS.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,3); document.getElementById('mSimilar').innerHTML=sim.length?'<h3>Você também pode gostar</h3>'+sim.map(x=>'<p><a href="#/?cat='+encodeURIComponent(x.cat)+'" onclick="openModal(\''+x.id+'\');return false"><b>'+x.name+'</b></a> — '+br(x.price)+'</p>').join(''):'';
  document.getElementById('mOld').textContent=p.price?('de '+br(p.price*2)):'';
  document.getElementById('mPrice').textContent=br(p.price);
  document.getElementById('mPv').textContent='';
  document.getElementById('mInst').textContent=inst(p.price);
  document.getElementById('mBuy').disabled=!p.price;
  document.getElementById('mBuy').onclick=function(){ add(id, +document.getElementById('mQty').value||1); closeModal(); }; document.getElementById('mAdd').disabled=!p.price; document.getElementById('mAdd').onclick=function(){ const q=Math.max(1,Math.min(20,parseInt(document.getElementById('mQty').value,10)||1)); const it=cart.find(x=>x.id===id&&!x.consult); if(it)it.qty=Math.min(20,it.qty+q); else cart.push({id:id,qty:q}); lsSet('vivarth_cart',cart); render(); closeModal(); alert('Produto adicionado à sacola.'); };
+ var _tot=p.price||0; document.getElementById('mShipBar').style.width=Math.min(100,_tot/149.99*100)+'%';
+ document.getElementById('mShip').innerHTML=p.price?(_tot>=149.99?'<p class="note">Frete grátis neste produto.</p>':'<p style="font-size:13px">Faltam '+br(149.99-_tot)+' para o frete grátis.</p>'):'';
+ document.getElementById('stickyPrice').textContent=br(p.price); document.getElementById('stickyBtn').disabled=!p.price;
+ document.getElementById('stickyBuy').style.display=''; document.body.classList.add('modalOpen');
  showModalPhoto(); document.getElementById('modal').classList.add('on'); render();
 }
 function showModalPhoto(){ const p=PRODUCTS.find(x=>x.id===modalId); const img=document.getElementById('mImg');
@@ -794,7 +810,12 @@ function showModalPhoto(){ const p=PRODUCTS.find(x=>x.id===modalId); const img=d
    document.getElementById('mThumbs').innerHTML=p.photos.map((s,i)=>'<img src="'+s+'" class="'+(i===modalPhoto?'on':'')+'" onclick="modalPhoto='+i+';showModalPhoto()">').join('');
  } else { img.style.display='none'; document.getElementById('mThumbs').innerHTML='<span class="phold">VIVARTH</span><p style="font-size:13px;color:#666">Foto em breve.</p>'; }
 }
-function closeModal(){ document.getElementById('modal').classList.remove('on'); }
+function closeModal(){ document.getElementById('modal').classList.remove('on'); document.getElementById('stickyBuy').style.display='none'; document.body.classList.remove('modalOpen'); }
+function ptab(n,btn){ document.querySelectorAll('.ptab').forEach(function(el,i){ el.classList.toggle('on',i===n); }); document.querySelectorAll('.ptabs button').forEach(function(el){ el.classList.remove('on'); }); if(btn) btn.classList.add('on'); }
+function cepEstimate(){ var cep=onlyDigits(document.getElementById('mCep').value); var out=document.getElementById('mCepOut');
+ if(cep.length!==8){ out.textContent='Digite um CEP válido com 8 números.'; return; }
+ var p=PRODUCTS.find(function(x){return x.id===modalId;}); var tot=p&&p.price?p.price:0;
+ out.textContent='Entrega para o CEP '+cep.slice(0,5)+'-'+cep.slice(5)+': '+(tot>=149.99?'frete grátis.':'frete calculado na finalização do pedido; grátis a partir de R$ 149,99.')+' Prazo confirmado após o pagamento.'; }
 function cartPrice(i){ const p=PRODUCTS.find(x=>x.id===i.id); if(!p) return 0; return (i.consult&&p.consult)?p.consult:(p.price||0); }
 function addConsult(id){ const p=PRODUCTS.find(x=>x.id===id); if(!p||!p.consult||!myOfficeCode()) return; const it=cart.find(x=>x.id===id&&x.consult); if(it)it.qty=Math.min(20,it.qty+1); else cart.push({id:id,qty:1,consult:true}); lsSet('vivarth_cart',cart); render(); toggleCart(true); }
 function add(id,qty){const p=PRODUCTS.find(x=>x.id===id);if(!p||!p.price)return;qty=Math.max(1,Math.min(20,parseInt(qty,10)||1));const it=cart.find(x=>x.id===id&&!x.consult);if(it)it.qty+=qty;else cart.push({id,qty:qty});lsSet('vivarth_cart',cart);if(!seen.includes(id)){seen.unshift(id);seen=seen.slice(0,4);lsSet('vivarth_seen',seen);}document.getElementById('lastSeen').textContent='Você viu estes produtos nesta visita.';render();toggleCart(true);}
@@ -802,7 +823,7 @@ function changeQty(id,delta,consult){const it=cart.find(x=>x.id===id&&!!x.consul
 function applyCoupon(){var v=(document.getElementById('ckCoupon').value||'').trim().toUpperCase();if(cart.some(i=>i.consult)){couponOn=false;document.getElementById('couponOk').textContent='O cupom não vale para produtos com preço de consultor.';toggleCart(true);return;}if(v==='VIVARTH10'&&(ls('vivarth_coupon_used',false)||ls('vivarth_orders',[]).length)){couponOn=false;document.getElementById('couponOk').textContent='Este cupom é só para a primeira compra e já foi usado neste aparelho.';}else if(v==='VIVARTH10'){couponOn=true;document.getElementById('couponOk').textContent='Cupom VIVARTH10 aplicado: 10% OFF na sua primeira compra.';}else{couponOn=false;document.getElementById('couponOk').textContent='Cupom inválido. Confira o código e tente de novo.';}toggleCart(true);}
 function copyCoupon(){var c='VIVARTH10';if(navigator.clipboard)navigator.clipboard.writeText(c);alert('Cupom copiado: '+c);}
 function toggleCart(open){document.getElementById('drawer').classList.toggle('on',open);if(open){document.getElementById('cartItems').innerHTML=cart.length?cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);const cf=i.consult?1:0;return '<p><b>'+p.name+'</b>'+(i.consult?' <span style="color:#8a6d00;font-weight:800">(preço de consultor)</span>':'')+'<br>'+br(cartPrice(i))+' &nbsp;<button class="qtybtn" aria-label="Diminuir" onclick="changeQty(\''+i.id+'\',-1,'+cf+')">−</button> '+i.qty+' <button class="qtybtn" aria-label="Aumentar" onclick="changeQty(\''+i.id+'\',1,'+cf+')">+</button> &nbsp;<button class="hbtn" onclick="changeQty(\''+i.id+'\',-999,'+cf+')">Remover</button></p>'}).join(''):'<p>Sacola vazia.</p>';
-const sp=session?session.code:parseIndicador();const cs=document.getElementById('cartSponsor');if(cs){cs.style.display=sp?'block':'none';cs.textContent=sp?('Compra pelo consultor '+sp+' — a venda fica registrada para ele.') :'';}const t=cart.reduce((a,i)=>a+i.qty*cartPrice(i),0);const pub=cart.filter(i=>!i.consult).reduce((a,i)=>a+i.qty*cartPrice(i),0);const disc=couponOn?Math.round(pub*0.10*100)/100:0;const tt=t-disc;document.getElementById('cartTotal').innerHTML=(disc?'<p>Desconto VIVARTH10: -'+br(disc)+'</p>':'')+'<b>Total: '+br(tt)+'</b>';document.getElementById('shipBar').style.width=Math.min(100,tt/149.99*100)+'%';document.getElementById('shipInfo').innerHTML=tt>=149.99?'<p class="note">Você ganhou <b>frete grátis</b>!</p>':'<p style="font-size:13px">Faltam '+br(149.99-tt)+' para o frete grátis.</p>';}}
+const sp=session?session.code:parseIndicador();const cs=document.getElementById('cartSponsor');if(cs){cs.style.display=sp?'block':'none';cs.textContent=sp?('Compra pelo consultor '+sp+' — a venda fica registrada para ele.') :'';}const t=cart.reduce((a,i)=>a+i.qty*cartPrice(i),0);const pub=cart.filter(i=>!i.consult).reduce((a,i)=>a+i.qty*cartPrice(i),0);const disc=couponOn?Math.round(pub*0.10*100)/100:0;const tt=t-disc;document.getElementById('cartTotal').innerHTML=(disc?'<p>Desconto VIVARTH10: -'+br(disc)+'</p>':'')+'<p>Frete: '+(tt>=149.99?'<b>grátis</b>':'calculado na confirmação')+'</p><b>Total: '+br(tt)+'</b>';document.getElementById('shipBar').style.width=Math.min(100,tt/149.99*100)+'%';document.getElementById('shipInfo').innerHTML=tt>=149.99?'<p class="note">Você ganhou <b>frete grátis</b>!</p>':'<p style="font-size:13px">Faltam '+br(149.99-tt)+' para o frete grátis.</p>';}}
 async function checkout(){const nome=document.getElementById('ckNome').value.trim();const end=document.getElementById('ckEnd').value.trim();if(!nome||!end||!cart.length){document.getElementById('ckOk').textContent='Informe seu nome, o endereço de entrega e adicione produtos à sacola.';return;}const t=cart.reduce((a,i)=>a+i.qty*cartPrice(i),0);const pub=cart.filter(i=>!i.consult).reduce((a,i)=>a+i.qty*cartPrice(i),0);const disc=couponOn?Math.round(pub*0.10*100)/100:0;const total=t-disc;const items=cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);return {id:i.id,qty:i.qty,price:cartPrice(i),pv:p.pv||0,consult:!!i.consult};});const sponsor=session?session.code:(parseIndicador()||null);
 if(sb){
   const r=await sb.rpc('create_order',{p_customer_name:nome,p_address:end,p_payment:document.getElementById('ckPay').value,p_items:items,p_coupon:couponOn?'VIVARTH10':null,p_consultant_code:sponsor});
@@ -1266,7 +1287,7 @@ function go(h){location.hash=h;}
 function setQ(v){var q=document.getElementById('q');if(q)q.value=v;render();window.scrollTo(0,0);}
 function route(){const h=location.hash||'#/';const prodMatch=h.match(/^#\/produto\/([a-z0-9]+)/i);const view=prodMatch?'loja':h.startsWith('#/nova-senha')?'nova-senha':h.startsWith('#/consultor')?'consultor':h.startsWith('#/area-do-dono')?'dono':h.startsWith('#/escritorio')?'escritorio':h.startsWith('#/divulgador')?'divulgador':h.startsWith('#/trabalhe')?'trabalho':h.startsWith('#/faq')?'faq':h.startsWith('#/privacidade')?'privacidade':h.startsWith('#/termos')?'termos':h.startsWith('#/trocas')?'trocas':h.startsWith('#/rastrear')?'rastrear':'loja';document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));document.getElementById('view-'+view).classList.add('on');
  const ind=parseIndicador();
- if(ind){ const banner=document.getElementById('sponsorBanner'); banner.style.display='block'; document.getElementById('sponsorText').innerHTML='Você foi indicado pelo consultor <b>'+esc(ind)+'</b>. Cadastre-se como consultor e ele será seu padrinho — você começa na rede dele.'; const li=document.getElementById('leadIndicador'); if(li) li.value=ind; const sbk=document.getElementById('sponsorBlock'); if(sbk){ sbk.classList.add('on'); document.getElementById('sponsorBlockText').textContent='Patrocinador • ID '+ind; } const iw=document.getElementById('indicadorWrap'); if(iw) iw.style.display='none'; }
+ if(ind){ const banner=document.getElementById('sponsorBanner'); banner.style.display='block'; document.getElementById('sponsorText').innerHTML='Consultor vinculado: <b>'+esc(ind)+'</b> · <a href="#/consultor"><b>SEJA UM CONSULTOR</b></a>'; lookupSponsor(ind).then(function(f){ if(f) document.getElementById('sponsorText').innerHTML='Você está comprando com <b>'+esc(f.nome)+'</b> ('+esc(f.code)+') · <a href="#/consultor"><b>SEJA UM CONSULTOR</b></a>'; }); const li=document.getElementById('leadIndicador'); if(li) li.value=ind; const sbk=document.getElementById('sponsorBlock'); if(sbk){ sbk.classList.add('on'); document.getElementById('sponsorBlockText').textContent='Patrocinador • ID '+ind; } const iw=document.getElementById('indicadorWrap'); if(iw) iw.style.display='none'; }
  render(); if(view==='escritorio') renderOffice(); if(view==='dono') renderOwner(); if(view==='consultor'){ renderKits(); renderSim(); sim(); if(ind) lookupSponsor(ind); } window.scrollTo(0,0); if(prodMatch) openModal(prodMatch[1].toLowerCase());}
 const _li=document.getElementById('leadIndicador'); if(_li) _li.addEventListener('input',queueSponsorLookup);
 window.addEventListener('hashchange',route);route(); sbInit(); if(!ls('vivarth_cookies_ok',false)) document.getElementById('cookieBar').classList.add('on');setInterval(()=>{const cur=[...document.querySelectorAll('.slide')].findIndex(s=>s.classList.contains('on'));slide((cur+1)%4)},6000);
