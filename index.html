@@ -304,14 +304,14 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <main>
 <section><h2 class="center">Para Você</h2><p class="sub center"><a href="#/?cat=Perfumes"><b>VER TUDO →</b></a></p><div class="benefits"><div>Parcele em até 3x sem juros</div><div>Frete grátis acima de R$ 149,99</div><div>Envio rápido para todo Brasil</div><div>Pix e cartão de crédito</div></div><div class="grid" id="shelfPara" style="margin-top:14px"></div></section>
 <section id="secLinhas"><h2>Nossas Linhas</h2><div class="lines">
-<div class="line gold"><img src="01.jpeg" alt="Vivarth Gold Nº 00"><h3>Vivarth Gold</h3><p>Perfumes numerados Nº 00 a 99. R$ 119,99.</p><a href="#/?cat=Perfumes"><b>Conhecer a linha →</b></a></div>
+<div class="line gold"><img src="img/gold-00.jpg" alt="Vivarth Gold Nº 00"><h3>Vivarth Gold</h3><p>Perfumes numerados Nº 00 a 99. R$ 119,99.</p><a href="#secGold"><b>Conhecer a linha →</b></a></div>
 <div class="line"><img src="img/body-splash-n00.jpg" alt="Body Splash Vivarth N-00"><h3>Body Splash</h3><p>Masculino e feminino. R$ 59,99.</p><a href="#/?cat=Body Splash"><b>Conhecer a linha →</b></a></div>
 <div class="line"><img src="img/thermo-pro-1.jpg" alt="Thermo Pro+"><h3>Saúde</h3><p>Thermo Pro+ e Creatine Gummies.</p><a href="#/?cat=Saúde"><b>Conhecer a linha →</b></a></div>
 <div class="line"><img src="img/bumby-1.jpg" alt="Bumby"><h3>Cuidados com a Pele</h3><p>Bumby, creme corporal firmador.</p><a href="#/?cat=Cuidados com a Pele"><b>Conhecer a linha →</b></a></div>
 </div></section>
 <section id="secProdutos" style="display:none"><h2>Produtos</h2>
 <div class="tabs" id="tabs"></div><div class="grid" id="grid"></div></section>
-<section><h2>Vivarth Gold da Vez!</h2><p class="sub"><a href="#/?cat=Perfumes"><b>VER TUDO</b></a></p><div class="grid" id="shelfGold"></div></section>
+<section id="secGold"><h2>Vivarth Gold</h2><p class="sub">Perfumes numerados, inspirados nas fragrâncias importadas de grife. Alta fixação, com duração de até 8 horas na pele. Preço único R$ 119,99 — consultor compra com o desconto do kit (até 50%). Frascos iguais: só mudam a fragrância e o número.</p><div class="tabs" id="goldTabs"><button type="button" class="on" onclick="goldTab('M',this)">Masculino — Nº 00 a 50</button><button type="button" onclick="goldTab('F',this)">Feminino — Nº 51 a 99</button></div><div class="grid" id="goldGrid"></div><p class="sub" id="goldNote"></p></section>
 <section><h2>Descontos Especiais <a class="verTudo" href="#/?cat=Outlet">VER TUDO →</a></h2><div class="grid" id="shelfDesc"></div></section>
 <div class="launch-banner"><h2>LANÇAMENTOS</h2></div>
 <section><div class="grid" id="shelfNew" style="margin-top:14px"></div></section>
@@ -938,12 +938,12 @@ const PRODUCTS = [
  {id:'bs00',name:'Body Splash Vivarth N-00 — Amadeirado Masculino 200 ml',cat:'Body Splash',price:59.99,consult:29.99,pv:30,icon:'🧴',photos:['img/body-splash-n00.jpg'],desc:'Body Splash masculino amadeirado, 200 ml.'},
  {id:'bs01',name:'Body Splash Vivarth N-01 — Feminino 200 ml',cat:'Body Splash',price:59.99,consult:29.99,pv:30,icon:'🧴',photos:[],desc:'Body Splash feminino, 200 ml.'},
  {id:'bs02',name:'Body Splash Árabe — Feminino 200 ml',cat:'Body Splash',price:59.99,consult:29.99,pv:30,icon:'🧴',photos:[],desc:'Body Splash com fragrância árabe importada de Dubai.'},
- {id:'gold00',name:'Vivarth Gold Nº 00 — Masculino 100 ml',cat:'Perfumes',price:119.99,consult:59.99,pv:60,icon:'🌟',photos:['01.jpeg'],desc:'Perfume masculino 100 ml, linha numerada Vivarth Gold.'},
- {id:'gold01',name:'Vivarth Gold Nº 01 — Feminino 100 ml',cat:'Perfumes',price:119.99,consult:59.99,pv:60,icon:'🌟',photos:['02.jpeg'],desc:'Linha numerada Vivarth Gold Nº 00 a 99.'},
- {id:'gold02',name:'Vivarth Gold Nº 02 — Masculino 100 ml',cat:'Perfumes',price:119.99,consult:59.99,pv:60,icon:'🌟',photos:['03.jpeg'],desc:'Linha numerada Vivarth Gold Nº 00 a 99.'},
- {id:'gold03',name:'Vivarth Gold Nº 03 — Perfume 100 ml',cat:'Perfumes',price:119.99,consult:59.99,pv:60,icon:'🌟',photos:[],desc:'Linha numerada Vivarth Gold Nº 00 a 99.'},
- {id:'gold04',name:'Vivarth Gold Nº 04 — Perfume 100 ml',cat:'Perfumes',price:119.99,consult:59.99,pv:60,icon:'🌟',photos:[],desc:'Linha numerada Vivarth Gold Nº 00 a 99.'},
- {id:'gold05',name:'Vivarth Gold Nº 05 — Perfume 100 ml',cat:'Perfumes',price:119.99,consult:59.99,pv:60,icon:'🌟',photos:[],desc:'Linha numerada Vivarth Gold Nº 00 a 99.'},
+ {id:'gold00',name:'Vivarth Gold Nº 00 — Masculino 100 ml',cat:'Perfumes',line:'Vivarth Gold',goldNum:0,goldSex:'M',price:119.99,consult:59.99,pv:60,icon:'🌟',photos:['img/gold-00.jpg','img/gold-00-luxo.jpg'],desc:'Perfume masculino 100 ml, linha numerada Vivarth Gold. Alta fixação, com duração de até 8 horas na pele.'},
+ {id:'gold01',name:'Vivarth Gold Nº 01 — Masculino 100 ml',cat:'Perfumes',line:'Vivarth Gold',goldNum:1,goldSex:'M',price:119.99,consult:59.99,pv:60,icon:'🌟',photos:['02.jpeg'],desc:'Perfume masculino 100 ml, linha numerada Vivarth Gold. Alta fixação, com duração de até 8 horas na pele.'},
+ {id:'gold02',name:'Vivarth Gold Nº 02 — Masculino 100 ml',cat:'Perfumes',line:'Vivarth Gold',goldNum:2,goldSex:'M',price:119.99,consult:59.99,pv:60,icon:'🌟',photos:['03.jpeg'],desc:'Perfume masculino 100 ml, linha numerada Vivarth Gold. Alta fixação, com duração de até 8 horas na pele.'},
+ {id:'gold03',name:'Vivarth Gold Nº 03 — Masculino 100 ml',cat:'Perfumes',line:'Vivarth Gold',goldNum:3,goldSex:'M',price:119.99,consult:59.99,pv:60,icon:'🌟',photos:[],desc:'Perfume masculino 100 ml, linha numerada Vivarth Gold. Alta fixação, com duração de até 8 horas na pele.'},
+ {id:'gold04',name:'Vivarth Gold Nº 04 — Masculino 100 ml',cat:'Perfumes',line:'Vivarth Gold',goldNum:4,goldSex:'M',price:119.99,consult:59.99,pv:60,icon:'🌟',photos:[],desc:'Perfume masculino 100 ml, linha numerada Vivarth Gold. Alta fixação, com duração de até 8 horas na pele.'},
+ {id:'gold05',name:'Vivarth Gold Nº 05 — Masculino 100 ml',cat:'Perfumes',line:'Vivarth Gold',goldNum:5,goldSex:'M',price:119.99,consult:59.99,pv:60,icon:'🌟',photos:[],desc:'Perfume masculino 100 ml, linha numerada Vivarth Gold. Alta fixação, com duração de até 8 horas na pele.'},
  {id:'arteviver',name:'فن العيش',cat:'Perfumes',line:'Perfume de Nicho',price:null,consult:null,pv:null,icon:'✨',photos:['img/arte-de-viver.jpg'],comingSoon:true,desc:'Perfume de nicho. Frasco inspirado no Museu do Futuro de Dubai. Lançamento em breve — preço e data a definir.'},
  {id:'prem01',name:'Perfume Premium Vivarth — Autoral 100 ml',cat:'Perfumes Premium',price:null,consult:null,pv:null,icon:'💎',photos:[],desc:'Perfume premium autoral 100 ml.'},
  {id:'prem02',name:'Perfume Premium Vivarth — Árabe 100 ml',cat:'Perfumes Premium',price:null,consult:null,pv:null,icon:'💎',photos:[],desc:'Perfume premium com fragrância árabe, 100 ml.'},
@@ -1013,6 +1013,16 @@ function photoHtml(p){ if(p.photos&&p.photos.length) return '<img loading="lazy"
 function lineLabel(p){ return p.line||(p.cat==='Perfumes'?'Vivarth Gold':p.cat); }
 function notifyLaunch(id){ const p=PRODUCTS.find(function(x){ return x.id===id; }); if(!p) return; const list=ls('vivarth_notify',[]); if(!list.includes(id)){ list.push(id); lsSet('vivarth_notify',list); } alert('Pronto! Você será avisado quando “'+p.name+'” lançar.'); render(); }
 function card(p){var notified=p.comingSoon&&ls('vivarth_notify',[]).includes(p.id);var buy=p.comingSoon?'<button class="buy" onclick="notifyLaunch(\''+p.id+'\')">'+(notified?'Aviso ativado ✓':'Avise-me quando lançar')+'</button>':(p.price?'<button class="buy" onclick="add(\''+p.id+'\',1)">COMPRAR</button>':'<span class="soon">Em breve</span>');var ep=effPrice(p);var cb=isConsultBuy(p);return '<div class="card"><div class="ph" onclick="openModal(\''+p.id+'\')"><button class="fav'+(favs.includes(p.id)?' on':'')+'" aria-label="Favoritar" onclick="toggleFav(\''+p.id+'\',event)">'+(favs.includes(p.id)?'♥':'♡')+'</button>'+(p.price?(cb?'<span class="badge">-'+Math.round(myDisc()*100)+'% consultor</span>':''):'<span class="badge">Em breve</span>')+photoHtml(p)+'</div><div class="bd"><span class="line-label">'+lineLabel(p)+'</span><h3 onclick="openModal(\''+p.id+'\')">'+p.name+'</h3><span class="old">'+(cb?'de '+br(p.price):'')+'</span><span class="price">'+br(ep)+'</span><span style="font-size:12px;color:#666">'+(cb?'preço de consultor • ':'')+inst(ep)+'</span>'+buy+'</div></div>'}
+let goldTabSex='M';
+function goldTab(sex,btn){ goldTabSex=sex;
+ var tabs=document.querySelectorAll('#goldTabs button');
+ tabs.forEach(function(b,i){ b.classList.toggle('on',(sex==='M'&&i===0)||(sex==='F'&&i===1)); });
+ var list=PRODUCTS.filter(function(p){ return p.goldSex===sex; }).sort(function(a,b){ return (a.goldNum||0)-(b.goldNum||0); });
+ var g=document.getElementById('goldGrid');
+ if(g) g.innerHTML=list.length?list.map(card).join(''):'<p>Em breve: os números desta linha, conforme a tabelinha da Vivarth.</p>';
+ var n=document.getElementById('goldNote');
+ if(n) n.textContent=list.length?('Mostrando '+list.length+' número(s) disponível(is). Os demais números chegam conforme a tabelinha da Vivarth.'):'Em breve: os números desta linha, conforme a tabelinha da Vivarth.';
+}
 function render(){
  const q=(document.getElementById('q').value||'').toLowerCase();
  const cat=new URLSearchParams(location.hash.split('?')[1]||'').get('cat')||'Todos';
@@ -1026,7 +1036,7 @@ function render(){
  var byId=function(id){return PRODUCTS.find(function(p){return p.id===id;});};
  var shelf=function(ids){return ids.map(byId).filter(Boolean).map(card).join('');};
  document.getElementById('shelfPara').innerHTML=shelf(['bs00','bs01','bs02']);
- document.getElementById('shelfGold').innerHTML=shelf(['gold00','gold01']);
+ goldTab(goldTabSex);
  document.getElementById('shelfDesc').innerHTML=shelf(['gold03','gold04']);
  document.getElementById('shelfNew').innerHTML=shelf(['arteviver','gold02','thermo','creatina']);
  var lastEl=document.getElementById('secLast');

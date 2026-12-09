@@ -49,11 +49,20 @@ Vivarth, com as fotos reais dos produtos.
 - Fotos reais dos produtos: Body Splash N-00, Thermo Pro+ (2 fotos), Creatine
   Gummies (2 fotos) e Bumby (5 fotos), em arquivos na pasta `img/` (antes
   ficavam embutidas em base64 no `index.html`, que tinha 3,4 MB; agora o HTML
-  tem ~79 KB e as fotos carregam sob demanda). Vivarth Gold Nº 00, Nº 01 e Nº 02 usam as fotos reais
-  `01.jpeg`, `02.jpeg` e `03.jpeg` do repositório. Os perfumes Vivarth Gold
+  tem ~79 KB e as fotos carregam sob demanda). Vivarth Gold Nº 00 usa as fotos reais
+  `img/gold-00.jpg` (principal, fundo claro) e `img/gold-00-luxo.jpg` (segunda foto do detalhe, cenário dourado);
+  Nº 01 e Nº 02 usam as fotos reais `02.jpeg` e `03.jpeg` do repositório. Os perfumes Vivarth Gold
   Nº 03–05 ainda não têm foto real enviada; usam um marcador uniforme "VIVARTH —
   FOTO EM BREVE" até a foto chegar. O mesmo vale para os perfumes Premium
   e os kits.
+- Linha Vivarth Gold (definida pelo Maicon em 2026-12-09): perfumes numerados, inspirados no modelo
+  Traduções Gold (cada número faz referência a um perfume importado/de grife, como contratipo), com
+  nome e fragrâncias próprios da Vivarth. Preço único R$ 119,99 para todos os Gold, masculino ou
+  feminino; consultor paga conforme o desconto do kit (30/40/50%). Alta fixação, com duração de
+  até 8 horas na pele. Números 00 a 50 = masculino, 51 a 99 = feminino; frascos iguais, só mudam
+  a fragrância e o número. A seção Gold na home tem abas Masculino (Nº 00 a 50) e Feminino
+  (Nº 51 a 99); hoje só existem os Nº 00–05 (todos masculinos) — os demais números entram depois,
+  conforme a tabelinha que o Maicon vai divulgar. Nenhuma fragrância/referência foi inventada.
 - Preços reais: Body Splash R$ 59,99 (consultor: R$ 41,99 com kit Básico, R$ 35,99 com Intermediário, R$ 29,99 com Premium), 30 PV;
   Vivarth Gold Nº 00–99 R$ 119,99 (consultor: R$ 83,99 / R$ 71,99 / R$ 59,99), 60 PV. Thermo Pro+,
   Creatine Gummies e Bumby estão com preço a atualizar.
