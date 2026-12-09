@@ -277,6 +277,50 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 .payChips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.payChips span{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;font-weight:800;font-size:12px}
 @media(max-width:700px){.stickyBuy{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;background:#fff;border-top:1px solid var(--line);padding:10px 14px;gap:12px;align-items:center;box-shadow:0 -4px 18px rgba(0,0,0,.12)}.stickyBuy b{font-size:19px}.stickyBuy button{flex:1;background:var(--gold2);border:none;padding:14px;border-radius:25px;font-weight:900}.stickyBuy button:disabled{background:#ddd;color:#888}body.modalOpen .wa{display:none}}
 @media(max-width:700px){#view-consultor main{padding:0 12px 36px}#view-consultor section{margin:40px 0}#view-consultor h2{font-size:26px}.lp-hero-form{grid-template-columns:1fr}.lp-hero{min-height:420px}.lp-hero h1{font-size:28px}.lp-steps-grid{grid-template-columns:1fr}.sim-grid{gap:10px}.lp-card{padding:18px}.off-grid{grid-template-columns:1fr 1fr;gap:10px}}
+
+/* ===== Seja Consultor: reveal, etapas, resumo, leitura, sonho (2026-12-09) ===== */
+/* Scroll reveal: o conteúdo nasce VISÍVEL no CSS. Só o JS adiciona a classe
+   que esconde (e o IntersectionObserver revela ao entrar na tela). Sem JS,
+   nada some. Só opacity/transform: barato em celular fraco. */
+#view-consultor .lp-reveal{transition:opacity .6s ease,transform .6s ease}
+#view-consultor .lp-reveal.lp-reveal-hidden{opacity:0;transform:translateY(18px)}
+@media (prefers-reduced-motion:reduce){#view-consultor .lp-reveal{transition:none}}
+/* Leitura: títulos menores e mais espaçados, texto com mais respiro, alvos de toque maiores */
+#view-consultor h2{font-size:28px;line-height:1.25;letter-spacing:.2px}
+#view-consultor section p{line-height:1.65}
+#view-consultor .sub{line-height:1.6;color:#333}
+#view-consultor .lp-benefit p{line-height:1.6}
+#view-consultor form input,#view-consultor form select{min-height:48px;font-size:16px}
+#view-consultor .lp-cta{min-height:52px}
+@media(max-width:700px){#view-consultor h2{font-size:24px}}
+/* Selo 20 formas de ganho no hero */
+.lp-hero-badge{display:inline-block;background:var(--gold2);color:#111;font-weight:900;font-size:13px;border-radius:999px;padding:7px 14px;margin:0 0 16px}
+/* Indicador de progresso do cadastro (4 etapas) */
+.lp-progress{display:flex;gap:6px;margin:0 0 14px;padding:0;list-style:none}
+.lp-progress li{flex:1;text-align:center;font-size:11px;font-weight:800;color:#999;border-top:4px solid #e5e0d3;padding-top:6px;line-height:1.3}
+.lp-progress li.on{color:#8a6d00;border-top-color:var(--gold2)}
+.lp-progress li.done{color:#137333;border-top-color:#137333}
+/* Resumo do cadastro, sempre visível */
+.lp-summary{background:#faf6ec;border:1px solid #f0d97a;border-radius:14px;padding:12px 14px;margin:0 0 16px;font-size:14px;line-height:1.65}
+.lp-summary>div{margin-top:4px}
+.lp-back{background:none;border:none;color:#8a6d00;font-weight:800;font-size:14px;cursor:pointer;padding:10px 4px;display:block;margin:2px auto 0;text-decoration:underline}
+/* Botão de cadastro sempre ao alcance (só na página de consultor) */
+#view-consultor .lp-sticky-cta{display:none}
+#view-consultor.on .lp-sticky-cta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding:10px 14px;box-shadow:0 -4px 18px rgba(0,0,0,.12)}
+#view-consultor.on .lp-sticky-cta button{flex:1;background:var(--gold2);border:none;padding:14px;border-radius:25px;font-weight:900;font-size:16px;cursor:pointer;min-height:48px}
+#view-consultor .lp-footer{padding-bottom:84px}
+/* Seção "Mudar de vida": curta, preta e dourada, sem poluir */
+.lp-dream{background:#111;color:#fff;border-radius:22px;padding:34px 26px;text-align:center}
+.lp-dream h2{color:#fff}
+#view-consultor .lp-dream .sub{color:#e8e0c8}
+.lp-dream-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0 8px;text-align:left}
+.lp-dream-step{background:#1c1a16;border:1px solid #3a3222;border-radius:16px;padding:16px}
+.lp-dream-step b{display:block;color:var(--gold2);font-size:26px;margin-bottom:4px}
+.lp-dream-step h3{margin:0 0 6px;font-size:15px;color:#fff}
+.lp-dream-step p{margin:0;color:#cfc7ae;font-size:13.5px;line-height:1.55}
+.lp-dream .lp-cta{max-width:340px;margin-left:auto;margin-right:auto}
+.lp-dream .lp-dream-note{font-size:12px;color:#9c937a;margin:10px 0 0;line-height:1.5}
+@media(max-width:700px){.lp-dream{padding:26px 18px}.lp-dream-steps{grid-template-columns:1fr 1fr;gap:10px}.lp-dream-step b{font-size:22px}}
 </style>
 </head>
 <body>
@@ -336,16 +380,25 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <div class="lp-hero-txt">
 <h1>O QUE VOCÊ FARIA COM <span class="hl-gold">MIL REAIS</span> A MAIS EM SETE DIAS?</h1>
 <p>Vendendo dois perfumes por dia, mil reais no bolso</p>
+<p class="lp-hero-badge">★ 20 formas de ganho</p>
 <button type="button" class="lp-cta" onclick="scrollLead()">Cadastre-se agora</button>
 <p class="lp-hero-discount">Compre produtos com até 50% de desconto.</p>
 </div>
 </div>
 
 <div class="lp-card" id="cadastroCard">
+<ol class="lp-progress" id="leadProgress" aria-label="Progresso do cadastro">
+<li data-step="1" class="on">1 · Seus dados</li>
+<li data-step="2">2 · Kit</li>
+<li data-step="3">3 · Senha</li>
+<li data-step="4">4 · Pagamento</li>
+</ol>
+<div class="lp-summary" id="leadSummary"><b>Seu cadastro até aqui</b><div id="leadSummaryBody">Nada preenchido ainda — comece pelos seus dados.</div></div>
 <h2 id="lead">Comece seu cadastro</h2>
 <p class="sub" style="text-align:left">Preencha seus dados para continuarmos a validação.</p>
 <form id="leadForm" onsubmit="return registerConsultant(event)" novalidate>
 <div id="leadStep1">
+<p class="lp-form-sec">Etapa 1 de 4 — Seus dados</p>
 <label>CPF<input required placeholder="000.000.000-00" name="cpf" id="leadCpf" inputmode="numeric" autocomplete="off"><span class="ferr" id="err-cpf"></span></label>
 <label>Nome completo<input required placeholder="Seu nome completo" name="nome" id="leadNome" autocomplete="name"><span class="ferr" id="err-nome"></span></label>
 <label>Data de nascimento<input required type="text" name="nascimento" id="leadNascimento" placeholder="DD/MM/AAAA" inputmode="numeric" maxlength="10" autocomplete="bday"><span class="ferr" id="err-nascimento"></span></label>
@@ -358,10 +411,17 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <button type="submit" class="lp-cta">Validar e continuar</button>
 </div>
 <div id="leadStep2" style="display:none">
-<p class="lp-form-sec">Escolha seu kit</p>
+<p class="lp-form-sec">Etapa 2 de 4 — Escolha seu kit</p>
 <div class="kit-grid" id="kitGrid"></div>
+<button type="button" class="lp-cta" onclick="showLeadStep3()">Continuar</button>
+<button type="button" class="lp-back" onclick="showLeadStep1()">← Voltar aos meus dados</button>
+</div>
+<div id="leadStep3" style="display:none">
+<p class="lp-form-sec">Etapa 3 de 4 — Crie sua senha</p>
+<p class="sub" style="text-align:left">Sua senha protege o Escritório Virtual. Guarde-a com você.</p>
 <label>Crie uma senha<input required type="password" placeholder="Mínimo 6 caracteres" name="senha" id="leadSenha" minlength="6" autocomplete="new-password"><span class="ferr" id="err-senha"></span></label>
 <button type="submit" class="lp-cta">Continuar para o pagamento</button>
+<button type="button" class="lp-back" onclick="showLeadStep2()">← Voltar ao kit</button>
 </div>
 <p id="leadOk" role="status"></p></form>
 <div id="newIdBox" style="display:none" class="note"></div>
@@ -389,6 +449,19 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <div class="lp-step-card"><img src="img/banner-exotico.jpg" alt="Fragrâncias Vivarth"><div><h3>3. Venda presencial ou digital</h3><p>Loja online e catálogo para o WhatsApp.</p></div></div>
 </div>
 <button type="button" class="lp-cta" onclick="scrollLead()">Fazer meu cadastro</button>
+</section>
+
+<section class="lp-dream">
+<h2>Mudar de vida começa com um passo</h2>
+<p class="sub">Não é promessa de dinheiro fácil. É um plano, passo a passo, para quem trabalha de verdade.</p>
+<div class="lp-dream-steps">
+<div class="lp-dream-step"><b>1</b><h3>Comece com um kit</h3><p>Kits a partir de R$ 299,99 — e até 50% de desconto nas suas compras, conforme o kit.</p></div>
+<div class="lp-dream-step"><b>2</b><h3>Venda e indique</h3><p>20 formas de ganho: revenda, bônus de indicação de até R$ 500 por direto e unilevel.</p></div>
+<div class="lp-dream-step"><b>3</b><h3>Suba de nível</h3><p>De Iniciante a Lenda, com prêmios por nível: dinheiro, viagens, iPhone, relógio, cruzeiro e carro.</p></div>
+<div class="lp-dream-step"><b>4</b><h3>Seja o Pioneiro da sua cidade</h3><p>O primeiro consultor da cidade ganha 1% de TODAS as vendas da cidade por 12 meses.</p></div>
+</div>
+<button type="button" class="lp-cta" onclick="scrollLead()">Quero mudar de vida</button>
+<p class="lp-dream-note">Exemplo a partir do plano da Vivarth. Os valores variam conforme suas vendas e sua rede — não é garantia de renda.</p>
 </section>
 
 <section>
@@ -488,6 +561,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <p><a href="https://wa.me/5551920012441">WhatsApp</a> &nbsp;·&nbsp; <a href="#/privacidade">Política de Privacidade</a> &nbsp;·&nbsp; <a href="#/escritorio">Já sou consultor — entrar no Escritório</a> &nbsp;·&nbsp; <a href="#/">Ver a loja</a></p>
 <p>© Vivarth — Todos os direitos reservados.</p>
 </footer>
+<div class="lp-sticky-cta"><button type="button" onclick="scrollLead()">Cadastre-se agora</button></div>
 </div>
 
 <!-- ESCRITÓRIO VIRTUAL -->
@@ -1841,9 +1915,11 @@ let selectedKit='Intermediário';
 function kitOf(name){ return KITS.find(function(k){ return k.name===name; })||KITS[1]; }
 function renderKits(){ const g=document.getElementById('kitGrid'); if(!g) return;
   g.innerHTML=KITS.map(function(k){ return '<button type="button" class="kit-card'+(k.name===selectedKit?' on':'')+'" onclick="selectKit(\''+k.name+'\')" aria-pressed="'+(k.name===selectedKit)+'">'+(k.tag?'<span class="kit-tag">'+k.tag+'</span>':'')+'<h3>Kit '+k.name+' — '+k.pv+' PV</h3><p>'+k.desc+'</p><span class="kit-price">'+br(k.price)+'</span> <p style="margin:4px 0 0;color:#137333;font-weight:800">'+Math.round(k.disc*100)+'% de desconto nas suas compras</p><p style="margin:2px 0 0;color:#666">Quem indicar você ganha '+br(k.bonus)+' por este kit • Quem indicar você ganha '+br(k.bonus)+' por este kit • Pix ou cartão</p></button>'; }).join(''); }
-function selectKit(name){ selectedKit=name; renderKits(); }
+function selectKit(name){ selectedKit=name; renderKits(); if(typeof leadDone!=='undefined'&&leadDone&&leadDone.nome){ leadDone.kit=name; updateLeadSummary(); } }
 function showPayStep(kit){ const ps=document.getElementById('payStep'); if(!ps) return; ps.style.display='block';
   document.getElementById('payKitName').textContent=kit; document.getElementById('payKitPrice').textContent=br(kitOf(kit).price);
+  if(typeof leadDone!=='undefined'&&leadDone&&leadDone.nome){ leadDone.kit=kit; }
+  if(typeof setLeadStep==='function'){ setLeadStep(4); updateLeadSummary(); }
   if(ps.scrollIntoView) try{ps.scrollIntoView({behavior:'smooth'});}catch(e){} }
 const CATS=['Todos','Perfumes','Perfumes de Nicho','Perfumes Exclusivos','Body Splash','Suplementação / Nutrição','Cuidados Pessoais / Capilar','Maquiagem','Vivarth Store','Perfumes Premium','Kits','Linhas','Lançamentos'];
 let cart=ls('vivarth_cart',[]);
@@ -2069,7 +2145,32 @@ function readFileDataURL(file){ return new Promise(function(res){ if(!file){ res
 function fieldError(id,msg){ const el=document.getElementById('err-'+id); if(el){ el.textContent=msg||''; el.classList.toggle('on',!!msg); } }
 function clearFieldErrors(){ ['cpf','nome','nascimento','celular','email','senha','indicador','privacidade'].forEach(function(id){ fieldError(id,''); }); }
 let pendingLead=null;
-function showLeadStep2(){ const s1=document.getElementById('leadStep1'), s2=document.getElementById('leadStep2'); if(s1) s1.style.display='none'; if(s2) s2.style.display='block'; renderKits(); const c=document.getElementById('cadastroCard'); if(c&&c.scrollIntoView) try{c.scrollIntoView({behavior:'smooth'});}catch(e){} const p=document.getElementById('leadSenha'); if(p) setTimeout(function(){ try{p.focus({preventScroll:true});}catch(e){} },450); }
+/* Cadastro em etapas (Seja Consultor): progresso 1-4 + resumo sempre visível. */
+var leadDone={};
+function setLeadStep(n,done){ var items=document.querySelectorAll('#leadProgress li');
+  items.forEach(function(li){ var s=+li.getAttribute('data-step');
+    li.classList.toggle('done',!!done||s<n); li.classList.toggle('on',!done&&s===n); }); }
+function updateLeadSummary(){ var b=document.getElementById('leadSummaryBody'); if(!b) return;
+  if(!leadDone.nome){ b.textContent='Nada preenchido ainda — comece pelos seus dados.'; return; }
+  var h='<b>Nome:</b> '+esc(leadDone.nome)+'<br><b>E-mail:</b> '+esc(leadDone.email)+'<br><b>Celular:</b> '+esc(leadDone.celular);
+  if(leadDone.indicador) h+='<br><b>Indicado por:</b> '+esc(leadDone.indicador);
+  if(leadDone.kit) h+='<br><b>Kit:</b> '+esc(leadDone.kit)+' — '+br(kitOf(leadDone.kit).price);
+  h+='<br><b>Senha:</b> '+(leadDone.senha?'definida ✓':'a definir na etapa 3');
+  if(leadDone.pago) h+='<br><b>Pagamento:</b> confirmado ✓'+(leadDone.code?' — seu ID: <b>'+esc(leadDone.code)+'</b>':'');
+  b.innerHTML=h; }
+function showLeadStep1(){ var s1=document.getElementById('leadStep1'),s2=document.getElementById('leadStep2'),s3=document.getElementById('leadStep3');
+  pendingLead=null;
+  if(s1) s1.style.display='block'; if(s2) s2.style.display='none'; if(s3) s3.style.display='none';
+  setLeadStep(1); updateLeadSummary();
+  var c=document.getElementById('cadastroCard'); if(c&&c.scrollIntoView) try{c.scrollIntoView({behavior:'smooth'});}catch(e){} }
+function showLeadStep2(){ const s1=document.getElementById('leadStep1'), s2=document.getElementById('leadStep2'), s3=document.getElementById('leadStep3'); if(s1) s1.style.display='none'; if(s2) s2.style.display='block'; if(s3) s3.style.display='none';
+  if(pendingLead){ leadDone={nome:pendingLead.nome,email:pendingLead.email,celular:pendingLead.celular,indicador:pendingLead.indicador,kit:selectedKit,senha:false,pago:false,code:null}; }
+  renderKits(); setLeadStep(2); updateLeadSummary();
+  const c=document.getElementById('cadastroCard'); if(c&&c.scrollIntoView) try{c.scrollIntoView({behavior:'smooth'});}catch(e){} }
+function showLeadStep3(){ const s1=document.getElementById('leadStep1'), s2=document.getElementById('leadStep2'), s3=document.getElementById('leadStep3'); if(s1) s1.style.display='none'; if(s2) s2.style.display='none'; if(s3) s3.style.display='block';
+  if(leadDone&&leadDone.nome) leadDone.kit=selectedKit;
+  setLeadStep(3); updateLeadSummary();
+  const c=document.getElementById('cadastroCard'); if(c&&c.scrollIntoView) try{c.scrollIntoView({behavior:'smooth'});}catch(e){} const p=document.getElementById('leadSenha'); if(p) setTimeout(function(){ try{p.focus({preventScroll:true});}catch(e){} },450); }
 async function registerConsultant(e){e.preventDefault();const d={};new FormData(e.target).forEach(function(v,k){ d[k]=v; });
  clearFieldErrors();
  // Etapa 1: só os 5 campos + privacidade + patrocinador. Kit, senha e
@@ -2113,6 +2214,7 @@ async function registerConsultant(e){e.preventDefault();const d={};new FormData(
  if(onlyDigits(d.celular).length<10) return fail('celular','Informe um celular/WhatsApp válido, com DDD.');
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email||'')) return fail('email','Informe um e-mail válido.');
  if(!d.senha||d.senha.length<6) return fail('senha','Crie uma senha com pelo menos 6 caracteres.');
+ if(leadDone&&leadDone.nome){ leadDone.senha=true; leadDone.kit=selectedKit; updateLeadSummary(); }
  let ind=(d.indicador||'').toUpperCase().trim(); d.indicador=ind;
  if(ind&&isSelfReferral(ind,d)){ ind=''; d.indicador=''; }
  if(ind){ const found=await lookupSponsor(ind);
@@ -2155,6 +2257,7 @@ async function payKitCurrent(method){
     if(po) po.textContent='Pagamento confirmado (simulado). Seu ID Vivarth é '+sbProfile.code+'! Seu Escritório está liberado.';
     const lo2=document.getElementById('leadOk'); if(lo2) lo2.textContent='Pagamento confirmado (simulado). Seu ID Vivarth é '+sbProfile.code+'! Seu Escritório está liberado.';
     clearLeadDraft();
+    leadDone.pago=true; leadDone.code=sbProfile.code; showLeadStep1(); setLeadStep(4,true); updateLeadSummary();
     if(sbProfile.code) session={code:sbProfile.code,nome:sbProfile.nome};
     showStatus(sbProfile); showCongratsCard(sbProfile); return;
   }
@@ -2168,6 +2271,7 @@ async function payKitCurrent(method){
   const po=document.getElementById('payOk'); if(po) po.textContent='Pagamento confirmado (simulado). Seu ID Vivarth é '+issued+'! Seu Escritório está liberado.';
   const lo=document.getElementById('leadOk'); if(lo) lo.textContent='Pagamento confirmado (simulado). Seu ID Vivarth é '+issued+'! Seu Escritório está liberado.';
   clearLeadDraft();
+  leadDone.pago=true; leadDone.code=issued; showLeadStep1(); setLeadStep(4,true); updateLeadSummary();
   showStatus(rec); showCongratsCard(rec);
 }
 function parseBirthDate(v){ v=String(v||'').trim();
@@ -2901,6 +3005,21 @@ function route(){const h=location.hash||'#/';const prodMatch=h.match(/^#\/produt
  if(prodMatch) openModal(prodMatch[1].toLowerCase());}
 const _li=document.getElementById('leadIndicador'); if(_li) _li.addEventListener('input',queueSponsorLookup);
 window.addEventListener('hashchange',route);route(); sbInit(); if(!ls('vivarth_cookies_ok',false)) document.getElementById('cookieBar').classList.add('on');setInterval(()=>{const cur=[...document.querySelectorAll('.slide')].findIndex(s=>s.classList.contains('on'));slide((cur+1)%4)},6000);
+
+/* Scroll reveal (Seja Consultor): o conteúdo nasce VISÍVEL no CSS. Só aqui o
+   JS esconde temporariamente e revela ao entrar na tela — sem JS, nada some.
+   Sem biblioteca externa; só opacity/transform (barato em celular fraco). */
+(function(){
+  if(!('IntersectionObserver' in window)) return;
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els=document.querySelectorAll('#view-consultor section, #view-consultor #payStep, #view-consultor #statusDetails, #view-consultor .lp-footer');
+  if(!els.length) return;
+  els.forEach(function(el){ el.classList.add('lp-reveal','lp-reveal-hidden'); });
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.remove('lp-reveal-hidden'); io.unobserve(en.target); } });
+  },{threshold:0.08,rootMargin:'0px 0px -6% 0px'});
+  els.forEach(function(el){ io.observe(el); });
+})();
 </script>
 </body>
 </html>
