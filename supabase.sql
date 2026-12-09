@@ -541,8 +541,12 @@ $$;
 -- RPC: criar pedido (público ou logado). Recalcula subtotal, desconto
 -- do cupom, total e PV a partir dos itens. Preço/PV por item ainda
 -- vêm do cliente nesta fase (catálogo estático) — ver aviso no topo.
+-- O DROP abaixo (idempotente) elimina uma assinatura antiga/divergente
+-- da função que possa ter ficado no banco e confundido o PostgREST
+-- (erro PGRST202 / 404 no schema cache ao chamar a RPC como anônimo).
 -- ---------------------------------------------------------------------
-create or replace function public.create_order(
+drop function if exists public.create_order(text, text, text, jsonb, text, text);
+create function public.create_order(
   p_customer_name text,
   p_address text,
   p_payment text,
@@ -821,6 +825,7 @@ revoke all on function public.registration_status(text, date) from public;
 grant execute on function public.registration_status(text, date) to anon, authenticated;
 
 revoke all on function public.create_order(text, text, text, jsonb, text, text) from public;
+grant usage on schema public to anon, authenticated;
 grant execute on function public.create_order(text, text, text, jsonb, text, text) to anon, authenticated;
 
 -- ---------------------------------------------------------------------
@@ -865,6 +870,12 @@ create policy documentos_delete_own_or_admin on storage.objects
     bucket_id = 'documentos'
     and ((storage.foldername(name))[1] = auth.uid()::text or public.is_admin())
   );
+
+-- Recarrega o schema cache do PostgREST para as RPCs novas/alteradas
+-- (em especial create_order) ficarem visíveis na API sem esperar o
+-- cache expirar. Sem isto, a chamada pode voltar 404 PGRST202 mesmo
+-- com a função e os grants corretos no banco.
+notify pgrst, 'reload schema';
 
 -- Fim. Depois de rodar, confira no Table Editor se as tabelas existem
 -- e teste o fluxo completo (ver README, seção Supabase).
