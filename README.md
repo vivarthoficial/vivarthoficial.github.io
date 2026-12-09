@@ -363,11 +363,20 @@ desconto por kit 20/30/50%, kits R$ 299,99/799,99/1.099,99, Gold
 R$ 119,99 com pesquisa por número, perfume novo só em árabe (فن العيش),
 link pequeno do Escritório Virtual no topo da loja e da Seja Consultor.
 Comissão: bônus fixo de indicação (R$ 50/200/500) + unilevel 5/3/2%
-só sobre compras avulsas. Plano de carreira: Iniciante, Vendedor,
-Iniciante, Vendedor, Líder, Estrela, Safira, Diamante Vivarth, Lenda por pontos acumulados (cortes iniciais
-0/300/1.099/5.000/15.000/50.000/100.000 — o corte do Lenda é a confirmar — para
-aprovação do Maicon). Premiações previstas por nível (plano inicial, sem
-data/modelo garantido): Vendedor prêmio em dinheiro; Líder viagens;
+só sobre compras avulsas + bônus de liderança de 1% das vendas da rede a
+partir de Líder (calculado no painel do Escritório; o resumo do banco
+ainda não inclui este bônus). Plano de carreira no modelo do plano
+clássico de 2016, com nomes próprios da Vivarth: PP (pontos pessoais) e
+PG (pontos de grupo) separados, 1 ponto = R$ 1,00. Níveis e requisitos
+(PP/PG/linhas ativas): Iniciante 0; Vendedor 300 PP; Líder 1.099 PP;
+Estrela 200 PP + 5.000 PG + 2 linhas; Safira 200 PP + 15.000 PG + 3
+linhas; Diamante Vivarth 200 PP + 50.000 PG + 4 linhas; Lenda 600 PP +
+100.000 PG + 6 linhas (corte do Lenda a confirmar). Ativação mensal
+obrigatória: 200 PP no mês (R$ 200,00 em compras) para receber os bônus
+daquele mês — o Escritório mostra “Ativação deste mês: X/200 pontos”
+com barra de progresso e painel de metas (pontos e linhas que faltam,
+próximo nível e prêmio). Premiações previstas por nível (plano inicial,
+sem data/modelo garantido): Vendedor prêmio em dinheiro; Líder viagens;
 Estrela iPhone; Safira relógio; Diamante Vivarth cruzeiro e relógios (Rolex);
 Lenda carros (inclusive importado) e viagem de luxo.
 

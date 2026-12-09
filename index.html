@@ -500,15 +500,21 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <h2>Plano de carreira</h2>
 <div id="offCareer" style="border:1px solid #e5d9a8;background:#fffbe8;border-radius:10px;padding:12px;margin-bottom:12px">
 <p style="margin:0;font-size:18px">Seu nível: <b id="offCareerLevel">Iniciante</b></p>
-<p style="margin:4px 0 0;color:#555">Você tem <b id="offCareerPoints">0 pontos</b> (1 ponto = R$ 1,00 em vendas). <span id="offCareerNext">Faltam 300 pontos para Vendedor.</span></p>
+<p style="margin:4px 0 0;color:#555">Você tem <b id="offCareerPoints">0 pontos</b> (<span id="offCareerPPPG">0 PP • 0 PG</span> — 1 ponto = R$ 1,00 em vendas). <span id="offCareerNext">Faltam 300 pontos pessoais para Vendedor.</span></p>
 <div style="background:#eee;border-radius:6px;height:10px;margin:8px 0"><div id="offCareerBar" style="background:#c9a227;height:10px;border-radius:6px;width:0%"></div></div>
-<p style="margin:0;font-size:12px;color:#666" id="offCareerNote">A partir de Líder você pode criar sua própria rede. Demais benefícios por nível em breve — a definir.</p>
+<p style="margin:8px 0 0;font-size:13px" id="offActivationMonth">Ativação deste mês: <b>0/200 pontos</b></p>
+<div style="background:#eee;border-radius:6px;height:10px;margin:6px 0"><div id="offActivationBar" style="background:#137333;height:10px;border-radius:6px;width:0%"></div></div>
+<p style="margin:0;font-size:12px;color:#666" id="offActivationNote">Para receber os bônus deste mês, ative com 200 pontos pessoais (R$ 200,00 em compras).</p>
+<p style="margin:6px 0 0;font-size:13px" id="offCareerLines">Suas linhas ativas: <b>0</b></p>
+<p style="margin:6px 0 0;font-size:13px" id="offCareerGoal">Sua próxima meta: <b>Vendedor</b> — faltam 300 pontos pessoais.</p>
+<p style="margin:6px 0 0;font-size:12px;color:#666" id="offCareerNote">A partir de Líder você pode criar sua própria rede. Demais benefícios por nível em breve — a definir.</p>
 <details style="margin-top:8px"><summary style="cursor:pointer;font-size:13px">Ver a escada de níveis</summary>
-<table style="margin-top:6px"><tr><th>Nível</th><th>Pontos acumulados</th></tr>
-<tr><td>Iniciante</td><td>0 – 299</td></tr><tr><td>Vendedor</td><td>300 – 1.099</td></tr>
-<tr><td>Líder</td><td>a partir de 1.099</td></tr><tr><td>Estrela</td><td>a partir de 5.000</td></tr>
-<tr><td>Safira</td><td>a partir de 15.000</td></tr><tr><td>Diamante Vivarth</td><td>a partir de 50.000</td></tr><tr><td>Lenda</td><td>a partir de 100.000 *</td></tr></table>
-<p style="font-size:12px;color:#666">* Corte do Lenda (100.000 pontos) é inicial, a confirmar. Cortes iniciais, sujeitos à aprovação do Maicon. O nível sobe por pontos acumulados de vendas, independente do kit de entrada. Com o kit Premium (1.099 pontos) você já entra como Líder, com 50% de desconto.</p>
+<table style="margin-top:6px"><tr><th>Nível</th><th>PP</th><th>PG</th><th>Linhas ativas</th></tr>
+<tr><td>Iniciante</td><td>0</td><td>—</td><td>—</td></tr><tr><td>Vendedor</td><td>300</td><td>—</td><td>—</td></tr>
+<tr><td>Líder</td><td>1.099</td><td>—</td><td>—</td></tr><tr><td>Estrela</td><td>200</td><td>5.000</td><td>2</td></tr>
+<tr><td>Safira</td><td>200</td><td>15.000</td><td>3</td></tr>
+<tr><td>Diamante Vivarth</td><td>200</td><td>50.000</td><td>4</td></tr><tr><td>Lenda</td><td>600</td><td>100.000 *</td><td>6</td></tr></table>
+<p style="font-size:12px;color:#666">* Corte do Lenda (100.000 PG) é inicial, a confirmar. PP = pontos pessoais (suas vendas), PG = pontos de grupo (vendas da sua rede), 1 ponto = R$ 1,00. O nível sobe por PP + PG, independente do kit de entrada. Com o kit Premium (1.099 pontos pessoais) você já entra como Líder, com 50% de desconto. Todo mês é preciso ativar com 200 pontos pessoais para receber os bônus daquele mês.</p>
 <h3 style="margin:12px 0 4px">Premiações previstas por nível</h3>
 <p style="font-size:12px;color:#666;margin:0 0 6px">Plano inicial — as premiações e os cortes podem ser ajustados. Nenhum prêmio tem data ou modelo garantido.</p>
 <table><tr><th>Nível</th><th>Premiações previstas</th></tr>
@@ -537,7 +543,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <section class="off-panel" id="tab-earnings">
 <h2>Ganhos</h2>
 <div id="offWithdrawBox"></div>
-<table><tr><th>Origem</th><th>Valor</th></tr><tr><td id="offResaleLabel">Lucro de revenda</td><td id="offResale">R$ 0,00</td></tr><tr><td>Bônus de indicação (valor fixo por kit: R$ 50 / R$ 200 / R$ 500 por indicado direto)</td><td id="offIndic">R$ 0,00</td></tr><tr><td>Unilevel — nível 1 (5%)</td><td id="offU1">R$ 0,00</td></tr><tr><td>Unilevel — nível 2 (3%)</td><td id="offU2">R$ 0,00</td></tr><tr><td>Unilevel — nível 3 (2%)</td><td id="offU3">R$ 0,00</td></tr></table>
+<table><tr><th>Origem</th><th>Valor</th></tr><tr><td id="offResaleLabel">Lucro de revenda</td><td id="offResale">R$ 0,00</td></tr><tr><td>Bônus de indicação (valor fixo por kit: R$ 50 / R$ 200 / R$ 500 por indicado direto)</td><td id="offIndic">R$ 0,00</td></tr><tr><td>Unilevel — nível 1 (5%)</td><td id="offU1">R$ 0,00</td></tr><tr><td>Unilevel — nível 2 (3%)</td><td id="offU2">R$ 0,00</td></tr><tr><td>Unilevel — nível 3 (2%)</td><td id="offU3">R$ 0,00</td></tr><tr><td>Bônus de liderança (1% das vendas da rede, a partir de Líder)</td><td id="offLead">R$ 0,00</td></tr></table>
 <p style="font-size:13px;color:#666">Forma e prazo de pagamento a confirmar.</p>
 <h2>Vendas</h2>
 <table><tr><th></th><th>Valor</th><th>PV</th></tr><tr><td>Suas vendas</td><td id="offMySales">R$ 0,00</td><td id="offMySalesPV">0 PV</td></tr><tr><td>Vendas do grupo (sua rede)</td><td id="offGroupSales">R$ 0,00</td><td id="offGroupPV">0 PV</td></tr><tr><td><b>Total (você + grupo)</b></td><td id="offAllSales"><b>R$ 0,00</b></td><td id="offAllPV">0 PV</td></tr></table>
@@ -1010,25 +1016,66 @@ const KITS=[
  {name:'Premium',pv:1099,price:1099.99,disc:0.50,bonus:500,desc:'8× Vivarth Gold + 4× Body Splash'}
 ];
 function kitBonus(name){ var k=kitOf(name); return k?k.bonus:0; }
-// Plano de carreira (Maicon, 2026-12-09): 1 ponto = R$ 1,00.
-// Nível por pontos ACUMULADOS de vendas (PP + PG), independente do kit.
-// Cortes iniciais para aprovação do Maicon.
+// Plano de carreira (Maicon, 2026-12-09), no modelo do plano clássico de 2016:
+// PP = pontos pessoais (suas vendas), PG = pontos de grupo (vendas da rede),
+// 1 ponto = R$ 1,00. Nível por PP + PG + linhas ativas, independente do kit.
+// Cortes iniciais para aprovação do Maicon. Ativação mensal: 200 PP/mês.
 const CAREER=[
- {name:'Iniciante',min:0},{name:'Vendedor',min:300},{name:'Líder',min:1099},
- {name:'Estrela',min:5000},{name:'Safira',min:15000},{name:'Diamante Vivarth',min:50000},{name:'Lenda',min:100000}
+ {name:'Iniciante',pp:0,pg:0,lines:0,prize:'Em breve — a definir'},
+ {name:'Vendedor',pp:300,pg:0,lines:0,prize:'Prêmio em dinheiro'},
+ {name:'Líder',pp:1099,pg:0,lines:0,prize:'Viagens'},
+ {name:'Estrela',pp:200,pg:5000,lines:2,prize:'iPhone'},
+ {name:'Safira',pp:200,pg:15000,lines:3,prize:'Relógio'},
+ {name:'Diamante Vivarth',pp:200,pg:50000,lines:4,prize:'Cruzeiro e relógios (Rolex)'},
+ {name:'Lenda',pp:600,pg:100000,lines:6,prize:'Carros (inclusive importado) e viagem de luxo'}
 ];
-// Corte do Lenda (100.000 pontos) é inicial, A CONFIRMAR pelo Maicon.
-function careerLevel(points){ var lvl=CAREER[0]; CAREER.forEach(function(c){ if(points>=c.min) lvl=c; }); return lvl; }
-function renderCareer(totalPoints){
-  var lvl=careerLevel(totalPoints), idx=CAREER.indexOf(lvl), next=CAREER[idx+1];
+// Corte do Lenda (100.000 PG) é inicial, A CONFIRMAR pelo Maicon.
+// Escada em dois trilhos (modelo clássico): os 3 primeiros níveis sobem por PP
+// (suas vendas); a partir de Estrela, sobe por PG + linhas, com um piso de PP
+// (200 PP, ou 600 PP no Lenda). O nível é o maior dos dois trilhos.
+function careerLevel(pp,pg,lines){
+  var idx=0;
+  if(pp>=300) idx=1; if(pp>=1099) idx=2;
+  for(var i=3;i<CAREER.length;i++){ var c=CAREER[i]; if(pp>=c.pp&&pg>=c.pg&&lines>=c.lines) idx=i; }
+  return CAREER[idx];
+}
+function careerMissing(pp,pg,lines,next){
+  var miss=[];
+  if(pp<next.pp) miss.push((next.pp-pp).toLocaleString('pt-BR')+' pontos pessoais');
+  if(pg<next.pg) miss.push((next.pg-pg).toLocaleString('pt-BR')+' pontos de grupo');
+  if(lines<next.lines) miss.push((next.lines-lines)+' linha(s) ativa(s)');
+  return miss;
+}
+function renderCareer(pp,pg,lines,ppMonth){
+  if(typeof pp!=='number'){ pp=0; } if(typeof pg!=='number'){ pg=0; } if(typeof lines!=='number'){ lines=0; }
+  if(typeof ppMonth!=='number'){ ppMonth=pp; }
+  var total=pp+pg;
+  var lvl=careerLevel(pp,pg,lines), idx=CAREER.indexOf(lvl), next=CAREER[idx+1];
   var set=function(id,t){ var el=document.getElementById(id); if(el) el.textContent=t; };
+  var setH=function(id,t){ var el=document.getElementById(id); if(el) el.innerHTML=t; };
   set('offCareerLevel',lvl.name);
-  set('offCareerPoints',totalPoints.toLocaleString('pt-BR')+' pontos');
-  set('offCareerNext',next?('Faltam '+(next.min-totalPoints).toLocaleString('pt-BR')+' pontos para '+next.name+'.'):'Você chegou ao nível máximo: Lenda!');
+  set('offCareerPoints',total.toLocaleString('pt-BR')+' pontos');
+  set('offCareerPPPG',pp.toLocaleString('pt-BR')+' PP • '+pg.toLocaleString('pt-BR')+' PG');
+  set('offCareerNext',next?('Faltam '+careerMissing(pp,pg,lines,next).join(', ')+' para '+next.name+'.'):'Você chegou ao nível máximo: Lenda!');
   var bar=document.getElementById('offCareerBar');
-  if(bar) bar.style.width=(next?Math.min(100,Math.round(totalPoints/next.min*100)):100)+'%';
+  if(bar) bar.style.width=(next?Math.min(100,Math.round(total/((next.pp+next.pg)||1)*100)):100)+'%';
   var note=document.getElementById('offCareerNote');
   if(note) note.textContent=(idx>=2?'Você já pode criar sua própria rede. ':'A partir de Líder você pode criar sua própria rede. ')+'Demais benefícios por nível em breve — a definir.';
+  // Ativação mensal: 200 PP no mês para receber os bônus do mês.
+  setH('offActivationMonth','Ativação deste mês: <b>'+ppMonth.toLocaleString('pt-BR')+'/200 pontos</b>');
+  var abar=document.getElementById('offActivationBar');
+  if(abar) abar.style.width=Math.min(100,Math.round(ppMonth/200*100))+'%';
+  set('offActivationNote',ppMonth>=200?'Ativação deste mês feita — seus bônus deste mês estão liberados.':'Faltam '+(200-ppMonth).toLocaleString('pt-BR')+' pontos pessoais (R$ '+(200-ppMonth).toLocaleString('pt-BR')+',00) para ativar este mês. Sem ativar, você não recebe os bônus deste mês.');
+  setH('offCareerLines','Suas linhas ativas: <b>'+lines+'</b>'+(next&&next.lines?(' — faltam '+(next.lines-lines)+' para '+next.name+'.'):''));
+  if(next){ var m=careerMissing(pp,pg,lines,next); setH('offCareerGoal','Sua próxima meta: <b>'+next.name+'</b> — '+(m.length?('faltam '+m.join(', ')+'. '):'requisitos cumpridos! ')+'Prêmio: '+next.prize+'.'); }
+  else setH('offCareerGoal','Sua próxima meta: <b>você chegou ao nível máximo, Lenda!</b> Prêmio: '+lvl.prize+'.');
+}
+function monthPP(myOrders,kitPv,confirmedAt){
+  var now=new Date(), ym=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+  var sum=(myOrders||[]).filter(function(o){ return String(o.created_at||'').slice(0,7)===ym; })
+    .reduce(function(a,o){ return a+(o.items||[]).reduce(function(x,i){ return x+i.qty*(i.pv||0); },0); },0);
+  if(kitPv&&confirmedAt&&String(confirmedAt).slice(0,7)===ym) sum+=kitPv;
+  return sum;
 }
 let selectedKit='Intermediário';
 function kitOf(name){ return KITS.find(function(k){ return k.name===name; })||KITS[1]; }
@@ -1617,7 +1664,6 @@ async function renderOfficeSb(){
   renderPendencias(me);
   document.getElementById('offPP').textContent=pp+' PV';
   document.getElementById('offPG').textContent=pg+' PV';
-  renderCareer(pp+pg);
   document.getElementById('offResale').textContent=br(resale);
   document.getElementById('offIndic').textContent=br(indic);
   document.getElementById('offU1').textContent=br(u1);
@@ -1629,6 +1675,21 @@ async function renderOfficeSb(){
   renderOfficeProducts();
   renderOfficeWelcome(me); renderOfficeActivation(me); renderOfficeExtra(me); maybeShowWelcomeModal(me);
   const net=s.network||[], orders=s.orders||[];
+  // Bônus de liderança (modelo 2016): 1% das vendas da rede, a partir de Líder.
+  // Calculado aqui no painel; o resumo do banco (office_summary) ainda não inclui
+  // este bônus — a atualização do SQL fica para o pai executar depois.
+  const activeLinesSb=net.filter(function(c){ return c.level===1&&c.payment_status==='confirmado'; }).length;
+  const lvlSb=careerLevel(pp,pg,activeLinesSb);
+  const leadSb=CAREER.indexOf(lvlSb)>=2?Math.round((Number(s.group_sales)||0)*0.01*100)/100:0;
+  const _ymSb=new Date().toISOString().slice(0,7);
+  const ppMonthSb=orders.filter(function(o){ return String(o.created_at||'').slice(0,7)===_ymSb; }).reduce(function(a,o){ return a+(Number(o.pv_total)||0); },0)
+    + ((me.payment_status==='confirmado'&&String(me.payment_confirmed_at||'').slice(0,7)===_ymSb)?kitOf(me.kit).pv:0);
+  renderCareer(pp,pg,activeLinesSb,ppMonthSb);
+  document.getElementById('offLead').textContent=br(leadSb);
+  document.getElementById('offTotal').textContent=br(balanceTotal+leadSb);
+  const _oa2=document.getElementById('offAvailable'); if(_oa2) _oa2.textContent=br(balanceAvailable+(me.docs_status==='aprovado'?leadSb:0));
+  const _ob2=document.getElementById('offBlocked'); if(_ob2) _ob2.textContent=br((Number(s.balance_blocked)||0)+(me.docs_status==='aprovado'?0:leadSb));
+  renderWithdraw(me,balanceAvailable+(me.docs_status==='aprovado'?leadSb:0),me.docs_status==='aprovado');
   document.getElementById('offNetwork').innerHTML=networkHtml(net);
   document.getElementById('offLevelCounts').innerHTML=levelCountsHtml(s.level_counts);
   document.getElementById('offLedger').innerHTML=ledgerHtml(s.ledger);
@@ -1663,6 +1724,10 @@ function renderOffice(){ if(sb){ return renderOfficeSb(); } const me=session?ls(
    net.push({nome:c.nome,code:c.code,sponsor_code:c.sponsor_code,level:i+1,kit:c.kit,payment_status:c.payment_status,orders_count:co.length,
      sales:totOf(co)+kitVal,order_sales:totOf(co),pv:pvOf(co)+kitPv,kit_pv:kitPv,kit_value:kitVal,created_at:c.created_at}); }); });
  const pg=net.reduce((a,c)=>a+c.pv,0);
+ const netSales=net.reduce((a,c)=>a+(Number(c.sales)||0),0);
+ const activeLines=net.filter(function(c){ return c.level===1&&c.payment_status==='confirmado'; }).length;
+ const lvlDemo=careerLevel(pp,pg,activeLines);
+ const lead=CAREER.indexOf(lvlDemo)>=2?Math.round(netSales*0.01*100)/100:0; // bônus de liderança: 1% das vendas da rede, a partir de Líder
  officeCode=me.code;
  const discRate=myDisc();
  // Lucro de revenda sobre o PREÇO PÚBLICO (public × desconto do kit),
@@ -1673,7 +1738,7 @@ function renderOffice(){ if(sb){ return renderOfficeSb(); } const me=session?ls(
  const rate={1:0.05,2:0.03,3:0.02};
  const uni=function(l){ return net.filter(c=>c.level===l).reduce((a,c)=>a+c.order_sales,0)*rate[l]; }; // unilevel só sobre compras avulsas, nunca sobre o kit
  const u1=uni(1),u2=uni(2),u3=uni(3);
- const tot=resale+indic+u1+u2+u3;
+ const tot=resale+indic+u1+u2+u3+lead;
  const approved=me.docs_status==='aprovado';
  document.getElementById('offName').textContent=me.nome; document.getElementById('offCode').textContent=me.code;
  const kl=document.getElementById('offKitLine'); if(kl) kl.textContent='Kit '+me.kit+' — '+Math.round(discRate*100)+'% de desconto nas suas compras';
@@ -1683,7 +1748,9 @@ function renderOffice(){ if(sb){ return renderOfficeSb(); } const me=session?ls(
  const ob=document.getElementById('offBlocked'); if(ob) ob.textContent=br(approved?0:tot);
  renderWithdraw(me,approved?tot:0,approved);
  renderPendencias(me);
- document.getElementById('offPP').textContent=pp+' PV'; document.getElementById('offPG').textContent=pg+' PV'; renderCareer(pp+pg);
+ document.getElementById('offPP').textContent=pp+' PV'; document.getElementById('offPG').textContent=pg+' PV';
+ renderCareer(pp,pg,activeLines,monthPP(myOrders,me.payment_status==='confirmado'?myKit.pv:0,me.payment_confirmed_at));
+ document.getElementById('offLead').textContent=br(lead);
  document.getElementById('offResale').textContent=br(resale); document.getElementById('offIndic').textContent=br(indic);
  document.getElementById('offU1').textContent=br(u1); document.getElementById('offU2').textContent=br(u2); document.getElementById('offU3').textContent=br(u3);
  document.getElementById('offLink').textContent=referralLink(me.code);
