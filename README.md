@@ -127,11 +127,19 @@ Vivarth, com as fotos reais dos produtos.
 
 ## Cadastro de consultor — fluxo sem travar a venda
 
-1. **Escolha do kit:** Básico, Intermediário ou Premium (composição e
-   preço na página).
-2. **Dados básicos:** CPF, nome, nascimento, celular, e-mail, senha e,
-   se tiver, o ID de quem indicou (o nome do patrocinador aparece na
-   tela). Sem documentos e sem endereço nesta hora.
+A página **Seja Consultor** (`#/consultor`) é uma landing standalone,
+no padrão da referência: sem cabeçalho de loja, menu, busca, sacola,
+botão de WhatsApp ou faixa de cookies — só hero + formulário, 3 passos,
+simulador, depoimentos, benefícios, FAQ e rodapé amarelo curto. A
+primeira tela mostra só os 5 campos básicos; kit, senha e pagamento
+aparecem depois da validação, na etapa 2 do mesmo fluxo.
+
+1. **Dados básicos (etapa 1):** CPF, nome, nascimento, celular,
+   e-mail e, se tiver, o ID de quem indicou (o nome do patrocinador
+   aparece na tela). Sem documentos, sem endereço e sem senha nesta
+   hora. Botão “Validar e continuar”.
+2. **Kit + senha (etapa 2):** Básico, Intermediário ou Premium
+   (composição e preço na etapa 2) e criação da senha do Escritório.
 3. **Pagamento do kit** (Pix ou cartão; hoje simulado).
 4. **ID + Escritório liberados na hora**, com link de indicação ativo.
 5. **Pendências no Escritório:** foto do documento, foto do rosto e
@@ -139,6 +147,10 @@ Vivarth, com as fotos reais dos produtos.
    enquanto não aprovar, só o **saque das comissões** fica bloqueado —
    cadastro, compra com desconto e indicação funcionam normalmente.
    Cobrança das pendências por e-mail/WhatsApp entra depois.
+
+Os 3 slots de depoimento em vídeo estão prontos no carrossel, marcados
+como “Vídeo em breve” — nenhum depoimento foi inventado; os vídeos
+reais do Maicon entram depois.
 
 ### Rede, pontos e saldo no Escritório
 
