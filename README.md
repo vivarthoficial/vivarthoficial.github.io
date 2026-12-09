@@ -42,30 +42,24 @@ Vivarth, com as fotos reais dos produtos.
 - Preços reais: Body Splash R$ 59,99 / R$ 29,99 consultor, 30 PV;
   Vivarth Gold Nº 00–99 R$ 119,99 / R$ 59,99 consultor, 60 PV. Thermo Pro+,
   Creatine Gummies e Bumby estão com preço a atualizar.
-- Seja um Consultor: página enxuta de cadastro em coluna central
-  mobile-first (hero curto, formulário direto no topo, 3 passos curtos,
-  simulador, 6 benefícios de uma frase, FAQ curto e CTAs repetidos).
-  Quem chega já foi convencido pelo patrocinador: sem plano de carreira,
-  prêmios, kits detalhados ou explicações longas na página — carreira,
-  premiações e bônus serão definidos depois. Formulário na ordem CPF,
-  nome, nascimento, celular/WhatsApp, e-mail, endereço, senha, código do
-  indicador opcional (oculto quando vem pelo link, com bloco
-  "Patrocinador • ID VIVxxxx"), fotos do documento e do rosto e aceite
-  obrigatório da Política de Privacidade, com erros por campo. Depois:
-  escolha de um dos 3 kits (Básico 150 PV, Intermediário 300 PV, Premium
-  600 PV; valores a atualizar), pagamento do kit (Pix ou cartão,
-  simulado), aprovação dos documentos pelo dono e liberação do ID e do
-  Escritório Virtual. Status do cadastro fica num link pequeno expansível
-  ("Já se cadastrou? Acompanhe aqui"). Simulador por produto (foto, preço
-  de venda, quantidade −/+ e ganho estimado de 50%, com aviso de
-  estimativa sem garantia; só produtos com preço conhecido). Sem
-  depoimentos fictícios: fotos de pessoas com produto e vídeos próprios
-  entram depois.
-- Código Vivarth (ID) e link de indicação: o ID (ex.: VIV1001) só é emitido
-  depois da aprovação dos documentos pelo dono e da confirmação do pagamento
-  do kit. Com o ID, a pessoa recebe o link de indicação
-  `?indicador=VIV1001`, que preenche o padrinho automaticamente para quem
-  entra por ele. Antes disso, não há ID nem link de indicação.
+- Seja um Consultor: página enxuta, nada travando a venda. Primeiro a
+  escolha de um dos 3 kits de exemplo (Básico 150 PV = 2× Gold + 1× Body
+  Splash, R$ 149,97; Intermediário 300 PV, R$ 299,94, "mais escolhido";
+  Premium 600 PV, R$ 599,88 — constante `KITS` no `index.html`, fácil de
+  trocar), depois formulário curto (CPF, nome, nascimento, celular,
+  e-mail, senha, ID de quem indicou opcional e aceite de privacidade).
+  Ao digitar o ID ou abrir pelo link, aparece "Você foi indicado por
+  <nome completo>"; sem ID, cadastra sem patrocinador. **Sem foto de
+  documento/rosto e sem endereço no cadastro.** Pagou o kit (Pix ou
+  cartão, hoje simulado), o ID e o Escritório são liberados na hora;
+  documento, foto do rosto e endereço viram **pendência no Escritório**
+  e só bloqueiam o saque das comissões. Sem plano de carreira/prêmios na
+  página — isso será estudado depois. Simulador, benefícios curtos e FAQ
+  curto continuam. Sem depoimentos fictícios.
+- Código Vivarth (ID) e link de indicação: ID único gerado
+  aleatoriamente no servidor (`VIV` + 6 dígitos, ex.: `VIV483920`, com
+  checagem de unicidade), emitido logo após o pagamento do kit. IDs
+  antigos continuam válidos. Link próprio `?indicador=<ID>`.
 - Escritório Virtual: com o Supabase ligado, login com e-mail + senha
   (o ID Vivarth aparece dentro); sem Supabase (demonstração), login com
   código Vivarth (ID) + senha. Cards de saldo a receber, pontos PP e PG,
@@ -78,8 +72,9 @@ Vivarth, com as fotos reais dos produtos.
   `?indicador=VIV1001#/produto/gold00`, que abre o produto já com o
   consultor vinculado e a compra rastreada); comissões registradas
   (revenda, indicação e unilevel dos dados existentes, sem regra nova de
-  bônus/carreira), vendas próprias e do grupo, rede em 3 níveis sem
-  expor CPF/e-mail de indicados, vendas de cada indicado, pedidos, dados
+  bônus/carreira), vendas próprias e do grupo, genealogia sem limite de níveis
+  (contagem por nível e árvore expansível), extrato de pontos/comissões,
+  saldo disponível e bloqueado, pendências, sem expor CPF/e-mail de indicados, vendas de cada indicado, pedidos, dados
   de recebimento e verificação de documentos. Sem seção de prêmios ou
   plano de carreira por enquanto.
 - Seja um Divulgador: só um link pequeno e discreto no rodapé (como Trabalhe
@@ -125,64 +120,33 @@ Vivarth, com as fotos reais dos produtos.
   privado `documentos` do Storage e o dono as vê por link temporário.
   Sem Supabase, ficam só no navegador.
 
-## Cadastro de consultor — fluxo com aprovação do dono
+## Cadastro de consultor — fluxo sem travar a venda
 
-1. **Cadastro básico** (Seja um Consultor): nome, endereço, e-mail, telefone,
-   CPF, data de nascimento, senha criada na hora pela própria pessoa, código
-   do indicador (opcional) e fotos do documento e do rosto. O login e a senha
-   do Escritório Virtual são criados neste cadastro — mas o acesso só é
-   liberado no passo 5.
-2. **Escolha do kit** (3 kits, a organizar): Básico (150 PV), Intermediário
-   (300 PV) ou Premium (600 PV). Valores dos kits ainda serão atualizados.
-3. **Pagamento do kit** (Pix ou cartão, sem boleto). O pagamento é
-   **simulado** por enquanto: nenhum valor é cobrado e nenhum gateway está
-   ligado.
-4. **Pagamento confirmado → liberação automática.** Com o pagamento confirmado
-   e os documentos aprovados, o Escritório Virtual é liberado automaticamente
-   e a pessoa recebe o **ID Vivarth** (ex.: VIV1001) e os dados de login. A
-   mensagem de confirmação com ID e login é **simulada por enquanto** — aparece
-   na tela (e-mail de confirmação simulado). O envio real de e-mail só
-   acontece quando Supabase + gateway + e-mail forem ligados.
-5. **Aprovação de documentos pelo dono.** O cadastro fica **em análise** até o
-   dono aprovar os documentos na Área do Dono, antes ou junto com o pagamento.
-   Se o pagamento for confirmado antes da aprovação, o ID só é emitido quando
-   o dono aprovar — e aí a liberação é automática. Se o dono reprovar, o motivo
-   aparece no status do cadastro. O status é visível o tempo todo: em "Seja um
-   Consultor → Acompanhe seu cadastro" e no Escritório Virtual. Com o
-   Supabase ligado, a consulta sem login exige CPF + data de nascimento.
-6. **Link de indicação.** Com o ID emitido, a pessoa tem o link
-   `?indicador=VIV1001` e pode indicar outras pessoas.
+1. **Escolha do kit:** Básico, Intermediário ou Premium (composição e
+   preço na página).
+2. **Dados básicos:** CPF, nome, nascimento, celular, e-mail, senha e,
+   se tiver, o ID de quem indicou (o nome do patrocinador aparece na
+   tela). Sem documentos e sem endereço nesta hora.
+3. **Pagamento do kit** (Pix ou cartão; hoje simulado).
+4. **ID + Escritório liberados na hora**, com link de indicação ativo.
+5. **Pendências no Escritório:** foto do documento, foto do rosto e
+   endereço de entrega. O dono aprova os documentos na Área do Dono;
+   enquanto não aprovar, só o **saque das comissões** fica bloqueado —
+   cadastro, compra com desconto e indicação funcionam normalmente.
+   Cobrança das pendências por e-mail/WhatsApp entra depois.
 
-Status do cadastro: `Em análise / Aguardando aprovação` → `Aprovado —
-aguardando pagamento do kit` → `Pagamento confirmado — aguardando aprovação
-dos documentos` (quando o pagamento vem antes) → `Ativo — ID emitido`. Ou
-`Não aprovado`, com motivo.
+### Rede, pontos e saldo no Escritório
 
-### Como o dono aprova (Área do Dono)
+Genealogia sem limite de níveis: total de pessoas, contagem por nível
+(1º, 2º, 3º... até onde houver) e árvore expansível com nome, ID,
+nível, pontos e vendas de cada um. PP = compras próprias + kit próprio;
+PG = kits + compras de toda a descendência. Toda compra/kit na rede gera
+pontos para a linha ascendente e entra no extrato (origem, nível, PV e
+comissão). Comissões atuais (a confirmar): revenda 50%, indicação 10%
+do kit de cada indicado direto, unilevel 5%/3%/2% nos níveis 1–3.
+Carreira, premiações e bônus definitivos serão estudados depois; a
+tabela `points_ledger` já está estruturada para isso.
 
-1. No rodapé do site, clique no link pequeno **Área do Dono** (ou abra
-   `https://vivarthoficial.github.io/#/area-do-dono`).
-2. Com o Supabase ligado, entre com o e-mail + senha de administrador
-   (ver seção Supabase). Sem Supabase (demonstração), digite o código
-   do dono da constante `OWNER_CODE` no `<script>` de `index.html` —
-   proteção só no navegador, visível para quem lê o arquivo.
-3. A lista mostra os cadastros em análise primeiro, com nome, CPF, endereço,
-   e-mail, telefone, indicador, kit, status, documentos (fotos) e pagamento.
-4. Confira a foto do documento e a foto do rosto e clique em **Aprovar
-   cadastro** ou **Rejeitar cadastro** (na rejeição, escreva o motivo — a
-   pessoa vê o motivo ao consultar o status).
-5. Se o pagamento do kit já estiver confirmado, o **ID Vivarth é emitido
-   automaticamente na hora da aprovação** e o Escritório Virtual é liberado.
-   Se ainda não houver pagamento, o cadastro fica "Aprovado — aguardando
-   pagamento do kit" e o ID é emitido automaticamente quando o pagamento for
-   confirmado.
-
-### Rede no Escritório Virtual
-
-O Escritório mostra pessoas na rede, pedidos indicados, vendas de cada
-indicado (pedidos, valor e PV), rede em até 3 níveis e as vendas próprias
-e do grupo. Posicionamento binário (braços) e plano de carreira/prêmios
-serão definidos depois, com calma.
 ## Supabase de verdade (como ligar)
 
 O código já está pronto: com `SUPABASE_URL` e `SUPABASE_ANON_KEY`
@@ -202,12 +166,12 @@ Passo a passo (uma vez só):
    inteiro e rode. Ele cria tabelas, RLS, RPCs e o bucket privado
    `documentos`. Rodar de novo não apaga dados.
 4. Em **Authentication → Providers → Email**, deixe **"Confirm
-   email" desligado** para testar (cadastro já entra logado e sobe os
-   documentos na hora). O site também trata o caso ligado — a pessoa
+   email" desligado** para testar (cadastro já entra logado e paga o
+   kit na hora). O site também trata o caso ligado — a pessoa
    confirma o e-mail, faz login e conclui o cadastro — mas o fluxo
    fica mais simples desligado. Antes de divulgar para valer, avalie
    ligar: sem confirmação, alguém pode cadastrar com e-mail de outra
-   pessoa (a aprovação do dono continua barrando o ID).
+   pessoa (documento aprovado é o que libera o saque).
 5. Em **Authentication → URL Configuration**:
    - Site URL: `https://vivarthoficial.github.io/`
    - Redirect URLs: `https://vivarthoficial.github.io/**`
@@ -225,19 +189,20 @@ Passo a passo (uma vez só):
 Como fica cada fluxo com o Supabase ligado:
 
 - **Cadastro de consultor:** cria usuário no Supabase Auth
-  (e-mail + senha), grava o perfil no banco (CPF único, padrinho pelo
-  código do indicador, que precisa existir) e sobe documento/rosto
-  para o bucket privado, na pasta do próprio usuário.
+  (e-mail + senha) e grava o perfil (CPF único, patrocinador pelo ID,
+  que precisa existir; nome do patrocinador via RPC `sponsor_by_code`,
+  que devolve só nome + ID). Documentos sobem depois, pelas Pendências
+  do Escritório, para o bucket privado na pasta do próprio usuário.
 - **Kit e pagamento:** escolha do kit e confirmação de pagamento
   (ainda simulada) são registradas por RPC no servidor. O consultor
   não consegue se aprovar nem emitir o próprio ID.
-- **Aprovação do dono:** Área do Dono com login de administrador;
-  lista os cadastros do banco, mostra os documentos por link
-  temporário (signed URL) e aprova/rejeita via RPC. Com documentos
-  aprovados + pagamento confirmado, o ID `VIV1001`, `VIV1002`, ...
-  é emitido por uma sequência no servidor.
+- **ID e documentos:** pagou o kit, a RPC emite ID aleatório único
+  (`VIV` + 6 dígitos) no servidor. O dono aprova/rejeita os documentos
+  na Área do Dono (signed URL); isso só libera/bloqueia o saque.
 - **Escritório Virtual:** login por e-mail + senha; pontos PP/PG,
-  rede em 3 níveis, vendas, ganhos e pedidos vêm do banco
+  genealogia sem limite de níveis,
+  contagem por nível, extrato, saldo disponível/bloqueado, pendências,
+  vendas, ganhos e pedidos vêm do banco
   (RPC `office_summary`), sem expor CPF/e-mail dos indicados.
 - **Compra:** pedido gravado no banco com número sequencial
   (`VIV-1001`...), itens, total, PV e o código do consultor do link
@@ -259,20 +224,19 @@ normal — quem protege os dados são as políticas do banco.
 
 Testes manuais depois de ligar (nessa ordem):
 
-1. Abrir o site num celular, cadastrar um consultor de teste com
-   fotos reais de documento/rosto, escolher kit e "pagar" (simulado).
-2. Num outro aparelho/navegador, entrar na Área do Dono com o login
-   de administrador, ver o cadastro e as fotos, e aprovar.
-3. Voltar ao primeiro aparelho: o ID deve ter sido emitido; entrar
-   no Escritório Virtual com e-mail + senha e conferir o link de
-   indicação.
-4. Abrir o link de indicação numa janela anônima, comprar um produto
-   e conferir se o pedido aparece no Escritório do consultor
-   somando PV.
-5. Cadastrar um segundo consultor pelo link do primeiro, aprovar, e
-   conferir se ele aparece na rede (braço esquerdo/direito).
-6. Testar rejeição com motivo e a consulta de status com CPF + data
-   de nascimento numa janela anônima.
+1. Abrir o site num celular, escolher um kit, cadastrar um consultor
+   de teste (sem fotos) e "pagar" (simulado): o ID aleatório e o
+   Escritório devem liberar na hora, com pendências de documento,
+   rosto e endereço.
+2. Enviar documento/rosto e endereço nas Pendências; num outro
+   aparelho, entrar na Área do Dono e aprovar os documentos.
+3. Conferir no Escritório o saldo liberado e o link de indicação.
+4. Abrir o link numa janela anônima: deve aparecer "Você foi indicado
+   por <nome>"; comprar um produto e conferir pedido/PV no Escritório.
+5. Cadastrar um segundo consultor pelo link do primeiro, pagar o kit e
+   conferir rede, contagem por nível, pontos e extrato.
+6. Testar rejeição de documento com motivo (saque bloqueado, conta
+   ativa) e a consulta de status com CPF + data de nascimento.
 7. Tentar cadastrar o mesmo CPF/e-mail de novo: o site deve barrar
    com mensagem clara.
 
