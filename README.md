@@ -32,9 +32,9 @@ Vivarth, com as fotos reais dos produtos.
   aplicado na sacola antes de finalizar o pedido. Produtos sem preço ou sem foto aparecem como
   "Em breve", sem botão COMPRAR, até o dono preencher preço e foto.
 - Fotos reais dos produtos: Body Splash N-00, Thermo Pro+ (2 fotos), Creatine
-  Gummies (2 fotos) e Bumby (5 fotos), embutidas no `index.html` como data URI
-  (base64) — o arquivo fica maior, mas as fotos são as reais e abrem em
-  qualquer navegador. Vivarth Gold Nº 00, Nº 01 e Nº 02 usam as fotos reais
+  Gummies (2 fotos) e Bumby (5 fotos), em arquivos na pasta `img/` (antes
+  ficavam embutidas em base64 no `index.html`, que tinha 3,4 MB; agora o HTML
+  tem ~79 KB e as fotos carregam sob demanda). Vivarth Gold Nº 00, Nº 01 e Nº 02 usam as fotos reais
   `01.jpeg`, `02.jpeg` e `03.jpeg` do repositório. Os perfumes Vivarth Gold
   Nº 03–05 ainda não têm foto real enviada; usam um marcador uniforme "VIVARTH —
   FOTO EM BREVE" até a foto chegar. O mesmo vale para os perfumes Premium
@@ -83,8 +83,8 @@ Vivarth, com as fotos reais dos produtos.
 - Rodapé bege completo com logo, FAQ, Política de Privacidade, Termos de Uso,
   Trocas e Devoluções, Rastrear Pedido, WhatsApp e redes sociais, e faixa
   legal com as condições das ofertas (preços, frete grátis, parcelamento,
-  Pix/cartão). CNPJ e endereço estão como "a preencher" no rodapé — o dono
-  precisa informar.
+  Pix/cartão). CNPJ e endereço ainda não aparecem no rodapé — o dono precisa informar
+  para incluirmos.
 
 ## O que é demonstração e o que NÃO é real aqui
 
@@ -94,6 +94,26 @@ Vivarth, com as fotos reais dos produtos.
 - **Sem o Supabase configurado, cadastros, pedidos, pontos e comissões são
   salvos só no navegador de cada visitante** (localStorage, tabelas
   `vivarth_consultants`, `vivarth_promoters`, `vivarth_job_applications`,
+  `vivarth_orders`). Isso é demonstração, não um banco compartilhado: um
+  consultor cadastrado num celular não aparece em outro aparelho até o
+  Supabase ser ligado. Os códigos VIV são sequenciais por navegador até lá.
+- **O pagamento do kit é simulado.** O botão de pagar só registra "pagamento
+  confirmado (simulado)": nenhum valor é cobrado e nenhum gateway está ligado.
+- **O e-mail de confirmação com ID e login é simulado.** Depois da liberação,
+  a mensagem com o ID e os dados de login aparece na tela. Nenhum e-mail ou
+  WhatsApp real é enviado. O envio real depende de Supabase + gateway +
+  serviço de e-mail ligados.
+- **A senha do Escritório Virtual é guardada como um hash simples de
+  demonstração.** Em produção, use Supabase Auth (ou outro provedor de
+  autenticação) e nunca guarde senha em texto ou hash fraco.
+- **A Área do Dono usa um código de demonstração** (em `OWNER_CODE` em
+  `index.html`). Qualquer pessoa que leia o arquivo vê o código. Em produção,
+  use login de verdade com papel de administrador.
+- **As fotos dos documentos ficam só no navegador** (demonstração) até o
+  Supabase Storage ser ligado; o dono as vê na Área do Dono neste mesmo
+  navegador. Na versão com Supabase, as fotos vão para o Storage e o banco
+  guarda só o link.
+
 ## Cadastro de consultor — fluxo com aprovação do dono
 
 1. **Cadastro básico** (Seja um Consultor): nome, endereço, e-mail, telefone,
@@ -130,8 +150,8 @@ dos documentos` (quando o pagamento vem antes) → `Ativo — ID emitido`. Ou
 
 1. No rodapé do site, clique no link pequeno **Área do Dono** (ou abra
    `https://vivarthoficial.github.io/#/area-do-dono`).
-2. Digite o código do dono. O código de demonstração é `VIVARTH-DONO` — está
-   na constante `OWNER_CODE` no topo do `<script>` em `index.html`.
+2. Digite o código do dono (constante `OWNER_CODE` no `<script>` de
+   `index.html`; o valor não fica mais escrito neste README).
    **Troque-o antes de divulgar o site.** A proteção é só no navegador
    (demonstração); em produção a aprovação precisa de um painel com login de
    verdade.
@@ -154,29 +174,9 @@ vendas próprias e das vendas do grupo. Distribuição de demonstração: 1º, 3
 e 5º indicados no braço esquerdo; 2º, 4º e 6º no braço direito. A regra de
 posicionamento será definida pelo dono.
 
-  `vivarth_orders`). Isso é demonstração, não um banco compartilhado: um
-- **O pagamento do kit é simulado.** O botão de pagar só registra "pagamento
-  confirmado (simulado)": nenhum valor é cobrado e nenhum gateway está ligado.
-- **O e-mail de confirmação com ID e login é simulado.** Depois da liberação,
-  a mensagem com o ID e os dados de login aparece na tela. Nenhum e-mail ou
-  WhatsApp real é enviado. O envio real depende de Supabase + gateway +
-  serviço de e-mail ligados.
-  consultor cadastrado num celular não aparece em outro aparelho até o
-  Supabase ser ligado. Os códigos VIV são sequenciais por navegador até lá.
-- **A senha do Escritório Virtual é guardada como um hash simples de
-  demonstração.** Em produção, use Supabase Auth (ou outro provedor de
-  autenticação) e nunca guarde senha em texto ou hash fraco.
-
 ## Backend gratuito — Supabase (como ligar)
 
 O código já está pronto para o Supabase. Para ligar, de graça no início:
-- **A Área do Dono usa um código de demonstração** (`VIVARTH-DONO`, em
-  `OWNER_CODE` em `index.html`). Qualquer pessoa que leia o arquivo vê o
-  código. Em produção, use login de verdade com papel de administrador.
-- **As fotos dos documentos ficam só no navegador** (demonstração) até o
-  Supabase Storage ser ligado; o dono as vê na Área do Dono neste mesmo
-  navegador. Na versão com Supabase, as fotos vão para o Storage e o banco
-  guarda só o link.
 
 1. Crie uma conta em https://supabase.com e um projeto novo (plano Free).
 2. No painel do projeto, vá em **SQL Editor** e rode o arquivo `supabase.sql`
@@ -217,13 +217,14 @@ antes de liberar pagamentos e comissões.
 Edite `index.html` neste repositório e faça o push para a branch principal.
 O GitHub Pages publica a nova versão em poucos minutos. Preços, produtos e
 textos estão no array `PRODUCTS` no final do arquivo. Para trocar uma foto,
-substitua o data URI correspondente no array `PRODUCTS` (ou no hero); os Vivarth Gold Nº 00–02
+substitua o arquivo em `img/` ou o caminho no array `PRODUCTS` (ou no hero); os Vivarth Gold Nº 00–02
 usam os arquivos `01.jpeg`, `02.jpeg` e `03.jpeg` do repositório.
 
 ## Arquivos
 
 - `index.html` — site completo (loja, consultor, Escritório Virtual,
   divulgador, trabalhe conosco, sacola).
+- `img/` — fotos reais dos produtos e logo.
 - `01.jpeg`, `02.jpeg`, `03.jpeg` — fotos reais dos perfumes Vivarth Gold Nº 00, Nº 01 e Nº 02.
 - `supabase.sql` — tabelas do banco de dados gratuito.
 - `README.md` — este documento.
