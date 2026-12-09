@@ -63,7 +63,7 @@ Vivarth, com as fotos reais dos produtos.
 - Linha Vivarth Gold (definida pelo Maicon em 2026-12-09): perfumes numerados, inspirados no modelo
   Traduções Gold (cada número faz referência a um perfume importado/de grife, como contratipo), com
   nome e fragrâncias próprios da Vivarth. Preço único R$ 119,99 para todos os Gold, masculino ou
-  feminino; consultor paga conforme o desconto do kit (30/40/50%). Alta fixação, com duração de
+  feminino; consultor paga conforme o desconto do kit (20/30/50%). Alta fixação, com duração de
   até 8 horas na pele. Números 00 a 50 = masculino, 51 a 99 = feminino; frascos iguais, só mudam
   a fragrância e o número. A seção Gold na home é enxuta: apresentação curta, foto do Gold Nº 00
   e abas Masculino (Nº 00 a 50) e Feminino (Nº 51 a 99) com um campo para a pessoa digitar o
@@ -84,12 +84,15 @@ Vivarth, com as fotos reais dos produtos.
   a validação." Primeiro o
   formulário curto (etapa 1: CPF, nome, nascimento, celular, e-mail, ID de
   quem indicou opcional e aceite de privacidade), depois a escolha de um dos
-  3 kits (etapa 2: Básico 150 PV = 2× Gold + 1× Body Splash,
-  R$ 209,98 (de R$ 299,97, 30% de desconto nas compras); Intermediário 300 PV, R$ 359,96
-  (de R$ 599,94, 40%), "mais escolhido"; Premium 600 PV, R$ 599,94 (de R$ 1.199,88, 50%)
-  — constante `KITS` no `index.html`, fácil de trocar; preço do kit = soma dos preços
-  públicos dos itens menos o desconto do kit). No Supabase, o preço do kit vive em
-  `kit_price()` e o desconto em `kit_discount()` — ver `supabase-kit-discount.sql`,
+  3 kits (etapa 2: Básico 299 PV = 2× Gold + 1× Body Splash,
+  R$ 299,00 (20% de desconto nas compras); Intermediário 800 PV, R$ 800,00
+  (30%), "mais escolhido"; Premium 1.100 PV, R$ 1.100,00 (50%)
+  — constante `KITS` no `index.html`, fácil de trocar; preço do kit é
+  promocional fixo, NÃO é a soma dos produtos menos desconto; 1 ponto =
+  R$ 1,00, então o PV do kit é igual ao preço. Bônus de indicação fixo:
+  R$ 50 / R$ 200 / R$ 500. No Supabase, o preço do kit vive em
+  `kit_price()`, o PV em `kit_pv()`, o bônus em `kit_bonus()` e o desconto
+  em `kit_discount()` — ver `supabase-kit-discount.sql`,
   que precisa ser rodado no painel do Supabase depois do `supabase.sql` principal.
   Ao digitar o ID ou abrir pelo link, aparece "Você foi indicado por
   <nome completo>"; sem ID, cadastra sem patrocinador. No modo
@@ -225,8 +228,9 @@ nível, pontos e vendas de cada um. PP = compras próprias + kit próprio;
 PG = kits + compras de toda a descendência. Toda compra/kit na rede gera
 pontos para a linha ascendente e entra no extrato (origem, nível, PV e
 comissão). Comissões atuais (a confirmar): revenda = desconto do kit do consultor
-(30/40/50%), indicação 10%
-do kit de cada indicado direto, unilevel 5%/3%/2% nos níveis 1–3.
+(20/30/50%), indicação com bônus fixo por kit
+(R$ 50 / R$ 200 / R$ 500 por indicado direto), unilevel 5%/3%/2% nos
+níveis 1–3 só sobre compras avulsas (nunca sobre o kit).
 Carreira, premiações e bônus definitivos serão estudados depois; a
 tabela `points_ledger` já está estruturada para isso.
 
@@ -355,18 +359,24 @@ simulador por kit, pesquisa Gold, âncora `#secGold`, rastreio, checkout
 com CEP, combos colapsados, saque, revenda, categorias e regressão dos
 fluxos de compra/cadastro/login/Escritório/Gold). Regras do Maicon
 mantidas: hero da Seja Consultor intacto, cadastro sem travar a venda,
-desconto por kit 30/40/50%, kits R$ 209,98/359,96/599,94, Gold
+desconto por kit 20/30/50%, kits R$ 299/800/1.100, Gold
 R$ 119,99 com pesquisa por número, perfume novo só em árabe (فن العيش),
 link pequeno do Escritório Virtual no topo da loja e da Seja Consultor.
-Comissão continua 10% + unilevel 5/3/2% — a regra de 50% por indicação
-não foi aplicada (decisão pendente do Maicon).
+Comissão: bônus fixo de indicação (R$ 50/200/500) + unilevel 5/3/2%
+só sobre compras avulsas. Plano de carreira: Iniciante, Vendedor,
+Líder, Ouro, Diamante, Master por pontos acumulados (cortes iniciais
+0/300/1.100/5.000/50.000/100.000 — o corte do Master é a confirmar — para
+aprovação do Maicon). Premiações previstas por nível (plano inicial, sem
+data/modelo garantido): Líder viagens; Ouro viagens e prêmio em dinheiro;
+Diamante cruzeiro, iPhone e relógios (Rolex); Master carros (inclusive
+importado) e viagem de luxo.
 
 1. Bloco "Acompanhe seu cadastro" recriado na `#/consultor`
    (`#statusBox`, `#statusCpf`, `#statusNasc`, `#statusNascWrap`,
    `#statusNote`, `onsubmit=checkStatus`), reutilizando
    `showStatus`/`checkStatus`/`progressHtml`.
 2. "Fazer o cadastro grátis" virou "Fazer o cadastro", com a nota de
-   que o kit é pago na etapa 2 (a partir de R$ 209,98).
+   que o kit é pago na etapa 2 (a partir de R$ 299,00).
 3. Depoimentos: 3 cartões estáticos com "Vídeo em breve", sem play
    falso e sem navegação de carrossel. Nenhum vídeo inventado.
 4. "Esqueci minha senha" na aba ID alterna para a aba E-mail e foca o

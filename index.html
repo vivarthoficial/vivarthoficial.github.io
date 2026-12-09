@@ -390,12 +390,12 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <section>
 <h2>Simule e veja seu potencial de lucro</h2>
 <p class="sub">Escolha o kit e selecione as quantidades de cada produto.</p>
-<div class="tabs" id="simKitTabs" style="justify-content:center"><button type="button" onclick="simKitSelect('Básico',this)">Básico — 30%</button><button type="button" class="on" onclick="simKitSelect('Intermediário',this)">Intermediário — 40%</button><button type="button" onclick="simKitSelect('Premium',this)">Premium — 50%</button></div>
+<div class="tabs" id="simKitTabs" style="justify-content:center"><button type="button" onclick="simKitSelect('Básico',this)">Básico — 20%</button><button type="button" class="on" onclick="simKitSelect('Intermediário',this)">Intermediário — 30%</button><button type="button" onclick="simKitSelect('Premium',this)">Premium — 50%</button></div>
 <div class="sim-result"><small>Ganhos estimados</small><b id="simTotal">R$ 0,00</b><span id="simOut">Selecione produtos abaixo para simular.</span></div>
 <button type="button" class="lp-cta" onclick="scrollLead()">Fazer o cadastro</button>
-<p style="font-size:13px;color:#666;text-align:center">O cadastro não tem taxa: na etapa 2 você escolhe um dos kits (a partir de R$ 209,98) e paga para ativar.</p>
+<p style="font-size:13px;color:#666;text-align:center">O cadastro não tem taxa: na etapa 2 você escolhe um dos kits (a partir de R$ 299,00) e paga para ativar.</p>
 <div class="sim-grid" id="simGrid" data-media-slot="simulador-produtos"></div>
-<p style="font-size:12px;color:#666;text-align:center">Estimativa com a margem do kit escolhido (Básico 30%, Intermediário 40%, Premium 50%), sem garantia de ganho.</p>
+<p style="font-size:12px;color:#666;text-align:center">Estimativa com a margem do kit escolhido (Básico 20%, Intermediário 30%, Premium 50%), sem garantia de ganho.</p>
 </section>
 
 <section>
@@ -414,7 +414,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <h2>Abra as portas para um novo começo</h2>
 <p class="sub">O que você ganha sendo consultor Vivarth.</p>
 <div class="lp-benefits">
-<div class="lp-benefit"><span class="ic">%</span><div><h3>Até 50% de margem</h3><p>Desconto de 30% a 50% nas compras, conforme o kit: Básico 30%, Intermediário 40%, Premium 50%.</p></div></div>
+<div class="lp-benefit"><span class="ic">%</span><div><h3>Até 50% de margem</h3><p>Desconto de 20% a 50% nas compras, conforme o kit: Básico 20%, Intermediário 30%, Premium 50%.</p></div></div>
 <div class="lp-benefit"><span class="ic">▦</span><div><h3>Produtos de alta procura</h3><p>Perfumes e cuidados para vender todo dia.</p></div></div>
 <div class="lp-benefit"><span class="ic">ID</span><div><h3>ID e link próprios</h3><p>Suas indicações ficam registradas para você.</p></div></div>
 <div class="lp-benefit"><span class="ic">↗</span><div><h3>No seu ritmo</h3><p>Presencial ou online, nos seus horários.</p></div></div>
@@ -429,7 +429,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <p class="sub">As perguntas mais frequentes.</p>
 <details class="faqItem" open><summary aria-expanded="true">Como me cadastro?</summary><p>Preencha os dados básicos e valide. Depois escolha o kit, crie a senha e pague.</p></details>
 <details class="faqItem"><summary aria-expanded="false">O que preciso para começar?</summary><p>CPF válido, maior de 18 anos, celular, e-mail e senha.</p></details>
-<details class="faqItem"><summary aria-expanded="false">Quanto posso lucrar?</summary><p>Até 50% de margem na revenda, conforme o kit: Básico 30%, Intermediário 40%, Premium 50%. O valor depende das suas vendas.</p></details>
+<details class="faqItem"><summary aria-expanded="false">Quanto posso lucrar?</summary><p>Até 50% de margem na revenda, conforme o kit: Básico 20%, Intermediário 30%, Premium 50%. O valor depende das suas vendas.</p></details>
 <details class="faqItem"><summary aria-expanded="false">Há alguma taxa para ser consultor?</summary><p>Não há taxa de cadastro. Para começar a vender, você adquire um dos kits.</p></details>
 <details class="faqItem"><summary aria-expanded="false">Em quanto tempo começo a vender?</summary><p>Logo após o pagamento do kit, com ID e Escritório liberados.</p></details>
 <details class="faqItem"><summary aria-expanded="false">Já tenho cadastro. Como volto?</summary><p>Entre no Escritório Virtual com seu e-mail e senha.</p></details>
@@ -497,6 +497,28 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <div><span>Pessoas na rede</span><b id="offNetworkCount">0</b></div>
 <div><span>Bloqueado (aguardando documento aprovado)</span><b id="offBlocked">R$ 0,00</b><span style="font-size:12px;color:#666">libera com documento aprovado</span></div>
 </div>
+<h2>Plano de carreira</h2>
+<div id="offCareer" style="border:1px solid #e5d9a8;background:#fffbe8;border-radius:10px;padding:12px;margin-bottom:12px">
+<p style="margin:0;font-size:18px">Seu nível: <b id="offCareerLevel">Iniciante</b></p>
+<p style="margin:4px 0 0;color:#555">Você tem <b id="offCareerPoints">0 pontos</b> (1 ponto = R$ 1,00 em vendas). <span id="offCareerNext">Faltam 300 pontos para Vendedor.</span></p>
+<div style="background:#eee;border-radius:6px;height:10px;margin:8px 0"><div id="offCareerBar" style="background:#c9a227;height:10px;border-radius:6px;width:0%"></div></div>
+<p style="margin:0;font-size:12px;color:#666" id="offCareerNote">A partir de Líder você pode criar sua própria rede. Demais benefícios por nível em breve — a definir.</p>
+<details style="margin-top:8px"><summary style="cursor:pointer;font-size:13px">Ver a escada de níveis</summary>
+<table style="margin-top:6px"><tr><th>Nível</th><th>Pontos acumulados</th></tr>
+<tr><td>Iniciante</td><td>0 – 299</td></tr><tr><td>Vendedor</td><td>300 – 1.099</td></tr>
+<tr><td>Líder</td><td>a partir de 1.100</td></tr><tr><td>Ouro</td><td>a partir de 5.000</td></tr>
+<tr><td>Diamante</td><td>a partir de 50.000</td></tr><tr><td>Master</td><td>a partir de 100.000 *</td></tr></table>
+<p style="font-size:12px;color:#666">* Corte do Master (100.000 pontos) é inicial, a confirmar. Cortes iniciais, sujeitos à aprovação do Maicon. O nível sobe por pontos acumulados de vendas, independente do kit de entrada. Com o kit Premium (1.100 pontos) você já entra como Líder, com 50% de desconto.</p>
+<h3 style="margin:12px 0 4px">Premiações previstas por nível</h3>
+<p style="font-size:12px;color:#666;margin:0 0 6px">Plano inicial — as premiações e os cortes podem ser ajustados. Nenhum prêmio tem data ou modelo garantido.</p>
+<table><tr><th>Nível</th><th>Premiações previstas</th></tr>
+<tr><td>Iniciante</td><td>Em breve — a definir</td></tr>
+<tr><td>Vendedor</td><td>Em breve — a definir</td></tr>
+<tr><td>Líder</td><td>Viagens</td></tr>
+<tr><td>Ouro</td><td>Viagens e prêmio em dinheiro</td></tr>
+<tr><td>Diamante</td><td>Cruzeiro, iPhone e relógios (Rolex)</td></tr>
+<tr><td>Master</td><td>Carros (inclusive importado) e viagem de luxo</td></tr></table></details>
+</div>
 <h2>Pendências</h2>
 <div id="offPendencias"></div>
 <h2>Seus pedidos</h2>
@@ -514,7 +536,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <section class="off-panel" id="tab-earnings">
 <h2>Ganhos</h2>
 <div id="offWithdrawBox"></div>
-<table><tr><th>Origem</th><th>Valor</th></tr><tr><td id="offResaleLabel">Lucro de revenda</td><td id="offResale">R$ 0,00</td></tr><tr><td>Bônus de indicação (10% do kit de cada indicado direto)</td><td id="offIndic">R$ 0,00</td></tr><tr><td>Unilevel — nível 1 (5%)</td><td id="offU1">R$ 0,00</td></tr><tr><td>Unilevel — nível 2 (3%)</td><td id="offU2">R$ 0,00</td></tr><tr><td>Unilevel — nível 3 (2%)</td><td id="offU3">R$ 0,00</td></tr></table>
+<table><tr><th>Origem</th><th>Valor</th></tr><tr><td id="offResaleLabel">Lucro de revenda</td><td id="offResale">R$ 0,00</td></tr><tr><td>Bônus de indicação (valor fixo por kit: R$ 50 / R$ 200 / R$ 500 por indicado direto)</td><td id="offIndic">R$ 0,00</td></tr><tr><td>Unilevel — nível 1 (5%)</td><td id="offU1">R$ 0,00</td></tr><tr><td>Unilevel — nível 2 (3%)</td><td id="offU2">R$ 0,00</td></tr><tr><td>Unilevel — nível 3 (2%)</td><td id="offU3">R$ 0,00</td></tr></table>
 <p style="font-size:13px;color:#666">Forma e prazo de pagamento a confirmar.</p>
 <h2>Vendas</h2>
 <table><tr><th></th><th>Valor</th><th>PV</th></tr><tr><td>Suas vendas</td><td id="offMySales">R$ 0,00</td><td id="offMySalesPV">0 PV</td></tr><tr><td>Vendas do grupo (sua rede)</td><td id="offGroupSales">R$ 0,00</td><td id="offGroupPV">0 PV</td></tr><tr><td><b>Total (você + grupo)</b></td><td id="offAllSales"><b>R$ 0,00</b></td><td id="offAllPV">0 PV</td></tr></table>
@@ -535,7 +557,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <section class="off-panel" id="tab-share">
 <h2>Seu link de indicação</h2>
 <p class="note"><span id="offLink2"></span><br><button class="btn gold" style="margin-top:8px" onclick="copyLink()">Copiar meu link</button> <button class="btn" style="margin-top:8px" onclick="shareWhats()">Divulgar no WhatsApp</button></p>
-<h2>Indicar produtos</h2><p class="sub">Link já com o seu ID.</p>
+<h2>Indicar produtos</h2><p class="sub">Link já com o seu ID. Cada pessoa que entrar com um kit pelo seu link rende bônus fixo para você: R$ 50,00 (Básico), R$ 200,00 (Intermediário) ou R$ 500,00 (Premium).</p>
 <div class="off-grid" id="offShare"></div>
 </section>
 <section class="off-panel" id="tab-profile">
@@ -971,22 +993,46 @@ const PRODUCTS = [
  {id:'thermo',name:'Thermo Pro+ — Suplemento em cápsulas, 30 cápsulas',cat:'Saúde',price:null,consult:null,pv:null,icon:'💊',photos:['img/thermo-pro-1.jpg','img/thermo-pro-2.jpg'],desc:'Extrato de laranja moro, psyllium e cafeína. 30 cápsulas.'},
  {id:'creatina',name:'Creatine Gummies — Creatina em gomas, 60 gomas, frutas vermelhas, 5 g por porção',cat:'Saúde',price:null,consult:null,pv:null,icon:'🍬',photos:['img/creatine-gummies-1.jpg','img/creatine-gummies-2.jpg'],desc:'Creatina monohidratada em gomas, frutas vermelhas. 60 gomas.'},
  {id:'bumby',name:'Bumby — Creme Corporal Firmador 250 g, tecnologia Thermo',cat:'Cuidados com a Pele',price:null,consult:null,pv:null,icon:'🧴',photos:['img/bumby-1.jpg','img/bumby-2.jpg','img/bumby-3.jpg','img/bumby-4.jpg','img/bumby-5.jpg'],desc:'Creme corporal firmador 250 g, tecnologia Thermo. Cafeína, centella asiática, niacinamida e pantenol.'},
- {id:'kitb',name:'Kit Básico Vivarth — 150 PV',cat:'Kits',price:299.97,consult:209.98,pv:150,icon:'🎁',photos:[],desc:'2× Vivarth Gold + 1× Body Splash.'},
- {id:'kiti',name:'Kit Intermediário Vivarth — 300 PV',cat:'Kits',price:599.94,consult:359.96,pv:300,icon:'🎁',photos:[],desc:'4× Vivarth Gold + 2× Body Splash.'},
- {id:'kitp',name:'Kit Premium Vivarth — 600 PV',cat:'Kits',price:1199.88,consult:599.94,pv:600,icon:'🎁',photos:[],desc:'8× Vivarth Gold + 4× Body Splash.'}
+ {id:'kitb',name:'Kit Básico Vivarth — 299 PV',cat:'Kits',price:299,consult:299,pv:299,icon:'🎁',photos:[],desc:'2× Vivarth Gold + 1× Body Splash.'},
+ {id:'kiti',name:'Kit Intermediário Vivarth — 800 PV',cat:'Kits',price:800,consult:800,pv:800,icon:'🎁',photos:[],desc:'4× Vivarth Gold + 2× Body Splash.'},
+ {id:'kitp',name:'Kit Premium Vivarth — 1.100 PV',cat:'Kits',price:1100,consult:1100,pv:1100,icon:'🎁',photos:[],desc:'8× Vivarth Gold + 4× Body Splash.'}
 ];
-// Kits: preço = soma dos preços PÚBLICOS dos itens, menos o desconto do kit.
+// Kits (definido pelo Maicon em 2026-12-09): preço promocional fixo —
+// NÃO é a soma dos produtos menos desconto. 1 ponto = R$ 1,00, então o
+// PV do kit é igual ao preço. Bônus de indicação é VALOR FIXO por kit:
+// Básico R$ 50, Intermediário R$ 200, Premium R$ 500.
 // O desconto do kit é o desconto que o consultor passa a ter nas compras:
-// Básico 30%, Intermediário 40%, Premium 50% (definido pelo Maicon em 2026-12-09).
+// Básico 20%, Intermediário 30%, Premium 50% (definido pelo Maicon em 2026-12-09).
 const KITS=[
- {name:'Básico',pv:150,pub:299.97,price:209.98,disc:0.30,desc:'2× Vivarth Gold + 1× Body Splash'},
- {name:'Intermediário',pv:300,pub:599.94,price:359.96,disc:0.40,desc:'4× Vivarth Gold + 2× Body Splash',tag:'Mais escolhido'},
- {name:'Premium',pv:600,pub:1199.88,price:599.94,disc:0.50,desc:'8× Vivarth Gold + 4× Body Splash'}
+ {name:'Básico',pv:299,price:299,disc:0.20,bonus:50,desc:'2× Vivarth Gold + 1× Body Splash'},
+ {name:'Intermediário',pv:800,price:800,disc:0.30,bonus:200,desc:'4× Vivarth Gold + 2× Body Splash',tag:'Mais escolhido'},
+ {name:'Premium',pv:1100,price:1100,disc:0.50,bonus:500,desc:'8× Vivarth Gold + 4× Body Splash'}
 ];
+function kitBonus(name){ var k=kitOf(name); return k?k.bonus:0; }
+// Plano de carreira (Maicon, 2026-12-09): 1 ponto = R$ 1,00.
+// Nível por pontos ACUMULADOS de vendas (PP + PG), independente do kit.
+// Cortes iniciais para aprovação do Maicon.
+const CAREER=[
+ {name:'Iniciante',min:0},{name:'Vendedor',min:300},{name:'Líder',min:1100},
+ {name:'Ouro',min:5000},{name:'Diamante',min:50000},{name:'Master',min:100000}
+];
+// Corte do Master (100.000 pontos) é inicial, A CONFIRMAR pelo Maicon.
+function careerLevel(points){ var lvl=CAREER[0]; CAREER.forEach(function(c){ if(points>=c.min) lvl=c; }); return lvl; }
+function renderCareer(totalPoints){
+  var lvl=careerLevel(totalPoints), idx=CAREER.indexOf(lvl), next=CAREER[idx+1];
+  var set=function(id,t){ var el=document.getElementById(id); if(el) el.textContent=t; };
+  set('offCareerLevel',lvl.name);
+  set('offCareerPoints',totalPoints.toLocaleString('pt-BR')+' pontos');
+  set('offCareerNext',next?('Faltam '+(next.min-totalPoints).toLocaleString('pt-BR')+' pontos para '+next.name+'.'):'Você chegou ao nível máximo: Master!');
+  var bar=document.getElementById('offCareerBar');
+  if(bar) bar.style.width=(next?Math.min(100,Math.round(totalPoints/next.min*100)):100)+'%';
+  var note=document.getElementById('offCareerNote');
+  if(note) note.textContent=(idx>=2?'Você já pode criar sua própria rede. ':'A partir de Líder você pode criar sua própria rede. ')+'Demais benefícios por nível em breve — a definir.';
+}
 let selectedKit='Intermediário';
 function kitOf(name){ return KITS.find(function(k){ return k.name===name; })||KITS[1]; }
 function renderKits(){ const g=document.getElementById('kitGrid'); if(!g) return;
-  g.innerHTML=KITS.map(function(k){ return '<button type="button" class="kit-card'+(k.name===selectedKit?' on':'')+'" onclick="selectKit(\''+k.name+'\')" aria-pressed="'+(k.name===selectedKit)+'">'+(k.tag?'<span class="kit-tag">'+k.tag+'</span>':'')+'<h3>Kit '+k.name+' — '+k.pv+' PV</h3><p>'+k.desc+'</p><span class="kit-price">'+br(k.price)+'</span> <span class="old">de '+br(k.pub)+'</span><p style="margin:4px 0 0;color:#137333;font-weight:800">'+Math.round(k.disc*100)+'% de desconto nas suas compras</p><p style="margin:2px 0 0;color:#666">Pix ou cartão</p></button>'; }).join(''); }
+  g.innerHTML=KITS.map(function(k){ return '<button type="button" class="kit-card'+(k.name===selectedKit?' on':'')+'" onclick="selectKit(\''+k.name+'\')" aria-pressed="'+(k.name===selectedKit)+'">'+(k.tag?'<span class="kit-tag">'+k.tag+'</span>':'')+'<h3>Kit '+k.name+' — '+k.pv+' PV</h3><p>'+k.desc+'</p><span class="kit-price">'+br(k.price)+'</span> <p style="margin:4px 0 0;color:#137333;font-weight:800">'+Math.round(k.disc*100)+'% de desconto nas suas compras</p><p style="margin:2px 0 0;color:#666">Quem indicar você ganha '+br(k.bonus)+' por este kit • Quem indicar você ganha '+br(k.bonus)+' por este kit • Pix ou cartão</p></button>'; }).join(''); }
 function selectKit(name){ selectedKit=name; renderKits(); }
 function showPayStep(kit){ const ps=document.getElementById('payStep'); if(!ps) return; ps.style.display='block';
   document.getElementById('payKitName').textContent=kit; document.getElementById('payKitPrice').textContent=br(kitOf(kit).price);
@@ -1019,7 +1065,7 @@ async function lookupSponsor(code){
 function queueSponsorLookup(){ clearTimeout(sponsorLookupTimer); const li=document.getElementById('leadIndicador'); sponsorLookupTimer=setTimeout(function(){ lookupSponsor(li?li.value:''); },350); }
 function acceptCookies(){ lsSet('vivarth_cookies_ok',true); document.getElementById('cookieBar').classList.remove('on'); }
 let session=ls('vivarth_session',null);
-const br=v=>v==null?'Preço a atualizar':'R$ '+(Math.floor((v+1e-9)*100)/100).toFixed(2).replace('.',',');
+const br=v=>v==null?'Preço a atualizar':'R$ '+(Math.floor((v+1e-9)*100)/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const inst=v=>{ if(v==null) return '';
   // Parcelas que somam o preço exato: as duas primeiras iguais e a
   // última com o centavo de diferença (ex.: R$ 119,99 = 2× R$ 39,99 + R$ 40,01).
@@ -1570,6 +1616,7 @@ async function renderOfficeSb(){
   renderPendencias(me);
   document.getElementById('offPP').textContent=pp+' PV';
   document.getElementById('offPG').textContent=pg+' PV';
+  renderCareer(pp+pg);
   document.getElementById('offResale').textContent=br(resale);
   document.getElementById('offIndic').textContent=br(indic);
   document.getElementById('offU1').textContent=br(u1);
@@ -1612,8 +1659,8 @@ function renderOffice(){ if(sb){ return renderOfficeSb(); } const me=session?ls(
  const net=[]; levels.forEach(function(lv,i){ lv.forEach(function(c){
    const co=orders.filter(o=>o.consultant_code===c.code); const k=kitOf(c.kit);
    const kitPv=c.payment_status==='confirmado'?k.pv:0, kitVal=c.payment_status==='confirmado'?k.price:0;
-   net.push({nome:c.nome,code:c.code,sponsor_code:c.sponsor_code,level:i+1,kit:c.kit,orders_count:co.length,
-     sales:totOf(co)+kitVal,pv:pvOf(co)+kitPv,kit_pv:kitPv,kit_value:kitVal,created_at:c.created_at}); }); });
+   net.push({nome:c.nome,code:c.code,sponsor_code:c.sponsor_code,level:i+1,kit:c.kit,payment_status:c.payment_status,orders_count:co.length,
+     sales:totOf(co)+kitVal,order_sales:totOf(co),pv:pvOf(co)+kitPv,kit_pv:kitPv,kit_value:kitVal,created_at:c.created_at}); }); });
  const pg=net.reduce((a,c)=>a+c.pv,0);
  officeCode=me.code;
  const discRate=myDisc();
@@ -1621,9 +1668,9 @@ function renderOffice(){ if(sb){ return renderOfficeSb(); } const me=session?ls(
  // não sobre o total já descontado do pedido.
  const resale=myOrders.reduce(function(a,o){ return a+resaleOfOrder(o,discRate); },0);
  const direct=net.filter(c=>c.level===1);
- const indic=direct.reduce((a,c)=>a+c.kit_value*0.10,0);
+ const indic=direct.reduce((a,c)=>a+(c.payment_status==='confirmado'?kitBonus(c.kit):0),0);
  const rate={1:0.05,2:0.03,3:0.02};
- const uni=function(l){ return net.filter(c=>c.level===l).reduce((a,c)=>a+c.sales,0)*rate[l]; };
+ const uni=function(l){ return net.filter(c=>c.level===l).reduce((a,c)=>a+c.order_sales,0)*rate[l]; }; // unilevel só sobre compras avulsas, nunca sobre o kit
  const u1=uni(1),u2=uni(2),u3=uni(3);
  const tot=resale+indic+u1+u2+u3;
  const approved=me.docs_status==='aprovado';
@@ -1635,7 +1682,7 @@ function renderOffice(){ if(sb){ return renderOfficeSb(); } const me=session?ls(
  const ob=document.getElementById('offBlocked'); if(ob) ob.textContent=br(approved?0:tot);
  renderWithdraw(me,approved?tot:0,approved);
  renderPendencias(me);
- document.getElementById('offPP').textContent=pp+' PV'; document.getElementById('offPG').textContent=pg+' PV';
+ document.getElementById('offPP').textContent=pp+' PV'; document.getElementById('offPG').textContent=pg+' PV'; renderCareer(pp+pg);
  document.getElementById('offResale').textContent=br(resale); document.getElementById('offIndic').textContent=br(indic);
  document.getElementById('offU1').textContent=br(u1); document.getElementById('offU2').textContent=br(u2); document.getElementById('offU3').textContent=br(u3);
  document.getElementById('offLink').textContent=referralLink(me.code);
@@ -1649,8 +1696,8 @@ function renderOffice(){ if(sb){ return renderOfficeSb(); } const me=session?ls(
  const entries=[];
  myOrders.forEach(function(o){ entries.push({created_at:o.created_at,description:'Venda pelo seu link ('+(o.order_no||'pedido')+')',level:0,pv:pvOf([o]),amount:resaleOfOrder(o,discRate)}); });
  net.forEach(function(c){
-   if(c.kit_value){ entries.push({created_at:c.created_at,description:'Kit de '+c.nome+' ('+c.kit+')',level:c.level,pv:c.kit_pv,
-     amount:(c.level===1?c.kit_value*0.10:0)+(rate[c.level]?c.kit_value*rate[c.level]:0)}); }
+   if(c.kit_value){ entries.push({created_at:c.created_at,description:'Kit de '+c.nome+' ('+c.kit+') — bônus de indicação',level:c.level,pv:c.kit_pv,
+     amount:(c.level===1?kitBonus(c.kit):0)}); }
    orders.filter(o=>o.consultant_code===c.code).forEach(function(o){
      entries.push({created_at:o.created_at,description:'Compra da rede — '+c.nome,level:c.level,pv:pvOf([o]),
        amount:rate[c.level]?o.total*rate[c.level]:0}); });
@@ -1781,9 +1828,9 @@ async function savePhoto(e){
   renderOffice();
 }
 function comboBullets(k){
-  if(k.name==='Básico') return ['Ideal para começar a revender com pouco investimento.','Com 30% de desconto, você já entra preparado para vender.','150 PV e link de indicação liberado para começar.'];
-  if(k.name==='Intermediário') return ['Comece maior e acelere seus primeiros resultados.','Com 40% de desconto, você já entra no jogo dos R$ 1.000.','300 PV — o combo mais escolhido pelos consultores.'];
-  return ['Para quem quer começar grande e lucrar ainda mais.','Com 50% de desconto, você garante o maior potencial de lucro.','600 PV e o melhor custo por produto da Vivarth.'];
+  if(k.name==='Básico') return ['Ideal para começar a revender com pouco investimento.','Com 20% de desconto, você já entra preparado para vender.','299 PV e link de indicação liberado para começar.','Quem indicou você ganha R$ 50,00 por este kit.'];
+  if(k.name==='Intermediário') return ['Comece maior e acelere seus primeiros resultados.','Com 30% de desconto, você já entra no jogo dos R$ 1.000.','800 PV — o combo mais escolhido pelos consultores.','Quem indicou você ganha R$ 200,00 por este kit.'];
+  return ['Para quem quer começar grande e lucrar ainda mais.','Com 50% de desconto, você garante o maior potencial de lucro.','1.100 PV e o melhor custo por produto da Vivarth.','Quem indicou você ganha R$ 500,00 por este kit.'];
 }
 function renderOfficeActivation(me){
   const stepsEl=document.getElementById('offActSteps');
