@@ -123,6 +123,8 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 .lp-hero h1{font-size:48px;line-height:1.05;margin:0 0 12px;text-transform:uppercase}
 .lp-hero p{color:#f0ead8;margin:0 0 18px;line-height:1.5;font-size:17px}
 .lp-hero .lp-cta{max-width:320px}
+.lp-hero .lp-hero-discount{font-size:14px;color:#ffd94d;margin:0;font-weight:700}
+.lp-hero h1 .hl-gold{color:#ffd94d}
 .lp-card{margin:0}
 .lp-steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .lp-step-card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.06);text-align:left}
@@ -280,15 +282,16 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <div class="lp-hero">
 <img src="img/banner-eclipse.jpg" alt="Perfume Vivarth com flor e eclipse">
 <div class="lp-hero-txt">
-<h1>Ganhe 50% revendendo perfumes</h1>
-<p>Revenda com 50% de margem, no seu ritmo, presencial ou pelo link.</p>
-<button type="button" class="lp-cta" onclick="scrollLead()">Quero me cadastrar</button>
+<h1>O QUE VOCÊ FARIA COM <span class="hl-gold">MIL REAIS</span> A MAIS EM SETE DIAS?</h1>
+<p>Vendendo dois perfumes por dia, mil reais no bolso</p>
+<button type="button" class="lp-cta" onclick="scrollLead()">Cadastre-se agora</button>
+<p class="lp-hero-discount">Compre produtos com até 50% de desconto.</p>
 </div>
 </div>
 
 <div class="lp-card" id="cadastroCard">
 <h2 id="lead">Comece seu cadastro</h2>
-<p class="sub" style="text-align:left">Preencha os dados para validação.</p>
+<p class="sub" style="text-align:left">Preencha seus dados para continuarmos a validação.</p>
 <form id="leadForm" onsubmit="return registerConsultant(event)" novalidate>
 <div id="leadStep1">
 <label>CPF<input required placeholder="000.000.000-00" name="cpf" id="leadCpf" inputmode="numeric" autocomplete="off"><span class="ferr" id="err-cpf"></span></label>
@@ -858,10 +861,12 @@ function acceptCookies(){ lsSet('vivarth_cookies_ok',true); document.getElementB
 let session=ls('vivarth_session',null);
 const br=v=>v==null?'Preço a atualizar':'R$ '+v.toFixed(2).replace('.',',');
 const inst=v=>v==null?'':'em até 3x de '+br(v/3)+' sem juros';
+function effPrice(p){ return (p&&p.consult&&myOfficeCode())?p.consult:(p?p.price:null); }
+function isConsultBuy(p){ return !!(p&&p.consult&&myOfficeCode()); }
 function photoHtml(p){ if(p.photos&&p.photos.length) return '<img loading="lazy" src="'+p.photos[0]+'" alt="'+p.name+'">'; return '<span class="phold">VIVARTH<small>FOTO EM BREVE</small></span>'; }
 function lineLabel(p){ return p.line||(p.cat==='Perfumes'?'Vivarth Gold':p.cat); }
 function notifyLaunch(id){ const p=PRODUCTS.find(function(x){ return x.id===id; }); if(!p) return; const list=ls('vivarth_notify',[]); if(!list.includes(id)){ list.push(id); lsSet('vivarth_notify',list); } alert('Pronto! Você será avisado quando “'+p.name+'” lançar.'); render(); }
-function card(p){var notified=p.comingSoon&&ls('vivarth_notify',[]).includes(p.id);var buy=p.comingSoon?'<button class="buy" onclick="notifyLaunch(\''+p.id+'\')">'+(notified?'Aviso ativado ✓':'Avise-me quando lançar')+'</button>':(p.price?'<button class="buy" onclick="add(\''+p.id+'\',1)">COMPRAR</button>':'<span class="soon">Em breve</span>');return '<div class="card"><div class="ph" onclick="openModal(\''+p.id+'\')"><button class="fav'+(favs.includes(p.id)?' on':'')+'" aria-label="Favoritar" onclick="toggleFav(\''+p.id+'\',event)">'+(favs.includes(p.id)?'♥':'♡')+'</button><span class="badge">'+(p.price?'-50%':'Em breve')+'</span>'+photoHtml(p)+'</div><div class="bd"><span class="line-label">'+lineLabel(p)+'</span><h3 onclick="openModal(\''+p.id+'\')">'+p.name+'</h3><span class="old">'+(p.price?'de '+br(p.price*2):'')+'</span><span class="price">'+br(p.price)+'</span><span style="font-size:12px;color:#666">'+inst(p.price)+'</span>'+buy+'</div></div>'}
+function card(p){var notified=p.comingSoon&&ls('vivarth_notify',[]).includes(p.id);var buy=p.comingSoon?'<button class="buy" onclick="notifyLaunch(\''+p.id+'\')">'+(notified?'Aviso ativado ✓':'Avise-me quando lançar')+'</button>':(p.price?'<button class="buy" onclick="add(\''+p.id+'\',1)">COMPRAR</button>':'<span class="soon">Em breve</span>');var ep=effPrice(p);var cb=isConsultBuy(p);return '<div class="card"><div class="ph" onclick="openModal(\''+p.id+'\')"><button class="fav'+(favs.includes(p.id)?' on':'')+'" aria-label="Favoritar" onclick="toggleFav(\''+p.id+'\',event)">'+(favs.includes(p.id)?'♥':'♡')+'</button>'+(p.price?(cb?'<span class="badge">-50% consultor</span>':''):'<span class="badge">Em breve</span>')+photoHtml(p)+'</div><div class="bd"><span class="line-label">'+lineLabel(p)+'</span><h3 onclick="openModal(\''+p.id+'\')">'+p.name+'</h3><span class="old">'+(cb?'de '+br(p.price):'')+'</span><span class="price">'+br(ep)+'</span><span style="font-size:12px;color:#666">'+(cb?'preço de consultor • ':'')+inst(ep)+'</span>'+buy+'</div></div>'}
 function render(){
  const q=(document.getElementById('q').value||'').toLowerCase();
  const cat=new URLSearchParams(location.hash.split('?')[1]||'').get('cat')||'Todos';
@@ -886,17 +891,18 @@ let modalId=null, modalPhoto=0;
 function openModal(id){ const p=PRODUCTS.find(x=>x.id===id); if(!p) return; modalId=id; modalPhoto=0;
  if(!seen.includes(id)){seen.unshift(id);seen=seen.slice(0,4);lsSet('vivarth_seen',seen);}
  document.getElementById('mName').textContent=p.name; document.getElementById('mDesc').textContent=''; document.getElementById('ptab0').textContent=p.desc; document.getElementById('mCepOut').textContent=''; document.getElementById('mCrumb').textContent='Início › '+p.cat; document.getElementById('mCode').textContent='Código do produto: '+p.id.toUpperCase(); const sim=PRODUCTS.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,3); document.getElementById('mSimilar').innerHTML=sim.length?'<h3>Você também pode gostar</h3>'+sim.map(x=>'<p><a href="#/?cat='+encodeURIComponent(x.cat)+'" onclick="openModal(\''+x.id+'\');return false"><b>'+x.name+'</b></a> — '+br(x.price)+'</p>').join(''):'';
- document.getElementById('mOld').textContent=p.price?('de '+br(p.price*2)):'';
- document.getElementById('mPrice').textContent=br(p.price);
+ var ep=effPrice(p); var cb=isConsultBuy(p);
+ document.getElementById('mOld').textContent=cb?('de '+br(p.price)):'';
+ document.getElementById('mPrice').textContent=br(ep);
  document.getElementById('mPv').textContent='';
- document.getElementById('mInst').textContent=inst(p.price);
+ document.getElementById('mInst').textContent=(cb?'Preço de consultor • ':'')+inst(ep);
  if(p.comingSoon){ document.getElementById('mBuy').disabled=false; document.getElementById('mBuy').textContent='Avise-me quando lançar'; document.getElementById('mBuy').onclick=function(){ notifyLaunch(id); }; document.getElementById('mAdd').disabled=true; }
  else { document.getElementById('mBuy').disabled=!p.price; document.getElementById('mBuy').textContent='COMPRAR AGORA';
  document.getElementById('mBuy').onclick=function(){ add(id, +document.getElementById('mQty').value||1); closeModal(); }; document.getElementById('mAdd').disabled=!p.price; }
- document.getElementById('mAdd').onclick=function(){ const q=Math.max(1,Math.min(20,parseInt(document.getElementById('mQty').value,10)||1)); const it=cart.find(x=>x.id===id&&!x.consult); if(it)it.qty=Math.min(20,it.qty+q); else cart.push({id:id,qty:q}); lsSet('vivarth_cart',cart); render(); closeModal(); alert('Produto adicionado à sacola.'); };
- var _tot=p.price||0; document.getElementById('mShipBar').style.width=Math.min(100,_tot/149.99*100)+'%';
- document.getElementById('mShip').innerHTML=p.price?(_tot>=149.99?'<p class="note">Frete grátis neste produto.</p>':'<p style="font-size:13px">Faltam '+br(149.99-_tot)+' para o frete grátis.</p>'):'';
- document.getElementById('stickyPrice').textContent=br(p.price); document.getElementById('stickyBtn').disabled=!p.price;
+ document.getElementById('mAdd').onclick=function(){ const q=Math.max(1,Math.min(20,parseInt(document.getElementById('mQty').value,10)||1)); const cb2=isConsultBuy(p); const it=cart.find(x=>x.id===id&&!!x.consult===cb2); if(it)it.qty=Math.min(20,it.qty+q); else cart.push({id:id,qty:q,consult:cb2}); lsSet('vivarth_cart',cart); render(); closeModal(); alert('Produto adicionado à sacola.'); };
+ var _tot=ep||0; document.getElementById('mShipBar').style.width=Math.min(100,_tot/149.99*100)+'%';
+ document.getElementById('mShip').innerHTML=ep?(_tot>=149.99?'<p class="note">Frete grátis neste produto.</p>':'<p style="font-size:13px">Faltam '+br(149.99-_tot)+' para o frete grátis.</p>'):'';
+ document.getElementById('stickyPrice').textContent=br(ep); document.getElementById('stickyBtn').disabled=!p.price;
  document.getElementById('stickyBuy').style.display=p.comingSoon?'none':''; document.body.classList.add('modalOpen');
  showModalPhoto(); document.getElementById('modal').classList.add('on'); render();
 }
@@ -913,7 +919,7 @@ function cepEstimate(){ var cep=onlyDigits(document.getElementById('mCep').value
  out.textContent='Entrega para o CEP '+cep.slice(0,5)+'-'+cep.slice(5)+': '+(tot>=149.99?'frete grátis.':'frete calculado na finalização do pedido; grátis a partir de R$ 149,99.')+' Prazo confirmado após o pagamento.'; }
 function cartPrice(i){ const p=PRODUCTS.find(x=>x.id===i.id); if(!p) return 0; return (i.consult&&p.consult)?p.consult:(p.price||0); }
 function addConsult(id){ const p=PRODUCTS.find(x=>x.id===id); if(!p||!p.consult||!myOfficeCode()) return; const it=cart.find(x=>x.id===id&&x.consult); if(it)it.qty=Math.min(20,it.qty+1); else cart.push({id:id,qty:1,consult:true}); lsSet('vivarth_cart',cart); render(); toggleCart(true); }
-function add(id,qty){const p=PRODUCTS.find(x=>x.id===id);if(!p||!p.price)return;qty=Math.max(1,Math.min(20,parseInt(qty,10)||1));const it=cart.find(x=>x.id===id&&!x.consult);if(it)it.qty+=qty;else cart.push({id,qty:qty});lsSet('vivarth_cart',cart);if(!seen.includes(id)){seen.unshift(id);seen=seen.slice(0,4);lsSet('vivarth_seen',seen);}document.getElementById('lastSeen').textContent='Você viu estes produtos nesta visita.';render();toggleCart(true);}
+function add(id,qty){const p=PRODUCTS.find(x=>x.id===id);if(!p||!p.price)return;qty=Math.max(1,Math.min(20,parseInt(qty,10)||1));const cb=isConsultBuy(p);const it=cart.find(x=>x.id===id&&!!x.consult===cb);if(it)it.qty+=qty;else cart.push({id,qty:qty,consult:cb});lsSet('vivarth_cart',cart);if(!seen.includes(id)){seen.unshift(id);seen=seen.slice(0,4);lsSet('vivarth_seen',seen);}document.getElementById('lastSeen').textContent='Você viu estes produtos nesta visita.';render();toggleCart(true);}
 function changeQty(id,delta,consult){const it=cart.find(x=>x.id===id&&!!x.consult===!!consult);if(!it)return;it.qty+=delta;if(it.qty<1)cart=cart.filter(x=>x!==it);if(it.qty>20)it.qty=20;lsSet('vivarth_cart',cart);render();toggleCart(true);}
 function applyCoupon(){var v=(document.getElementById('ckCoupon').value||'').trim().toUpperCase();if(cart.some(i=>i.consult)){couponOn=false;document.getElementById('couponOk').textContent='O cupom não vale para produtos com preço de consultor.';toggleCart(true);return;}if(v==='VIVARTH10'&&(ls('vivarth_coupon_used',false)||ls('vivarth_orders',[]).length)){couponOn=false;document.getElementById('couponOk').textContent='Este cupom é só para a primeira compra e já foi usado neste aparelho.';}else if(v==='VIVARTH10'){couponOn=true;document.getElementById('couponOk').textContent='Cupom VIVARTH10 aplicado: 10% OFF na sua primeira compra.';}else{couponOn=false;document.getElementById('couponOk').textContent='Cupom inválido. Confira o código e tente de novo.';}toggleCart(true);}
 function copyCoupon(){var c='VIVARTH10';if(navigator.clipboard)navigator.clipboard.writeText(c);alert('Cupom copiado: '+c);}

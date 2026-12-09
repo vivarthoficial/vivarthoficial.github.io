@@ -24,8 +24,8 @@ Vivarth, com as fotos reais dos produtos.
   inicial mostra só as prateleiras.
 - Loja completa: abas por categoria (Perfumes, Body Splash, Cuidados com a
   Pele, Saúde, Cuidados com o Cabelo, Perfumes Premium, Kits e Presentes,
-  Linhas e Outlet), busca, cards com selo -50%, preço antigo
-  riscado, preço atual, parcelamento em até 3x e botão COMPRAR, detalhe do
+  Linhas e Outlet), busca, cards com preço atual, parcelamento em até 3x e botão COMPRAR (o selo
+  "-50% consultor" e o preço público riscado só aparecem para consultor logado), detalhe do
   produto com fotos e miniaturas, breadcrumb, código, progresso de frete
   grátis, campo de CEP com estimativa honesta (frete/prazo confirmados na
   finalização), abas Descrição / Entrega e troca / Pagamento, similares e
@@ -33,8 +33,10 @@ Vivarth, com as fotos reais dos produtos.
   superior mostra o nome do consultor vinculado. Sacola em gaveta com
   barra de frete grátis e finalização com Pix ou cartão. Textos da loja,
   do cadastro e do Escritório foram enxugados no padrão da referência.
-  Preço de consultor e PV só aparecem dentro do Escritório Virtual, para
-  consultores logados. Cupom VIVARTH10 dá 10% OFF na primeira compra e é
+  Regra de preço: quem não é consultor paga o preço cheio do site; consultor
+  cadastrado e logado compra com 50% de desconto — na loja comum e no Escritório
+  Virtual (o preço de consultor aparece com o público riscado e o selo "-50%
+  consultor"). PV só aparece dentro do Escritório Virtual, para consultores logados. Cupom VIVARTH10 dá 10% OFF na primeira compra e é
   aplicado na sacola antes de finalizar o pedido. Produtos sem preço ou sem foto aparecem como
   "Em breve", sem botão COMPRAR, até o dono preencher preço e foto.
   Exceção: "A Arte de Viver — فن العيش" (perfume de nicho, frasco inspirado no
@@ -53,12 +55,21 @@ Vivarth, com as fotos reais dos produtos.
 - Preços reais: Body Splash R$ 59,99 / R$ 29,99 consultor, 30 PV;
   Vivarth Gold Nº 00–99 R$ 119,99 / R$ 59,99 consultor, 60 PV. Thermo Pro+,
   Creatine Gummies e Bumby estão com preço a atualizar.
-- Seja um Consultor: página enxuta, nada travando a venda. Primeiro a
-  escolha de um dos 3 kits de exemplo (Básico 150 PV = 2× Gold + 1× Body
-  Splash, R$ 149,97; Intermediário 300 PV, R$ 299,94, "mais escolhido";
-  Premium 600 PV, R$ 599,88 — constante `KITS` no `index.html`, fácil de
-  trocar), depois formulário curto (CPF, nome, nascimento, celular,
-  e-mail, senha, ID de quem indicou opcional e aceite de privacidade).
+- Seja um Consultor: página enxuta, nada travando a venda. Hero igual ao da
+  referência: "O QUE VOCÊ FARIA COM MIL REAIS A MAIS EM SETE DIAS?" (MIL
+  REAIS em destaque dourado) + "Vendendo dois perfumes por dia, mil reais
+  no bolso", botão amarelo "Cadastre-se agora" e
+  linha "Compre produtos com até 50% de desconto", sem nota de ressalva.
+  Formulário "Comece seu cadastro / Preencha seus dados para continuarmos
+  a validação." Primeiro o
+  formulário curto (etapa 1: CPF, nome, nascimento, celular, e-mail, ID de
+  quem indicou opcional e aceite de privacidade), depois a escolha de um dos
+  3 kits de exemplo (etapa 2: Básico 150 PV = 2× Gold + 1× Body Splash,
+  R$ 149,97; Intermediário 300 PV, R$ 299,94, "mais escolhido"; Premium
+  600 PV, R$ 599,88 — constante `KITS` no `index.html`, fácil de trocar) e
+  a criação da senha. Os kits de exemplo valem a regra geral de 50% (preço
+  do kit = soma dos preços de consultor); os kits definitivos terão
+  percentuais próprios por kit, a montar depois pelo Maicon.
   Ao digitar o ID ou abrir pelo link, aparece "Você foi indicado por
   <nome completo>"; sem ID, cadastra sem patrocinador. **Sem foto de
   documento/rosto e sem endereço no cadastro.** Pagou o kit (Pix ou
