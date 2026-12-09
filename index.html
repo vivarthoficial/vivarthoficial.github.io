@@ -396,6 +396,17 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <p style="font-size:13px;color:#666;text-align:center">O cadastro não tem taxa: na etapa 2 você escolhe um dos kits (a partir de R$ 299,99) e paga para ativar.</p>
 <div class="sim-grid" id="simGrid" data-media-slot="simulador-produtos"></div>
 <p style="font-size:12px;color:#666;text-align:center">Estimativa com a margem do kit escolhido (Básico 20%, Intermediário 30%, Premium 50%), sem garantia de ganho.</p>
+<h3 style="text-align:center;margin:22px 0 4px">E indicando pessoas, o potencial cresce</h3>
+<p class="sub" style="text-align:center">Escolha quantas pessoas você quer indicar e com qual kit — o bônus de indicação é valor fixo por kit.</p>
+<div style="max-width:560px;margin:0 auto;display:grid;gap:10px">
+<label>Quantas pessoas você vai indicar?
+<span style="display:flex;gap:8px;align-items:center"><button type="button" class="qtybtn" aria-label="Diminuir indicados" onclick="simDirectsChange(-1)">−</button><b id="simDirectsN">10</b><button type="button" class="qtybtn" aria-label="Aumentar indicados" onclick="simDirectsChange(1)">+</button><span style="font-size:13px;color:#666">pessoas</span></span></label>
+<label>Com qual kit elas entram?
+<select id="simDirectKit" onchange="simPotential()"><option>Básico</option><option>Intermediário</option><option selected>Premium</option></select></label>
+</div>
+<div class="sim-result"><small>Bônus de indicação (exemplo)</small><b id="simBonusTotal">R$ 5.000,00</b><span id="simBonusOut">10 pessoas com o kit Premium — 10 × R$ 500,00 de bônus de indicação.</span></div>
+<div style="max-width:560px;margin:12px auto 0;font-size:13px;color:#444" id="simPotentialLines"></div>
+<p style="font-size:12px;color:#666;text-align:center">Exemplo a partir do plano da Vivarth. Os valores variam conforme suas vendas e sua rede — não é garantia de renda.</p>
 </section>
 
 <section>
@@ -464,7 +475,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <p class="note" id="loginIdHint" style="display:none">Entrando com o ID: use o código Vivarth (VIV + números) e a senha criada no cadastro.</p>
 </div>
 <div id="officeDash" style="display:none">
-<div class="off-topbar"><span><b id="offNameTop"></b> &nbsp;·&nbsp; ID <span class="idchip" id="offCodeTop"></span></span><span id="offKitTop" style="font-weight:800;color:#ffd94d"></span><button class="hbtn" onclick="officeLogout()">Sair</button></div>
+<div class="off-topbar"><span><b id="offNameTop"></b> &nbsp;·&nbsp; ID <span class="idchip" id="offCodeTop"></span></span><span id="offLevelBadge" style="background:#c9a227;color:#fff;border-radius:20px;padding:2px 10px;font-weight:800;font-size:13px"></span><span id="offKitTop" style="font-weight:800;color:#ffd94d"></span><button class="hbtn" onclick="officeLogout()">Sair</button></div>
 <div class="off-welcome">
 <h2>Seja bem-vindo(a) ao Grupo Vivarth</h2>
 <div class="avatar" id="offAvatar">👤</div>
@@ -483,6 +494,8 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <button type="button" data-tab="docs" onclick="officeTab('docs')">Documentos</button>
 </div>
 <section class="off-panel on" id="tab-overview">
+<div id="offNotices"></div>
+<div id="offNextPrize"></div>
 <h2 id="offActTitle">Ative o seu cadastro</h2>
 <div id="offActSteps"></div>
 <div id="offActivation"></div>
@@ -491,6 +504,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <div class="kpi">
 <div><span>Total ganho</span><b id="offTotal">R$ 0,00</b><span style="font-size:12px;color:#666">comissões registradas</span></div>
 <div><span>Disponível para saque</span><b id="offAvailable">R$ 0,00</b><span style="font-size:12px;color:#666">liberado para saque</span></div>
+<div><span>Ganhos deste mês</span><b id="offMonthTotal">R$ 0,00</b><span style="font-size:12px;color:#666">registrados no extrato</span></div>
 <div><span>Pontos pessoais (PP)</span><b id="offPP">0 PV</b></div>
 <div><span>Pontos de grupo (PG)</span><b id="offPG">0 PV</b></div>
 <div><span>Pedidos indicados</span><b id="offRefOrders">0</b></div>
@@ -502,6 +516,10 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <p style="margin:0;font-size:18px">Seu nível: <b id="offCareerLevel">Iniciante</b></p>
 <p style="margin:4px 0 0;color:#555">Você tem <b id="offCareerPoints">0 pontos</b> (<span id="offCareerPPPG">0 PP • 0 PG</span> — 1 ponto = R$ 1,00 em vendas). <span id="offCareerNext">Faltam 300 pontos pessoais para Vendedor.</span></p>
 <div style="background:#eee;border-radius:6px;height:10px;margin:8px 0"><div id="offCareerBar" style="background:#c9a227;height:10px;border-radius:6px;width:0%"></div></div>
+<h3 style="margin:12px 0 4px">Termômetro de metas</h3>
+<p style="margin:0;font-size:13px" id="offThermoLabel">Carregando sua meta...</p>
+<div style="background:#eee;border-radius:8px;height:16px;margin:8px 0"><div id="offThermoBar" style="background:#c9a227;height:16px;border-radius:8px;width:0%"></div></div>
+<p style="margin:0;font-size:13px" id="offThermoMissing"></p>
 <p style="margin:8px 0 0;font-size:13px" id="offActivationMonth">Ativação deste mês: <b>0/200 pontos</b></p>
 <div style="background:#eee;border-radius:6px;height:10px;margin:6px 0"><div id="offActivationBar" style="background:#137333;height:10px;border-radius:6px;width:0%"></div></div>
 <p style="margin:0;font-size:12px;color:#666" id="offActivationNote">Para receber os bônus deste mês, ative com 200 pontos pessoais (R$ 200,00 em compras).</p>
@@ -526,6 +544,9 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <tr><td>Diamante Vivarth</td><td>Cruzeiro e relógios (Rolex)</td></tr>
 <tr><td>Lenda</td><td>Carros (inclusive importado) e viagem de luxo</td></tr></table></details>
 </div>
+<h2>Seu potencial de ganhos</h2>
+<div id="offPotential" style="border:1px solid #e5d9a8;background:#fffbe8;border-radius:10px;padding:12px;margin-bottom:12px"></div>
+<p style="font-size:12px;color:#666">Exemplo a partir do plano da Vivarth, com os seus números reais onde há dados. Os valores variam conforme suas vendas e sua rede — não é garantia de renda.</p>
 <h2>Pendências</h2>
 <div id="offPendencias"></div>
 <h2>Seus pedidos</h2>
@@ -543,8 +564,10 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <section class="off-panel" id="tab-earnings">
 <h2>Ganhos</h2>
 <div id="offWithdrawBox"></div>
-<table><tr><th>Origem</th><th>Valor</th></tr><tr><td id="offResaleLabel">Lucro de revenda</td><td id="offResale">R$ 0,00</td></tr><tr><td>Bônus de indicação (valor fixo por kit: R$ 50 / R$ 200 / R$ 500 por indicado direto)</td><td id="offIndic">R$ 0,00</td></tr><tr><td>Unilevel — nível 1 (5%)</td><td id="offU1">R$ 0,00</td></tr><tr><td>Unilevel — nível 2 (3%)</td><td id="offU2">R$ 0,00</td></tr><tr><td>Unilevel — nível 3 (2%)</td><td id="offU3">R$ 0,00</td></tr><tr><td>Bônus de liderança (1% das vendas da rede, a partir de Líder)</td><td id="offLead">R$ 0,00</td></tr></table>
+<table><tr><th>Origem</th><th>Valor</th></tr><tr><td id="offResaleLabel">Lucro de revenda</td><td id="offResale">R$ 0,00</td></tr><tr><td>Bônus de indicação (valor fixo por kit: R$ 50 / R$ 200 / R$ 500 por indicado direto)</td><td id="offIndic">R$ 0,00</td></tr><tr><td>Unilevel — nível 1 (5%)</td><td id="offU1">R$ 0,00</td></tr><tr><td>Unilevel — nível 2 (3%)</td><td id="offU2">R$ 0,00</td></tr><tr><td>Unilevel — nível 3 (2%)</td><td id="offU3">R$ 0,00</td></tr><tr><td>Bônus de liderança (1% das vendas da rede, a partir de Líder)</td><td id="offLead">R$ 0,00</td></tr><tr><td>Cashback por link (saldo em produtos — não vai para saque)</td><td id="offCashback">R$ 0,00</td></tr></table>
 <p style="font-size:13px;color:#666">Forma e prazo de pagamento a confirmar.</p>
+<h2>Cashback por link</h2>
+<div id="offCashbackBox"><p>Você ainda não tem cashback por link.</p></div>
 <h2>Vendas</h2>
 <table><tr><th></th><th>Valor</th><th>PV</th></tr><tr><td>Suas vendas</td><td id="offMySales">R$ 0,00</td><td id="offMySalesPV">0 PV</td></tr><tr><td>Vendas do grupo (sua rede)</td><td id="offGroupSales">R$ 0,00</td><td id="offGroupPV">0 PV</td></tr><tr><td><b>Total (você + grupo)</b></td><td id="offAllSales"><b>R$ 0,00</b></td><td id="offAllPV">0 PV</td></tr></table>
 <h2>Extrato de pontos e comissões</h2>
@@ -560,6 +583,16 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <p class="sub">Compartilhe seu link e cadastre novos consultores na sua rede. O ID de quem indicou já vem preenchido no cadastro.</p>
 <p><button class="btn gold" onclick="copyLink()">Copiar meu link</button> <button class="btn" onclick="shareWhats()">Divulgar no WhatsApp</button> <button class="btn" onclick="officeRegisterPerson()">Cadastrar uma pessoa</button></p>
 <p class="note">Seu link de indicação: <span id="offLink"></span></p>
+<h2>Cadastro rápido de indicado</h2>
+<p class="sub">Cadastre alguém na hora: a pessoa já fica vinculada a você como patrocinador e recebe o seu link para terminar o cadastro no celular ou no computador (escolha do kit, senha e pagamento). Nada trava a venda — documentos continuam como pendência depois.</p>
+<form onsubmit="return submitQuickRegister(event)">
+<input required placeholder="Nome completo" id="qrNome" autocomplete="off">
+<input required placeholder="CPF" id="qrCpf" inputmode="numeric" autocomplete="off">
+<input required type="email" placeholder="E-mail" id="qrEmail" autocomplete="off">
+<input required placeholder="Telefone / WhatsApp" id="qrFone" autocomplete="off">
+<button class="btn gold">Cadastrar e gerar link</button><p id="qrOk"></p></form>
+<p class="note" id="qrSbNote" style="display:none">Com o Supabase ligado, o pré-cadastro fica salvo só neste aparelho por enquanto — ainda não há tabela ou função no banco para pré-cadastro.</p>
+<div id="qrList"></div>
 </section>
 <section class="off-panel" id="tab-share">
 <h2>Seu link de indicação</h2>
@@ -625,6 +658,14 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <div id="ownerDash" style="display:none">
 <p><button class="hbtn" onclick="ownerLogout()">Sair da Área do Dono</button> <button class="hbtn" onclick="renderOwner()">Atualizar lista</button></p>
 <p class="note">Quem enviou documentos aparece primeiro.</p>
+<h2>Mensagens para os consultores</h2>
+<p class="sub">Escreva um aviso e escolha quem vai ver no Escritório Virtual.</p>
+<form onsubmit="return sendOwnerMessage(event)">
+<textarea id="omText" rows="3" placeholder="Escreva a mensagem para os consultores..." required></textarea>
+<label>Público<select id="omAudience"><option>Todos</option><option>Vendedor</option><option>Líder</option><option>Estrela</option><option>Safira</option><option>Diamante Vivarth</option><option>Lenda</option></select></label>
+<button class="btn gold">Enviar mensagem</button><p id="omOk"></p></form>
+<p class="note">A mensagem fica salva neste aparelho e aparece no Escritório dos consultores daquele nível. O envio em massa pelo banco ainda não existe — falta uma tabela no Supabase (ver supabase.sql, seção pendente no fim do arquivo).</p>
+<div id="omList"></div>
 <div id="ownerList"><p>Nenhum cadastro ainda.</p></div>
 </div>
 </main></div>
@@ -1046,19 +1087,40 @@ function careerMissing(pp,pg,lines,next){
   if(lines<next.lines) miss.push((next.lines-lines)+' linha(s) ativa(s)');
   return miss;
 }
+var lastCareerIdx=0;
 function renderCareer(pp,pg,lines,ppMonth){
   if(typeof pp!=='number'){ pp=0; } if(typeof pg!=='number'){ pg=0; } if(typeof lines!=='number'){ lines=0; }
   if(typeof ppMonth!=='number'){ ppMonth=pp; }
   var total=pp+pg;
   var lvl=careerLevel(pp,pg,lines), idx=CAREER.indexOf(lvl), next=CAREER[idx+1];
+  lastCareerIdx=idx;
   var set=function(id,t){ var el=document.getElementById(id); if(el) el.textContent=t; };
   var setH=function(id,t){ var el=document.getElementById(id); if(el) el.innerHTML=t; };
   set('offCareerLevel',lvl.name);
+  // Selo do nível atual, bem visível no topo do Escritório (todas as abas).
+  set('offLevelBadge','★ '+lvl.name);
+  // Próximo prêmio em destaque no topo da Visão geral.
+  var np=document.getElementById('offNextPrize');
+  if(np) np.innerHTML=next
+    ?'<div style="border:2px solid #c9a227;background:linear-gradient(90deg,#fff8d6,#ffe9a8);border-radius:10px;padding:12px;margin-bottom:12px"><b>🎯 Próxima conquista: '+next.name+' — '+next.prize+'</b><br><span style="font-size:13px">Faltam '+careerMissing(pp,pg,lines,next).join(', ')+'.</span></div>'
+    :'<div style="border:2px solid #c9a227;background:linear-gradient(90deg,#fff8d6,#ffe9a8);border-radius:10px;padding:12px;margin-bottom:12px"><b>🏆 Você chegou ao topo: Lenda!</b><br><span style="font-size:13px">Prêmio: '+lvl.prize+'.</span></div>';
   set('offCareerPoints',total.toLocaleString('pt-BR')+' pontos');
   set('offCareerPPPG',pp.toLocaleString('pt-BR')+' PP • '+pg.toLocaleString('pt-BR')+' PG');
   set('offCareerNext',next?('Faltam '+careerMissing(pp,pg,lines,next).join(', ')+' para '+next.name+'.'):'Você chegou ao nível máximo: Lenda!');
   var bar=document.getElementById('offCareerBar');
   if(bar) bar.style.width=(next?Math.min(100,Math.round(total/((next.pp+next.pg)||1)*100)):100)+'%';
+  // Termômetro de metas: progresso visível para o próximo nível, com PP,
+  // PG, linhas ativas e o que falta (mesma base da barra acima).
+  var target=next?((next.pp+next.pg)||1):null;
+  var pct=next?Math.min(100,Math.round(total/target*100)):100;
+  var tb=document.getElementById('offThermoBar');
+  if(tb) tb.style.width=pct+'%';
+  setH('offThermoLabel',next
+    ?('Você tem <b>'+total.toLocaleString('pt-BR')+' pontos</b> de <b>'+target.toLocaleString('pt-BR')+'</b> para <b>'+next.name+'</b> — '+pct+'% do caminho.')
+    :('Você tem <b>'+total.toLocaleString('pt-BR')+' pontos</b> — você chegou ao nível máximo, <b>Lenda</b>!'));
+  setH('offThermoMissing',next
+    ?('Faltam <b>'+careerMissing(pp,pg,lines,next).join(', ')+'</b> para '+next.name+'. Prêmio: '+next.prize+'.<br>PP: <b>'+pp.toLocaleString('pt-BR')+'</b> • PG: <b>'+pg.toLocaleString('pt-BR')+'</b> • linhas ativas: <b>'+lines+'</b>.')
+    :('PP: <b>'+pp.toLocaleString('pt-BR')+'</b> • PG: <b>'+pg.toLocaleString('pt-BR')+'</b> • linhas ativas: <b>'+lines+'</b>. Prêmio: '+lvl.prize+'.'));
   var note=document.getElementById('offCareerNote');
   if(note) note.textContent=(idx>=2?'Você já pode criar sua própria rede. ':'A partir de Líder você pode criar sua própria rede. ')+'Demais benefícios por nível em breve — a definir.';
   // Ativação mensal: 200 PP no mês para receber os bônus do mês.
@@ -1069,6 +1131,136 @@ function renderCareer(pp,pg,lines,ppMonth){
   setH('offCareerLines','Suas linhas ativas: <b>'+lines+'</b>'+(next&&next.lines?(' — faltam '+(next.lines-lines)+' para '+next.name+'.'):''));
   if(next){ var m=careerMissing(pp,pg,lines,next); setH('offCareerGoal','Sua próxima meta: <b>'+next.name+'</b> — '+(m.length?('faltam '+m.join(', ')+'. '):'requisitos cumpridos! ')+'Prêmio: '+next.prize+'.'); }
   else setH('offCareerGoal','Sua próxima meta: <b>você chegou ao nível máximo, Lenda!</b> Prêmio: '+lvl.prize+'.');
+}
+// ===== Mensagens do dono por nível (2026-12-09) =====
+// Demo/localStorage: funciona de verdade neste aparelho — a mensagem é
+// salva aqui e aparece no Escritório dos consultores daquele nível.
+// No Supabase ainda NÃO há tabela para isso (ver supabase.sql, seção
+// pendente): o envio em massa pelo banco fica para depois. Não há envio
+// por e-mail nem por WhatsApp.
+const OWNER_AUDIENCES=['Todos','Vendedor','Líder','Estrela','Safira','Diamante Vivarth','Lenda'];
+function ownerMessages(){ return ls('vivarth_owner_messages',[]); }
+function visibleOwnerMessages(levelName){
+  return ownerMessages().filter(function(m){ return m.audience==='Todos'||m.audience===levelName; });
+}
+function renderOwnerNotices(pp,pg,lines){
+  var box=document.getElementById('offNotices'); if(!box) return;
+  var lvl=careerLevel(pp||0,pg||0,lines||0);
+  var list=visibleOwnerMessages(lvl.name);
+  if(!list.length){ box.innerHTML=''; return; }
+  box.innerHTML='<div style="border:2px solid #c9a227;background:#fffbe8;border-radius:10px;padding:12px;margin-bottom:12px"><h3 style="margin:0 0 4px">📢 Avisos da Vivarth</h3>'
+    +list.map(function(m){ return '<p style="margin:8px 0">'+esc(m.text)+'<br><small style="color:#666">Para: '+esc(m.audience)+' • '+String(m.created_at||'').slice(0,10)+'</small></p>'; }).join('')
+    +'</div>';
+}
+function sendOwnerMessage(e){
+  e.preventDefault();
+  var out=document.getElementById('omOk');
+  var text=(document.getElementById('omText').value||'').trim();
+  var aud=document.getElementById('omAudience').value||'Todos';
+  if(!text){ if(out) out.textContent='Escreva a mensagem antes de enviar.'; return false; }
+  if(OWNER_AUDIENCES.indexOf(aud)<0) aud='Todos';
+  var list=ownerMessages();
+  list.push({id:'om-'+Date.now().toString(36),text:text,audience:aud,created_at:new Date().toISOString()});
+  lsSet('vivarth_owner_messages',list);
+  document.getElementById('omText').value='';
+  if(out) out.textContent='Mensagem enviada para "'+aud+'". Ela aparece no Escritório dos consultores daquele nível neste aparelho.';
+  renderOwnerMessages();
+  return false;
+}
+function deleteOwnerMessage(id){
+  lsSet('vivarth_owner_messages',ownerMessages().filter(function(m){ return m.id!==id; }));
+  renderOwnerMessages();
+}
+function renderOwnerMessages(){
+  var el=document.getElementById('omList'); if(!el) return;
+  var list=ownerMessages();
+  if(!list.length){ el.innerHTML='<p class="note">Nenhuma mensagem enviada ainda.</p>'; return; }
+  el.innerHTML=list.slice().reverse().map(function(m){
+    return '<div class="pend-item"><span><b>Para '+esc(m.audience)+':</b> '+esc(m.text)+'<br><small style="color:#666">'+String(m.created_at||'').slice(0,10)+'</small></span><button type="button" class="hbtn" onclick="deleteOwnerMessage(\''+esc(m.id)+'\')">Excluir</button></div>';
+  }).join('');
+}
+// ===== Cashback por link (2026-12-09) =====
+// Novo ganho: quem compra pelo link do consultor gera cashback para ele,
+// em saldo para trocar por produtos (NÃO entra no saldo de saque).
+// Regra por kit do consultor que divulgou, sobre compras AVULSAS feitas
+// pelo link dele (nunca sobre o kit): Básico 1%, Intermediário 20%,
+// Premium 30%. O kit nunca é pedido na loja, então pedidos não incluem kit.
+const CASHBACK_RATE={'Básico':0.01,'Intermediário':0.20,'Premium':0.30};
+function cashbackRate(kit){ return CASHBACK_RATE[kit]||0; }
+function linkSalesAvulsas(orders){
+  // Soma dos itens comprados a preço público pelo link (itens com
+  // consult:true são compras do próprio consultor logado, não do link).
+  return (orders||[]).reduce(function(a,o){
+    return a+(o.items||[]).reduce(function(x,i){ return x+(!i.consult?(i.qty*(i.price||0)):0); },0);
+  },0);
+}
+function cashbackOf(kit,linkSales){ return Math.round(linkSales*cashbackRate(kit)*100)/100; }
+let lastCashbackVal=0, lastCashbackRate=0;
+function renderCashback(kit,linkSales,sbPending){
+  var rate=cashbackRate(kit), val=cashbackOf(kit,linkSales);
+  lastCashbackVal=val; lastCashbackRate=rate;
+  var el=document.getElementById('offCashback'); if(el) el.textContent=br(val);
+  var box=document.getElementById('offCashbackBox'); if(!box) return;
+  box.innerHTML='<p>Seu saldo de cashback: <b>'+br(val)+'</b> — para trocar por produtos na loja. Não vale para saque em dinheiro.</p>'
+    +'<p style="font-size:13px;color:#666">Regra: '+Math.round(rate*100)+'% das compras avulsas feitas pelo seu link (kit '+esc(kit||'—')+'). Vendas pelo link até agora: '+br(linkSales)+'. O kit nunca gera cashback.</p>'
+    +(sbPending?'<p class="note">Cashback calculado aqui no painel: o resumo do banco (office_summary) ainda não separa as vendas pelo link das compras próprias — a inclusão no banco está pendente.</p>':'');
+}
+// ===== Seu potencial de ganhos (2026-12-09) =====
+// Painel na Visão geral com os números reais do consultor onde há dados
+// (ganhos do mês, unilevel, revenda, cashback) + o exemplo do plano:
+// 10 diretos com kit Premium = R$ 5.000,00 de bônus de indicação.
+// Tudo como exemplo/estimativa — sem garantia de renda.
+function renderPotential(me,entries,directCount){
+  var box=document.getElementById('offPotential'); if(!box||!me) return;
+  var ym=new Date().toISOString().slice(0,7);
+  var month=(entries||[]).filter(function(e){ return String(e.created_at||'').slice(0,7)===ym; });
+  var sumKind=function(k){ return month.filter(function(e){ return e.kind===k; }).reduce(function(a,e){ return a+(Number(e.amount)||0); },0); };
+  var monthTotal=month.reduce(function(a,e){ return a+(Number(e.amount)||0); },0);
+  var mt=document.getElementById('offMonthTotal'); if(mt) mt.textContent=br(monthTotal);
+  var lvl=CAREER[lastCareerIdx]||CAREER[0];
+  var isLeader=lastCareerIdx>=2;
+  box.innerHTML='<p style="margin:4px 0">💰 <b>Ganhos deste mês: '+br(monthTotal)+'</b> — revenda '+br(sumKind('revenda'))+' • indicação '+br(sumKind('kit'))+' • unilevel '+br(sumKind('unilevel'))+'.</p>'
+   +'<p style="margin:4px 0">👥 <b>Você tem '+(directCount||0)+' direto(s).</b> Cada novo direto com kit Premium rende R$ 500,00 de bônus — 10 diretos com Premium = <b>'+br(10*kitBonus('Premium'))+'</b>.</p>'
+   +'<p style="margin:4px 0">🎁 <b>Seu cashback por link: '+br(lastCashbackVal)+'</b> ('+Math.round(lastCashbackRate*100)+'% do kit '+esc(me.kit||'—')+') — saldo em produtos, não vai para saque.</p>'
+   +'<p style="margin:4px 0">⭐ <b>Liderança:</b> '+(isLeader?('você já recebe 1% das vendas da sua rede ('+lvl.name+').'):'a partir de Líder, 1% das vendas da sua rede inteira, todo mês.')+'</p>';
+}
+// ===== Cadastro rápido de indicado (2026-12-09) =====
+// Pré-cadastro curto na aba Minha rede: o consultor cadastra alguém na
+// hora já com o ID dele como patrocinador e gera o link para a pessoa
+// terminar o cadastro sozinha (kit, senha, pagamento). Demo/localStorage:
+// funciona de verdade neste aparelho. No Supabase ainda não há tabela
+// nem função para pré-cadastro — fica o aviso honesto abaixo.
+function maskCpf(cpf){ var d=onlyDigits(cpf||''); if(d.length!==11) return cpf||''; return d.slice(0,3)+'.***.***-'+d.slice(9); }
+function submitQuickRegister(e){
+  e.preventDefault();
+  var me=myConsultant(); if(!me) return false;
+  var out=document.getElementById('qrOk');
+  var nome=(document.getElementById('qrNome').value||'').trim();
+  var cpf=onlyDigits(document.getElementById('qrCpf').value||'');
+  var email=(document.getElementById('qrEmail').value||'').trim();
+  var fone=(document.getElementById('qrFone').value||'').trim();
+  if(!nome||!validCpf(cpf)||!email||!fone){ if(out) out.textContent='Confira os dados: nome completo, CPF válido, e-mail e telefone são obrigatórios.'; return false; }
+  var list=ls('vivarth_precadastros',[]);
+  if(list.some(function(p){ return onlyDigits(p.cpf)===cpf; })){ if(out) out.textContent='Esta pessoa já tem um pré-cadastro. Envie o link de indicação para ela terminar o cadastro.'; renderQuickList(me.code); return false; }
+  list.push({nome:nome,cpf:cpf,email:email,celular:fone,sponsor_code:me.code,created_at:new Date().toISOString(),status:'pre-cadastro'});
+  lsSet('vivarth_precadastros',list);
+  if(out) out.innerHTML='Pré-cadastro criado! Envie este link para '+esc(nome)+' terminar o cadastro no celular ou no computador: <span style="word-break:break-all">'+esc(referralLink(me.code))+'</span>';
+  document.getElementById('qrNome').value=''; document.getElementById('qrCpf').value='';
+  document.getElementById('qrEmail').value=''; document.getElementById('qrFone').value='';
+  renderQuickList(me.code);
+  return false;
+}
+function renderQuickList(code){
+  var el=document.getElementById('qrList'); if(!el) return;
+  var me=code||(myConsultant()&&myConsultant().code); if(!me){ el.innerHTML=''; return; }
+  var note=document.getElementById('qrSbNote'); if(note) note.style.display=sb?'block':'none';
+  var list=ls('vivarth_precadastros',[]).filter(function(p){ return p.sponsor_code===me; });
+  if(!list.length){ el.innerHTML=''; return; }
+  var done=dedupeConsultants();
+  el.innerHTML='<h3 style="margin:12px 0 4px">Pré-cadastros feitos por você</h3>'+list.slice().reverse().map(function(p){
+    var finished=done.some(function(c){ return onlyDigits(c.cpf)===onlyDigits(p.cpf)&&c.code; });
+    return '<div class="pend-item"><span><b>'+esc(p.nome)+'</b> — CPF '+esc(maskCpf(p.cpf))+' • '+esc(p.email)+' • '+esc(p.celular||'')+'<br><small style="color:#666">'+(finished?'Cadastro concluído ✓ — já está na sua rede.':'Aguardando terminar o cadastro. Link: <span style="word-break:break-all">'+esc(referralLink(me))+'</span>')+'</small></span></div>';
+  }).join('');
 }
 function monthPP(myOrders,kitPv,confirmedAt){
   var now=new Date(), ym=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
@@ -1471,6 +1663,7 @@ async function ownerLogout(){ ownerAuthed=false; sbIsAdmin=false;
  if(sb){ await sb.auth.signOut(); sbUser=null; sbProfile=null; session=null; }
  renderOwner(); }
 async function renderOwner(){ const login=document.getElementById('ownerLogin'), dash=document.getElementById('ownerDash'); if(!login||!dash) return; login.style.display=ownerAuthed?'none':'block'; dash.style.display=ownerAuthed?'block':'none'; if(!ownerAuthed) return;
+  renderOwnerMessages();
   if(!sb){ const list=document.getElementById('ownerList'); if(list) list.innerHTML='<p>A Área do Dono exige o Supabase ligado. No modo demonstração, a aprovação de documentos não está disponível neste aparelho.</p>'; return; }
   return renderOwnerSb();
 }
@@ -1685,6 +1878,13 @@ async function renderOfficeSb(){
   const ppMonthSb=orders.filter(function(o){ return String(o.created_at||'').slice(0,7)===_ymSb; }).reduce(function(a,o){ return a+(Number(o.pv_total)||0); },0)
     + ((me.payment_status==='confirmado'&&String(me.payment_confirmed_at||'').slice(0,7)===_ymSb)?kitOf(me.kit).pv:0);
   renderCareer(pp,pg,activeLinesSb,ppMonthSb);
+  renderOwnerNotices(pp,pg,activeLinesSb);
+  // Cashback: vendas avulsas pelo link = vendas do resumo menos o kit.
+  // O office_summary ainda não separa vendas pelo link das compras
+  // próprias — calculado aqui no painel, pendente no banco.
+  var linkSalesSb=Math.max(0,(Number(s.my_sales)||0)-((me.payment_status==='confirmado')?kitOf(me.kit).price:0));
+  renderCashback(me.kit,linkSalesSb,true);
+  renderQuickList(me.code);
   document.getElementById('offLead').textContent=br(leadSb);
   document.getElementById('offTotal').textContent=br(balanceTotal+leadSb);
   const _oa2=document.getElementById('offAvailable'); if(_oa2) _oa2.textContent=br(balanceAvailable+(me.docs_status==='aprovado'?leadSb:0));
@@ -1702,6 +1902,7 @@ async function renderOfficeSb(){
   document.getElementById('offAllSales').textContent=br((Number(s.my_sales)||0)+(Number(s.group_sales)||0));
   document.getElementById('offAllPV').textContent=total+' PV';
   const direct=net.filter(c=>c.level===1);
+  renderPotential(me,s.ledger||[],direct.length);
   document.getElementById('offNetworkCount').textContent=net.length;
   document.getElementById('offRefOrders').textContent=net.reduce((a,c)=>a+(Number(c.orders_count)||0),0);
   document.getElementById('offRefSales').innerHTML=direct.length?('<table><tr><th>Indicado</th><th>Código</th><th>Pedidos</th><th>Vendas</th><th>PV</th></tr>'+direct.map((c,i)=>'<tr><td>'+esc(c.nome)+'</td><td>'+esc(c.code)+'</td><td>'+c.orders_count+'</td><td>'+br(Number(c.sales))+'</td><td>'+c.pv+' PV</td></tr>').join('')+'</table>'):'<p>Você ainda não tem indicados. Divulgue seu link de indicação.</p>';
@@ -1750,6 +1951,9 @@ function renderOffice(){ if(sb){ return renderOfficeSb(); } const me=session?ls(
  renderPendencias(me);
  document.getElementById('offPP').textContent=pp+' PV'; document.getElementById('offPG').textContent=pg+' PV';
  renderCareer(pp,pg,activeLines,monthPP(myOrders,me.payment_status==='confirmado'?myKit.pv:0,me.payment_confirmed_at));
+ renderOwnerNotices(pp,pg,activeLines);
+ renderCashback(me.kit,linkSalesAvulsas(myOrders),false);
+ renderQuickList(me.code);
  document.getElementById('offLead').textContent=br(lead);
  document.getElementById('offResale').textContent=br(resale); document.getElementById('offIndic').textContent=br(indic);
  document.getElementById('offU1').textContent=br(u1); document.getElementById('offU2').textContent=br(u2); document.getElementById('offU3').textContent=br(u3);
@@ -1762,16 +1966,17 @@ function renderOffice(){ if(sb){ return renderOfficeSb(); } const me=session?ls(
  document.getElementById('offLevelCounts').innerHTML=levelCountsHtml(counts);
  // Extrato: revenda própria + kit/vendas da rede (comissão até 3º nível; pontos sem limite)
  const entries=[];
- myOrders.forEach(function(o){ entries.push({created_at:o.created_at,description:'Venda pelo seu link ('+(o.order_no||'pedido')+')',level:0,pv:pvOf([o]),amount:resaleOfOrder(o,discRate)}); });
+ myOrders.forEach(function(o){ entries.push({created_at:o.created_at,kind:'revenda',description:'Venda pelo seu link ('+(o.order_no||'pedido')+')',level:0,pv:pvOf([o]),amount:resaleOfOrder(o,discRate)}); });
  net.forEach(function(c){
-   if(c.kit_value){ entries.push({created_at:c.created_at,description:'Kit de '+c.nome+' ('+c.kit+') — bônus de indicação',level:c.level,pv:c.kit_pv,
+   if(c.kit_value){ entries.push({created_at:c.created_at,kind:'kit',description:'Kit de '+c.nome+' ('+c.kit+') — bônus de indicação',level:c.level,pv:c.kit_pv,
      amount:(c.level===1?kitBonus(c.kit):0)}); }
    orders.filter(o=>o.consultant_code===c.code).forEach(function(o){
-     entries.push({created_at:o.created_at,description:'Compra da rede — '+c.nome,level:c.level,pv:pvOf([o]),
+     entries.push({created_at:o.created_at,kind:'unilevel',description:'Compra da rede — '+c.nome,level:c.level,pv:pvOf([o]),
        amount:rate[c.level]?o.total*rate[c.level]:0}); });
  });
  entries.sort(function(a,b){ return String(b.created_at||'').localeCompare(String(a.created_at||'')); });
  document.getElementById('offLedger').innerHTML=ledgerHtml(entries);
+ renderPotential(me,entries,direct.length);
  const kitRow2=(me.payment_status==='confirmado'&&me.kit)?'<tr><td>'+String(me.payment_confirmed_at||'').slice(0,10)+' — Kit '+esc(me.kit)+' (ativação)</td><td>'+br(myKit.price)+'</td><td>'+esc(me.payment_method||'Pix')+' (simulado)</td><td>'+myKit.pv+' PV</td></tr>':'';
  document.getElementById('offOrders').innerHTML=(kitRow2||myOrders.length)?('<table><tr><th>Data</th><th>Total</th><th>Pagamento</th><th>PV</th></tr>'+kitRow2+myOrders.map(o=>'<tr><td>'+(o.created_at||'').slice(0,10)+'</td><td>'+br(o.total)+'</td><td>'+o.payment+'</td><td>'+pvOf([o])+' PV</td></tr>').join('')+'</table>'):'<p>Nenhum pedido registrado ainda. Compre na loja logado com seu código para somar pontos.</p>';
  const groupSales=net.reduce((a,c)=>a+c.sales,0), mySales=totOf(myOrders)+(me.payment_status==='confirmado'?myKit.price:0);
@@ -2034,7 +2239,28 @@ function renderSim(){ const g=document.getElementById('simGrid'); if(!g||g.child
 function simChange(id,delta){ simQty[id]=Math.max(0,Math.min(99,(simQty[id]||0)+delta)); const el=document.getElementById('simQty-'+id); if(el) el.textContent=simQty[id]; sim(); }
 function sim(){ renderSim(); let total=0,items=0; simProducts().forEach(function(p){ const q=simQty[p.id]||0; total+=q*p.price; items+=q; });
  const gain=total*kitOf(simKit).disc; const t=document.getElementById('simTotal'); if(t) t.textContent=br(gain);
- const out=document.getElementById('simOut'); if(out) out.textContent=items?(items+' produto(s) selecionado(s) — margem do kit '+simKit+' ('+Math.round(kitOf(simKit).disc*100)+'%). Estimativa.'):'Selecione produtos abaixo para simular.'; }
+ const out=document.getElementById('simOut'); if(out) out.textContent=items?(items+' produto(s) selecionado(s) — margem do kit '+simKit+' ('+Math.round(kitOf(simKit).disc*100)+'%). Estimativa.'):'Selecione produtos abaixo para simular.';
+ simPotential(); }
+// Simulador de indicação (Seja Consultor): bônus fixo por kit —
+// 10 diretos com kit Premium = 10 × R$ 500,00 = R$ 5.000,00.
+// Unilevel e cashback no exemplo usam 1 Vivarth Gold (R$ 119,99).
+let simDirects=10;
+function simDirectsChange(d){ simDirects=Math.max(0,Math.min(99,simDirects+d)); const el=document.getElementById('simDirectsN'); if(el) el.textContent=simDirects; simPotential(); }
+function simPotential(){
+  var kitEl=document.getElementById('simDirectKit');
+  var kit=kitEl?kitEl.value:'Premium';
+  var bonus=simDirects*kitBonus(kit);
+  var t=document.getElementById('simBonusTotal'); if(t) t.textContent=br(bonus);
+  var o=document.getElementById('simBonusOut');
+  if(o) o.textContent=simDirects+(simDirects===1?' pessoa com o kit ':' pessoas com o kit ')+kit+' — '+simDirects+' × '+br(kitBonus(kit))+' de bônus de indicação.';
+  var lines=document.getElementById('simPotentialLines'); if(!lines) return;
+  var uni=simDirects*119.99*0.05;
+  var cb=cashbackOf(simKit,119.99);
+  lines.innerHTML='<p style="margin:6px 0">• <b>Unilevel:</b> se cada direto comprar 1 Vivarth Gold por mês (R$ 119,99), você ganha 5% no nível 1 — '+br(uni)+' por mês com '+simDirects+' direto(s). Nos níveis 2 e 3, 3% e 2%.</p>'
+   +'<p style="margin:6px 0">• <b>Cashback por link:</b> com o kit '+simKit+' ('+Math.round(cashbackRate(simKit)*100)+'%), cada Gold vendido pelo seu link (R$ 119,99) rende '+br(cb)+' em produtos para você.</p>'
+   +'<p style="margin:6px 0">• <b>Liderança:</b> a partir de Líder, 1% das vendas da sua rede inteira, todo mês.</p>'
+   +'<p style="margin:6px 0">• <b>Revenda:</b> sua margem nos produtos acima é de até 50% com o kit Premium.</p>';
+}
 document.addEventListener('click',function(e){ const sum=e.target.closest?e.target.closest('details.faqItem > summary'):null; if(!sum) return;
  const det=sum.parentElement; const willOpen=!det.open;
  document.querySelectorAll('details.faqItem').forEach(function(d){ if(d!==det){ d.open=false; const sm=d.querySelector('summary'); if(sm) sm.setAttribute('aria-expanded','false'); } });

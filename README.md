@@ -351,6 +351,77 @@ Testes manuais depois de ligar (nessa ordem):
 7. Tentar cadastrar o mesmo CPF/e-mail de novo: o site deve barrar
    com mensagem clara.
 
+## Escritório Virtual — mensagens do dono, termômetro, cadastro rápido e cashback (2026-12-09, só no clone local, sem publicar)
+
+Quatro novidades no Escritório Virtual (`#/escritorio`), testadas com
+suíte jsdom (`/tmp/vivarth-test/test-new4.js`):
+
+1. **Mensagens do dono por nível** — na Área do Dono, campo para escrever
+   uma mensagem e escolher o público (Todos, Vendedor, Líder, Estrela,
+   Safira, Diamante Vivarth, Lenda). A mensagem aparece numa caixa de
+   avisos no topo da Visão geral do Escritório só dos consultores
+   daquele nível. Em demonstração funciona de verdade (localStorage,
+   `vivarth_owner_messages`). No Supabase ainda não há tabela — o envio
+   em massa pelo banco está pendente (SQL proposto, comentado, no fim do
+   `supabase.sql`). Não há envio por e-mail nem por WhatsApp.
+2. **Termômetro de metas** — na Visão geral, dentro do painel de
+   carreira, barra grande de progresso para o próximo nível mostrando
+   os pontos atuais, a meta em pontos, a porcentagem, PP, PG, linhas
+   ativas e exatamente o que falta para o próximo nível (e o prêmio).
+3. **Cadastro rápido de indicado** — na aba Minha rede, formulário curto
+   (nome, CPF, e-mail, telefone) que cria um pré-cadastro já com o ID do
+   consultor como patrocinador e gera o link de indicação para a pessoa
+   terminar o cadastro sozinha (kit, senha e pagamento). Em demonstração
+   funciona (localStorage, `vivarth_precadastros`) e a lista mostra se a
+   pessoa já concluiu o cadastro. No Supabase ainda não há tabela/RPC
+   para pré-cadastro — fica só no aparelho, com aviso honesto no painel.
+4. **Cashback por link (novo ganho)** — quem compra pelo link do
+   consultor gera cashback para ele, em saldo para trocar por produtos
+   (não entra no saldo de saque). Regra por kit do consultor que
+   divulgou, só sobre compras avulsas pelo link, nunca sobre o kit:
+   Básico 1%, Intermediário 20%, Premium 30%. O saldo aparece separado
+   na aba Ganhos, com a regra explicada. Em demonstração é calculado
+   sobre os pedidos pelo link já registrados; com o Supabase ligado é
+   calculado no painel a partir do `office_summary` (vendas pelo link =
+   vendas do resumo menos o kit) — o resumo do banco ainda não separa
+   vendas pelo link das compras próprias, então a inclusão no banco está
+   pendente.
+
+Regras mantidas e cobertas por testes: kits R$ 299,99/799,99/1.099,99
+(PV 299/799/1.099, desconto 20/30/50%), bônus fixo de indicação
+R$ 50/200/500, unilevel 5/3/2% só sobre compras avulsas, liderança 1% a
+partir de Líder, ativação mensal de 200 pontos e carreira
+Iniciante/Vendedor/Líder/Estrela/Safira/Diamante Vivarth/Lenda.
+
+## Tom persuasivo com números reais do plano (2026-12-09, só no clone local, sem publicar)
+
+Sem copiar marca, textos, slogans, depoimentos ou imagens da Hinode —
+só estrutura e ideias, com dados próprios da Vivarth. Tudo como
+exemplo/estimativa a partir do plano, sem garantia de renda:
+
+- **Seja Consultor — simulador de indicação**: no simulador, além da
+  margem dos produtos, dá para escolher quantas pessoas indicar (padrão
+  10) e com qual kit (padrão Premium): 10 diretos com kit Premium =
+  10 × R$ 500,00 = **R$ 5.000,00 de bônus de indicação**. O bloco mostra
+  ainda o exemplo de unilevel (5% no nível 1 sobre 1 Gold de R$ 119,99
+  por direto/mês), de cashback por link (1%/20%/30% conforme o kit) e
+  da liderança (1% a partir de Líder).
+- **Escritório — “Seu potencial de ganhos”**: painel na Visão geral com
+  os números reais do consultor (ganhos deste mês por revenda, indicação
+  e unilevel; quantos diretos ele tem; cashback acumulado; liderança) e
+  o exemplo do plano (10 diretos com Premium = R$ 5.000,00).
+- **Próximo prêmio em destaque**: banner dourado no topo da Visão geral
+  com o próximo nível, o prêmio e exatamente o que falta.
+- **Selo do nível atual**: selo “★ Nível” bem visível no topo do
+  Escritório, em todas as abas.
+- **Ganhos deste mês**: novo cartão no resumo (“Ganhos deste mês”,
+  somado do extrato do mês) — revenda, indicação e unilevel separados
+  no painel de potencial.
+
+Testes: `/tmp/vivarth-test/test-new5.js` (simulador de indicação,
+painel de potencial, próximo prêmio, selo e ganhos do mês, com
+regressão das 4 tarefas anteriores).
+
 ## Revisão geral (2026-12-09) — correções aplicadas (só no clone local, sem publicar)
 
 Revisão geral do site com 25 correções, testadas com suíte jsdom
