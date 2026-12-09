@@ -13,6 +13,7 @@ Vivarth, com as fotos reais dos produtos.
 - Página inicial 100% loja, nesta ordem: faixa de frete grátis com SEJA UM
   CONSULTOR, cabeçalho branco com a logo Vivarth e busca "O que você procura
   hoje?", navegação dourada por departamento, carrossel com fotos reais,
+  destaque de lançamento "A Arte de Viver" (teaser, sem preço) logo após o carrossel,
   Para Você (título centralizado) com a faixa de benefícios junto, Nossas
   Linhas com foto e "Conhecer a linha", Vivarth Gold da Vez!, Descontos
   Especiais, banner LANÇAMENTOS seguido da prateleira de lançamentos, cupom
@@ -36,6 +37,11 @@ Vivarth, com as fotos reais dos produtos.
   consultores logados. Cupom VIVARTH10 dá 10% OFF na primeira compra e é
   aplicado na sacola antes de finalizar o pedido. Produtos sem preço ou sem foto aparecem como
   "Em breve", sem botão COMPRAR, até o dono preencher preço e foto.
+  Exceção: "A Arte de Viver — فن العيش" (perfume de nicho, frasco inspirado no
+  Museu do Futuro de Dubai) é um teaser de lançamento sem preço, PV ou data:
+  aparece no destaque da home e na prateleira de lançamentos com o botão
+  "Avise-me quando lançar", que só grava o interesse neste aparelho — não cria
+  pedido nem entra na sacola.
 - Fotos reais dos produtos: Body Splash N-00, Thermo Pro+ (2 fotos), Creatine
   Gummies (2 fotos) e Bumby (5 fotos), em arquivos na pasta `img/` (antes
   ficavam embutidas em base64 no `index.html`, que tinha 3,4 MB; agora o HTML
