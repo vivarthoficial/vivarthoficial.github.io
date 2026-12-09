@@ -15,16 +15,19 @@ Vivarth, com as fotos reais dos produtos.
   hoje?", navegação dourada por departamento, carrossel com fotos reais,
   destaque de lançamento "A Arte de Viver" (teaser, sem preço) logo após o carrossel,
   Para Você (título centralizado) com a faixa de benefícios junto, Nossas
-  Linhas com foto e "Conhecer a linha", Vivarth Gold da Vez!, Descontos
-  Especiais, banner LANÇAMENTOS seguido da prateleira de lançamentos, cupom
+  Linhas com foto e "Conhecer a linha", Vivarth Gold com pesquisa por
+  número, banner LANÇAMENTOS seguido da prateleira de lançamentos (só
+  produtos compráveis, com preço), cupom
   VIVARTH10 e Últimos Vistos (só aparece quando há produtos vistos nesta
   visita). Cada produto aparece uma só vez nas prateleiras da página
   inicial. A grade completa de Produtos só aparece quando o visitante abre
   um departamento no menu ou faz uma busca — no resto do tempo, a página
-  inicial mostra só as prateleiras.
+  inicial mostra só as prateleiras. Categorias sem produto ("Cuidados com
+  o Cabelo") e o Outlet (sem produto com preço antigo riscado) ficam
+  escondidos do menu até haver produto.
 - Loja completa: abas por categoria (Perfumes, Body Splash, Cuidados com a
-  Pele, Saúde, Cuidados com o Cabelo, Perfumes Premium, Kits e Presentes,
-  Linhas e Outlet), busca, cards com preço atual, parcelamento em até 3x e botão COMPRAR (o selo
+  Pele, Saúde, Perfumes Premium, Kits e Presentes,
+  Linhas e Lançamentos), busca, cards com preço atual, parcelamento em até 3x e botão COMPRAR (o selo
   (o selo "-30%/-40%/-50% consultor" e o preço público riscado só aparecem para consultor logado), detalhe do
   produto com fotos e miniaturas, breadcrumb, código, progresso de frete
   grátis, campo de CEP com estimativa honesta (frete/prazo confirmados na
@@ -43,9 +46,11 @@ Vivarth, com as fotos reais dos produtos.
   "Em breve", sem botão COMPRAR, até o dono preencher preço e foto.
   Exceção: "A Arte de Viver — فن العيش" (perfume de nicho, frasco inspirado no
   Museu do Futuro de Dubai) é um teaser de lançamento sem preço, PV ou data:
-  aparece no destaque da home e na prateleira de lançamentos com o botão
+  aparece no destaque da home com o botão
   "Avise-me quando lançar", que só grava o interesse neste aparelho — não cria
-  pedido nem entra na sacola.
+  pedido nem entra na sacola. Parcelas somam o preço exato: em até 3x sem
+  juros, as duas primeiras iguais e a última com o centavo de diferença
+  (ex.: R$ 119,99 = 2× R$ 39,99 + R$ 40,01).
 - Fotos reais dos produtos: Body Splash N-00, Thermo Pro+ (2 fotos), Creatine
   Gummies (2 fotos) e Bumby (5 fotos), em arquivos na pasta `img/` (antes
   ficavam embutidas em base64 no `index.html`, que tinha 3,4 MB; agora o HTML
@@ -87,22 +92,38 @@ Vivarth, com as fotos reais dos produtos.
   `kit_price()` e o desconto em `kit_discount()` — ver `supabase-kit-discount.sql`,
   que precisa ser rodado no painel do Supabase depois do `supabase.sql` principal.
   Ao digitar o ID ou abrir pelo link, aparece "Você foi indicado por
-  <nome completo>"; sem ID, cadastra sem patrocinador. **Sem foto de
+  <nome completo>"; sem ID, cadastra sem patrocinador. No modo
+  demonstração, um ID de patrocinador não encontrado neste aparelho não
+  trava o cadastro: o ID fica registrado como "patrocinador não
+  confirmado neste aparelho" (no Supabase, o patrocinador continua
+  validado pela RPC `sponsor_by_code`). **Sem foto de
   documento/rosto e sem endereço no cadastro.** Pagou o kit (Pix ou
   cartão, hoje simulado), o ID e o Escritório são liberados na hora;
   documento, foto do rosto e endereço viram **pendência no Escritório**
   e só bloqueiam o saque das comissões. Sem plano de carreira/prêmios na
-  página — isso será estudado depois. Simulador, benefícios curtos e FAQ
-  curto continuam. Sem depoimentos fictícios.
+  página — isso será estudado depois. Simulador com seletor de kit
+  (Básico 30%, Intermediário 40%, Premium 50% — o ganho estimado usa o
+  desconto do kit escolhido), benefícios curtos e FAQ
+  curto continuam. Sem depoimentos fictícios: os 3 cartões de vídeo são
+  estáticos, marcados "Vídeo em breve", sem play nem navegação de
+  carrossel. O bloco "Acompanhe seu cadastro" (CPF, e data de
+  nascimento quando o Supabase está ligado) mostra o status e o
+  progresso do cadastro. O checkout pede CEP e mostra o número do
+  pedido em destaque, com o próximo passo; "Rastrear Pedido" consulta
+  o pedido de verdade (neste aparelho e, com Supabase, na tabela de
+  pedidos) e diz quando não encontra.
 - Código Vivarth (ID) e link de indicação: ID único gerado
   aleatoriamente no servidor (`VIV` + 6 dígitos, ex.: `VIV483920`, com
   checagem de unicidade), emitido logo após o pagamento do kit. IDs
   antigos continuam válidos. Link próprio `?indicador=<ID>`.
 - Escritório Virtual: com o Supabase ligado, login com e-mail + senha
   (o ID Vivarth aparece dentro); sem Supabase (demonstração), login com
-  código Vivarth (ID) + senha. Cards de saldo a receber, pontos PP e PG,
+  código Vivarth (ID) + senha. "Esqueci minha senha" na aba ID alterna
+  para a aba E-mail e foca o campo de e-mail (a recuperação é por
+  e-mail). Cards de Total ganho, Disponível para saque, Bloqueado
+  (aguardando documento aprovado), pontos PP e PG,
   pedidos indicados e pessoas na rede; link de indicação (copiar/
-  WhatsApp); **Comprar com desconto** (produtos com preço definido, preço
+  WhatsApp, preenchido também na aba Indicar); **Comprar com desconto** (produtos com preço definido, preço
   público riscado e preço de consultor, sacola e checkout pelo preço de
   consultor, pedido ligado ao consultor logado — Thermo Pro+, Creatine
   Gummies e Bumby entram quando tiverem preço); **Indicar produtos**
@@ -110,10 +131,20 @@ Vivarth, com as fotos reais dos produtos.
   `?indicador=VIV1001#/produto/gold00`, que abre o produto já com o
   consultor vinculado e a compra rastreada); comissões registradas
   (revenda, indicação e unilevel dos dados existentes, sem regra nova de
-  bônus/carreira), vendas próprias e do grupo, genealogia sem limite de níveis
+  bônus/carreira — a revenda é calculada sobre o preço público ×
+  desconto do kit, não sobre o total já descontado), vendas próprias e do grupo, genealogia sem limite de níveis
   (contagem por nível e árvore expansível), extrato de pontos/comissões,
-  saldo disponível e bloqueado, pendências, sem expor CPF/e-mail de indicados, vendas de cada indicado, pedidos, dados
-  de recebimento e verificação de documentos. Sem seção de prêmios ou
+  saldo disponível e bloqueado, pendências (rótulo próprio por item:
+  documento, rosto e endereço), sem expor CPF/e-mail de indicados, vendas de cada indicado, pedidos, dados
+  de recebimento e verificação de documentos. Aba Ganhos com botão
+  "Solicitar saque" só quando os documentos estão aprovados e há saldo
+  disponível maior que zero — o pedido fica registrado (neste aparelho,
+  no modo demonstração; sem tabela nova no Supabase) e a confirmação
+  deixa claro que o pagamento depende do dono, sem prometer prazo.
+  Trilha de ativação Cadastro → Combo → Ativo (dados complementares são
+  pendência suave em "Meu cadastro", não passo da ativação); com o
+  cadastro ativo, os 3 combos ficam colapsados num cartão fino e "Seu
+  resumo" vem primeiro. Sem seção de prêmios ou
   plano de carreira por enquanto.
 - Seja um Divulgador: só um link pequeno e discreto no rodapé (como Trabalhe
   Conosco), sem banner, seção grande nem aba no topo. O formulário (nome,
@@ -152,8 +183,9 @@ Vivarth, com as fotos reais dos produtos.
   Auth (nunca o site). Sem Supabase, a senha do demo é um hash simples
   no navegador — só para testar.
 - **Área do Dono:** com o Supabase ligado, o dono entra com e-mail +
-  senha de administrador (tabela `admins`). Sem Supabase, vale o código
-  de demonstração em `OWNER_CODE`, visível para quem lê o arquivo.
+  senha de administrador (tabela `admins`). Sem Supabase, a Área do
+  Dono não funciona: não há código de demonstração — a tela avisa que
+  ela exige o Supabase ligado.
 - **Documentos:** com o Supabase ligado, as fotos vão para o bucket
   privado `documentos` do Storage e o dono as vê por link temporário.
   Sem Supabase, ficam só no navegador.
@@ -181,8 +213,8 @@ aparecem depois da validação, na etapa 2 do mesmo fluxo.
    cadastro, compra com desconto e indicação funcionam normalmente.
    Cobrança das pendências por e-mail/WhatsApp entra depois.
 
-Os 3 slots de depoimento em vídeo estão prontos no carrossel, marcados
-como “Vídeo em breve” — nenhum depoimento foi inventado; os vídeos
+Os 3 cartões de vídeo dos depoimentos são estáticos, marcados como
+"Vídeo em breve" — nenhum depoimento foi inventado; os vídeos
 reais do Maicon entram depois.
 
 ### Rede, pontos e saldo no Escritório
@@ -314,6 +346,101 @@ Testes manuais depois de ligar (nessa ordem):
    ativa) e a consulta de status com CPF + data de nascimento.
 7. Tentar cadastrar o mesmo CPF/e-mail de novo: o site deve barrar
    com mensagem clara.
+
+## Revisão geral (2026-12-09) — correções aplicadas (só no clone local, sem publicar)
+
+Revisão geral do site com 25 correções, testadas com suíte jsdom
+(`/tmp/vivarth-test/test.js`, 80 testes — sintaxe, status do cadastro,
+simulador por kit, pesquisa Gold, âncora `#secGold`, rastreio, checkout
+com CEP, combos colapsados, saque, revenda, categorias e regressão dos
+fluxos de compra/cadastro/login/Escritório/Gold). Regras do Maicon
+mantidas: hero da Seja Consultor intacto, cadastro sem travar a venda,
+desconto por kit 30/40/50%, kits R$ 209,98/359,96/599,94, Gold
+R$ 119,99 com pesquisa por número, perfume novo só em árabe (فن العيش),
+link pequeno do Escritório Virtual no topo da loja e da Seja Consultor.
+Comissão continua 10% + unilevel 5/3/2% — a regra de 50% por indicação
+não foi aplicada (decisão pendente do Maicon).
+
+1. Bloco "Acompanhe seu cadastro" recriado na `#/consultor`
+   (`#statusBox`, `#statusCpf`, `#statusNasc`, `#statusNascWrap`,
+   `#statusNote`, `onsubmit=checkStatus`), reutilizando
+   `showStatus`/`checkStatus`/`progressHtml`.
+2. "Fazer o cadastro grátis" virou "Fazer o cadastro", com a nota de
+   que o kit é pago na etapa 2 (a partir de R$ 209,98).
+3. Depoimentos: 3 cartões estáticos com "Vídeo em breve", sem play
+   falso e sem navegação de carrossel. Nenhum vídeo inventado.
+4. "Esqueci minha senha" na aba ID alterna para a aba E-mail e foca o
+   campo de e-mail (recuperação por e-mail).
+5. Área do Dono em demo: sem `OWNER_CODE` e sem ramo demo de
+   `ownerLogin`/`renderOwner` — dono só via Supabase Auth +
+   `my_is_admin`; em demo, mensagem honesta de que exige Supabase.
+6. Link "Conhecer a linha →" do Gold (`#secGold`): `route()` não rola
+   mais ao topo quando o hash é âncora de seção — usa `scrollIntoView`.
+7. Busca não apaga mais a pesquisa Gold: `render()` não chama mais
+   `goldTab()` sempre — só na troca de aba Masculino/Feminino.
+8. Gold Nº 01/02: `goldShow()` aceita qualquer caminho de foto
+   (fotos reais `02.jpeg`/`03.jpeg` do repositório); número sem foto
+   continua "FOTO EM BREVE".
+9. "Rastrear Pedido" consulta de verdade: localStorage
+   (`vivarth_orders`, por `order_no`) e, com Supabase, tentativa
+   honesta na tabela `orders` (o RLS só devolve pedidos do próprio
+   comprador/consultor logado); se não achar, diz que não encontrou.
+10. Checkout com campo CEP (obrigatório, 8 números), número do pedido
+    em destaque na confirmação e próximo passo honesto (pagamento
+    simulado). Frete continua "calculado na confirmação" — sem valor
+    ou prazo inventado.
+11. Simulador da Seja Consultor com seletor de kit (Básico 30% /
+    Intermediário 40% / Premium 50%, padrão Intermediário) e nota de
+    "estimativa".
+12. Escritório: com o consultor ativo, os 3 combos ficam colapsados
+    num cartão fino ("Combo X ativo — Y% de desconto · trocar
+    combo ▾") e "Seu resumo" vem primeiro; os 3 cartões só aparecem
+    para quem ainda não ativou.
+13. Trilha de ativação sem "Dados": Cadastro → Combo → Ativo.
+14. KPIs de saldo renomeados: "Total ganho", "Disponível para saque"
+    e "Bloqueado (aguardando documento aprovado)", mesmos valores.
+15. Pendências com rótulo independente por item (documento / rosto /
+    endereço), usando `hasDoc`/`hasFace`.
+16. Aba Ganhos com botão "Solicitar saque" só com documentos aprovados
+    e saldo disponível > 0; o pedido fica registrado (localStorage no
+    demo; sem tabela nova no Supabase) e a confirmação diz que o
+    pagamento depende do dono, sem prometer prazo. Sem saldo ou sem
+    documento aprovado, a tela explica por que o botão não aparece.
+17. "Lucro de revenda" no demo calculado sobre o preço público ×
+    desconto do kit (Gold Premium: margem R$ 60,00). O arredondamento
+    de centavos em `br()` foi corrigido para meio-para-cima
+    (R$ 119,99 × 50% = R$ 60,00, não R$ 59,99).
+18. Loja: "Cuidados com o Cabelo" (sem produto) e "Outlet" (nenhum
+    produto com preço antigo riscado) escondidos do menu; "Lançamentos"
+    só com produtos compráveis; prateleira "Descontos Especiais"
+    removida; "Para Você" só com produtos que têm foto e "VER TUDO →"
+    levando a Todos; prateleira "LANÇAMENTOS" só com produtos
+    compráveis.
+19. Cupom VIVARTH10 bloqueia só se `vivarth_coupon_used` for
+    verdadeiro (antes, qualquer pedido anterior no aparelho
+    bloqueava).
+20. Cadastro: patrocinador não encontrado neste aparelho (demo) não
+    trava — aceita ID em formato válido, registra `sponsor_code` e
+    marca "patrocinador não confirmado neste aparelho". No Supabase,
+    continua valendo `sponsor_by_code`.
+21. `payKitCurrent` sem cadastro mostra "Volte e conclua o cadastro
+    antes de pagar" e leva a `#/consultor` (antes era retorno
+    silencioso).
+22. Links mortos de redes sociais (`href="#"`) removidos do rodapé da
+    Seja Consultor — ficou só o WhatsApp, que existe.
+23. Parcelas somam o preço exato: última parcela com o centavo de
+    diferença (R$ 119,99 = 2× R$ 39,99 + R$ 40,01).
+24. `renderOfficeSb()` preenche `#offLink` e `#offLink2` (aba Indicar
+    não fica mais em branco no Supabase).
+25. Limpezas: removido o `<h2>` duplicado em Ganhos ("Ganhos" +
+    "Comissões") e o "Passo 1 de 2" fantasma em "Meu cadastro".
+
+Pendente (fora desta etapa): login por ID no Supabase em outro
+aparelho (precisa da RPC `email_by_code` — hoje o ID só resolve o
+e-mail neste aparelho, via `vivarth_code_email`); gateway real de
+pagamento; frete real; fotos/preços dos produtos sem foto/preço;
+vídeos/depoimentos reais; CNPJ/endereço/redes sociais; regra de 50%
+por indicação (decisão do Maicon).
 
 ## Domínio vivarth.com.br (quando comprar)
 

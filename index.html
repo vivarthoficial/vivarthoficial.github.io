@@ -135,7 +135,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 .lp-step-card div{padding:18px}
 .lp-step-card h3{margin:0 0 6px;font-size:17px}.lp-step-card p{margin:0;color:#555;line-height:1.5}
 .lp-testi-wrap{position:relative;max-width:720px;margin:0 auto}
-.lp-testi-track{display:flex;transition:transform .3s ease}
+.lp-testi-track{display:flex;flex-wrap:wrap;transition:transform .3s ease}
 .lp-testi{flex:0 0 100%;padding:0 8px;box-sizing:border-box}
 @media(min-width:701px){.lp-testi{flex-basis:33.333%}}
 .lp-testi .tcard{position:relative;border-radius:18px;overflow:hidden;background:#111;height:420px}
@@ -288,7 +288,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <button class="hbtn cart" onclick="toggleCart(true)">Sacola (<span id="cartN">0</span>)</button>
 </header>
 <nav><div>
-<a href="#/?cat=Lançamentos">Lançamentos</a><a href="#/?cat=Perfumes">Perfumes</a><a href="#/?cat=Body Splash">Body Splash</a><a href="#/?cat=Cuidados com a Pele">Cuidados com a Pele</a><a href="#/?cat=Saúde">Saúde</a><a href="#/?cat=Cuidados com o Cabelo">Cuidados com o Cabelo</a><a href="#/?cat=Kits">Kits e Presentes</a><a href="#/?cat=Linhas">Linhas</a><a href="#/?cat=Outlet">Outlet</a>
+<a href="#/?cat=Lançamentos">Lançamentos</a><a href="#/?cat=Perfumes">Perfumes</a><a href="#/?cat=Body Splash">Body Splash</a><a href="#/?cat=Cuidados com a Pele">Cuidados com a Pele</a><a href="#/?cat=Saúde">Saúde</a><a href="#/?cat=Kits">Kits e Presentes</a><a href="#/?cat=Linhas">Linhas</a>
 </div></nav>
 <div class="popsearch"><b>Buscas populares:</b> <a href="#/?cat=Perfumes" onclick="setQ('Vivarth Gold')">Vivarth Gold</a> · <a href="#/?cat=Body Splash" onclick="setQ('Body Splash')">Body Splash</a> · <a href="#/?cat=Cuidados com a Pele" onclick="setQ('Bumby')">Bumby</a> · <a href="#/?cat=Saúde" onclick="setQ('Creatine')">Creatine Gummies</a> · <a href="#/?cat=Saúde" onclick="setQ('Thermo')">Thermo Pro+</a></div>
 <div id="sponsorBanner" style="display:none;max-width:1200px;margin:14px auto 0;padding:0 16px"><p class="note"><span id="sponsorText"></span> <button class="hbtn" style="float:right" onclick="clearSponsor()" aria-label="Remover consultor vinculado">✕</button></p></div>
@@ -304,7 +304,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 </div>
 <section class="launch-feature"><img src="img/arte-de-viver.jpg" alt="فن العيش — perfume de nicho, frasco inspirado no Museu do Futuro de Dubai"><div><span class="line-label">Lançamento em breve · Perfume de Nicho</span><h2><span dir="rtl" lang="ar">فن العيش</span></h2><p>Perfume de nicho, com frasco inspirado no Museu do Futuro de Dubai. Preço e data de lançamento a definir.</p><button class="btn gold" onclick="notifyLaunch('arteviver')">Avise-me quando lançar</button> <button class="hbtn" onclick="openModal('arteviver')">Ver detalhes</button></div></section>
 <main>
-<section><h2 class="center">Para Você</h2><p class="sub center"><a href="#/?cat=Perfumes"><b>VER TUDO →</b></a></p><div class="benefits"><div>Parcele em até 3x sem juros</div><div>Frete grátis acima de R$ 149,99</div><div>Envio rápido para todo Brasil</div><div>Pix e cartão de crédito</div></div><div class="grid" id="shelfPara" style="margin-top:14px"></div></section>
+<section><h2 class="center">Para Você</h2><p class="sub center"><a href="#/"><b>VER TUDO →</b></a></p><div class="benefits"><div>Parcele em até 3x sem juros</div><div>Frete grátis acima de R$ 149,99</div><div>Envio rápido para todo Brasil</div><div>Pix e cartão de crédito</div></div><div class="grid" id="shelfPara" style="margin-top:14px"></div></section>
 <section id="secLinhas"><h2>Nossas Linhas</h2><div class="lines">
 <div class="line gold"><img src="img/gold-00.jpg" alt="Vivarth Gold Nº 00"><h3>Vivarth Gold</h3><p>Perfumes numerados Nº 00 a 99. R$ 119,99.</p><a href="#secGold"><b>Conhecer a linha →</b></a></div>
 <div class="line"><img src="img/body-splash-n00.jpg" alt="Body Splash Vivarth N-00"><h3>Body Splash</h3><p>Masculino e feminino. R$ 59,99.</p><a href="#/?cat=Body Splash"><b>Conhecer a linha →</b></a></div>
@@ -313,8 +313,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 </div></section>
 <section id="secProdutos" style="display:none"><h2>Produtos</h2>
 <div class="tabs" id="tabs"></div><div class="grid" id="grid"></div></section>
-<section id="secGold"><h2>Vivarth Gold</h2><p class="sub">Perfumes numerados, inspirados nas fragrâncias importadas de grife. Alta fixação, com duração de até 8 horas na pele. Preço único R$ 119,99 — consultor compra com o desconto do kit (até 50%). Frascos iguais: só mudam a fragrância e o número.</p><div class="goldHero"><img src="img/gold-00-luxo.jpg" alt="Perfume Vivarth Gold Nº 00"></div><div class="tabs" id="goldTabs"><button type="button" class="on" onclick="goldTab('M',this)">Masculino — Nº 00 a 50</button><button type="button" onclick="goldTab('F',this)">Feminino — Nº 51 a 99</button></div><p class="sub">Digite o número do perfume que você quer:</p><div class="goldSearch"><input id="goldNumInput" type="text" inputmode="numeric" placeholder="Ex.: 20" aria-label="Número do perfume Gold" onkeydown="if(event.key==='Enter'){event.preventDefault();goldSearch();}"><button type="button" class="btn gold" onclick="goldSearch()">Pesquisar</button></div><p class="sub goldErr" id="goldErr"></p><div id="goldDetail"></div><p class="sub">Os demais números chegam conforme a tabelinha da Vivarth.</p></section>
-<section><h2>Descontos Especiais <a class="verTudo" href="#/?cat=Outlet">VER TUDO →</a></h2><div class="grid" id="shelfDesc"></div></section>
+<section id="secGold"><h2>Vivarth Gold</h2><p class="sub">Perfumes numerados, inspirados nas fragrâncias importadas de grife. Alta fixação, com duração de até 8 horas na pele. Preço único R$ 119,99 — consultor compra com o desconto do kit (até 50%). Frascos iguais: só mudam a fragrância e o número.</p><div class="goldHero"><img src="img/gold-00-luxo.jpg" alt="Perfume Vivarth Gold Nº 00"></div><div class="tabs" id="goldTabs"><button type="button" class="on" onclick="goldTab('M',this)">Masculino — Nº 00 a 50</button><button type="button" onclick="goldTab('F',this)">Feminino — Nº 51 a 99</button></div><p class="sub">Digite o número do perfume que você quer:</p><div class="goldSearch"><input id="goldNumInput" type="text" inputmode="numeric" placeholder="Ex.: 20" aria-label="Número do perfume Gold" onkeydown="if(event.key==='Enter'){event.preventDefault();goldSearch();}"><button type="button" class="btn gold" onclick="goldSearch()">Pesquisar</button></div><p class="sub goldErr" id="goldErr"></p><div id="goldDetail"><p class="sub" style="margin:0">Digite o número do perfume que você quer e clique em Pesquisar.</p></div><p class="sub">Os demais números chegam conforme a tabelinha da Vivarth.</p></section>
 <div class="launch-banner"><h2>LANÇAMENTOS</h2></div>
 <section><div class="grid" id="shelfNew" style="margin-top:14px"></div></section>
 <section class="coupon"><h2>10% OFF na primeira compra</h2><div class="code">VIVARTH10</div><br><button class="btn" onclick="copyCoupon()">Copiar cupom</button></section>
@@ -366,6 +365,17 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 </section>
 <div id="payStep" style="display:none" class="note"><h2>Pagamento do kit</h2><p>Kit <b id="payKitName"></b> — <b id="payKitPrice"></b>. Pagou, seu ID é liberado na hora.</p><p><button class="btn gold" onclick="payKitCurrent('Pix')">Pagar com Pix (simulado)</button> <button class="btn" onclick="payKitCurrent('Cartão de crédito')">Pagar com cartão (simulado)</button></p><p style="font-size:12px;color:#666">Pagamento simulado por enquanto.</p><p id="payOk"></p></div>
 
+<details class="lp-status" id="statusDetails">
+<summary>Acompanhe seu cadastro</summary>
+<form onsubmit="return checkStatus(event)">
+<label>CPF<input required placeholder="000.000.000-00" id="statusCpf" inputmode="numeric" autocomplete="off"></label>
+<div id="statusNascWrap" style="display:none"><label>Data de nascimento<input type="text" placeholder="DD/MM/AAAA" id="statusNasc" inputmode="numeric" maxlength="10" autocomplete="bday"></label></div>
+<button class="btn gold" style="margin-top:6px">Consultar status</button>
+<p id="statusNote" class="sub" style="margin:8px 0 0">Digite o CPF do cadastro para ver o status. Se você já fez login, seu status completo aparece no Escritório Virtual.</p>
+</form>
+<div id="statusBox"></div>
+</details>
+
 <section>
 <h2>3 passos para ser consultor</h2>
 <p class="sub">Simples, rápido e 100% online.</p>
@@ -379,11 +389,13 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 
 <section>
 <h2>Simule e veja seu potencial de lucro</h2>
-<p class="sub">Selecione as quantidades de cada produto.</p>
+<p class="sub">Escolha o kit e selecione as quantidades de cada produto.</p>
+<div class="tabs" id="simKitTabs" style="justify-content:center"><button type="button" onclick="simKitSelect('Básico',this)">Básico — 30%</button><button type="button" class="on" onclick="simKitSelect('Intermediário',this)">Intermediário — 40%</button><button type="button" onclick="simKitSelect('Premium',this)">Premium — 50%</button></div>
 <div class="sim-result"><small>Ganhos estimados</small><b id="simTotal">R$ 0,00</b><span id="simOut">Selecione produtos abaixo para simular.</span></div>
-<button type="button" class="lp-cta" onclick="scrollLead()">Fazer o cadastro grátis</button>
+<button type="button" class="lp-cta" onclick="scrollLead()">Fazer o cadastro</button>
+<p style="font-size:13px;color:#666;text-align:center">O cadastro não tem taxa: na etapa 2 você escolhe um dos kits (a partir de R$ 209,98) e paga para ativar.</p>
 <div class="sim-grid" id="simGrid" data-media-slot="simulador-produtos"></div>
-<p style="font-size:12px;color:#666;text-align:center">Estimativa com margem de até 50% (kit Premium), sem garantia de ganho.</p>
+<p style="font-size:12px;color:#666;text-align:center">Estimativa com a margem do kit escolhido (Básico 30%, Intermediário 40%, Premium 50%), sem garantia de ganho.</p>
 </section>
 
 <section>
@@ -391,11 +403,9 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <p class="sub">Vídeos de consultores em breve.</p>
 <div class="lp-testi-wrap">
 <div class="lp-testi-track" id="testiTrack">
-<div class="lp-testi"><div class="tcard"><img src="img/banner-eclipse.jpg" alt="Vídeo de consultor em breve"><div class="tplay"><span>▶</span></div><div class="tcap">Vídeo em breve — duas pessoas conversando e fazendo negócio</div></div></div>
-<div class="lp-testi"><div class="tcard"><img src="img/banner-lancamento.jpg" alt="Vídeo de consultor em breve"><div class="tplay"><span>▶</span></div><div class="tcap">Vídeo em breve</div></div></div>
-<div class="lp-testi"><div class="tcard"><img src="img/banner-exotico.jpg" alt="Vídeo de consultor em breve"><div class="tplay"><span>▶</span></div><div class="tcap">Vídeo em breve</div></div></div>
-</div>
-<div class="lp-testi-nav"><button type="button" aria-label="Depoimento anterior" onclick="testiGo(-1)">‹</button><div class="lp-testi-dots" id="testiDots"><button type="button" class="on" aria-label="Depoimento 1" onclick="testiGoTo(0)"></button><button type="button" aria-label="Depoimento 2" onclick="testiGoTo(1)"></button><button type="button" aria-label="Depoimento 3" onclick="testiGoTo(2)"></button></div><button type="button" aria-label="Próximo depoimento" onclick="testiGo(1)">›</button></div>
+<div class="lp-testi"><div class="tcard"><img src="img/banner-eclipse.jpg" alt="Vídeo de consultor em breve"><div class="tcap">Vídeo em breve — duas pessoas conversando e fazendo negócio</div></div></div>
+<div class="lp-testi"><div class="tcard"><img src="img/banner-lancamento.jpg" alt="Vídeo de consultor em breve"><div class="tcap">Vídeo em breve</div></div></div>
+<div class="lp-testi"><div class="tcard"><img src="img/banner-exotico.jpg" alt="Vídeo de consultor em breve"><div class="tcap">Vídeo em breve</div></div></div>
 </div>
 <button type="button" class="lp-cta" onclick="scrollLead()">Quero me cadastrar</button>
 </section>
@@ -431,8 +441,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 </main>
 <footer class="lp-footer">
 <img src="img/logo-oficial.png" alt="Vivarth">
-<div class="lp-social"><a href="#" aria-label="Instagram">I</a><a href="#" aria-label="Facebook">F</a><a href="#" aria-label="YouTube">Y</a><a href="#" aria-label="TikTok">T</a></div>
-<p><a href="#/privacidade">Política de Privacidade</a> &nbsp;·&nbsp; <a href="#/escritorio">Já sou consultor — entrar no Escritório</a> &nbsp;·&nbsp; <a href="#/">Ver a loja</a></p>
+<p><a href="https://wa.me/5551920012441">WhatsApp</a> &nbsp;·&nbsp; <a href="#/privacidade">Política de Privacidade</a> &nbsp;·&nbsp; <a href="#/escritorio">Já sou consultor — entrar no Escritório</a> &nbsp;·&nbsp; <a href="#/">Ver a loja</a></p>
 <p>© Vivarth — Todos os direitos reservados.</p>
 </footer>
 </div>
@@ -450,7 +459,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <form onsubmit="return officeLogin(event)">
 <input required placeholder="Seu código Vivarth — ex.: VIV483920" id="loginId" autocomplete="username"><input required type="password" placeholder="Sua senha" id="loginPass" autocomplete="current-password">
 <button class="btn">Entrar no Escritório Virtual</button><p id="loginOk"></p>
-<p><a href="#/escritorio" onclick="forgotPassword();return false"><b>Esqueci minha senha</b></a></p></form>
+<p><a href="#/escritorio" onclick="forgotPasswordLink();return false"><b>Esqueci minha senha</b></a></p></form>
 <p class="note">Ainda não é consultor? <a href="#/consultor"><b>Cadastre-se aqui</b></a>.<br>Precisa de ajuda com o acesso? Fale com a Vivarth pelo WhatsApp.</p>
 <p class="note" id="loginIdHint" style="display:none">Entrando com o ID: use o código Vivarth (VIV + números) e a senha criada no cadastro.</p>
 </div>
@@ -474,18 +483,19 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <button type="button" data-tab="docs" onclick="officeTab('docs')">Documentos</button>
 </div>
 <section class="off-panel on" id="tab-overview">
-<h2>Ative o seu cadastro</h2>
+<h2 id="offActTitle">Ative o seu cadastro</h2>
 <div id="offActSteps"></div>
 <div id="offActivation"></div>
 <div id="offPayBox" style="display:none"></div>
 <h2>Seu resumo</h2>
 <div class="kpi">
-<div><span>Saldo a receber</span><b id="offTotal">R$ 0,00</b><span style="font-size:12px;color:#666">comissões registradas</span></div>
+<div><span>Total ganho</span><b id="offTotal">R$ 0,00</b><span style="font-size:12px;color:#666">comissões registradas</span></div>
+<div><span>Disponível para saque</span><b id="offAvailable">R$ 0,00</b><span style="font-size:12px;color:#666">liberado para saque</span></div>
 <div><span>Pontos pessoais (PP)</span><b id="offPP">0 PV</b></div>
 <div><span>Pontos de grupo (PG)</span><b id="offPG">0 PV</b></div>
 <div><span>Pedidos indicados</span><b id="offRefOrders">0</b></div>
 <div><span>Pessoas na rede</span><b id="offNetworkCount">0</b></div>
-<div><span>Saldo bloqueado</span><b id="offBlocked">R$ 0,00</b><span style="font-size:12px;color:#666">libera com documento aprovado</span></div>
+<div><span>Bloqueado (aguardando documento aprovado)</span><b id="offBlocked">R$ 0,00</b><span style="font-size:12px;color:#666">libera com documento aprovado</span></div>
 </div>
 <h2>Pendências</h2>
 <div id="offPendencias"></div>
@@ -503,7 +513,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 </section>
 <section class="off-panel" id="tab-earnings">
 <h2>Ganhos</h2>
-<h2>Comissões</h2>
+<div id="offWithdrawBox"></div>
 <table><tr><th>Origem</th><th>Valor</th></tr><tr><td id="offResaleLabel">Lucro de revenda</td><td id="offResale">R$ 0,00</td></tr><tr><td>Bônus de indicação (10% do kit de cada indicado direto)</td><td id="offIndic">R$ 0,00</td></tr><tr><td>Unilevel — nível 1 (5%)</td><td id="offU1">R$ 0,00</td></tr><tr><td>Unilevel — nível 2 (3%)</td><td id="offU2">R$ 0,00</td></tr><tr><td>Unilevel — nível 3 (2%)</td><td id="offU3">R$ 0,00</td></tr></table>
 <p style="font-size:13px;color:#666">Forma e prazo de pagamento a confirmar.</p>
 <h2>Vendas</h2>
@@ -530,7 +540,6 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 </section>
 <section class="off-panel" id="tab-profile">
 <h2>Dados complementares</h2>
-<div class="steps-dots"><span>Passo <b id="exStepN">1</b> de 2</span><i id="exDot1" class="on">1</i><i id="exDot2">2</i></div>
 <p class="sub">Complete seu perfil quando puder. Nada aqui bloqueia suas vendas nem o Escritório — só o saque fica bloqueado até o dono aprovar seus documentos.</p>
 <form onsubmit="return saveExtra(event)" id="extraForm">
 <label>RG<input id="exRg" placeholder="Seu RG" autocomplete="off"></label>
@@ -580,7 +589,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <div id="ownerLogin">
 <form onsubmit="return ownerLogin(event)">
 <input type="email" placeholder="E-mail do dono" id="ownerEmail" autocomplete="username" style="display:none">
-<input required type="password" placeholder="Código do dono" id="ownerCode" autocomplete="current-password">
+<input required type="password" placeholder="Senha do dono" id="ownerCode" autocomplete="current-password">
 <button class="btn">Entrar na Área do Dono</button><p id="ownerOk"></p></form>
 <p class="note" id="ownerNote">Área restrita ao dono da Vivarth.</p>
 </div>
@@ -635,7 +644,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <div id="view-privacidade" class="view"><main><h1>Política de Privacidade</h1><p>Os dados informados neste site (nome, CPF, telefone, e-mail e endereço) são usados apenas para processar pedidos, cadastros de consultor e divulgador, e para o contato necessário sobre compras e entregas. Os dados não são vendidos nem compartilhados com terceiros, salvo quando exigido por lei ou para a entrega do pedido. O texto completo desta política será atualizado pelo dono da Vivarth.</p></main></div>
 <div id="view-termos" class="view"><main><h1>Termos de Uso</h1><p>Ao comprar ou se cadastrar neste site, você concorda com os preços, prazos e condições informados na finalização do pedido. Os valores de exemplo do plano de carreira não são promessa de ganho. Os termos completos serão atualizados pelo dono da Vivarth.</p></main></div>
 <div id="view-trocas" class="view"><main><h1>Trocas e Devoluções</h1><p>Você pode solicitar a troca ou a devolução em até 7 dias corridos após o recebimento, desde que o produto esteja lacrado e sem sinais de uso. Para solicitar, fale com a Vivarth pelo WhatsApp informando o número do pedido. As regras completas serão atualizadas pelo dono da Vivarth.</p></main></div>
-<div id="view-rastrear" class="view"><main><h1>Rastrear Pedido</h1><p>Digite o código de rastreio enviado após a confirmação do pagamento.</p><form onsubmit="document.getElementById('trcOk').textContent='Digite o código enviado após a confirmação do pagamento. Se ainda não recebeu o código, fale com a Vivarth pelo WhatsApp.';return false"><input required placeholder="Código do pedido ou de rastreio"><button class="btn">Rastrear</button><p id="trcOk"></p></form></main></div>
+<div id="view-rastrear" class="view"><main><h1>Rastrear Pedido</h1><p>Digite o número do pedido enviado após a confirmação.</p><form onsubmit="return trackOrder(event)"><input required placeholder="Número do pedido — ex.: VIV-XXXXXX" id="trcInput"><button class="btn">Rastrear</button><p id="trcOk"></p></form></main></div>
 
 <footer><div class="foot">
 <div><a href="#/" aria-label="Vivarth — página inicial"><span class="logoimg foot" style="margin-bottom:10px"><img src="img/logo-oficial.png" alt="Vivarth"></span></a><p>Beleza que transforma. Oportunidade que realiza.</p></div>
@@ -654,6 +663,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <h3>Finalizar pedido</h3><p class="note" id="cartSponsor" style="display:none"></p><p class="note">Pix ou cartão em até 3x. <span style="font-size:12px;color:#666">Pagamento simulado por enquanto.</span></p>
 <label>Nome<input id="ckNome" placeholder="Nome completo"></label><br><br>
 <label>Endereço<input id="ckEnd" placeholder="Endereço de entrega"></label><br><br>
+<label>CEP<input id="ckCep" placeholder="00000-000" inputmode="numeric" maxlength="9"></label><br><br>
 <select id="ckPay"><option>Pix</option><option>Cartão de crédito</option></select><br><br>
 <button class="btn" onclick="checkout()">Confirmar pedido</button>
 <p id="ckOk"></p><button class="hbtn" onclick="toggleCart(false)">Fechar</button></div>
@@ -676,10 +686,6 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 // NUNCA coloque aqui a chave service_role/secret.
 const SUPABASE_URL = "https://ayjhtartapdlsuynfqwm.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_NrM6Av7TxUeEOU6GmSILmg_rfIw_S-_";
-// Código da Área do Dono usado SOMENTE no modo demonstração (sem Supabase).
-// Com o Supabase ligado, o dono entra com e-mail + senha de admin e este
-// código não é usado. No demo ele é visível para quem lê o arquivo.
-const OWNER_CODE = "VIVARTH-DONO";
 let currentCpf = null;
 // Convite/recuperação do Supabase chega com tokens no fragmento da URL
 // (#access_token=...&type=invite ou type=recovery). Capturar ANTES de
@@ -871,6 +877,19 @@ async function sbInit(){
     if(SB_AUTH_LINK) showNewPassword(true);
   }
 }
+// "Esqueci minha senha" na aba ID: a recuperação é por e-mail — alterna
+// para a aba E-mail e foca o campo de e-mail, em vez de pedir e-mail no campo de ID.
+function forgotPasswordLink(){
+  if(loginTab!=='email'){
+    setLoginTab('email');
+    var f=document.getElementById('loginId');
+    if(f) setTimeout(function(){ try{ f.focus(); }catch(e){} },50);
+    var out=document.getElementById('loginOk');
+    if(out) out.textContent='Digite seu e-mail acima e toque em "Esqueci minha senha" de novo para receber o link.';
+    return;
+  }
+  forgotPassword();
+}
 async function forgotPassword(){
   if(!sb){ const out=document.getElementById('loginOk'); if(out) out.textContent='Você está no modo demonstração: a senha é a criada no cadastro. Se esqueceu, fale com o dono da Vivarth.'; return; }
   const email=(document.getElementById('loginId').value||'').trim();
@@ -972,7 +991,7 @@ function selectKit(name){ selectedKit=name; renderKits(); }
 function showPayStep(kit){ const ps=document.getElementById('payStep'); if(!ps) return; ps.style.display='block';
   document.getElementById('payKitName').textContent=kit; document.getElementById('payKitPrice').textContent=br(kitOf(kit).price);
   if(ps.scrollIntoView) try{ps.scrollIntoView({behavior:'smooth'});}catch(e){} }
-const CATS=['Todos','Perfumes','Body Splash','Cuidados com a Pele','Saúde','Cuidados com o Cabelo','Perfumes Premium','Kits','Linhas','Outlet'];
+const CATS=['Todos','Perfumes','Body Splash','Cuidados com a Pele','Saúde','Perfumes Premium','Kits','Linhas','Lançamentos'];
 let cart=ls('vivarth_cart',[]);
 let couponOn=false;
 let seen=ls('vivarth_seen',[]);
@@ -991,7 +1010,8 @@ async function lookupSponsor(code){
   else { const c=dedupeConsultants().find(function(x){ return x.code===code; }); if(c) found={code:c.code,nome:c.nome}; }
   sponsorFound=found;
   if(sl){ if(found){ sl.style.color='#137333'; sl.textContent='Você foi indicado por '+found.nome; }
-    else { sl.style.color='#b3261e'; sl.textContent='ID não encontrado. Confira o código ou apague para cadastrar sem indicação.'; } }
+    else if(sb){ sl.style.color='#b3261e'; sl.textContent='ID não encontrado. Confira o código ou apague para cadastrar sem indicação.'; }
+    else { sl.style.color='#8a6d00'; sl.textContent='ID não encontrado neste aparelho — o cadastro continua e o patrocinador fica como não confirmado.'; } }
   const sbk=document.getElementById('sponsorBlock'), sbt=document.getElementById('sponsorBlockText'), av=document.getElementById('sponsorAvatar');
   if(found&&sbk){ sbk.classList.add('on'); if(sbt) sbt.textContent='Você foi indicado por '+found.nome+' • ID '+found.code; if(av) av.textContent=(found.nome||'V').trim().charAt(0).toUpperCase(); }
   return found;
@@ -999,8 +1019,14 @@ async function lookupSponsor(code){
 function queueSponsorLookup(){ clearTimeout(sponsorLookupTimer); const li=document.getElementById('leadIndicador'); sponsorLookupTimer=setTimeout(function(){ lookupSponsor(li?li.value:''); },350); }
 function acceptCookies(){ lsSet('vivarth_cookies_ok',true); document.getElementById('cookieBar').classList.remove('on'); }
 let session=ls('vivarth_session',null);
-const br=v=>v==null?'Preço a atualizar':'R$ '+v.toFixed(2).replace('.',',');
-const inst=v=>v==null?'':'em até 3x de '+br(v/3)+' sem juros';
+const br=v=>v==null?'Preço a atualizar':'R$ '+(Math.floor((v+1e-9)*100)/100).toFixed(2).replace('.',',');
+const inst=v=>{ if(v==null) return '';
+  // Parcelas que somam o preço exato: as duas primeiras iguais e a
+  // última com o centavo de diferença (ex.: R$ 119,99 = 2× R$ 39,99 + R$ 40,01).
+  var base=Math.floor(v/3*100)/100;
+  var last=Math.round((v-2*base)*100)/100;
+  if(Math.abs(last-base)<0.005) return 'em até 3x de '+br(base)+' sem juros';
+  return 'em até 3x sem juros: 2x de '+br(base)+' + 1x de '+br(last); };
 function myConsultant(){ if(sbProfile) return sbProfile; var c=myOfficeCode(); if(!c) return null;
   return ls('vivarth_consultants',[]).find(function(x){ return x.code===c; })||null; }
 function myDisc(){ var me=myConsultant(); if(!me) return 0;
@@ -1042,7 +1068,7 @@ function goldShow(num){ goldSelNum=num;
  var d=document.getElementById('goldDetail'); if(!d) return;
  var sex=goldTabSex, p=goldFind(sex,num), label='Vivarth Gold Nº '+goldPad(num), sexLabel=sex==='M'?'Masculino':'Feminino';
  if(!p){ d.innerHTML='<div class="goldDetail"><div class="gd-ph"><span class="phold">VIVARTH<small>FOTO EM BREVE</small></span></div><div class="gd-bd"><h3>'+label+' — '+sexLabel+'</h3><p class="gd-soon">Em breve</p><p>Foto em breve — o Maicon vai enviar a foto deste número.</p><p class="sub">Preço único da linha Gold: R$ 119,99.</p></div></div>'; return; }
- var ep=effPrice(p), cb=isConsultBuy(p), photo=(p.photos&&p.photos.length&&p.photos[0].indexOf('img/')===0)?'<img src="'+p.photos[0]+'" alt="'+label+'">':'<span class="phold">VIVARTH<small>FOTO EM BREVE</small></span>';
+ var ep=effPrice(p), cb=isConsultBuy(p), photo=(p.photos&&p.photos.length)?'<img src="'+p.photos[0]+'" alt="'+label+'">':'<span class="phold">VIVARTH<small>FOTO EM BREVE</small></span>';
  d.innerHTML='<div class="goldDetail"><div class="gd-ph">'+photo+'</div><div class="gd-bd"><span class="line-label">Vivarth Gold • '+sexLabel+'</span><h3>'+label+'</h3><p>'+(p.desc||'')+'</p><p>'+(cb?'<span class="old">de '+br(p.price)+'</span><br>':'')+'<span class="price">'+br(ep)+'</span> <span style="font-size:12px;color:#666">'+(cb?'preço de consultor • ':'')+inst(ep)+(p.pv?' • '+p.pv+' PV':'')+'</span></p><p><button class="btn gold" onclick="add(\''+p.id+'\',1)">COMPRAR</button> <button class="hbtn" onclick="openModal(\''+p.id+'\')">Ver detalhes</button></p></div></div>';
 }
 function render(){
@@ -1050,17 +1076,15 @@ function render(){
  const cat=new URLSearchParams(location.hash.split('?')[1]||'').get('cat')||'Todos';
  document.getElementById('tabs').innerHTML=CATS.map(c=>'<button class="'+(c===cat?'on':'')+'" onclick="go(\'#/?cat=\'+encodeURIComponent(\''+c+'\'))">'+c+'</button>').join('');
  const list=q?PRODUCTS.filter(p=>p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q))
-   :PRODUCTS.filter(p=>cat==='Todos'||cat==='Linhas'?true:cat==='Outlet'||cat==='Lançamentos'?!!p.price:p.cat===cat);
+   :PRODUCTS.filter(p=>cat==='Todos'||cat==='Linhas'?true:cat==='Outlet'?!!p.oldPrice:cat==='Lançamentos'?!!p.price:p.cat===cat);
  document.getElementById('grid').innerHTML=list.length?list.map(card).join(''):'<p>Nenhum produto encontrado. <a href="#/"><b>Ver todos os produtos</b></a></p>';
  document.getElementById('secProdutos').style.display=(cat!=='Todos'&&cat!=='Linhas'||q)?'block':'none';
  if(cat==='Linhas'&&!q){ const el=document.getElementById('secLinhas'); if(el) el.scrollIntoView(); }
  var priced=PRODUCTS.filter(p=>p.price);
  var byId=function(id){return PRODUCTS.find(function(p){return p.id===id;});};
  var shelf=function(ids){return ids.map(byId).filter(Boolean).map(card).join('');};
- document.getElementById('shelfPara').innerHTML=shelf(['bs00','bs01','bs02']);
- goldTab(goldTabSex);
- document.getElementById('shelfDesc').innerHTML=shelf(['gold03','gold04']);
- document.getElementById('shelfNew').innerHTML=shelf(['arteviver','gold02','thermo','creatina']);
+ document.getElementById('shelfPara').innerHTML=shelf(['bs00','gold00','gold01','gold02']);
+ document.getElementById('shelfNew').innerHTML=shelf(['gold00','gold01','gold02','bs00']);
  var lastEl=document.getElementById('secLast');
  if(seen.length){ lastEl.style.display='block'; document.getElementById('shelfLast').innerHTML=seen.map(id=>PRODUCTS.find(p=>p.id===id)).filter(Boolean).map(card).join(''); } else { lastEl.style.display='none'; }
  document.getElementById('cartN').textContent=cart.reduce((a,i)=>a+i.qty,0); const fn=document.getElementById('favN'); if(fn) fn.textContent=favs.length;
@@ -1099,18 +1123,37 @@ function cartPrice(i){ const p=PRODUCTS.find(x=>x.id===i.id); if(!p) return 0; i
 function addConsult(id){ const p=PRODUCTS.find(x=>x.id===id); if(!p||!p.price||!myOfficeCode()) return; const it=cart.find(x=>x.id===id&&x.consult); if(it)it.qty=Math.min(20,it.qty+1); else cart.push({id:id,qty:1,consult:true}); lsSet('vivarth_cart',cart); render(); toggleCart(true); }
 function add(id,qty){const p=PRODUCTS.find(x=>x.id===id);if(!p||!p.price)return;qty=Math.max(1,Math.min(20,parseInt(qty,10)||1));const cb=isConsultBuy(p);const it=cart.find(x=>x.id===id&&!!x.consult===cb);if(it)it.qty+=qty;else cart.push({id,qty:qty,consult:cb});lsSet('vivarth_cart',cart);if(!seen.includes(id)){seen.unshift(id);seen=seen.slice(0,4);lsSet('vivarth_seen',seen);}document.getElementById('lastSeen').textContent='Você viu estes produtos nesta visita.';render();toggleCart(true);}
 function changeQty(id,delta,consult){const it=cart.find(x=>x.id===id&&!!x.consult===!!consult);if(!it)return;it.qty+=delta;if(it.qty<1)cart=cart.filter(x=>x!==it);if(it.qty>20)it.qty=20;lsSet('vivarth_cart',cart);render();toggleCart(true);}
-function applyCoupon(){var v=(document.getElementById('ckCoupon').value||'').trim().toUpperCase();if(cart.some(i=>i.consult)){couponOn=false;document.getElementById('couponOk').textContent='O cupom não vale para produtos com preço de consultor.';toggleCart(true);return;}if(v==='VIVARTH10'&&(ls('vivarth_coupon_used',false)||ls('vivarth_orders',[]).length)){couponOn=false;document.getElementById('couponOk').textContent='Este cupom é só para a primeira compra e já foi usado neste aparelho.';}else if(v==='VIVARTH10'){couponOn=true;document.getElementById('couponOk').textContent='Cupom VIVARTH10 aplicado: 10% OFF na sua primeira compra.';}else{couponOn=false;document.getElementById('couponOk').textContent='Cupom inválido. Confira o código e tente de novo.';}toggleCart(true);}
+function applyCoupon(){var v=(document.getElementById('ckCoupon').value||'').trim().toUpperCase();if(cart.some(i=>i.consult)){couponOn=false;document.getElementById('couponOk').textContent='O cupom não vale para produtos com preço de consultor.';toggleCart(true);return;}if(v==='VIVARTH10'&&ls('vivarth_coupon_used',false)){couponOn=false;document.getElementById('couponOk').textContent='Este cupom é só para a primeira compra e já foi usado neste aparelho.';}else if(v==='VIVARTH10'){couponOn=true;document.getElementById('couponOk').textContent='Cupom VIVARTH10 aplicado: 10% OFF na sua primeira compra.';}else{couponOn=false;document.getElementById('couponOk').textContent='Cupom inválido. Confira o código e tente de novo.';}toggleCart(true);}
 function copyCoupon(){var c='VIVARTH10';if(navigator.clipboard)navigator.clipboard.writeText(c);alert('Cupom copiado: '+c);}
 function toggleCart(open){document.getElementById('drawer').classList.toggle('on',open);if(open){document.getElementById('cartItems').innerHTML=cart.length?cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);const cf=i.consult?1:0;return '<p><b>'+p.name+'</b>'+(i.consult?' <span style="color:#8a6d00;font-weight:800">(preço de consultor)</span>':'')+'<br>'+br(cartPrice(i))+' &nbsp;<button class="qtybtn" aria-label="Diminuir" onclick="changeQty(\''+i.id+'\',-1,'+cf+')">−</button> '+i.qty+' <button class="qtybtn" aria-label="Aumentar" onclick="changeQty(\''+i.id+'\',1,'+cf+')">+</button> &nbsp;<button class="hbtn" onclick="changeQty(\''+i.id+'\',-999,'+cf+')">Remover</button></p>'}).join(''):'<p>Sacola vazia.</p>';
 const sp=session?session.code:parseIndicador();const cs=document.getElementById('cartSponsor');if(cs){cs.style.display=sp?'block':'none';cs.textContent=sp?('Compra pelo consultor '+sp+' — a venda fica registrada para ele.') :'';}const t=cart.reduce((a,i)=>a+i.qty*cartPrice(i),0);const pub=cart.filter(i=>!i.consult).reduce((a,i)=>a+i.qty*cartPrice(i),0);const disc=couponOn?Math.round(pub*0.10*100)/100:0;const tt=t-disc;document.getElementById('cartTotal').innerHTML=(disc?'<p>Desconto VIVARTH10: -'+br(disc)+'</p>':'')+'<p>Frete: '+(tt>=149.99?'<b>grátis</b>':'calculado na confirmação')+'</p><b>Total: '+br(tt)+'</b>';document.getElementById('shipBar').style.width=Math.min(100,tt/149.99*100)+'%';document.getElementById('shipInfo').innerHTML=tt>=149.99?'<p class="note">Você ganhou <b>frete grátis</b>!</p>':'<p style="font-size:13px">Faltam '+br(149.99-tt)+' para o frete grátis.</p>';}}
-async function checkout(){const nome=document.getElementById('ckNome').value.trim();const end=document.getElementById('ckEnd').value.trim();if(!nome||!end||!cart.length){document.getElementById('ckOk').textContent='Informe seu nome, o endereço de entrega e adicione produtos à sacola.';return;}const t=cart.reduce((a,i)=>a+i.qty*cartPrice(i),0);const pub=cart.filter(i=>!i.consult).reduce((a,i)=>a+i.qty*cartPrice(i),0);const disc=couponOn?Math.round(pub*0.10*100)/100:0;const total=t-disc;const items=cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);return {id:i.id,qty:i.qty,price:cartPrice(i),pv:p.pv||0,consult:!!i.consult};});const sponsor=session?session.code:(parseIndicador()||null);
+async function checkout(){const nome=document.getElementById('ckNome').value.trim();const end=document.getElementById('ckEnd').value.trim();const cep=onlyDigits(document.getElementById('ckCep').value);if(!nome||!end||!cep||cep.length!==8||!cart.length){document.getElementById('ckOk').textContent='Informe seu nome, o endereço e o CEP de entrega (8 números) e adicione produtos à sacola.';return;}const addr=end+' — CEP '+cep.slice(0,5)+'-'+cep.slice(5);const t=cart.reduce((a,i)=>a+i.qty*cartPrice(i),0);const pub=cart.filter(i=>!i.consult).reduce((a,i)=>a+i.qty*cartPrice(i),0);const disc=couponOn?Math.round(pub*0.10*100)/100:0;const total=t-disc;const items=cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);return {id:i.id,qty:i.qty,price:cartPrice(i),pv:p.pv||0,consult:!!i.consult};});const sponsor=session?session.code:(parseIndicador()||null);
+const confirmHtml=function(orderNo,pay,tot){ return '<p style="font-size:18px"><b>Pedido registrado!</b></p><p style="font-size:22px">Número do pedido: <b>'+esc(orderNo)+'</b></p><p>Total '+br(tot)+' — pagamento escolhido: '+esc(pay)+' (simulado — nenhum valor foi cobrado).</p><p><b>Próximo passo:</b> guarde o número do pedido e fale com a Vivarth pelo WhatsApp para confirmar o pagamento e a entrega. Você também pode acompanhar o pedido em <b>Rastrear Pedido</b> com este número.</p>'; };
 if(sb){
-  const r=await sb.rpc('create_order',{p_customer_name:nome,p_address:end,p_payment:document.getElementById('ckPay').value,p_items:items,p_coupon:couponOn?'VIVARTH10':null,p_consultant_code:sponsor});
+  const r=await sb.rpc('create_order',{p_customer_name:nome,p_address:addr,p_payment:document.getElementById('ckPay').value,p_items:items,p_coupon:couponOn?'VIVARTH10':null,p_consultant_code:sponsor});
   if(r.error){ document.getElementById('ckOk').textContent=sbMsg(r.error,'Não foi possível registrar o pedido. Tente de novo.'); return; }
-  document.getElementById('ckOk').textContent='Pedido '+r.data.order_no+' registrado! Total '+br(Number(r.data.total))+'. Pagamento escolhido: '+document.getElementById('ckPay').value+' (demonstração — ainda não é cobrado). Guarde o número do pedido.';
+  document.getElementById('ckOk').innerHTML=confirmHtml(r.data.order_no,document.getElementById('ckPay').value,Number(r.data.total));
   if(couponOn)lsSet('vivarth_coupon_used',true);cart=[];lsSet('vivarth_cart',[]);couponOn=false;render();if(session)renderOffice();return;
 }
-const orderNo='VIV-'+Date.now().toString(36).toUpperCase();await saveRecord('orders',{order_no:orderNo,customer_name:nome,address:end,payment:document.getElementById('ckPay').value,total:total,items:items,consultant_code:sponsor,sponsor_code:sponsor,coupon:couponOn?'VIVARTH10':null,discount:disc,status:'aguardando pagamento'});document.getElementById('ckOk').textContent='Pedido '+orderNo+' registrado! Pagamento escolhido: '+document.getElementById('ckPay').value+' (demonstração — ainda não é cobrado). Guarde o número do pedido.';if(couponOn)lsSet('vivarth_coupon_used',true);cart=[];lsSet('vivarth_cart',[]);couponOn=false;render();if(session)renderOffice();}
+const orderNo='VIV-'+Date.now().toString(36).toUpperCase();await saveRecord('orders',{order_no:orderNo,customer_name:nome,address:addr,cep:cep,payment:document.getElementById('ckPay').value,total:total,items:items,consultant_code:sponsor,sponsor_code:sponsor,coupon:couponOn?'VIVARTH10':null,discount:disc,status:'aguardando pagamento'});document.getElementById('ckOk').innerHTML=confirmHtml(orderNo,document.getElementById('ckPay').value,total);if(couponOn)lsSet('vivarth_coupon_used',true);cart=[];lsSet('vivarth_cart',[]);couponOn=false;render();if(session)renderOffice();}
+// Rastrear pedido: consulta real — primeiro neste aparelho (localStorage)
+// e, com o Supabase ligado, uma tentativa honesta na tabela de pedidos
+// (o RLS só devolve pedidos do próprio comprador/consultor logado).
+async function trackOrder(e){ e.preventDefault();
+  const code=(document.getElementById('trcInput').value||'').trim().toUpperCase();
+  const out=document.getElementById('trcOk');
+  if(!code){ out.textContent='Digite o número do pedido.'; return false; }
+  const show=function(o){ out.innerHTML='Pedido <b>'+esc(o.order_no)+'</b> encontrado.<br>Status: <b>'+esc(o.status||'registrado')+'</b> — total '+br(Number(o.total)||0)+' — pagamento: '+esc(o.payment||'—')+'.<br>Data: '+String(o.created_at||'').slice(0,10)+'.'; };
+  const found=ls('vivarth_orders',[]).find(function(o){ return String(o.order_no||'').toUpperCase()===code; });
+  if(found){ show(found); return false; }
+  if(sb){
+    try{
+      const r=await sb.from('orders').select('order_no,total,status,created_at,payment').eq('order_no',code).maybeSingle();
+      if(!r.error&&r.data){ show(r.data); return false; }
+    }catch(err){}
+  }
+  out.textContent='Não encontramos o pedido '+code+'. Confira o número ou fale com a Vivarth pelo WhatsApp.';
+  return false; }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function statusLabel(c){
   if(!c) return '';
@@ -1188,8 +1231,10 @@ async function registerConsultant(e){e.preventDefault();const d={};new FormData(
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email||'')) return fail1('email','Informe um e-mail válido.');
  const ind1=(d.indicador||'').toUpperCase().trim(); d.indicador=ind1;
  if(ind1){ const found1=await lookupSponsor(ind1);
-   if(!found1) return fail1('indicador','ID de quem indicou não encontrado. Confira o código ou apague para cadastrar sem indicação.'); }
- pendingLead={cpf:d.cpf,nome:d.nome.trim(),nascimento:d.nascimento,celular:d.celular,email:(d.email||'').trim(),indicador:ind1};
+   // No modo demonstração, patrocinador não encontrado neste aparelho não
+   // trava o cadastro: o ID fica registrado como não confirmado.
+   if(!found1&&sb) return fail1('indicador','ID de quem indicou não encontrado. Confira o código ou apague para cadastrar sem indicação.'); }
+ pendingLead={cpf:d.cpf,nome:d.nome.trim(),nascimento:d.nascimento,celular:d.celular,email:(d.email||'').trim(),indicador:ind1,sponsor_unconfirmed:!!ind1&&!sponsorFound};
  document.getElementById('leadOk').textContent='';
  showLeadStep2();
  return false;
@@ -1209,7 +1254,7 @@ async function registerConsultant(e){e.preventDefault();const d={};new FormData(
  if(!d.senha||d.senha.length<6) return fail('senha','Crie uma senha com pelo menos 6 caracteres.');
  const ind=(d.indicador||'').toUpperCase().trim(); d.indicador=ind;
  if(ind){ const found=await lookupSponsor(ind);
-   if(!found) return fail('indicador','ID de quem indicou não encontrado. Confira o código ou apague para cadastrar sem indicação.'); }
+   if(!found&&sb) return fail('indicador','ID de quem indicou não encontrado. Confira o código ou apague para cadastrar sem indicação.'); }
  document.getElementById('leadOk').textContent='Salvando seus dados, aguarde...';
  if(sb){ const ok=await sbRegister(d); if(ok){ pendingLead=null; e.target.reset(); restorePrivacy(); } return false; }
  const cons=dedupeConsultants();
@@ -1217,10 +1262,10 @@ async function registerConsultant(e){e.preventDefault();const d={};new FormData(
  if(dup){ currentCpf=dup.cpf; if(dup.kit) selectedKit=dup.kit;
    document.getElementById('leadOk').textContent='Este CPF já está cadastrado. Status: '+statusLabel(dup)+'.';
    if(!dup.code) showPayStep(dup.kit||selectedKit); showStatus(dup); return false; }
- const rec={code:null,cpf:d.cpf,nome:d.nome.trim(),endereco:'',nascimento:d.nascimento,celular:d.celular,email:d.email,pass_hash:hashPass(d.senha),sponsor_code:ind||null,kit:selectedKit,discount:kitOf(selectedKit).disc,status:'pendente',docs_status:'pendente',payment_status:'aguardando pagamento',payment_method:null,doc_name:null,face_name:null,doc_photo:null,face_photo:null,rejection_reason:null,approved_at:null,payment_confirmed_at:null,id_issued_at:null,created_at:new Date().toISOString()};
+ const rec={code:null,cpf:d.cpf,nome:d.nome.trim(),endereco:'',nascimento:d.nascimento,celular:d.celular,email:d.email,pass_hash:hashPass(d.senha),sponsor_code:ind||null,sponsor_unconfirmed:!!ind&&!sponsorFound,kit:selectedKit,discount:kitOf(selectedKit).disc,status:'pendente',docs_status:'pendente',payment_status:'aguardando pagamento',payment_method:null,doc_name:null,face_name:null,doc_photo:null,face_photo:null,rejection_reason:null,approved_at:null,payment_confirmed_at:null,id_issued_at:null,created_at:new Date().toISOString()};
  cons.push(rec); lsSet('vivarth_consultants',cons);
  currentCpf=d.cpf;
- document.getElementById('leadOk').textContent='Dados salvos! Agora pague o kit '+selectedKit+' para liberar seu ID e seu Escritório.';
+ document.getElementById('leadOk').textContent='Dados salvos! Agora pague o kit '+selectedKit+' para liberar seu ID e seu Escritório.'+(rec.sponsor_unconfirmed?' Patrocinador '+ind+' não confirmado neste aparelho.':'');
  const box=document.getElementById('newIdBox'); box.style.display='block';
  box.innerHTML='Cadastro de <b>'+esc(d.nome)+'</b> recebido.'+progressHtml(rec);
  showPayStep(selectedKit); showStatus(rec);
@@ -1238,7 +1283,7 @@ async function chooseKit(kit){
 }
 async function payKitCurrent(method){
   if(sb){
-    if(!sbUser) return;
+    if(!sbUser){ const po0=document.getElementById('payOk'); if(po0) po0.textContent='Volte e conclua o cadastro antes de pagar.'; go('#/consultor'); return; }
     const r=await sb.rpc('confirm_kit_payment_simulated',{p_method:method});
     const po=document.getElementById('payOk');
     if(r.error){ if(po) po.textContent=sbMsg(r.error); return; }
@@ -1251,7 +1296,7 @@ async function payKitCurrent(method){
     if(sbProfile.code) session={code:sbProfile.code,nome:sbProfile.nome};
     showStatus(sbProfile); showCongratsCard(sbProfile); return;
   }
-  if(!currentCpf) return;
+  if(!currentCpf){ const po1=document.getElementById('payOk'); if(po1) po1.textContent='Volte e conclua o cadastro antes de pagar.'; const lo1=document.getElementById('leadOk'); if(lo1) lo1.textContent='Volte e conclua o cadastro antes de pagar.'; go('#/consultor'); return; }
   const c=updateConsultant(currentCpf,{kit:selectedKit,discount:kitOf(selectedKit).disc,payment_status:'confirmado',payment_method:method,payment_confirmed_at:new Date().toISOString()});
   if(!c) return;
   const issued=maybeIssueId(currentCpf);
@@ -1278,7 +1323,7 @@ function restoreLeadDraft(){ const d=ls('vivarth_lead_draft',null); if(d){ const
   restorePrivacy(); }
 function clearLeadDraft(){ lsSet('vivarth_lead_draft',null); lsSet('vivarth_priv_ok',false); }
 document.addEventListener('input',function(e){ const t=e.target; if(!t||!t.id) return;
-  if(t.id==='leadNascimento') maskBirthDate(t);
+  if(t.id==='leadNascimento'||t.id==='statusNasc') maskBirthDate(t);
   if(/^lead/.test(t.id)) saveLeadDraft(); });
 document.addEventListener('change',function(e){ const t=e.target; if(!t||!t.id) return;
   if(t.id==='leadPrivacidade'&&t.checked) lsSet('vivarth_priv_ok',true); });
@@ -1290,7 +1335,7 @@ function showCongratsCard(c){
 }
 function showStatus(c){
   const box=document.getElementById('statusBox'); if(!box) return;
-  let h='<p><b>'+esc(c.nome)+'</b> — CPF '+esc(c.cpf)+'<br>Kit: <b>'+esc(c.kit||'—')+'</b><br>Status do cadastro: <b>'+statusLabel(c)+'</b></p>';
+  let h='<p><b>'+esc(c.nome)+'</b> — CPF '+esc(c.cpf)+'<br>Kit: <b>'+esc(c.kit||'—')+'</b>'+(c.sponsor_code&&c.sponsor_unconfirmed?'<br>Patrocinador '+esc(c.sponsor_code)+' não confirmado neste aparelho.':'')+'<br>Status do cadastro: <b>'+statusLabel(c)+'</b></p>';
   h+=progressHtml(c);
   if(c.status==='rejeitado'){ h+='<p>Seu cadastro <b>não foi aprovado</b>'+(c.rejection_reason?': '+esc(c.rejection_reason):'.')+' Confira os dados e documentos e faça um novo cadastro, se quiser.</p>'; }
   else if(sb&&!sbUser&&!c.code){ h+='<p>Para continuar (escolher kit e pagar), <a href="#/escritorio"><b>entre com seu e-mail e senha</b></a>.</p>'; }
@@ -1307,7 +1352,7 @@ function showStatus(c){
 async function checkStatus(e){ e.preventDefault(); const cpfEl=document.getElementById('statusCpf'); if(!cpfEl) return false; const cpf=onlyDigits(cpfEl.value); const box=document.getElementById('statusBox');
  if(sb){
    if(sbUser){ const p=await sbRefreshProfile(); if(p){ currentCpf=p.cpf; showStatus(p); return false; } }
-   const nasc=document.getElementById('statusNasc').value;
+   const nasc=parseBirthDate(document.getElementById('statusNasc').value);
    if(!nasc){ box.innerHTML='<p>Informe também sua data de nascimento para consultar o status.</p>'; return false; }
    const r=await sb.rpc('registration_status',{p_cpf:cpf,p_nascimento:nasc});
    if(r.error){ box.innerHTML='<p>'+esc(sbMsg(r.error))+'</p>'; return false; }
@@ -1315,7 +1360,7 @@ async function checkStatus(e){ e.preventDefault(); const cpfEl=document.getEleme
    showStatus(Object.assign({nome:'Seu cadastro',cpf:cpf},r.data)); return false;
  }
  const c=dedupeConsultants().find(function(x){ return onlyDigits(x.cpf)===cpf; }); if(!c){ box.innerHTML='<p>Nenhum cadastro encontrado com este CPF neste navegador. Confira o CPF ou faça o cadastro acima.</p>'; return false; } currentCpf=c.cpf; showStatus(c); return false; }
-let ownerAuthed=false; try { ownerAuthed=!sb&&sessionStorage.getItem('vivarth_owner')==='1'; } catch(e){}
+let ownerAuthed=false;
 async function ownerLogin(e){ e.preventDefault();
  if(sb){
    const email=document.getElementById('ownerEmail').value.trim().toLowerCase();
@@ -1327,26 +1372,13 @@ async function ownerLogin(e){ e.preventDefault();
    if(!sbIsAdmin){ ownerAuthed=false; document.getElementById('ownerOk').textContent='Este e-mail não tem permissão de dono. Confira o e-mail de administrador cadastrado.'; renderOwner(); return false; }
    ownerAuthed=true; await sbRefreshProfile(); renderOwner(); return false;
  }
- if(document.getElementById('ownerCode').value===OWNER_CODE){ ownerAuthed=true; try{ sessionStorage.setItem('vivarth_owner','1'); }catch(err){} renderOwner(); } else { document.getElementById('ownerOk').textContent='Código do dono incorreto.'; } return false; }
-async function ownerLogout(){ ownerAuthed=false; sbIsAdmin=false; try{ sessionStorage.removeItem('vivarth_owner'); }catch(err){}
+ document.getElementById('ownerOk').textContent='A Área do Dono exige o Supabase ligado: entre com o e-mail e a senha de administrador. No modo demonstração, a aprovação de documentos não está disponível.'; return false; }
+async function ownerLogout(){ ownerAuthed=false; sbIsAdmin=false;
  if(sb){ await sb.auth.signOut(); sbUser=null; sbProfile=null; session=null; }
  renderOwner(); }
 async function renderOwner(){ const login=document.getElementById('ownerLogin'), dash=document.getElementById('ownerDash'); if(!login||!dash) return; login.style.display=ownerAuthed?'none':'block'; dash.style.display=ownerAuthed?'block':'none'; if(!ownerAuthed) return;
-  if(sb){ return renderOwnerSb(); }
-  const cons=dedupeConsultants();
-  const order={pendente:0,aprovado:1,rejeitado:2};
-  cons.sort(function(a,b){ return (order[a.status]||9)-(order[b.status]||9); });
-  const list=document.getElementById('ownerList');
-  if(!cons.length){ list.innerHTML='<p>Nenhum cadastro ainda.</p>'; return; }
-  list.innerHTML=cons.map(function(c){
-    let h='<div style="border:1px solid #e8e2d4;border-radius:10px;padding:12px;margin:10px 0">';
-    h+='<p><b>'+esc(c.nome)+'</b> — CPF '+esc(c.cpf)+'<br>Endereço: '+esc(c.endereco||'—')+'<br>E-mail: '+esc(c.email)+' — Celular/WhatsApp: '+esc(c.celular)+'<br>Nascimento: '+esc(c.nascimento||'—')+' — Indicador (padrinho): '+(esc(c.sponsor_code)||'—')+' — Kit: <b>'+esc(c.kit||'—')+'</b><br>Status: <b>'+statusLabel(c)+'</b> — Documentos: <b>'+esc(c.docs_status||'pendente')+'</b> — Pagamento: <b>'+esc(c.payment_status||'—')+'</b>'+(c.payment_method?' ('+esc(c.payment_method)+', simulado)':'')+(c.code?' — ID: <b>'+esc(c.code)+'</b>':'')+(c.rejection_reason?'<br>Motivo da rejeição: '+esc(c.rejection_reason):'')+'</p>';
-    h+='<p style="font-size:13px">Documento: '+(c.doc_photo?'<br><img src="'+c.doc_photo+'" alt="Foto do documento" style="max-width:220px;border:1px solid #ddd">':esc(c.doc_name||'não enviado'))+'<br>Rosto: '+(c.face_photo?'<br><img src="'+c.face_photo+'" alt="Foto do rosto" style="max-width:220px;border:1px solid #ddd">':esc(c.face_name||'não enviado'))+'</p>';
-    h+='<p style="font-size:12px;color:#666">As fotos acima só aparecem neste navegador (modo demonstração).</p>';
-    if(c.docs_status==='em análise'){ h+='<button class="btn gold" onclick="approveConsultant(\''+esc(c.cpf)+'\')">Aprovar documentos</button> <button class="btn" onclick="rejectConsultant(\''+esc(c.cpf)+'\')">Rejeitar documentos</button>'; } else if(c.docs_status!=='aprovado'){ h+='<p style="font-size:12px;color:#666">Aguardando envio de documento e foto do rosto pelo Escritório.</p>'; }
-    if(c.code){ h+='<p>ID emitido: <b>'+esc(c.code)+'</b> — link: '+esc(referralLink(c.code))+'</p>'; }
-    return h+'</div>';
-  }).join('');
+  if(!sb){ const list=document.getElementById('ownerList'); if(list) list.innerHTML='<p>A Área do Dono exige o Supabase ligado. No modo demonstração, a aprovação de documentos não está disponível neste aparelho.</p>'; return; }
+  return renderOwnerSb();
 }
 async function renderOwnerSb(){
   const list=document.getElementById('ownerList');
@@ -1370,14 +1402,14 @@ async function renderOwnerSb(){
   list.innerHTML=parts.join('');
 }
 async function approveConsultant(id){
-  if(sb){ const r=await sb.rpc('admin_approve_consultant',{p_id:id});
+  if(!sb){ alert('A Área do Dono exige o Supabase ligado.'); return; }
+  const r=await sb.rpc('admin_approve_consultant',{p_id:id});
     if(r.error){ alert(sbMsg(r.error)); return; }
     renderOwner(); alert('Documentos aprovados. Saque de comissões liberado.'); return; }
-  const cur=dedupeConsultants().find(function(x){return onlyDigits(x.cpf)===onlyDigits(id);}); const c=updateConsultant(id,{status:(cur&&cur.code)?'ativo':'aprovado',docs_status:'aprovado',approved_at:new Date().toISOString(),rejection_reason:null}); if(!c) return; renderOwner(); alert('Documentos aprovados. Saque de comissões liberado para '+c.nome+'.'); }
 async function rejectConsultant(id){ const reason=prompt('Motivo da rejeição dos documentos (opcional — a pessoa vê no Escritório):',''); if(reason===null) return;
-  if(sb){ const r=await sb.rpc('admin_reject_consultant',{p_id:id,p_reason:(reason||'').trim()||null});
-    if(r.error){ alert(sbMsg(r.error)); return; } renderOwner(); return; }
-  const cur2=dedupeConsultants().find(function(x){return onlyDigits(x.cpf)===onlyDigits(id);}); updateConsultant(id,{status:(cur2&&cur2.code)?'ativo':'rejeitado',docs_status:'rejeitado',rejection_reason:(reason||'').trim()||null}); renderOwner(); }
+  if(!sb){ alert('A Área do Dono exige o Supabase ligado.'); return; }
+  const r=await sb.rpc('admin_reject_consultant',{p_id:id,p_reason:(reason||'').trim()||null});
+    if(r.error){ alert(sbMsg(r.error)); return; } renderOwner(); }
 async function officeLogin(e){e.preventDefault();
  const out=document.getElementById('loginOk');
  const pass=document.getElementById('loginPass').value;
@@ -1426,8 +1458,9 @@ function downline(code){ const cons=dedupeConsultants(); const levels=[]; let fr
 function docsState(me){
   const hasDoc=!!(me.doc_path||me.doc_photo||me.doc_name), hasFace=!!(me.face_path||me.face_photo||me.face_name);
   const approved=me.docs_status==='aprovado';
+  const label=function(sent){ return approved?'Aprovado':sent?'Enviado — em análise':me.docs_status==='rejeitado'?'Não aprovado — envie de novo':'Pendente'; };
   return {hasDoc:hasDoc,hasFace:hasFace,approved:approved,
-    docLabel:approved?'Aprovado':(hasDoc||hasFace)?'Enviado — em análise':me.docs_status==='rejeitado'?'Não aprovado — envie de novo':'Pendente',
+    docLabel:label(hasDoc),faceLabel:label(hasFace),
     addrLabel:me.endereco?'Salvo':'Pendente'};
 }
 function renderPendencias(me){
@@ -1435,12 +1468,44 @@ function renderPendencias(me){
   const st=docsState(me);
   const item=function(label,val,ok){ return '<div class="pend-item"><span>'+label+'</span><b class="'+(ok?'ok':'wait')+'">'+val+'</b></div>'; };
   el.innerHTML=item('Foto do documento',st.docLabel,st.approved)
-    +item('Foto do rosto',st.docLabel,st.approved)
+    +item('Foto do rosto',st.faceLabel,st.approved)
     +item('Endereço de entrega',st.addrLabel,!!me.endereco)
     +(st.approved?'<p class="note">Documentos aprovados: saque de comissões liberado.</p>'
       :'<p class="note">Você já pode vender e indicar. O <b>saque das comissões</b> fica bloqueado até o dono aprovar seus documentos.</p>')
     +(me.rejection_reason?'<p class="note">Motivo da não aprovação: '+esc(me.rejection_reason)+'</p>':'');
   const ds=document.getElementById('offDocsStatus'); if(ds) ds.innerHTML=el.innerHTML;
+}
+function publicPriceOf(id){ var p=PRODUCTS.find(function(x){ return x.id===id; }); return p&&p.price?p.price:0; }
+function resaleOfOrder(o,disc){ return (o.items||[]).reduce(function(a,i){ return a+i.qty*publicPriceOf(i.id)*disc; },0); }
+let lastWithdrawAvailable=0;
+// Solicitar saque (aba Ganhos): só aparece com documentos aprovados e
+// saldo disponível > 0. Não há tabela de saques no Supabase nesta fase:
+// o pedido fica registrado neste aparelho (localStorage) e o pagamento
+// depende do dono — sem prazo prometido.
+function renderWithdraw(me,available,approved){
+  const box=document.getElementById('offWithdrawBox'); if(!box||!me) return;
+  lastWithdrawAvailable=available||0;
+  const last=(ls('vivarth_withdrawals',[]).filter(function(w){ return w.code===me.code; }).slice(-1))[0];
+  let h='';
+  if(last) h+='<p class="note">Última solicitação de saque: <b>'+br(Number(last.amount)||0)+'</b> em '+String(last.created_at||'').slice(0,10)+' — registrada, aguardando o dono.</p>';
+  if(approved&&available>0){
+    h+='<p><button class="btn gold" onclick="requestWithdraw()">Solicitar saque de '+br(available)+'</button></p>';
+  }else if(!approved){
+    h+='<p class="note">Saque indisponível: seus documentos ainda não foram aprovados pelo dono. Envie documento e foto do rosto na aba Documentos.</p>';
+  }else{
+    h+='<p class="note">Saque indisponível: você ainda não tem saldo disponível para saque.</p>';
+  }
+  box.innerHTML=h;
+}
+function requestWithdraw(){
+  const me=myConsultant(); if(!me) return;
+  const box=document.getElementById('offWithdrawBox'); if(!box) return;
+  const available=lastWithdrawAvailable||0;
+  if(!(me.docs_status==='aprovado')||!(available>0)){ renderWithdraw(me,available,me.docs_status==='aprovado'); return; }
+  const list=ls('vivarth_withdrawals',[]);
+  list.push({code:me.code,amount:Math.round(available*100)/100,created_at:new Date().toISOString(),status:'solicitado'});
+  lsSet('vivarth_withdrawals',list);
+  box.innerHTML='<p class="note"><b>Solicitação de saque de '+br(available)+' registrada.</b> O pagamento depende do dono da Vivarth — fale com ele pelo WhatsApp para confirmar. Nenhum prazo foi prometido.</p>';
 }
 function ledgerHtml(entries){
   if(!entries||!entries.length) return '<p>Nenhum lançamento ainda. Vendas e kits da sua rede aparecem aqui.</p>';
@@ -1497,8 +1562,11 @@ async function renderOfficeSb(){
   const kl2=document.getElementById('offKitLine'); if(kl2) kl2.textContent='Kit '+me.kit+' — '+Math.round((me.kit?kitOf(me.kit).disc:0.50)*100)+'% de desconto nas suas compras';
   const rl2=document.getElementById('offResaleLabel'); if(rl2) rl2.textContent='Lucro de revenda ('+Math.round((me.kit?kitOf(me.kit).disc:0.50)*100)+'% das suas vendas)';
   const balanceTotal=(s.balance_total!=null?Number(s.balance_total):resale+indic+u1+u2+u3);
-  document.getElementById('offTotal').textContent=br(s.balance_available!=null?Number(s.balance_available):balanceTotal);
+  const balanceAvailable=(s.balance_available!=null?Number(s.balance_available):balanceTotal);
+  document.getElementById('offTotal').textContent=br(balanceTotal);
+  const oa=document.getElementById('offAvailable'); if(oa) oa.textContent=br(balanceAvailable);
   const ob=document.getElementById('offBlocked'); if(ob) ob.textContent=br(Number(s.balance_blocked)||0);
+  renderWithdraw(me,balanceAvailable,me.docs_status==='aprovado');
   renderPendencias(me);
   document.getElementById('offPP').textContent=pp+' PV';
   document.getElementById('offPG').textContent=pg+' PV';
@@ -1508,6 +1576,7 @@ async function renderOfficeSb(){
   document.getElementById('offU2').textContent=br(u2);
   document.getElementById('offU3').textContent=br(u3);
   document.getElementById('offLink').textContent=referralLink(me.code);
+  const _l2sb=document.getElementById('offLink2'); if(_l2sb) _l2sb.textContent=referralLink(me.code);
   if(me.foto_path){ try{ const s2=await sb.storage.from('documentos').createSignedUrl(me.foto_path,3600); if(s2.data) me.foto_url=s2.data.signedUrl; }catch(e){} }
   renderOfficeProducts();
   renderOfficeWelcome(me); renderOfficeActivation(me); renderOfficeExtra(me); maybeShowWelcomeModal(me);
@@ -1548,7 +1617,9 @@ function renderOffice(){ if(sb){ return renderOfficeSb(); } const me=session?ls(
  const pg=net.reduce((a,c)=>a+c.pv,0);
  officeCode=me.code;
  const discRate=myDisc();
- const resale=totOf(myOrders)*discRate;
+ // Lucro de revenda sobre o PREÇO PÚBLICO (public × desconto do kit),
+ // não sobre o total já descontado do pedido.
+ const resale=myOrders.reduce(function(a,o){ return a+resaleOfOrder(o,discRate); },0);
  const direct=net.filter(c=>c.level===1);
  const indic=direct.reduce((a,c)=>a+c.kit_value*0.10,0);
  const rate={1:0.05,2:0.03,3:0.02};
@@ -1559,8 +1630,10 @@ function renderOffice(){ if(sb){ return renderOfficeSb(); } const me=session?ls(
  document.getElementById('offName').textContent=me.nome; document.getElementById('offCode').textContent=me.code;
  const kl=document.getElementById('offKitLine'); if(kl) kl.textContent='Kit '+me.kit+' — '+Math.round(discRate*100)+'% de desconto nas suas compras';
  const rl=document.getElementById('offResaleLabel'); if(rl) rl.textContent='Lucro de revenda ('+Math.round(discRate*100)+'% das suas vendas)';
- document.getElementById('offTotal').textContent=br(approved?tot:0);
+ document.getElementById('offTotal').textContent=br(tot);
+ const oav=document.getElementById('offAvailable'); if(oav) oav.textContent=br(approved?tot:0);
  const ob=document.getElementById('offBlocked'); if(ob) ob.textContent=br(approved?0:tot);
+ renderWithdraw(me,approved?tot:0,approved);
  renderPendencias(me);
  document.getElementById('offPP').textContent=pp+' PV'; document.getElementById('offPG').textContent=pg+' PV';
  document.getElementById('offResale').textContent=br(resale); document.getElementById('offIndic').textContent=br(indic);
@@ -1574,7 +1647,7 @@ function renderOffice(){ if(sb){ return renderOfficeSb(); } const me=session?ls(
  document.getElementById('offLevelCounts').innerHTML=levelCountsHtml(counts);
  // Extrato: revenda própria + kit/vendas da rede (comissão até 3º nível; pontos sem limite)
  const entries=[];
- myOrders.forEach(function(o){ entries.push({created_at:o.created_at,description:'Venda pelo seu link ('+(o.order_no||'pedido')+')',level:0,pv:pvOf([o]),amount:o.total*discRate}); });
+ myOrders.forEach(function(o){ entries.push({created_at:o.created_at,description:'Venda pelo seu link ('+(o.order_no||'pedido')+')',level:0,pv:pvOf([o]),amount:resaleOfOrder(o,discRate)}); });
  net.forEach(function(c){
    if(c.kit_value){ entries.push({created_at:c.created_at,description:'Kit de '+c.nome+' ('+c.kit+')',level:c.level,pv:c.kit_pv,
      amount:(c.level===1?c.kit_value*0.10:0)+(rate[c.level]?c.kit_value*rate[c.level]:0)}); }
@@ -1652,9 +1725,6 @@ function renderOfficeExtra(me){
   setV('exBairro',fb.bairro); setV('exUf',fb.uf); setV('exCidade',fb.cidade);
   const sn=document.getElementById('exSemNumero'); if(sn) sn.checked=!!fb.semNumero;
   const done=extraComplete(me);
-  const n=document.getElementById('exStepN'); if(n) n.textContent=done?'2':'1';
-  const d1=document.getElementById('exDot1'); if(d1) d1.classList.toggle('on',true);
-  const d2=document.getElementById('exDot2'); if(d2) d2.classList.toggle('on',done);
   const ok=document.getElementById('exOk');
   if(ok&&done) ok.textContent='Dados complementares salvos ✓';
 }
@@ -1718,13 +1788,16 @@ function comboBullets(k){
 function renderOfficeActivation(me){
   const stepsEl=document.getElementById('offActSteps');
   const box=document.getElementById('offActivation');
+  const title=document.getElementById('offActTitle');
   if(!stepsEl||!box||!me) return;
   const paid=me.payment_status==='confirmado';
-  const dadosOk=extraComplete(me);
   const active=!!(me.code&&paid);
   const step=function(done,label){ return '<div class="act-step'+(done?' done':'')+'"><i>'+(done?'✓':'')+'</i>'+label+'</div>'; };
-  stepsEl.innerHTML='<div class="act-steps">'+step(true,'Cadastro')+step(dadosOk,'Dados')+step(paid,'Combo')+step(active,'Ativo')+'</div>';
-  box.innerHTML='<p class="sub" style="text-align:center;font-weight:800;color:#111">CONFIRA AS OPÇÕES DE COMBO DISPONÍVEIS</p><div class="combo-grid">'+KITS.map(function(k){
+  // Trilha de ativação: Cadastro → Combo → Ativo (dados complementares
+  // são pendência suave em "Meu cadastro", não passo da ativação).
+  stepsEl.innerHTML=active?'':'<div class="act-steps">'+step(true,'Cadastro')+step(paid,'Combo')+step(active,'Ativo')+'</div>';
+  if(title) title.style.display=active?'none':'';
+  var combosHtml='<p class="sub" style="text-align:center;font-weight:800;color:#111">CONFIRA AS OPÇÕES DE COMBO DISPONÍVEIS</p><div class="combo-grid">'+KITS.map(function(k){
     const isMine=me.kit===k.name;
     const isActive=isMine&&paid;
     const btn=isActive
@@ -1732,6 +1805,34 @@ function renderOfficeActivation(me){
       :'<button class="btn'+(k.name==='Intermediário'?' gold':'')+' cbtn" onclick="officeChooseCombo(\''+k.name+'\')">Quero essa opção</button>';
     return '<div class="combo-card'+(isActive?' active':'')+'"><div class="combo-head">'+(k.name==='Intermediário'?'<small>★ Recomendado</small>':'')+'Combo '+k.name+'</div><ul>'+comboBullets(k).map(function(b){ return '<li>'+b+'</li>'; }).join('')+'</ul><div class="recv">Receba</div><div class="recv" style="font-size:19px">'+k.pv+' Pontos</div><div class="cprice">'+br(k.price)+'</div>'+btn+'</div>';
   }).join('')+'</div>'+(active?'<p class="note">Seu cadastro está ativo com o Combo '+esc(me.kit)+' — '+Math.round(kitOf(me.kit).disc*100)+'% de desconto em todos os produtos da loja dentro do Escritório.</p>':'<p class="note">Escolha um combo e pague para ativar seu cadastro e liberar o desconto do kit em todos os produtos.</p>');
+  if(active){
+    // Consultor ativo: combos colapsados num cartão fino; "Seu resumo" vem primeiro.
+    box.innerHTML='<div class="pend-item"><span><b>Combo '+esc(me.kit)+' ativo</b> — '+Math.round(kitOf(me.kit).disc*100)+'% de desconto</span><button type="button" class="hbtn" id="offComboToggle" onclick="toggleCombos()">trocar combo ▾</button></div><div id="offComboFull" style="display:none">'+combosHtml+'</div>';
+    moveActivationAfterSummary(true);
+  }else{
+    box.innerHTML=combosHtml;
+    moveActivationAfterSummary(false);
+  }
+}
+function toggleCombos(){
+  const full=document.getElementById('offComboFull'), btn=document.getElementById('offComboToggle');
+  if(!full) return;
+  const open=full.style.display==='none';
+  full.style.display=open?'block':'none';
+  if(btn) btn.textContent=open?'esconder combos ▴':'trocar combo ▾';
+}
+function moveActivationAfterSummary(active){
+  const sec=document.getElementById('tab-overview'); if(!sec) return;
+  const kpi=sec.querySelector('.kpi'); if(!kpi) return;
+  const title=document.getElementById('offActTitle'), steps=document.getElementById('offActSteps'),
+    box=document.getElementById('offActivation'), pay=document.getElementById('offPayBox');
+  const nodes=[title,steps,box,pay].filter(Boolean);
+  if(active){
+    const ref=kpi.nextSibling;
+    nodes.forEach(function(n){ sec.insertBefore(n,ref); });
+  }else{
+    nodes.slice().reverse().forEach(function(n){ sec.insertBefore(n,sec.firstChild); });
+  }
 }
 async function officeChooseCombo(kit){
   const me=myConsultant(); if(!me) return;
@@ -1807,14 +1908,18 @@ async function saveLead(e,type){e.preventDefault();const d={};new FormData(e.tar
  await saveRecord(table,d);const msg='Cadastro enviado! Nossa equipe vai analisar e entrar em contato.';if(type==='divulgador')document.getElementById('divOk').textContent=msg;if(type==='trabalho')document.getElementById('trOk').textContent=msg;e.target.reset();return false;}
 function scrollLead(){ const el=document.getElementById('cadastroCard')||document.getElementById('lead'); if(el&&el.scrollIntoView) try{el.scrollIntoView({behavior:'smooth'});}catch(e){} const f=document.getElementById('leadCpf'); if(f) setTimeout(function(){ try{f.focus({preventScroll:true});}catch(e){} },450); }
 let simQty={};
+let simKit='Intermediário';
+function simKitSelect(kit,btn){ simKit=kit;
+  document.querySelectorAll('#simKitTabs button').forEach(function(b){ b.classList.toggle('on',b===btn); });
+  sim(); }
 function simProducts(){ const priced=PRODUCTS.filter(function(p){ return p.price; }); const withPhoto=priced.filter(function(p){ return p.photos&&p.photos.length; }); const rest=priced.filter(function(p){ return !(p.photos&&p.photos.length); }); return withPhoto.concat(rest).slice(0,6); }
 function renderSim(){ const g=document.getElementById('simGrid'); if(!g||g.children.length) return;
  g.innerHTML=simProducts().map(function(p){ const ph=(p.photos&&p.photos[0])?'<img src="'+p.photos[0]+'" alt="'+esc(p.name)+'">':'<span class="phold">VIVARTH<small>FOTO EM BREVE</small></span>';
   return '<div class="sim-item"><div class="sim-ph">'+ph+'</div><div class="sim-bd"><h3>'+esc(p.name)+'</h3><span class="sim-price">'+br(p.price)+'</span><span style="font-size:12px;color:#666">preço de venda</span><div class="sim-qty"><button type="button" aria-label="Diminuir quantidade de '+esc(p.name)+'" onclick="simChange(\''+p.id+'\',-1)">−</button><b id="simQty-'+p.id+'">0</b><button type="button" aria-label="Aumentar quantidade de '+esc(p.name)+'" onclick="simChange(\''+p.id+'\',1)">+</button></div></div></div>'; }).join(''); }
 function simChange(id,delta){ simQty[id]=Math.max(0,Math.min(99,(simQty[id]||0)+delta)); const el=document.getElementById('simQty-'+id); if(el) el.textContent=simQty[id]; sim(); }
 function sim(){ renderSim(); let total=0,items=0; simProducts().forEach(function(p){ const q=simQty[p.id]||0; total+=q*p.price; items+=q; });
- const gain=total*0.5; const t=document.getElementById('simTotal'); if(t) t.textContent=br(gain);
- const out=document.getElementById('simOut'); if(out) out.textContent=items?(items+' produto(s) selecionado(s).'):'Selecione produtos abaixo para simular.'; }
+ const gain=total*kitOf(simKit).disc; const t=document.getElementById('simTotal'); if(t) t.textContent=br(gain);
+ const out=document.getElementById('simOut'); if(out) out.textContent=items?(items+' produto(s) selecionado(s) — margem do kit '+simKit+' ('+Math.round(kitOf(simKit).disc*100)+'%). Estimativa.'):'Selecione produtos abaixo para simular.'; }
 document.addEventListener('click',function(e){ const sum=e.target.closest?e.target.closest('details.faqItem > summary'):null; if(!sum) return;
  const det=sum.parentElement; const willOpen=!det.open;
  document.querySelectorAll('details.faqItem').forEach(function(d){ if(d!==det){ d.open=false; const sm=d.querySelector('summary'); if(sm) sm.setAttribute('aria-expanded','false'); } });
@@ -1829,7 +1934,11 @@ function testiGoTo(i){ testiIndex=i; testiShow(); }
 function route(){const h=location.hash||'#/';const prodMatch=h.match(/^#\/produto\/([a-z0-9]+)/i);const view=prodMatch?'loja':h.startsWith('#/nova-senha')?'nova-senha':h.startsWith('#/consultor')?'consultor':h.startsWith('#/area-do-dono')?'dono':h.startsWith('#/escritorio')?'escritorio':h.startsWith('#/divulgador')?'divulgador':h.startsWith('#/trabalhe')?'trabalho':h.startsWith('#/faq')?'faq':h.startsWith('#/privacidade')?'privacidade':h.startsWith('#/termos')?'termos':h.startsWith('#/trocas')?'trocas':h.startsWith('#/rastrear')?'rastrear':'loja';document.body.classList.toggle('lp-mode',view==='consultor');document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));document.getElementById('view-'+view).classList.add('on');
  const ind=parseIndicador();
  if(ind){ const banner=document.getElementById('sponsorBanner'); banner.style.display='block'; document.getElementById('sponsorText').innerHTML='Consultor vinculado: <b>'+esc(ind)+'</b> · <a href="#/consultor"><b>SEJA UM CONSULTOR</b></a>'; lookupSponsor(ind).then(function(f){ if(f) document.getElementById('sponsorText').innerHTML='Você está comprando com <b>'+esc(f.nome)+'</b> ('+esc(f.code)+') · <a href="#/consultor"><b>SEJA UM CONSULTOR</b></a>'; }); const li=document.getElementById('leadIndicador'); if(li) li.value=ind; const sbk=document.getElementById('sponsorBlock'); if(sbk){ sbk.classList.add('on'); document.getElementById('sponsorBlockText').textContent='Patrocinador • ID '+ind; } const iw=document.getElementById('indicadorWrap'); if(iw) iw.style.display='none'; }
- render(); if(view==='escritorio') renderOffice(); if(view==='dono') renderOwner(); if(view==='consultor'){ renderKits(); renderSim(); sim(); restoreLeadDraft(); if(ind) lookupSponsor(ind); } window.scrollTo(0,0); if(prodMatch) openModal(prodMatch[1].toLowerCase());}
+ render(); if(view==='escritorio') renderOffice(); if(view==='dono') renderOwner(); if(view==='consultor'){ renderKits(); renderSim(); sim(); restoreLeadDraft(); if(ind) lookupSponsor(ind); }
+ var anchorMatch=h.match(/^#(sec[A-Za-z0-9_-]+)$/);
+ if(anchorMatch){ var aEl=document.getElementById(anchorMatch[1]); if(aEl&&aEl.scrollIntoView) aEl.scrollIntoView(); }
+ else window.scrollTo(0,0);
+ if(prodMatch) openModal(prodMatch[1].toLowerCase());}
 const _li=document.getElementById('leadIndicador'); if(_li) _li.addEventListener('input',queueSponsorLookup);
 window.addEventListener('hashchange',route);route(); sbInit(); if(!ls('vivarth_cookies_ok',false)) document.getElementById('cookieBar').classList.add('on');setInterval(()=>{const cur=[...document.querySelectorAll('.slide')].findIndex(s=>s.classList.contains('on'));slide((cur+1)%4)},6000);
 </script>
