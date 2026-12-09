@@ -25,7 +25,7 @@ Vivarth, com as fotos reais dos produtos.
 - Loja completa: abas por categoria (Perfumes, Body Splash, Cuidados com a
   Pele, Saúde, Cuidados com o Cabelo, Perfumes Premium, Kits e Presentes,
   Linhas e Outlet), busca, cards com preço atual, parcelamento em até 3x e botão COMPRAR (o selo
-  "-50% consultor" e o preço público riscado só aparecem para consultor logado), detalhe do
+  (o selo "-30%/-40%/-50% consultor" e o preço público riscado só aparecem para consultor logado), detalhe do
   produto com fotos e miniaturas, breadcrumb, código, progresso de frete
   grátis, campo de CEP com estimativa honesta (frete/prazo confirmados na
   finalização), abas Descrição / Entrega e troca / Pagamento, similares e
@@ -34,9 +34,11 @@ Vivarth, com as fotos reais dos produtos.
   barra de frete grátis e finalização com Pix ou cartão. Textos da loja,
   do cadastro e do Escritório foram enxugados no padrão da referência.
   Regra de preço: quem não é consultor paga o preço cheio do site; consultor
-  cadastrado e logado compra com 50% de desconto — na loja comum e no Escritório
-  Virtual (o preço de consultor aparece com o público riscado e o selo "-50%
-  consultor"). PV só aparece dentro do Escritório Virtual, para consultores logados. Cupom VIVARTH10 dá 10% OFF na primeira compra e é
+  cadastrado e logado compra com o desconto do kit que ele comprou — Básico 30%,
+  Intermediário 40%, Premium 50% — na loja comum e no Escritório Virtual (o preço
+  de consultor aparece com o público riscado e o selo "-30%/-40%/-50% consultor").
+  O desconto fica salvo no perfil do consultor; consultor antigo sem kit definido
+  mantém 50%. PV só aparece dentro do Escritório Virtual, para consultores logados. Cupom VIVARTH10 dá 10% OFF na primeira compra e é
   aplicado na sacola antes de finalizar o pedido. Produtos sem preço ou sem foto aparecem como
   "Em breve", sem botão COMPRAR, até o dono preencher preço e foto.
   Exceção: "A Arte de Viver — فن العيش" (perfume de nicho, frasco inspirado no
@@ -52,8 +54,8 @@ Vivarth, com as fotos reais dos produtos.
   Nº 03–05 ainda não têm foto real enviada; usam um marcador uniforme "VIVARTH —
   FOTO EM BREVE" até a foto chegar. O mesmo vale para os perfumes Premium
   e os kits.
-- Preços reais: Body Splash R$ 59,99 / R$ 29,99 consultor, 30 PV;
-  Vivarth Gold Nº 00–99 R$ 119,99 / R$ 59,99 consultor, 60 PV. Thermo Pro+,
+- Preços reais: Body Splash R$ 59,99 (consultor: R$ 41,99 com kit Básico, R$ 35,99 com Intermediário, R$ 29,99 com Premium), 30 PV;
+  Vivarth Gold Nº 00–99 R$ 119,99 (consultor: R$ 83,99 / R$ 71,99 / R$ 59,99), 60 PV. Thermo Pro+,
   Creatine Gummies e Bumby estão com preço a atualizar.
 - Seja um Consultor: página enxuta, nada travando a venda. Hero igual ao da
   referência: "O QUE VOCÊ FARIA COM MIL REAIS A MAIS EM SETE DIAS?" (MIL
@@ -64,12 +66,13 @@ Vivarth, com as fotos reais dos produtos.
   a validação." Primeiro o
   formulário curto (etapa 1: CPF, nome, nascimento, celular, e-mail, ID de
   quem indicou opcional e aceite de privacidade), depois a escolha de um dos
-  3 kits de exemplo (etapa 2: Básico 150 PV = 2× Gold + 1× Body Splash,
-  R$ 149,97; Intermediário 300 PV, R$ 299,94, "mais escolhido"; Premium
-  600 PV, R$ 599,88 — constante `KITS` no `index.html`, fácil de trocar) e
-  a criação da senha. Os kits de exemplo valem a regra geral de 50% (preço
-  do kit = soma dos preços de consultor); os kits definitivos terão
-  percentuais próprios por kit, a montar depois pelo Maicon.
+  3 kits (etapa 2: Básico 150 PV = 2× Gold + 1× Body Splash,
+  R$ 209,98 (de R$ 299,97, 30% de desconto nas compras); Intermediário 300 PV, R$ 359,96
+  (de R$ 599,94, 40%), "mais escolhido"; Premium 600 PV, R$ 599,94 (de R$ 1.199,88, 50%)
+  — constante `KITS` no `index.html`, fácil de trocar; preço do kit = soma dos preços
+  públicos dos itens menos o desconto do kit). No Supabase, o preço do kit vive em
+  `kit_price()` e o desconto em `kit_discount()` — ver `supabase-kit-discount.sql`,
+  que precisa ser rodado no painel do Supabase depois do `supabase.sql` principal.
   Ao digitar o ID ou abrir pelo link, aparece "Você foi indicado por
   <nome completo>"; sem ID, cadastra sem patrocinador. **Sem foto de
   documento/rosto e sem endereço no cadastro.** Pagou o kit (Pix ou
@@ -176,7 +179,8 @@ Genealogia sem limite de níveis: total de pessoas, contagem por nível
 nível, pontos e vendas de cada um. PP = compras próprias + kit próprio;
 PG = kits + compras de toda a descendência. Toda compra/kit na rede gera
 pontos para a linha ascendente e entra no extrato (origem, nível, PV e
-comissão). Comissões atuais (a confirmar): revenda 50%, indicação 10%
+comissão). Comissões atuais (a confirmar): revenda = desconto do kit do consultor
+(30/40/50%), indicação 10%
 do kit de cada indicado direto, unilevel 5%/3%/2% nos níveis 1–3.
 Carreira, premiações e bônus definitivos serão estudados depois; a
 tabela `points_ledger` já está estruturada para isso.
