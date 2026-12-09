@@ -288,9 +288,9 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <button class="hbtn cart" onclick="toggleCart(true)">Sacola (<span id="cartN">0</span>)</button>
 </header>
 <nav><div>
-<a href="#/?cat=Lançamentos">Lançamentos</a><a href="#/?cat=Perfumes">Perfumes</a><a href="#/?cat=Body Splash">Body Splash</a><a href="#/?cat=Cuidados com a Pele">Cuidados com a Pele</a><a href="#/?cat=Saúde">Saúde</a><a href="#/?cat=Kits">Kits e Presentes</a><a href="#/?cat=Linhas">Linhas</a>
+<a href="#/?cat=Lançamentos">Lançamentos</a><a href="#/?cat=Perfumes">Perfumes</a><a href="#/?cat=Perfumes de Nicho">Perfumes de Nicho</a><a href="#/?cat=Perfumes Exclusivos">Perfumes Exclusivos</a><a href="#/?cat=Body Splash">Body Splash</a><a href="#/?cat=Suplementação / Nutrição">Suplementação / Nutrição</a><a href="#/?cat=Cuidados Pessoais / Capilar">Cuidados Pessoais / Capilar</a><a href="#/?cat=Maquiagem">Maquiagem</a><a href="#/?cat=Vivarth Store">Vivarth Store</a><a href="#/?cat=Kits">Kits e Presentes</a><a href="#/?cat=Linhas">Linhas</a>
 </div></nav>
-<div class="popsearch"><b>Buscas populares:</b> <a href="#/?cat=Perfumes" onclick="setQ('Vivarth Gold')">Vivarth Gold</a> · <a href="#/?cat=Body Splash" onclick="setQ('Body Splash')">Body Splash</a> · <a href="#/?cat=Cuidados com a Pele" onclick="setQ('Bumby')">Bumby</a> · <a href="#/?cat=Saúde" onclick="setQ('Creatine')">Creatine Gummies</a> · <a href="#/?cat=Saúde" onclick="setQ('Thermo')">Thermo Pro+</a></div>
+<div class="popsearch"><b>Buscas populares:</b> <a href="#/?cat=Perfumes" onclick="setQ('Vivarth Gold')">Vivarth Gold</a> · <a href="#/?cat=Body Splash" onclick="setQ('Body Splash')">Body Splash</a> · <a href="#/?cat=Suplementação / Nutrição" onclick="setQ('Bumby')">Bumby</a> · <a href="#/?cat=Suplementação / Nutrição" onclick="setQ('Creatine')">Creatine Gummies</a> · <a href="#/?cat=Suplementação / Nutrição" onclick="setQ('Thermo')">Thermo Pro+</a></div>
 <div id="sponsorBanner" style="display:none;max-width:1200px;margin:14px auto 0;padding:0 16px"><p class="note"><span id="sponsorText"></span> <button class="hbtn" style="float:right" onclick="clearSponsor()" aria-label="Remover consultor vinculado">✕</button></p></div>
 
 <!-- LOJA -->
@@ -308,12 +308,16 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <section id="secLinhas"><h2>Nossas Linhas</h2><div class="lines">
 <div class="line gold"><img src="img/gold-00.jpg" alt="Vivarth Gold Nº 00"><h3>Vivarth Gold</h3><p>Perfumes numerados Nº 00 a 99. R$ 119,99.</p><a href="#secGold"><b>Conhecer a linha →</b></a></div>
 <div class="line"><img src="img/body-splash-n00.jpg" alt="Body Splash Vivarth N-00"><h3>Body Splash</h3><p>Masculino e feminino. R$ 59,99.</p><a href="#/?cat=Body Splash"><b>Conhecer a linha →</b></a></div>
-<div class="line"><img src="img/thermo-pro-1.jpg" alt="Thermo Pro+"><h3>Saúde</h3><p>Thermo Pro+ e Creatine Gummies.</p><a href="#/?cat=Saúde"><b>Conhecer a linha →</b></a></div>
-<div class="line"><img src="img/bumby-1.jpg" alt="Bumby"><h3>Cuidados com a Pele</h3><p>Bumby, creme corporal firmador.</p><a href="#/?cat=Cuidados com a Pele"><b>Conhecer a linha →</b></a></div>
+<div class="line"><img src="img/arte-de-viver.jpg" alt="فن العيش — perfume de nicho Vivarth"><h3>Perfumes de Nicho</h3><p><span dir="rtl" lang="ar">فن العيش</span> — em breve. Preço de referência da linha: R$ 299,00.</p><a href="#/?cat=Perfumes de Nicho"><b>Conhecer a linha →</b></a></div>
+<div class="line"><img src="img/thermo-pro-1.jpg" alt="Thermo Pro+"><h3>Suplementação / Nutrição</h3><p>Thermo Pro+, Creatine Gummies e Bumby.</p><a href="#/?cat=Suplementação / Nutrição"><b>Conhecer a linha →</b></a></div>
+<div class="line"><h3>Cuidados Pessoais / Capilar</h3><p>Shampoo, condicionador e creme dental — em breve.</p><a href="#/?cat=Cuidados Pessoais / Capilar"><b>Conhecer a linha →</b></a></div>
+<div class="line"><h3>Vivarth Store</h3><p>Camisas, bonés, adesivos, copos e chaveiros — em breve.</p><a href="#/?cat=Vivarth Store"><b>Conhecer a linha →</b></a></div>
 </div></section>
 <section id="secProdutos" style="display:none"><h2>Produtos</h2>
 <div class="tabs" id="tabs"></div><div class="grid" id="grid"></div></section>
 <section id="secGold"><h2>Vivarth Gold</h2><p class="sub">Perfumes numerados, inspirados nas fragrâncias importadas de grife. Alta fixação, com duração de até 8 horas na pele. Preço único R$ 119,99 — consultor compra com o desconto do kit (até 50%). Frascos iguais: só mudam a fragrância e o número.</p><div class="goldHero"><img src="img/gold-00-luxo.jpg" alt="Perfume Vivarth Gold Nº 00"></div><div class="tabs" id="goldTabs"><button type="button" class="on" onclick="goldTab('M',this)">Masculino — Nº 00 a 50</button><button type="button" onclick="goldTab('F',this)">Feminino — Nº 51 a 99</button></div><p class="sub">Digite o número do perfume que você quer:</p><div class="goldSearch"><input id="goldNumInput" type="text" inputmode="numeric" placeholder="Ex.: 20" aria-label="Número do perfume Gold" onkeydown="if(event.key==='Enter'){event.preventDefault();goldSearch();}"><button type="button" class="btn gold" onclick="goldSearch()">Pesquisar</button></div><p class="sub goldErr" id="goldErr"></p><div id="goldDetail"><p class="sub" style="margin:0">Digite o número do perfume que você quer e clique em Pesquisar.</p></div><p class="sub">Os demais números chegam conforme a tabelinha da Vivarth.</p></section>
+<section id="secNicho"><h2>Perfumes de Nicho</h2><p class="sub">Preço de referência da linha: R$ 299,00. O <span dir="rtl" lang="ar">فن العيش</span> está em breve — preço e data de lançamento a definir.</p><p><a href="#/?cat=Perfumes de Nicho"><b>Ver os perfumes de nicho →</b></a></p></section>
+<section id="secExclusivos"><h2>Perfumes Exclusivos</h2><p class="sub">Perfumes com embalagens exclusivas. Faixa de preço prevista: R$ 800,00 a R$ 900,00 — preço final a definir. Em breve.</p><p><a href="#/?cat=Perfumes Exclusivos"><b>Ver os perfumes exclusivos →</b></a></p></section>
 <div class="launch-banner"><h2>LANÇAMENTOS</h2></div>
 <section><div class="grid" id="shelfNew" style="margin-top:14px"></div></section>
 <section class="coupon"><h2>10% OFF na primeira compra</h2><div class="code">VIVARTH10</div><br><button class="btn" onclick="copyCoupon()">Copiar cupom</button></section>
@@ -544,6 +548,14 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <tr><td>Diamante Vivarth</td><td>Cruzeiro e relógios (Rolex)</td></tr>
 <tr><td>Lenda</td><td>Carros (inclusive importado) e viagem de luxo</td></tr></table></details>
 </div>
+<h2>Prêmios mensais por meta</h2>
+<div id="offMonthlyPrizes" style="border:1px solid #e5d9a8;background:#fffbe8;border-radius:10px;padding:12px;margin-bottom:12px">
+<p style="margin:0;font-size:13px;color:#555">Recompensas mensais por pontuação — em breve, a definir. Nenhuma recompensa tem entrega garantida nem é enviada automaticamente.</p>
+<table style="margin-top:8px"><tr><th>Meta do mês</th><th>Recompensa</th></tr>
+<tr><td>Pontuação mensal — faixa a definir</td><td>Camisa Vivarth</td></tr>
+<tr><td>Pontuação mensal — outra faixa a definir</td><td>Copo Vivarth</td></tr></table>
+<p style="margin:8px 0 0;font-size:12px;color:#666">As pontuações de cada faixa e as demais recompensas serão definidas. Exemplos do plano: bater uma pontuação no mês ganha uma camisa; outra pontuação ganha um copo.</p>
+</div>
 <h2>Seu potencial de ganhos</h2>
 <div id="offPotential" style="border:1px solid #e5d9a8;background:#fffbe8;border-radius:10px;padding:12px;margin-bottom:12px"></div>
 <p style="font-size:12px;color:#666">Exemplo a partir do plano da Vivarth, com os seus números reais onde há dados. Os valores variam conforme suas vendas e sua rede — não é garantia de renda.</p>
@@ -718,7 +730,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 
 <footer><div class="foot">
 <div><a href="#/" aria-label="Vivarth — página inicial"><span class="logoimg foot" style="margin-bottom:10px"><img src="img/logo-oficial.png" alt="Vivarth"></span></a><p>Beleza que transforma. Oportunidade que realiza.</p></div>
-<div><b>Comprar</b><p><a href="#/?cat=Perfumes">Perfumes</a><br><a href="#/?cat=Body Splash">Body Splash</a><br><a href="#/?cat=Saúde">Saúde</a><br><a href="#/?cat=Cuidados com a Pele">Cuidados com a Pele</a><br><a href="#/?cat=Kits">Kits e Presentes</a></p></div>
+<div><b>Comprar</b><p><a href="#/?cat=Perfumes">Perfumes</a><br><a href="#/?cat=Perfumes de Nicho">Perfumes de Nicho</a><br><a href="#/?cat=Perfumes Exclusivos">Perfumes Exclusivos</a><br><a href="#/?cat=Body Splash">Body Splash</a><br><a href="#/?cat=Suplementação / Nutrição">Suplementação / Nutrição</a><br><a href="#/?cat=Cuidados Pessoais / Capilar">Cuidados Pessoais / Capilar</a><br><a href="#/?cat=Maquiagem">Maquiagem</a><br><a href="#/?cat=Vivarth Store">Vivarth Store</a><br><a href="#/?cat=Kits">Kits e Presentes</a></p></div>
 <div><b>Empreender</b><p><a href="#/consultor">Seja um Consultor</a><br><a href="#/escritorio">Escritório Virtual</a></p></div>
 <div><b>Ajuda</b><p><a href="#/faq">Perguntas Frequentes (FAQ)</a><br><a href="#/trocas">Trocas e Devoluções</a><br><a href="#/rastrear">Rastrear Pedido</a></p></div>
 <div><b>Institucional</b><p><a href="#/privacidade">Política de Privacidade</a><br><a href="#/termos">Termos de Uso</a></p></div>
@@ -810,11 +822,11 @@ function renderOfficeProducts(){
   const q=qEl?(qEl.value||'').toLowerCase().trim():'';
   const cat=officeStoreCat||'Todos';
   if(shop){
-  const items=PRODUCTS.filter(function(p){ return p.price!=null
-    && (!q || (p.name||'').toLowerCase().includes(q) || (p.cat||'').toLowerCase().includes(q))
+  const items=PRODUCTS.filter(function(p){ return (!q || (p.name||'').toLowerCase().includes(q) || (p.cat||'').toLowerCase().includes(q) || (p.line||'').toLowerCase().includes(q))
     && (cat==='Todos' || p.cat===cat); });
   const ph=function(p){ return (p.photos&&p.photos[0])?'<img loading="lazy" src="'+p.photos[0]+'" alt="'+esc(p.name)+'">':'<span class="phold">VIVARTH<small>FOTO EM BREVE</small></span>'; };
   shop.innerHTML=items.length?items.map(function(p){
+    if(p.price==null) return '<div class="off-item"><div class="off-ph">'+ph(p)+'</div><div class="off-bd"><h3>'+esc(p.name)+'</h3><span class="price">Em breve</span><span style="font-size:12px;color:#666">Preço e foto a definir</span><div class="off-actions"><span class="soon">Em breve</span></div></div></div>';
     var cp=consultPrice(p); return '<div class="off-item"><div class="off-ph">'+ph(p)+'</div><div class="off-bd"><h3>'+esc(p.name)+'</h3><span class="old">'+br(p.price)+'</span><span class="price">'+br(cp!=null?cp:p.price)+'</span><span style="font-size:12px;color:#666">preço de consultor • '+Math.round(myDisc()*100)+'% de desconto'+(p.pv?' • '+p.pv+' PV':'')+'</span><div class="off-actions"><button type="button" class="btn gold" onclick="addConsult(\''+p.id+'\')">Comprar com desconto</button></div></div></div>';
   }).join(''):'<p>Nenhum produto encontrado com esse filtro.</p>';
   }
@@ -1035,12 +1047,24 @@ const PRODUCTS = [
  {id:'gold03',name:'Vivarth Gold Nº 03 — Masculino 100 ml',cat:'Perfumes',line:'Vivarth Gold',goldNum:3,goldSex:'M',price:119.99,consult:59.99,pv:60,icon:'🌟',photos:[],desc:'Perfume masculino 100 ml, linha numerada Vivarth Gold. Alta fixação, com duração de até 8 horas na pele.'},
  {id:'gold04',name:'Vivarth Gold Nº 04 — Masculino 100 ml',cat:'Perfumes',line:'Vivarth Gold',goldNum:4,goldSex:'M',price:119.99,consult:59.99,pv:60,icon:'🌟',photos:[],desc:'Perfume masculino 100 ml, linha numerada Vivarth Gold. Alta fixação, com duração de até 8 horas na pele.'},
  {id:'gold05',name:'Vivarth Gold Nº 05 — Masculino 100 ml',cat:'Perfumes',line:'Vivarth Gold',goldNum:5,goldSex:'M',price:119.99,consult:59.99,pv:60,icon:'🌟',photos:[],desc:'Perfume masculino 100 ml, linha numerada Vivarth Gold. Alta fixação, com duração de até 8 horas na pele.'},
- {id:'arteviver',name:'فن العيش',cat:'Perfumes',line:'Perfume de Nicho',price:null,consult:null,pv:null,icon:'✨',photos:['img/arte-de-viver.jpg'],comingSoon:true,desc:'Perfume de nicho. Frasco inspirado no Museu do Futuro de Dubai. Lançamento em breve — preço e data a definir.'},
+ {id:'arteviver',name:'فن العيش',cat:'Perfumes de Nicho',line:'Perfume de Nicho',price:null,consult:null,pv:null,icon:'✨',photos:['img/arte-de-viver.jpg'],comingSoon:true,desc:'Perfume de nicho. Frasco inspirado no Museu do Futuro de Dubai. Lançamento em breve — preço e data a definir.'},
+ {id:'excl01',name:'Perfume Exclusivo Vivarth — Embalagem Exclusiva',cat:'Perfumes Exclusivos',line:'Perfumes Exclusivos',price:null,consult:null,pv:null,icon:'💎',photos:[],desc:'Perfume exclusivo com embalagem exclusiva. Faixa de preço prevista: R$ 800,00 a R$ 900,00 — preço final a definir. Em breve.'},
  {id:'prem01',name:'Perfume Premium Vivarth — Autoral 100 ml',cat:'Perfumes Premium',price:null,consult:null,pv:null,icon:'💎',photos:[],desc:'Perfume premium autoral 100 ml.'},
  {id:'prem02',name:'Perfume Premium Vivarth — Árabe 100 ml',cat:'Perfumes Premium',price:null,consult:null,pv:null,icon:'💎',photos:[],desc:'Perfume premium com fragrância árabe, 100 ml.'},
- {id:'thermo',name:'Thermo Pro+ — Suplemento em cápsulas, 30 cápsulas',cat:'Saúde',price:null,consult:null,pv:null,icon:'💊',photos:['img/thermo-pro-1.jpg','img/thermo-pro-2.jpg'],desc:'Extrato de laranja moro, psyllium e cafeína. 30 cápsulas.'},
- {id:'creatina',name:'Creatine Gummies — Creatina em gomas, 60 gomas, frutas vermelhas, 5 g por porção',cat:'Saúde',price:null,consult:null,pv:null,icon:'🍬',photos:['img/creatine-gummies-1.jpg','img/creatine-gummies-2.jpg'],desc:'Creatina monohidratada em gomas, frutas vermelhas. 60 gomas.'},
- {id:'bumby',name:'Bumby — Creme Corporal Firmador 250 g, tecnologia Thermo',cat:'Cuidados com a Pele',price:null,consult:null,pv:null,icon:'🧴',photos:['img/bumby-1.jpg','img/bumby-2.jpg','img/bumby-3.jpg','img/bumby-4.jpg','img/bumby-5.jpg'],desc:'Creme corporal firmador 250 g, tecnologia Thermo. Cafeína, centella asiática, niacinamida e pantenol.'},
+ {id:'thermo',name:'Thermo Pro+ — Suplemento em cápsulas, 30 cápsulas',cat:'Suplementação / Nutrição',price:null,consult:null,pv:null,icon:'💊',photos:['img/thermo-pro-1.jpg','img/thermo-pro-2.jpg'],desc:'Extrato de laranja moro, psyllium e cafeína. 30 cápsulas.'},
+ {id:'creatina',name:'Creatine Gummies — Creatina em gomas, 60 gomas, frutas vermelhas, 5 g por porção',cat:'Suplementação / Nutrição',price:null,consult:null,pv:null,icon:'🍬',photos:['img/creatine-gummies-1.jpg','img/creatine-gummies-2.jpg'],desc:'Creatina monohidratada em gomas, frutas vermelhas. 60 gomas.'},
+ {id:'whey01',name:'Whey Protein Vivarth — em pó',cat:'Suplementação / Nutrição',price:null,consult:null,pv:null,icon:'🥛',photos:[],desc:'Whey protein em pó. Em breve — sabor, tamanho e preço a definir.'},
+ {id:'creatpo01',name:'Creatina Vivarth — em pó',cat:'Suplementação / Nutrição',price:null,consult:null,pv:null,icon:'🥄',photos:[],desc:'Creatina em pó. Em breve — tamanho e preço a definir.'},
+ {id:'bumby',name:'Bumby — Creme Corporal Firmador 250 g, tecnologia Thermo',cat:'Suplementação / Nutrição',price:null,consult:null,pv:null,icon:'🧴',photos:['img/bumby-1.jpg','img/bumby-2.jpg','img/bumby-3.jpg','img/bumby-4.jpg','img/bumby-5.jpg'],desc:'Creme corporal firmador 250 g, tecnologia Thermo. Cafeína, centella asiática, niacinamida e pantenol.'},
+ {id:'shampoo01',name:'Shampoo Vivarth',cat:'Cuidados Pessoais / Capilar',price:null,consult:null,pv:null,icon:'🧴',photos:[],desc:'Shampoo Vivarth. Em breve — tamanho e preço a definir.'},
+ {id:'cond01',name:'Condicionador Vivarth',cat:'Cuidados Pessoais / Capilar',price:null,consult:null,pv:null,icon:'🧴',photos:[],desc:'Condicionador Vivarth. Em breve — tamanho e preço a definir.'},
+ {id:'dental01',name:'Creme Dental Vivarth',cat:'Cuidados Pessoais / Capilar',price:null,consult:null,pv:null,icon:'🪥',photos:[],desc:'Creme dental Vivarth. Em breve — tamanho e preço a definir.'},
+ {id:'batom01',name:'Batom Vivarth',cat:'Maquiagem',price:null,consult:null,pv:null,icon:'💄',photos:[],desc:'Batom Vivarth. Em breve — cores e preço a definir.'},
+ {id:'store-camisa',name:'Camisa Vivarth',cat:'Vivarth Store',price:null,consult:null,pv:null,icon:'👕',photos:[],desc:'Camisa Vivarth. Em breve — modelo, tamanho e preço a definir.'},
+ {id:'store-bone',name:'Boné Vivarth',cat:'Vivarth Store',price:null,consult:null,pv:null,icon:'🧢',photos:[],desc:'Boné Vivarth. Em breve — modelo e preço a definir.'},
+ {id:'store-adesivo',name:'Adesivo Vivarth',cat:'Vivarth Store',price:null,consult:null,pv:null,icon:'🏷️',photos:[],desc:'Adesivo Vivarth. Em breve — modelo e preço a definir.'},
+ {id:'store-copo',name:'Copo Vivarth',cat:'Vivarth Store',price:null,consult:null,pv:null,icon:'🥤',photos:[],desc:'Copo Vivarth. Em breve — modelo e preço a definir.'},
+ {id:'store-chaveiro',name:'Chaveiro Vivarth',cat:'Vivarth Store',price:null,consult:null,pv:null,icon:'🔑',photos:[],desc:'Chaveiro Vivarth. Em breve — modelo e preço a definir.'},
  {id:'kitb',name:'Kit Básico Vivarth — 299 PV',cat:'Kits',price:299.99,consult:299.99,pv:299,icon:'🎁',photos:[],desc:'2× Vivarth Gold + 1× Body Splash.'},
  {id:'kiti',name:'Kit Intermediário Vivarth — 799 PV',cat:'Kits',price:799.99,consult:799.99,pv:799,icon:'🎁',photos:[],desc:'4× Vivarth Gold + 2× Body Splash.'},
  {id:'kitp',name:'Kit Premium Vivarth — 1.099 PV',cat:'Kits',price:1099.99,consult:1099.99,pv:1099,icon:'🎁',photos:[],desc:'8× Vivarth Gold + 4× Body Splash.'}
@@ -1277,7 +1301,7 @@ function selectKit(name){ selectedKit=name; renderKits(); }
 function showPayStep(kit){ const ps=document.getElementById('payStep'); if(!ps) return; ps.style.display='block';
   document.getElementById('payKitName').textContent=kit; document.getElementById('payKitPrice').textContent=br(kitOf(kit).price);
   if(ps.scrollIntoView) try{ps.scrollIntoView({behavior:'smooth'});}catch(e){} }
-const CATS=['Todos','Perfumes','Body Splash','Cuidados com a Pele','Saúde','Perfumes Premium','Kits','Linhas','Lançamentos'];
+const CATS=['Todos','Perfumes','Perfumes de Nicho','Perfumes Exclusivos','Body Splash','Suplementação / Nutrição','Cuidados Pessoais / Capilar','Maquiagem','Vivarth Store','Perfumes Premium','Kits','Linhas','Lançamentos'];
 let cart=ls('vivarth_cart',[]);
 let couponOn=false;
 let seen=ls('vivarth_seen',[]);
@@ -1326,7 +1350,7 @@ function isConsultBuy(p){ return !!(p&&p.price!=null&&myOfficeCode()); }
 function photoHtml(p){ if(p.photos&&p.photos.length) return '<img loading="lazy" src="'+p.photos[0]+'" alt="'+p.name+'">'; return '<span class="phold">VIVARTH<small>FOTO EM BREVE</small></span>'; }
 function lineLabel(p){ return p.line||(p.cat==='Perfumes'?'Vivarth Gold':p.cat); }
 function notifyLaunch(id){ const p=PRODUCTS.find(function(x){ return x.id===id; }); if(!p) return; const list=ls('vivarth_notify',[]); if(!list.includes(id)){ list.push(id); lsSet('vivarth_notify',list); } alert('Pronto! Você será avisado quando “'+p.name+'” lançar.'); render(); }
-function card(p){var notified=p.comingSoon&&ls('vivarth_notify',[]).includes(p.id);var buy=p.comingSoon?'<button class="buy" onclick="notifyLaunch(\''+p.id+'\')">'+(notified?'Aviso ativado ✓':'Avise-me quando lançar')+'</button>':(p.price?'<button class="buy" onclick="add(\''+p.id+'\',1)">COMPRAR</button>':'<span class="soon">Em breve</span>');var ep=effPrice(p);var cb=isConsultBuy(p);return '<div class="card"><div class="ph" onclick="openModal(\''+p.id+'\')"><button class="fav'+(favs.includes(p.id)?' on':'')+'" aria-label="Favoritar" onclick="toggleFav(\''+p.id+'\',event)">'+(favs.includes(p.id)?'♥':'♡')+'</button>'+(p.price?(cb?'<span class="badge">-'+Math.round(myDisc()*100)+'% consultor</span>':''):'<span class="badge">Em breve</span>')+photoHtml(p)+'</div><div class="bd"><span class="line-label">'+lineLabel(p)+'</span><h3 onclick="openModal(\''+p.id+'\')">'+p.name+'</h3><span class="old">'+(cb?'de '+br(p.price):'')+'</span><span class="price">'+br(ep)+'</span><span style="font-size:12px;color:#666">'+(cb?'preço de consultor • ':'')+inst(ep)+'</span>'+buy+'</div></div>'}
+function card(p){var notified=p.comingSoon&&ls('vivarth_notify',[]).includes(p.id);var buy=p.comingSoon?'<button class="buy" onclick="notifyLaunch(\''+p.id+'\')">'+(notified?'Aviso ativado ✓':'Avise-me quando lançar')+'</button>':(p.price?'<button class="buy" onclick="add(\''+p.id+'\',1)">COMPRAR</button>':'<span class="soon">Em breve</span>');var ep=effPrice(p);var cb=isConsultBuy(p);return '<div class="card"><div class="ph" onclick="openModal(\''+p.id+'\')"><button class="fav'+(favs.includes(p.id)?' on':'')+'" aria-label="Favoritar" onclick="toggleFav(\''+p.id+'\',event)">'+(favs.includes(p.id)?'♥':'♡')+'</button>'+(p.price?(cb?'<span class="badge">-'+Math.round(myDisc()*100)+'% consultor</span>':''):'<span class="badge">Em breve</span>')+photoHtml(p)+'</div><div class="bd"><span class="line-label">'+lineLabel(p)+'</span><h3 onclick="openModal(\''+p.id+'\')">'+p.name+'</h3><span class="old">'+(cb?'de '+br(p.price):'')+'</span><span class="price">'+(ep==null?'Em breve':br(ep))+'</span><span style="font-size:12px;color:#666">'+(cb?'preço de consultor • ':'')+inst(ep)+'</span>'+buy+'</div></div>'}
 let goldTabSex='M';
 let goldSelNum=null;
 function goldPad(n){ return (n<10?'0':'')+n; }
@@ -1378,10 +1402,10 @@ function render(){
 let modalId=null, modalPhoto=0;
 function openModal(id){ const p=PRODUCTS.find(x=>x.id===id); if(!p) return; modalId=id; modalPhoto=0;
  if(!seen.includes(id)){seen.unshift(id);seen=seen.slice(0,4);lsSet('vivarth_seen',seen);}
- document.getElementById('mName').textContent=p.name; document.getElementById('mDesc').textContent=''; document.getElementById('ptab0').textContent=p.desc; document.getElementById('mCepOut').textContent=''; document.getElementById('mCrumb').textContent='Início › '+p.cat; document.getElementById('mCode').textContent='Código do produto: '+p.id.toUpperCase(); const sim=PRODUCTS.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,3); document.getElementById('mSimilar').innerHTML=sim.length?'<h3>Você também pode gostar</h3>'+sim.map(x=>'<p><a href="#/?cat='+encodeURIComponent(x.cat)+'" onclick="openModal(\''+x.id+'\');return false"><b>'+x.name+'</b></a> — '+br(x.price)+'</p>').join(''):'';
+ document.getElementById('mName').textContent=p.name; document.getElementById('mDesc').textContent=''; document.getElementById('ptab0').textContent=p.desc; document.getElementById('mCepOut').textContent=''; document.getElementById('mCrumb').textContent='Início › '+p.cat; document.getElementById('mCode').textContent='Código do produto: '+p.id.toUpperCase(); const sim=PRODUCTS.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,3); document.getElementById('mSimilar').innerHTML=sim.length?'<h3>Você também pode gostar</h3>'+sim.map(x=>'<p><a href="#/?cat='+encodeURIComponent(x.cat)+'" onclick="openModal(\''+x.id+'\');return false"><b>'+x.name+'</b></a> — '+(x.price==null?'Em breve':br(x.price))+'</p>').join(''):'';
  var ep=effPrice(p); var cb=isConsultBuy(p);
  document.getElementById('mOld').textContent=cb?('de '+br(p.price)):'';
- document.getElementById('mPrice').textContent=br(ep);
+ document.getElementById('mPrice').textContent=ep==null?'Em breve':br(ep);
  document.getElementById('mPv').textContent='';
  document.getElementById('mInst').textContent=(cb?'Preço de consultor • ':'')+inst(ep);
  if(p.comingSoon){ document.getElementById('mBuy').disabled=false; document.getElementById('mBuy').textContent='Avise-me quando lançar'; document.getElementById('mBuy').onclick=function(){ notifyLaunch(id); }; document.getElementById('mAdd').disabled=true; }
@@ -1390,7 +1414,7 @@ function openModal(id){ const p=PRODUCTS.find(x=>x.id===id); if(!p) return; moda
  document.getElementById('mAdd').onclick=function(){ const q=Math.max(1,Math.min(20,parseInt(document.getElementById('mQty').value,10)||1)); const cb2=isConsultBuy(p); const it=cart.find(x=>x.id===id&&!!x.consult===cb2); if(it)it.qty=Math.min(20,it.qty+q); else cart.push({id:id,qty:q,consult:cb2}); lsSet('vivarth_cart',cart); render(); closeModal(); alert('Produto adicionado à sacola.'); };
  var _tot=ep||0; document.getElementById('mShipBar').style.width=Math.min(100,_tot/149.99*100)+'%';
  document.getElementById('mShip').innerHTML=ep?(_tot>=149.99?'<p class="note">Frete grátis neste produto.</p>':'<p style="font-size:13px">Faltam '+br(149.99-_tot)+' para o frete grátis.</p>'):'';
- document.getElementById('stickyPrice').textContent=br(ep); document.getElementById('stickyBtn').disabled=!p.price;
+ document.getElementById('stickyPrice').textContent=ep==null?'Em breve':br(ep); document.getElementById('stickyBtn').disabled=!p.price;
  document.getElementById('stickyBuy').style.display=p.comingSoon?'none':''; document.body.classList.add('modalOpen');
  showModalPhoto(); document.getElementById('modal').classList.add('on'); render();
 }
@@ -2009,7 +2033,7 @@ function officeTab(name){
 }
 function renderOfficeStoreCats(){
   const el=document.getElementById('offStoreCats'); if(!el) return;
-  const cats=['Todos','Perfumes','Body Splash','Cuidados com a Pele','Saúde','Perfumes Premium','Kits'];
+  const cats=['Todos','Perfumes','Perfumes de Nicho','Perfumes Exclusivos','Body Splash','Suplementação / Nutrição','Cuidados Pessoais / Capilar','Maquiagem','Vivarth Store','Perfumes Premium','Kits'];
   el.innerHTML=cats.map(function(c){ return '<button type="button" class="'+(c===officeStoreCat?'on':'')+'" onclick="officeStoreCat=\''+c+'\';renderOfficeStoreCats();renderOfficeProducts()">'+c+'</button>'; }).join('');
 }
 function storeCodeEmail(code,email){ if(!code||!email) return;
