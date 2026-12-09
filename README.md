@@ -237,11 +237,35 @@ Como fica cada fluxo com o Supabase ligado:
 - **ID e documentos:** pagou o kit, a RPC emite ID aleatório único
   (`VIV` + 6 dígitos) no servidor. O dono aprova/rejeita os documentos
   na Área do Dono (signed URL); isso só libera/bloqueia o saque.
-- **Escritório Virtual:** login por e-mail + senha; pontos PP/PG,
-  genealogia sem limite de níveis,
-  contagem por nível, extrato, saldo disponível/bloqueado, pendências,
-  vendas, ganhos e pedidos vêm do banco
-  (RPC `office_summary`), sem expor CPF/e-mail dos indicados.
+- **Escritório Virtual:** login por ID Vivarth + senha ou por e-mail + senha
+  (no Supabase, a aba ID usa o e-mail vinculado ao ID neste aparelho);
+  na primeira entrada aparece o modal “Parabéns, seu cadastro foi
+  concluído!” com a caixa do vídeo de boas-vindas (placeholder — o vídeo
+  da Vivarth ainda será gravado). Boas-vindas com foto, abas (Visão geral,
+  Loja com desconto, Ganhos, Minha rede, Indicar, Meu cadastro,
+  Documentos), ID sempre visível no topo, dados complementares (RG,
+  gênero, estado civil, profissão, endereço — não bloqueiam a venda;
+  só o saque fica bloqueado até o dono aprovar o documento), ativação
+  com os 3 combos (o kit já pago aparece como ativo; sem kit pago, a
+  escolha leva ao pagamento simulado) e, dentro do Escritório, a loja
+  embutida completa — busca, categorias, produto e sacola — já com o
+  desconto do kit do consultor em tudo. Pontos PP/PG, genealogia sem
+  limite de níveis, contagem por nível, extrato, saldo
+  disponível/bloqueado, pendências, vendas, ganhos e pedidos vêm do
+  banco (RPC `office_summary`), sem expor CPF/e-mail dos indicados.
+  Dados complementares e foto no Supabase precisam do
+  `supabase-office-dados.sql` rodado no painel (RPC
+  `update_my_profile_extra`); sem ele, o site salva esses dados só
+  neste aparelho e avisa na tela.
+- **Correções do teste real (2026-12-09):** após o pagamento aparece a
+  tela de sucesso com o ID grande, o link de indicação e o botão
+  “Entrar no Escritório”; o aceite da privacidade persiste durante
+  todo o fluxo; os dados digitados no cadastro ficam salvos
+  (localStorage) e voltam ao recarregar a página; a data de
+  nascimento aceita digitação direta com máscara DD/MM/AAAA; o login
+  mostra o Escritório imediatamente, antes do resumo terminar de
+  carregar; o kit pago aparece em “Seus pedidos” como linha de
+  ativação, com valor e PV.
 - **Compra:** pedido gravado no banco com número sequencial
   (`VIV-1001`...), itens, total, PV e o código do consultor do link
   `?indicador=` (ou do comprador logado). Subtotal, desconto do
