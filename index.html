@@ -667,7 +667,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 </div>
 <h2>Seu potencial de ganhos</h2>
 <div id="offPotential" style="border:1px solid #e5d9a8;background:#fffbe8;border-radius:10px;padding:12px;margin-bottom:12px"></div>
-<p style="font-size:12px;color:#666">Exemplo a partir do plano da Vivarth, com os seus números reais onde há dados. Os valores variam conforme suas vendas e sua rede — não é garantia de renda.</p>
+<p style="font-size:14px;color:#666">Exemplo a partir do plano da Vivarth, com os seus números reais onde há dados. Os valores variam conforme suas vendas e sua rede — não é garantia de renda.</p>
 <h2>Pendências</h2>
 <div id="offPendencias"></div>
 <h2>Seus pedidos</h2>
@@ -2096,14 +2096,40 @@ function renderPotential(me,entries,directCount){
   var mt=document.getElementById('offMonthTotal'); if(mt) mt.textContent=br(monthTotal);
   var lvl=CAREER[lastCareerIdx]||CAREER[0];
   var isLeader=lastCareerIdx>=2;
-  box.innerHTML='<p style="margin:4px 0">💰 <b>Ganhos deste mês: '+br(monthTotal)+'</b> — revenda '+br(sumKind('revenda'))+' • indicação '+br(sumKind('kit'))+' • unilevel '+br(sumKind('unilevel'))+'.</p>'
-   +'<p style="margin:4px 0">👥 <b>Você tem '+(directCount||0)+' direto(s).</b> Cada novo direto com kit Premium rende R$ 500,00 de bônus — 10 diretos com Premium = <b>'+br(10*kitBonus('Premium'))+'</b>.</p>'
-   +'<p style="margin:4px 0">🎁 <b>Seu cashback por link disponível: '+br(lastCashbackVal)+'</b> ('+Math.round(lastCashbackRate*100)+'% do kit '+esc(me.kit||'—')+') — saldo em produtos, não vai para saque.'+(lastCashbackPending>0?' Mais '+br(lastCashbackPending)+' a liberar após a carência de 30 dias.':'')+'</p>'
-   +'<p style="margin:4px 0">⭐ <b>Liderança:</b> '+(isLeader?('você já recebe 1% das vendas da sua rede ('+lvl.name+').'):'a partir de Líder, 1% das vendas da sua rede inteira, todo mês.')+'</p>'
-   +'<p style="margin:4px 0">🛍️ <b>Primeiro pedido:</b> quando um novo consultor seu faz o primeiro pedido depois do kit, você ganha um bônus extra — Básico R$ 10,00 • Intermediário R$ 50,00 • Premium R$ 100,00 (regra inicial, a confirmar).</p>'
-   +'<p style="margin:4px 0">✅ <b>Ativação:</b> ativando o mês com 200 pontos, você ganha 5% de volta em produtos sobre a ativação ('+br(activationBonus(200))+'). E quando subir de nível no mês, ganha um bônus único em dinheiro — de R$ 50,00 (Vendedor) a R$ 10.000,00 (Lenda), valores iniciais a confirmar.</p>'
-   +'<p style="margin:4px 0">🔁 <b>Recompra:</b> cliente que compra de novo pelo seu link gera cashback dobrado naquele mês. Bônus de meta mensal da equipe: a definir.</p>'
-   +'<p style="margin:4px 0">📍 <b>Território (Pioneiro da Cidade):</b> cadastre o primeiro consultor de uma cidade e ganhe 1% de todas as vendas da cidade por 12 meses — cidade com R$ 10.000,00 em vendas no mês rende R$ 100,00 para você. Se o primeiro consultor da cidade entrar com o kit Premium, bônus único de R$ 500,00 e o selo Pioneiro da Cidade. Regra inicial, a confirmar; vale por cidade, não por bairro.</p>';
+  // Carrossel para passar o dedo para o lado: um ganho por tela, letra
+  // grande, bolinhas e setas para avançar — fácil para qualquer idade.
+  var card=function(icon,title,value,desc){
+    return '<div style="min-width:100%;scroll-snap-align:start;background:#fff;border:1px solid #e5d9a8;border-radius:14px;padding:20px;box-sizing:border-box">'
+      +'<div style="font-size:18px;font-weight:700">'+icon+' '+title+'</div>'
+      +'<div style="font-size:28px;font-weight:800;color:#7a5c00;margin:10px 0 6px">'+value+'</div>'
+      +'<div style="font-size:16px;line-height:1.6;color:#444">'+desc+'</div></div>';
+  };
+  var cards=[
+    card('💰','Ganhos deste mês',br(monthTotal),'Revenda '+br(sumKind('revenda'))+' • indicação '+br(sumKind('kit'))+' • unilevel '+br(sumKind('unilevel'))+'.'),
+    card('👥','Seus diretos',(directCount||0)+' direto(s)','Cada novo direto com kit Premium rende R$ 500,00. 10 diretos com Premium = <b>'+br(10*kitBonus('Premium'))+'</b>.'),
+    card('🎁','Cashback por link',br(lastCashbackVal),Math.round(lastCashbackRate*100)+'% do kit '+esc(me.kit||'—')+' — saldo em produtos, não vai para saque.'+(lastCashbackPending>0?' Mais '+br(lastCashbackPending)+' a liberar após 30 dias.':'')),
+    card('⭐','Liderança','1% da rede','A partir de Líder, 1% das vendas da sua rede inteira, todo mês.'+(isLeader?' Você já recebe ('+lvl.name+').':'')),
+    card('🛍️','Primeiro pedido','R$ 10 • R$ 50 • R$ 100','Quando um novo consultor seu faz o primeiro pedido depois do kit. Regra inicial, a confirmar.'),
+    card('✅','Ativação','200 pontos no mês','Ativando, você ganha '+br(activationBonus(200))+' de volta em produtos. Subir de nível no mês dá bônus único de R$ 50,00 a R$ 10.000,00.'),
+    card('🔁','Recompra','Cashback dobrado','Cliente que compra de novo pelo seu link gera cashback dobrado naquele mês.'),
+    card('📍','Território — Pioneiro da Cidade','1% da cidade por 12 meses','Cadastre o primeiro consultor de uma cidade. Cidade com R$ 10.000,00 em vendas no mês rende R$ 100,00. Primeiro com kit Premium: + R$ 500,00 e o selo Pioneiro.')
+  ];
+  box.innerHTML='<div id="potTrack" style="display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:0" onscroll="potDots()">'+cards.join('')+'</div>'
+   +'<div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px">'
+   +'<button type="button" onclick="potGo(-1)" aria-label="Anterior" style="width:52px;height:52px;border-radius:50%;border:1px solid #e5d9a8;background:#fff;font-size:26px;cursor:pointer">‹</button>'
+   +'<div id="potDots" style="display:flex;gap:8px">'+cards.map(function(_,i){ return '<button type="button" onclick="potGoTo('+i+')" aria-label="Ir para o cartão '+(i+1)+'" style="width:14px;height:14px;border-radius:50%;border:none;background:'+(i===0?'#b8860b':'#ddd')+';cursor:pointer;padding:0"></button>'; }).join('')+'</div>'
+   +'<button type="button" onclick="potGo(1)" aria-label="Próximo" style="width:52px;height:52px;border-radius:50%;border:1px solid #e5d9a8;background:#fff;font-size:26px;cursor:pointer">›</button></div>'
+   +'<p id="potCount" style="text-align:center;margin:8px 0 0;font-size:15px;color:#666">1 de '+cards.length+' — passe o dedo para o lado</p>';
+}
+function potTrack(){ return document.getElementById('potTrack'); }
+function potIdx(){ var t=potTrack(); if(!t) return 0; return Math.round(t.scrollLeft/(t.clientWidth||1)); }
+function potScroll(i){ var t=potTrack(); if(!t) return; var x=i*(t.clientWidth||t.scrollWidth/t.children.length); if(typeof t.scrollTo==='function'){ t.scrollTo({left:x,behavior:'smooth'}); } else { t.scrollLeft=x; } setTimeout(potDots,350); }
+function potGo(d){ var t=potTrack(); if(!t) return; potScroll(Math.min(t.children.length-1,Math.max(0,potIdx()+d))); }
+function potGoTo(i){ potScroll(i); }
+function potDots(){
+  var t=potTrack(); if(!t) return; var i=potIdx();
+  var dots=document.getElementById('potDots'); if(dots){ Array.prototype.forEach.call(dots.children,function(b,j){ b.style.background=(j===i?'#b8860b':'#ddd'); }); }
+  var c=document.getElementById('potCount'); if(c) c.textContent=(i+1)+' de '+t.children.length+' — passe o dedo para o lado';
 }
 // ===== Cadastro rápido de indicado (2026-12-09) =====
 // Pré-cadastro curto na aba Minha rede: o consultor cadastra alguém na
