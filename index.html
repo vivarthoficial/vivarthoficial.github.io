@@ -415,7 +415,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 
 <section>
 <h2>Formas de ganho</h2>
-<p class="sub">Doze formas de ganhar como consultor Vivarth — cada uma com a sua regra.</p>
+<p class="sub">Dezenove formas de ganhar como consultor Vivarth — cada uma com a sua regra.</p>
 <div class="lp-benefits">
 <div class="lp-benefit"><span class="ic">%</span><div><h3>1. Revenda com desconto</h3><p>Compre com 20% (Básico), 30% (Intermediário) ou 50% (Premium) de desconto e venda a preço cheio.</p></div></div>
 <div class="lp-benefit"><span class="ic">R$</span><div><h3>2. Bônus de indicação</h3><p>Valor fixo por indicado direto que entra com kit: R$ 50 (Básico), R$ 200 (Intermediário) ou R$ 500 (Premium).</p></div></div>
@@ -429,6 +429,13 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <div class="lp-benefit"><span class="ic">🎯</span><div><h3>10. Bônus de meta mensal</h3><p>A equipe bate a meta do mês e o bônus extra é dividido entre quem ajudou a bater. Meta e valor a definir.</p></div></div>
 <div class="lp-benefit"><span class="ic">🔁</span><div><h3>11. Bônus de recompra</h3><p>Cliente que compra de novo pelo seu link gera cashback dobrado naquele mês: a taxa do seu kit dobra na recompra.</p></div></div>
 <div class="lp-benefit"><span class="ic">👕</span><div><h3>12. Prêmio mensal por pontos</h3><p>Bateu a pontuação do mês? Ganha recompensa: camisa, copo e outras — as faixas de pontuação serão definidas.</p></div></div>
+<div class="lp-benefit"><span class="ic">💛</span><div><h3>13. Bônus de fidelidade</h3><p>Ativou 6 meses seguidos? Você ganha R$ 200,00 extra. Valor inicial, a confirmar.</p></div></div>
+<div class="lp-benefit"><span class="ic">🚀</span><div><h3>14. Bônus de arranque (72h)</h3><p>Seu primeiro direto nas primeiras 72 horas após o seu cadastro rende R$ 50,00 extra para você. Valor inicial, a confirmar.</p></div></div>
+<div class="lp-benefit"><span class="ic">🏅</span><div><h3>15. Bônus de equipe campeã</h3><p>A linha que mais cresce no mês ganha um prêmio de R$ 1.000,00, dividido entre os líderes dela. Valor inicial, a confirmar.</p></div></div>
+<div class="lp-benefit"><span class="ic">📊</span><div><h3>16. Participação nos lucros</h3><p>A partir de Diamante Vivarth, parte do faturamento da Vivarth é dividida entre os consultores de topo. Percentual a definir, sem valor por enquanto.</p></div></div>
+<div class="lp-benefit"><span class="ic">🛒</span><div><h3>17. Bônus de indicação de cliente</h3><p>Cliente (não consultor) que compra pelo seu link gera cashback maior naquela compra: a taxa do seu kit + 5 pontos percentuais. Regra inicial, a confirmar.</p></div></div>
+<div class="lp-benefit"><span class="ic">🎲</span><div><h3>18. Sorteio mensal</h3><p>Todo consultor ativo no mês concorre a um prêmio — perfume, kit ou viagem. O prêmio é a definir a cada mês.</p></div></div>
+<div class="lp-benefit"><span class="ic">🎓</span><div><h3>19. Bônus de treinamento</h3><p>Quem treina e forma um novo Líder na rede ganha R$ 300,00 quando ele sobe de nível. Valor inicial, a confirmar — o bônus só entra no saldo depois que o dono aprova o treinamento registrado. E cada treinamento ou reunião comprovado com o link do Instagram vale 50 pontos de atividade no mês; juntando 200 pontos de atividade no mês, você ganha R$ 20,00 em cashback para trocar por produtos. Regra inicial, a confirmar.</p></div></div>
 </div>
 <p style="font-size:12px;color:#666;text-align:center">Valores iniciais marcados como tais, a confirmar. Os valores variam conforme suas vendas e sua rede — não é garantia de renda.</p>
 <button type="button" class="lp-cta" onclick="scrollLead()">Quero me cadastrar</button>
@@ -548,6 +555,11 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <p style="margin:8px 0 0;font-size:13px" id="offActivationMonth">Ativação deste mês: <b>0/200 pontos</b></p>
 <div style="background:#eee;border-radius:6px;height:10px;margin:6px 0"><div id="offActivationBar" style="background:#137333;height:10px;border-radius:6px;width:0%"></div></div>
 <p style="margin:0;font-size:12px;color:#666" id="offActivationNote">Para receber os bônus deste mês, ative com 200 pontos pessoais (R$ 200,00 em compras).</p>
+<h3 style="margin:12px 0 4px">Meta mensal de treinamentos</h3>
+<p style="margin:0;font-size:13px" id="offTrainingGoalLabel">Meta deste mês: 4 treinamentos ou reuniões.</p>
+<div style="background:#eee;border-radius:8px;height:16px;margin:8px 0"><div id="offTrainingGoalBar" style="background:#137333;height:16px;border-radius:8px;width:0%"></div></div>
+<p style="margin:0;font-size:13px" id="offTrainingGoalMissing"></p>
+<p style="margin:6px 0 0;font-size:13px" id="offActivityPoints">Pontos de atividade neste mês: <b>0</b> — faltam 200 para R$ 20,00 em cashback.</p>
 <p style="margin:6px 0 0;font-size:13px" id="offCareerLines">Suas linhas ativas: <b>0</b></p>
 <p style="margin:6px 0 0;font-size:13px" id="offCareerGoal">Sua próxima meta: <b>Vendedor</b> — faltam 300 pontos pessoais.</p>
 <p style="margin:6px 0 0;font-size:12px;color:#666" id="offCareerNote">A partir de Líder você pode criar sua própria rede. Demais benefícios por nível em breve — a definir.</p>
@@ -603,7 +615,18 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <tr><td>Bônus de crescimento — bônus único em dinheiro ao subir de nível no mês (Vendedor R$ 50 • Líder R$ 200 • Estrela R$ 500 • Safira R$ 1.000 • Diamante Vivarth R$ 5.000 • Lenda R$ 10.000 — valores iniciais, a confirmar)</td><td id="offGrowth">R$ 0,00</td></tr>
 <tr><td>Bônus de meta mensal — a equipe bate a meta do mês e o bônus extra é dividido (a definir)</td><td id="offTeamGoal">a definir</td></tr>
 <tr><td>Bônus de recompra — cliente que compra de novo pelo seu link: cashback dobrado naquele mês (a taxa do seu kit dobra na recompra)</td><td id="offRebuy">R$ 0,00</td></tr>
-<tr><td>Prêmio mensal por pontos — camisa, copo e outras recompensas por pontuação no mês (ver Visão geral)</td><td id="offMonthlyPrize">—</td></tr></table>
+<tr><td>Prêmio mensal por pontos — camisa, copo e outras recompensas por pontuação no mês (ver Visão geral)</td><td id="offMonthlyPrize">—</td></tr>
+<tr><td>Bônus de fidelidade — ativou 6 meses seguidos: R$ 200,00 extra (valor inicial, a confirmar)</td><td id="offLoyalty">R$ 0,00</td></tr>
+<tr><td>Bônus de arranque (72h) — primeiro direto nas primeiras 72h após o seu cadastro: R$ 50,00 (valor inicial, a confirmar)</td><td id="offKickstart">R$ 0,00</td></tr>
+<tr><td>Bônus de equipe campeã — linha que mais cresce no mês: prêmio de R$ 1.000,00 dividido entre os líderes dela (valor inicial, a confirmar)</td><td id="offTeamChampion">R$ 0,00</td></tr>
+<tr><td>Participação nos lucros — a partir de Diamante Vivarth, parte do faturamento dividida entre os top (percentual a definir)</td><td id="offProfitShare">a definir</td></tr>
+<tr><td>Bônus de indicação de cliente — cliente (não consultor) que compra pelo seu link: cashback com a taxa do seu kit + 5 pontos percentuais (regra inicial, a confirmar; saldo em produtos, não vai para saque)</td><td id="offClientReferral">R$ 0,00</td></tr>
+<tr><td>Sorteio mensal — todo consultor ativo no mês concorre (prêmio a definir por mês: perfume, kit ou viagem)</td><td id="offRaffle">a definir</td></tr>
+<tr><td>Bônus de treinamento — quem treina e forma um novo Líder na rede ganha R$ 300,00 quando ele sobe (valor inicial, a confirmar; só entra no saldo após aprovação do dono)</td><td id="offTraining">R$ 0,00</td></tr>
+<tr><td>Cashback por atividade — cada treinamento/reunião comprovado com link do Instagram vale 50 pontos de atividade no mês; com 200 pontos no mês, R$ 20,00 em cashback para trocar por produtos (regra inicial, a confirmar; saldo em produtos, não vai para saque)</td><td id="offActivityCashback">R$ 0,00</td></tr></table>
+<h2>Trilha de cada bônus</h2>
+<p style="font-size:13px;color:#666">Cada bônus mostra aqui como foi gerado — quem, quando e qual pedido ou indicação. Sem origem registrada, o valor não aparece: fica R$ 0,00 até acontecer de verdade.</p>
+<div id="offBonusTrails"><p>Nenhum bônus com origem registrada neste mês.</p></div>
 <p style="font-size:13px;color:#666">Bônus de primeiro pedido, de crescimento e de meta mensal aparecem aqui quando acontecerem — neste mês, ainda sem registro. Bônus de ativação e de recompra são saldo em produtos, como o cashback, e não vão para saque.</p>
 <p style="font-size:13px;color:#666">Forma e prazo de pagamento a confirmar.</p>
 <h2>Cashback por link</h2>
@@ -633,6 +656,20 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <button class="btn gold">Cadastrar e gerar link</button><p id="qrOk"></p></form>
 <p class="note" id="qrSbNote" style="display:none">Com o Supabase ligado, o pré-cadastro fica salvo só neste aparelho por enquanto — ainda não há tabela ou função no banco para pré-cadastro.</p>
 <div id="qrList"></div>
+<h2>Registro de treinamento</h2>
+<p class="sub">Treinou sua rede e formou um novo Líder? Registre aqui: o bônus de treinamento é de R$ 300,00 (valor inicial, a confirmar) quando o novo Líder sobe de nível — e só entra no seu saldo depois que o dono aprovar o registro na Área do Dono. Sem aprovação, fica como pendente e não conta no saldo. Faça o treinamento ou a reunião, grave stories, poste no Instagram e cole o link aqui como prova: cada treinamento/reunião comprovado com o link do Instagram vale 50 pontos de atividade no mês; juntando 200 pontos no mês, você ganha R$ 20,00 em cashback para trocar por produtos (regra inicial, a confirmar).</p>
+<p class="note">Modo demonstração: o registro fica salvo só neste aparelho (localStorage). A aprovação no Supabase vem depois — ainda não há tabela no banco para treinamentos.</p>
+<form onsubmit="return submitTraining(event)">
+<input required type="date" id="trData" aria-label="Data do treinamento">
+<input required placeholder="Tema do treinamento" id="trTema" autocomplete="off">
+<input required placeholder="Quem treinou (seu nome)" id="trTreinador" autocomplete="off">
+<input required type="number" min="1" max="500" placeholder="Quantas pessoas participaram" id="trPessoas" inputmode="numeric">
+<select id="trProvaTipo" onchange="toggleTrainingProof()"><option value="instagram">Prova: link do Instagram (stories ou post)</option><option value="foto">Prova: foto da reunião</option><option value="link">Prova: link do vídeo da reunião</option></select>
+<input type="url" placeholder="Link do Instagram — stories ou post do treinamento/reunião (https://www.instagram.com/...)" id="trProvaInsta" autocomplete="off">
+<input type="file" accept="image/*" id="trProvaFoto" aria-label="Foto da reunião" style="display:none">
+<input type="url" placeholder="Link do vídeo da reunião (https://...)" id="trProvaLink" style="display:none" autocomplete="off">
+<button class="btn gold">Registrar treinamento</button><p id="trOk"></p></form>
+<div id="trList"></div>
 </section>
 <section class="off-panel" id="tab-share">
 <h2>Seu link de indicação</h2>
@@ -693,6 +730,8 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <input type="email" placeholder="E-mail do dono" id="ownerEmail" autocomplete="username" style="display:none">
 <input required type="password" placeholder="Senha do dono" id="ownerCode" autocomplete="current-password">
 <button class="btn">Entrar na Área do Dono</button><p id="ownerOk"></p></form>
+<p class="note">Modo demonstração (só neste aparelho, sem Supabase): o dono pode entrar para aprovar os treinamentos registrados. A aprovação de documentos continua exigindo o Supabase ligado.</p>
+<p><button type="button" class="hbtn" onclick="demoOwnerLogin()">Entrar em modo demonstração (só neste aparelho)</button></p>
 <p class="note" id="ownerNote">Área restrita ao dono da Vivarth.</p>
 </div>
 <div id="ownerDash" style="display:none">
@@ -706,6 +745,9 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <button class="btn gold">Enviar mensagem</button><p id="omOk"></p></form>
 <p class="note">A mensagem fica salva neste aparelho e aparece no Escritório dos consultores daquele nível. O envio em massa pelo banco ainda não existe — falta uma tabela no Supabase (ver supabase.sql, seção pendente no fim do arquivo).</p>
 <div id="omList"></div>
+<h2>Treinamentos para aprovar</h2>
+<p class="sub">Registros feitos pelos consultores no Escritório Virtual. Aprovado, o bônus de R$ 300,00 (valor inicial, a confirmar) entra no saldo do consultor; reprovado ou pendente, não entra.</p>
+<div id="ownerTrainings"><p>Nenhum treinamento registrado ainda.</p></div>
 <div id="ownerList"><p>Nenhum cadastro ainda.</p></div>
 </div>
 </main></div>
@@ -1242,7 +1284,9 @@ function cashbackRate(kit){ return CASHBACK_RATE[kit]||0; }
 function linkSalesAvulsas(orders){
   // Soma dos itens comprados a preço público pelo link (itens com
   // consult:true são compras do próprio consultor logado, não do link).
-  return (orders||[]).reduce(function(a,o){
+  // Anti-fraude: pedidos marcados como compra própria (self_purchase)
+  // nunca contam como venda pelo link.
+  return (orders||[]).filter(function(o){ return !o.self_purchase; }).reduce(function(a,o){
     return a+(o.items||[]).reduce(function(x,i){ return x+(!i.consult?(i.qty*(i.price||0)):0); },0);
   },0);
 }
@@ -1289,12 +1333,289 @@ function renderNewGains(ppMonth){
   set('offTeamGoal','a definir');
   set('offRebuy',br(0));
   set('offMonthlyPrize','—');
+  renderExtraGains(null,{});
+  renderTrainings();
 }
 // ===== Seu potencial de ganhos (2026-12-09) =====
 // Painel na Visão geral com os números reais do consultor onde há dados
 // (ganhos do mês, unilevel, revenda, cashback) + o exemplo do plano:
 // 10 diretos com kit Premium = R$ 5.000,00 de bônus de indicação.
 // Tudo como exemplo/estimativa — sem garantia de renda.
+
+// ===== 7 formas de ganho extras (2026-12-09) =====
+// (13) Bônus de fidelidade: ativa 6 meses seguidos, R$ 200,00 extra.
+// (14) Bônus de arranque (72h): primeiro direto nas primeiras 72h após o
+// cadastro, R$ 50,00. (15) Bônus de equipe campeã: linha que mais cresce
+// no mês, R$ 1.000,00 dividido entre os líderes dela. (16) Participação
+// nos lucros: a partir de Diamante Vivarth, parte do faturamento dividida
+// entre os top — percentual A DEFINIR, sem número inventado. (17) Bônus
+// de indicação de cliente: cliente (não consultor) que compra pelo link
+// gera cashback com a taxa do kit + 5 pontos percentuais. (18) Sorteio
+// mensal: todo consultor ativo no mês concorre; prêmio a definir por mês.
+// (19) Bônus de treinamento: R$ 300,00 ao formar um novo Líder — só entra
+// no saldo após aprovação do dono. Valores iniciais, A CONFIRMAR.
+// Textos próprios da Vivarth; nada copiado da Hinode.
+// Pontos de atividade: cada treinamento/reunião comprovado com link do
+// Instagram vale 50 pontos de atividade no mês; com 200 pontos no mês,
+// R$ 20,00 em cashback (saldo em produtos). Regra inicial, a confirmar.
+// Meta mensal de treinamentos/reuniões: 4 por mês (inicial, a confirmar).
+const LOYALTY_BONUS=200, KICKSTART_BONUS=50, TEAM_CHAMPION_BONUS=1000, TRAINING_BONUS=300;
+const ACTIVITY_POINTS_PER_TRAINING=50, ACTIVITY_POINTS_GOAL=200, ACTIVITY_CASHBACK_VALUE=20;
+const TRAINING_MONTHLY_GOAL=4;
+const EXTRA_GAINS=[
+ {n:13,name:'Bônus de fidelidade',rule:'Ativa 6 meses seguidos ganha R$ 200,00 extra',value:'R$ 200,00',status:'valor inicial, a confirmar'},
+ {n:14,name:'Bônus de arranque (72h)',rule:'Primeiro direto nas primeiras 72h após o cadastro ganha R$ 50,00',value:'R$ 50,00',status:'valor inicial, a confirmar'},
+ {n:15,name:'Bônus de equipe campeã',rule:'Linha que mais cresce no mês, prêmio de R$ 1.000,00 dividido entre os líderes dela',value:'R$ 1.000,00',status:'valor inicial, a confirmar'},
+ {n:16,name:'Participação nos lucros',rule:'A partir de Diamante Vivarth, parte do faturamento dividida entre os top',value:'a definir',status:'percentual a definir'},
+ {n:17,name:'Bônus de indicação de cliente',rule:'Cliente (não consultor) que compra pelo link gera cashback maior naquela compra: taxa do kit + 5 pontos percentuais',value:'taxa do kit + 5 p.p.',status:'regra inicial, a confirmar'},
+ {n:18,name:'Sorteio mensal',rule:'Todo consultor ativo no mês concorre a um prêmio (perfume, kit, viagem)',value:'a definir',status:'prêmio a definir por mês'},
+ {n:19,name:'Bônus de treinamento',rule:'Quem treina e forma um novo Líder na rede ganha R$ 300,00 quando ele sobe',value:'R$ 300,00',status:'valor inicial, a confirmar'}
+];
+function loyaltyBonusValue(){ return LOYALTY_BONUS; }
+function kickstartBonusValue(){ return KICKSTART_BONUS; }
+function teamChampionBonusValue(){ return TEAM_CHAMPION_BONUS; }
+function trainingBonusValue(){ return TRAINING_BONUS; }
+function clientReferralCashbackRate(kit){ return Math.round((cashbackRate(kit)+0.05)*100)/100; }
+function clientReferralCashback(kit,linkSales){ return Math.round((linkSales||0)*0.05*100)/100; }
+// Anti-fraude: autoindicação — o patrocinador é a própria pessoa
+// (mesmo CPF ou mesmo e-mail). Sem bônus e sem vínculo nesse caso.
+function isSelfReferral(sponsorCode,registrant){
+  if(!sponsorCode||!registrant) return false;
+  var sp=dedupeConsultants().find(function(c){ return c.code===String(sponsorCode).toUpperCase().trim(); });
+  if(!sp) return false;
+  return onlyDigits(sp.cpf)===onlyDigits(registrant.cpf)
+    || String(sp.email||'').toLowerCase()===String(registrant.email||'').toLowerCase();
+}
+function isOwnPurchase(order,meCode){
+  if(!order) return false;
+  if(order.self_purchase) return true;
+  return !!(meCode&&order.buyer_code&&order.consultant_code&&order.buyer_code===meCode&&order.consultant_code===meCode);
+}
+// Bônus de indicação sem duplicar: um cadastro por CPF/e-mail, só com
+// pagamento confirmado, nunca o próprio consultor, nunca o mesmo código
+// duas vezes.
+function referralBonusFor(me,directList){
+  if(!me) return 0;
+  var seenCpf={}, seenEmail={}, seenCode={}, total=0;
+  (directList||[]).forEach(function(c){
+    if(!c||!c.code||c.code===me.code) return;
+    if(onlyDigits(c.cpf)===onlyDigits(me.cpf)) return;
+    if(String(c.email||'').toLowerCase()===String(me.email||'').toLowerCase()) return;
+    if(c.sponsor_code&&c.sponsor_code!==me.code) return;
+    if(c.payment_status!=='confirmado') return;
+    var kCpf=onlyDigits(c.cpf)||c.code, kEm=String(c.email||'').toLowerCase()||c.code;
+    if(seenCpf[kCpf]||seenEmail[kEm]||seenCode[c.code]) return;
+    seenCpf[kCpf]=1; seenEmail[kEm]=1; seenCode[c.code]=1;
+    total+=kitBonus(c.kit);
+  });
+  return total;
+}
+// Bônus de arranque: só o PRIMEIRO direto confirmado dentro de 72h após
+// o cadastro do consultor. Sem direto nesse prazo, zero honesto.
+function kickstartQualifying(me,directList){
+  if(!me||!me.created_at) return null;
+  var t0=new Date(me.created_at).getTime();
+  var ok=(directList||[]).filter(function(c){
+    return c&&c.code!==me.code&&onlyDigits(c.cpf)!==onlyDigits(me.cpf)
+      &&c.payment_status==='confirmado'&&c.created_at
+      &&(new Date(c.created_at).getTime()-t0)>=0
+      &&(new Date(c.created_at).getTime()-t0)<=72*3600*1000;
+  }).sort(function(a,b){ return String(a.created_at).localeCompare(String(b.created_at)); });
+  return ok.length?ok[0]:null;
+}
+function kickstartBonus(me,directList){ return kickstartQualifying(me,directList)?KICKSTART_BONUS:0; }
+// ===== Registro de treinamento (demo/localStorage) =====
+// O bônus de R$ 300,00 só entra no saldo após aprovação do dono.
+// A aprovação no Supabase vem depois — ainda não há tabela no banco.
+function trainingsAll(){ return ls('vivarth_treinamentos',[]); }
+function trainingsOf(code){ return trainingsAll().filter(function(t){ return t.trainer_code===code; }); }
+function currentYm(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); }
+function approvedTrainingBonus(code){
+  return trainingsOf(code).filter(function(t){ return t.status==='aprovado'; }).length*TRAINING_BONUS;
+}
+function approvedTrainings(code){ return trainingsOf(code).filter(function(t){ return t.status==='aprovado'; }); }
+// Pontos de atividade: só treinamentos APROVADOS e comprovados com link
+// do Instagram (50 pontos cada). 200 pontos no mês = R$ 20,00 em cashback.
+function activityPoints(code,ym){
+  ym=ym||currentYm();
+  return trainingsOf(code).filter(function(t){
+    return t.status==='aprovado'&&t.proof_type==='instagram'&&String(t.date||'').slice(0,7)===ym;
+  }).length*ACTIVITY_POINTS_PER_TRAINING;
+}
+function activityCashback(code,ym){
+  return Math.floor(activityPoints(code,ym)/ACTIVITY_POINTS_GOAL)*ACTIVITY_CASHBACK_VALUE;
+}
+function trainingGoal(code,ym){
+  ym=ym||currentYm();
+  var done=trainingsOf(code).filter(function(t){ return t.status!=='reprovado'&&String(t.date||'').slice(0,7)===ym; }).length;
+  var approved=trainingsOf(code).filter(function(t){ return t.status==='aprovado'&&String(t.date||'').slice(0,7)===ym; }).length;
+  return {goal:TRAINING_MONTHLY_GOAL,done:done,approved:approved,remaining:Math.max(0,TRAINING_MONTHLY_GOAL-done),ym:ym};
+}
+function toggleTrainingProof(){
+  var tipo=(document.getElementById('trProvaTipo')||{}).value||'instagram';
+  var show=function(id,on){ var el=document.getElementById(id); if(el) el.style.display=on?'block':'none'; };
+  show('trProvaInsta',tipo==='instagram'); show('trProvaFoto',tipo==='foto'); show('trProvaLink',tipo==='link');
+}
+function submitTraining(e){
+  if(e&&e.preventDefault) e.preventDefault();
+  var me=myConsultant(); if(!me) return false;
+  var out=document.getElementById('trOk');
+  var fail=function(m){ if(out) out.textContent=m; return false; };
+  var date=(document.getElementById('trData').value||'').trim();
+  var tema=(document.getElementById('trTema').value||'').trim();
+  var treinador=(document.getElementById('trTreinador').value||'').trim();
+  var pessoas=parseInt((document.getElementById('trPessoas').value||'').trim(),10);
+  var tipo=(document.getElementById('trProvaTipo')||{}).value||'instagram';
+  if(!date||!/^\d{4}-\d{2}-\d{2}$/.test(date)) return fail('Informe a data do treinamento.');
+  if(new Date(date+'T00:00:00').getTime()>Date.now()) return fail('A data do treinamento não pode ser no futuro.');
+  if(!tema) return fail('Informe o tema do treinamento.');
+  if(!treinador) return fail('Informe quem treinou.');
+  if(!pessoas||pessoas<1||pessoas>500) return fail('Informe quantas pessoas participaram (1 a 500).');
+  var proof='';
+  if(tipo==='instagram'){
+    proof=(document.getElementById('trProvaInsta').value||'').trim();
+    if(!/^https?:\/\/(www\.)?instagram\.com\//i.test(proof)) return fail('Cole o link do Instagram (stories ou post) — precisa começar com https://www.instagram.com/...');
+  }else if(tipo==='link'){
+    proof=(document.getElementById('trProvaLink').value||'').trim();
+    if(!/^https?:\/\/.+/i.test(proof)) return fail('Cole o link do vídeo da reunião (https://...).');
+  }else{
+    var f=document.getElementById('trProvaFoto');
+    var file=f&&f.files&&f.files[0];
+    if(!file) return fail('Escolha a foto da reunião como prova.');
+    proof=file.name;
+  }
+  var list=trainingsAll();
+  // Anti-fraude: mesmo treinamento (mesma data + tema) não vale duas vezes.
+  if(list.some(function(t){ return t.trainer_code===me.code&&t.date===date&&t.tema.toLowerCase()===tema.toLowerCase()&&t.status!=='reprovado'; }))
+    return fail('Este treinamento já está registrado (mesma data e tema).');
+  list.push({id:'TR-'+Date.now().toString(36).toUpperCase(),trainer_code:me.code,trainer_name:me.nome,
+    date:date,tema:tema,treinador:treinador,pessoas:pessoas,proof_type:tipo,proof:proof,
+    status:'pendente',created_at:new Date().toISOString(),decided_at:null});
+  lsSet('vivarth_treinamentos',list);
+  if(out) out.textContent='Treinamento registrado! Fica como pendente até o dono aprovar na Área do Dono — sem aprovação, o bônus não entra no saldo.';
+  ['trData','trTema','trPessoas','trProvaInsta','trProvaLink'].forEach(function(id){ var el=document.getElementById(id); if(el) el.value=''; });
+  var pf=document.getElementById('trProvaFoto'); if(pf) pf.value='';
+  renderTrainings(); renderTrainingGoal(me); renderExtraGains(me,{});
+  return false;
+}
+function renderTrainings(){
+  var el=document.getElementById('trList'); if(!el) return;
+  var me=myConsultant(); if(!me){ el.innerHTML=''; return; }
+  var list=trainingsOf(me.code).slice().reverse();
+  if(!list.length){ el.innerHTML='<p>Você ainda não registrou nenhum treinamento.</p>'; return; }
+  el.innerHTML='<h3 style="margin:12px 0 4px">Seus treinamentos registrados</h3>'+list.map(function(t){
+    var pts=(t.status==='aprovado'&&t.proof_type==='instagram')?ACTIVITY_POINTS_PER_TRAINING+' pontos de atividade':'—';
+    var bonus=t.status==='aprovado'?'Bônus de R$ 300,00 liberado no saldo.':t.status==='reprovado'?'Reprovado pelo dono — sem bônus.':'Pendente de aprovação do dono — sem bônus por enquanto.';
+    var proofLabel=t.proof_type==='instagram'?'Instagram':t.proof_type==='foto'?'Foto':'Vídeo';
+    return '<div class="pend-item"><span><b>'+esc(t.tema)+'</b> — '+esc(t.date)+' • '+esc(t.treinador)+' • '+t.pessoas+' pessoa(s)<br><small style="color:#666">Prova ('+proofLabel+'): '+esc(t.proof)+' • '+pts+' • Status: <b>'+esc(t.status)+'</b><br>'+bonus+'</small></span></div>';
+  }).join('');
+}
+function renderTrainingGoal(me){
+  me=me||myConsultant(); if(!me) return;
+  var g=trainingGoal(me.code);
+  var setH=function(id,h){ var el=document.getElementById(id); if(el) el.innerHTML=h; };
+  setH('offTrainingGoalLabel','Meta deste mês: <b>'+g.done+' de '+g.goal+'</b> treinamentos ou reuniões ('+g.approved+' aprovado(s)).');
+  var bar=document.getElementById('offTrainingGoalBar'); if(bar) bar.style.width=Math.min(100,Math.round(g.done/g.goal*100))+'%';
+  setH('offTrainingGoalMissing',g.remaining>0?('Faltam <b>'+g.remaining+' treinamento(s)</b> para bater a meta do mês.'):'<b>Meta do mês batida!</b> Você fez '+g.done+' treinamentos/reuniões neste mês.');
+  var pts=activityPoints(me.code), cb=activityCashback(me.code);
+  setH('offActivityPoints','Pontos de atividade neste mês: <b>'+pts+'</b> — '+(pts>=ACTIVITY_POINTS_GOAL?('você juntou '+pts+' pontos: <b>'+br(cb)+' em cashback</b> para trocar por produtos.'):'faltam '+(ACTIVITY_POINTS_GOAL-pts)+' pontos para R$ 20,00 em cashback.')+' Cada treinamento comprovado com link do Instagram vale 50 pontos (após aprovação do dono). Regra inicial, a confirmar.');
+}
+// ===== Área do Dono (demo): aprovar/reprovar treinamentos =====
+function demoOwnerLogin(){
+  if(sb){ alert('Com o Supabase ligado, entre com o e-mail e a senha do dono.'); return; }
+  ownerAuthed=true; renderOwner();
+}
+function decideTraining(id,status){
+  if(!ownerAuthed){ alert('Só o dono pode aprovar ou reprovar treinamentos. Entre na Área do Dono.'); return false; }
+  if(status!=='aprovado'&&status!=='reprovado') return false;
+  var list=trainingsAll();
+  var t=list.find(function(x){ return x.id===id; });
+  if(!t) return false;
+  t.status=status; t.decided_at=new Date().toISOString();
+  lsSet('vivarth_treinamentos',list);
+  renderOwnerTrainings();
+  return true;
+}
+function approveTraining(id){ return decideTraining(id,'aprovado'); }
+function rejectTraining(id){ return decideTraining(id,'reprovado'); }
+function renderOwnerTrainings(){
+  var el=document.getElementById('ownerTrainings'); if(!el) return;
+  var list=trainingsAll().slice().reverse();
+  if(!list.length){ el.innerHTML='<p>Nenhum treinamento registrado ainda.</p>'; return; }
+  el.innerHTML=list.map(function(t){
+    var proofLabel=t.proof_type==='instagram'?'Instagram':t.proof_type==='foto'?'Foto':'Vídeo';
+    var proofHtml=t.proof_type==='instagram'||t.proof_type==='link'
+      ?'<a href="'+esc(t.proof)+'" target="_blank" rel="noopener">abrir link da prova</a>'
+      :'arquivo: '+esc(t.proof);
+    var btns=t.status==='pendente'
+      ?'<p><button class="btn gold" onclick="decideTraining(\''+esc(t.id)+'\',\'aprovado\')">Aprovar — libera R$ 300,00</button> <button class="btn" onclick="decideTraining(\''+esc(t.id)+'\',\'reprovado\')">Reprovar</button></p>'
+      :'<p style="font-size:13px;color:#666">Decidido: <b>'+esc(t.status)+'</b>'+(t.decided_at?' em '+String(t.decided_at).slice(0,10):'')+'</p>';
+    return '<div style="border:1px solid #e8e2d4;border-radius:10px;padding:12px;margin:10px 0"><p><b>'+esc(t.tema)+'</b> — '+esc(t.date)+' • treinador(a): '+esc(t.treinador)+' • '+t.pessoas+' pessoa(s)<br>Consultor: '+esc(t.trainer_name||'')+' ('+esc(t.trainer_code)+') • Prova ('+proofLabel+'): '+proofHtml+'<br>Status: <b>'+esc(t.status)+'</b></p>'+btns+'</div>';
+  }).join('');
+}
+function trainingLedgerEntries(code){
+  return approvedTrainings(code).map(function(t){
+    return {created_at:t.decided_at||t.date,kind:'treinamento',
+      description:'Bônus de treinamento — '+t.tema,level:'—',pv:0,amount:TRAINING_BONUS,
+      origin:'Treinamento \u201c'+t.tema+'\u201d, de '+t.treinador+' em '+t.date+' ('+t.pessoas+' pessoa(s)), prova: '+t.proof_type+' ('+t.proof+'), aprovado pelo dono em '+String(t.decided_at||'').slice(0,10)};
+  });
+}
+// ===== Ganhos extras no Escritório =====
+function renderExtraGains(me,opts){
+  opts=opts||{};
+  var set=function(id,t){ var el=document.getElementById(id); if(el) el.textContent=t; };
+  var code=me?me.code:null;
+  var training=code?approvedTrainingBonus(code):0;
+  var kick=me?kickstartBonus(me,opts.direct||[]):0;
+  var linkSales=opts.linkSales||0;
+  var clientRef=me?clientReferralCashback(me.kit,linkSales):0;
+  var actCb=code?activityCashback(code):0;
+  set('offLoyalty',br(0));
+  set('offKickstart',br(kick));
+  set('offTeamChampion',br(0));
+  set('offProfitShare','a definir');
+  set('offClientReferral',br(clientRef));
+  set('offRaffle','a definir');
+  set('offTraining',br(training));
+  set('offActivityCashback',br(actCb));
+  return {training:training,kickstart:kick,clientReferral:clientRef,activityCashback:actCb,
+    money:training+kick,loyalty:0,teamChampion:0};
+}
+// Trilha de cada bônus: quem, quando e qual pedido/indicação. Sem origem,
+// o valor não aparece (zero honesto) — nada é inventado.
+function bonusTrailEntries(entries){
+  var find=function(k){ return (entries||[]).filter(function(e){ return e.kind===k; }); };
+  var first=function(k){ var f=find(k); return f.length?f[0]:null; };
+  var fmt=function(e){ return e?((e.origin||e.description||'')+' • '+String(e.created_at||'').slice(0,10)+' • '+br(Number(e.amount)||0)):'Sem registro neste mês — R$ 0,00.'; };
+  return [
+    {name:'1. Revenda com desconto',value:first('revenda')?br(find('revenda').reduce(function(a,e){return a+(Number(e.amount)||0);},0)):'R$ 0,00',origin:first('revenda')?find('revenda').map(fmt).join(' | '):'Sem vendas registradas neste mês — R$ 0,00.'},
+    {name:'2. Bônus de indicação',value:first('kit')?br(find('kit').reduce(function(a,e){return a+(Number(e.amount)||0);},0)):'R$ 0,00',origin:first('kit')?find('kit').map(fmt).join(' | '):'Sem indicado direto com kit confirmado neste mês — R$ 0,00.'},
+    {name:'3. Unilevel',value:first('unilevel')?br(find('unilevel').reduce(function(a,e){return a+(Number(e.amount)||0);},0)):'R$ 0,00',origin:first('unilevel')?find('unilevel').map(fmt).join(' | '):'Sem compra da rede neste mês — R$ 0,00.'},
+    {name:'4. Bônus de liderança',value:first('lideranca')?br(find('lideranca').reduce(function(a,e){return a+(Number(e.amount)||0);},0)):'R$ 0,00',origin:first('lideranca')?find('lideranca').map(fmt).join(' | '):'Sem bônus de liderança neste mês (a partir de Líder, 1% das vendas da rede) — R$ 0,00.'},
+    {name:'5. Cashback por link',value:'ver saldo de cashback',origin:'Compras avulsas pelo seu link neste mês — ver o quadro de cashback acima.'},
+    {name:'6. Prêmios por nível',value:'—',origin:'Prêmios por nível (viagem, iPhone, relógio, cruzeiro, carro) — sem prêmio conquistado neste mês.'},
+    {name:'7. Bônus de primeiro pedido',value:'R$ 0,00',origin:'Sem primeiro pedido de direto registrado neste mês — R$ 0,00.'},
+    {name:'8. Bônus de ativação',value:'ver tabela',origin:'Ativou o mês com 200 pontos? 5% de volta em produtos sobre a ativação.'},
+    {name:'9. Bônus de crescimento',value:'R$ 0,00',origin:'Sem subida de nível registrada neste mês — R$ 0,00.'},
+    {name:'10. Bônus de meta mensal',value:'a definir',origin:'Meta e valor da equipe a definir — sem registro neste mês.'},
+    {name:'11. Bônus de recompra',value:'R$ 0,00',origin:'Sem recompra de cliente pelo link registrada neste mês — R$ 0,00.'},
+    {name:'12. Prêmio mensal por pontos',value:'—',origin:'Faixas de pontuação do mês a definir — ver Visão geral.'},
+    {name:'13. Bônus de fidelidade',value:'R$ 0,00',origin:'Sem 6 meses seguidos de ativação registrados — R$ 0,00. Valor inicial, a confirmar.'},
+    {name:'14. Bônus de arranque (72h)',value:first('arranque')?br(Number(first('arranque').amount)||0):'R$ 0,00',origin:first('arranque')?fmt(first('arranque')):'Sem direto nas primeiras 72h após o cadastro — R$ 0,00.'},
+    {name:'15. Bônus de equipe campeã',value:'R$ 0,00',origin:'Linha que mais cresce no mês ainda sem apuração — R$ 0,00. Valor inicial, a confirmar.'},
+    {name:'16. Participação nos lucros',value:'a definir',origin:'A partir de Diamante Vivarth — percentual a definir, sem valor por enquanto.'},
+    {name:'17. Bônus de indicação de cliente',value:first('cliente')?br(Number(first('cliente').amount)||0):'R$ 0,00',origin:first('cliente')?fmt(first('cliente')):'Sem compra de cliente pelo link registrada neste mês — R$ 0,00.'},
+    {name:'18. Sorteio mensal',value:'a definir',origin:'Prêmio do mês a definir — todo consultor ativo concorre.'},
+    {name:'19. Bônus de treinamento',value:first('treinamento')?br(find('treinamento').reduce(function(a,e){return a+(Number(e.amount)||0);},0)):'R$ 0,00',origin:first('treinamento')?find('treinamento').map(fmt).join(' | '):'Sem treinamento aprovado pelo dono neste mês — R$ 0,00. Registre na aba Minha rede.'}
+  ];
+}
+function renderBonusTrails(entries,extra){
+  var box=document.getElementById('offBonusTrails'); if(!box) return;
+  var rows=bonusTrailEntries(entries||[]);
+  box.innerHTML='<table><tr><th>Forma de ganho</th><th>Valor no mês</th><th>Como foi gerado</th></tr>'
+    +rows.map(function(r){ return '<tr><td>'+esc(r.name)+'</td><td>'+esc(r.value)+'</td><td style="font-size:13px">'+esc(r.origin)+'</td></tr>'; }).join('')+'</table>';
+}
+
 function renderPotential(me,entries,directCount){
   var box=document.getElementById('offPotential'); if(!box||!me) return;
   var ym=new Date().toISOString().slice(0,7);
@@ -1501,7 +1822,11 @@ function applyCoupon(){var v=(document.getElementById('ckCoupon').value||'').tri
 function copyCoupon(){var c='VIVARTH10';if(navigator.clipboard)navigator.clipboard.writeText(c);alert('Cupom copiado: '+c);}
 function toggleCart(open){document.getElementById('drawer').classList.toggle('on',open);if(open){document.getElementById('cartItems').innerHTML=cart.length?cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);const cf=i.consult?1:0;return '<p><b>'+p.name+'</b>'+(i.consult?' <span style="color:#8a6d00;font-weight:800">(preço de consultor)</span>':'')+'<br>'+br(cartPrice(i))+' &nbsp;<button class="qtybtn" aria-label="Diminuir" onclick="changeQty(\''+i.id+'\',-1,'+cf+')">−</button> '+i.qty+' <button class="qtybtn" aria-label="Aumentar" onclick="changeQty(\''+i.id+'\',1,'+cf+')">+</button> &nbsp;<button class="hbtn" onclick="changeQty(\''+i.id+'\',-999,'+cf+')">Remover</button></p>'}).join(''):'<p>Sacola vazia.</p>';
 const sp=session?session.code:parseIndicador();const cs=document.getElementById('cartSponsor');if(cs){cs.style.display=sp?'block':'none';cs.textContent=sp?('Compra pelo consultor '+sp+' — a venda fica registrada para ele.') :'';}const t=cart.reduce((a,i)=>a+i.qty*cartPrice(i),0);const pub=cart.filter(i=>!i.consult).reduce((a,i)=>a+i.qty*cartPrice(i),0);const disc=couponOn?Math.round(pub*0.10*100)/100:0;const tt=t-disc;document.getElementById('cartTotal').innerHTML=(disc?'<p>Desconto VIVARTH10: -'+br(disc)+'</p>':'')+'<p>Frete: '+(tt>=149.99?'<b>grátis</b>':'calculado na confirmação')+'</p><b>Total: '+br(tt)+'</b>';document.getElementById('shipBar').style.width=Math.min(100,tt/149.99*100)+'%';document.getElementById('shipInfo').innerHTML=tt>=149.99?'<p class="note">Você ganhou <b>frete grátis</b>!</p>':'<p style="font-size:13px">Faltam '+br(149.99-tt)+' para o frete grátis.</p>';}}
-async function checkout(){const nome=document.getElementById('ckNome').value.trim();const end=document.getElementById('ckEnd').value.trim();const cep=onlyDigits(document.getElementById('ckCep').value);if(!nome||!end||!cep||cep.length!==8||!cart.length){document.getElementById('ckOk').textContent='Informe seu nome, o endereço e o CEP de entrega (8 números) e adicione produtos à sacola.';return;}const addr=end+' — CEP '+cep.slice(0,5)+'-'+cep.slice(5);const t=cart.reduce((a,i)=>a+i.qty*cartPrice(i),0);const pub=cart.filter(i=>!i.consult).reduce((a,i)=>a+i.qty*cartPrice(i),0);const disc=couponOn?Math.round(pub*0.10*100)/100:0;const total=t-disc;const items=cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);return {id:i.id,qty:i.qty,price:cartPrice(i),pv:p.pv||0,consult:!!i.consult};});const sponsor=session?session.code:(parseIndicador()||null);
+async function checkout(){const nome=document.getElementById('ckNome').value.trim();const end=document.getElementById('ckEnd').value.trim();const cep=onlyDigits(document.getElementById('ckCep').value);if(!nome||!end||!cep||cep.length!==8||!cart.length){document.getElementById('ckOk').textContent='Informe seu nome, o endereço e o CEP de entrega (8 números) e adicione produtos à sacola.';return;}const addr=end+' — CEP '+cep.slice(0,5)+'-'+cep.slice(5);const t=cart.reduce((a,i)=>a+i.qty*cartPrice(i),0);const pub=cart.filter(i=>!i.consult).reduce((a,i)=>a+i.qty*cartPrice(i),0);const disc=couponOn?Math.round(pub*0.10*100)/100:0;const total=t-disc;const items=cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);return {id:i.id,qty:i.qty,price:cartPrice(i),pv:p.pv||0,consult:!!i.consult};});const sponsorRaw=session?session.code:(parseIndicador()||null);
+// Anti-fraude: compra do próprio consultor logado não é venda da rede —
+// o patrocinador do pedido fica vazio e o pedido é marcado como próprio.
+const sponsor=(session&&sponsorRaw===session.code)?null:sponsorRaw;
+const selfPurchase=!!(session&&sponsorRaw===session.code);
 const confirmHtml=function(orderNo,pay,tot){ return '<p style="font-size:18px"><b>Pedido registrado!</b></p><p style="font-size:22px">Número do pedido: <b>'+esc(orderNo)+'</b></p><p>Total '+br(tot)+' — pagamento escolhido: '+esc(pay)+' (simulado — nenhum valor foi cobrado).</p><p><b>Próximo passo:</b> guarde o número do pedido e fale com a Vivarth pelo WhatsApp para confirmar o pagamento e a entrega. Você também pode acompanhar o pedido em <b>Rastrear Pedido</b> com este número.</p>'; };
 if(sb){
   const r=await sb.rpc('create_order',{p_customer_name:nome,p_address:addr,p_payment:document.getElementById('ckPay').value,p_items:items,p_coupon:couponOn?'VIVARTH10':null,p_consultant_code:sponsor});
@@ -1509,7 +1834,7 @@ if(sb){
   document.getElementById('ckOk').innerHTML=confirmHtml(r.data.order_no,document.getElementById('ckPay').value,Number(r.data.total));
   if(couponOn)lsSet('vivarth_coupon_used',true);cart=[];lsSet('vivarth_cart',[]);couponOn=false;render();if(session)renderOffice();return;
 }
-const orderNo='VIV-'+Date.now().toString(36).toUpperCase();await saveRecord('orders',{order_no:orderNo,customer_name:nome,address:addr,cep:cep,payment:document.getElementById('ckPay').value,total:total,items:items,consultant_code:sponsor,sponsor_code:sponsor,coupon:couponOn?'VIVARTH10':null,discount:disc,status:'aguardando pagamento'});document.getElementById('ckOk').innerHTML=confirmHtml(orderNo,document.getElementById('ckPay').value,total);if(couponOn)lsSet('vivarth_coupon_used',true);cart=[];lsSet('vivarth_cart',[]);couponOn=false;render();if(session)renderOffice();}
+const orderNo='VIV-'+Date.now().toString(36).toUpperCase();await saveRecord('orders',{order_no:orderNo,customer_name:nome,address:addr,cep:cep,payment:document.getElementById('ckPay').value,total:total,items:items,consultant_code:(session?session.code:sponsor),sponsor_code:sponsor,buyer_code:(session?session.code:null),self_purchase:selfPurchase,coupon:couponOn?'VIVARTH10':null,discount:disc,status:'aguardando pagamento'});document.getElementById('ckOk').innerHTML=confirmHtml(orderNo,document.getElementById('ckPay').value,total);if(couponOn)lsSet('vivarth_coupon_used',true);cart=[];lsSet('vivarth_cart',[]);couponOn=false;render();if(session)renderOffice();}
 // Rastrear pedido: consulta real — primeiro neste aparelho (localStorage)
 // e, com o Supabase ligado, uma tentativa honesta na tabela de pedidos
 // (o RLS só devolve pedidos do próprio comprador/consultor logado).
@@ -1603,7 +1928,10 @@ async function registerConsultant(e){e.preventDefault();const d={};new FormData(
  if(!(idade1>=18)) return fail1('nascimento','É preciso ser maior de 18 anos para ser consultor.');
  if(onlyDigits(d.celular).length<10) return fail1('celular','Informe um celular/WhatsApp válido, com DDD.');
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email||'')) return fail1('email','Informe um e-mail válido.');
- const ind1=(d.indicador||'').toUpperCase().trim(); d.indicador=ind1;
+ let ind1=(d.indicador||'').toUpperCase().trim(); d.indicador=ind1;
+ // Anti-fraude: indicar a si mesmo (mesmo CPF ou e-mail do patrocinador)
+ // não vale — o cadastro segue sem patrocinador e sem bônus para ninguém.
+ if(ind1&&isSelfReferral(ind1,d)){ ind1=''; d.indicador=''; }
  if(ind1){ const found1=await lookupSponsor(ind1);
    // No modo demonstração, patrocinador não encontrado neste aparelho não
    // trava o cadastro: o ID fica registrado como não confirmado.
@@ -1626,7 +1954,8 @@ async function registerConsultant(e){e.preventDefault();const d={};new FormData(
  if(onlyDigits(d.celular).length<10) return fail('celular','Informe um celular/WhatsApp válido, com DDD.');
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email||'')) return fail('email','Informe um e-mail válido.');
  if(!d.senha||d.senha.length<6) return fail('senha','Crie uma senha com pelo menos 6 caracteres.');
- const ind=(d.indicador||'').toUpperCase().trim(); d.indicador=ind;
+ let ind=(d.indicador||'').toUpperCase().trim(); d.indicador=ind;
+ if(ind&&isSelfReferral(ind,d)){ ind=''; d.indicador=''; }
  if(ind){ const found=await lookupSponsor(ind);
    if(!found&&sb) return fail('indicador','ID de quem indicou não encontrado. Confira o código ou apague para cadastrar sem indicação.'); }
  document.getElementById('leadOk').textContent='Salvando seus dados, aguarde...';
@@ -1752,7 +2081,9 @@ async function ownerLogout(){ ownerAuthed=false; sbIsAdmin=false;
  renderOwner(); }
 async function renderOwner(){ const login=document.getElementById('ownerLogin'), dash=document.getElementById('ownerDash'); if(!login||!dash) return; login.style.display=ownerAuthed?'none':'block'; dash.style.display=ownerAuthed?'block':'none'; if(!ownerAuthed) return;
   renderOwnerMessages();
-  if(!sb){ const list=document.getElementById('ownerList'); if(list) list.innerHTML='<p>A Área do Dono exige o Supabase ligado. No modo demonstração, a aprovação de documentos não está disponível neste aparelho.</p>'; return; }
+  if(!sb){ const list=document.getElementById('ownerList'); if(list) list.innerHTML='<p>A Área do Dono exige o Supabase ligado. No modo demonstração, a aprovação de documentos não está disponível neste aparelho.</p>';
+    if(ownerAuthed) renderOwnerTrainings();
+    return; }
   return renderOwnerSb();
 }
 async function renderOwnerSb(){
@@ -1826,8 +2157,12 @@ async function officeLogout(){ session=null; officeCode=''; lsSet('vivarth_sessi
  if(sb){ await sb.auth.signOut(); sbUser=null; sbProfile=null; sbIsAdmin=false; ownerAuthed=false; }
  document.getElementById('officeDash').style.display='none'; document.getElementById('officeLogin').style.display='block'; }
 function downline(code){ const cons=dedupeConsultants(); const levels=[]; let frontier=[code]; const seen={};
+  // Anti-fraude: o próprio consultor nunca entra na própria rede, nem
+  // um cadastro cujo patrocinador seja ele mesmo (autoindicação).
+  const meRec=cons.find(function(c){ return c.code===code; });
   while(frontier.length){ const next=[], level=[];
-    cons.forEach(function(c){ if(c.code&&c.sponsor_code&&frontier.includes(c.sponsor_code)&&!seen[c.code]){ seen[c.code]=1; level.push(c); next.push(c.code); } });
+    cons.forEach(function(c){ if(c.code&&c.code!==code&&c.sponsor_code&&c.sponsor_code!==c.code&&frontier.includes(c.sponsor_code)&&!seen[c.code]
+      && !(meRec&&onlyDigits(c.cpf)===onlyDigits(meRec.cpf))){ seen[c.code]=1; level.push(c); next.push(c.code); } });
     if(!level.length) break; levels.push(level); frontier=next; }
   return levels; }
 function docsState(me){
@@ -1885,7 +2220,7 @@ function requestWithdraw(){
 function ledgerHtml(entries){
   if(!entries||!entries.length) return '<p>Nenhum lançamento ainda. Vendas e kits da sua rede aparecem aqui.</p>';
   return '<table><tr><th>Data</th><th>Origem</th><th>Nível</th><th>PV</th><th>Comissão</th></tr>'
-    +entries.map(function(e){ return '<tr><td>'+String(e.created_at||'').slice(0,10)+'</td><td>'+esc(e.description||e.kind||'')+'</td><td>'+(e.level||'—')+'</td><td>'+(e.pv||0)+' PV</td><td>'+br(Number(e.amount)||0)+'</td></tr>'; }).join('')+'</table>';
+    +entries.map(function(e){ return '<tr><td>'+String(e.created_at||'').slice(0,10)+'</td><td>'+esc(e.description||e.kind||'')+(e.origin?'<br><small style="color:#666">Trilha: '+esc(e.origin)+'</small>':'')+'</td><td>'+(e.level||'—')+'</td><td>'+(e.pv||0)+' PV</td><td>'+br(Number(e.amount)||0)+'</td></tr>'; }).join('')+'</table>';
 }
 function networkHtml(net){
   if(!net.length) return '<p>Você ainda não tem indicados. Divulgue seu link de indicação.</p>';
@@ -1974,14 +2309,22 @@ async function renderOfficeSb(){
   renderCashback(me.kit,linkSalesSb,true);
   renderNewGains(ppMonthSb);
   renderQuickList(me.code);
+  var directSb=net.filter(function(c){ return c.level===1; });
+  var extraSb=renderExtraGains(me,{linkSales:linkSalesSb,direct:directSb});
+  var ledgerSb=(s.ledger||[]).concat(trainingLedgerEntries(me.code));
+  var kickSb=kickstartQualifying(me,directSb);
+  if(kickSb) ledgerSb.push({created_at:kickSb.created_at,kind:'arranque',description:'Bônus de arranque (72h) — primeiro direto',level:1,pv:0,amount:KICKSTART_BONUS,origin:'Primeiro direto '+kickSb.nome+' ('+kickSb.code+') em '+String(kickSb.created_at).slice(0,10)+', dentro de 72h após o seu cadastro.'});
+  if(extraSb.clientReferral>0) ledgerSb.push({created_at:new Date().toISOString(),kind:'cliente',description:'Bônus de indicação de cliente — cashback extra 5 p.p.',level:'—',pv:0,amount:extraSb.clientReferral,origin:'Compras avulsas de clientes pelo seu link neste mês: '+br(linkSalesSb)+' × 5 pontos percentuais (saldo em produtos).'});
+  renderTrainings(); renderTrainingGoal(me);
   document.getElementById('offLead').textContent=br(leadSb);
-  document.getElementById('offTotal').textContent=br(balanceTotal+leadSb);
-  const _oa2=document.getElementById('offAvailable'); if(_oa2) _oa2.textContent=br(balanceAvailable+(me.docs_status==='aprovado'?leadSb:0));
-  const _ob2=document.getElementById('offBlocked'); if(_ob2) _ob2.textContent=br((Number(s.balance_blocked)||0)+(me.docs_status==='aprovado'?0:leadSb));
-  renderWithdraw(me,balanceAvailable+(me.docs_status==='aprovado'?leadSb:0),me.docs_status==='aprovado');
+  document.getElementById('offTotal').textContent=br(balanceTotal+leadSb+extraSb.money);
+  const _oa2=document.getElementById('offAvailable'); if(_oa2) _oa2.textContent=br(balanceAvailable+(me.docs_status==='aprovado'?(leadSb+extraSb.money):0));
+  const _ob2=document.getElementById('offBlocked'); if(_ob2) _ob2.textContent=br((Number(s.balance_blocked)||0)+(me.docs_status==='aprovado'?0:(leadSb+extraSb.money)));
+  renderWithdraw(me,balanceAvailable+(me.docs_status==='aprovado'?(leadSb+extraSb.money):0),me.docs_status==='aprovado');
   document.getElementById('offNetwork').innerHTML=networkHtml(net);
   document.getElementById('offLevelCounts').innerHTML=levelCountsHtml(s.level_counts);
-  document.getElementById('offLedger').innerHTML=ledgerHtml(s.ledger);
+  document.getElementById('offLedger').innerHTML=ledgerHtml(ledgerSb);
+  renderBonusTrails(ledgerSb,extraSb);
   const kitRow=(me.payment_status==='confirmado'&&me.kit)?'<tr><td>Kit '+esc(me.kit)+' (ativação)</td><td>'+String(me.payment_confirmed_at||'').slice(0,10)+'</td><td>'+br(kitOf(me.kit).price)+'</td><td>'+esc(me.payment_method||'Pix')+' (simulado)</td><td>'+kitOf(me.kit).pv+' PV</td></tr>':'';
   document.getElementById('offOrders').innerHTML=(kitRow||orders.length)?('<table><tr><th>Pedido</th><th>Data</th><th>Total</th><th>Pagamento</th><th>PV</th></tr>'+kitRow+orders.map(o=>'<tr><td>'+esc(o.order_no)+'</td><td>'+String(o.created_at||'').slice(0,10)+'</td><td>'+br(Number(o.total))+'</td><td>'+esc(o.payment)+'</td><td>'+o.pv_total+' PV</td></tr>').join('')+'</table>'):'<p>Nenhum pedido registrado ainda. Compre na loja logado ou divulgue seu link para somar pontos.</p>';
   document.getElementById('offMySales').textContent=br(Number(s.my_sales)||0);
@@ -2011,7 +2354,7 @@ function renderOffice(){ if(sb){ return renderOfficeSb(); } const me=session?ls(
  const net=[]; levels.forEach(function(lv,i){ lv.forEach(function(c){
    const co=orders.filter(o=>o.consultant_code===c.code); const k=kitOf(c.kit);
    const kitPv=c.payment_status==='confirmado'?k.pv:0, kitVal=c.payment_status==='confirmado'?k.price:0;
-   net.push({nome:c.nome,code:c.code,sponsor_code:c.sponsor_code,level:i+1,kit:c.kit,payment_status:c.payment_status,orders_count:co.length,
+   net.push({nome:c.nome,code:c.code,cpf:c.cpf,email:c.email,sponsor_code:c.sponsor_code,level:i+1,kit:c.kit,payment_status:c.payment_status,orders_count:co.length,
      sales:totOf(co)+kitVal,order_sales:totOf(co),pv:pvOf(co)+kitPv,kit_pv:kitPv,kit_value:kitVal,created_at:c.created_at}); }); });
  const pg=net.reduce((a,c)=>a+c.pv,0);
  const netSales=net.reduce((a,c)=>a+(Number(c.sales)||0),0);
@@ -2024,11 +2367,15 @@ function renderOffice(){ if(sb){ return renderOfficeSb(); } const me=session?ls(
  // não sobre o total já descontado do pedido.
  const resale=myOrders.reduce(function(a,o){ return a+resaleOfOrder(o,discRate); },0);
  const direct=net.filter(c=>c.level===1);
- const indic=direct.reduce((a,c)=>a+(c.payment_status==='confirmado'?kitBonus(c.kit):0),0);
+ const indic=referralBonusFor(me,direct); // anti-fraude: sem duplicar CPF/e-mail, sem autoindicação
  const rate={1:0.05,2:0.03,3:0.02};
  const uni=function(l){ return net.filter(c=>c.level===l).reduce((a,c)=>a+c.order_sales,0)*rate[l]; }; // unilevel só sobre compras avulsas, nunca sobre o kit
  const u1=uni(1),u2=uni(2),u3=uni(3);
- const tot=resale+indic+u1+u2+u3+lead;
+ // Vendas pelo link = pedidos com patrocinador = eu (compra própria tem
+ // sponsor null e self_purchase, então não entra aqui).
+ var linkSalesDemo=linkSalesAvulsas(orders.filter(function(o){ return o.sponsor_code===me.code; }));
+ var extraDemo=renderExtraGains(me,{linkSales:linkSalesDemo,direct:direct});
+ const tot=resale+indic+u1+u2+u3+lead+extraDemo.money;
  const approved=me.docs_status==='aprovado';
  document.getElementById('offName').textContent=me.nome; document.getElementById('offCode').textContent=me.code;
  const kl=document.getElementById('offKitLine'); if(kl) kl.textContent='Kit '+me.kit+' — '+Math.round(discRate*100)+'% de desconto nas suas compras';
@@ -2042,9 +2389,11 @@ function renderOffice(){ if(sb){ return renderOfficeSb(); } const me=session?ls(
  var ppMonthLocal=monthPP(myOrders,me.payment_status==='confirmado'?myKit.pv:0,me.payment_confirmed_at);
  renderCareer(pp,pg,activeLines,ppMonthLocal);
  renderOwnerNotices(pp,pg,activeLines);
- renderCashback(me.kit,linkSalesAvulsas(myOrders),false);
+ renderCashback(me.kit,linkSalesDemo,false);
  renderNewGains(ppMonthLocal);
+ renderExtraGains(me,{linkSales:linkSalesDemo,direct:direct});
  renderQuickList(me.code);
+ renderTrainings(); renderTrainingGoal(me);
  document.getElementById('offLead').textContent=br(lead);
  document.getElementById('offResale').textContent=br(resale); document.getElementById('offIndic').textContent=br(indic);
  document.getElementById('offU1').textContent=br(u1); document.getElementById('offU2').textContent=br(u2); document.getElementById('offU3').textContent=br(u3);
@@ -2056,17 +2405,24 @@ function renderOffice(){ if(sb){ return renderOfficeSb(); } const me=session?ls(
  const counts=levels.map(function(lv,i){ return {level:i+1,count:lv.length}; });
  document.getElementById('offLevelCounts').innerHTML=levelCountsHtml(counts);
  // Extrato: revenda própria + kit/vendas da rede (comissão até 3º nível; pontos sem limite)
+ // Cada lançamento carrega a trilha (origin): quem, quando, qual pedido.
  const entries=[];
- myOrders.forEach(function(o){ entries.push({created_at:o.created_at,kind:'revenda',description:'Venda pelo seu link ('+(o.order_no||'pedido')+')',level:0,pv:pvOf([o]),amount:resaleOfOrder(o,discRate)}); });
+ myOrders.forEach(function(o){ if(!o.self_purchase) entries.push({created_at:o.created_at,kind:'revenda',description:'Venda pelo seu link ('+(o.order_no||'pedido')+')',level:0,pv:pvOf([o]),amount:resaleOfOrder(o,discRate),origin:'Pedido '+(o.order_no||'—')+' em '+String(o.created_at||'').slice(0,10)+' — venda pelo seu link.'}); });
  net.forEach(function(c){
    if(c.kit_value){ entries.push({created_at:c.created_at,kind:'kit',description:'Kit de '+c.nome+' ('+c.kit+') — bônus de indicação',level:c.level,pv:c.kit_pv,
-     amount:(c.level===1?kitBonus(c.kit):0)}); }
-   orders.filter(o=>o.consultant_code===c.code).forEach(function(o){
+     amount:(c.level===1?kitBonus(c.kit):0),origin:'Indicado direto '+c.nome+' ('+c.code+'), kit '+c.kit+' confirmado em '+String(c.created_at||'').slice(0,10)+'.'}); }
+   orders.filter(o=>o.consultant_code===c.code&&!o.self_purchase).forEach(function(o){
      entries.push({created_at:o.created_at,kind:'unilevel',description:'Compra da rede — '+c.nome,level:c.level,pv:pvOf([o]),
-       amount:rate[c.level]?o.total*rate[c.level]:0}); });
+       amount:rate[c.level]?o.total*rate[c.level]:0,origin:'Pedido '+(o.order_no||'—')+' de '+c.nome+' ('+c.code+'), nível '+c.level+', em '+String(o.created_at||'').slice(0,10)+'.'}); });
  });
+ if(lead>0) entries.push({created_at:new Date().toISOString(),kind:'lideranca',description:'Bônus de liderança — 1% das vendas da rede',level:'—',pv:0,amount:lead,origin:'Nível '+lvlDemo.name+' — 1% de '+br(netSales)+' em vendas da rede neste mês.'});
+ var kickDemo=kickstartQualifying(me,direct);
+ if(kickDemo) entries.push({created_at:kickDemo.created_at,kind:'arranque',description:'Bônus de arranque (72h) — primeiro direto',level:1,pv:0,amount:KICKSTART_BONUS,origin:'Primeiro direto '+kickDemo.nome+' ('+kickDemo.code+') em '+String(kickDemo.created_at).slice(0,10)+', dentro de 72h após o seu cadastro.'});
+ if(extraDemo.clientReferral>0) entries.push({created_at:new Date().toISOString(),kind:'cliente',description:'Bônus de indicação de cliente — cashback extra 5 p.p.',level:'—',pv:0,amount:extraDemo.clientReferral,origin:'Compras avulsas de clientes pelo seu link neste mês: '+br(linkSalesDemo)+' × 5 pontos percentuais (saldo em produtos).'});
+ trainingLedgerEntries(me.code).forEach(function(e){ entries.push(e); });
  entries.sort(function(a,b){ return String(b.created_at||'').localeCompare(String(a.created_at||'')); });
  document.getElementById('offLedger').innerHTML=ledgerHtml(entries);
+ renderBonusTrails(entries,extraDemo);
  renderPotential(me,entries,direct.length);
  const kitRow2=(me.payment_status==='confirmado'&&me.kit)?'<tr><td>'+String(me.payment_confirmed_at||'').slice(0,10)+' — Kit '+esc(me.kit)+' (ativação)</td><td>'+br(myKit.price)+'</td><td>'+esc(me.payment_method||'Pix')+' (simulado)</td><td>'+myKit.pv+' PV</td></tr>':'';
  document.getElementById('offOrders').innerHTML=(kitRow2||myOrders.length)?('<table><tr><th>Data</th><th>Total</th><th>Pagamento</th><th>PV</th></tr>'+kitRow2+myOrders.map(o=>'<tr><td>'+(o.created_at||'').slice(0,10)+'</td><td>'+br(o.total)+'</td><td>'+o.payment+'</td><td>'+pvOf([o])+' PV</td></tr>').join('')+'</table>'):'<p>Nenhum pedido registrado ainda. Compre na loja logado com seu código para somar pontos.</p>';
