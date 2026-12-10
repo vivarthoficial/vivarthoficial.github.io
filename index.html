@@ -1615,7 +1615,7 @@ window.KITS=KITS; window.CAREER=CAREER; // expostos no window para os testes (nÃ
 function careerLevel(pp,pg,lines,qual){
   var idx=0;
   if(pp>=300) idx=1; if(pp>=1099) idx=2;
-  for(var i=3;i<CAREER.length;i++){ var c=CAREER[i]; if(pp>=c.pp&&pg>=c.pg&&lines>=c.lines&&(!c.qlines||(qual&&(qual[c.qlevel]||0)>=c.qlines))) idx=i; }
+  for(var i=3;i<CAREER.length;i++){ var c=CAREER[i]; if(pp>=c.pp&&pg>=c.pg&&lines>=c.lines&&(!c.qlines||!qual||(qual[c.qlevel]||0)>=c.qlines)) idx=i; }
   return CAREER[idx];
 }
 function careerMissing(pp,pg,lines,next,qual){
