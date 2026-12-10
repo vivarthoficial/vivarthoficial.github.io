@@ -474,6 +474,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <label>Data de nascimento<input required type="text" name="nascimento" id="leadNascimento" placeholder="DD/MM/AAAA" inputmode="numeric" maxlength="10" autocomplete="bday"><span class="ferr" id="err-nascimento"></span></label>
 <label>Celular / WhatsApp<input required placeholder="(00) 00000-0000" name="celular" id="leadCelular" type="tel" autocomplete="tel"><span class="ferr" id="err-celular"></span></label>
 <label>E-mail<input required type="email" placeholder="voce@exemplo.com" name="email" id="leadEmail" autocomplete="email"><span class="ferr" id="err-email"></span></label>
+<label>Cidade/UF (opcional)<input placeholder="Ex.: Florianópolis/SC" name="cidade" id="leadCidade" autocomplete="off"><span class="ferr" id="err-cidade"></span></label>
 <label id="indicadorWrap">ID de quem indicou (opcional)<input placeholder="Ex.: VIV123456" name="indicador" id="leadIndicador" autocomplete="off"><span class="ferr" id="err-indicador"></span><span id="sponsorLookup" role="status" style="font-weight:700;color:#137333"></span></label>
 <label class="lp-check"><input required type="checkbox" name="privacidade" id="leadPrivacidade"><span>Concordo com a <a href="#/privacidade">Política de Privacidade</a> e autorizo o uso dos meus dados para o cadastro.</span></label>
 <span class="ferr" id="err-privacidade"></span>
@@ -1433,7 +1434,8 @@ async function sbRegister(d){
       const r=await sb.rpc('create_consultant_profile',{
         p_nome:d.nome,p_endereco:'',p_cpf:d.cpf,
         p_nascimento:d.nascimento,p_celular:d.celular||'',
-        p_sponsor_code:(d.indicador||'').toUpperCase().trim()||null});
+        p_sponsor_code:(d.indicador||'').toUpperCase().trim()||null,
+        p_cidade:(d.cidade||'').trim()||null});
       if(r.error){ out.textContent=sbMsg(r.error,'Não foi possível concluir o cadastro.'); return false; }
       profile=r.data; sbProfile=profile;
     }
@@ -1902,14 +1904,14 @@ function clientReferralCashback(kit,linkSales){ return Math.round((linkSales||0)
 // Quando o pioneiro cadastra o primeiro consultor da cidade com o kit
 // Premium, ganha também um bônus único de R$ 500,00 e o selo
 // "Pioneiro da Cidade" no Escritório.
-// A cidade vem do cadastro/endereço do consultor: campo Cidade dos dados
-// complementares (salvo em vivarth_extra_<código>), campo cidade do
-// cadastro, ou o endereço. Sem cidade registrada, a cidade é
-// "cidade não informada" — nunca inventada.
-// No banco (Supabase) ainda não há coluna de cidade nem apuração de
-// vendas por cidade: o cálculo aqui usa os dados deste aparelho e, com o
-// Supabase ligado, só o que o resumo do Escritório já traz. A apuração
-// oficial por cidade no banco fica pendente (ver supabase.sql).
+// A cidade vem do cadastro (campo Cidade/UF, opcional), dos dados
+// complementares do Escritório ou do endereço. Sem cidade registrada, a
+// cidade é "cidade não informada" — nunca inventada.
+// Com o Supabase ligado, a apuração oficial é feita no banco por
+// office_summary (ver supabase-pioneiro-cidade.sql): pioneiro, vendas
+// da cidade e 1% entram no resumo e no saldo. O cálculo abaixo (neste
+// aparelho) só vale como reserva, quando o resumo ainda não traz o
+// território — por exemplo, antes de rodar o SQL novo no painel.
 const TERRITORY_RATE=0.01, TERRITORY_MONTHS=12, TERRITORY_PREMIUM_BONUS=500;
 function consultantCity(c){
   if(!c) return null;
@@ -2042,6 +2044,36 @@ function renderTerritory(me,consultants,orders,ym){
     }
   }
   return sum;
+}
+// Território calculado no banco (office_summary.territory): o resumo já
+// traz as cidades pioneiras, as vendas e o bônus — e o saldo do banco já
+// inclui o território. Aqui só exibimos; total:0 evita somar duas vezes
+// no saldo (que já vem com o território do servidor).
+function renderTerritoryFromServer(t,me){
+  var set=function(id,txt){ var el=document.getElementById(id); if(el) el.textContent=txt; };
+  var total=Number(t.total)||0;
+  set('offTerritory',br(total));
+  var badge=document.getElementById('offPioneerBadge');
+  if(badge) badge.style.display=t.seal?'inline-block':'none';
+  var box=document.getElementById('offTerritoryBox');
+  if(box){
+    if(t.cities&&t.cities.length){
+      box.innerHTML=t.cities.map(function(c){
+        return '<div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px;margin-bottom:12px"><div style="font-size:16px;font-weight:700">🏙️ '+esc(c.city)+'</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0">Seu 1% no mês: '+br(Number(c.bonus_month)||0)+'</div><div style="font-size:14px;line-height:1.6;color:#444">Vendas da cidade no mês: '+br(Number(c.sales_month)||0)+'<br>Acumulado nos 12 meses: '+br(Number(c.total)||0)+'<br>'+(c.active?('Ativo — faltam '+Number(c.months_left||0)+' mês(es) dos 12'):'Encerrado (12 meses completos)')+'</div></div>';
+      }).join('')
+      +'<p style="font-size:14px;color:#666">O 1% vale sobre TODAS as vendas da cidade no mês, mesmo de quem não foi você que indicou, do dia 1 ao dia 30.</p>'
+      +(Number(t.premium_total)>0?'<p style="font-size:15px">🏅 <b>Selo Pioneiro da Cidade:</b> você cadastrou o primeiro consultor de '+(t.cities.filter(function(c){ return c.premium; }).map(function(c){ return esc(c.city); }).join(', ')||'uma cidade')+' com o kit Premium — bônus único de <b>'+br(Number(t.premium_total)||0)+'</b>.</p>':'');
+    }else if(t.my_city&&t.my_city.pioneer_code){
+      var pio=t.my_city;
+      box.innerHTML='<p>Você ainda não é pioneiro de nenhuma cidade.</p>'
+        +'<p style="font-size:15px">O pioneiro da sua cidade ('+esc(pio.city||'')+') é <b>'+esc(pio.pioneer_name||pio.pioneer_code)+'</b>'+(pio.pioneer_code?' ('+esc(pio.pioneer_code)+')':'')+' — ele ganha 1% de todas as vendas da cidade por 12 meses.</p>'
+        +'<p style="font-size:14px;color:#666">O primeiro consultor a cadastrar alguém numa cidade onde ninguém foi cadastrado ainda vira o Pioneiro daquela cidade. Vale por cidade, não por bairro.</p>';
+    }else{
+      box.innerHTML='<p>Você ainda não é pioneiro de nenhuma cidade. O primeiro consultor a cadastrar alguém numa cidade onde ninguém foi cadastrado ainda vira o Pioneiro daquela cidade — e ganha 1% de todas as vendas da cidade por 12 meses. Regra inicial, a confirmar; vale por cidade, não por bairro.</p>';
+    }
+  }
+  return {cities:(t.cities||[]).map(function(c){ return {city:c.city,sales:Number(c.sales_month)||0,bonus:Number(c.bonus_month)||0,monthsLeft:Number(c.months_left)||0,active:!!c.active,premium:!!c.premium}; }),
+    monthly:Number(t.monthly_total)||0, premium:Number(t.premium_total)||0, total:0, seal:!!t.seal, fromServer:true};
 }
 // Anti-fraude: autoindicação — o patrocinador é a própria pessoa
 // (mesmo CPF ou mesmo e-mail). Sem bônus e sem vínculo nesse caso.
@@ -2539,7 +2571,7 @@ function add(id,qty){const p=PRODUCTS.find(x=>x.id===id);if(!p||!p.price)return;
 function changeQty(id,delta,consult){const it=cart.find(x=>x.id===id&&!!x.consult===!!consult);if(!it)return;it.qty+=delta;if(it.qty<1)cart=cart.filter(x=>x!==it);if(it.qty>20)it.qty=20;lsSet('vivarth_cart',cart);render();toggleCart(true);}
 function applyCoupon(){var v=(document.getElementById('ckCoupon').value||'').trim().toUpperCase();if(cart.some(i=>i.consult)){couponOn=false;document.getElementById('couponOk').textContent='O cupom não vale para produtos com preço de consultor.';toggleCart(true);return;}if(v==='VIVARTH10'&&ls('vivarth_coupon_used',false)){couponOn=false;document.getElementById('couponOk').textContent='Este cupom é só para a primeira compra e já foi usado neste aparelho.';}else if(v==='VIVARTH10'){couponOn=true;document.getElementById('couponOk').textContent='Cupom VIVARTH10 aplicado: 10% OFF na sua primeira compra.';}else{couponOn=false;document.getElementById('couponOk').textContent='Cupom inválido. Confira o código e tente de novo.';}toggleCart(true);}
 function copyCoupon(){var c='VIVARTH10';if(navigator.clipboard)navigator.clipboard.writeText(c);alert('Cupom copiado: '+c);}
-function toggleCart(open){document.getElementById('drawer').classList.toggle('on',open);if(open){document.getElementById('cartItems').innerHTML=cart.length?cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);const cf=i.consult?1:0;return '<p><b>'+p.name+'</b>'+(i.consult?' <span style="color:#8a6d00;font-weight:800">(preço de consultor)</span>':'')+'<br>'+br(cartPrice(i))+' &nbsp;<button class="qtybtn" aria-label="Diminuir" onclick="changeQty(\''+i.id+'\',-1,'+cf+')">−</button> '+i.qty+' <button class="qtybtn" aria-label="Aumentar" onclick="changeQty(\''+i.id+'\',1,'+cf+')">+</button> &nbsp;<button class="hbtn" onclick="changeQty(\''+i.id+'\',-999,'+cf+')">Remover</button></p>'}).join(''):'<p>Sacola vazia.</p>';
+function toggleCart(open){document.getElementById('drawer').classList.toggle('on',open);if(open){document.getElementById('cartItems').innerHTML=cart.length?cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);const cf=i.consult?1:0;return '<p><b>'+p.name+'</b>'+(i.consult&&consultPrice(p)!=null?' <span style="color:#8a6d00;font-weight:800">(preço de consultor)</span>':'')+'<br>'+br(cartPrice(i))+' &nbsp;<button class="qtybtn" aria-label="Diminuir" onclick="changeQty(\''+i.id+'\',-1,'+cf+')">−</button> '+i.qty+' <button class="qtybtn" aria-label="Aumentar" onclick="changeQty(\''+i.id+'\',1,'+cf+')">+</button> &nbsp;<button class="hbtn" onclick="changeQty(\''+i.id+'\',-999,'+cf+')">Remover</button></p>'}).join(''):'<p>Sacola vazia.</p>';
 const sp=session?session.code:parseIndicador();const cs=document.getElementById('cartSponsor');if(cs){cs.style.display=sp?'block':'none';cs.textContent=sp?('Compra pelo consultor '+sp+' — a venda fica registrada para ele.') :'';}const t=cart.reduce((a,i)=>a+i.qty*cartPrice(i),0);const pub=cart.filter(i=>!i.consult).reduce((a,i)=>a+i.qty*cartPrice(i),0);const disc=couponOn?Math.round(pub*0.10*100)/100:0;const tt=t-disc;document.getElementById('cartTotal').innerHTML=(disc?'<p>Desconto VIVARTH10: -'+br(disc)+'</p>':'')+'<p>Frete: '+(tt>=149.99?'<b>grátis</b>':'calculado na confirmação')+'</p><b>Total: '+br(tt)+'</b>';document.getElementById('shipBar').style.width=Math.min(100,tt/149.99*100)+'%';document.getElementById('shipInfo').innerHTML=tt>=149.99?'<p class="note">Você ganhou <b>frete grátis</b>!</p>':'<p style="font-size:13px">Faltam '+br(149.99-tt)+' para o frete grátis.</p>';}}
 async function checkout(){const nome=document.getElementById('ckNome').value.trim();const end=document.getElementById('ckEnd').value.trim();const cep=onlyDigits(document.getElementById('ckCep').value);if(!nome||!end||!cep||cep.length!==8||!cart.length){document.getElementById('ckOk').textContent='Informe seu nome, o endereço e o CEP de entrega (8 números) e adicione produtos à sacola.';return;}const addr=end+' — CEP '+cep.slice(0,5)+'-'+cep.slice(5);const t=cart.reduce((a,i)=>a+i.qty*cartPrice(i),0);const pub=cart.filter(i=>!i.consult).reduce((a,i)=>a+i.qty*cartPrice(i),0);const disc=couponOn?Math.round(pub*0.10*100)/100:0;const total=t-disc;const items=cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);return {id:i.id,qty:i.qty,price:cartPrice(i),pv:p.pv||0,consult:!!i.consult};});const sponsorRaw=session?session.code:(parseIndicador()||null);
 // Anti-fraude: compra do próprio consultor logado não é venda da rede —
@@ -2684,13 +2716,13 @@ async function registerConsultant(e){e.preventDefault();const d={};new FormData(
    // No modo demonstração, patrocinador não encontrado neste aparelho não
    // trava o cadastro: o ID fica registrado como não confirmado.
    if(!found1&&sb) return fail1('indicador','ID de quem indicou não encontrado. Confira o código ou apague para cadastrar sem indicação.'); }
- pendingLead={cpf:d.cpf,nome:d.nome.trim(),nascimento:d.nascimento,celular:d.celular,email:(d.email||'').trim(),indicador:ind1,sponsor_unconfirmed:!!ind1&&!sponsorFound};
+ pendingLead={cpf:d.cpf,nome:d.nome.trim(),nascimento:d.nascimento,celular:d.celular,email:(d.email||'').trim(),cidade:(d.cidade||'').trim(),indicador:ind1,sponsor_unconfirmed:!!ind1&&!sponsorFound};
  document.getElementById('leadOk').textContent='';
  showLeadStep2();
  return false;
  }
  // Etapa 2: senha + kit (a senha agora vive na etapa 2).
- d.cpf=pendingLead.cpf; d.nome=pendingLead.nome; d.nascimento=pendingLead.nascimento; d.celular=pendingLead.celular; d.email=pendingLead.email; d.indicador=pendingLead.indicador;
+ d.cpf=pendingLead.cpf; d.nome=pendingLead.nome; d.nascimento=pendingLead.nascimento; d.celular=pendingLead.celular; d.email=pendingLead.email; d.cidade=pendingLead.cidade; d.indicador=pendingLead.indicador;
  const fail=function(id,msg){ fieldError(id,msg); document.getElementById('leadOk').textContent=msg; const el=document.getElementById('err-'+id); if(el&&el.scrollIntoView) el.scrollIntoView({behavior:'smooth',block:'center'}); return false; };
  if(!d.privacidade&&!ls('vivarth_priv_ok',false)) return fail('privacidade','Aceite a Política de Privacidade para continuar o cadastro.');
  d.cpf=onlyDigits(d.cpf);
@@ -2723,7 +2755,7 @@ async function registerConsultant(e){e.preventDefault();const d={};new FormData(
  if(dupEmail){ currentCpf=dupEmail.cpf; if(dupEmail.kit) selectedKit=dupEmail.kit;
    document.getElementById('leadOk').textContent='Este e-mail já está cadastrado (consultor '+(dupEmail.code||'sem ID ainda')+'). Status: '+statusLabel(dupEmail)+'.';
    if(!dupEmail.code) showPayStep(dupEmail.kit||selectedKit); showStatus(dupEmail); return false; }
- const rec={code:null,cpf:d.cpf,nome:d.nome.trim(),endereco:'',nascimento:d.nascimento,celular:d.celular,email:d.email,pass_hash:hashPass(d.senha),sponsor_code:ind||null,sponsor_unconfirmed:!!ind&&!sponsorFound,linha:linhaLead,visitor_id:visitorId(),kit:selectedKit,discount:kitOf(selectedKit).disc,status:'pendente',docs_status:'pendente',payment_status:'aguardando pagamento',payment_method:null,doc_name:null,face_name:null,doc_photo:null,face_photo:null,rejection_reason:null,approved_at:null,payment_confirmed_at:null,id_issued_at:null,created_at:new Date().toISOString()};
+ const rec={code:null,cpf:d.cpf,nome:d.nome.trim(),endereco:'',nascimento:d.nascimento,celular:d.celular,email:d.email,cidade:(d.cidade||'').trim()||null,pass_hash:hashPass(d.senha),sponsor_code:ind||null,sponsor_unconfirmed:!!ind&&!sponsorFound,linha:linhaLead,visitor_id:visitorId(),kit:selectedKit,discount:kitOf(selectedKit).disc,status:'pendente',docs_status:'pendente',payment_status:'aguardando pagamento',payment_method:null,doc_name:null,face_name:null,doc_photo:null,face_photo:null,rejection_reason:null,approved_at:null,payment_confirmed_at:null,id_issued_at:null,created_at:new Date().toISOString()};
  cons.push(rec); lsSet('vivarth_consultants',cons);
  currentCpf=d.cpf;
  document.getElementById('leadOk').textContent='Dados salvos! Agora pague o kit '+selectedKit+' para liberar seu ID e seu Escritório.'+(rec.sponsor_unconfirmed?' Patrocinador '+ind+' não confirmado neste aparelho.':'');
@@ -2781,10 +2813,10 @@ function parseBirthDate(v){ v=String(v||'').trim();
 function maskBirthDate(el){ const d=onlyDigits(el.value).slice(0,8);
   el.value=d.length>4?d.slice(0,2)+'/'+d.slice(2,4)+'/'+d.slice(4):d.length>2?d.slice(0,2)+'/'+d.slice(2):d; }
 function saveLeadDraft(){ const g=function(id){ const el=document.getElementById(id); return el?el.value:''; };
-  lsSet('vivarth_lead_draft',{cpf:g('leadCpf'),nome:g('leadNome'),nascimento:g('leadNascimento'),celular:g('leadCelular'),email:g('leadEmail'),indicador:g('leadIndicador')}); }
+  lsSet('vivarth_lead_draft',{cpf:g('leadCpf'),nome:g('leadNome'),nascimento:g('leadNascimento'),celular:g('leadCelular'),email:g('leadEmail'),cidade:g('leadCidade'),indicador:g('leadIndicador')}); }
 function restorePrivacy(){ const pc=document.getElementById('leadPrivacidade'); if(pc&&ls('vivarth_priv_ok',false)) pc.checked=true; }
 function restoreLeadDraft(){ const d=ls('vivarth_lead_draft',null); if(d){ const s=function(id,v){ const el=document.getElementById(id); if(el&&!el.value&&v) el.value=v; };
-    s('leadCpf',d.cpf); s('leadNome',d.nome); s('leadNascimento',d.nascimento); s('leadCelular',d.celular); s('leadEmail',d.email); s('leadIndicador',d.indicador); }
+    s('leadCpf',d.cpf); s('leadNome',d.nome); s('leadNascimento',d.nascimento); s('leadCelular',d.celular); s('leadEmail',d.email); s('leadCidade',d.cidade); s('leadIndicador',d.indicador); }
   restorePrivacy(); }
 function clearLeadDraft(){ lsSet('vivarth_lead_draft',null); lsSet('vivarth_priv_ok',false); }
 document.addEventListener('input',function(e){ const t=e.target; if(!t||!t.id) return;
@@ -2954,6 +2986,7 @@ function renderPendencias(me){
   el.innerHTML=item('Foto do documento',st.docLabel,st.approved)
     +item('Foto do rosto',st.faceLabel,st.approved)
     +item('Endereço de entrega',st.addrLabel,!!me.endereco)
+    +item('Cidade (Pioneiro da Cidade)',me.cidade||'Não informada',!!me.cidade)
     +(st.approved?'<p class="note">Documentos aprovados: saque de comissões liberado.</p>'
       :'<p class="note">Você já pode vender e indicar. O <b>saque das comissões</b> fica bloqueado até o dono aprovar seus documentos.</p>')
     +(me.rejection_reason?'<p class="note">Motivo da não aprovação: '+esc(me.rejection_reason)+'</p>':'');
@@ -3226,12 +3259,19 @@ async function renderOfficeSb(){
   renderQuickList(me.code);
   var directSb=net.filter(function(c){ return c.level===1; });
   var extraSb=renderExtraGains(me,{linkSales:linkSalesSb,direct:directSb});
-  var terrSb=renderTerritory(me,[me].concat(net),orders);
   var ledgerSb=(s.ledger||[]).concat(trainingLedgerEntries(me.code));
-  terrSb.cities.forEach(function(tc){
-    if(tc.bonus>0) ledgerSb.push({created_at:new Date().toISOString(),kind:'territorio',description:'Bônus de território — 1% das vendas de '+tc.city+' no mês',level:'—',pv:0,amount:tc.bonus,origin:'Cidade pioneira '+tc.city+': vendas de '+br(tc.sales)+' no mês × 1% = '+br(tc.bonus)+' (mês '+(TERRITORY_MONTHS-tc.monthsLeft+1)+' de 12).'});
-  });
-  if(terrSb.premium>0) ledgerSb.push({created_at:new Date().toISOString(),kind:'territorio',description:'Bônus de território — primeiro consultor da cidade com kit Premium (único)',level:'—',pv:0,amount:terrSb.premium,origin:'Você cadastrou o primeiro consultor de '+terrSb.cities.filter(function(tc){ return tc.premium; }).map(function(tc){ return tc.city; }).join(', ')+' com o kit Premium — bônus único de '+br(terrSb.premium)+' + selo Pioneiro da Cidade.'});
+  var terrSb;
+  if(s.territory){
+    // Território já apurado no banco (o saldo e o extrato do servidor já
+    // incluem o 1% e o bônus Premium): só exibir, sem somar de novo.
+    terrSb=renderTerritoryFromServer(s.territory,me);
+  }else{
+    terrSb=renderTerritory(me,[me].concat(net),orders);
+    terrSb.cities.forEach(function(tc){
+      if(tc.bonus>0) ledgerSb.push({created_at:new Date().toISOString(),kind:'territorio',description:'Bônus de território — 1% das vendas de '+tc.city+' no mês',level:'—',pv:0,amount:tc.bonus,origin:'Cidade pioneira '+tc.city+': vendas de '+br(tc.sales)+' no mês × 1% = '+br(tc.bonus)+' (mês '+(TERRITORY_MONTHS-tc.monthsLeft+1)+' de 12).'});
+    });
+    if(terrSb.premium>0) ledgerSb.push({created_at:new Date().toISOString(),kind:'territorio',description:'Bônus de território — primeiro consultor da cidade com kit Premium (único)',level:'—',pv:0,amount:terrSb.premium,origin:'Você cadastrou o primeiro consultor de '+terrSb.cities.filter(function(tc){ return tc.premium; }).map(function(tc){ return tc.city; }).join(', ')+' com o kit Premium — bônus único de '+br(terrSb.premium)+' + selo Pioneiro da Cidade.'});
+  }
   var kickSb=kickstartQualifying(me,directSb);
   if(kickSb) ledgerSb.push({created_at:kickSb.created_at,kind:'arranque',description:'Bônus de arranque (72h) — primeiro direto',level:1,pv:0,amount:KICKSTART_BONUS,origin:'Primeiro direto '+kickSb.nome+' ('+kickSb.code+') em '+String(kickSb.created_at).slice(0,10)+', dentro de 72h após o seu cadastro.'});
   if(extraSb.clientReferral>0) ledgerSb.push({created_at:new Date().toISOString(),kind:'cliente',description:'Bônus de indicação de cliente — cashback extra 5 p.p.',level:'—',pv:0,amount:extraSb.clientReferral,origin:'Compras avulsas de clientes pelo seu link neste mês: '+br(linkSalesSb)+' × 5 pontos percentuais (saldo em produtos).'});
@@ -3447,6 +3487,7 @@ function renderOfficeExtra(me){
   setV('exEstadoCivil',me.estado_civil||fb.estado_civil); setV('exProfissao',me.profissao||fb.profissao);
   setV('exCep',fb.cep); setV('exRua',fb.rua); setV('exNumero',fb.numero); setV('exCompl',fb.complemento);
   setV('exBairro',fb.bairro); setV('exUf',fb.uf); setV('exCidade',fb.cidade);
+  if(me.cidade){ var _cc=String(me.cidade).split('/'); setV('exCidade',_cc[0]||''); setV('exUf',(_cc[1]||'').trim()); }
   const sn=document.getElementById('exSemNumero'); if(sn) sn.checked=!!fb.semNumero;
   const done=extraComplete(me);
   const ok=document.getElementById('exOk');
@@ -3474,6 +3515,7 @@ async function saveExtra(e){ e.preventDefault();
       if(r.error) throw r.error;
       sbProfile=r.data;
       if(addr){ const r2=await sb.rpc('update_my_address',{p_endereco:addr}); if(!r2.error) sbProfile=r2.data; }
+      if(data.cidade){ const r3=await sb.rpc('update_my_city',{p_cidade:(data.cidade+(data.uf?'/'+data.uf.toUpperCase().trim():''))}); if(!r3.error) sbProfile=r3.data; }
       if(out) out.textContent='Dados complementares salvos ✓';
       renderOffice(); return false;
     }catch(err){
@@ -3484,6 +3526,7 @@ async function saveExtra(e){ e.preventDefault();
   if(!session) return false;
   const patch={rg:data.rg||null,genero:data.genero||null,estado_civil:data.estado_civil||null,profissao:data.profissao||null};
   if(addr) patch.endereco=addr;
+  if(data.cidade) patch.cidade=(data.cidade+(data.uf?'/'+data.uf.toUpperCase().trim():''));
   updateConsultant(me.cpf,patch);
   if(out) out.textContent='Dados complementares salvos ✓';
   renderOffice(); return false;
