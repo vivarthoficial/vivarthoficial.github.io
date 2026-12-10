@@ -9,6 +9,7 @@
 // (tabela email_log) e limite de 5 e-mails por destinatário/hora.
 // O checkout nunca quebra por causa de e-mail: erro aqui não volta
 // para a tela de compra (o site ignora a falha e o erro fica no log).
+import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import {
   GMAIL_FROM,
@@ -264,3 +265,5 @@ export default function handler(req: Request): Promise<Response> {
   const anonKey = Deno.env.get("SUPABASE_ANON_KEY") ?? "";
   return makeMailHandler({ supabaseUrl, serviceRoleKey, anonKey })(req);
 }
+
+serve(handler);

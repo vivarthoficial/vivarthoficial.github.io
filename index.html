@@ -26,10 +26,10 @@
 :root{--gold:#c9a227;--gold2:#ffc700;--black:#111;--beige:#f5efe3;--bg:#fff;--mut:#666;--line:#e8e2d4;--green:#25d366}
 *{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#222;background:#fff}
 a{color:inherit;text-decoration:none}button{cursor:pointer;font-family:inherit}
-.topbar{background:var(--beige);font-size:13px;padding:8px 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.topbar b{color:#8a6d00}.topbar a{font-weight:700}.topbar .office-link{font-weight:600;font-size:12px;text-decoration:underline;opacity:.85}
+.topbar{background:var(--beige);font-size:14px;padding:8px 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.topbar b{color:#8a6d00}.topbar a{font-weight:700}.topbar .office-link{font-weight:600;font-size:14px;text-decoration:underline;opacity:.85}
 header{position:sticky;top:0;z-index:25;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.06);padding:14px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;max-width:1200px;margin:0 auto}
-.brand{display:inline-flex;align-items:center;gap:10px}.brand .vmark{font-family:Georgia,'Times New Roman',serif;font-size:46px;line-height:.9;color:var(--gold);font-weight:700}.brand .vname{font-size:26px;font-weight:900;letter-spacing:5px;color:#111}.logoimg{background:transparent;border-radius:12px;padding:2px 0;display:inline-flex;align-items:center}.logoimg img{display:block;height:auto}.brand .logoimg{padding:2px 0}.brand .logoimg img{height:40px;width:auto}.logoimg.big{padding:4px 0}.logoimg.big img{width:190px;max-width:60vw}.logoimg.foot img{width:150px}.viewlogo{margin:6px 0 14px}.viewlogo img{height:44px;width:auto}.popsearch{max-width:1200px;margin:0 auto;padding:8px 16px 0;font-size:13px;color:var(--mut)}.popsearch b{color:#111}.popsearch a{color:#8a6d00;font-weight:700;margin:0 3px}
+.brand{display:inline-flex;align-items:center;gap:10px}.brand .vmark{font-family:Georgia,'Times New Roman',serif;font-size:46px;line-height:.9;color:var(--gold);font-weight:700}.brand .vname{font-size:26px;font-weight:900;letter-spacing:5px;color:#111}.logoimg{background:transparent;border-radius:12px;padding:2px 0;display:inline-flex;align-items:center}.logoimg img{display:block;height:auto}.brand .logoimg{padding:2px 0}.brand .logoimg img{height:40px;width:auto}.logoimg.big{padding:4px 0}.logoimg.big img{width:190px;max-width:60vw}.logoimg.foot img{width:150px}.viewlogo{margin:6px 0 14px}.viewlogo img{height:44px;width:auto}.popsearch{max-width:1200px;margin:0 auto;padding:8px 16px 0;font-size:14px;color:var(--mut)}.popsearch b{color:#111}.popsearch a{color:#8a6d00;font-weight:700;margin:0 3px}
 .search{flex:1;min-width:220px;display:flex}.search input{flex:1;padding:12px;border:2px solid var(--beige);border-radius:20px 0 0 20px;outline:none}.search button{border:none;background:var(--gold);color:#fff;padding:0 18px;border-radius:0 20px 20px 0;font-weight:700}
 .hbtn{border:1px solid var(--line);background:#fff;padding:10px 14px;border-radius:20px;font-weight:700}
 .hbtn.cart{background:var(--black);color:#fff}
@@ -47,7 +47,7 @@ nav a:hover,nav a.on{background:#111;color:#fff}
 @media(max-width:700px){.slide,.slide .ov{min-height:400px}.slide h1{font-size:26px}}
 .dots{text-align:center;margin-top:8px}.dots button{border:none;width:10px;height:10px;border-radius:50%;margin:3px;background:#ccc}.dots button.on{background:#111}
 .benefits{max-width:1200px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.benefits div{border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center;font-size:13px;font-weight:700}
+.benefits div{border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center;font-size:14px;font-weight:700}
 
 main{max-width:1200px;margin:0 auto;padding:0 16px 40px}
 section{margin:26px 0}h2{font-size:24px;margin:0 0 4px}.sub{color:var(--mut);margin:0 0 14px}
@@ -62,7 +62,7 @@ section{margin:26px 0}h2{font-size:24px;margin:0 0 4px}.sub{color:var(--mut);mar
 .shelf .card{flex:0 0 170px;scroll-snap-align:start}
 @media(min-width:701px){.shelf .card{flex-basis:210px}}
 /* Faixa fixa do patrocinador no topo da loja (estilo Hinode) */
-#sponsorBanner{position:sticky;top:0;z-index:60;background:#111;color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+#sponsorBanner{position:relative;top:auto;z-index:60;background:#111;color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.25)}
 .sp-bar{max-width:1200px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:10px}
 .sp-avatar{flex:none;width:34px;height:34px;border-radius:50%;background:var(--gold2);color:#111;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px}
 .sp-main{flex:1;min-width:0}
@@ -71,24 +71,24 @@ section{margin:26px 0}h2{font-size:24px;margin:0 0 4px}.sub{color:var(--mut);mar
 .sp-ship{display:flex;align-items:center;gap:8px;margin-top:4px}
 .sp-shipbar{flex:1;height:6px;background:rgba(255,255,255,.25);border-radius:3px;overflow:hidden;min-width:60px}
 .sp-shipbar div{height:100%;background:var(--green)}
-#sponsorShipText{font-size:12px;color:#ddd;white-space:nowrap}
-.sp-cta{flex:none;color:#111;background:var(--gold2);font-weight:900;font-size:12px;padding:9px 12px;border-radius:20px;text-decoration:none;white-space:nowrap}
+#sponsorShipText{font-size:14px;color:#ddd;white-space:nowrap}
+.sp-cta{flex:none;color:#111;background:var(--gold2);font-weight:900;font-size:14px;padding:9px 12px;border-radius:20px;text-decoration:none;white-space:nowrap}
 .sp-close{flex:none;border:none;background:transparent;color:#fff;font-size:18px;cursor:pointer;padding:6px;line-height:1}
-@media(max-width:700px){.sp-bar{padding:8px 10px;gap:8px}.sp-avatar{width:30px;height:30px;font-size:14px}.sp-main #sponsorText{font-size:13px}.sp-cta{font-size:11px;padding:8px 9px}}
-.card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:box-shadow .2s}.card:hover{box-shadow:0 8px 24px rgba(0,0,0,.12)}:focus-visible{outline:3px solid #8a6d00;outline-offset:2px}.qtybtn{border:1px solid var(--line);background:#fff;width:30px;height:30px;border-radius:50%;font-weight:900}
+@media(max-width:700px){.sp-bar{padding:8px 10px;gap:8px}.sp-avatar{width:30px;height:30px;font-size:14px}.sp-main #sponsorText{font-size:14px}.sp-cta{font-size:14px;padding:8px 9px}}
+.card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:box-shadow .2s}.card:hover{box-shadow:0 8px 24px rgba(0,0,0,.12)}:focus-visible{outline:3px solid #8a6d00;outline-offset:2px}.qtybtn{border:1px solid var(--line);background:#fff;width:44px;height:44px;border-radius:50%;font-weight:900}
 .ph{height:200px;display:flex;align-items:center;justify-content:center;background:#faf6ec;position:relative;overflow:hidden;cursor:pointer}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
-.ph .phold{font-size:20px;font-weight:900;letter-spacing:5px;color:#c9a227;text-align:center;padding:0 12px}.ph .phold small{display:block;font-size:11px;letter-spacing:2px;color:#999;margin-top:8px;font-weight:700}
-.badge{position:absolute;top:10px;left:10px;background:#111;color:#fff;padding:5px 8px;border-radius:5px;font-size:13px;font-weight:900;z-index:2}
+.ph .phold{font-size:20px;font-weight:900;letter-spacing:5px;color:#c9a227;text-align:center;padding:0 12px}.ph .phold small{display:block;font-size:14px;letter-spacing:2px;color:#999;margin-top:8px;font-weight:700}
+.badge{position:absolute;top:10px;left:10px;background:#111;color:#fff;padding:5px 8px;border-radius:5px;font-size:14px;font-weight:900;z-index:2}
 .card .bd{padding:12px;flex:1;display:flex;flex-direction:column}
-.card h3{font-size:17px;margin:0 0 6px;cursor:pointer;min-height:40px}.old{color:#999;text-decoration:line-through;font-size:13px}.price{font-size:20px;font-weight:900}.pv{font-size:14px;color:var(--mut)}
-.buy{margin-top:auto;background:var(--gold2);border:none;padding:12px;border-radius:25px;font-weight:900;width:100%}.soon{display:block;text-align:center;padding:12px;border:1px dashed #ccc;border-radius:25px;font-weight:700;color:#888;margin-top:auto}.verTudo{float:right;font-size:13px;font-weight:800}
+.card h3{font-size:17px;margin:0 0 6px;cursor:pointer;min-height:40px}.old{color:#999;text-decoration:line-through;font-size:14px}.price{font-size:20px;font-weight:900}.pv{font-size:14px;color:var(--mut)}
+.buy{margin-top:auto;background:var(--gold2);border:none;padding:12px;border-radius:25px;font-weight:900;width:100%}.soon{display:block;text-align:center;padding:12px;border:1px dashed #ccc;border-radius:25px;font-weight:700;color:#888;margin-top:auto}.verTudo{float:right;font-size:14px;font-weight:800}
 .buy:disabled{background:#ddd;color:#888}
 .center{text-align:center}
-.line-label{font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#8a6d00}
+.line-label{font-size:14px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#8a6d00}
 .launch-banner{background:#111;color:#fff;text-align:center;padding:22px 16px;margin:26px 0 0}
 .launch-banner h2{margin:0;font-size:26px;letter-spacing:5px}
-.launch-banner p{margin:6px 0 0;color:#ccc;font-size:13px}
+.launch-banner p{margin:6px 0 0;color:#ccc;font-size:14px}
 .launch-feature{max-width:1200px;margin:22px auto 0;padding:0 16px;display:flex;gap:20px;align-items:center}
 .launch-feature img{width:46%;max-height:300px;object-fit:cover;border-radius:14px}
 .launch-feature h2{margin:6px 0 8px;font-size:28px}
@@ -99,7 +99,7 @@ section{margin:26px 0}h2{font-size:24px;margin:0 0 4px}.sub{color:var(--mut);mar
 .coupon h2{margin:0}
 .coupon .code{display:inline-block;background:#fff;border:2px dashed #8a6d00;border-radius:8px;padding:10px 18px;font-size:20px;font-weight:900;letter-spacing:3px;margin:12px 0}
 .coupon p{margin:4px 0}
-.legal{border-top:1px solid var(--line);margin-top:22px;padding-top:16px;font-size:12px;color:#999;text-align:center;line-height:1.7}
+.legal{border-top:1px solid var(--line);margin-top:22px;padding-top:16px;font-size:14px;color:#999;text-align:center;line-height:1.7}
 .lines{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .line{border-radius:12px;padding:22px;color:#fff;background:linear-gradient(135deg,#111,#6b5600)}
 .line.gold{background:linear-gradient(135deg,#8a6d00,#d4af37);color:#111}
@@ -113,7 +113,7 @@ table{width:100%;border-collapse:collapse}th,td{border:1px solid var(--line);pad
 details{border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0}
 footer{background:#faf6ec;padding:30px 16px;margin-top:30px}
 .foot{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
-.foot small{color:#999}.tiny{font-size:11px;color:#bbb}
+.foot small{color:#999}.tiny{font-size:14px;color:#bbb}
 .wa{position:fixed;right:16px;bottom:16px;background:var(--green);color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;z-index:20}
 .drawer{position:fixed;right:0;top:0;bottom:0;width:360px;max-width:94vw;background:#fff;box-shadow:-4px 0 20px rgba(0,0,0,.2);padding:18px;display:none;z-index:30;overflow:auto}
 .drawer.on{display:block}.note{background:#fff8db;border:1px solid #f0d97a;padding:12px;border-radius:10px;font-size:15px;line-height:1.5}
@@ -125,8 +125,8 @@ footer{background:#faf6ec;padding:30px 16px;margin-top:30px}
 .kpi div{border:1px solid var(--line);border-radius:10px;padding:16px}.kpi b{font-size:26px;display:block}.kpi span{font-size:16px}
 .progress{height:10px;background:#eee;border-radius:5px;overflow:hidden}.progress div{height:100%;background:var(--gold2)}
 .shipbar{height:8px;background:#eee;border-radius:4px;overflow:hidden;margin:6px 0}.shipbar div{height:100%;background:var(--green)}
-.menuBtn{display:none}.fav{position:absolute;top:8px;right:8px;z-index:2;border:none;background:rgba(255,255,255,.9);width:34px;height:34px;border-radius:50%;font-size:17px}.fav.on{color:#c0392b}.cookie{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:#111;color:#fff;border-radius:12px;padding:14px;display:none;gap:12px;align-items:center;justify-content:space-between;box-shadow:0 8px 30px rgba(0,0,0,.3);font-size:13px}.cookie.on{display:flex}
-@media(max-width:700px){.menuBtn{display:inline-block}nav{display:none}nav.open{display:block}nav div{flex-direction:column}nav a{border-top:1px solid rgba(0,0,0,.08)}.benefits{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}.slide h1{font-size:26px}.modal .box{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.ph{height:150px}.card h3{font-size:15px;min-height:52px}.search{order:3;flex-basis:100%}.hbtn{padding:9px 10px;font-size:13px}table{display:block;overflow-x:auto;white-space:nowrap}.topbar{justify-content:center;text-align:center}.kpi{grid-template-columns:1fr 1fr}.off-topbar{flex-direction:column;align-items:flex-start}}
+.menuBtn{display:none}.fav{position:absolute;top:8px;right:8px;z-index:2;border:none;background:rgba(255,255,255,.9);width:44px;height:44px;border-radius:50%;font-size:17px}.fav.on{color:#c0392b}.cookie{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:#111;color:#fff;border-radius:12px;padding:14px;display:none;gap:12px;align-items:center;justify-content:space-between;box-shadow:0 8px 30px rgba(0,0,0,.3);font-size:14px}.cookie.on{display:flex}
+@media(max-width:700px){.menuBtn{display:inline-block}nav{display:none}nav.open{display:block}nav div{flex-direction:column}nav a{border-top:1px solid rgba(0,0,0,.08)}.benefits{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}.slide h1{font-size:26px}.modal .box{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.ph{height:150px}.card h3{font-size:15px;min-height:52px}.search{order:3;flex-basis:100%}.hbtn{padding:9px 10px;font-size:14px}table{display:block;overflow-x:auto;white-space:nowrap}.topbar{justify-content:center;text-align:center}.kpi{grid-template-columns:1fr 1fr}.off-topbar{flex-direction:column;align-items:flex-start}}
 
 /* ===== Seja Consultor: landing standalone (sem chrome de loja) ===== */
 body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearch,body.lp-mode #sponsorBanner,body.lp-mode footer,body.lp-mode .wa,body.lp-mode .cookie,body.lp-mode .stickyBuy{display:none!important}
@@ -136,7 +136,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 #view-consultor h2{font-size:32px;text-align:center}
 #view-consultor .sub{text-align:center}
 .lp-logo{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0 8px}
-.lp-office-link{font-size:13px;font-weight:700;text-decoration:underline;white-space:nowrap;color:#111}
+.lp-office-link{font-size:14px;font-weight:700;text-decoration:underline;white-space:nowrap;color:#111}
 .lp-logo img{height:44px;width:auto}
 .lp-hero-form{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:stretch;margin:8px 0 0}
 .lp-hero{position:relative;background:#111;color:#fff;border-radius:22px;padding:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:480px}
@@ -179,15 +179,15 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 .lp-card{background:#fff;border-radius:20px;padding:22px;box-shadow:0 8px 28px rgba(0,0,0,.08);margin:22px 0}
 .lp-card h2{text-align:left}
 .lp-steps-progress{display:flex;gap:6px;margin:14px 0 4px}
-.lp-steps-progress span{flex:1;text-align:center;font-size:11px;font-weight:800;color:#8a6d00;border-top:4px solid var(--gold2);padding-top:6px}
+.lp-steps-progress span{flex:1;text-align:center;font-size:14px;font-weight:800;color:#8a6d00;border-top:4px solid var(--gold2);padding-top:6px}
 #view-consultor form{max-width:none}
 #view-consultor form label{font-weight:700;font-size:14px;display:grid;gap:6px}
 #view-consultor form input{border-radius:12px}
 .lp-form-sec{font-weight:900;margin:14px 0 0;color:#8a6d00;text-transform:uppercase;font-size:15px;letter-spacing:1px}
-.lp-check{display:flex!important;grid-template-columns:none;gap:10px;align-items:flex-start;font-weight:400!important;font-size:13px!important;line-height:1.45}
+.lp-check{display:flex!important;grid-template-columns:none;gap:10px;align-items:flex-start;font-weight:400!important;font-size:14px!important;line-height:1.45}
 .lp-check input{width:auto;margin-top:2px}
 .lp-check a{font-weight:800;text-decoration:underline}
-.ferr{display:none;color:#c0392b;font-size:12px;font-weight:700}
+.ferr{display:none;color:#c0392b;font-size:14px;font-weight:700}
 .ferr.on{display:block}
 #sponsorBlock{display:none;align-items:center;gap:12px;background:#fff8db;border:1px solid #f0d97a;border-radius:14px;padding:12px 14px}
 #sponsorBlock.on{display:flex}
@@ -204,7 +204,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 .sim-item .sim-ph{height:130px;background:#faf6ec;display:flex;align-items:center;justify-content:center}
 .sim-item .sim-ph img{width:100%;height:100%;object-fit:cover;display:block}
 .sim-item .sim-ph .phold{font-size:15px;font-weight:900;letter-spacing:4px;color:#c9a227;text-align:center;padding:0 8px}
-.sim-item .sim-ph .phold small{display:block;font-size:10px;letter-spacing:2px;color:#999;margin-top:6px}
+.sim-item .sim-ph .phold small{display:block;font-size:14px;letter-spacing:2px;color:#999;margin-top:6px}
 .sim-item .sim-bd{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
 .sim-item h3{font-size:16px;margin:0;line-height:1.35}
 .sim-item .sim-price{font-weight:900}
@@ -233,12 +233,12 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 .off-item .off-ph img{width:100%;height:100%;object-fit:cover;display:block}
 .off-item .off-bd{padding:12px;display:flex;flex-direction:column;gap:5px;flex:1}
 .off-item h3{font-size:16px;margin:0;line-height:1.35}
-.off-item .old{font-size:13px}
+.off-item .old{font-size:14px}
 .off-item .price{font-size:22px}
 .off-item .off-actions{margin-top:auto;display:grid;gap:7px;padding-top:8px}
 .off-item .off-actions .btn{padding:11px}
 .off-item .off-row{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.off-item .off-row .hbtn{padding:10px 6px;font-size:13px}
+.off-item .off-row .hbtn{padding:10px 6px;font-size:14px}
 /* Aba Indicar: link, linha e botões em blocos separados e legíveis */
 .share-block{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
 .share-block h3{margin:0 0 8px;font-size:18px}
@@ -259,7 +259,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 .kit-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0}
 .kit-card{border:2px solid #e8e2d4;border-radius:16px;padding:16px;background:#fff;text-align:left;cursor:pointer;width:100%}
 .kit-card.on{border-color:var(--gold2);background:#fff8db;box-shadow:0 4px 16px rgba(0,0,0,.08)}
-.kit-card h3{margin:0 0 6px}.kit-card .kit-price{font-size:24px;font-weight:900}.kit-tag{display:inline-block;background:#111;color:var(--gold2);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800}
+.kit-card h3{margin:0 0 6px}.kit-card .kit-price{font-size:24px;font-weight:900}.kit-tag{display:inline-block;background:#111;color:var(--gold2);border-radius:999px;padding:3px 10px;font-size:14px;font-weight:800}
 .pend-item{display:flex;justify-content:space-between;gap:12px;border:1px solid #e8e2d4;border-radius:12px;padding:12px;margin:8px 0;background:#fff}
 .pend-item b.ok{color:#137333}.pend-item b.wait{color:#8a6d00}
 
@@ -326,7 +326,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 .wvideo .wplay{font-size:44px;line-height:1}
 .wvideo p{margin:8px 0 0;color:#ffd94d;font-weight:800}
 .wmodal-box>p{color:#444;line-height:1.6}
-.steps-dots{display:flex;gap:8px;align-items:center;justify-content:flex-end;font-size:13px;font-weight:800;color:#666}
+.steps-dots{display:flex;gap:8px;align-items:center;justify-content:flex-end;font-size:14px;font-weight:800;color:#666}
 .steps-dots i{width:28px;height:28px;border-radius:50%;background:#ddd;color:#fff;font-style:normal;display:inline-flex;align-items:center;justify-content:center}
 .steps-dots i.on{background:#111;color:#fff}
 
@@ -334,7 +334,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 .ptabs{display:flex;gap:8px;margin:16px 0 8px;flex-wrap:wrap}.ptabs button{border:1px solid var(--line);background:#fff;padding:9px 14px;border-radius:20px;font-weight:800}.ptabs button.on{background:#111;color:#fff}.ptab{display:none;color:#444;line-height:1.55}.ptab.on{display:block}
 .cepRow{display:flex;gap:8px;margin:10px 0}.cepRow input{flex:1}.cepRow button{white-space:nowrap}
 .stickyBuy{display:none}
-.payChips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.payChips span{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;font-weight:800;font-size:12px}
+.payChips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.payChips span{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;font-weight:800;font-size:14px}
 @media(max-width:700px){.stickyBuy{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;background:#fff;border-top:1px solid var(--line);padding:10px 14px;gap:12px;align-items:center;box-shadow:0 -4px 18px rgba(0,0,0,.12)}.stickyBuy b{font-size:19px}.stickyBuy button{flex:1;background:var(--gold2);border:none;padding:14px;border-radius:25px;font-weight:900}.stickyBuy button:disabled{background:#ddd;color:#888}body.modalOpen .wa{display:none}}
 @media(max-width:700px){#view-consultor main{padding:0 12px 36px}#view-consultor section{margin:40px 0}#view-consultor h2{font-size:26px}.lp-hero-form{grid-template-columns:1fr}.lp-hero{min-height:420px}.lp-hero h1{font-size:28px}.lp-steps-grid{grid-template-columns:1fr}.sim-grid{gap:10px}.lp-card{padding:18px}.off-grid{grid-template-columns:1fr;gap:10px}}
 
@@ -377,9 +377,9 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 .lp-dream-step{background:#1c1a16;border:1px solid #3a3222;border-radius:16px;padding:16px}
 .lp-dream-step b{display:block;color:var(--gold2);font-size:26px;margin-bottom:4px}
 .lp-dream-step h3{margin:0 0 6px;font-size:15px;color:#fff}
-.lp-dream-step p{margin:0;color:#cfc7ae;font-size:13.5px;line-height:1.55}
+.lp-dream-step p{margin:0;color:#cfc7ae;font-size:14px;line-height:1.55}
 .lp-dream .lp-cta{max-width:340px;margin-left:auto;margin-right:auto}
-.lp-dream .lp-dream-note{font-size:12px;color:#9c937a;margin:10px 0 0;line-height:1.5}
+.lp-dream .lp-dream-note{font-size:14px;color:#9c937a;margin:10px 0 0;line-height:1.5}
 @media(max-width:700px){.lp-dream{padding:26px 18px}.lp-dream-steps{grid-template-columns:1fr 1fr;gap:10px}.lp-dream-step b{font-size:22px}}
 .cta-strip{max-width:1200px;margin:18px auto;padding:16px;border:1px solid #e5d9a8;background:#fffbe8;border-radius:12px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .cta-strip b{font-size:17px}
@@ -390,6 +390,40 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 .fs-msg{background:#fff;border:1px solid #e5d9a8;border-radius:10px;padding:12px;margin-bottom:10px}
 .fs-msg p{margin:0 0 8px;font-size:15px;line-height:1.55}
 @media(max-width:700px){.cta-strip{margin:14px 16px}}
+
+/* Frete + revisão do pedido (sacola) */
+.ck-review{border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0;background:#fffbe8}
+.ck-review h4{margin:0 0 8px;font-size:16px}
+.ck-review p{margin:4px 0;font-size:14px}
+.ck-review p b{font-size:15px}
+/* Toast (aviso visual no lugar do alert) */
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#111;color:#fff;padding:14px 18px;border-radius:12px;font-size:15px;font-weight:700;z-index:9999;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:92vw;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+/* Botão de kit desabilitado até escolher o kit */
+.lp-cta:disabled{background:#ddd;color:#888;cursor:not-allowed}
+/* Seções colapsadas da página Seja Consultor */
+.lp-more{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:26px 0;background:#fff}
+.lp-more summary{cursor:pointer;font-size:20px;font-weight:800}
+.lp-more section{margin:0}
+/* Seções colapsadas da Visão geral do Escritório */
+.off-sec{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 12px;background:#fff}
+.off-sec summary{cursor:pointer;font-size:18px;font-weight:800}
+/* Ganhos "a definir" agrupados */
+.gains-more{border:1px dashed #c9a227;border-radius:12px;padding:12px 14px;margin:12px 0}
+.gains-more summary{cursor:pointer;font-weight:800;font-size:15px}
+/* "Em breve" condensado numa só seção */
+.soon-list{border:1px dashed #ccc;border-radius:10px;padding:12px 14px;margin:14px 0}
+.soon-list summary{cursor:pointer;font-weight:800;font-size:15px}
+.soon-list ul{margin:10px 0 0;padding-left:20px;font-size:14px;color:#666}
+@media(max-width:700px){
+ .off-tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}
+ .off-tabs button{flex:none;min-height:44px}
+ .off-topbar{padding:10px 12px;gap:6px}
+ .off-topbar .off-top-id b{display:none}
+ .off-topbar .off-badge{display:none}
+ .off-topbar .hbtn{min-height:44px}
+ .sp-close{min-width:44px;min-height:44px}
+}
 </style>
 </head>
 <body>
@@ -410,14 +444,14 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <div id="view-loja" class="view on">
 <div class="hero">
 <div class="slide on"><img class="bg" src="img/banner-eclipse.jpg" alt="Perfume Vivarth com flor e eclipse" style="object-position:center 38%"><div class="ov"><h1>Vivarth Gold</h1><p>A linha numerada Nº 00 a 99.</p><a class="cta" href="#/?cat=Perfumes">COMPRAR AGORA</a></div></div>
-<div class="slide"><img class="bg" src="img/banner-lancamento.jpg" alt="Lançamento exclusivo Vivarth" style="object-position:center 32%"><div class="ov"><a class="cta" href="#/?cat=Perfumes">VER LANÇAMENTOS</a></div></div>
+<div class="slide"><img class="bg" src="img/banner-lancamento.jpg" alt="Lançamento exclusivo Vivarth" style="object-position:center 32%"><div class="ov"><h1>Lançamento exclusivo Vivarth</h1><p>Novidades chegando — ative o aviso e seja o primeiro a saber.</p><a class="cta" href="#/?cat=Perfumes">VER LANÇAMENTOS</a></div></div>
 <div class="slide"><img class="bg" src="img/banner-exotico.jpg" alt="Perfume Vivarth com ingredientes naturais" style="object-position:center 45%"><div class="ov"><h1>Fragrâncias que marcam presença</h1><a class="cta" href="#/?cat=Perfumes">CONHECER</a></div></div>
 <div class="slide"><img class="bg" src="img/body-splash-n00.jpg" alt="Body Splash Vivarth" style="object-position:center 40%"><div class="ov"><h1>Body Splash por R$ 59,99</h1><p>200 ml, masculino e feminino.</p><a class="cta" href="#/?cat=Body Splash">VER BODY SPLASH</a></div></div>
 <div class="dots"><button class="on" onclick="slide(0)" aria-label="Banner 1"></button><button onclick="slide(1)" aria-label="Banner 2"></button><button onclick="slide(2)" aria-label="Banner 3"></button><button onclick="slide(3)" aria-label="Banner 4"></button></div>
 </div>
 <section class="launch-feature"><img src="img/arte-de-viver.jpg" alt="فن العيش — perfume de nicho, frasco inspirado no Museu do Futuro de Dubai"><div><span class="line-label">Lançamento em breve · Perfume de Nicho</span><h2><span dir="rtl" lang="ar">فن العيش</span></h2><p>Perfume de nicho, com frasco inspirado no Museu do Futuro de Dubai. Preço e data de lançamento a definir.</p><button class="btn gold" onclick="notifyLaunch('arteviver')">Avise-me quando lançar</button> <button class="hbtn" onclick="openModal('arteviver')">Ver detalhes</button></div></section>
 <main>
-<section><h2 class="center">Para Você</h2><p class="sub center"><a href="#/"><b>VER TUDO →</b></a></p><div class="benefits"><div>Parcele em até 3x sem juros</div><div>Frete grátis acima de R$ 149,99</div><div>Envio rápido para todo Brasil</div><div>Pix e cartão de crédito</div></div><div class="shelf" id="shelfPara" style="margin-top:14px"></div></section>
+<section><h2 class="center">Para Você</h2><p class="sub center"><a href="#/?cat=Todos" onclick="showAllProducts(event)"><b>VER TUDO →</b></a></p><div class="benefits"><div>Pagamento só por Pix (Banco do Brasil)</div><div>Frete grátis acima de R$ 149,99</div><div>Envio rápido para todo Brasil</div><div>Sem pedido mínimo — compre sem cadastro</div></div><div class="shelf" id="shelfPara" style="margin-top:14px"></div></section>
 <section class="cta-strip"><div><b>Quer ganhar com a Vivarth?</b><p>Revenda com até 50% de desconto, 20 formas de ganho e seu próprio link de indicação.</p></div><a class="btn gold" href="#/consultor" style="text-decoration:none">Seja um consultor</a></section>
 <section id="secLinhas"><h2>Nossas Linhas</h2><div class="lines">
 <div class="line gold"><img src="img/gold-00.jpg" alt="Vivarth Gold Nº 00"><h3>Vivarth Gold</h3><p>Perfumes numerados Nº 00 a 99. R$ 119,99.</p><a href="#secGold"><b>Conhecer a linha →</b></a></div>
@@ -480,16 +514,18 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <span class="ferr" id="err-privacidade"></span>
 <div id="sponsorBlock"><span id="sponsorAvatar" aria-hidden="true">V</span><span><b>Seu patrocinador</b><small id="sponsorBlockText">Patrocinador • ID</small></span></div>
 <div id="leadLinhaBox" style="display:none;margin:10px 0 0;padding:12px;border:1px solid #e5d9a8;border-radius:12px;background:#fffbe8;text-align:left">
-<p style="margin:0 0 8px;font-size:15px"><b>Em qual linha você entra?</b><br><span style="color:#666">Seu patrocinador monta 4 linhas numeradas. Escolha com ele em qual linha você fica — depois você ajuda a formar essa linha.</span></p>
-<div id="leadLinhaBtns" style="display:flex;flex-wrap:wrap;gap:8px"></div>
-<p id="leadLinhaNote" style="margin:8px 0 0;font-size:13px;color:#666"></p>
+<p style="margin:0 0 8px;font-size:15px"><b>Em qual linha você entra?</b><br><span style="color:#666">Você entra automaticamente na linha mais curta do seu patrocinador — não precisa escolher agora. A troca pode ser feita depois, no Escritório Virtual.</span></p>
+<p id="leadLinhaNote" style="margin:8px 0;font-size:14px;color:#137333;font-weight:700"></p>
+<details><summary style="cursor:pointer;font-size:14px">Trocar de linha (opcional)</summary>
+<div id="leadLinhaBtns" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"></div>
+</details>
 </div>
 <button type="submit" class="lp-cta">Validar e continuar</button>
 </div>
 <div id="leadStep2" style="display:none">
 <p class="lp-form-sec">Etapa 2 de 4 — Escolha seu kit</p>
 <div class="kit-grid" id="kitGrid"></div>
-<button type="button" class="lp-cta" onclick="showLeadStep3()">Continuar</button>
+<button type="button" class="lp-cta" id="leadKitNext" onclick="showLeadStep3()" disabled>Continuar</button>
 <button type="button" class="lp-back" onclick="showLeadStep1()">← Voltar aos meus dados</button>
 </div>
 <div id="leadStep3" style="display:none">
@@ -503,7 +539,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <div id="newIdBox" style="display:none" class="note"></div>
 </div>
 </section>
-<div id="payStep" style="display:none" class="note"><h2>Pagamento do kit</h2><p>Kit <b id="payKitName"></b> — <b id="payKitPrice"></b>. Pagou, seu ID é liberado na hora.</p><p><button class="btn gold" onclick="payKitCurrent('Pix')">Pagar com Pix (simulado)</button> <button class="btn" onclick="payKitCurrent('Cartão de crédito')">Pagar com cartão (simulado)</button></p><p style="font-size:12px;color:#666">Pagamento simulado por enquanto.</p><p id="payOk"></p></div>
+<div id="payStep" style="display:none" class="note"><h2>Pagamento do kit</h2><p>Kit <b id="payKitName"></b> — <b id="payKitPrice"></b>. O pagamento do kit ativa descontos e bônus.</p><p><button class="btn gold" onclick="payKitCurrent('Pix')">Pagar com Pix (simulado)</button></p><p style="font-size:14px;color:#666">Pagamento só por Pix (Banco do Brasil) por enquanto. Pagamento simulado por enquanto: nenhum valor é cobrado.</p><p id="payOk"></p></div>
 
 <details class="lp-status" id="statusDetails">
 <summary>Acompanhe seu cadastro</summary>
@@ -535,7 +571,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <div class="lp-benefit"><span class="ic">2</span><div><h3>Dia 2 — Convide</h3><p>Chame as pessoas da lista com uma mensagem curta: mostre o produto ou a oportunidade em poucos minutos, sem textão.</p></div></div>
 <div class="lp-benefit"><span class="ic">3</span><div><h3>Dia 3 — Apresente e cadastre</h3><p>Mostre o plano em uma reunião de 20 minutos, presencial ou por vídeo, e cadastre seus 2 primeiros diretos com o seu link.</p></div></div>
 </div>
-<p style="font-size:13px;color:#666;text-align:center">Seu patrocinador acompanha suas primeiras apresentações. Meta do primeiro mês: chegar a Vendedor, com 300 pontos.</p>
+<p style="font-size:14px;color:#666;text-align:center">Seu patrocinador acompanha suas primeiras apresentações. Meta do primeiro mês: chegar a Vendedor, com 300 pontos.</p>
 <button type="button" class="lp-cta" onclick="scrollLead()">Começar agora</button>
 </section>
 
@@ -552,30 +588,30 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <p class="lp-dream-note">Exemplo a partir do plano da Vivarth. Os valores variam conforme suas vendas e sua rede — não é garantia de renda.</p>
 </section>
 
+<details class="lp-more"><summary>Simule e veja seu potencial de lucro</summary>
 <section>
-<h2>Simule e veja seu potencial de lucro</h2>
 <p class="sub">Escolha o kit e selecione as quantidades de cada produto.</p>
 <div class="tabs" id="simKitTabs" style="justify-content:center"><button type="button" onclick="simKitSelect('Básico',this)">Básico — 20%</button><button type="button" class="on" onclick="simKitSelect('Intermediário',this)">Intermediário — 30%</button><button type="button" onclick="simKitSelect('Premium',this)">Premium — 50%</button></div>
 <div class="sim-result"><small>Ganhos estimados</small><b id="simTotal">R$ 0,00</b><span id="simOut">Selecione produtos abaixo para simular.</span></div>
 <button type="button" class="lp-cta" onclick="scrollLead()">Fazer o cadastro</button>
-<p style="font-size:13px;color:#666;text-align:center">O cadastro não tem taxa: na etapa 2 você escolhe um dos kits (a partir de R$ 299,99) e paga para ativar.</p>
+<p style="font-size:14px;color:#666;text-align:center">O cadastro não tem taxa: na etapa 2 você escolhe um dos kits (a partir de R$ 299,99) e paga para ativar.</p>
 <div class="sim-grid" id="simGrid" data-media-slot="simulador-produtos"></div>
-<p style="font-size:12px;color:#666;text-align:center">Estimativa com a margem do kit escolhido (Básico 20%, Intermediário 30%, Premium 50%), sem garantia de ganho.</p>
+<p style="font-size:14px;color:#666;text-align:center">Estimativa com a margem do kit escolhido (Básico 20%, Intermediário 30%, Premium 50%), sem garantia de ganho.</p>
 <h3 style="text-align:center;margin:22px 0 4px">E indicando pessoas, o potencial cresce</h3>
 <p class="sub" style="text-align:center">Escolha quantas pessoas você quer indicar e com qual kit — o bônus de indicação é valor fixo por kit.</p>
 <div style="max-width:560px;margin:0 auto;display:grid;gap:10px">
 <label>Quantas pessoas você vai indicar?
-<span style="display:flex;gap:8px;align-items:center"><button type="button" class="qtybtn" aria-label="Diminuir indicados" onclick="simDirectsChange(-1)">−</button><b id="simDirectsN">10</b><button type="button" class="qtybtn" aria-label="Aumentar indicados" onclick="simDirectsChange(1)">+</button><span style="font-size:13px;color:#666">pessoas</span></span></label>
+<span style="display:flex;gap:8px;align-items:center"><button type="button" class="qtybtn" aria-label="Diminuir indicados" onclick="simDirectsChange(-1)">−</button><b id="simDirectsN">10</b><button type="button" class="qtybtn" aria-label="Aumentar indicados" onclick="simDirectsChange(1)">+</button><span style="font-size:14px;color:#666">pessoas</span></span></label>
 <label>Com qual kit elas entram?
 <select id="simDirectKit" onchange="simPotential()"><option>Básico</option><option>Intermediário</option><option selected>Premium</option></select></label>
 </div>
 <div class="sim-result"><small>Bônus de indicação (exemplo)</small><b id="simBonusTotal">R$ 5.000,00</b><span id="simBonusOut">10 pessoas com o kit Premium — 10 × R$ 500,00 de bônus de indicação.</span></div>
-<div style="max-width:560px;margin:12px auto 0;font-size:13px;color:#444" id="simPotentialLines"></div>
-<p style="font-size:12px;color:#666;text-align:center">Exemplo a partir do plano da Vivarth. Os valores variam conforme suas vendas e sua rede — não é garantia de renda.</p>
-</section>
+<div style="max-width:560px;margin:12px auto 0;font-size:14px;color:#444" id="simPotentialLines"></div>
+<p style="font-size:14px;color:#666;text-align:center">Exemplo a partir do plano da Vivarth. Os valores variam conforme suas vendas e sua rede — não é garantia de renda.</p>
+</section></details>
 
+<details class="lp-more"><summary>Formas de ganho — 20 formas de ganhar</summary>
 <section>
-<h2>Formas de ganho</h2>
 <p class="sub">Vinte formas de ganhar como consultor Vivarth — cada uma com a sua regra.</p>
 <div class="lp-benefits">
 <div class="lp-benefit"><span class="ic">%</span><div><h3>1. Revenda com desconto</h3><p>Compre com 20% (Básico), 30% (Intermediário) ou 50% (Premium) de desconto e venda a preço cheio.</p></div></div>
@@ -599,11 +635,11 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <div class="lp-benefit"><span class="ic">🏆</span><div><h3>19. Prêmios por nível</h3><p>Subindo na carreira — Vendedor, Líder, Estrela, Safira, Diamante Vivarth, Lenda, Imperial Vivarth, Diamante Imperial e Lenda Suprema — você conquista prêmios: dinheiro, viagens, iPhone, relógio, cruzeiro, Dubai, carros elétricos e de luxo 0 km e super carros.</p></div></div>
 <div class="lp-benefit"><span class="ic">📊</span><div><h3>20. Participação nos lucros</h3><p>A partir de Diamante Vivarth, parte do faturamento da Vivarth é dividida entre os consultores de topo. Percentual a definir, sem valor por enquanto.</p></div></div>
 </div>
-<p style="font-size:12px;color:#666;text-align:center">Valores iniciais marcados como tais, a confirmar. Os valores variam conforme suas vendas e sua rede — não é garantia de renda.</p>
+<p style="font-size:14px;color:#666;text-align:center">Valores iniciais marcados como tais, a confirmar. Os valores variam conforme suas vendas e sua rede — não é garantia de renda.</p>
 <button type="button" class="lp-cta" onclick="scrollLead()">Quero me cadastrar</button>
-</section>
+</section></details>
 
-<section>
+<section style="display:none">
 <h2>Quem já começou</h2>
 <p class="sub">Vídeos de consultores em breve.</p>
 <div class="lp-testi-wrap">
@@ -709,7 +745,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <div><span>Pessoas na rede</span><b id="offNetworkCount">—</b></div>
 <div><span>Bloqueado</span><b id="offBlocked">—</b><span style="font-size:16px;color:#666">libera com documento aprovado</span></div>
 </div>
-<h2>Plano de carreira</h2>
+<details class="off-sec" open><summary>Plano de carreira</summary>
 <div id="offCareer" style="border:1px solid #e5d9a8;background:#fffbe8;border-radius:10px;padding:12px;margin-bottom:12px">
 <div class="career-cards">
 <div class="career-card">
@@ -755,9 +791,9 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 </div>
 <p style="font-size:16px;color:#666">* Cortes do Lenda (100.000 PG), Imperial Vivarth (200.000 PG), Diamante Imperial (500.000 PG) e Lenda Suprema (1.000.000 PG) são iniciais, a confirmar. PP = pontos pessoais (suas vendas), PG = pontos de grupo (vendas da sua rede), 1 ponto = R$ 1,00. O nível sobe por PP + PG, independente do kit de entrada. Com o kit Premium (1.099 pontos pessoais) você já entra como Líder, com 50% de desconto. Todo mês é preciso ativar com 200 pontos pessoais para receber os bônus daquele mês. São 4 linhas numeradas (1 a 4): cada indicado direto entra numa linha, e os níveis altos pedem linhas com líderes formados por você — por exemplo, Lenda pede 2 linhas com Diamante Vivarth. O título conquistado nunca se perde; a meta do mês (pontos pessoais + linhas ativas) vale para os bônus e os prêmios.</p>
 <p style="font-size:16px;color:#666;margin:6px 0 0">Plano inicial — as premiações e os cortes podem ser ajustados. Nenhum prêmio tem data ou modelo garantido. Os carros dos níveis 8, 9 e 10 são 0 km, ano 2026/2027, entregues quitados ao atingir a graduação.</p></details>
-</div>
+</div></details>
 <div id="offMonthlyGoal"></div>
-<h2>Prêmios mensais por meta</h2>
+<details class="off-sec" open><summary>Prêmios mensais por meta</summary>
 <div id="offMonthlyPrizes" style="border:1px solid #e5d9a8;background:#fffbe8;border-radius:10px;padding:12px;margin-bottom:12px">
 <p style="margin:0;font-size:16px;color:#555">Recompensas mensais por pontuação — em breve, a definir. Nenhuma recompensa tem entrega garantida nem é enviada automaticamente.</p>
 <div class="career-levels">
@@ -765,12 +801,12 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <div class="career-level"><h3>Copo Vivarth</h3><p class="cl-req">Pontuação mensal — outra faixa a definir</p></div>
 </div>
 <p style="margin:8px 0 0;font-size:16px;color:#666">As pontuações de cada faixa e as demais recompensas serão definidas. Exemplos do plano: bater uma pontuação no mês ganha uma camisa; outra pontuação ganha um copo.</p>
-</div>
-<h2>Seu potencial de ganhos</h2>
+</div></details>
+<details class="off-sec" open><summary>Seu potencial de ganhos</summary>
 <div id="offPotential" style="border:1px solid #e5d9a8;background:#fffbe8;border-radius:10px;padding:12px;margin-bottom:12px"></div>
-<p style="font-size:14px;color:#666">Exemplo a partir do plano da Vivarth, com os seus números reais onde há dados. Os valores variam conforme suas vendas e sua rede — não é garantia de renda.</p>
-<h2>Pendências</h2>
-<div id="offPendencias"></div>
+<p style="font-size:14px;color:#666">Exemplo a partir do plano da Vivarth, com os seus números reais onde há dados. Os valores variam conforme suas vendas e sua rede — não é garantia de renda.</p></details>
+<details class="off-sec" open><summary>Pendências</summary>
+<div id="offPendencias"></div></details>
 <h2>Seus pedidos</h2>
 <div id="offOrders"><p>Carregando seus pedidos…</p></div>
 </section>
@@ -817,17 +853,21 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700">9. Bônus de ativação</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offActivationBonus">—</div><div style="font-size:14px;line-height:1.5;color:#444">Ativou o mês com 200 pontos: 5% de volta em produtos sobre a ativação (R$ 10,00).</div></div>
 <div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700">10. Bônus de liderança</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offLead">—</div><div style="font-size:14px;line-height:1.5;color:#444">1% das vendas da rede, a partir de Líder.</div></div>
 <div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700">11. Bônus de crescimento</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offGrowth">—</div><div style="font-size:14px;line-height:1.5;color:#444">Bônus único em dinheiro ao subir de nível no mês. Vendedor R$ 50 • Líder R$ 200 • Estrela R$ 500 • Safira R$ 1.000 • Diamante Vivarth R$ 5.000 • Lenda R$ 10.000. Valores iniciais, a confirmar.</div></div>
-<div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700">12. Bônus de meta mensal</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offTeamGoal">a definir</div><div style="font-size:14px;line-height:1.5;color:#444">A equipe bate a meta do mês e o bônus extra é dividido. A definir.</div></div>
+</div><details class="gains-more"><summary>Ver formas de ganho a definir</summary><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px">
+<div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700">12. Bônus de meta mensal</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offTeamGoal">a definir</div><div style="font-size:14px;line-height:1.5;color:#444">A equipe bate a meta do mês e o bônus extra é dividido. A definir.</div></div></div></details>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px">
 <div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700">13. Prêmio mensal por pontos</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offMonthlyPrize">—</div><div style="font-size:14px;line-height:1.5;color:#444">Camisa, copo e outras recompensas por pontuação no mês. Ver Visão geral.</div></div>
 <div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700">14. Bônus de fidelidade</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offLoyalty">R$ 0,00</div><div style="font-size:14px;line-height:1.5;color:#444">Ativou 6 meses seguidos: R$ 200,00 extra. Valor inicial, a confirmar.</div></div>
 <div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700">15. Bônus de equipe campeã</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offTeamChampion">R$ 0,00</div><div style="font-size:14px;line-height:1.5;color:#444">Linha que mais cresce no mês: R$ 1.000,00 dividido entre os líderes dela. Valor inicial, a confirmar.</div></div>
 <div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700">16. Bônus de treinamento</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offTraining">R$ 0,00</div><div style="font-size:14px;line-height:1.5;color:#444">Quem treina e forma um novo Líder na rede ganha R$ 300,00 quando ele sobe. Valor inicial, a confirmar. Só entra no saldo após aprovação do dono.</div></div>
 <div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700">Cashback por atividade</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offActivityCashback">R$ 0,00</div><div style="font-size:14px;line-height:1.5;color:#444">Parte do bônus de treinamento: cada treinamento ou reunião comprovado com link do Instagram vale 50 pontos no mês. Com 200 pontos no mês, R$ 20,00 em cashback para trocar por produtos. Regra inicial, a confirmar.</div></div>
 <div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700">17. Bônus de território (Pioneiro da Cidade)</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offTerritory">R$ 0,00</div><div style="font-size:14px;line-height:1.5;color:#444">1% de todas as vendas da sua cidade no mês, durante 12 meses. Primeiro consultor da cidade com kit Premium: + R$ 500,00. Regra inicial, a confirmar.</div></div>
-<div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700">18. Sorteio mensal</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offRaffle">a definir</div><div style="font-size:14px;line-height:1.5;color:#444">Todo consultor ativo no mês concorre. Prêmio a definir por mês: perfume, kit ou viagem.</div></div>
+</div><details class="gains-more"><summary>Ver formas de ganho a definir</summary><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px">
+<div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700">18. Sorteio mensal</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offRaffle">a definir</div><div style="font-size:14px;line-height:1.5;color:#444">Todo consultor ativo no mês concorre. Prêmio a definir por mês: perfume, kit ou viagem.</div></div></div></details>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px">
 <div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700">19. Prêmios por nível</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0">—</div><div style="font-size:14px;line-height:1.5;color:#444">Subindo na carreira você conquista: dinheiro, viagens, iPhone, relógio, cruzeiro e carro. Ver Visão geral.</div></div>
-<div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700">20. Participação nos lucros</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offProfitShare">a definir</div><div style="font-size:14px;line-height:1.5;color:#444">A partir de Diamante Vivarth, parte do faturamento dividida entre os top. Percentual a definir.</div></div>
-</div>
+</div><details class="gains-more"><summary>Ver formas de ganho a definir</summary><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px">
+<div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700">20. Participação nos lucros</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offProfitShare">a definir</div><div style="font-size:14px;line-height:1.5;color:#444">A partir de Diamante Vivarth, parte do faturamento dividida entre os top. Percentual a definir.</div></div></div></details>
 <h2>Suas cidades pioneiras</h2>
 <div id="offTerritoryBox"><p>Carregando…</p></div>
 <h2>Trilha de cada bônus</h2>
@@ -850,7 +890,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <div id="offNetwork"><p>Carregando sua rede…</p></div>
 <h2>Lista completa da rede</h2>
 <p class="sub">Todos os seus indicados — diretos e indicados deles — sem limite. Use o filtro para achar alguém na lista.</p>
-<p><input id="offNetFilter" placeholder="Filtrar por nome ou ID Vivarth..." oninput="filterNetwork()" autocomplete="off"> <span id="offNetCount" style="font-size:13px;color:#666"></span></p>
+<p><input id="offNetFilter" placeholder="Filtrar por nome ou ID Vivarth..." oninput="filterNetwork()" autocomplete="off"> <span id="offNetCount" style="font-size:14px;color:#666"></span></p>
 <div id="offRefSales"><p>Carregando sua rede…</p></div>
 <h2>Quem clicou no seu link</h2>
 <div id="offLinkClicks"><p>Carregando…</p></div>
@@ -865,8 +905,9 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <input required placeholder="CPF" id="qrCpf" inputmode="numeric" autocomplete="off">
 <input required type="email" placeholder="E-mail" id="qrEmail" autocomplete="off">
 <input required placeholder="Telefone / WhatsApp" id="qrFone" autocomplete="off">
-<label style="display:block;font-size:13px;color:#666;margin:6px 0">Em qual linha colocar essa pessoa? <select id="qrLinha" style="margin-left:4px"></select></label>
+<label style="display:block;font-size:14px;color:#666;margin:6px 0">Em qual linha colocar essa pessoa? <select id="qrLinha" style="margin-left:4px"></select></label>
 <button class="btn gold">Cadastrar e gerar link</button><p id="qrOk"></p></form>
+<p class="note">Cadastro rápido salvo só neste aparelho (navegador) — é temporário e não aparece em outros aparelhos nem no banco de dados.</p>
 <p class="note" id="qrSbNote" style="display:none">Com o Supabase ligado, o pré-cadastro fica salvo só neste aparelho por enquanto — ainda não há tabela ou função no banco para pré-cadastro.</p>
 <div id="qrList"></div>
 <h2>Registro de treinamento</h2>
@@ -1007,16 +1048,16 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 
 <!-- PÁGINAS DE AJUDA E INSTITUCIONAIS -->
 <div id="view-faq" class="view"><main><h1>Perguntas Frequentes (FAQ)</h1>
-<details open><summary>Como compro?</summary><p>Escolha o produto, clique em COMPRAR, confira sua sacola e finalize com Pix ou cartão. Você não precisa se cadastrar para comprar.</p></details>
-<details><summary>Qual é o prazo de entrega?</summary><p>O prazo de entrega depende do seu endereço e é informado na finalização do pedido.</p></details>
+<details open><summary>Como compro?</summary><p>Escolha o produto, clique em COMPRAR, confira sua sacola e finalize com Pix (Banco do Brasil). Você não precisa se cadastrar para comprar.</p></details>
+<details><summary>Qual é o prazo de entrega?</summary><p>O prazo estimado aparece depois que você calcula o frete com o seu CEP, na sacola ou na página do produto.</p></details>
 <details><summary>Como funciona o frete grátis?</summary><p>Frete grátis nas compras a partir de R$ 149,99 para todo o Brasil.</p></details>
 <details><summary>Como me torno consultor?</summary><p>Clique em Seja um Consultor, preencha o cadastro e escolha um dos kits de entrada. Você recebe um código Vivarth (ID) e um link de indicação.</p></details>
-<details><summary>Como rastreio meu pedido?</summary><p>Use a página Rastrear Pedido com o código enviado após a confirmação do pagamento.</p></details>
+<details><summary>Como rastreio meu pedido?</summary><p>Use a página Rastrear Pedido com o número do pedido: mostramos o status registrado. O código de rastreio da transportadora não é enviado.</p></details>
 </main></div>
 <div id="view-privacidade" class="view"><main><h1>Política de Privacidade</h1><p><b>Quem cuida dos seus dados:</b> Vivarth — CNPJ 41.993.477/0001-00. Fale com a gente pelo e-mail vivarthoficial@gmail.com ou pelo WhatsApp (51) 92001-2441.</p><p><b>Quais dados pedimos:</b> somente os que você mesmo informa neste site — nome, CPF, data de nascimento, telefone, e-mail e endereço — quando faz um pedido ou se cadastra como consultor ou divulgador.</p><p><b>Para que usamos:</b> processar pedidos, cadastros de consultor e divulgador, a rede de indicações e o contato necessário sobre compras e entregas.</p><p><b>Com quem compartilhamos:</b> os dados não são vendidos nem compartilhados com terceiros, salvo quando exigido por lei ou quando necessário para a entrega do pedido.</p><p><b>Seus direitos:</b> você pode pedir para ver, corrigir ou excluir os seus dados. É só falar com a Vivarth pelo e-mail ou pelo WhatsApp acima.</p><p><b>Cookies:</b> usamos cookies para lembrar sua sacola, seus favoritos e o consultor que indicou você.</p></main></div>
-<div id="view-termos" class="view"><main><h1>Termos de Uso</h1><p><b>Quem vende:</b> Vivarth — CNPJ 41.993.477/0001-00. Contato: vivarthoficial@gmail.com ou WhatsApp (51) 92001-2441.</p><p>Ao comprar ou se cadastrar neste site, você concorda com os preços, prazos e condições informados na finalização do pedido.</p><p><b>Preços e pagamento:</b> os preços estão em reais e são os exibidos no site. O pagamento é feito por Pix ou cartão em até 3x, sem boleto.</p><p><b>Entrega:</b> o prazo depende do seu endereço e é informado na finalização do pedido.</p><p><b>Trocas e devoluções:</b> você pode solicitar a troca ou a devolução em até 7 dias corridos após o recebimento, desde que o produto esteja lacrado e sem sinais de uso. Para solicitar, fale com a Vivarth pelo WhatsApp informando o número do pedido.</p><p><b>Consultor:</b> quem se cadastra escolhe um kit de entrada, recebe um código Vivarth (ID) e um link de indicação. Os descontos e bônus seguem o kit escolhido. Os valores de exemplo do plano de carreira não são promessa de ganho.</p></main></div>
+<div id="view-termos" class="view"><main><h1>Termos de Uso</h1><p><b>Quem vende:</b> Vivarth — CNPJ 41.993.477/0001-00. Contato: vivarthoficial@gmail.com ou WhatsApp (51) 92001-2441.</p><p>Ao comprar ou se cadastrar neste site, você concorda com os preços, prazos e condições informados na finalização do pedido.</p><p><b>Preços e pagamento:</b> os preços estão em reais e são os exibidos no site. O pagamento é feito só por Pix (Banco do Brasil), sem boleto.</p><p><b>Entrega:</b> o prazo estimado aparece após calcular o frete com o seu CEP, na sacola. Frete grátis a partir de R$ 149,99.</p><p><b>Trocas e devoluções:</b> você pode solicitar a troca ou a devolução em até 7 dias corridos após o recebimento, desde que o produto esteja lacrado e sem sinais de uso. Para solicitar, fale com a Vivarth pelo WhatsApp informando o número do pedido.</p><p><b>Consultor:</b> quem se cadastra escolhe um kit de entrada, recebe um código Vivarth (ID) e um link de indicação. Os descontos e bônus seguem o kit escolhido. Os valores de exemplo do plano de carreira não são promessa de ganho.</p></main></div>
 <div id="view-trocas" class="view"><main><h1>Trocas e Devoluções</h1><p>Você pode solicitar a troca ou a devolução em até 7 dias corridos após o recebimento, desde que o produto esteja lacrado e sem sinais de uso. Para solicitar, fale com a Vivarth pelo WhatsApp informando o número do pedido. As regras completas serão atualizadas pelo dono da Vivarth.</p></main></div>
-<div id="view-rastrear" class="view"><main><h1>Rastrear Pedido</h1><p>Digite o número do pedido enviado após a confirmação.</p><form onsubmit="return trackOrder(event)"><input required placeholder="Número do pedido — ex.: VIV-XXXXXX" id="trcInput"><button class="btn">Rastrear</button><p id="trcOk"></p></form></main></div>
+<div id="view-rastrear" class="view"><main><h1>Rastrear Pedido</h1><p>Digite o número do pedido. Mostramos o status registrado — sem código de rastreio enviado.</p><form onsubmit="return trackOrder(event)"><input required placeholder="Número do pedido — ex.: VIV-XXXXXX" id="trcInput"><button class="btn">Rastrear</button><p id="trcOk"></p></form></main></div>
 
 <footer><div class="foot">
 <div><a href="#/" aria-label="Vivarth — página inicial"><span class="logoimg foot" style="margin-bottom:10px"><img src="img/logo-oficial.png" alt="Vivarth"></span></a><p>Beleza que transforma. Oportunidade que realiza.</p></div>
@@ -1024,32 +1065,32 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <div><b>Empreender</b><p><a href="#/consultor">Seja um Consultor</a><br><a href="#/escritorio">Escritório Virtual</a></p></div>
 <div><b>Ajuda</b><p><a href="#/faq">Perguntas Frequentes (FAQ)</a><br><a href="#/trocas">Trocas e Devoluções</a><br><a href="#/rastrear">Rastrear Pedido</a></p></div>
 <div><b>Institucional</b><p><a href="#/privacidade">Política de Privacidade</a><br><a href="#/termos">Termos de Uso</a></p></div>
-<div><b>Contato</b><p><a href="https://wa.me/5551920012441">WhatsApp: (51) 92001-2441</a><br><a href="mailto:vivarthoficial@gmail.com">E-mail: vivarthoficial@gmail.com</a><br><b>Pague com</b><span class="payChips"><span>Pix</span><span>Cartão</span><span>Até 3x</span></span></p></div>
+<div><b>Contato</b><p><a href="https://wa.me/5551920012441">WhatsApp: (51) 92001-2441</a><br><a href="mailto:vivarthoficial@gmail.com">E-mail: vivarthoficial@gmail.com</a><br><b>Pague com</b><span class="payChips"><span>Pix</span><span>Banco do Brasil</span></span></p></div>
 </div><p style="text-align:center"><a class="tiny" href="#/trabalhe-conosco">Trabalhe Conosco</a> &nbsp;·&nbsp; <a class="tiny" href="#/divulgador">Seja um Divulgador</a> &nbsp;·&nbsp; <a class="tiny" href="#/area-do-dono">Área do Dono</a></p>
-<div class="legal">Frete grátis a partir de R$ 149,99. Pix ou cartão em até 3x, sem boleto. Valores de exemplo não são promessa de ganho.</div>
-<p style="text-align:center;color:#999;font-size:12px">© Vivarth — CNPJ 41.993.477/0001-00 — Todos os direitos reservados.</p></footer>
+<div class="legal">Frete grátis a partir de R$ 149,99. Pagamento só por Pix (Banco do Brasil) por enquanto. Valores de exemplo não são promessa de ganho.</div>
+<p style="text-align:center;color:#999;font-size:14px">© Vivarth — CNPJ 41.993.477/0001-00 — Todos os direitos reservados.</p></footer>
 <a class="wa" href="https://wa.me/5551920012441" aria-label="WhatsApp">💬</a>
 <div class="cookie" id="cookieBar"><span>Usamos cookies para lembrar sua sacola, seus favoritos e o consultor que indicou você. Veja nossa <a href="#/privacidade" style="text-decoration:underline">Política de Privacidade</a>.</span><button class="btn gold" onclick="acceptCookies()">Entendi</button></div>
-<div class="drawer" id="drawer"><h2>Sacola</h2><div id="shipInfo"></div><div class="shipbar"><div id="shipBar" style="width:0%"></div></div><div id="cartItems"></div><p id="cartTotal"></p>
-<p><label>Cupom de desconto<br><input id="ckCoupon" placeholder="Digite seu cupom" style="margin-top:4px"></label> <button class="hbtn" onclick="applyCoupon()">Aplicar</button></p><p id="couponOk" style="font-size:13px"></p>
-<h3>Finalizar pedido</h3><p class="note" id="cartSponsor" style="display:none"></p><p class="note">Pix ou cartão em até 3x. <span style="font-size:12px;color:#666">Pagamento simulado por enquanto.</span></p>
+<div class="drawer" id="drawer"><h2>Sacola</h2><div id="shipInfo"></div><div class="shipbar"><div id="shipBar" style="width:0%"></div></div><div id="cartItems"></div><p id="cartTotal"></p><p style="font-size:14px;color:#666">Sem pedido mínimo — frete grátis acima de R$ 149,99.</p>
+<p><label>Cupom de desconto<br><input id="ckCoupon" placeholder="Digite seu cupom" style="margin-top:4px"></label> <button class="hbtn" onclick="applyCoupon()">Aplicar</button></p><p id="couponOk" style="font-size:14px"></p>
+<h3>Finalizar pedido</h3><p class="note" id="cartSponsor" style="display:none"></p><p class="note">Pagamento só por Pix (Banco do Brasil) por enquanto. <span style="font-size:14px;color:#666">Pagamento simulado por enquanto.</span></p>
 <label>Nome<input id="ckNome" placeholder="Nome completo"></label><br><br>
 <label>Endereço<input id="ckEnd" placeholder="Endereço de entrega"></label><br><br>
-<label>CEP<input id="ckCep" placeholder="00000-000" inputmode="numeric" maxlength="9"></label><br><br>
+<label>CEP<input id="ckCep" placeholder="00000-000" inputmode="numeric" maxlength="9" oninput="queueCheckoutFreight()" onchange="updateCheckoutFreight()"></label> <button type="button" class="hbtn" onclick="updateCheckoutFreight()">Calcular frete</button><br><p id="ckCityOut" style="font-size:14px;color:#137333;font-weight:700;margin:4px 0 0"></p><p id="ckFreightOut" style="font-size:14px;color:#555;margin:4px 0 0"></p><br>
 <label>E-mail (opcional)<input id="ckEmail" type="email" placeholder="Seu e-mail — para acompanhar o pedido" autocomplete="email"></label><br><br>
 <label>WhatsApp / telefone (opcional)<input id="ckFone" placeholder="(00) 00000-0000" inputmode="tel" autocomplete="tel"></label><br><br>
-<select id="ckPay"><option>Pix</option><option>Cartão de crédito</option></select><br><br>
-<button class="btn" onclick="checkout()">Confirmar pedido</button>
+<input type="hidden" id="ckPay" value="Pix"><p class="note">Pagamento: <b>Pix (Banco do Brasil)</b> — QR Code e código copia-e-cola aparecem após confirmar o pedido.</p>
+<div id="ckReview"></div><button class="btn" id="ckConfirmBtn" onclick="checkout()">Confirmar pedido</button>
 <p id="ckOk"></p><button class="hbtn" onclick="toggleCart(false)">Fechar</button></div>
 <div class="stickyBuy" id="stickyBuy" style="display:none"><b id="stickyPrice"></b><button type="button" id="stickyBtn" onclick="document.getElementById('mBuy').click()">COMPRAR AGORA</button></div>
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="box"><div><img class="main" id="mImg" alt=""><div class="thumbs" id="mThumbs"></div></div><div><p style="font-size:14px;color:#888;margin:0" id="mCrumb"></p><h2 id="mName" style="margin-top:4px"></h2><p style="font-size:14px;color:#888" id="mCode"></p><p id="mDesc"></p><p><span class="old" id="mOld"></span><br><span class="price" id="mPrice" style="font-size:26px"></span></p><p id="mPv"></p><p id="mInst"></p><label>Quantidade: <input type="number" id="mQty" value="1" min="1" max="20" style="width:80px"></label><br><br><button class="btn gold" id="mBuy">COMPRAR AGORA</button> <button class="hbtn" id="mAdd">Adicionar à sacola</button> <button class="hbtn" onclick="closeModal()">Fechar</button><div id="mShip"></div><div class="shipbar"><div id="mShipBar" style="width:0%"></div></div>
 <div class="cepRow"><input id="mCep" inputmode="numeric" placeholder="Seu CEP" maxlength="9" aria-label="CEP para estimar a entrega"><button type="button" class="hbtn" onclick="cepEstimate()">Calcular</button></div>
-<p id="mCepOut" style="font-size:13px;color:#555;margin:0"></p>
-<p class="note" style="margin-top:12px">Pix ou cartão em até 3x. Cupom <b>VIVARTH10</b> <button class="hbtn" onclick="copyCoupon()">Copiar</button></p>
+<p id="mCepOut" style="font-size:14px;color:#555;margin:0"></p>
+<p class="note" style="margin-top:12px">Pagamento só por Pix (Banco do Brasil) por enquanto. Cupom <b>VIVARTH10</b> <button class="hbtn" onclick="copyCoupon()">Copiar</button></p>
 <div class="ptabs"><button type="button" class="on" onclick="ptab(0,this)">Descrição</button><button type="button" onclick="ptab(1,this)">Entrega e troca</button><button type="button" onclick="ptab(2,this)">Pagamento</button></div>
 <div class="ptab on" id="ptab0"></div>
 <div class="ptab" id="ptab1">Frete grátis a partir de R$ 149,99. Troca ou devolução em até 7 dias corridos após o recebimento, com o produto lacrado e sem sinais de uso.</div>
-<div class="ptab" id="ptab2">Pix ou cartão de crédito em até 3x sem juros. Sem boleto. Cupom VIVARTH10: 10% OFF na primeira compra.</div>
+<div class="ptab" id="ptab2">Pagamento só por Pix (Banco do Brasil) por enquanto. Sem boleto. Cupom VIVARTH10: 10% OFF na primeira compra.</div>
 <div id="mSimilar"></div></div></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1078,8 +1119,8 @@ async function sendSiteMail(template,data){
       body:JSON.stringify({template:template,to:data.email,data:data})});
   }catch(e){}
 }
-function orderMailData(orderNo,nome,email,addr,total,items,disc,pay,simulado){
-  return {order_no:orderNo,nome:nome,email:email||'',address:addr||'',total:total,
+function orderMailData(orderNo,nome,email,addr,total,items,disc,pay,simulado,freight){
+  return {order_no:orderNo,nome:nome,email:email||'',address:addr||'',total:total,freight:freight||0,
     items:(items||[]).map(function(i){var p=PRODUCTS.find(function(x){return x.id===i.id;});return {name:p?p.name:(i.name||'Produto Vivarth'),qty:i.qty||1,price:i.price||0};}),
     discount:disc||0,coupon:couponOn?'VIVARTH10':null,payment:pay||'Pix',simulado:!!simulado};
 }
@@ -1155,12 +1196,9 @@ function simulatedPixCharge(orderNo,total){
     qr_url:'https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=8&data='+encodeURIComponent(code),
     expires_at:new Date(Date.now()+30*60000).toISOString()};
 }
-function markLocalOrderPaid(orderNo){
-  try{ var all=ls('vivarth_orders',[]); var o=null;
-    for(var i=0;i<all.length;i++){ if(String(all[i].order_no||'').toUpperCase()===String(orderNo||'').toUpperCase()){ o=all[i]; break; } }
-    if(o){ o.status='confirmado (simulado)'; o.payment_status='confirmado'; lsSet('vivarth_orders',all); }
-  }catch(e){}
-}
+// P0-7: NÃO existe mais "marcar como pago" no simulado. O pedido
+// simulado continua "aguardando pagamento" no Escritório e no Rastrear
+// Pedido — só o Pix real (webhook do BB) confirma pagamento de verdade.
 function pixQrCheckNow(charge,onPaid){
   var s=document.getElementById('pixQrStatus'); if(s) s.textContent='Verificando pagamento…';
   if(charge&&charge.simulated){ setTimeout(function(){ pixQrApproved(onPaid); },900); return; }
@@ -1202,21 +1240,21 @@ function showPixQr(charge,onPaid,onClose,mail){
   var expiresAt=charge.expires_at?new Date(charge.expires_at).getTime():0;
   var validText=expiresAt?('Válido até '+new Date(expiresAt).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})):'';
   m.innerHTML='<div style="background:#fff;border-radius:14px;max-width:440px;width:100%;padding:22px;text-align:center">'
-    +'<p style="margin:0;font-size:13px;letter-spacing:2px;color:#8a6d00;font-weight:800">VIVARTH</p>'
+    +'<p style="margin:0;font-size:14px;letter-spacing:2px;color:#8a6d00;font-weight:800">VIVARTH</p>'
     +'<h3 style="margin:4px 0 2px">Pagamento via Pix</h3>'
-    +'<p style="margin:0 0 10px"><span style="display:inline-block;background:#ffd600;color:#003da5;font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px">Pix \u2022 Banco do Brasil</span></p>'
+    +'<p style="margin:0 0 10px"><span style="display:inline-block;background:#ffd600;color:#003da5;font-weight:800;font-size:14px;padding:4px 10px;border-radius:999px">Pix \u2022 Banco do Brasil</span></p>'
     +(label?'<p style="font-size:15px;margin:0 0 2px">'+esc(label)+'</p>':'')
     +'<p style="font-size:22px;margin:0 0 10px">Total: <b>'+total+'</b></p>'
-    +(charge.simulated?'<div style="background:#fdecea;border:2px solid #b3261e;border-radius:10px;padding:10px 12px;margin:0 0 12px;text-align:center"><p style="margin:0;font-size:16px;font-weight:800;color:#b3261e">⚠ DEMONSTRAÇÃO — NÃO PAGUE ESTE QR CODE</p><p style="margin:6px 0 0;font-size:13px;color:#7a1f1a">Este QR Code é só de teste: o banco não consegue pagar por ele. O pagamento de verdade só vai funcionar depois que o Pix do Banco do Brasil for ligado.</p></div>':'')
+    +(charge.simulated?'<div style="background:#fdecea;border:2px solid #b3261e;border-radius:10px;padding:10px 12px;margin:0 0 12px;text-align:center"><p style="margin:0;font-size:16px;font-weight:800;color:#b3261e">⚠ DEMONSTRAÇÃO — NÃO PAGUE ESTE QR CODE</p><p style="margin:6px 0 0;font-size:14px;color:#7a1f1a">Este QR Code é só de teste: o banco não consegue pagar por ele. O pagamento de verdade só vai funcionar depois que o Pix do Banco do Brasil for ligado.</p></div>':'')
     +(charge.qr_image?'<img src="data:image/png;base64,'+charge.qr_image+'" alt="QR Code Pix" style="max-width:280px;width:100%;border:1px solid #eee;border-radius:8px">':(charge.qr_url?'<img src="'+esc(charge.qr_url)+'" alt="QR Code Pix" style="max-width:280px;width:100%;border:1px solid #eee;border-radius:8px">':''))
     +((charge.qr_image||charge.qr_url)?'<p id="pixQrFallback" style="display:none;font-size:14px;color:#666">QR Code indisponível — use o código copia-e-cola abaixo.</p>':'<p style="font-size:14px;color:#666">QR Code indisponível — use o código copia-e-cola abaixo.</p>')
-    +(charge.simulated&&(charge.qr_image||charge.qr_url)?'<p style="font-size:13px;font-weight:800;color:#b3261e;margin:6px 0 0">QR Code de demonstração — não pague</p>':'')
+    +(charge.simulated&&(charge.qr_image||charge.qr_url)?'<p style="font-size:14px;font-weight:800;color:#b3261e;margin:6px 0 0">QR Code de demonstração — não pague</p>':'')
     +(charge.simulated?'<p style="font-size:14px;margin:12px 0 4px">Este é um código de demonstração — não escaneie para pagar. Toque em "Já paguei" abaixo para testar a aprovação:</p>':'<p style="font-size:14px;margin:12px 0 4px">Escaneie o QR Code com o aplicativo do seu banco, ou copie o código abaixo:</p>')
-    +'<p style="font-size:13px;word-break:break-all;background:#f5f5f5;padding:10px;border-radius:8px;text-align:left" id="pixCopiaCola">'+esc(charge.copia_e_cola||'')+'</p>'
+    +'<p style="font-size:14px;word-break:break-all;background:#f5f5f5;padding:10px;border-radius:8px;text-align:left" id="pixCopiaCola">'+esc(charge.copia_e_cola||'')+'</p>'
     +'<p><button class="btn gold" id="pixQrCopyBtn" onclick="pixQrCopyCode()">Copiar código Pix</button></p>'
-    +'<p id="pixQrCopyOk" style="font-size:13px;color:#137333;min-height:16px;margin:0"></p>'
-    +(validText?'<p id="pixQrValidity" style="font-size:13px;color:#666;margin:6px 0 0">'+validText+'</p>':'')
-    +(charge.simulated?'<p style="font-size:13px;color:#8a6d00;margin:6px 0 0">Pagamento simulado — nenhum valor é cobrado. Para testar a aprovação, toque em "Já paguei — verificar agora".</p>':'')
+    +'<p id="pixQrCopyOk" style="font-size:14px;color:#137333;min-height:16px;margin:0"></p>'
+    +(validText?'<p id="pixQrValidity" style="font-size:14px;color:#666;margin:6px 0 0">'+validText+'</p>':'')
+    +(charge.simulated?'<p style="font-size:14px;color:#8a6d00;margin:6px 0 0">Pagamento simulado — nenhum valor é cobrado. Para testar a aprovação, toque em "Já paguei — verificar agora".</p>':'')
     +'<p id="pixQrStatus" style="font-size:16px;margin:10px 0">Aguardando pagamento…</p>'
     +'<p><button class="btn" id="pixQrCheckBtn" onclick="pixQrCheckNow(window._pixQrCharge,window._pixQrOnPaid)">Já paguei — verificar agora</button></p>'
     +'<p><button class="btn" onclick="closePixQr()">Fechar</button></p></div>';
@@ -1490,7 +1528,7 @@ function renderShareLine(code){
 let officeCode='';
 let lastOfficeNet=[];
 function myOfficeCode(){ return officeCode||(session&&session.code)||''; }
-function copyProductLink(id){ const code=myOfficeCode(); if(!code) return; const t=productLink(code,id); if(navigator.clipboard) navigator.clipboard.writeText(t); alert('Link do produto copiado: '+t); }
+function copyProductLink(id){ const code=myOfficeCode(); if(!code) return; const t=productLink(code,id); if(navigator.clipboard) navigator.clipboard.writeText(t); toast('Link do produto copiado.'); }
 function shareProductWhats(id){ const code=myOfficeCode(); const p=PRODUCTS.find(x=>x.id===id); if(!code||!p) return; window.open('https://wa.me/?text='+encodeURIComponent('Conheça '+p.name+' na Vivarth: '+productLink(code,id)),'_blank'); }
 function renderOfficeProducts(){
   const shop=document.getElementById('offShop'), share=document.getElementById('offShare');
@@ -1510,7 +1548,7 @@ function renderOfficeProducts(){
   const items2=PRODUCTS.filter(function(p){ return p.price!=null; });
   const ph2=function(p){ return (p.photos&&p.photos[0])?'<img loading="lazy" src="'+p.photos[0]+'" alt="'+esc(p.name)+'">':'<span class="phold">VIVARTH<small>FOTO EM BREVE</small></span>'; };
   share.innerHTML=items2.map(function(p){
-    return '<div class="off-item"><div class="off-ph">'+ph2(p)+'</div><div class="off-bd"><h3>'+esc(p.name)+'</h3><span class="price">'+br(p.price)+'</span><span style="font-size:14px;color:#666">preço para seu cliente</span><div class="off-actions"><div class="off-row"><button type="button" class="hbtn" onclick="copyProductLink(\''+p.id+'\')">Copiar link</button><button type="button" class="hbtn" onclick="shareProductWhats(\''+p.id+'\')">WhatsApp</button></div></div></div></div>';
+    return '<div class="off-item"><div class="off-ph">'+ph2(p)+'</div><div class="off-bd"><h3>'+esc(p.name)+'</h3><span class="price">'+br(p.price)+'</span><span style="font-size:14px;color:#666">preço para seu cliente</span><div class="off-actions"><div class="off-row"><button type="button" class="btn gold" onclick="addConsult(\''+p.id+'\')">Adicionar à sacola com desconto</button></div><div class="off-row"><button type="button" class="hbtn" onclick="copyProductLink(\''+p.id+'\')">Copiar link</button><button type="button" class="hbtn" onclick="shareProductWhats(\''+p.id+'\')">WhatsApp</button></div></div></div></div>';
   }).join('');
 }
 function hashPass(s){ let h=7; for (let i=0;i<s.length;i++){ h=(h*31 + s.charCodeAt(i))>>>0; } return 'h'+h.toString(36); }
@@ -1875,8 +1913,8 @@ function renderCareer(pp,pg,lines,ppMonth,stats){
   // Próximo prêmio em destaque no topo da Visão geral.
   var np=document.getElementById('offNextPrize');
   if(np) np.innerHTML=next
-    ?'<div style="border:2px solid #c9a227;background:linear-gradient(90deg,#fff8d6,#ffe9a8);border-radius:10px;padding:12px;margin-bottom:12px"><b>🎯 Próxima conquista: '+next.name+' — '+next.prize+'</b><br><span style="font-size:13px">Faltam '+careerMissing(pp,pg,lines,next,qual).join(', ')+'.</span></div>'
-    :'<div style="border:2px solid #c9a227;background:linear-gradient(90deg,#fff8d6,#ffe9a8);border-radius:10px;padding:12px;margin-bottom:12px"><b>🏆 Você chegou ao topo: Lenda Suprema!</b><br><span style="font-size:13px">Prêmio: '+lvl.prize+'.</span></div>';
+    ?'<div style="border:2px solid #c9a227;background:linear-gradient(90deg,#fff8d6,#ffe9a8);border-radius:10px;padding:12px;margin-bottom:12px"><b>🎯 Próxima conquista: '+next.name+' — '+next.prize+'</b><br><span style="font-size:14px">Faltam '+careerMissing(pp,pg,lines,next,qual).join(', ')+'.</span></div>'
+    :'<div style="border:2px solid #c9a227;background:linear-gradient(90deg,#fff8d6,#ffe9a8);border-radius:10px;padding:12px;margin-bottom:12px"><b>🏆 Você chegou ao topo: Lenda Suprema!</b><br><span style="font-size:14px">Prêmio: '+lvl.prize+'.</span></div>';
   set('offCareerPoints',total.toLocaleString('pt-BR')+' pontos');
   set('offCareerPPPG',pp.toLocaleString('pt-BR')+' PP • '+pg.toLocaleString('pt-BR')+' PG');
   set('offCareerNext',next?('Faltam '+careerMissing(pp,pg,lines,next,qual).join(', ')+' para '+next.name+'.'):'Você chegou ao nível máximo: Lenda Suprema!');
@@ -2108,7 +2146,7 @@ function paintCashback(kit,s,sbPending,code){
   var box=document.getElementById('offCashbackBox'); if(!box) return s;
   var kpi=function(label,val){ return '<div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:14px;text-align:center"><div style="font-size:14px;color:#666">'+label+'</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin-top:4px">'+val+'</div></div>'; };
   var rows=s.entries.length?s.entries.map(function(e){
-      var lib=e.available?'<span style="background:#e6f4ea;color:#137333;border-radius:20px;padding:2px 10px;font-size:13px;font-weight:700">disponível</span>':(e.daysLeft==null?'sem data — a liberar':'<span style="background:#fff3cd;color:#7a5c00;border-radius:20px;padding:2px 10px;font-size:13px;font-weight:700">a liberar em '+e.daysLeft+' dia(s)</span>');
+      var lib=e.available?'<span style="background:#e6f4ea;color:#137333;border-radius:20px;padding:2px 10px;font-size:14px;font-weight:700">disponível</span>':(e.daysLeft==null?'sem data — a liberar':'<span style="background:#fff3cd;color:#7a5c00;border-radius:20px;padding:2px 10px;font-size:14px;font-weight:700">a liberar em '+e.daysLeft+' dia(s)</span>');
       return '<div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px;margin-bottom:12px"><div style="font-size:16px;font-weight:700">Pedido '+esc(e.order_no)+'</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0">'+br(e.amount)+'</div><div style="font-size:14px;line-height:1.6;color:#444">'+esc(e.date)+' • Venda pelo link '+br(e.sales)+'<br>'+lib+(e.availableDate?' ('+esc(e.availableDate)+')':'')+'</div></div>';
     }).join(''):'';
   box.innerHTML='<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px">'
@@ -2523,11 +2561,11 @@ function renderTrainingGoal(me){
 }
 // ===== Área do Dono (demo): aprovar/reprovar treinamentos =====
 function demoOwnerLogin(){
-  if(sb){ alert('Com o Supabase ligado, entre com o e-mail e a senha do dono.'); return; }
+  if(sb){ toast('Com o Supabase ligado, entre com o e-mail e a senha do dono.'); return; }
   ownerAuthed=true; renderOwner();
 }
 function decideTraining(id,status){
-  if(!ownerAuthed){ alert('Só o dono pode aprovar ou reprovar treinamentos. Entre na Área do Dono.'); return false; }
+  if(!ownerAuthed){ toast('Só o dono pode aprovar ou reprovar treinamentos. Entre na Área do Dono.'); return false; }
   if(status!=='aprovado'&&status!=='reprovado') return false;
   var list=trainingsAll();
   var t=list.find(function(x){ return x.id===id; });
@@ -2550,7 +2588,7 @@ function renderOwnerTrainings(){
       :'arquivo: '+esc(t.proof);
     var btns=t.status==='pendente'
       ?'<p><button class="btn gold" onclick="decideTraining(\''+esc(t.id)+'\',\'aprovado\')">Aprovar — libera R$ 300,00</button> <button class="btn" onclick="decideTraining(\''+esc(t.id)+'\',\'reprovado\')">Reprovar</button></p>'
-      :'<p style="font-size:13px;color:#666">Decidido: <b>'+esc(t.status)+'</b>'+(t.decided_at?' em '+String(t.decided_at).slice(0,10):'')+'</p>';
+      :'<p style="font-size:14px;color:#666">Decidido: <b>'+esc(t.status)+'</b>'+(t.decided_at?' em '+String(t.decided_at).slice(0,10):'')+'</p>';
     return '<div style="border:1px solid #e8e2d4;border-radius:10px;padding:12px;margin:10px 0"><p><b>'+esc(t.tema)+'</b> — '+esc(t.date)+' • treinador(a): '+esc(t.treinador)+' • '+t.pessoas+' pessoa(s)<br>Consultor: '+esc(t.trainer_name||'')+' ('+esc(t.trainer_code)+') • Prova ('+proofLabel+'): '+proofHtml+'<br>Status: <b>'+esc(t.status)+'</b></p>'+btns+'</div>';
   }).join('');
 }
@@ -2719,11 +2757,11 @@ function monthPP(myOrders,kitPv,confirmedAt){
   if(kitPv&&confirmedAt&&String(confirmedAt).slice(0,7)===ym) sum+=kitPv;
   return sum;
 }
-let selectedKit='Intermediário';
+let selectedKit=null; // nenhum kit pré-selecionado: o clique no kit habilita "Continuar"
 function kitOf(name){ return KITS.find(function(k){ return k.name===name; })||KITS[1]; }
 function renderKits(){ const g=document.getElementById('kitGrid'); if(!g) return;
-  g.innerHTML=KITS.map(function(k){ return '<button type="button" class="kit-card'+(k.name===selectedKit?' on':'')+'" onclick="selectKit(\''+k.name+'\')" aria-pressed="'+(k.name===selectedKit)+'">'+(k.tag?'<span class="kit-tag">'+k.tag+'</span>':'')+'<h3>Kit '+k.name+' — '+k.pv+' PV</h3><p>'+k.desc+'</p><span class="kit-price">'+br(k.price)+'</span> <p style="margin:4px 0 0;color:#137333;font-weight:800">'+Math.round(k.disc*100)+'% de desconto nas suas compras</p><p style="margin:2px 0 0;color:#666">Quem indicar você ganha '+br(k.bonus)+' por este kit • Quem indicar você ganha '+br(k.bonus)+' por este kit • Pix ou cartão</p></button>'; }).join(''); }
-function selectKit(name){ selectedKit=name; renderKits(); if(typeof leadDone!=='undefined'&&leadDone&&leadDone.nome){ leadDone.kit=name; updateLeadSummary(); } }
+  g.innerHTML=KITS.map(function(k){ return '<button type="button" class="kit-card'+(k.name===selectedKit?' on':'')+'" onclick="selectKit(\''+k.name+'\')" aria-pressed="'+(k.name===selectedKit)+'">'+(k.tag?'<span class="kit-tag">'+k.tag+'</span>':'')+'<h3>Kit '+k.name+' — '+k.pv+' PV</h3><p>'+k.desc+'</p><span class="kit-price">'+br(k.price)+'</span> <p style="margin:4px 0 0;color:#137333;font-weight:800">'+Math.round(k.disc*100)+'% de desconto nas suas compras</p><p style="margin:2px 0 0;color:#666">Seu patrocinador ganha '+br(k.bonus)+' por este kit • Pagamento só por Pix (Banco do Brasil)</p></button>'; }).join(''); }
+function selectKit(name){ selectedKit=name; renderKits(); var nx=document.getElementById('leadKitNext'); if(nx) nx.disabled=false; if(typeof leadDone!=='undefined'&&leadDone&&leadDone.nome){ leadDone.kit=name; updateLeadSummary(); } }
 function showPayStep(kit){ const ps=document.getElementById('payStep'); if(!ps) return; ps.style.display='block';
   document.getElementById('payKitName').textContent=kit; document.getElementById('payKitPrice').textContent=br(kitOf(kit).price);
   if(typeof leadDone!=='undefined'&&leadDone&&leadDone.nome){ leadDone.kit=kit; }
@@ -2803,19 +2841,14 @@ async function renderLeadLinha(code){
     return '<button type="button" class="hbtn" onclick="pickLeadLinha('+n+')" style="'+(selectedLeadLine===n?'background:#111;color:#ffd94d;border-color:#111;font-weight:800':'')+'">'+label+'</button>';
   }).join('');
   var note=document.getElementById('leadLinhaNote');
-  if(note) note.textContent='Você entra na Linha '+selectedLeadLine+' de '+((sponsorFound&&sponsorFound.nome)||'seu patrocinador')+(autoShortest?' — é a linha mais curta.':'.');
+  if(note) note.textContent='Você entra na Linha '+selectedLeadLine+' de '+((sponsorFound&&sponsorFound.nome)||'seu patrocinador')+(autoShortest?' — é a linha mais curta.':'')+' A troca pode ser feita depois, no Escritório Virtual.';
 }
 function pickLeadLinha(n){ selectedLeadLine=normalizeLine(n); leadLineManual=true; var code=(sponsorFound&&sponsorFound.code)||parseIndicador(); selectedLeadLineFor=code; renderLeadLinha(code); }
 function acceptCookies(){ lsSet('vivarth_cookies_ok',true); document.getElementById('cookieBar').classList.remove('on'); }
 let session=ls('vivarth_session',null);
 const br=v=>v==null?'Preço a atualizar':'R$ '+(Math.floor((v+1e-9)*100)/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
-const inst=v=>{ if(v==null) return '';
-  // Parcelas que somam o preço exato: as duas primeiras iguais e a
-  // última com o centavo de diferença (ex.: R$ 119,99 = 2× R$ 39,99 + R$ 40,01).
-  var base=Math.floor(v/3*100)/100;
-  var last=Math.round((v-2*base)*100)/100;
-  if(Math.abs(last-base)<0.005) return 'em até 3x de '+br(base)+' sem juros';
-  return 'em até 3x sem juros: 2x de '+br(base)+' + 1x de '+br(last); };
+// Sem parcelamento: pagamento só por Pix (Banco do Brasil), sem 3x.
+const inst=function(){ return ''; };
 function myConsultant(){ if(sbProfile) return sbProfile; var c=myOfficeCode(); if(!c) return null;
   return ls('vivarth_consultants',[]).find(function(x){ return x.code===c; })||null; }
 function myDisc(){ var me=myConsultant(); if(!me) return 0;
@@ -2828,8 +2861,16 @@ function effPrice(p){ if(!p) return null; var cp=consultPrice(p); return cp!=nul
 function isConsultBuy(p){ return !!(p&&p.price!=null&&myOfficeCode()); }
 function photoHtml(p){ if(p.photos&&p.photos.length) return '<img loading="lazy" src="'+p.photos[0]+'" alt="'+p.name+'">'; return '<span class="phold">VIVARTH<small>FOTO EM BREVE</small></span>'; }
 function lineLabel(p){ return p.line||(p.cat==='Perfumes'?'Vivarth Gold':p.cat); }
-function notifyLaunch(id){ const p=PRODUCTS.find(function(x){ return x.id===id; }); if(!p) return; const list=ls('vivarth_notify',[]); if(!list.includes(id)){ list.push(id); lsSet('vivarth_notify',list); } alert('Pronto! Você será avisado quando “'+p.name+'” lançar.'); render(); }
-function card(p){var notified=p.comingSoon&&ls('vivarth_notify',[]).includes(p.id);var buy=p.comingSoon?'<button class="buy" onclick="notifyLaunch(\''+p.id+'\')">'+(notified?'Aviso ativado ✓':'Avise-me quando lançar')+'</button>':(p.price?'<button class="buy" onclick="add(\''+p.id+'\',1)">COMPRAR</button>':'<span class="soon">Em breve</span>');var ep=effPrice(p);var cb=isConsultBuy(p);return '<div class="card"><div class="ph" onclick="openModal(\''+p.id+'\')"><button class="fav'+(favs.includes(p.id)?' on':'')+'" aria-label="Favoritar" onclick="toggleFav(\''+p.id+'\',event)">'+(favs.includes(p.id)?'♥':'♡')+'</button>'+(p.price?(cb?'<span class="badge">-'+Math.round(myDisc()*100)+'% consultor</span>':''):'<span class="badge">Em breve</span>')+photoHtml(p)+'</div><div class="bd"><span class="line-label">'+lineLabel(p)+'</span><h3 onclick="openModal(\''+p.id+'\')">'+p.name+'</h3><span class="old">'+(cb?'de '+br(p.price):'')+'</span><span class="price">'+(ep==null?'Em breve':br(ep))+'</span><span style="font-size:14px;color:#666">'+(cb?'preço de consultor • ':'')+inst(ep)+'</span>'+(p.pv?'<span class="pv">'+p.pv+' PV</span>':'')+buy+'</div></div>'}
+var toastTimer=null;
+function toast(msg){
+  var t=document.getElementById('toast');
+  if(!t){ t=document.createElement('div'); t.id='toast'; t.setAttribute('role','status'); document.body.appendChild(t); }
+  t.textContent=msg; t.classList.add('on');
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){ t.classList.remove('on'); },3000);
+}
+function notifyLaunch(id){ const p=PRODUCTS.find(function(x){ return x.id===id; }); if(!p) return; const list=ls('vivarth_notify',[]); if(!list.includes(id)){ list.push(id); lsSet('vivarth_notify',list); } toast('Pronto! Você será avisado quando “'+p.name+'” lançar.'); render(); }
+function card(p){var notified=p.comingSoon&&ls('vivarth_notify',[]).includes(p.id);var buy=p.comingSoon?'<button class="buy" onclick="notifyLaunch(\''+p.id+'\')">'+(notified?'Aviso ativado ✓':'Avise-me quando lançar')+'</button>':(p.price?'<button class="buy" onclick="add(\''+p.id+'\',1)">COMPRAR</button>':'<span class="soon">Em breve</span>');var ep=effPrice(p);var cb=isConsultBuy(p);return '<div class="card"><div class="ph" onclick="openModal(\''+p.id+'\')"><button class="fav'+(favs.includes(p.id)?' on':'')+'" aria-label="Favoritar" onclick="toggleFav(\''+p.id+'\',event)">'+(favs.includes(p.id)?'♥':'♡')+'</button>'+(p.price?(cb?'<span class="badge">-'+Math.round(myDisc()*100)+'% consultor</span>':''):'<span class="badge">Em breve</span>')+photoHtml(p)+'</div><div class="bd"><span class="line-label">'+lineLabel(p)+'</span><h3 onclick="openModal(\''+p.id+'\')">'+p.name+'</h3><span class="old">'+(cb?'de '+br(p.price):'')+'</span><span class="price">'+(ep==null?'Em breve':br(ep))+'</span><span style="font-size:14px;color:#666">'+(cb?'preço de consultor':'')+'</span>'+(p.pv?'<span class="pv">'+p.pv+' PV</span>':'')+buy+'</div></div>'}
 let goldTabSex='M';
 let goldSelNum=null;
 function goldPad(n){ return (n<10?'0':'')+n; }
@@ -2858,7 +2899,7 @@ function goldShow(num){ goldSelNum=num;
  var sex=goldTabSex, p=goldFind(sex,num), label='Vivarth Gold Nº '+goldPad(num), sexLabel=sex==='M'?'Masculino':'Feminino';
  if(!p){ d.innerHTML='<div class="goldDetail"><div class="gd-ph"><span class="phold">VIVARTH<small>FOTO EM BREVE</small></span></div><div class="gd-bd"><h3>'+label+' — '+sexLabel+'</h3><p class="gd-soon">Em breve</p><p>Foto em breve — o Maicon vai enviar a foto deste número.</p><p class="sub">Preço único da linha Gold: R$ 119,99.</p></div></div>'; return; }
  var ep=effPrice(p), cb=isConsultBuy(p), photo=(p.photos&&p.photos.length)?'<img src="'+p.photos[0]+'" alt="'+label+'">':'<span class="phold">VIVARTH<small>FOTO EM BREVE</small></span>';
- d.innerHTML='<div class="goldDetail"><div class="gd-ph">'+photo+'</div><div class="gd-bd"><span class="line-label">Vivarth Gold • '+sexLabel+'</span><h3>'+label+'</h3><p>'+(p.desc||'')+'</p><p>'+(cb?'<span class="old">de '+br(p.price)+'</span><br>':'')+'<span class="price">'+br(ep)+'</span> <span style="font-size:12px;color:#666">'+(cb?'preço de consultor • ':'')+inst(ep)+(p.pv?' • '+p.pv+' PV':'')+'</span></p><p><button class="btn gold" onclick="add(\''+p.id+'\',1)">COMPRAR</button> <button class="hbtn" onclick="openModal(\''+p.id+'\')">Ver detalhes</button></p></div></div>';
+ d.innerHTML='<div class="goldDetail"><div class="gd-ph">'+photo+'</div><div class="gd-bd"><span class="line-label">Vivarth Gold • '+sexLabel+'</span><h3>'+label+'</h3><p>'+(p.desc||'')+'</p><p>'+(cb?'<span class="old">de '+br(p.price)+'</span><br>':'')+'<span class="price">'+br(ep)+'</span> <span style="font-size:14px;color:#666">'+(cb?'preço de consultor':'')+(p.pv?' • '+p.pv+' PV':'')+'</span></p><p><button class="btn gold" onclick="add(\''+p.id+'\',1)">COMPRAR</button> <button class="hbtn" onclick="openModal(\''+p.id+'\')">Ver detalhes</button></p></div></div>';
 }
 function render(){
  const q=(document.getElementById('q').value||'').toLowerCase();
@@ -2866,18 +2907,23 @@ function render(){
  document.getElementById('tabs').innerHTML=CATS.map(c=>'<button class="'+(c===cat?'on':'')+'" onclick="go(\'#/?cat=\'+encodeURIComponent(\''+c+'\'))">'+c+'</button>').join('');
  const list=q?PRODUCTS.filter(p=>p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q))
    :PRODUCTS.filter(p=>cat==='Todos'||cat==='Linhas'?true:cat==='Outlet'?!!p.oldPrice:cat==='Lançamentos'?!!p.price:p.cat===cat);
- document.getElementById('grid').innerHTML=list.length?list.map(card).join(''):'<p>Nenhum produto encontrado. <a href="#/"><b>Ver todos os produtos</b></a></p>';
- document.getElementById('secProdutos').style.display=(cat!=='Todos'&&cat!=='Linhas'||q)?'block':'none';
+ var priced=list.filter(function(p){ return p.price!=null; });
+ var soon=list.filter(function(p){ return p.price==null; });
+ document.getElementById('grid').innerHTML=!list.length?'<p>Nenhum produto encontrado. <a href="#/"><b>Ver todos os produtos</b></a></p>':(priced.length?priced.map(card).join(''):'<p>Nenhum produto com preço nesta seleção ainda.</p>')+(soon.length?'<details class="soon-list"><summary>Em breve — '+soon.length+' produto(s) chegando (ver lista)</summary><ul>'+soon.map(function(p){ return '<li>'+esc(p.name)+' — em breve</li>'; }).join('')+'</ul></details>':'');
+ if(cat!=='Todos') showAllGrid=false;
+ document.getElementById('secProdutos').style.display=(cat!=='Todos'&&cat!=='Linhas'||q||showAllGrid)?'block':'none';
  if(cat==='Linhas'&&!q){ const el=document.getElementById('secLinhas'); if(el) el.scrollIntoView(); }
  var priced=PRODUCTS.filter(p=>p.price);
  var byId=function(id){return PRODUCTS.find(function(p){return p.id===id;});};
  var shelf=function(ids){return ids.map(byId).filter(Boolean).map(card).join('');};
  document.getElementById('shelfPara').innerHTML=shelf(['bs00','gold00','gold01','gold02']);
- document.getElementById('shelfNew').innerHTML=shelf(['gold00','gold01','gold02','bs00']);
+ document.getElementById('shelfNew').innerHTML=shelf(['bs01','bs02','gold03','gold04']);
  var lastEl=document.getElementById('secLast');
  if(seen.length){ lastEl.style.display='block'; document.getElementById('shelfLast').innerHTML=seen.map(id=>PRODUCTS.find(p=>p.id===id)).filter(Boolean).map(card).join(''); } else { lastEl.style.display='none'; }
  document.getElementById('cartN').textContent=cart.reduce((a,i)=>a+i.qty,0); const fn=document.getElementById('favN'); if(fn) fn.textContent=favs.length; updateSponsorBar();
 }
+var showAllGrid=false;
+function showAllProducts(e){ if(e) e.preventDefault(); showAllGrid=true; if(location.hash!=='#/?cat=Todos') location.hash='#/?cat=Todos'; render(); var el=document.getElementById('secProdutos'); if(el){ el.style.display='block'; try{ el.scrollIntoView(); }catch(err){} } }
 let modalId=null, modalPhoto=0;
 function openModal(id){ const p=PRODUCTS.find(x=>x.id===id); if(!p) return; modalId=id; modalPhoto=0;
  if(!seen.includes(id)){seen.unshift(id);seen=seen.slice(0,4);lsSet('vivarth_seen',seen);}
@@ -2886,11 +2932,11 @@ function openModal(id){ const p=PRODUCTS.find(x=>x.id===id); if(!p) return; moda
  document.getElementById('mOld').textContent=cb?('de '+br(p.price)):'';
  document.getElementById('mPrice').textContent=ep==null?'Em breve':br(ep);
  document.getElementById('mPv').textContent='';
- document.getElementById('mInst').textContent=(cb?'Preço de consultor • ':'')+inst(ep);
+ document.getElementById('mInst').textContent=(cb?'Preço de consultor':'');
  if(p.comingSoon){ document.getElementById('mBuy').disabled=false; document.getElementById('mBuy').textContent='Avise-me quando lançar'; document.getElementById('mBuy').onclick=function(){ notifyLaunch(id); }; document.getElementById('mAdd').disabled=true; }
  else { document.getElementById('mBuy').disabled=!p.price; document.getElementById('mBuy').textContent='COMPRAR AGORA';
  document.getElementById('mBuy').onclick=function(){ add(id, +document.getElementById('mQty').value||1); closeModal(); }; document.getElementById('mAdd').disabled=!p.price; }
- document.getElementById('mAdd').onclick=function(){ const q=Math.max(1,Math.min(20,parseInt(document.getElementById('mQty').value,10)||1)); const cb2=isConsultBuy(p); const it=cart.find(x=>x.id===id&&!!x.consult===cb2); if(it)it.qty=Math.min(20,it.qty+q); else cart.push({id:id,qty:q,consult:cb2}); lsSet('vivarth_cart',cart); render(); closeModal(); alert('Produto adicionado à sacola.'); };
+ document.getElementById('mAdd').onclick=function(){ const q=Math.max(1,Math.min(20,parseInt(document.getElementById('mQty').value,10)||1)); const cb2=isConsultBuy(p); const it=cart.find(x=>x.id===id&&!!x.consult===cb2); if(it)it.qty=Math.min(20,it.qty+q); else cart.push({id:id,qty:q,consult:cb2}); lsSet('vivarth_cart',cart); render(); closeModal(); toast('Produto adicionado à sacola.'); };
  var _tot=ep||0; document.getElementById('mShipBar').style.width=Math.min(100,_tot/149.99*100)+'%';
  document.getElementById('mShip').innerHTML=ep?(_tot>=149.99?'<p class="note">Frete grátis neste produto.</p>':'<p style="font-size:15px">Faltam '+br(149.99-_tot)+' para o frete grátis.</p>'):'';
  document.getElementById('stickyPrice').textContent=ep==null?'Em breve':br(ep); document.getElementById('stickyBtn').disabled=!p.price;
@@ -2900,90 +2946,185 @@ function openModal(id){ const p=PRODUCTS.find(x=>x.id===id); if(!p) return; moda
 function showModalPhoto(){ const p=PRODUCTS.find(x=>x.id===modalId); const img=document.getElementById('mImg');
  if(p.photos&&p.photos.length){ img.src=p.photos[modalPhoto]; img.style.display='block';
    document.getElementById('mThumbs').innerHTML=p.photos.map((s,i)=>'<img src="'+s+'" class="'+(i===modalPhoto?'on':'')+'" onclick="modalPhoto='+i+';showModalPhoto()">').join('');
- } else { img.style.display='none'; document.getElementById('mThumbs').innerHTML='<span class="phold">VIVARTH</span><p style="font-size:13px;color:#666">Foto em breve.</p>'; }
+ } else { img.style.display='none'; document.getElementById('mThumbs').innerHTML='<span class="phold">VIVARTH</span><p style="font-size:14px;color:#666">Foto em breve.</p>'; }
 }
 function closeModal(){ document.getElementById('modal').classList.remove('on'); document.getElementById('stickyBuy').style.display='none'; document.body.classList.remove('modalOpen'); }
 function ptab(n,btn){ document.querySelectorAll('.ptab').forEach(function(el,i){ el.classList.toggle('on',i===n); }); document.querySelectorAll('.ptabs button').forEach(function(el){ el.classList.remove('on'); }); if(btn) btn.classList.add('on'); }
-function cepEstimate(){ var cep=onlyDigits(document.getElementById('mCep').value); var out=document.getElementById('mCepOut');
+async function cepEstimate(){ var cep=onlyDigits(document.getElementById('mCep').value); var out=document.getElementById('mCepOut');
  if(cep.length!==8){ out.textContent='Digite um CEP válido com 8 números.'; return; }
  var p=PRODUCTS.find(function(x){return x.id===modalId;}); var tot=p&&p.price?p.price:0;
- out.textContent='Entrega para o CEP '+cep.slice(0,5)+'-'+cep.slice(5)+': '+(tot>=149.99?'frete grátis.':'frete calculado na finalização do pedido; grátis a partir de R$ 149,99.')+' Prazo confirmado após o pagamento.'; }
+ out.textContent='Consultando o frete…';
+ var fr=await lookupFreight(cep);
+ if(tot>=149.99){ out.textContent='Frete grátis para este produto'+(fr&&fr.city?' ('+fr.city+'/'+fr.uf+')':'')+'.'; return; }
+ if(!fr||fr.value==null){ out.textContent='Não foi possível calcular o frete para este CEP. Frete grátis a partir de R$ 149,99.'; return; }
+ out.textContent='Entrega para '+(fr.city?fr.city+'/'+fr.uf+' — ':'')+'CEP '+cep.slice(0,5)+'-'+cep.slice(5)+': frete estimado '+br(fr.value)+' ('+fr.days+'). Frete grátis a partir de R$ 149,99.'; }
+
+// ===== FRETE (estimativa, origem fixa Porto União/SC) =====
+// Frete grátis a partir de R$ 149,99 (subtotal após desconto). Abaixo
+// disso, frete estimado por região a partir de Porto União/SC, CEP
+// 89400-000. A cidade/UF do destino vem da API gratuita ViaCEP
+// (https://viacep.com.br/ws/{CEP}/json/, sem chave); se o ViaCEP falhar,
+// vale o fallback offline por faixa de CEP. A tabela é uma ESTIMATIVA
+// fixa: o próximo passo (quando o dono criar conta) é plugar Melhor
+// Envio/Correios via função no Supabase — sem implementar isso agora
+// (precisaria de conta/token do dono, que está offline).
+const FREIGHT_ORIGIN_CEP='89400-000';
+const FREIGHT_FREE_MIN=149.99;
+const FREIGHT_TABLE=[
+ {ufs:['SC'],value:14.90,days:'2 a 4 dias úteis'},
+ {ufs:['PR','RS'],value:19.90,days:'3 a 5 dias úteis'},
+ {ufs:['SP','RJ','MG','ES'],value:24.90,days:'4 a 7 dias úteis'},
+ {ufs:['GO','MT','MS','DF'],value:29.90,days:'5 a 8 dias úteis'},
+ {ufs:['BA','SE','PE','AL','PB','RN','CE','PI','MA'],value:34.90,days:'7 a 12 dias úteis'},
+ {ufs:['PA','AM','AC','RO','RR','AP','TO'],value:39.90,days:'8 a 15 dias úteis'}
+];
+function freightByUf(uf){ uf=String(uf||'').toUpperCase().trim(); for(var i=0;i<FREIGHT_TABLE.length;i++){ if(FREIGHT_TABLE[i].ufs.indexOf(uf)>=0) return FREIGHT_TABLE[i]; } return null; }
+function freightByCepPrefix(cep){ // fallback offline, sem ViaCEP
+  var d=onlyDigits(cep||'');
+  if(d.length!==8) return null;
+  var p1=d.charAt(0), p2=d.slice(0,2);
+  if(p2==='88'||p2==='89') return FREIGHT_TABLE[0]; // SC
+  if(p1==='0'||p1==='1'||p1==='2'||p1==='3') return FREIGHT_TABLE[2]; // SP/RJ/ES/MG
+  if(p1==='4'||p1==='5') return FREIGHT_TABLE[4]; // Nordeste
+  if(p1==='6') return FREIGHT_TABLE[4]; // CE/PI/MA/PA/AM... (estimativa)
+  if(p1==='7') return FREIGHT_TABLE[3]; // Centro-Oeste (DF/GO/TO/MT/MS)
+  if(p1==='8') return FREIGHT_TABLE[1]; // PR
+  if(p1==='9') return FREIGHT_TABLE[1]; // RS
+  return null;
+}
+var freightCache={};
+async function lookupFreight(cep){
+  cep=onlyDigits(cep||'');
+  if(cep.length!==8) return null;
+  if(freightCache[cep]) return freightCache[cep];
+  var row=freightByCepPrefix(cep);
+  var out={cep:cep,uf:null,city:null,value:row?row.value:null,days:row?row.days:null,source:'faixa'};
+  try{
+    var r=await fetch('https://viacep.com.br/ws/'+cep+'/json/');
+    var j=await r.json();
+    if(j&&!j.erro&&j.uf){ var t=freightByUf(j.uf); out={cep:cep,uf:j.uf,city:j.localidade||null,value:t?t.value:null,days:t?t.days:null,source:'viacep'}; }
+  }catch(e){}
+  freightCache[cep]=out;
+  return out;
+}
+var cartFreight=null; // {cep,uf,city,value,days,source} do CEP digitado na sacola
+function cartFreightValue(){ var sub=cartTotalAfterDiscount(); if(sub>=FREIGHT_FREE_MIN) return 0; if(!cartFreight||cartFreight.value==null) return null; return cartFreight.value; }
+function cartTotalWithFreight(){ var t=cartTotalAfterDiscount(); var f=cartFreightValue(); return f==null?t:t+f; }
+function renderCheckoutReview(){
+  var el=document.getElementById('ckReview'); if(!el) return;
+  if(!cart.length){ el.innerHTML=''; return; }
+  var sub=cart.reduce(function(a,i){ return a+i.qty*cartPrice(i); },0);
+  var pub=cart.filter(function(i){ return !i.consult; }).reduce(function(a,i){ return a+i.qty*cartPrice(i); },0);
+  var disc=couponOn?Math.round(pub*0.10*100)/100:0;
+  var tt=sub-disc;
+  var fv=cartFreightValue();
+  var frLine=tt>=FREIGHT_FREE_MIN?'<p>Frete: <b>grátis</b></p>':(fv==null?'<p>Frete: <b>a calcular</b> — digite seu CEP acima e toque em Calcular frete</p>':'<p>Frete estimado: <b>'+br(fv)+'</b>'+(cartFreight&&cartFreight.days?' ('+cartFreight.days+')':'')+'</p>');
+  var total=fv==null?tt:tt+fv;
+  el.innerHTML='<div class="ck-review"><h4>Revise seu pedido</h4>'+cart.map(function(i){ var p=PRODUCTS.find(function(x){ return x.id===i.id; }); return '<p>'+esc(p?p.name:i.id)+' × '+i.qty+' — '+br(i.qty*cartPrice(i))+'</p>'; }).join('')+'<p>Subtotal: '+br(sub)+'</p>'+(disc?'<p>Desconto VIVARTH10: -'+br(disc)+'</p>':'')+frLine+'<p><b>Total: '+br(total)+'</b></p></div>';
+}
+var ckFreightTimer=null;
+function queueCheckoutFreight(){ clearTimeout(ckFreightTimer); ckFreightTimer=setTimeout(updateCheckoutFreight,400); }
+async function updateCheckoutFreight(){
+  var cepEl=document.getElementById('ckCep'); var cep=onlyDigits(cepEl?cepEl.value:'');
+  var cityEl=document.getElementById('ckCityOut'), frEl=document.getElementById('ckFreightOut');
+  if(cep.length!==8){ cartFreight=null; if(cityEl) cityEl.textContent=''; if(frEl) frEl.textContent=''; renderCheckoutReview(); if(document.getElementById('drawer').classList.contains('on')) toggleCart(true); return; }
+  if(cityEl) cityEl.textContent='Consultando o endereço…';
+  var fr=await lookupFreight(cep);
+  cartFreight=fr;
+  if(cityEl) cityEl.textContent=fr&&fr.city?('Entrega em '+fr.city+'/'+fr.uf):(fr&&fr.uf?('Entrega em '+fr.uf):'');
+  if(frEl) frEl.textContent=fr&&fr.value!=null?('Frete estimado '+br(fr.value)+(fr.days?' — '+fr.days:'')):'Não foi possível calcular o frete para este CEP.';
+  renderCheckoutReview();
+  if(document.getElementById('drawer').classList.contains('on')) toggleCart(true);
+}
+window.FREIGHT_TABLE=FREIGHT_TABLE; window.freightByUf=freightByUf; window.freightByCepPrefix=freightByCepPrefix; window.lookupFreight=lookupFreight; // expostos no window para os testes
 function cartPrice(i){ const p=PRODUCTS.find(x=>x.id===i.id); if(!p) return 0; if(i.consult){ var cp=consultPrice(p); return cp!=null?cp:(p.price||0); } return p.price||0; }
 function addConsult(id){ const p=PRODUCTS.find(x=>x.id===id); if(!p||!p.price||!myOfficeCode()) return; const it=cart.find(x=>x.id===id&&x.consult); if(it)it.qty=Math.min(20,it.qty+1); else cart.push({id:id,qty:1,consult:true}); lsSet('vivarth_cart',cart); render(); toggleCart(true); }
 function add(id,qty){const p=PRODUCTS.find(x=>x.id===id);if(!p||!p.price)return;qty=Math.max(1,Math.min(20,parseInt(qty,10)||1));const cb=isConsultBuy(p);const it=cart.find(x=>x.id===id&&!!x.consult===cb);if(it)it.qty+=qty;else cart.push({id,qty:qty,consult:cb});lsSet('vivarth_cart',cart);if(!seen.includes(id)){seen.unshift(id);seen=seen.slice(0,4);lsSet('vivarth_seen',seen);}document.getElementById('lastSeen').textContent='Você viu estes produtos nesta visita.';render();toggleCart(true);}
 function changeQty(id,delta,consult){const it=cart.find(x=>x.id===id&&!!x.consult===!!consult);if(!it)return;it.qty+=delta;if(it.qty<1)cart=cart.filter(x=>x!==it);if(it.qty>20)it.qty=20;lsSet('vivarth_cart',cart);render();toggleCart(true);}
 function applyCoupon(){var v=(document.getElementById('ckCoupon').value||'').trim().toUpperCase();if(cart.some(i=>i.consult)){couponOn=false;document.getElementById('couponOk').textContent='O cupom não vale para produtos com preço de consultor.';toggleCart(true);return;}if(v==='VIVARTH10'&&ls('vivarth_coupon_used',false)){couponOn=false;document.getElementById('couponOk').textContent='Este cupom é só para a primeira compra e já foi usado neste aparelho.';}else if(v==='VIVARTH10'){couponOn=true;document.getElementById('couponOk').textContent='Cupom VIVARTH10 aplicado: 10% OFF na sua primeira compra.';}else{couponOn=false;document.getElementById('couponOk').textContent='Cupom inválido. Confira o código e tente de novo.';}toggleCart(true);}
-function copyCoupon(){var c='VIVARTH10';if(navigator.clipboard)navigator.clipboard.writeText(c);alert('Cupom copiado: '+c);}
+function copyCoupon(){var c='VIVARTH10';if(navigator.clipboard)navigator.clipboard.writeText(c);toast('Cupom copiado: '+c);}
 function toggleCart(open){document.getElementById('drawer').classList.toggle('on',open);if(open){document.getElementById('cartItems').innerHTML=cart.length?cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);const cf=i.consult?1:0;return '<p><b>'+p.name+'</b>'+(i.consult&&consultPrice(p)!=null?' <span style="color:#8a6d00;font-weight:800">(preço de consultor)</span>':'')+'<br>'+br(cartPrice(i))+' &nbsp;<button class="qtybtn" aria-label="Diminuir" onclick="changeQty(\''+i.id+'\',-1,'+cf+')">−</button> '+i.qty+' <button class="qtybtn" aria-label="Aumentar" onclick="changeQty(\''+i.id+'\',1,'+cf+')">+</button> &nbsp;<button class="hbtn" onclick="changeQty(\''+i.id+'\',-999,'+cf+')">Remover</button></p>'}).join(''):'<p>Sacola vazia.</p>';
-const sp=session?session.code:parseIndicador();const cs=document.getElementById('cartSponsor');if(cs){cs.style.display=sp?'block':'none';cs.textContent=sp?('Compra pelo consultor '+sp+' — a venda fica registrada para ele.') :'';}const t=cart.reduce((a,i)=>a+i.qty*cartPrice(i),0);const pub=cart.filter(i=>!i.consult).reduce((a,i)=>a+i.qty*cartPrice(i),0);const disc=couponOn?Math.round(pub*0.10*100)/100:0;const tt=t-disc;document.getElementById('cartTotal').innerHTML=(disc?'<p>Desconto VIVARTH10: -'+br(disc)+'</p>':'')+'<p>Frete: '+(tt>=149.99?'<b>grátis</b>':'calculado na confirmação')+'</p><b>Total: '+br(tt)+'</b>';document.getElementById('shipBar').style.width=Math.min(100,tt/149.99*100)+'%';document.getElementById('shipInfo').innerHTML=tt>=149.99?'<p class="note">Você ganhou <b>frete grátis</b>!</p>':'<p style="font-size:13px">Faltam '+br(149.99-tt)+' para o frete grátis.</p>';}}
-async function checkout(){const nome=document.getElementById('ckNome').value.trim();const end=document.getElementById('ckEnd').value.trim();const cep=onlyDigits(document.getElementById('ckCep').value);const email=(document.getElementById('ckEmail')?document.getElementById('ckEmail').value:'').trim();const fone=(document.getElementById('ckFone')?document.getElementById('ckFone').value:'').trim();if(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){document.getElementById('ckOk').textContent='Confira o e-mail ou deixe em branco.';return;}if(fone&&onlyDigits(fone).length<10){document.getElementById('ckOk').textContent='Confira o telefone ou deixe em branco.';return;}if(!nome||!end||!cep||cep.length!==8||!cart.length){document.getElementById('ckOk').textContent='Informe seu nome, o endereço e o CEP de entrega (8 números) e adicione produtos à sacola.';return;}const addr=end+' — CEP '+cep.slice(0,5)+'-'+cep.slice(5);const t=cart.reduce((a,i)=>a+i.qty*cartPrice(i),0);const pub=cart.filter(i=>!i.consult).reduce((a,i)=>a+i.qty*cartPrice(i),0);const disc=couponOn?Math.round(pub*0.10*100)/100:0;const total=t-disc;const items=cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);return {id:i.id,qty:i.qty,price:cartPrice(i),pv:p.pv||0,consult:!!i.consult};});const sponsorRaw=session?session.code:(parseIndicador()||null);
+const sp=session?session.code:parseIndicador();const cs=document.getElementById('cartSponsor');if(cs){cs.style.display=sp?'block':'none';cs.textContent=sp?('Compra pelo consultor '+sp+' — a venda fica registrada para ele.') :'';}const t=cart.reduce((a,i)=>a+i.qty*cartPrice(i),0);const pub=cart.filter(i=>!i.consult).reduce((a,i)=>a+i.qty*cartPrice(i),0);const disc=couponOn?Math.round(pub*0.10*100)/100:0;const tt=t-disc;var fv=cartFreightValue();var totF=fv==null?tt:tt+fv;document.getElementById('cartTotal').innerHTML=(disc?'<p>Desconto VIVARTH10: -'+br(disc)+'</p>':'')+'<p>Frete: '+(tt>=149.99?'<b>grátis</b>':(fv==null?'digite seu CEP e toque em Calcular frete':'<b>'+br(fv)+'</b>'+(cartFreight&&cartFreight.days?' ('+cartFreight.days+')':'')))+'</p><b>Total: '+br(totF)+'</b>';renderCheckoutReview();document.getElementById('shipBar').style.width=Math.min(100,tt/149.99*100)+'%';document.getElementById('shipInfo').innerHTML=tt>=149.99?'<p class="note">Você ganhou <b>frete grátis</b>!</p>':'<p style="font-size:14px">Faltam '+br(149.99-tt)+' para o frete grátis.</p>';}}
+async function checkout(){const nome=document.getElementById('ckNome').value.trim();const end=document.getElementById('ckEnd').value.trim();const cep=onlyDigits(document.getElementById('ckCep').value);const email=(document.getElementById('ckEmail')?document.getElementById('ckEmail').value:'').trim();const fone=(document.getElementById('ckFone')?document.getElementById('ckFone').value:'').trim();if(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){document.getElementById('ckOk').textContent='Confira o e-mail ou deixe em branco.';return;}if(fone&&onlyDigits(fone).length<10){document.getElementById('ckOk').textContent='Confira o telefone ou deixe em branco.';return;}if(!nome||!end||!cep||cep.length!==8||!cart.length){document.getElementById('ckOk').textContent='Informe seu nome, o endereço e o CEP de entrega (8 números) e adicione produtos à sacola.';return;}
+var ckBtn=document.getElementById('ckConfirmBtn'); if(ckBtn){ ckBtn.disabled=true; ckBtn.textContent='Enviando…'; }
+var ckDone=function(){ if(ckBtn){ ckBtn.disabled=false; ckBtn.textContent='Confirmar pedido'; } };
+// Frete: ViaCEP (cidade/UF) com fallback offline por faixa de CEP.
+// Nunca trava a venda: sem resposta, vale a faixa do CEP.
+var fr=await lookupFreight(cep); cartFreight=fr;
+var frRow=fr||freightByCepPrefix(cep);
+let addr=end+' — CEP '+cep.slice(0,5)+'-'+cep.slice(5);const t=cart.reduce((a,i)=>a+i.qty*cartPrice(i),0);const pub=cart.filter(i=>!i.consult).reduce((a,i)=>a+i.qty*cartPrice(i),0);const disc=couponOn?Math.round(pub*0.10*100)/100:0;const total=t-disc;const freightVal=total>=FREIGHT_FREE_MIN?0:(frRow&&frRow.value!=null?frRow.value:0);const totalFreight=total+freightVal;addr=addr+' | Frete '+(freightVal>0?br(freightVal):'grátis')+' (origem 89400-000 Porto União/SC → destino CEP '+cep.slice(0,5)+'-'+cep.slice(5)+(fr&&fr.uf?'/'+fr.uf:'')+')';const items=cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);return {id:i.id,qty:i.qty,price:cartPrice(i),pv:p.pv||0,consult:!!i.consult};});const sponsorRaw=session?session.code:(parseIndicador()||null);
 // Anti-fraude: compra do próprio consultor logado não é venda da rede —
 // o patrocinador do pedido fica vazio e o pedido é marcado como próprio.
 const sponsor=(session&&sponsorRaw===session.code)?null:sponsorRaw;
 const selfPurchase=!!(session&&sponsorRaw===session.code);
-const confirmHtml=function(orderNo,pay,tot){ return '<p style="font-size:18px"><b>Pedido registrado!</b></p><p style="font-size:22px">Número do pedido: <b>'+esc(orderNo)+'</b></p><p>Total '+br(tot)+' — pagamento escolhido: '+esc(pay)+' (simulado — nenhum valor foi cobrado).</p><p><b>Próximo passo:</b> guarde o número do pedido e fale com a Vivarth pelo WhatsApp para confirmar o pagamento e a entrega. Você também pode acompanhar o pedido em <b>Rastrear Pedido</b> com este número.</p>'; };
+const confirmHtml=function(orderNo,pay,tot){ return '<p style="font-size:18px"><b>Pedido registrado!</b></p><p style="font-size:22px">Número do pedido: <b>'+esc(orderNo)+'</b></p><p>Total '+br(tot)+' (inclui frete '+(freightVal>0?br(freightVal):'grátis')+') — pagamento escolhido: '+esc(pay)+' (simulado — nenhum valor foi cobrado — pedido aguardando pagamento real).</p><p><b>Próximo passo:</b> guarde o número do pedido e fale com a Vivarth pelo WhatsApp para confirmar o pagamento e a entrega. Você também pode acompanhar o pedido em <b>Rastrear Pedido</b> com este número.</p>'; };
 if(sb){
   const r=await sb.rpc('create_order',{p_customer_name:nome,p_address:addr,p_payment:document.getElementById('ckPay').value,p_items:items,p_coupon:couponOn?'VIVARTH10':null,p_consultant_code:sponsor,p_customer_email:email||null,p_customer_phone:fone||null});
-  if(r.error){ document.getElementById('ckOk').textContent=sbMsg(r.error,'Não foi possível registrar o pedido. Tente de novo.'); return; }
+  if(r.error){ ckDone(); document.getElementById('ckOk').textContent=sbMsg(r.error,'Não foi possível registrar o pedido. Tente de novo.'); return; }
   // Guarda uma cópia local com os itens — é ela que mostra o nome dos
   // produtos em "Seus pedidos" (o resumo do banco ainda não devolve itens).
-  await saveRecord('orders',{order_no:r.data.order_no,customer_name:nome,address:addr,cep:cep,customer_email:email||null,customer_phone:fone||null,payment:document.getElementById('ckPay').value,total:Number(r.data.total),items:items,consultant_code:(session?session.code:sponsor),sponsor_code:sponsor,visitor_id:visitorId(),buyer_code:(session?session.code:null),self_purchase:selfPurchase,coupon:couponOn?'VIVARTH10':null,discount:disc,status:'aguardando pagamento'});
-  if(sponsor) markClickConverted(sponsor,'compra',{order_no:r.data.order_no,total:Number(r.data.total),nome:nome});
-  sendSiteMail('pedido-registrado',orderMailData(r.data.order_no,nome,email,addr,Number(r.data.total),items,disc,document.getElementById('ckPay').value,false));
+  await saveRecord('orders',{order_no:r.data.order_no,customer_name:nome,address:addr,cep:cep,customer_email:email||null,customer_phone:fone||null,payment:document.getElementById('ckPay').value,total:totalFreight,items:items,consultant_code:(session?session.code:sponsor),sponsor_code:sponsor,visitor_id:visitorId(),buyer_code:(session?session.code:null),self_purchase:selfPurchase,coupon:couponOn?'VIVARTH10':null,discount:disc,freight:freightVal,freight_origin_cep:FREIGHT_ORIGIN_CEP,freight_dest_cep:cep,freight_uf:(fr&&fr.uf)||null,status:'aguardando pagamento'});
+  if(sponsor) markClickConverted(sponsor,'compra',{order_no:r.data.order_no,total:totalFreight,nome:nome});
+  sendSiteMail('pedido-registrado',orderMailData(r.data.order_no,nome,email,addr,totalFreight,items,disc,document.getElementById('ckPay').value,false,freightVal));
   if(couponOn)lsSet('vivarth_coupon_used',true);cart=[];lsSet('vivarth_cart',[]);couponOn=false;render();if(session)renderOffice();
   // Pix (Banco do Brasil): com a flag ligada, gera o QR Code real e aguarda a
   // confirmação; com a flag desligada, mostra a mesma tela com uma cobrança
   // simulada (nenhum valor é cobrado) e a aprovação é simulada no botão.
   if(document.getElementById('ckPay').value==='Pix'){
     document.getElementById('ckOk').innerHTML='<p style="font-size:18px"><b>Pedido registrado!</b></p><p style="font-size:22px">Número do pedido: <b>'+esc(r.data.order_no)+'</b></p><p>Gerando o QR Code do Pix…</p>';
-    var onPixClose=function(){ var el=document.getElementById('ckOk'); if(el) el.innerHTML=confirmHtml(r.data.order_no,document.getElementById('ckPay').value,Number(r.data.total)); };
+    var onPixClose=function(){ var el=document.getElementById('ckOk'); if(el) el.innerHTML=confirmHtml(r.data.order_no,document.getElementById('ckPay').value,totalFreight); };
     if(REAL_PIX_ENABLED){
       try{
         const charge=await pixCreateCharge(r.data.order_no);
+        // TODO Pix real: o total da cobrança vem do banco (orders.total,
+        // sem frete). Para o Pix real incluir o frete, o RPC create_order
+        // precisa somar o frete — mudança no servidor, pendente.
         showPixQr(charge,function(){
-          sendSiteMail('pagamento-aprovado',orderMailData(r.data.order_no,nome,email,addr,Number(r.data.total),items,disc,'Pix',false));
+          sendSiteMail('pagamento-aprovado',orderMailData(r.data.order_no,nome,email,addr,totalFreight,items,disc,'Pix',false,freightVal));
           document.getElementById('ckOk').innerHTML='<p style="font-size:18px"><b>Pagamento confirmado!</b></p><p>Pedido <b>'+esc(r.data.order_no)+'</b> pago no Pix. Acompanhe em <b>Rastrear Pedido</b>.</p>';
           if(session)renderOffice();
         },onPixClose,orderMailData(r.data.order_no,nome,email,addr,Number(r.data.total),items,disc,'Pix',false));
       }catch(e){
-        document.getElementById('ckOk').innerHTML=confirmHtml(r.data.order_no,document.getElementById('ckPay').value,Number(r.data.total))+'<p style="color:#b3261e">Não foi possível gerar o Pix automático. Fale com a Vivarth pelo WhatsApp para pagar e confirmar.</p>';
+        document.getElementById('ckOk').innerHTML=confirmHtml(r.data.order_no,document.getElementById('ckPay').value,totalFreight)+'<p style="color:#b3261e">Não foi possível gerar o Pix automático. Fale com a Vivarth pelo WhatsApp para pagar e confirmar.</p>';
       }
     }else{
-      showPixQr(simulatedPixCharge(r.data.order_no,Number(r.data.total)),function(){
-        markLocalOrderPaid(r.data.order_no);
-        sendSiteMail('pagamento-aprovado',orderMailData(r.data.order_no,nome,email,addr,Number(r.data.total),items,disc,'Pix',true));
-        document.getElementById('ckOk').innerHTML='<p style="font-size:18px"><b>Pagamento confirmado (simulado)!</b></p><p>Pedido <b>'+esc(r.data.order_no)+'</b> — nenhum valor foi cobrado. Acompanhe em <b>Rastrear Pedido</b>.</p>';
+      // Simulado: o pedido NÃO é marcado como pago — continua
+      // "aguardando pagamento real" no Escritório e no Rastrear Pedido.
+      showPixQr(simulatedPixCharge(r.data.order_no,totalFreight),function(){
+        document.getElementById('ckOk').innerHTML='<p style="font-size:18px"><b>Demonstração concluída.</b></p><p>Pedido <b>'+esc(r.data.order_no)+'</b> — nenhum valor foi cobrado. Pedido aguardando pagamento real. Acompanhe em <b>Rastrear Pedido</b>.</p>';
         if(session)renderOffice();
-      },onPixClose,orderMailData(r.data.order_no,nome,email,addr,Number(r.data.total),items,disc,'Pix',true));
+      },onPixClose,orderMailData(r.data.order_no,nome,email,addr,totalFreight,items,disc,'Pix',true,freightVal));
     }
+    ckDone();
     return;
   }
-  document.getElementById('ckOk').innerHTML=confirmHtml(r.data.order_no,document.getElementById('ckPay').value,Number(r.data.total));
+  document.getElementById('ckOk').innerHTML=confirmHtml(r.data.order_no,document.getElementById('ckPay').value,totalFreight);
+  ckDone();
   return;
 }
-const orderNo='VIV-'+Date.now().toString(36).toUpperCase();await saveRecord('orders',{order_no:orderNo,customer_name:nome,address:addr,cep:cep,customer_email:email||null,customer_phone:fone||null,payment:document.getElementById('ckPay').value,total:total,items:items,consultant_code:(session?session.code:sponsor),sponsor_code:sponsor,visitor_id:visitorId(),buyer_code:(session?session.code:null),self_purchase:selfPurchase,coupon:couponOn?'VIVARTH10':null,discount:disc,status:'aguardando pagamento'});if(sponsor) markClickConverted(sponsor,'compra',{order_no:orderNo,total:total,nome:nome});sendSiteMail('pedido-registrado',orderMailData(orderNo,nome,email,addr,total,items,disc,document.getElementById('ckPay').value,false));if(document.getElementById('ckPay').value==='Pix'){
+const orderNo='VIV-'+Date.now().toString(36).toUpperCase();await saveRecord('orders',{order_no:orderNo,customer_name:nome,address:addr,cep:cep,customer_email:email||null,customer_phone:fone||null,payment:document.getElementById('ckPay').value,total:totalFreight,items:items,consultant_code:(session?session.code:sponsor),sponsor_code:sponsor,visitor_id:visitorId(),buyer_code:(session?session.code:null),self_purchase:selfPurchase,coupon:couponOn?'VIVARTH10':null,discount:disc,freight:freightVal,freight_origin_cep:FREIGHT_ORIGIN_CEP,freight_dest_cep:cep,freight_uf:(fr&&fr.uf)||null,status:'aguardando pagamento'});if(sponsor) markClickConverted(sponsor,'compra',{order_no:orderNo,total:totalFreight,nome:nome});sendSiteMail('pedido-registrado',orderMailData(orderNo,nome,email,addr,totalFreight,items,disc,document.getElementById('ckPay').value,false,freightVal));if(document.getElementById('ckPay').value==='Pix'){
   document.getElementById('ckOk').innerHTML='<p style="font-size:18px"><b>Pedido registrado!</b></p><p style="font-size:22px">Número do pedido: <b>'+esc(orderNo)+'</b></p><p>Gerando o QR Code do Pix…</p>';
-  var onPixCloseLocal=function(){ var el=document.getElementById('ckOk'); if(el) el.innerHTML=confirmHtml(orderNo,document.getElementById('ckPay').value,total); };
+  var onPixCloseLocal=function(){ var el=document.getElementById('ckOk'); if(el) el.innerHTML=confirmHtml(orderNo,document.getElementById('ckPay').value,totalFreight); };
   if(REAL_PIX_ENABLED){
     try{
       const chargeLocal=await pixCreateCharge(orderNo);
       showPixQr(chargeLocal,function(){
-        sendSiteMail('pagamento-aprovado',orderMailData(orderNo,nome,email,addr,total,items,disc,'Pix',false));
+        sendSiteMail('pagamento-aprovado',orderMailData(orderNo,nome,email,addr,totalFreight,items,disc,'Pix',false,freightVal));
         document.getElementById('ckOk').innerHTML='<p style="font-size:18px"><b>Pagamento confirmado!</b></p><p>Pedido <b>'+esc(orderNo)+'</b> pago no Pix. Acompanhe em <b>Rastrear Pedido</b>.</p>';
         if(session)renderOffice();
       },onPixCloseLocal,orderMailData(orderNo,nome,email,addr,total,items,disc,'Pix',false));
     }catch(e){
-      document.getElementById('ckOk').innerHTML=confirmHtml(orderNo,document.getElementById('ckPay').value,total)+'<p style="color:#b3261e">Não foi possível gerar o Pix automático. Fale com a Vivarth pelo WhatsApp para pagar e confirmar.</p>';
+      document.getElementById('ckOk').innerHTML=confirmHtml(orderNo,document.getElementById('ckPay').value,totalFreight)+'<p style="color:#b3261e">Não foi possível gerar o Pix automático. Fale com a Vivarth pelo WhatsApp para pagar e confirmar.</p>';
     }
   }else{
-    showPixQr(simulatedPixCharge(orderNo,total),function(){
-      markLocalOrderPaid(orderNo);
-      sendSiteMail('pagamento-aprovado',orderMailData(orderNo,nome,email,addr,total,items,disc,'Pix',true));
-      document.getElementById('ckOk').innerHTML='<p style="font-size:18px"><b>Pagamento confirmado (simulado)!</b></p><p>Pedido <b>'+esc(orderNo)+'</b> — nenhum valor foi cobrado. Acompanhe em <b>Rastrear Pedido</b>.</p>';
+    // Simulado: o pedido NÃO é marcado como pago — continua
+    // "aguardando pagamento real" no Escritório e no Rastrear Pedido.
+    showPixQr(simulatedPixCharge(orderNo,totalFreight),function(){
+      document.getElementById('ckOk').innerHTML='<p style="font-size:18px"><b>Demonstração concluída.</b></p><p>Pedido <b>'+esc(orderNo)+'</b> — nenhum valor foi cobrado. Pedido aguardando pagamento real. Acompanhe em <b>Rastrear Pedido</b>.</p>';
       if(session)renderOffice();
-    },onPixCloseLocal,orderMailData(orderNo,nome,email,addr,total,items,disc,'Pix',true));
+    },onPixCloseLocal,orderMailData(orderNo,nome,email,addr,totalFreight,items,disc,'Pix',true,freightVal));
   }
-}else{document.getElementById('ckOk').innerHTML=confirmHtml(orderNo,document.getElementById('ckPay').value,total);}if(couponOn)lsSet('vivarth_coupon_used',true);cart=[];lsSet('vivarth_cart',[]);couponOn=false;render();if(session)renderOffice();}
+}else{document.getElementById('ckOk').innerHTML=confirmHtml(orderNo,document.getElementById('ckPay').value,totalFreight);}if(couponOn)lsSet('vivarth_coupon_used',true);cart=[];lsSet('vivarth_cart',[]);couponOn=false;render();if(session)renderOffice();ckDone();}
 // Rastrear pedido: consulta real — primeiro neste aparelho (localStorage)
 // e, com o Supabase ligado, uma tentativa honesta na tabela de pedidos
 // (o RLS só devolve pedidos do próprio comprador/consultor logado).
@@ -3005,7 +3146,8 @@ async function trackOrder(e){ e.preventDefault();
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function statusLabel(c){
   if(!c) return '';
-  if(c.code) return 'Ativo — ID emitido'+(c.docs_status==='aprovado'?'':' (documentos pendentes)');
+  if(c.code&&c.payment_status==='confirmado') return 'Ativo — ID emitido'+(c.docs_status==='aprovado'?'':' (documentos pendentes)');
+  if(c.code) return 'ID emitido — aguardando pagamento do kit';
   if(c.status==='rejeitado') return 'Não aprovado';
   if(c.payment_status==='confirmado') return 'Pagamento confirmado — liberando seu ID';
   if(c.kit) return 'Aguardando pagamento do kit';
@@ -3031,6 +3173,20 @@ function updateConsultant(cpf, patch){ cpf=onlyDigits(cpf);
   if(!rec) return null;
   Object.assign(rec, patch); lsSet('vivarth_consultants', cons);
   return rec;
+}
+// Emite o ID no cadastro (modo demonstração/local): o consultor existe
+// desde o cadastro, com status "aguardando kit". O kit continua obrigatório
+// para ativar descontos e bônus, mas não para existir como consultor nem
+// para entrar no Escritório. No Supabase o ID ainda só sai após o
+// pagamento do kit (regra nos RPCs do banco — pendente de mudança no
+// servidor, ver relatório do trabalho autônomo de 10/12/2026).
+function issueIdAtRegistration(cpf){ cpf=onlyDigits(cpf);
+  const cons=dedupeConsultants();
+  const rec=cons.find(function(x){ return onlyDigits(x.cpf)===cpf; });
+  if(!rec||rec.code) return rec?rec.code:null;
+  rec.code=randomCode(); rec.status='ativo'; rec.id_issued_at=new Date().toISOString();
+  lsSet('vivarth_consultants',cons);
+  return rec.code;
 }
 // Emite ID aleatório logo após o pagamento do kit. Documentos são pendência.
 function maybeIssueId(cpf){ cpf=onlyDigits(cpf);
@@ -3079,9 +3235,9 @@ function showLeadStep1(){ var s1=document.getElementById('leadStep1'),s2=documen
   var c=document.getElementById('cadastroCard'); if(c&&c.scrollIntoView) try{c.scrollIntoView({behavior:'smooth'});}catch(e){} }
 function showLeadStep2(){ const s1=document.getElementById('leadStep1'), s2=document.getElementById('leadStep2'), s3=document.getElementById('leadStep3'); if(s1) s1.style.display='none'; if(s2) s2.style.display='block'; if(s3) s3.style.display='none';
   if(pendingLead){ leadDone={nome:pendingLead.nome,email:pendingLead.email,celular:pendingLead.celular,indicador:pendingLead.indicador,kit:selectedKit,senha:false,pago:false,code:null}; }
-  renderKits(); setLeadStep(2); updateLeadSummary();
+  renderKits(); var nx=document.getElementById('leadKitNext'); if(nx) nx.disabled=!selectedKit; setLeadStep(2); updateLeadSummary();
   const c=document.getElementById('cadastroCard'); if(c&&c.scrollIntoView) try{c.scrollIntoView({behavior:'smooth'});}catch(e){} }
-function showLeadStep3(){ const s1=document.getElementById('leadStep1'), s2=document.getElementById('leadStep2'), s3=document.getElementById('leadStep3'); if(s1) s1.style.display='none'; if(s2) s2.style.display='none'; if(s3) s3.style.display='block';
+function showLeadStep3(){ if(!selectedKit){ var _lo=document.getElementById('leadOk'); if(_lo) _lo.textContent='Escolha um kit para continuar.'; return; } const s1=document.getElementById('leadStep1'), s2=document.getElementById('leadStep2'), s3=document.getElementById('leadStep3'); if(s1) s1.style.display='none'; if(s2) s2.style.display='none'; if(s3) s3.style.display='block';
   if(leadDone&&leadDone.nome) leadDone.kit=selectedKit;
   setLeadStep(3); updateLeadSummary();
   const c=document.getElementById('cadastroCard'); if(c&&c.scrollIntoView) try{c.scrollIntoView({behavior:'smooth'});}catch(e){} const p=document.getElementById('leadSenha'); if(p) setTimeout(function(){ try{p.focus({preventScroll:true});}catch(e){} },450); }
@@ -3106,10 +3262,9 @@ async function registerConsultant(e){e.preventDefault();const d={};new FormData(
  // Anti-fraude: indicar a si mesmo (mesmo CPF ou e-mail do patrocinador)
  // não vale — o cadastro segue sem patrocinador e sem bônus para ninguém.
  if(ind1&&isSelfReferral(ind1,d)){ ind1=''; d.indicador=''; }
- if(ind1){ const found1=await lookupSponsor(ind1);
-   // No modo demonstração, patrocinador não encontrado neste aparelho não
-   // trava o cadastro: o ID fica registrado como não confirmado.
-   if(!found1&&sb) return fail1('indicador','ID de quem indicou não encontrado. Confira o código ou apague para cadastrar sem indicação.'); }
+ if(ind1){ await lookupSponsor(ind1); }
+ // Patrocinador errado nunca trava o cadastro: o ID fica registrado como
+ // não confirmado e pode ser corrigido depois, no Escritório Virtual.
  pendingLead={cpf:d.cpf,nome:d.nome.trim(),nascimento:d.nascimento,celular:d.celular,email:(d.email||'').trim(),cidade:(d.cidade||'').trim(),indicador:ind1,sponsor_unconfirmed:!!ind1&&!sponsorFound};
  document.getElementById('leadOk').textContent='';
  showLeadStep2();
@@ -3131,8 +3286,7 @@ async function registerConsultant(e){e.preventDefault();const d={};new FormData(
  if(leadDone&&leadDone.nome){ leadDone.senha=true; leadDone.kit=selectedKit; updateLeadSummary(); }
  let ind=(d.indicador||'').toUpperCase().trim(); d.indicador=ind;
  if(ind&&isSelfReferral(ind,d)){ ind=''; d.indicador=''; }
- if(ind){ const found=await lookupSponsor(ind);
-   if(!found&&sb) return fail('indicador','ID de quem indicou não encontrado. Confira o código ou apague para cadastrar sem indicação.'); }
+ if(ind){ await lookupSponsor(ind); }
  const linhaLead=resolveLinhaForLead(ind,d);
  d.linha=linhaLead;
  setLine(null,d.email,linhaLead); // guarda a linha por e-mail até o ID sair (vale no Supabase também)
@@ -3153,10 +3307,14 @@ async function registerConsultant(e){e.preventDefault();const d={};new FormData(
  const rec={code:null,cpf:d.cpf,nome:d.nome.trim(),endereco:'',nascimento:d.nascimento,celular:d.celular,email:d.email,cidade:(d.cidade||'').trim()||null,pass_hash:hashPass(d.senha),sponsor_code:ind||null,sponsor_unconfirmed:!!ind&&!sponsorFound,linha:linhaLead,visitor_id:visitorId(),kit:selectedKit,discount:kitOf(selectedKit).disc,status:'pendente',docs_status:'pendente',payment_status:'aguardando pagamento',payment_method:null,doc_name:null,face_name:null,doc_photo:null,face_photo:null,rejection_reason:null,approved_at:null,payment_confirmed_at:null,id_issued_at:null,created_at:new Date().toISOString()};
  cons.push(rec); lsSet('vivarth_consultants',cons);
  currentCpf=d.cpf;
- document.getElementById('leadOk').textContent='Dados salvos! Agora pague o kit '+selectedKit+' para liberar seu ID e seu Escritório.'+(rec.sponsor_unconfirmed?' Patrocinador '+ind+' não confirmado neste aparelho.':'');
+ var issuedId=issueIdAtRegistration(d.cpf);
+ var recNow=dedupeConsultants().find(function(x){ return onlyDigits(x.cpf)===onlyDigits(d.cpf); })||rec;
+ if(issuedId){ session={code:issuedId,nome:d.nome.trim()}; lsSet('vivarth_session',session); leadDone.code=issuedId; }
+ document.getElementById('leadOk').textContent=issuedId?('Cadastro concluído! Seu ID Vivarth é '+issuedId+'. Pague o kit '+selectedKit+' para ativar descontos e bônus.'):'Dados salvos! Agora pague o kit '+selectedKit+' para liberar seu ID e seu Escritório.';
+ if(rec.sponsor_unconfirmed) document.getElementById('leadOk').textContent+=' Patrocinador '+ind+' não confirmado neste aparelho.';
  const box=document.getElementById('newIdBox'); box.style.display='block';
- box.innerHTML='Cadastro de <b>'+esc(d.nome)+'</b> recebido.'+progressHtml(rec);
- showPayStep(selectedKit); showStatus(rec);
+ box.innerHTML='Cadastro de <b>'+esc(d.nome)+'</b> recebido.'+(issuedId?' Seu ID Vivarth é <b>'+esc(issuedId)+'</b> — você já pode entrar no Escritório Virtual.':'')+progressHtml(recNow);
+ showPayStep(selectedKit); showStatus(recNow);
  pendingLead=null; e.target.reset(); restorePrivacy(); selectedLeadLine=null; selectedLeadLineFor=null; return false;}
 async function chooseKit(kit){
   selectKit(kit);
@@ -3220,8 +3378,8 @@ async function payKitCurrent(method){
   if(rec&&rec.sponsor_code&&issued){ markClickConverted(rec.sponsor_code,'cadastro',{code:issued,nome:rec.nome,kit:rec.kit}); setLine(issued,rec.email,rec.linha||1); }
   sendSiteMail('bem-vindo',{nome:rec.nome,email:rec.email||'',code:issued,kit:rec.kit});
   const ps=document.getElementById('payStep'); if(ps) ps.style.display='none';
-  const po=document.getElementById('payOk'); if(po) po.textContent='Pagamento confirmado (simulado). Seu ID Vivarth é '+issued+'! Seu Escritório está liberado.';
-  const lo=document.getElementById('leadOk'); if(lo) lo.textContent='Pagamento confirmado (simulado). Seu ID Vivarth é '+issued+'! Seu Escritório está liberado.';
+  const po=document.getElementById('payOk'); if(po) po.textContent='Pagamento do kit confirmado (simulado). Descontos e bônus ativados. Seu ID Vivarth é '+issued+'.';
+  const lo=document.getElementById('leadOk'); if(lo) lo.textContent='Pagamento do kit confirmado (simulado). Descontos e bônus ativados. Seu ID Vivarth é '+issued+'.';
   clearLeadDraft();
   leadDone.pago=true; leadDone.code=issued; showLeadStep1(); setLeadStep(4,true); updateLeadSummary();
   showStatus(rec); showCongratsCard(rec);
@@ -3257,14 +3415,14 @@ function showStatus(c){
   h+=progressHtml(c);
   if(c.status==='rejeitado'){ h+='<p>Seu cadastro <b>não foi aprovado</b>'+(c.rejection_reason?': '+esc(c.rejection_reason):'.')+' Confira os dados e documentos e faça um novo cadastro, se quiser.</p>'; }
   else if(sb&&!sbUser&&!c.code){ h+='<p>Para continuar (escolher kit e pagar), <a href="#/escritorio"><b>entre com seu e-mail e senha</b></a>.</p>'; }
-  else if(!c.kit){ h+='<p><b>Escolha seu kit no topo da página</b> e pague para liberar seu ID.</p>'; }
-  else if(c.payment_status!=='confirmado'){ h+='<p><b>Passo 3 — pague o kit ('+esc(c.kit)+'):</b> Pix ou cartão, sem boleto.</p><p><button class="btn gold" onclick="payKitCurrent(\'Pix\')">Pagar com Pix (simulado)</button> <button class="btn" onclick="payKitCurrent(\'Cartão de crédito\')">Pagar com cartão (simulado)</button></p><p style="font-size:12px;color:#666">Pagamento simulado por enquanto: nenhum valor é cobrado e nenhum gateway está ligado.</p>'; }
+  else if(!c.kit){ h+='<p><b>Escolha seu kit no topo da página.</b> O kit ativa descontos e bônus.</p>'; }
+  else if(c.payment_status!=='confirmado'){ h+='<p><b>Passo 3 — pague o kit ('+esc(c.kit)+'):</b> Pix (Banco do Brasil), sem boleto.</p><p><button class="btn gold" onclick="payKitCurrent(\'Pix\')">Pagar com Pix (simulado)</button></p><p style="font-size:14px;color:#666">Pagamento simulado por enquanto: nenhum valor é cobrado e nenhum gateway está ligado.</p>'; }
   else if(!c.code){ h+='<p><b>Pagamento confirmado (simulado).</b> Seu ID está sendo liberado.</p>'; }
   if(c.code){ var _dp=c.kit?Math.round(kitOf(c.kit).disc*100):50;
     h='<div class="congrats-card"><h3>PARABÉNS</h3><p>Seu cadastro foi <b>concluído</b>.</p><p>Faça seu primeiro pedido com até <b>'+_dp+'% de desconto</b> nos produtos e se torne um empreendedor Vivarth.</p><p><button class="btn gold" onclick="go(\'#/\')">Fazer pedido</button></p></div>'+h;
     h+=sb
     ? '<div class="note" style="border:1px dashed #c9a227;padding:10px;margin-top:8px"><b>Você já é consultor Vivarth!</b><br>Seu código Vivarth (ID) é <b>'+esc(c.code)+'</b>. Acesse o Escritório Virtual com seu <b>e-mail e senha</b> do cadastro.</div><p>Seu link de indicação: '+esc(referralLink(c.code))+'</p><p><button class="btn gold" onclick="go(\'#/escritorio\')">Abrir meu Escritório Virtual</button></p>'
-    : '<div class="note" style="border:1px dashed #c9a227;padding:10px;margin-top:8px"><b>E-mail de confirmação (simulado):</b><br>Olá '+esc(c.nome)+', seu cadastro foi aprovado e o pagamento do kit foi confirmado. Seu código Vivarth (ID) é <b>'+esc(c.code)+'</b>. Acesse o Escritório Virtual com este ID e a senha criada no cadastro. Envie documento, foto do rosto e endereço nas Pendências do Escritório.<br><span style="font-size:12px;color:#666">Nenhum e-mail real foi enviado no modo demonstração.</span></div><p>Seu link de indicação: '+esc(referralLink(c.code))+'</p><p><button class="btn gold" onclick="go(\'#/escritorio\')">Abrir meu Escritório Virtual</button></p>'; }
+    : '<div class="note" style="border:1px dashed #c9a227;padding:10px;margin-top:8px"><b>E-mail de confirmação (simulado):</b><br>Olá '+esc(c.nome)+', seu cadastro foi aprovado'+(c.payment_status==='confirmado'?' e o pagamento do kit foi confirmado':'')+'. Seu código Vivarth (ID) é <b>'+esc(c.code)+'</b>. Acesse o Escritório Virtual com este ID e a senha criada no cadastro. Envie documento, foto do rosto e endereço nas Pendências do Escritório.<br><span style="font-size:14px;color:#666">Nenhum e-mail real foi enviado no modo demonstração.</span></div><p>Seu link de indicação: '+esc(referralLink(c.code))+'</p><p><button class="btn gold" onclick="go(\'#/escritorio\')">Abrir meu Escritório Virtual</button></p>'; }
   box.innerHTML=h;
 }
 async function checkStatus(e){ e.preventDefault(); const cpfEl=document.getElementById('statusCpf'); if(!cpfEl) return false; const cpf=onlyDigits(cpfEl.value); const box=document.getElementById('statusBox');
@@ -3315,22 +3473,22 @@ async function renderOwnerSb(){
     if(c.face_path){ const s=await sb.storage.from('documentos').createSignedUrl(c.face_path,600); if(s.data) faceImg='<br><img src="'+esc(s.data.signedUrl)+'" alt="Foto do rosto" style="max-width:220px;border:1px solid #ddd">'; }
     let h='<div style="border:1px solid #e8e2d4;border-radius:10px;padding:12px;margin:10px 0">';
     h+='<p><b>'+esc(c.nome)+'</b> — CPF '+esc(c.cpf)+'<br>Endereço: '+esc(c.endereco||'—')+'<br>E-mail: '+esc(c.email)+' — Celular/WhatsApp: '+esc(c.celular||'—')+'<br>Nascimento: '+esc(c.nascimento||'—')+' — Indicador (padrinho): '+(esc(c.sponsor_code)||'—')+' — Kit: <b>'+esc(c.kit||'—')+'</b><br>Status: <b>'+statusLabel(c)+'</b> — Documentos: <b>'+esc(c.docs_status||'pendente')+'</b> — Pagamento: <b>'+esc(c.payment_status||'—')+'</b>'+(c.payment_method?' ('+esc(c.payment_method)+', simulado)':'')+(c.code?' — ID: <b>'+esc(c.code)+'</b>':'')+(c.rejection_reason?'<br>Motivo da rejeição: '+esc(c.rejection_reason):'')+'</p>';
-    h+='<p style="font-size:13px">Documento: '+docImg+'<br>Rosto: '+faceImg+'</p>';
-    if(c.docs_status==='em análise'){ h+='<button class="btn gold" onclick="approveConsultant(\''+esc(c.id)+'\')">Aprovar documentos</button> <button class="btn" onclick="rejectConsultant(\''+esc(c.id)+'\')">Rejeitar documentos</button>'; } else if(c.docs_status!=='aprovado'){ h+='<p style="font-size:12px;color:#666">Aguardando envio de documento e foto do rosto pelo Escritório.</p>'; }
+    h+='<p style="font-size:14px">Documento: '+docImg+'<br>Rosto: '+faceImg+'</p>';
+    if(c.docs_status==='em análise'){ h+='<button class="btn gold" onclick="approveConsultant(\''+esc(c.id)+'\')">Aprovar documentos</button> <button class="btn" onclick="rejectConsultant(\''+esc(c.id)+'\')">Rejeitar documentos</button>'; } else if(c.docs_status!=='aprovado'){ h+='<p style="font-size:14px;color:#666">Aguardando envio de documento e foto do rosto pelo Escritório.</p>'; }
     if(c.code){ h+='<p>ID emitido: <b>'+esc(c.code)+'</b> — link: '+esc(referralLink(c.code))+'</p>'; }
     parts.push(h+'</div>');
   }
   list.innerHTML=parts.join('');
 }
 async function approveConsultant(id){
-  if(!sb){ alert('A Área do Dono exige o Supabase ligado.'); return; }
+  if(!sb){ toast('A Área do Dono exige o Supabase ligado.'); return; }
   const r=await sb.rpc('admin_approve_consultant',{p_id:id});
-    if(r.error){ alert(sbMsg(r.error)); return; }
-    renderOwner(); alert('Documentos aprovados. Saque de comissões liberado.'); return; }
+    if(r.error){ toast(sbMsg(r.error)); return; }
+    renderOwner(); toast('Documentos aprovados. Saque de comissões liberado.'); return; }
 async function rejectConsultant(id){ const reason=prompt('Motivo da rejeição dos documentos (opcional — a pessoa vê no Escritório):',''); if(reason===null) return;
-  if(!sb){ alert('A Área do Dono exige o Supabase ligado.'); return; }
+  if(!sb){ toast('A Área do Dono exige o Supabase ligado.'); return; }
   const r=await sb.rpc('admin_reject_consultant',{p_id:id,p_reason:(reason||'').trim()||null});
-    if(r.error){ alert(sbMsg(r.error)); return; } renderOwner(); }
+    if(r.error){ toast(sbMsg(r.error)); return; } renderOwner(); }
 async function officeLogin(e){e.preventDefault();
  const out=document.getElementById('loginOk');
  const pass=document.getElementById('loginPass').value;
@@ -3487,7 +3645,7 @@ function networkHtml(net,orders,ordersComplete){
   const roots=net.filter(function(c){ return c.level===1; });
   const node=function(c){ const kids=bySponsor[c.code]||[];
     var pp=personMonthPP(c,orders,ordersComplete), b=personBonus(c);
-    var badge=pp==null?'Ativação do mês: —':(pp>=200?'<span style="background:#e6f4ea;color:#137333;border-radius:20px;padding:2px 10px;font-size:13px;font-weight:700">Ativa neste mês ('+pp+' PP)</span>':'<span style="background:#f1f1f1;color:#555;border-radius:20px;padding:2px 10px;font-size:13px;font-weight:700">Não ativa ('+pp+'/200 PP)</span>');
+    var badge=pp==null?'Ativação do mês: —':(pp>=200?'<span style="background:#e6f4ea;color:#137333;border-radius:20px;padding:2px 10px;font-size:14px;font-weight:700">Ativa neste mês ('+pp+' PP)</span>':'<span style="background:#f1f1f1;color:#555;border-radius:20px;padding:2px 10px;font-size:14px;font-weight:700">Não ativa ('+pp+'/200 PP)</span>');
     const head='<div style="font-size:16px;font-weight:700">'+esc(c.nome)+'</div>'
       +'<div style="font-size:14px;line-height:1.6;color:#444">'+esc(c.code)+' • nível '+c.level+(c.level===1?' • Linha '+lineOf(c):'')+' • kit '+esc(c.kit||'—')+' • '+(c.pv||0)+' PV • '+br(Number(c.sales)||0)+' • '+esc(cityLabel(c))+'</div>'
       +'<div style="font-size:14px;line-height:1.6;color:#555">'+esc(contactLabel(c))+'<br>'+badge+' • '+(Number(c.orders_count)||0)+' pedido(s) • Bônus gerado para você: '+(b?br(b.total):'—')+'</div>';
@@ -3535,7 +3693,7 @@ function networkTableHtml(net,orders,ordersComplete){
   if(!net.length) return '<p>Você ainda não tem indicados. Divulgue seu link de indicação.</p>';
   var cards=net.map(function(c){
     var pp=personMonthPP(c,orders,ordersComplete), b=personBonus(c);
-    var badge=pp==null?'Ativação do mês: —':(pp>=200?'<span style="background:#e6f4ea;color:#137333;border-radius:20px;padding:2px 10px;font-size:13px;font-weight:700">Ativa neste mês ('+pp+' PP)</span>':'<span style="background:#f1f1f1;color:#555;border-radius:20px;padding:2px 10px;font-size:13px;font-weight:700">Não ativa ('+pp+'/200 PP)</span>');
+    var badge=pp==null?'Ativação do mês: —':(pp>=200?'<span style="background:#e6f4ea;color:#137333;border-radius:20px;padding:2px 10px;font-size:14px;font-weight:700">Ativa neste mês ('+pp+' PP)</span>':'<span style="background:#f1f1f1;color:#555;border-radius:20px;padding:2px 10px;font-size:14px;font-weight:700">Não ativa ('+pp+'/200 PP)</span>');
     return '<div data-netname="'+esc(((c.nome||'')+' '+(c.code||'')).toLowerCase())+'" style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px;margin-bottom:12px">'
       +'<div style="font-size:16px;font-weight:700">'+esc(c.nome||'—')+'</div>'
       +'<div style="font-size:14px;color:#666;margin-top:2px">'+esc(c.code||'—')+' • kit '+esc(c.kit||'—')+' • Nível '+c.level+'º • '+esc(cityLabel(c))+'</div>'
@@ -3570,12 +3728,12 @@ function linesHtml(net,orders,complete){
     var L=st.lines[n];
     var names=L.directs.length?L.directs.map(function(c){ return esc(c.nome||c.code); }).join(', '):'—';
     var status=L.active
-      ?'<span style="background:#e6f4ea;color:#137333;border-radius:20px;padding:2px 10px;font-size:13px;font-weight:700">Ativa neste mês</span>'
+      ?'<span style="background:#e6f4ea;color:#137333;border-radius:20px;padding:2px 10px;font-size:14px;font-weight:700">Ativa neste mês</span>'
       :(L.confirmed>0
-        ?'<span style="background:#f1f1f1;color:#555;border-radius:20px;padding:2px 10px;font-size:13px;font-weight:700">Parada neste mês</span>'
-        :'<span style="background:#fff3cd;color:#7a5c00;border-radius:20px;padding:2px 10px;font-size:13px;font-weight:700">Vazia — cadastre alguém aqui</span>');
+        ?'<span style="background:#f1f1f1;color:#555;border-radius:20px;padding:2px 10px;font-size:14px;font-weight:700">Parada neste mês</span>'
+        :'<span style="background:#fff3cd;color:#7a5c00;border-radius:20px;padding:2px 10px;font-size:14px;font-weight:700">Vazia — cadastre alguém aqui</span>');
     var maxLvl=L.maxLevelIdx>0?CAREER[L.maxLevelIdx].name:'—';
-    return '<tr><td><b>Linha '+n+'</b><br><span style="font-size:13px;color:#666">'+names+'</span></td><td>'+L.people+'</td><td>'+L.pv.toLocaleString('pt-BR')+' PV</td><td>'+L.pgMonth.toLocaleString('pt-BR')+' PV</td><td>'+status+'<br><span style="font-size:13px;color:#666">Maior nível na linha: '+maxLvl+'</span></td></tr>';
+    return '<tr><td><b>Linha '+n+'</b><br><span style="font-size:14px;color:#666">'+names+'</span></td><td>'+L.people+'</td><td>'+L.pv.toLocaleString('pt-BR')+' PV</td><td>'+L.pgMonth.toLocaleString('pt-BR')+' PV</td><td>'+status+'<br><span style="font-size:14px;color:#666">Maior nível na linha: '+maxLvl+'</span></td></tr>';
   }).join('');
   return '<p style="font-size:15px">Você tem <b>'+st.builtLines+' de 4 linhas</b> construídas e <b>'+st.activeLinesMonth+' de 4 ativas neste mês</b>. Cada linha é um tronco: tudo que desce do direto dela pertence à mesma linha.</p>'
     +'<table><tr><th>Linha</th><th>Pessoas</th><th>PV acumulado</th><th>PG do mês</th><th>Status</th></tr>'+rows+'</table>';
@@ -3743,6 +3901,16 @@ async function renderOfficeSb(){
   const setVal=(id,v)=>{ const el=document.getElementById(id); if(el&&v) el.value=v; };
   setVal('payBank',me.payment_bank); setVal('payAg',me.payment_agency);
   setVal('payAcc',me.payment_account); setVal('payPix',me.payment_pix);
+  collapseOfficeSectionsMobile(); moveOrdersNearTop();
+}
+function collapseOfficeSectionsMobile(){ if(window.innerWidth<=700){ document.querySelectorAll('#tab-overview details.off-sec').forEach(function(d){ d.removeAttribute('open'); }); } }
+function moveOrdersNearTop(){
+  var sec=document.getElementById('tab-overview'); if(!sec) return;
+  var kpi=sec.querySelector('.kpi'); if(!kpi) return;
+  var h=null; Array.prototype.slice.call(sec.querySelectorAll('h2')).forEach(function(x){ if(x.textContent.trim()==='Seus pedidos') h=x; });
+  var box=document.getElementById('offOrders'); if(!h||!box) return;
+  var ref=kpi.nextSibling;
+  sec.insertBefore(h,ref); sec.insertBefore(box,ref);
 }
 function renderOffice(){ if(sb){ return renderOfficeSb(); } const me=session?ls('vivarth_consultants',[]).find(x=>x.code===session.code):null; if(!me){ document.getElementById('officeDash').style.display='none'; document.getElementById('officeLogin').style.display='block'; prefillOfficeLogin(); return; }
  resetOfficeLoading(); session={code:me.code,nome:me.nome}; officeCode=me.code;
@@ -3849,6 +4017,7 @@ function renderOffice(){ if(sb){ return renderOfficeSb(); } const me=session?ls(
  document.getElementById('offNetworkCount').textContent=net.length;
  document.getElementById('offRefOrders').textContent=net.reduce((a,c)=>a+c.orders_count,0);
  renderNetworkTable(net,orders,true);
+ collapseOfficeSectionsMobile(); moveOrdersNearTop();
 }
 // ===== Escritório Virtual v2: abas, boas-vindas, foto, dados, ativação =====
 let loginTab='id';
@@ -3979,7 +4148,7 @@ async function savePhoto(e){
       const r=await sb.rpc('update_my_profile_extra',{p_rg:null,p_genero:null,p_estado_civil:null,p_profissao:null,p_foto_path:path});
       if(r.error) throw r.error;
       sbProfile=r.data; renderOffice();
-    }catch(err){ alert(sbMsg(err,'Não foi possível salvar sua foto.')); }
+    }catch(err){ toast(sbMsg(err,'Não foi possível salvar sua foto.')); }
     return;
   }
   const dataUrl=await readFileDataURL(f);
@@ -3987,9 +4156,9 @@ async function savePhoto(e){
   renderOffice();
 }
 function comboBullets(k){
-  if(k.name==='Básico') return ['3× Vivarth Gold + 1× Body Splash — R$ 419,96 em produtos (economia de R$ 119,97).','Com 20% de desconto, você já entra preparado para vender.','299 PV e link de indicação liberado para começar.','Quem indicou você ganha R$ 50,00 por este kit.'];
-  if(k.name==='Intermediário') return ['8× Vivarth Gold + 3× Body Splash — R$ 1.139,89 em produtos (economia de R$ 339,90).','Com 30% de desconto, você já entra no jogo dos R$ 1.000.','799 PV — o combo mais escolhido pelos consultores.','Quem indicou você ganha R$ 200,00 por este kit.'];
-  return ['15× Vivarth Gold + 6× Body Splash — R$ 2.159,79 em produtos (economia de R$ 1.059,80).','Com 50% de desconto, você garante o maior potencial de lucro.','1.099 PV e o melhor custo por produto da Vivarth.','Quem indicou você ganha R$ 500,00 por este kit.'];
+  if(k.name==='Básico') return ['3× Vivarth Gold + 1× Body Splash — R$ 419,96 em produtos (economia de R$ 119,97).','Com 20% de desconto, você já entra preparado para vender.','299 PV e link de indicação liberado para começar.','Seu patrocinador ganha R$ 50,00 por este kit.'];
+  if(k.name==='Intermediário') return ['8× Vivarth Gold + 3× Body Splash — R$ 1.139,89 em produtos (economia de R$ 339,90).','Com 30% de desconto, você já entra no jogo dos R$ 1.000.','799 PV — o combo mais escolhido pelos consultores.','Seu patrocinador ganha R$ 200,00 por este kit.'];
+  return ['15× Vivarth Gold + 6× Body Splash — R$ 2.159,79 em produtos (economia de R$ 1.059,80).','Com 50% de desconto, você garante o maior potencial de lucro.','1.099 PV e o melhor custo por produto da Vivarth.','Seu patrocinador ganha R$ 500,00 por este kit.'];
 }
 function renderOfficeActivation(me){
   const stepsEl=document.getElementById('offActSteps');
@@ -4055,7 +4224,7 @@ async function officeChooseCombo(kit){
   selectedKit=kit;
   const k=kitOf(kit);
   box.style.display='block';
-  box.innerHTML='<div class="note"><b>Combo '+esc(kit)+' — '+br(k.price)+' ('+k.pv+' PV)</b><br>Pague para ativar seu cadastro e liberar '+Math.round(k.disc*100)+'% de desconto em todos os produtos.<br><br><button class="btn gold" onclick="officePayCombo(\'Pix\')">Pagar com Pix (simulado)</button> <button class="btn" onclick="officePayCombo(\'Cartão de crédito\')">Pagar com cartão (simulado)</button><p style="font-size:12px;color:#666;margin:8px 0 0">Pagamento simulado por enquanto: nenhum valor é cobrado e nenhum gateway está ligado.</p></div>';
+  box.innerHTML='<div class="note"><b>Combo '+esc(kit)+' — '+br(k.price)+' ('+k.pv+' PV)</b><br>Pague para ativar seu cadastro e liberar '+Math.round(k.disc*100)+'% de desconto em todos os produtos.<br><br><button class="btn gold" onclick="officePayCombo(\'Pix\')">Pagar com Pix (simulado)</button><p style="font-size:14px;color:#666;margin:8px 0 0">Pagamento simulado por enquanto: nenhum valor é cobrado e nenhum gateway está ligado.</p></div>';
 }
 async function officePayCombo(method){
   const me=myConsultant(); if(!me) return;
@@ -4070,11 +4239,11 @@ function officeRegisterPerson(){
   location.hash='#/consultor?indicador='+code+(_ln>1?'&linha='+_ln:'');
   route();
 }
-function copyLink(){ const t=document.getElementById('offLink').textContent; if(navigator.clipboard) navigator.clipboard.writeText(t); alert('Link copiado: '+t); }
+function copyLink(){ const t=document.getElementById('offLink').textContent; if(navigator.clipboard) navigator.clipboard.writeText(t); toast('Link copiado.'); }
 function fsToggle(i,on){ try{ var s=JSON.parse(localStorage.getItem('vivarth_first_steps')||'[]'); s[i]=!!on; localStorage.setItem('vivarth_first_steps',JSON.stringify(s)); fsRender(); }catch(e){} }
 function fsRender(){ try{ var s=JSON.parse(localStorage.getItem('vivarth_first_steps')||'[]'); var boxes=document.querySelectorAll('#fsList .fs-step input'); var done=0; boxes.forEach(function(b,idx){ b.checked=!!s[idx]; if(b.closest) b.closest('.fs-step').classList.toggle('done',!!s[idx]); if(s[idx]) done++; }); var el=document.getElementById('fsDone'); if(el) el.textContent=done?('Você concluiu '+done+' de '+boxes.length+' passos. Continue — o próximo passo é o mais importante.'):'Marque cada passo quando concluir.'; }catch(e){} }
 var FS_MSGS={msgInvite:'Oi! Comecei um negócio com perfumes e cosméticos e estou montando minha equipe. Quer que eu te mostre como funciona? São só 5 minutinhos.',msgProduct:'Chegou o Vivarth Gold Nº 00 — perfume marcante, com fixação de até 8 horas na pele. R$ 119,99. Me chama que eu te mostro!',msgOpp:'Quer uma renda extra vendendo perfumes? Na Vivarth você começa com um kit, compra com até 50% de desconto e tem 20 formas de ganho. Me chama no WhatsApp que eu te explico.'};
-function copyMsg(k){ var t=FS_MSGS[k]||''; if(navigator.clipboard) navigator.clipboard.writeText(t); alert('Mensagem copiada. Cole no WhatsApp e ajuste com o seu nome.'); }
+function copyMsg(k){ var t=FS_MSGS[k]||''; if(navigator.clipboard) navigator.clipboard.writeText(t); toast('Mensagem copiada. Cole no WhatsApp e ajuste com o seu nome.'); }
 function shareWhats(){ const t=document.getElementById('offLink').textContent; window.open('https://wa.me/?text='+encodeURIComponent('Conheça a Vivarth e ganhe até 50% revendendo: '+t),'_blank'); }
 async function savePayment(e){ e.preventDefault();
  if(sb){ if(!sbUser) return false;
@@ -4130,7 +4299,7 @@ function simKitSelect(kit,btn){ simKit=kit;
 function simProducts(){ const priced=PRODUCTS.filter(function(p){ return p.price; }); const withPhoto=priced.filter(function(p){ return p.photos&&p.photos.length; }); const rest=priced.filter(function(p){ return !(p.photos&&p.photos.length); }); return withPhoto.concat(rest).slice(0,6); }
 function renderSim(){ const g=document.getElementById('simGrid'); if(!g||g.children.length) return;
  g.innerHTML=simProducts().map(function(p){ const ph=(p.photos&&p.photos[0])?'<img src="'+p.photos[0]+'" alt="'+esc(p.name)+'">':'<span class="phold">VIVARTH<small>FOTO EM BREVE</small></span>';
-  return '<div class="sim-item"><div class="sim-ph">'+ph+'</div><div class="sim-bd"><h3>'+esc(p.name)+'</h3><span class="sim-price">'+br(p.price)+'</span><span style="font-size:12px;color:#666">preço de venda</span><div class="sim-qty"><button type="button" aria-label="Diminuir quantidade de '+esc(p.name)+'" onclick="simChange(\''+p.id+'\',-1)">−</button><b id="simQty-'+p.id+'">0</b><button type="button" aria-label="Aumentar quantidade de '+esc(p.name)+'" onclick="simChange(\''+p.id+'\',1)">+</button></div></div></div>'; }).join(''); }
+  return '<div class="sim-item"><div class="sim-ph">'+ph+'</div><div class="sim-bd"><h3>'+esc(p.name)+'</h3><span class="sim-price">'+br(p.price)+'</span><span style="font-size:14px;color:#666">preço de venda</span><div class="sim-qty"><button type="button" aria-label="Diminuir quantidade de '+esc(p.name)+'" onclick="simChange(\''+p.id+'\',-1)">−</button><b id="simQty-'+p.id+'">0</b><button type="button" aria-label="Aumentar quantidade de '+esc(p.name)+'" onclick="simChange(\''+p.id+'\',1)">+</button></div></div></div>'; }).join(''); }
 function simChange(id,delta){ simQty[id]=Math.max(0,Math.min(99,(simQty[id]||0)+delta)); const el=document.getElementById('simQty-'+id); if(el) el.textContent=simQty[id]; sim(); }
 function sim(){ renderSim(); let total=0,items=0; simProducts().forEach(function(p){ const q=simQty[p.id]||0; total+=q*p.price; items+=q; });
  const gain=total*kitOf(simKit).disc; const t=document.getElementById('simTotal'); if(t) t.textContent=br(gain);
@@ -4178,16 +4347,16 @@ function route(){const h=location.hash||'#/';const prodMatch=h.match(/^#\/produt
   // rede, mostra só o ID após 2,5 s em vez de sumir; se a faixa foi
   // fechada, o temporizador não a reabre.
   var _spShown=false; var _spShow=function(){ if(_spShown) return; _spShown=true; if(parseIndicador()) banner.style.display='block'; };
-  lookupSponsor(ind).then(function(f){ if(f){ document.getElementById('sponsorText').innerHTML='Consultor(a): <b>'+esc(f.nome)+'</b> ('+esc(f.code)+')'; if(avBar) avBar.textContent=(f.nome||'V').trim().charAt(0).toUpperCase(); } _spShow(); });
+  lookupSponsor(ind).then(function(f){ if(f){ document.getElementById('sponsorText').innerHTML='Consultor(a): <b>'+esc(f.nome)+'</b> ('+esc(f.code)+')'; if(avBar) avBar.textContent=(f.nome||'V').trim().charAt(0).toUpperCase(); var iw2=document.getElementById('indicadorWrap'); if(iw2) iw2.style.display='none'; } _spShow(); });
   setTimeout(_spShow,2500);
-  const li=document.getElementById('leadIndicador'); if(li) li.value=ind; const sbk=document.getElementById('sponsorBlock'); if(sbk){ sbk.classList.add('on'); const _ln2=ls('vivarth_sponsor_line',''); document.getElementById('sponsorBlockText').textContent='Patrocinador • ID '+ind+(_ln2?' • você entra na Linha '+_ln2:''); } const iw=document.getElementById('indicadorWrap'); if(iw) iw.style.display='none'; }
+  const li=document.getElementById('leadIndicador'); if(li) li.value=ind; }
  render(); if(view==='escritorio') renderOffice(); if(view==='dono') renderOwner(); if(view==='consultor'){ renderKits(); renderSim(); sim(); restoreLeadDraft(); if(ind) lookupSponsor(ind); }
  var anchorMatch=h.match(/^#(sec[A-Za-z0-9_-]+)$/);
  if(anchorMatch){ var aEl=document.getElementById(anchorMatch[1]); if(aEl&&aEl.scrollIntoView) aEl.scrollIntoView(); }
  else window.scrollTo(0,0);
  if(prodMatch) openModal(prodMatch[1].toLowerCase());}
 const _li=document.getElementById('leadIndicador'); if(_li) _li.addEventListener('input',queueSponsorLookup);
-window.addEventListener('hashchange',route);route(); sbInit(); if(!ls('vivarth_cookies_ok',false)) document.getElementById('cookieBar').classList.add('on');setInterval(()=>{const cur=[...document.querySelectorAll('.slide')].findIndex(s=>s.classList.contains('on'));slide((cur+1)%4)},6000);
+window.addEventListener('hashchange',route);var _nav=document.querySelector('nav'); if(_nav) _nav.addEventListener('click',function(e){ if(e.target&&e.target.tagName==='A') _nav.classList.remove('open'); });route(); sbInit(); if(!ls('vivarth_cookies_ok',false)) document.getElementById('cookieBar').classList.add('on');setInterval(()=>{const cur=[...document.querySelectorAll('.slide')].findIndex(s=>s.classList.contains('on'));slide((cur+1)%4)},6000);
 
 /* Scroll reveal (Seja Consultor): o conteúdo nasce VISÍVEL no CSS. Só aqui o
    JS esconde temporariamente e revela ao entrar na tela — sem JS, nada some.
