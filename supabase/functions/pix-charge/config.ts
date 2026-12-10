@@ -35,6 +35,16 @@ function env(name: string, fallback = ""): string {
   return Deno.env.get(name) ?? fallback;
 }
 
+/**
+ * Normaliza um certificado/chave em PEM vindo de secret: o checklist do
+ * deploy prevê o PEM guardado com `\n` literais (uma linha só); o
+ * `node:https` precisa de quebras de linha reais. O alfabeto base64 não
+ * contém `\`, então a troca nunca altera um PEM válido.
+ */
+function normalizePem(value: string): string {
+  return value.includes("\\n") ? value.replaceAll("\\n", "\n").trim() : value;
+}
+
 /** Secrets que o dono fornece (ver pagamento-efi-preparacao.md). */
 export function loadConfig(): PixConfig {
   const raw = env("PIX_PROVIDER", "efi");
@@ -68,8 +78,8 @@ export function loadConfig(): PixConfig {
     appKey: provider === "bb" ? env("BB_APP_KEY") : undefined,
     clientId: env(`${p}_CLIENT_ID`),
     clientSecret: env(`${p}_CLIENT_SECRET`),
-    certPem: env(`${p}_CERT_PEM`),
-    keyPem: env(`${p}_KEY_PEM`),
+    certPem: normalizePem(env(`${p}_CERT_PEM`)),
+    keyPem: normalizePem(env(`${p}_KEY_PEM`)),
     pixKey: env(`${p}_PIX_KEY`),
     supabaseUrl: env("SUPABASE_URL"),
     serviceRoleKey: env("SUPABASE_SERVICE_ROLE_KEY"),

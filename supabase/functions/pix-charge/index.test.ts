@@ -1,4 +1,5 @@
 import { assertEquals } from "jsr:@std/assert@1";
+import { loadConfig } from "./config.ts";
 import { EfiProvider, parseEfiWebhook } from "./efi.ts";
 import { BbProvider, parseBbWebhook } from "./bb.ts";
 import {
@@ -10,6 +11,124 @@ import {
 } from "./db.ts";
 import { makeHandler, type PixDeps } from "./handler.ts";
 import { newTxid } from "./provider.ts";
+
+// ---------- loadConfig: lê os segredos certos por provedor ----------
+// Prova o que o config.ts implantado no Supabase não fazia: com
+// PIX_PROVIDER=bb, os nomes lidos têm que ser BB_* (e não EFI_*/INTER_*
+// nem PIX_KEY), e o PEM guardado com `\n` literais tem que virar quebra
+// de linha real antes de ir para o mTLS.
+function withEnv(vars: Record<string, string>, fn: () => void): void {
+  const prev = new Map<string, string | undefined>();
+  for (const [k, v] of Object.entries(vars)) {
+    prev.set(k, Deno.env.get(k));
+    Deno.env.set(k, v);
+  }
+  try {
+    fn();
+  } finally {
+    for (const [k, v] of prev) {
+      if (v === undefined) Deno.env.delete(k);
+      else Deno.env.set(k, v);
+    }
+  }
+}
+
+Deno.test("config BB: PIX_PROVIDER=bb lê BB_APP_KEY, BB_CLIENT_ID, BB_CLIENT_SECRET, BB_CERT_PEM, BB_KEY_PEM e BB_PIX_KEY", () => {
+  withEnv({
+    PIX_PROVIDER: "bb",
+    BB_APP_KEY: "app-key",
+    BB_CLIENT_ID: "bb-id",
+    BB_CLIENT_SECRET: "bb-sec",
+    BB_CERT_PEM: "-----BEGIN CERTIFICATE-----\nCERT\n-----END CERTIFICATE-----",
+    BB_KEY_PEM: "-----BEGIN PRIVATE KEY-----\nKEY\n-----END PRIVATE KEY-----",
+    BB_PIX_KEY: "chave-pix-pj@vivarth",
+  }, () => {
+    const c = loadConfig();
+    assertEquals(c.provider, "bb");
+    assertEquals(c.appKey, "app-key");
+    assertEquals(c.clientId, "bb-id");
+    assertEquals(c.clientSecret, "bb-sec");
+    assertEquals(
+      c.certPem,
+      "-----BEGIN CERTIFICATE-----\nCERT\n-----END CERTIFICATE-----",
+    );
+    assertEquals(
+      c.keyPem,
+      "-----BEGIN PRIVATE KEY-----\nKEY\n-----END PRIVATE KEY-----",
+    );
+    assertEquals(c.pixKey, "chave-pix-pj@vivarth");
+    assertEquals(c.baseUrl, "https://api-pix.bb.com.br");
+    assertEquals(c.tokenUrl, "https://oauth.bb.com.br/oauth/token");
+  });
+});
+
+Deno.test("config BB: PEM guardado com \\n literais vira quebra de linha real", () => {
+  withEnv({
+    PIX_PROVIDER: "bb",
+    BB_CERT_PEM: "-----BEGIN CERTIFICATE-----\\nCERT\\n-----END CERTIFICATE-----",
+    BB_KEY_PEM: "-----BEGIN PRIVATE KEY-----\\nKEY\\n-----END PRIVATE KEY-----",
+  }, () => {
+    const c = loadConfig();
+    assertEquals(
+      c.certPem,
+      "-----BEGIN CERTIFICATE-----\nCERT\n-----END CERTIFICATE-----",
+    );
+    assertEquals(
+      c.keyPem,
+      "-----BEGIN PRIVATE KEY-----\nKEY\n-----END PRIVATE KEY-----",
+    );
+    assertEquals(c.certPem.includes("\\n"), false);
+  });
+});
+
+Deno.test("config BB: BB_BASE_URL e BB_TOKEN_URL de homologação sobrescrevem os padrões", () => {
+  withEnv({
+    PIX_PROVIDER: "bb",
+    BB_BASE_URL: "https://api-pix.hm.bb.com.br",
+    BB_TOKEN_URL: "https://oauth.hm.bb.com.br/oauth/token",
+  }, () => {
+    const c = loadConfig();
+    assertEquals(c.baseUrl, "https://api-pix.hm.bb.com.br");
+    assertEquals(c.tokenUrl, "https://oauth.hm.bb.com.br/oauth/token");
+  });
+});
+
+Deno.test("config Efí/Inter: cada provedor lê os próprios segredos; desconhecido cai para Efí", () => {
+  withEnv({
+    PIX_PROVIDER: "efi",
+    EFI_CLIENT_ID: "efi-id",
+    EFI_CLIENT_SECRET: "efi-sec",
+    EFI_CERT_PEM: "CERT-EFI",
+    EFI_KEY_PEM: "KEY-EFI",
+    EFI_PIX_KEY: "chave-efi",
+  }, () => {
+    const c = loadConfig();
+    assertEquals(c.provider, "efi");
+    assertEquals(c.clientId, "efi-id");
+    assertEquals(c.clientSecret, "efi-sec");
+    assertEquals(c.pixKey, "chave-efi");
+    assertEquals(c.appKey, undefined);
+    assertEquals(c.tokenUrl, undefined);
+    assertEquals(c.baseUrl, "https://api.efipay.com.br");
+  });
+  withEnv({
+    PIX_PROVIDER: "inter",
+    INTER_CLIENT_ID: "inter-id",
+    INTER_CLIENT_SECRET: "inter-sec",
+    INTER_CERT_PEM: "CERT-INTER",
+    INTER_KEY_PEM: "KEY-INTER",
+    INTER_PIX_KEY: "chave-inter",
+  }, () => {
+    const c = loadConfig();
+    assertEquals(c.provider, "inter");
+    assertEquals(c.clientId, "inter-id");
+    assertEquals(c.pixKey, "chave-inter");
+    assertEquals(c.baseUrl, "https://cdpj.partners.bancointer.com.br/pix/v2");
+  });
+  withEnv({ PIX_PROVIDER: "qualquer-coisa", EFI_CLIENT_ID: "efi-id" }, () => {
+    assertEquals(loadConfig().provider, "efi");
+  });
+});
 
 // ---------- banco falso em memória ----------
 function fakeDb(order: OrderRow, kit?: KitChargeRow): {
