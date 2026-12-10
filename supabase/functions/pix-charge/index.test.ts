@@ -1,5 +1,6 @@
 import { assertEquals } from "jsr:@std/assert@1";
 import { EfiProvider, parseEfiWebhook } from "./efi.ts";
+import { BbProvider, parseBbWebhook } from "./bb.ts";
 import {
   confirmKitPayment,
   confirmPixPayment,
@@ -237,6 +238,150 @@ Deno.test("txid gerado respeita o padrão do BCB", () => {
   assertEquals(/^[A-Za-z0-9]{26,35}$/.test(t), true);
 });
 
+// ---------- provedor BB (transporte mockado) — espelha mockEfi ----------
+// O token do BB sai de host separado (oauth.bb.com.br), com corpo
+// form-urlencoded e header gw-dev-app-key; a cobrança usa a mesma
+// rota BCB /pix/v2/cob, na base https://api-pix.bb.com.br.
+function mockBb() {
+  const calls: string[] = [];
+  const tokenCalls: Array<{ body?: string; headers?: Record<string, string> }> = [];
+  const p = new BbProvider(
+    {
+      baseUrl: "https://api-pix.bb.com.br",
+      tokenUrl: "https://oauth.bb.com.br/oauth/token",
+      clientId: "bb-id",
+      clientSecret: "bb-sec",
+      appKey: "app-key-teste",
+      certPem: "CERT",
+      keyPem: "KEY",
+      pixKey: "chave-pix-pj@vivarth",
+    },
+    async (opts) => {
+      calls.push(`${opts.method} ${opts.url}`);
+      if (opts.url === "https://oauth.bb.com.br/oauth/token") {
+        tokenCalls.push({ body: opts.body, headers: opts.headers });
+        return {
+          status: 200,
+          text: "{}",
+          // Token do BB dura ~600 s (fontes de terceiros).
+          json: { access_token: "tok-bb", expires_in: 600 },
+        };
+      }
+      if (opts.url.includes("/pix/v2/loc/")) {
+        return {
+          status: 200,
+          text: "{}",
+          json: { qrcode: "000201COPIABB", imagemQrcode: "iVBORBB==" },
+        };
+      }
+      if (opts.method === "GET" && opts.url.includes("/pix/v2/cob/")) {
+        return {
+          status: 200,
+          text: "{}",
+          json: { status: "CONCLUIDA", valor: { original: "119.99" } },
+        };
+      }
+      return {
+        status: 201,
+        text: "{}",
+        json: {
+          txid: "VIVTXID123456789012345678",
+          status: "ATIVA",
+          loc: { id: 42 },
+          calendario: { criacao: new Date().toISOString(), expiracao: 3600 },
+        },
+      };
+    },
+  );
+  return { p, calls, tokenCalls };
+}
+
+Deno.test("BB: criar cobrança chama PUT /pix/v2/cob com txid e devolve copia-e-cola", async () => {
+  const { p, calls } = mockBb();
+  const r = await p.createCharge({
+    txid: "VIVTXID123456789012345678",
+    amount: 119.99,
+    pixKey: "chave-pix-pj@vivarth",
+    expiresInSeconds: 3600,
+    description: "Vivarth — Pedido VIV-9999",
+    orderNo: "VIV-9999",
+  });
+  assertEquals(r.copiaECola, "000201COPIABB");
+  assertEquals(r.qrImageBase64, "iVBORBB==");
+  assertEquals(
+    calls.some((c) =>
+      c.includes("PUT https://api-pix.bb.com.br/pix/v2/cob/VIVTXID123456789012345678")
+    ),
+    true,
+  );
+});
+
+Deno.test("BB: token usa form-urlencoded, scope cob/pix e header gw-dev-app-key", async () => {
+  const { p, tokenCalls } = mockBb();
+  await p.getCharge("VIVTXID123456789012345678");
+  assertEquals(tokenCalls.length, 1);
+  const t = tokenCalls[0];
+  assertEquals(t.body?.includes("grant_type=client_credentials"), true);
+  assertEquals(t.body?.includes("scope="), true);
+  assertEquals(t.body?.includes("cob.write"), true);
+  assertEquals(t.headers?.["gw-dev-app-key"], "app-key-teste");
+  assertEquals(
+    t.headers?.["Content-Type"],
+    "application/x-www-form-urlencoded",
+  );
+});
+
+Deno.test("BB: token é reutilizado dentro da validade (só 1 chamada de token)", async () => {
+  const { p, tokenCalls } = mockBb();
+  await p.createCharge({
+    txid: "VIVTXID123456789012345678",
+    amount: 119.99,
+    pixKey: "chave-pix-pj@vivarth",
+    expiresInSeconds: 3600,
+    description: "Vivarth — Pedido VIV-9999",
+    orderNo: "VIV-9999",
+  });
+  await p.getCharge("VIVTXID123456789012345678");
+  assertEquals(tokenCalls.length, 1);
+});
+
+Deno.test("BB: webhook no padrão BCB é aceito; corpo inválido é rejeitado", () => {
+  const ok = parseBbWebhook({
+    pix: [{
+      txid: "VIVTXID123456789012345678",
+      endToEndId: "E2EBB1",
+      valor: "119.99",
+      horario: new Date().toISOString(),
+    }],
+  });
+  assertEquals(ok[0].txid, "VIVTXID123456789012345678");
+  assertEquals(ok[0].amount, 119.99);
+  let falhou = 0;
+  for (const ruim of [{}, { pix: [] }, { pix: [{ txid: "x" }] }, null]) {
+    try {
+      parseBbWebhook(ruim);
+    } catch {
+      falhou++;
+    }
+  }
+  assertEquals(falhou, 4);
+});
+
+Deno.test("BB: registerWebhook chama PUT /pix/v2/webhook/{chave}", async () => {
+  const { p, calls } = mockBb();
+  await p.registerWebhook(
+    "https://ayjhtartapdlsuynfqwm.supabase.co/functions/v1/pix-charge?action=webhook",
+  );
+  assertEquals(
+    calls.some((c) =>
+      c.includes(
+        "PUT https://api-pix.bb.com.br/pix/v2/webhook/chave-pix-pj%40vivarth",
+      )
+    ),
+    true,
+  );
+});
+
 // ---------- handler (rotas) com deps falsas ----------
 function fakeDeps(order: OrderRow, kit?: KitChargeRow): {
   deps: PixDeps;
@@ -254,6 +399,43 @@ function fakeDeps(order: OrderRow, kit?: KitChargeRow): {
       certPem: "CERT",
       keyPem: "KEY",
       pixKey: "chave@vivarth",
+      supabaseUrl: "https://example.supabase.co",
+      serviceRoleKey: "service",
+    },
+    provider: p,
+    db: f.db,
+    getUserId: async (t) => (t === "token-ok" ? "user-1" : null),
+    getConsultantByUserId: async (u) =>
+      u === "user-1"
+        ? {
+          id: "00000000-0000-0000-0000-000000000002",
+          kit: "Premium",
+          payment_status: null,
+          code: null,
+        }
+        : null,
+  };
+  return { deps, state: f.state };
+}
+
+function fakeDepsBb(order: OrderRow, kit?: KitChargeRow): {
+  deps: PixDeps;
+  state: ReturnType<typeof fakeDb>["state"];
+} {
+  const f = fakeDb(order, kit);
+  const { p } = mockBb();
+  const deps: PixDeps = {
+    config: {
+      provider: "bb",
+      baseUrl: "https://api-pix.bb.com.br",
+      tokenPath: "/oauth/token",
+      tokenUrl: "https://oauth.bb.com.br/oauth/token",
+      appKey: "app-key-teste",
+      clientId: "bb-id",
+      clientSecret: "bb-sec",
+      certPem: "CERT",
+      keyPem: "KEY",
+      pixKey: "chave-pix-pj@vivarth",
       supabaseUrl: "https://example.supabase.co",
       serviceRoleKey: "service",
     },
@@ -347,7 +529,7 @@ Deno.test("rota create (kit) exige login e devolve QR", async () => {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: "Bearer token-ok",
+        "Authorization": "Bearer token-ok",
       },
       body: JSON.stringify({ kind: "kit" }),
     }),
@@ -357,4 +539,50 @@ Deno.test("rota create (kit) exige login e devolve QR", async () => {
   assertEquals(j.kind, "kit");
   assertEquals(j.total, 1099.99);
   assertEquals(typeof j.copia_e_cola, "string");
+});
+
+Deno.test("BB: rota webhook (pedido) confirma após reconsulta e ignora duplicado", async () => {
+  const { deps, state } = fakeDepsBb(baseOrder);
+  const h = makeHandler(deps);
+  const body = {
+    pix: [{
+      txid: baseOrder.pix_txid,
+      endToEndId: "E2EBB200",
+      valor: "119.99",
+      horario: new Date().toISOString(),
+    }],
+  };
+  const call = () =>
+    h(
+      new Request("https://x/functions/v1/pix-charge?action=webhook", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      }),
+    );
+  const r1 = await (await call()).json() as {
+    results: Array<{ result: string }>;
+  };
+  assertEquals(r1.results[0].result, "confirmed");
+  const r2 = await (await call()).json() as {
+    results: Array<{ result: string }>;
+  };
+  assertEquals(r2.results[0].result, "already-paid");
+  assertEquals(state.confirmed, 1);
+});
+
+Deno.test("BB: rota create (pedido) devolve copia-e-cola do BB", async () => {
+  const { deps } = fakeDepsBb(baseOrder);
+  const h = makeHandler(deps);
+  const res = await h(
+    new Request("https://x/functions/v1/pix-charge?action=create", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ order_no: "VIV-9999" }),
+    }),
+  );
+  const j = await res.json() as Record<string, unknown>;
+  assertEquals(res.status, 200);
+  assertEquals(j.copia_e_cola, "000201COPIABB");
+  assertEquals(j.order_no, "VIV-9999");
 });

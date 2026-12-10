@@ -3,6 +3,7 @@
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { loadConfig, type PixConfig } from "./config.ts";
 import { EfiProvider, parseEfiWebhook } from "./efi.ts";
+import { BbProvider, parseBbWebhook } from "./bb.ts";
 import { InterProvider } from "./inter.ts";
 import {
   confirmKitPayment,
@@ -195,12 +196,17 @@ export function makeHandler(deps: PixDeps) {
         });
       }
 
-      // --- webhook do provedor (Efí/Inter) ---
+      // --- webhook do provedor (Efí/Inter/BB) ---
+      // BB usa o mesmo formato BCB que a Efí ({ pix: [...] }); o parse
+      // é escolhido pelo provedor configurado. TODO(BB): confirmar o
+      // formato exato do webhook do BB na homologação.
       if (action === "webhook" && req.method === "POST") {
         const raw: unknown = await req.json().catch(() => null);
         let events;
         try {
-          events = parseEfiWebhook(raw);
+          events = config.provider === "bb"
+            ? parseBbWebhook(raw)
+            : parseEfiWebhook(raw);
         } catch (e) {
           return json(400, { error: String((e as Error).message ?? e) });
         }
@@ -262,13 +268,17 @@ export function buildDeps(): PixDeps {
   const base = {
     baseUrl: config.baseUrl,
     tokenPath: config.tokenPath,
+    tokenUrl: config.tokenUrl ?? "https://oauth.bb.com.br/oauth/token",
+    appKey: config.appKey ?? "",
     clientId: config.clientId,
     clientSecret: config.clientSecret,
     certPem: config.certPem,
     keyPem: config.keyPem,
     pixKey: config.pixKey,
   };
-  const provider: PixProvider = config.provider === "inter"
+  const provider: PixProvider = config.provider === "bb"
+    ? new BbProvider(base)
+    : config.provider === "inter"
     ? new InterProvider(base)
     : new EfiProvider(base);
   const sb = createClient(config.supabaseUrl, config.serviceRoleKey, {
