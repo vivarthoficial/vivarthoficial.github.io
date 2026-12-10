@@ -1189,9 +1189,11 @@ function showPixQr(charge,onPaid,onClose){
     +'<p style="margin:0 0 10px"><span style="display:inline-block;background:#ffd600;color:#003da5;font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px">Pix \u2022 Banco do Brasil</span></p>'
     +(label?'<p style="font-size:15px;margin:0 0 2px">'+esc(label)+'</p>':'')
     +'<p style="font-size:22px;margin:0 0 10px">Total: <b>'+total+'</b></p>'
+    +(charge.simulated?'<div style="background:#fdecea;border:2px solid #b3261e;border-radius:10px;padding:10px 12px;margin:0 0 12px;text-align:center"><p style="margin:0;font-size:16px;font-weight:800;color:#b3261e">⚠ DEMONSTRAÇÃO — NÃO PAGUE ESTE QR CODE</p><p style="margin:6px 0 0;font-size:13px;color:#7a1f1a">Este QR Code é só de teste: o banco não consegue pagar por ele. O pagamento de verdade só vai funcionar depois que o Pix do Banco do Brasil for ligado.</p></div>':'')
     +(charge.qr_image?'<img src="data:image/png;base64,'+charge.qr_image+'" alt="QR Code Pix" style="max-width:280px;width:100%;border:1px solid #eee;border-radius:8px">':(charge.qr_url?'<img src="'+esc(charge.qr_url)+'" alt="QR Code Pix" style="max-width:280px;width:100%;border:1px solid #eee;border-radius:8px">':''))
     +((charge.qr_image||charge.qr_url)?'<p id="pixQrFallback" style="display:none;font-size:14px;color:#666">QR Code indisponível — use o código copia-e-cola abaixo.</p>':'<p style="font-size:14px;color:#666">QR Code indisponível — use o código copia-e-cola abaixo.</p>')
-    +'<p style="font-size:14px;margin:12px 0 4px">Escaneie o QR Code com o aplicativo do seu banco, ou copie o código abaixo:</p>'
+    +(charge.simulated&&(charge.qr_image||charge.qr_url)?'<p style="font-size:13px;font-weight:800;color:#b3261e;margin:6px 0 0">QR Code de demonstração — não pague</p>':'')
+    +(charge.simulated?'<p style="font-size:14px;margin:12px 0 4px">Este é um código de demonstração — não escaneie para pagar. Toque em "Já paguei" abaixo para testar a aprovação:</p>':'<p style="font-size:14px;margin:12px 0 4px">Escaneie o QR Code com o aplicativo do seu banco, ou copie o código abaixo:</p>')
     +'<p style="font-size:13px;word-break:break-all;background:#f5f5f5;padding:10px;border-radius:8px;text-align:left" id="pixCopiaCola">'+esc(charge.copia_e_cola||'')+'</p>'
     +'<p><button class="btn gold" id="pixQrCopyBtn" onclick="pixQrCopyCode()">Copiar código Pix</button></p>'
     +'<p id="pixQrCopyOk" style="font-size:13px;color:#137333;min-height:16px;margin:0"></p>'
