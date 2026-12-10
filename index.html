@@ -101,8 +101,8 @@ footer{background:#faf6ec;padding:30px 16px;margin-top:30px}
 .modal.on{display:flex}.modal .box{background:#fff;border-radius:14px;max-width:860px;width:100%;max-height:92vh;overflow:auto;padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .modal .box img.main{width:100%;border-radius:10px;max-height:420px;object-fit:cover}
 .thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:2px solid transparent;cursor:pointer}.thumbs img.on{border-color:#111}
-.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
-.kpi div{border:1px solid var(--line);border-radius:10px;padding:12px}.kpi b{font-size:22px;display:block}.kpi span{font-size:14px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0}
+.kpi div{border:1px solid var(--line);border-radius:10px;padding:16px}.kpi b{font-size:26px;display:block}.kpi span{font-size:16px}
 .progress{height:10px;background:#eee;border-radius:5px;overflow:hidden}.progress div{height:100%;background:var(--gold2)}
 .shipbar{height:8px;background:#eee;border-radius:4px;overflow:hidden;margin:6px 0}.shipbar div{height:100%;background:var(--green)}
 .menuBtn{display:none}.fav{position:absolute;top:8px;right:8px;z-index:2;border:none;background:rgba(255,255,255,.9);width:34px;height:34px;border-radius:50%;font-size:17px}.fav.on{color:#c0392b}.cookie{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:#111;color:#fff;border-radius:12px;padding:14px;display:none;gap:12px;align-items:center;justify-content:space-between;box-shadow:0 8px 30px rgba(0,0,0,.3);font-size:13px}.cookie.on{display:flex}
@@ -226,16 +226,29 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 .pend-item b.ok{color:#137333}.pend-item b.wait{color:#8a6d00}
 
 /* ===== Escritório Virtual v2: boas-vindas, abas, loja embutida, combos ===== */
-.off-topbar{position:sticky;top:0;z-index:15;background:#111;color:#fff;border-radius:12px;padding:10px 14px;display:flex;gap:8px 12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:10px 0 16px}
-.off-topbar .idchip{background:var(--gold2);color:#111;border-radius:999px;padding:4px 12px;font-weight:900;white-space:nowrap}
-.off-top-id{font-size:15px}
+.off-topbar{position:sticky;top:0;z-index:15;background:#111;color:#fff;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;align-items:flex-start;margin:10px 0 16px}
+.off-topbar .idchip{background:var(--gold2);color:#111;border-radius:999px;padding:6px 14px;font-weight:900;white-space:nowrap;font-size:17px}
+.off-top-id{font-size:18px;line-height:1.5}
 .off-top-tags{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.off-top-tags .off-badge{font-size:15px}
-.off-topbar .hbtn{font-size:14px}
+.off-top-tags .off-badge{font-size:16px;padding:6px 14px}
+.off-topbar .hbtn{font-size:15px;padding:10px 16px}
 .career-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-bottom:12px}
-.career-card{background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:14px}
-.career-card h3{margin:0 0 8px;font-size:17px}
-.career-card p{font-size:15px}
+.career-card{background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px}
+.career-card h3{margin:0 0 8px;font-size:18px}
+.career-card p{font-size:16px;line-height:1.5}
+.career-levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:8px}
+.career-level{background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px}
+.career-level h3{margin:0 0 6px;font-size:20px}
+.career-level .cl-req{font-size:17px;font-weight:800;margin:0 0 4px}
+.career-level .cl-prize{font-size:16px;color:#555;margin:0;line-height:1.45}
+.career-level .cl-prize b{color:#8a6d00}
+.order-cards{display:grid;gap:10px;margin-top:8px}
+.order-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.order-card .order-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.order-card .order-top b{font-size:17px}
+.order-card .order-top .order-total{font-size:20px;color:#7a5c00}
+.order-card .order-meta{font-size:16px;color:#555;margin-top:4px}
+.order-card .order-pv{font-size:16px;font-weight:800;color:#137333;margin-top:4px}
 .off-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
 .off-tabs button{border:1px solid var(--line);background:#fff;padding:10px 14px;border-radius:20px;font-weight:800}
 .off-tabs button.on{background:#111;color:#fff}
@@ -252,20 +265,20 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 .congrats-card h3{margin:0 0 6px;font-size:28px}
 .congrats-card p{margin:6px 0;color:#444;line-height:1.5}
 .act-steps{display:flex;gap:6px;align-items:center;margin:14px 0 6px}
-.act-step{flex:1;text-align:center;font-size:14px;font-weight:800;color:#999}
-.act-step i{display:flex;width:34px;height:34px;border-radius:50%;background:#ddd;color:#fff;font-style:normal;align-items:center;justify-content:center;margin:0 auto 4px;font-size:16px}
+.act-step{flex:1;text-align:center;font-size:16px;font-weight:800;color:#999;line-height:1.35}
+.act-step i{display:flex;width:42px;height:42px;border-radius:50%;background:#ddd;color:#fff;font-style:normal;align-items:center;justify-content:center;margin:0 auto 6px;font-size:19px}
 .act-step.done{color:#137333}
 .act-step.done i{background:var(--gold2);color:#111}
 .combo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:12px 0}
 .combo-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
 .combo-card.active{border-color:var(--gold2);box-shadow:0 4px 16px rgba(0,0,0,.1)}
-.combo-head{background:var(--gold2);padding:16px;text-align:center;font-size:20px;font-weight:900}
-.combo-head small{display:block;font-size:13px;font-weight:800;margin-bottom:2px}
-.combo-card ul{margin:0;padding:16px 18px 8px 34px;font-size:15px;line-height:1.65;color:#333}
+.combo-head{background:var(--gold2);padding:16px;text-align:center;font-size:21px;font-weight:900}
+.combo-head small{display:block;font-size:14px;font-weight:800;margin-bottom:2px}
+.combo-card ul{margin:0;padding:16px 18px 8px 34px;font-size:16px;line-height:1.65;color:#333}
 .combo-card ul li{margin-bottom:6px}
-.combo-card .recv{text-align:center;font-weight:900;margin:10px 0 2px}
-.combo-card .cprice{text-align:center;font-size:22px;font-weight:900;margin:6px 0 12px}
-.combo-card .cbtn{margin:0 14px 16px}
+.combo-card .recv{text-align:center;font-weight:900;margin:10px 0 2px;font-size:16px}
+.combo-card .cprice{text-align:center;font-size:28px;font-weight:900;margin:6px 0 12px}
+.combo-card .cbtn{margin:0 14px 16px;font-size:16px;padding:14px}
 .off-store-bar{display:grid;gap:10px;margin:10px 0}
 .wmodal{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:60;display:flex;align-items:center;justify-content:center;padding:16px}
 .wmodal-box{background:#fff;border-radius:18px;max-width:520px;width:100%;padding:26px 22px;text-align:center;max-height:92vh;overflow:auto}
@@ -330,6 +343,15 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 .lp-dream .lp-cta{max-width:340px;margin-left:auto;margin-right:auto}
 .lp-dream .lp-dream-note{font-size:12px;color:#9c937a;margin:10px 0 0;line-height:1.5}
 @media(max-width:700px){.lp-dream{padding:26px 18px}.lp-dream-steps{grid-template-columns:1fr 1fr;gap:10px}.lp-dream-step b{font-size:22px}}
+.cta-strip{max-width:1200px;margin:18px auto;padding:16px;border:1px solid #e5d9a8;background:#fffbe8;border-radius:12px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cta-strip b{font-size:17px}
+.cta-strip p{margin:2px 0 0;color:#555;font-size:14px}
+.fs-step{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid #e5d9a8;border-radius:10px;padding:12px;margin-bottom:10px;font-size:16px;line-height:1.5;cursor:pointer}
+.fs-step input{width:22px;height:22px;margin-top:2px;flex:none;cursor:pointer}
+.fs-step.done b{text-decoration:line-through;color:#888}
+.fs-msg{background:#fff;border:1px solid #e5d9a8;border-radius:10px;padding:12px;margin-bottom:10px}
+.fs-msg p{margin:0 0 8px;font-size:15px;line-height:1.55}
+@media(max-width:700px){.cta-strip{margin:14px 16px}}
 </style>
 </head>
 <body>
@@ -358,6 +380,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <section class="launch-feature"><img src="img/arte-de-viver.jpg" alt="فن العيش — perfume de nicho, frasco inspirado no Museu do Futuro de Dubai"><div><span class="line-label">Lançamento em breve · Perfume de Nicho</span><h2><span dir="rtl" lang="ar">فن العيش</span></h2><p>Perfume de nicho, com frasco inspirado no Museu do Futuro de Dubai. Preço e data de lançamento a definir.</p><button class="btn gold" onclick="notifyLaunch('arteviver')">Avise-me quando lançar</button> <button class="hbtn" onclick="openModal('arteviver')">Ver detalhes</button></div></section>
 <main>
 <section><h2 class="center">Para Você</h2><p class="sub center"><a href="#/"><b>VER TUDO →</b></a></p><div class="benefits"><div>Parcele em até 3x sem juros</div><div>Frete grátis acima de R$ 149,99</div><div>Envio rápido para todo Brasil</div><div>Pix e cartão de crédito</div></div><div class="grid" id="shelfPara" style="margin-top:14px"></div></section>
+<section class="cta-strip"><div><b>Quer ganhar com a Vivarth?</b><p>Revenda com até 50% de desconto, 20 formas de ganho e seu próprio link de indicação.</p></div><a class="btn gold" href="#/consultor" style="text-decoration:none">Seja um consultor</a></section>
 <section id="secLinhas"><h2>Nossas Linhas</h2><div class="lines">
 <div class="line gold"><img src="img/gold-00.jpg" alt="Vivarth Gold Nº 00"><h3>Vivarth Gold</h3><p>Perfumes numerados Nº 00 a 99. R$ 119,99.</p><a href="#secGold"><b>Conhecer a linha →</b></a></div>
 <div class="line"><img src="img/body-splash-n00.jpg" alt="Body Splash Vivarth N-00"><h3>Body Splash</h3><p>Masculino e feminino. R$ 59,99.</p><a href="#/?cat=Body Splash"><b>Conhecer a linha →</b></a></div>
@@ -460,6 +483,18 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <button type="button" class="lp-cta" onclick="scrollLead()">Fazer meu cadastro</button>
 </section>
 
+<section>
+<h2>Seus primeiros 3 dias</h2>
+<p class="sub">O que acontece depois do cadastro — passo a passo, com a ajuda do seu patrocinador.</p>
+<div class="lp-benefits">
+<div class="lp-benefit"><span class="ic">1</span><div><h3>Dia 1 — Faça sua lista</h3><p>Escreva 20 pessoas que usam cosméticos ou querem uma renda extra. É da sua lista que saem as primeiras vendas e indicações.</p></div></div>
+<div class="lp-benefit"><span class="ic">2</span><div><h3>Dia 2 — Convide</h3><p>Chame as pessoas da lista com uma mensagem curta: mostre o produto ou a oportunidade em poucos minutos, sem textão.</p></div></div>
+<div class="lp-benefit"><span class="ic">3</span><div><h3>Dia 3 — Apresente e cadastre</h3><p>Mostre o plano em uma reunião de 20 minutos, presencial ou por vídeo, e cadastre seus 2 primeiros diretos com o seu link.</p></div></div>
+</div>
+<p style="font-size:13px;color:#666;text-align:center">Seu patrocinador acompanha suas primeiras apresentações. Meta do primeiro mês: chegar a Vendedor, com 300 pontos.</p>
+<button type="button" class="lp-cta" onclick="scrollLead()">Começar agora</button>
+</section>
+
 <section class="lp-dream">
 <h2>Mudar de vida começa com um passo</h2>
 <p class="sub">Não é promessa de dinheiro fácil. É um plano, passo a passo, para quem trabalha de verdade.</p>
@@ -559,7 +594,8 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <details class="faqItem"><summary aria-expanded="false">Há alguma taxa para ser consultor?</summary><p>Não há taxa de cadastro. Para começar a vender, você adquire um dos kits.</p></details>
 <details class="faqItem"><summary aria-expanded="false">Em quanto tempo começo a vender?</summary><p>Logo após o pagamento do kit, com ID e Escritório liberados.</p></details>
 <details class="faqItem"><summary aria-expanded="false">Já tenho cadastro. Como volto?</summary><p>Entre no Escritório Virtual com seu e-mail e senha.</p></details>
-<details class="faqItem"><summary aria-expanded="false">Como funciona o plano de carreira?</summary><p>O plano de carreira, com bônus e premiações, está sendo definido com calma.</p></details>
+<details class="faqItem"><summary aria-expanded="false">Como funciona o plano de carreira?</summary><p>São 7 níveis, de Iniciante a Lenda, por pontos das suas vendas e da sua rede, com prêmios por nível. Os detalhes estão no Escritório Virtual.</p></details>
+<details class="faqItem"><summary aria-expanded="false">A Vivarth é pirâmide?</summary><p>Não. O ganho vem da venda de produtos: você compra com desconto e revende, e os bônus são calculados sobre vendas e indicações com kit. Ninguém precisa indicar para ganhar na revenda.</p></details>
 <details class="faqItem"><summary aria-expanded="false">Como funciona o ID e o link de indicação?</summary><p>Cada consultor tem um ID único e um link próprio para indicar pessoas.</p></details>
 <details class="faqItem"><summary aria-expanded="false">E os documentos?</summary><p>Foto do documento, do rosto e endereço você envia depois, pelo Escritório.</p></details>
 <button type="button" class="lp-cta" onclick="scrollLead()">Comece agora</button>
@@ -603,6 +639,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 </div>
 <div class="off-tabs" id="offTabs">
 <button type="button" data-tab="overview" class="on" onclick="officeTab('overview')">Visão geral</button>
+<button type="button" data-tab="start" onclick="officeTab('start')">Comece aqui</button>
 <button type="button" data-tab="store" onclick="officeTab('store')">Loja com desconto</button>
 <button type="button" data-tab="earnings" onclick="officeTab('earnings')">Ganhos</button>
 <button type="button" data-tab="network" onclick="officeTab('network')">Minha rede</button>
@@ -619,14 +656,14 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <div id="offPayBox" style="display:none"></div>
 <h2>Seu resumo</h2>
 <div class="kpi">
-<div><span>Total ganho</span><b id="offTotal">R$ 0,00</b><span style="font-size:14px;color:#666">comissões registradas</span></div>
-<div><span>Para sacar</span><b id="offAvailable">R$ 0,00</b><span style="font-size:14px;color:#666">liberado para saque</span></div>
-<div><span>Neste mês</span><b id="offMonthTotal">R$ 0,00</b><span style="font-size:14px;color:#666">registrados no extrato</span></div>
+<div><span>Total ganho</span><b id="offTotal">R$ 0,00</b><span style="font-size:16px;color:#666">comissões registradas</span></div>
+<div><span>Para sacar</span><b id="offAvailable">R$ 0,00</b><span style="font-size:16px;color:#666">liberado para saque</span></div>
+<div><span>Neste mês</span><b id="offMonthTotal">R$ 0,00</b><span style="font-size:16px;color:#666">registrados no extrato</span></div>
 <div><span>Pontos pessoais</span><b id="offPP">0 PV</b></div>
 <div><span>Pontos de grupo</span><b id="offPG">0 PV</b></div>
 <div><span>Pedidos indicados</span><b id="offRefOrders">0</b></div>
 <div><span>Pessoas na rede</span><b id="offNetworkCount">0</b></div>
-<div><span>Bloqueado</span><b id="offBlocked">R$ 0,00</b><span style="font-size:14px;color:#666">libera com documento aprovado</span></div>
+<div><span>Bloqueado</span><b id="offBlocked">R$ 0,00</b><span style="font-size:16px;color:#666">libera com documento aprovado</span></div>
 </div>
 <h2>Plano de carreira</h2>
 <div id="offCareer" style="border:1px solid #e5d9a8;background:#fffbe8;border-radius:10px;padding:12px;margin-bottom:12px">
@@ -635,55 +672,51 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <h3>Seu nível</h3>
 <p style="margin:0;font-size:18px">Seu nível: <b id="offCareerLevel">Iniciante</b></p>
 <p style="margin:4px 0 0;color:#555">Você tem <b id="offCareerPoints">0 pontos</b> (<span id="offCareerPPPG">0 PP • 0 PG</span> — 1 ponto = R$ 1,00 em vendas). <span id="offCareerNext">Faltam 300 pontos pessoais para Vendedor.</span></p>
-<div style="background:#eee;border-radius:7px;height:14px;margin:8px 0"><div id="offCareerBar" style="background:#c9a227;height:14px;border-radius:7px;width:0%"></div></div>
-<p style="margin:6px 0 0;font-size:15px" id="offCareerLines">Suas linhas ativas: <b>0</b></p>
-<p style="margin:6px 0 0;font-size:15px" id="offCareerGoal">Sua próxima meta: <b>Vendedor</b> — faltam 300 pontos pessoais.</p>
-<p style="margin:6px 0 0;font-size:14px;color:#666" id="offCareerNote">A partir de Líder você pode criar sua própria rede. Demais benefícios por nível em breve — a definir.</p>
+<div style="background:#eee;border-radius:9px;height:18px;margin:8px 0"><div id="offCareerBar" style="background:#c9a227;height:18px;border-radius:9px;width:0%"></div></div>
+<p style="margin:6px 0 0;font-size:16px" id="offCareerLines">Suas linhas ativas: <b>0</b></p>
+<p style="margin:6px 0 0;font-size:16px" id="offCareerGoal">Sua próxima meta: <b>Vendedor</b> — faltam 300 pontos pessoais.</p>
+<p style="margin:6px 0 0;font-size:16px;color:#666" id="offCareerNote">A partir de Líder você pode criar sua própria rede. Demais benefícios por nível em breve — a definir.</p>
 </div>
 <div class="career-card">
 <h3>Ativação do mês</h3>
-<p style="margin:0;font-size:15px" id="offActivationMonth">Ativação deste mês: <b>0/200 pontos</b></p>
-<div style="background:#eee;border-radius:7px;height:14px;margin:8px 0"><div id="offActivationBar" style="background:#137333;height:14px;border-radius:7px;width:0%"></div></div>
-<p style="margin:0;font-size:14px;color:#666" id="offActivationNote">Para receber os bônus deste mês, ative com 200 pontos pessoais (R$ 200,00 em compras).</p>
+<p style="margin:0;font-size:16px" id="offActivationMonth">Ativação deste mês: <b>0/200 pontos</b></p>
+<div style="background:#eee;border-radius:9px;height:18px;margin:8px 0"><div id="offActivationBar" style="background:#137333;height:18px;border-radius:9px;width:0%"></div></div>
+<p style="margin:0;font-size:16px;color:#666" id="offActivationNote">Para receber os bônus deste mês, ative com 200 pontos pessoais (R$ 200,00 em compras).</p>
 </div>
 <div class="career-card">
 <h3>Metas do mês</h3>
-<p style="margin:0 0 4px;font-size:15px"><b>Termômetro de metas</b></p>
-<p style="margin:0;font-size:15px" id="offThermoLabel">Carregando sua meta...</p>
-<div style="background:#eee;border-radius:8px;height:16px;margin:8px 0"><div id="offThermoBar" style="background:#c9a227;height:16px;border-radius:8px;width:0%"></div></div>
-<p style="margin:0;font-size:15px" id="offThermoMissing"></p>
-<p style="margin:8px 0 4px;font-size:15px"><b>Meta mensal de treinamentos</b></p>
-<p style="margin:0;font-size:15px" id="offTrainingGoalLabel">Meta deste mês: 4 treinamentos ou reuniões.</p>
-<div style="background:#eee;border-radius:8px;height:16px;margin:8px 0"><div id="offTrainingGoalBar" style="background:#137333;height:16px;border-radius:8px;width:0%"></div></div>
-<p style="margin:0;font-size:15px" id="offTrainingGoalMissing"></p>
-<p style="margin:8px 0 0;font-size:15px" id="offActivityPoints">Pontos de atividade neste mês: <b>0</b> — faltam 200 para R$ 20,00 em cashback.</p>
+<p style="margin:0 0 4px;font-size:16px"><b>Termômetro de metas</b></p>
+<p style="margin:0;font-size:16px" id="offThermoLabel">Carregando sua meta...</p>
+<div style="background:#eee;border-radius:9px;height:18px;margin:8px 0"><div id="offThermoBar" style="background:#c9a227;height:18px;border-radius:9px;width:0%"></div></div>
+<p style="margin:0;font-size:16px" id="offThermoMissing"></p>
+<p style="margin:8px 0 4px;font-size:16px"><b>Meta mensal de treinamentos</b></p>
+<p style="margin:0;font-size:16px" id="offTrainingGoalLabel">Meta deste mês: 4 treinamentos ou reuniões.</p>
+<div style="background:#eee;border-radius:9px;height:18px;margin:8px 0"><div id="offTrainingGoalBar" style="background:#137333;height:18px;border-radius:9px;width:0%"></div></div>
+<p style="margin:0;font-size:16px" id="offTrainingGoalMissing"></p>
+<p style="margin:8px 0 0;font-size:16px" id="offActivityPoints">Pontos de atividade neste mês: <b>0</b> — faltam 200 para R$ 20,00 em cashback.</p>
 </div>
 </div>
-<details style="margin-top:8px"><summary style="cursor:pointer;font-size:15px">Ver a escada de níveis</summary>
-<table style="margin-top:6px;font-size:14.5px"><tr><th>Nível</th><th>PP</th><th>PG</th><th>Linhas ativas</th></tr>
-<tr><td>Iniciante</td><td>0</td><td>—</td><td>—</td></tr><tr><td>Vendedor</td><td>300</td><td>—</td><td>—</td></tr>
-<tr><td>Líder</td><td>1.099</td><td>—</td><td>—</td></tr><tr><td>Estrela</td><td>200</td><td>5.000</td><td>2</td></tr>
-<tr><td>Safira</td><td>200</td><td>15.000</td><td>3</td></tr>
-<tr><td>Diamante Vivarth</td><td>200</td><td>50.000</td><td>4</td></tr><tr><td>Lenda</td><td>600</td><td>100.000 *</td><td>6</td></tr></table>
-<p style="font-size:14px;color:#666">* Corte do Lenda (100.000 PG) é inicial, a confirmar. PP = pontos pessoais (suas vendas), PG = pontos de grupo (vendas da sua rede), 1 ponto = R$ 1,00. O nível sobe por PP + PG, independente do kit de entrada. Com o kit Premium (1.099 pontos pessoais) você já entra como Líder, com 50% de desconto. Todo mês é preciso ativar com 200 pontos pessoais para receber os bônus daquele mês.</p>
-<h3 style="margin:12px 0 4px">Premiações previstas por nível</h3>
-<p style="font-size:14px;color:#666;margin:0 0 6px">Plano inicial — as premiações e os cortes podem ser ajustados. Nenhum prêmio tem data ou modelo garantido.</p>
-<table style="font-size:14.5px"><tr><th>Nível</th><th>Premiações previstas</th></tr>
-<tr><td>Iniciante</td><td>Em breve — a definir</td></tr>
-<tr><td>Vendedor</td><td>Prêmio em dinheiro</td></tr>
-<tr><td>Líder</td><td>Viagens</td></tr>
-<tr><td>Estrela</td><td>iPhone</td></tr>
-<tr><td>Safira</td><td>Relógio</td></tr>
-<tr><td>Diamante Vivarth</td><td>Cruzeiro e relógios (Rolex)</td></tr>
-<tr><td>Lenda</td><td>Carros (inclusive importado) e viagem de luxo</td></tr></table></details>
+<details style="margin-top:8px"><summary style="cursor:pointer;font-size:16px">Ver a escada de níveis</summary>
+<div class="career-levels">
+<div class="career-level"><h3>Iniciante</h3><p class="cl-req">0 PP</p><p class="cl-prize">Prêmio: <b>Em breve — a definir</b></p></div>
+<div class="career-level"><h3>Vendedor</h3><p class="cl-req">300 PP</p><p class="cl-prize">Prêmio: <b>Prêmio em dinheiro</b></p></div>
+<div class="career-level"><h3>Líder</h3><p class="cl-req">1.099 PP</p><p class="cl-prize">Prêmio: <b>Viagens</b></p></div>
+<div class="career-level"><h3>Estrela</h3><p class="cl-req">200 PP • 5.000 PG • 2 linhas ativas</p><p class="cl-prize">Prêmio: <b>iPhone</b></p></div>
+<div class="career-level"><h3>Safira</h3><p class="cl-req">200 PP • 15.000 PG • 3 linhas ativas</p><p class="cl-prize">Prêmio: <b>Relógio</b></p></div>
+<div class="career-level"><h3>Diamante Vivarth</h3><p class="cl-req">200 PP • 50.000 PG • 4 linhas ativas</p><p class="cl-prize">Prêmio: <b>Cruzeiro e relógios (Rolex)</b></p></div>
+<div class="career-level"><h3>Lenda</h3><p class="cl-req">600 PP • 100.000 PG * • 6 linhas ativas</p><p class="cl-prize">Prêmio: <b>Carros (inclusive importado) e viagem de luxo</b></p></div>
+</div>
+<p style="font-size:16px;color:#666">* Corte do Lenda (100.000 PG) é inicial, a confirmar. PP = pontos pessoais (suas vendas), PG = pontos de grupo (vendas da sua rede), 1 ponto = R$ 1,00. O nível sobe por PP + PG, independente do kit de entrada. Com o kit Premium (1.099 pontos pessoais) você já entra como Líder, com 50% de desconto. Todo mês é preciso ativar com 200 pontos pessoais para receber os bônus daquele mês.</p>
+<p style="font-size:16px;color:#666;margin:6px 0 0">Plano inicial — as premiações e os cortes podem ser ajustados. Nenhum prêmio tem data ou modelo garantido.</p></details>
 </div>
 <h2>Prêmios mensais por meta</h2>
 <div id="offMonthlyPrizes" style="border:1px solid #e5d9a8;background:#fffbe8;border-radius:10px;padding:12px;margin-bottom:12px">
-<p style="margin:0;font-size:14px;color:#555">Recompensas mensais por pontuação — em breve, a definir. Nenhuma recompensa tem entrega garantida nem é enviada automaticamente.</p>
-<table style="margin-top:8px;font-size:14.5px"><tr><th>Meta do mês</th><th>Recompensa</th></tr>
-<tr><td>Pontuação mensal — faixa a definir</td><td>Camisa Vivarth</td></tr>
-<tr><td>Pontuação mensal — outra faixa a definir</td><td>Copo Vivarth</td></tr></table>
-<p style="margin:8px 0 0;font-size:14px;color:#666">As pontuações de cada faixa e as demais recompensas serão definidas. Exemplos do plano: bater uma pontuação no mês ganha uma camisa; outra pontuação ganha um copo.</p>
+<p style="margin:0;font-size:16px;color:#555">Recompensas mensais por pontuação — em breve, a definir. Nenhuma recompensa tem entrega garantida nem é enviada automaticamente.</p>
+<div class="career-levels">
+<div class="career-level"><h3>Camisa Vivarth</h3><p class="cl-req">Pontuação mensal — faixa a definir</p></div>
+<div class="career-level"><h3>Copo Vivarth</h3><p class="cl-req">Pontuação mensal — outra faixa a definir</p></div>
+</div>
+<p style="margin:8px 0 0;font-size:16px;color:#666">As pontuações de cada faixa e as demais recompensas serão definidas. Exemplos do plano: bater uma pontuação no mês ganha uma camisa; outra pontuação ganha um copo.</p>
 </div>
 <h2>Seu potencial de ganhos</h2>
 <div id="offPotential" style="border:1px solid #e5d9a8;background:#fffbe8;border-radius:10px;padding:12px;margin-bottom:12px"></div>
@@ -692,6 +725,23 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <div id="offPendencias"></div>
 <h2>Seus pedidos</h2>
 <div id="offOrders"><p>Nenhum pedido registrado ainda.</p></div>
+</section>
+<section class="off-panel" id="tab-start">
+<h2>Seus primeiros 3 dias</h2>
+<p class="sub">O passo a passo para começar a vender e indicar — marque cada passo quando concluir. Seu patrocinador acompanha suas primeiras apresentações: peça ajuda a ele.</p>
+<div id="fsList">
+<label class="fs-step"><input type="checkbox" onchange="fsToggle(0,this.checked)"><span><b>Dia 1 — Faça sua lista.</b> Escreva 20 pessoas que usam cosméticos ou querem uma renda extra. É da sua lista que saem as primeiras vendas e indicações.</span></label>
+<label class="fs-step"><input type="checkbox" onchange="fsToggle(1,this.checked)"><span><b>Dia 1 — Faça seu primeiro pedido com desconto.</b> Na aba Loja com desconto, monte seu estoque e ative o mês com 200 pontos.</span></label>
+<label class="fs-step"><input type="checkbox" onchange="fsToggle(2,this.checked)"><span><b>Dia 2 — Convide 5 pessoas da lista.</b> Use uma mensagem pronta da aba Indicar. Convite curto, de poucos minutos — sem textão.</span></label>
+<label class="fs-step"><input type="checkbox" onchange="fsToggle(3,this.checked)"><span><b>Dia 3 — Faça sua primeira reunião.</b> Mostre o plano em 20 minutos, presencial ou por vídeo, com o seu patrocinador junto.</span></label>
+<label class="fs-step"><input type="checkbox" onchange="fsToggle(4,this.checked)"><span><b>Dia 3 — Cadastre seus 2 primeiros diretos.</b> Envie seu link de indicação e acompanhe o cadastro deles na aba Minha rede.</span></label>
+<label class="fs-step"><input type="checkbox" onchange="fsToggle(5,this.checked)"><span><b>Primeira semana — Marque uma reunião em casa.</b> Convide 5 pessoas da lista para conhecer os produtos e o plano.</span></label>
+</div>
+<p class="sub" id="fsDone"></p>
+<h2>Reuniões e eventos</h2>
+<p class="sub">As reuniões presenciais da Vivarth começam quando tivermos 10 consultores. Enquanto isso, faça suas reuniões 1 a 1 e em casa, com o seu patrocinador. A primeira reunião oficial será anunciada aqui.</p>
+<h2>Sua meta do primeiro mês</h2>
+<p class="sub">Chegar a <b>Vendedor</b>, com 300 pontos pessoais — e ativar o mês com 200 pontos para receber os bônus. Acompanhe seu progresso na Visão geral, em Plano de carreira.</p>
 </section>
 <section class="off-panel" id="tab-store">
 <h2>Loja com desconto</h2>
@@ -792,6 +842,12 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <p class="note"><span id="offLink2"></span><br><button class="btn gold" style="margin-top:8px" onclick="copyLink()">Copiar meu link</button> <button class="btn" style="margin-top:8px" onclick="shareWhats()">Divulgar no WhatsApp</button></p>
 <h2>Indicar produtos</h2><p class="sub">Link já com o seu ID. Cada pessoa que entrar com um kit pelo seu link rende bônus fixo para você: R$ 50,00 (Básico), R$ 200,00 (Intermediário) ou R$ 500,00 (Premium).</p>
 <div class="off-grid" id="offShare"></div>
+<h2>Mensagens prontas para divulgar</h2>
+<p class="sub">Copie, cole no WhatsApp e ajuste com o seu nome. Use o seu link de indicação da aba acima.</p>
+<div class="fs-msg"><p><b>Convite curto:</b> “Oi! Comecei um negócio com perfumes e cosméticos e estou montando minha equipe. Quer que eu te mostre como funciona? São só 5 minutinhos.”</p><button class="hbtn" onclick="copyMsg('msgInvite')">Copiar convite</button></div>
+<div class="fs-msg"><p><b>Produto:</b> “Chegou o Vivarth Gold Nº 00 — perfume marcante, com fixação de até 8 horas na pele. R$ 119,99. Me chama que eu te mostro!”</p><button class="hbtn" onclick="copyMsg('msgProduct')">Copiar texto do produto</button></div>
+<div class="fs-msg"><p><b>Oportunidade:</b> “Quer uma renda extra vendendo perfumes? Na Vivarth você começa com um kit, compra com até 50% de desconto e tem 20 formas de ganho. Me chama no WhatsApp que eu te explico.”</p><button class="hbtn" onclick="copyMsg('msgOpp')">Copiar texto da oportunidade</button></div>
+<p class="sub">A apresentação completa da Vivarth para mostrar nas reuniões chega em breve para download aqui.</p>
 </section>
 <section class="off-panel" id="tab-profile">
 <h2>Dados complementares</h2>
@@ -898,7 +954,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <h1>Trabalhe Conosco</h1><p>Envie seus dados e seu currículo.</p>
 <form onsubmit="return saveLead(event,'trabalho')">
 <input required placeholder="Nome completo" name="nome"><label>Data de nascimento<input required type="date" name="nascimento"></label><input required placeholder="Telefone" name="celular"><input required type="email" placeholder="E-mail" name="email"><label>Currículo (PDF)<input type="file" accept=".pdf,.doc,.docx" name="curriculo"></label>
-<button class="btn">Enviar currículo</button><p id="trOk"></p></form>
+<button class="btn">Enviar currículo</button><p id="wkOk"></p></form>
 </main></div>
 
 <!-- PÁGINAS DE AJUDA E INSTITUCIONAIS -->
@@ -2829,6 +2885,10 @@ function requestWithdraw(){
   lsSet('vivarth_withdrawals',list);
   box.innerHTML='<p class="note"><b>Solicitação de saque de '+br(available)+' registrada.</b> O pagamento depende do dono da Vivarth — fale com ele pelo WhatsApp para confirmar. Nenhum prazo foi prometido.</p>';
 }
+function ordersCardsHtml(items){
+  if(!items||!items.length) return '';
+  return '<div class="order-cards">'+items.map(function(o){ return '<div class="order-card"><div class="order-top"><b>'+o.label+'</b><b class="order-total">'+o.total+'</b></div><div class="order-meta">'+o.date+' • '+o.payment+'</div><div class="order-pv">'+o.pv+'</div></div>'; }).join('')+'</div>';
+}
 function ledgerHtml(entries){
   if(!entries||!entries.length) return '<p>Nenhum lançamento ainda. Vendas e kits da sua rede aparecem aqui.</p>';
   return entries.map(function(e){ return '<div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px;margin-bottom:12px"><div style="font-size:16px;font-weight:700">'+esc(e.description||e.kind||'')+'</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0">'+br(Number(e.amount)||0)+'</div><div style="font-size:14px;line-height:1.5;color:#444">'+String(e.created_at||'').slice(0,10)+' • Nível '+(e.level||'—')+' • '+(e.pv||0)+' PV'+(e.origin?'<br>Trilha: '+esc(e.origin):'')+'</div></div>'; }).join('');
@@ -3060,8 +3120,8 @@ async function renderOfficeSb(){
   renderNetworkTable(net,orders,false);
   document.getElementById('offLedger').innerHTML=ledgerHtml(ledgerSb);
   renderBonusTrails(ledgerSb,extraSb);
-  const kitRow=(me.payment_status==='confirmado'&&me.kit)?'<tr><td>Kit '+esc(me.kit)+' (ativação)</td><td>'+String(me.payment_confirmed_at||'').slice(0,10)+'</td><td>'+br(kitOf(me.kit).price)+'</td><td>'+esc(me.payment_method||'Pix')+' (simulado)</td><td>'+kitOf(me.kit).pv+' PV</td></tr>':'';
-  document.getElementById('offOrders').innerHTML=(kitRow||orders.length)?('<table><tr><th>Pedido</th><th>Data</th><th>Total</th><th>Pagamento</th><th>PV</th></tr>'+kitRow+orders.map(o=>'<tr><td>'+esc(o.order_no)+'</td><td>'+String(o.created_at||'').slice(0,10)+'</td><td>'+br(Number(o.total))+'</td><td>'+esc(o.payment)+'</td><td>'+o.pv_total+' PV</td></tr>').join('')+'</table>'):'<p>Nenhum pedido registrado ainda. Compre na loja logado ou divulgue seu link para somar pontos.</p>';
+  const orderItems=((me.payment_status==='confirmado'&&me.kit)?[{label:'Kit '+esc(me.kit)+' (ativação)',date:String(me.payment_confirmed_at||'').slice(0,10),total:br(kitOf(me.kit).price),payment:esc(me.payment_method||'Pix')+' (simulado)',pv:kitOf(me.kit).pv+' PV'}]:[]).concat(orders.map(function(o){ return {label:esc(o.order_no),date:String(o.created_at||'').slice(0,10),total:br(Number(o.total)),payment:esc(o.payment),pv:o.pv_total+' PV'}; }));
+  document.getElementById('offOrders').innerHTML=orderItems.length?ordersCardsHtml(orderItems):'<p>Nenhum pedido registrado ainda. Compre na loja logado ou divulgue seu link para somar pontos.</p>';
   document.getElementById('offMySales').textContent=br(Number(s.my_sales)||0);
   document.getElementById('offMySalesPV').textContent=pp+' PV';
   document.getElementById('offGroupSales').textContent=br(Number(s.group_sales)||0);
@@ -3171,8 +3231,8 @@ function renderOffice(){ if(sb){ return renderOfficeSb(); } const me=session?ls(
  document.getElementById('offLedger').innerHTML=ledgerHtml(entries);
  renderBonusTrails(entries,extraDemo);
  renderPotential(me,entries,direct.length);
- const kitRow2=(me.payment_status==='confirmado'&&me.kit)?'<tr><td>'+String(me.payment_confirmed_at||'').slice(0,10)+' — Kit '+esc(me.kit)+' (ativação)</td><td>'+br(myKit.price)+'</td><td>'+esc(me.payment_method||'Pix')+' (simulado)</td><td>'+myKit.pv+' PV</td></tr>':'';
- document.getElementById('offOrders').innerHTML=(kitRow2||myOrders.length)?('<table><tr><th>Data</th><th>Total</th><th>Pagamento</th><th>PV</th></tr>'+kitRow2+myOrders.map(o=>'<tr><td>'+(o.created_at||'').slice(0,10)+'</td><td>'+br(o.total)+'</td><td>'+o.payment+'</td><td>'+pvOf([o])+' PV</td></tr>').join('')+'</table>'):'<p>Nenhum pedido registrado ainda. Compre na loja logado com seu código para somar pontos.</p>';
+ const orderItems2=((me.payment_status==='confirmado'&&me.kit)?[{label:'Kit '+esc(me.kit)+' (ativação)',date:String(me.payment_confirmed_at||'').slice(0,10),total:br(myKit.price),payment:esc(me.payment_method||'Pix')+' (simulado)',pv:myKit.pv+' PV'}]:[]).concat(myOrders.map(function(o){ return {label:'Pedido '+esc(o.order_no||''),date:String(o.created_at||'').slice(0,10),total:br(o.total),payment:esc(o.payment),pv:pvOf([o])+' PV'}; }));
+ document.getElementById('offOrders').innerHTML=orderItems2.length?ordersCardsHtml(orderItems2):'<p>Nenhum pedido registrado ainda. Compre na loja logado com seu código para somar pontos.</p>';
  const groupSales=net.reduce((a,c)=>a+c.sales,0), mySales=totOf(myOrders)+(me.payment_status==='confirmado'?myKit.price:0);
  document.getElementById('offMySales').textContent=br(mySales);
  document.getElementById('offMySalesPV').textContent=pp+' PV';
@@ -3222,6 +3282,7 @@ function officeTab(name){
   document.querySelectorAll('#offTabs button').forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-tab')===name); });
   document.querySelectorAll('.off-panel').forEach(function(p){ p.classList.toggle('on',p.id==='tab-'+name); });
   if(name==='store') renderOfficeProducts();
+  if(name==='start') fsRender();
 }
 function renderOfficeStoreCats(){
   const el=document.getElementById('offStoreCats'); if(!el) return;
@@ -3401,6 +3462,10 @@ function officeRegisterPerson(){
   route();
 }
 function copyLink(){ const t=document.getElementById('offLink').textContent; if(navigator.clipboard) navigator.clipboard.writeText(t); alert('Link copiado: '+t); }
+function fsToggle(i,on){ try{ var s=JSON.parse(localStorage.getItem('vivarth_first_steps')||'[]'); s[i]=!!on; localStorage.setItem('vivarth_first_steps',JSON.stringify(s)); fsRender(); }catch(e){} }
+function fsRender(){ try{ var s=JSON.parse(localStorage.getItem('vivarth_first_steps')||'[]'); var boxes=document.querySelectorAll('#fsList .fs-step input'); var done=0; boxes.forEach(function(b,idx){ b.checked=!!s[idx]; if(b.closest) b.closest('.fs-step').classList.toggle('done',!!s[idx]); if(s[idx]) done++; }); var el=document.getElementById('fsDone'); if(el) el.textContent=done?('Você concluiu '+done+' de '+boxes.length+' passos. Continue — o próximo passo é o mais importante.'):'Marque cada passo quando concluir.'; }catch(e){} }
+var FS_MSGS={msgInvite:'Oi! Comecei um negócio com perfumes e cosméticos e estou montando minha equipe. Quer que eu te mostre como funciona? São só 5 minutinhos.',msgProduct:'Chegou o Vivarth Gold Nº 00 — perfume marcante, com fixação de até 8 horas na pele. R$ 119,99. Me chama que eu te mostro!',msgOpp:'Quer uma renda extra vendendo perfumes? Na Vivarth você começa com um kit, compra com até 50% de desconto e tem 20 formas de ganho. Me chama no WhatsApp que eu te explico.'};
+function copyMsg(k){ var t=FS_MSGS[k]||''; if(navigator.clipboard) navigator.clipboard.writeText(t); alert('Mensagem copiada. Cole no WhatsApp e ajuste com o seu nome.'); }
 function shareWhats(){ const t=document.getElementById('offLink').textContent; window.open('https://wa.me/?text='+encodeURIComponent('Conheça a Vivarth e ganhe até 50% revendendo: '+t),'_blank'); }
 async function savePayment(e){ e.preventDefault();
  if(sb){ if(!sbUser) return false;
@@ -3438,11 +3503,11 @@ async function saveLead(e,type){e.preventDefault();const d={};new FormData(e.tar
    const r=await sb.from(table).insert([row]);
    const msg=r.error?sbMsg(r.error,'Não foi possível enviar. Tente de novo.'):'Cadastro enviado! Nossa equipe vai analisar e entrar em contato.';
    if(type==='divulgador')document.getElementById('divOk').textContent=msg;
-   if(type==='trabalho')document.getElementById('trOk').textContent=msg;
+   if(type==='trabalho')document.getElementById('wkOk').textContent=msg;
    if(!r.error)e.target.reset();
    return false;
  }
- await saveRecord(table,d);const msg='Cadastro enviado! Nossa equipe vai analisar e entrar em contato.';if(type==='divulgador')document.getElementById('divOk').textContent=msg;if(type==='trabalho')document.getElementById('trOk').textContent=msg;e.target.reset();return false;}
+ await saveRecord(table,d);const msg='Cadastro enviado! Nossa equipe vai analisar e entrar em contato.';if(type==='divulgador')document.getElementById('divOk').textContent=msg;if(type==='trabalho')document.getElementById('wkOk').textContent=msg;e.target.reset();return false;}
 function scrollLead(){ const el=document.getElementById('cadastroCard')||document.getElementById('lead'); if(el&&el.scrollIntoView) try{el.scrollIntoView({behavior:'smooth'});}catch(e){} const f=document.getElementById('leadCpf'); if(f) setTimeout(function(){ try{f.focus({preventScroll:true});}catch(e){} },450); }
 let simQty={};
 let simKit='Intermediário';
