@@ -9,6 +9,7 @@
 // a saída é rodar o mesmo handler num runtime Node em vez de Edge
 // Function (ver pagamento-efi-preparacao.md).
 import https from "node:https";
+import { Buffer } from "node:buffer";
 
 export interface HttpResult {
   status: number;
