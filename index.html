@@ -55,6 +55,26 @@ section{margin:26px 0}h2{font-size:24px;margin:0 0 4px}.sub{color:var(--mut);mar
 .goldHero{max-width:340px;margin:14px auto;border-radius:16px;overflow:hidden}.goldHero img{width:100%;display:block}.goldSearch{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}.goldSearch input{flex:1;min-width:140px;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px}.goldSearch .btn{padding:12px 18px}.goldErr{color:#b00;font-weight:700}
 .goldDetail{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff;display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}.goldDetail .gd-ph{width:180px;height:220px;flex:none;background:#faf6ec;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center}.goldDetail .gd-ph img{width:100%;height:100%;object-fit:cover}.goldDetail .gd-bd{flex:1;min-width:220px}.goldDetail h3{margin:0 0 6px;font-size:20px}.goldDetail .gd-soon{color:#888;font-weight:700}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+/* Prateleiras horizontais da loja (estilo Hinode): passar o dedo para o lado */
+.shelf{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:8px;scrollbar-width:thin}
+.shelf::-webkit-scrollbar{height:6px}
+.shelf::-webkit-scrollbar-thumb{background:#ddd;border-radius:3px}
+.shelf .card{flex:0 0 170px;scroll-snap-align:start}
+@media(min-width:701px){.shelf .card{flex-basis:210px}}
+/* Faixa fixa do patrocinador no topo da loja (estilo Hinode) */
+#sponsorBanner{position:sticky;top:0;z-index:60;background:#111;color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.sp-bar{max-width:1200px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:10px}
+.sp-avatar{flex:none;width:34px;height:34px;border-radius:50%;background:var(--gold2);color:#111;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px}
+.sp-main{flex:1;min-width:0}
+.sp-main #sponsorText{font-size:14px;display:block;line-height:1.35}
+.sp-main #sponsorText a{color:var(--gold2)}
+.sp-ship{display:flex;align-items:center;gap:8px;margin-top:4px}
+.sp-shipbar{flex:1;height:6px;background:rgba(255,255,255,.25);border-radius:3px;overflow:hidden;min-width:60px}
+.sp-shipbar div{height:100%;background:var(--green)}
+#sponsorShipText{font-size:12px;color:#ddd;white-space:nowrap}
+.sp-cta{flex:none;color:#111;background:var(--gold2);font-weight:900;font-size:12px;padding:9px 12px;border-radius:20px;text-decoration:none;white-space:nowrap}
+.sp-close{flex:none;border:none;background:transparent;color:#fff;font-size:18px;cursor:pointer;padding:6px;line-height:1}
+@media(max-width:700px){.sp-bar{padding:8px 10px;gap:8px}.sp-avatar{width:30px;height:30px;font-size:14px}.sp-main #sponsorText{font-size:13px}.sp-cta{font-size:11px;padding:8px 9px}}
 .card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:box-shadow .2s}.card:hover{box-shadow:0 8px 24px rgba(0,0,0,.12)}:focus-visible{outline:3px solid #8a6d00;outline-offset:2px}.qtybtn{border:1px solid var(--line);background:#fff;width:30px;height:30px;border-radius:50%;font-weight:900}
 .ph{height:200px;display:flex;align-items:center;justify-content:center;background:#faf6ec;position:relative;overflow:hidden;cursor:pointer}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
@@ -384,7 +404,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <a href="#/?cat=Lançamentos">Lançamentos</a><a href="#/?cat=Perfumes">Perfumes</a><a href="#/?cat=Perfumes de Nicho">Perfumes de Nicho</a><a href="#/?cat=Perfumes Exclusivos">Perfumes Exclusivos</a><a href="#/?cat=Body Splash">Body Splash</a><a href="#/?cat=Suplementação / Nutrição">Suplementação / Nutrição</a><a href="#/?cat=Cuidados Pessoais / Capilar">Cuidados Pessoais / Capilar</a><a href="#/?cat=Maquiagem">Maquiagem</a><a href="#/?cat=Vivarth Store">Vivarth Store</a><a href="#/?cat=Kits">Kits e Presentes</a><a href="#/?cat=Linhas">Linhas</a>
 </div></nav>
 <div class="popsearch"><b>Buscas populares:</b> <a href="#/?cat=Perfumes" onclick="setQ('Vivarth Gold')">Vivarth Gold</a> · <a href="#/?cat=Body Splash" onclick="setQ('Body Splash')">Body Splash</a> · <a href="#/?cat=Suplementação / Nutrição" onclick="setQ('Bumby')">Bumby</a> · <a href="#/?cat=Suplementação / Nutrição" onclick="setQ('Creatine')">Creatine Gummies</a> · <a href="#/?cat=Suplementação / Nutrição" onclick="setQ('Thermo')">Thermo Pro+</a></div>
-<div id="sponsorBanner" style="display:none;max-width:1200px;margin:14px auto 0;padding:0 16px"><p class="note"><span id="sponsorText"></span> <button class="hbtn" style="float:right" onclick="clearSponsor()" aria-label="Remover consultor vinculado">✕</button></p></div>
+<div id="sponsorBanner" style="display:none"><div class="sp-bar"><span class="sp-avatar" id="sponsorAvatarBar">V</span><div class="sp-main"><span id="sponsorText"></span><div class="sp-ship"><div class="sp-shipbar"><div id="sponsorShipBar" style="width:0%"></div></div><span id="sponsorShipText"></span></div></div><a class="sp-cta" href="#/consultor">SEJA UM CONSULTOR</a><button class="sp-close" onclick="clearSponsor()" aria-label="Fechar faixa do consultor">✕</button></div></div>
 
 <!-- LOJA -->
 <div id="view-loja" class="view on">
@@ -397,7 +417,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 </div>
 <section class="launch-feature"><img src="img/arte-de-viver.jpg" alt="فن العيش — perfume de nicho, frasco inspirado no Museu do Futuro de Dubai"><div><span class="line-label">Lançamento em breve · Perfume de Nicho</span><h2><span dir="rtl" lang="ar">فن العيش</span></h2><p>Perfume de nicho, com frasco inspirado no Museu do Futuro de Dubai. Preço e data de lançamento a definir.</p><button class="btn gold" onclick="notifyLaunch('arteviver')">Avise-me quando lançar</button> <button class="hbtn" onclick="openModal('arteviver')">Ver detalhes</button></div></section>
 <main>
-<section><h2 class="center">Para Você</h2><p class="sub center"><a href="#/"><b>VER TUDO →</b></a></p><div class="benefits"><div>Parcele em até 3x sem juros</div><div>Frete grátis acima de R$ 149,99</div><div>Envio rápido para todo Brasil</div><div>Pix e cartão de crédito</div></div><div class="grid" id="shelfPara" style="margin-top:14px"></div></section>
+<section><h2 class="center">Para Você</h2><p class="sub center"><a href="#/"><b>VER TUDO →</b></a></p><div class="benefits"><div>Parcele em até 3x sem juros</div><div>Frete grátis acima de R$ 149,99</div><div>Envio rápido para todo Brasil</div><div>Pix e cartão de crédito</div></div><div class="shelf" id="shelfPara" style="margin-top:14px"></div></section>
 <section class="cta-strip"><div><b>Quer ganhar com a Vivarth?</b><p>Revenda com até 50% de desconto, 20 formas de ganho e seu próprio link de indicação.</p></div><a class="btn gold" href="#/consultor" style="text-decoration:none">Seja um consultor</a></section>
 <section id="secLinhas"><h2>Nossas Linhas</h2><div class="lines">
 <div class="line gold"><img src="img/gold-00.jpg" alt="Vivarth Gold Nº 00"><h3>Vivarth Gold</h3><p>Perfumes numerados Nº 00 a 99. R$ 119,99.</p><a href="#secGold"><b>Conhecer a linha →</b></a></div>
@@ -413,9 +433,9 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <section id="secNicho"><h2>Perfumes de Nicho</h2><p class="sub">Preço de referência da linha: R$ 299,00. O <span dir="rtl" lang="ar">فن العيش</span> está em breve — preço e data de lançamento a definir.</p><p><a href="#/?cat=Perfumes de Nicho"><b>Ver os perfumes de nicho →</b></a></p></section>
 <section id="secExclusivos"><h2>Perfumes Exclusivos</h2><p class="sub">Perfumes com embalagens exclusivas. Faixa de preço prevista: R$ 800,00 a R$ 900,00 — preço final a definir. Em breve.</p><p><a href="#/?cat=Perfumes Exclusivos"><b>Ver os perfumes exclusivos →</b></a></p></section>
 <div class="launch-banner"><h2>LANÇAMENTOS</h2></div>
-<section><div class="grid" id="shelfNew" style="margin-top:14px"></div></section>
+<section><div class="shelf" id="shelfNew" style="margin-top:14px"></div></section>
 <section class="coupon"><h2>10% OFF na primeira compra</h2><div class="code">VIVARTH10</div><br><button class="btn" onclick="copyCoupon()">Copiar cupom</button></section>
-<section id="secLast" style="display:none"><h2>Últimos Vistos</h2><p class="sub" id="lastSeen">Produtos que você viu nesta visita.</p><div class="grid" id="shelfLast"></div></section>
+<section id="secLast" style="display:none"><h2>Últimos Vistos</h2><p class="sub" id="lastSeen">Produtos que você viu nesta visita.</p><div class="shelf" id="shelfLast"></div></section>
 </main>
 </div>
 
@@ -2337,7 +2357,14 @@ let seen=ls('vivarth_seen',[]);
 let favs=ls('vivarth_favs',[]);
 function toggleFav(id,ev){ if(ev) ev.stopPropagation(); favs=favs.includes(id)?favs.filter(x=>x!==id):favs.concat(id); lsSet('vivarth_favs',favs); render(); }
 function showFavs(){ const q=document.getElementById('q'); if(q) q.value=''; location.hash='#/?cat=Todos'; render(); const list=PRODUCTS.filter(p=>favs.includes(p.id)); document.getElementById('secProdutos').style.display='block'; document.getElementById('grid').innerHTML=list.length?list.map(card).join(''):'<p>Você ainda não favoritou produtos. Toque no coração de um produto para guardar aqui.</p>'; window.scrollTo(0,0); }
-function clearSponsor(){ lsSet('vivarth_sponsor',''); lsSet('vivarth_sponsor_line',''); document.getElementById('sponsorBanner').style.display='none'; const li=document.getElementById('leadIndicador'); if(li) li.value=''; const sb2=document.getElementById('sponsorBlock'); if(sb2) sb2.classList.remove('on'); const iw=document.getElementById('indicadorWrap'); if(iw) iw.style.display='grid'; const sl=document.getElementById('sponsorLookup'); if(sl) sl.textContent=''; sponsorFound=null; }
+/* Faixa do patrocinador no topo da loja: barra de frete grátis (R$ 149,99)
+   com o total da sacola — mesmo cálculo do checkout (cartPrice + cupom). */
+function cartTotalAfterDiscount(){ const t=cart.reduce((a,i)=>a+i.qty*cartPrice(i),0); const pub=cart.filter(i=>!i.consult).reduce((a,i)=>a+i.qty*cartPrice(i),0); const disc=couponOn?Math.round(pub*0.10*100)/100:0; return t-disc; }
+function updateSponsorBar(){ const bar=document.getElementById('sponsorShipBar'); const tx=document.getElementById('sponsorShipText'); if(!bar||!tx) return; const tt=cartTotalAfterDiscount(); bar.style.width=Math.min(100,tt/149.99*100)+'%'; tx.textContent=tt>=149.99?'Você ganhou frete grátis!':'Faltam '+br(149.99-tt)+' para o frete grátis'; }
+/* O X da faixa precisa tirar o ?indicador= da URL também: sem isso o route()
+   relê o parâmetro e a faixa reaparece na próxima navegação. */
+function stripIndicadorFromUrl(){ try{ const u=new URL(location.href); u.searchParams.delete('indicador'); u.searchParams.delete('linha'); const h=u.hash; const qi=h.indexOf('?'); if(qi>=0){ const hp=new URLSearchParams(h.slice(qi+1)); hp.delete('indicador'); hp.delete('linha'); const qs=hp.toString(); u.hash=h.slice(0,qi)+(qs?'?'+qs:''); } history.replaceState(null,'',u.toString()); }catch(e){} }
+function clearSponsor(){ lsSet('vivarth_sponsor',''); lsSet('vivarth_sponsor_line',''); stripIndicadorFromUrl(); document.getElementById('sponsorBanner').style.display='none'; const li=document.getElementById('leadIndicador'); if(li) li.value=''; const sb2=document.getElementById('sponsorBlock'); if(sb2) sb2.classList.remove('on'); const iw=document.getElementById('indicadorWrap'); if(iw) iw.style.display='grid'; const sl=document.getElementById('sponsorLookup'); if(sl) sl.textContent=''; sponsorFound=null; }
 let sponsorFound=null, sponsorLookupTimer=null;
 async function lookupSponsor(code){
   code=String(code||'').toUpperCase().trim();
@@ -2379,7 +2406,7 @@ function isConsultBuy(p){ return !!(p&&p.price!=null&&myOfficeCode()); }
 function photoHtml(p){ if(p.photos&&p.photos.length) return '<img loading="lazy" src="'+p.photos[0]+'" alt="'+p.name+'">'; return '<span class="phold">VIVARTH<small>FOTO EM BREVE</small></span>'; }
 function lineLabel(p){ return p.line||(p.cat==='Perfumes'?'Vivarth Gold':p.cat); }
 function notifyLaunch(id){ const p=PRODUCTS.find(function(x){ return x.id===id; }); if(!p) return; const list=ls('vivarth_notify',[]); if(!list.includes(id)){ list.push(id); lsSet('vivarth_notify',list); } alert('Pronto! Você será avisado quando “'+p.name+'” lançar.'); render(); }
-function card(p){var notified=p.comingSoon&&ls('vivarth_notify',[]).includes(p.id);var buy=p.comingSoon?'<button class="buy" onclick="notifyLaunch(\''+p.id+'\')">'+(notified?'Aviso ativado ✓':'Avise-me quando lançar')+'</button>':(p.price?'<button class="buy" onclick="add(\''+p.id+'\',1)">COMPRAR</button>':'<span class="soon">Em breve</span>');var ep=effPrice(p);var cb=isConsultBuy(p);return '<div class="card"><div class="ph" onclick="openModal(\''+p.id+'\')"><button class="fav'+(favs.includes(p.id)?' on':'')+'" aria-label="Favoritar" onclick="toggleFav(\''+p.id+'\',event)">'+(favs.includes(p.id)?'♥':'♡')+'</button>'+(p.price?(cb?'<span class="badge">-'+Math.round(myDisc()*100)+'% consultor</span>':''):'<span class="badge">Em breve</span>')+photoHtml(p)+'</div><div class="bd"><span class="line-label">'+lineLabel(p)+'</span><h3 onclick="openModal(\''+p.id+'\')">'+p.name+'</h3><span class="old">'+(cb?'de '+br(p.price):'')+'</span><span class="price">'+(ep==null?'Em breve':br(ep))+'</span><span style="font-size:14px;color:#666">'+(cb?'preço de consultor • ':'')+inst(ep)+'</span>'+buy+'</div></div>'}
+function card(p){var notified=p.comingSoon&&ls('vivarth_notify',[]).includes(p.id);var buy=p.comingSoon?'<button class="buy" onclick="notifyLaunch(\''+p.id+'\')">'+(notified?'Aviso ativado ✓':'Avise-me quando lançar')+'</button>':(p.price?'<button class="buy" onclick="add(\''+p.id+'\',1)">COMPRAR</button>':'<span class="soon">Em breve</span>');var ep=effPrice(p);var cb=isConsultBuy(p);return '<div class="card"><div class="ph" onclick="openModal(\''+p.id+'\')"><button class="fav'+(favs.includes(p.id)?' on':'')+'" aria-label="Favoritar" onclick="toggleFav(\''+p.id+'\',event)">'+(favs.includes(p.id)?'♥':'♡')+'</button>'+(p.price?(cb?'<span class="badge">-'+Math.round(myDisc()*100)+'% consultor</span>':''):'<span class="badge">Em breve</span>')+photoHtml(p)+'</div><div class="bd"><span class="line-label">'+lineLabel(p)+'</span><h3 onclick="openModal(\''+p.id+'\')">'+p.name+'</h3><span class="old">'+(cb?'de '+br(p.price):'')+'</span><span class="price">'+(ep==null?'Em breve':br(ep))+'</span><span style="font-size:14px;color:#666">'+(cb?'preço de consultor • ':'')+inst(ep)+'</span>'+(p.pv?'<span class="pv">'+p.pv+' PV</span>':'')+buy+'</div></div>'}
 let goldTabSex='M';
 let goldSelNum=null;
 function goldPad(n){ return (n<10?'0':'')+n; }
@@ -2426,7 +2453,7 @@ function render(){
  document.getElementById('shelfNew').innerHTML=shelf(['gold00','gold01','gold02','bs00']);
  var lastEl=document.getElementById('secLast');
  if(seen.length){ lastEl.style.display='block'; document.getElementById('shelfLast').innerHTML=seen.map(id=>PRODUCTS.find(p=>p.id===id)).filter(Boolean).map(card).join(''); } else { lastEl.style.display='none'; }
- document.getElementById('cartN').textContent=cart.reduce((a,i)=>a+i.qty,0); const fn=document.getElementById('favN'); if(fn) fn.textContent=favs.length;
+ document.getElementById('cartN').textContent=cart.reduce((a,i)=>a+i.qty,0); const fn=document.getElementById('favN'); if(fn) fn.textContent=favs.length; updateSponsorBar();
 }
 let modalId=null, modalPhoto=0;
 function openModal(id){ const p=PRODUCTS.find(x=>x.id===id); if(!p) return; modalId=id; modalPhoto=0;
@@ -3590,7 +3617,7 @@ function testiGo(d){ testiIndex+=d; testiShow(); }
 function testiGoTo(i){ testiIndex=i; testiShow(); }
 function route(){const h=location.hash||'#/';const prodMatch=h.match(/^#\/produto\/([a-z0-9]+)/i);const view=prodMatch?'loja':h.startsWith('#/nova-senha')?'nova-senha':h.startsWith('#/consultor')?'consultor':h.startsWith('#/area-do-dono')?'dono':h.startsWith('#/escritorio')?'escritorio':h.startsWith('#/divulgador')?'divulgador':h.startsWith('#/trabalhe')?'trabalho':h.startsWith('#/faq')?'faq':h.startsWith('#/privacidade')?'privacidade':h.startsWith('#/termos')?'termos':h.startsWith('#/trocas')?'trocas':h.startsWith('#/rastrear')?'rastrear':'loja';document.body.classList.toggle('lp-mode',view==='consultor');document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));document.getElementById('view-'+view).classList.add('on');
  const ind=parseIndicador();
- if(ind){ const banner=document.getElementById('sponsorBanner'); banner.style.display='block'; document.getElementById('sponsorText').innerHTML='Consultor vinculado: <b>'+esc(ind)+'</b> · <a href="#/consultor"><b>SEJA UM CONSULTOR</b></a>'; lookupSponsor(ind).then(function(f){ if(f) document.getElementById('sponsorText').innerHTML='Você está comprando com <b>'+esc(f.nome)+'</b> ('+esc(f.code)+') · <a href="#/consultor"><b>SEJA UM CONSULTOR</b></a>'; }); const li=document.getElementById('leadIndicador'); if(li) li.value=ind; const sbk=document.getElementById('sponsorBlock'); if(sbk){ sbk.classList.add('on'); const _ln2=ls('vivarth_sponsor_line',''); document.getElementById('sponsorBlockText').textContent='Patrocinador • ID '+ind+(_ln2?' • você entra na Linha '+_ln2:''); } const iw=document.getElementById('indicadorWrap'); if(iw) iw.style.display='none'; }
+ if(ind){ const banner=document.getElementById('sponsorBanner'); banner.style.display='block'; const avBar=document.getElementById('sponsorAvatarBar'); if(avBar) avBar.textContent='V'; document.getElementById('sponsorText').innerHTML='Consultor(a): <b>'+esc(ind)+'</b>'; updateSponsorBar(); lookupSponsor(ind).then(function(f){ if(f){ document.getElementById('sponsorText').innerHTML='Consultor(a): <b>'+esc(f.nome)+'</b> ('+esc(f.code)+')'; if(avBar) avBar.textContent=(f.nome||'V').trim().charAt(0).toUpperCase(); } }); const li=document.getElementById('leadIndicador'); if(li) li.value=ind; const sbk=document.getElementById('sponsorBlock'); if(sbk){ sbk.classList.add('on'); const _ln2=ls('vivarth_sponsor_line',''); document.getElementById('sponsorBlockText').textContent='Patrocinador • ID '+ind+(_ln2?' • você entra na Linha '+_ln2:''); } const iw=document.getElementById('indicadorWrap'); if(iw) iw.style.display='none'; }
  render(); if(view==='escritorio') renderOffice(); if(view==='dono') renderOwner(); if(view==='consultor'){ renderKits(); renderSim(); sim(); restoreLeadDraft(); if(ind) lookupSponsor(ind); }
  var anchorMatch=h.match(/^#(sec[A-Za-z0-9_-]+)$/);
  if(anchorMatch){ var aEl=document.getElementById(anchorMatch[1]); if(aEl&&aEl.scrollIntoView) aEl.scrollIntoView(); }
