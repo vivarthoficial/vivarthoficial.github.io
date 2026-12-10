@@ -1060,9 +1060,9 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 // NUNCA coloque aqui a chave service_role/secret.
 const SUPABASE_URL = "https://ayjhtartapdlsuynfqwm.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_NrM6Av7TxUeEOU6GmSILmg_rfIw_S-_";
-// Pagamento real via Pix (Efí) — DESLIGADO por padrão. O fluxo simulado
+// Pagamento real via Pix (Banco do Brasil) — DESLIGADO por padrão. O fluxo simulado
 // atual continua valendo exatamente como hoje até existirem credenciais
-// da Efí e a função pix-charge estar implantada. Para ligar:
+// do BB e a função pix-charge estar implantada. Para ligar:
 // REAL_PIX_ENABLED = true (só depois de testar com R$ 1 na homologação).
 const REAL_PIX_ENABLED = false;
 const PIX_FUNCTION_URL = SUPABASE_URL + '/functions/v1/pix-charge';
@@ -1100,29 +1100,93 @@ async function pixCheckKitPaid(){
 // Tela do QR Pix + polling de confirmação (5 s). Ao confirmar, chama onPaid.
 // O modal é criado na hora (não existe no HTML) para não tocar no layout.
 var pixQrTimer=null;
-function closePixQr(){ if(pixQrTimer){ clearInterval(pixQrTimer); pixQrTimer=null; } var m=document.getElementById('pixQrModal'); if(m) m.remove(); }
+var pixQrTimer=null;
+var pixQrCountdown=null;
+function closePixQr(){ if(pixQrTimer){ clearInterval(pixQrTimer); pixQrTimer=null; } if(pixQrCountdown){ clearInterval(pixQrCountdown); pixQrCountdown=null; } var m=document.getElementById('pixQrModal'); if(m) m.remove(); }
+function pixQrCopyCode(){
+  var el=document.getElementById('pixCopiaCola');
+  var btn=document.getElementById('pixQrCopyBtn');
+  var done=function(){ if(btn){ btn.textContent='Código copiado!'; setTimeout(function(){ if(btn) btn.textContent='Copiar código Pix'; },2500); } var s=document.getElementById('pixQrCopyOk'); if(s) s.textContent='Código copiado. Cole no aplicativo do seu banco.'; };
+  if(!el) return;
+  var txt=el.textContent;
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done,function(){ pixQrCopyFallback(txt); done(); }); }
+  else { pixQrCopyFallback(txt); done(); }
+}
+function pixQrCopyFallback(txt){
+  var ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); }catch(e){}
+  document.body.removeChild(ta);
+}
+function pixQrCheckNow(charge,onPaid){
+  var s=document.getElementById('pixQrStatus'); if(s) s.textContent='Verificando pagamento…';
+  var p=charge.kind==='kit'?pixCheckKitPaid().then(function(r){ return r.paid; }):pixCheckPaid(charge.order_no);
+  p.then(function(paid){ if(paid){ pixQrApproved(onPaid); } else if(s){ s.textContent='Aguardando pagamento…'; } }).catch(function(){ if(s) s.textContent='Aguardando pagamento…'; });
+}
+function pixQrApproved(onPaid){
+  var s=document.getElementById('pixQrStatus');
+  if(s){ s.textContent='Pagamento aprovado!'; s.style.color='#137333'; s.style.fontWeight='800'; }
+  var b=document.getElementById('pixQrCopyBtn'); if(b) b.disabled=true;
+  var v=document.getElementById('pixQrCheckBtn'); if(v) v.disabled=true;
+  if(pixQrTimer){ clearInterval(pixQrTimer); pixQrTimer=null; }
+  if(pixQrCountdown){ clearInterval(pixQrCountdown); pixQrCountdown=null; }
+  setTimeout(function(){ closePixQr(); onPaid(); },1500);
+}
+function pixQrShowExpired(){
+  var s=document.getElementById('pixQrStatus');
+  if(s){ s.textContent='QR Code expirado. Feche e gere um novo código na finalização do pedido.'; s.style.color='#b3261e'; }
+  var v=document.getElementById('pixQrValidity'); if(v) v.textContent='Expirado';
+  if(pixQrTimer){ clearInterval(pixQrTimer); pixQrTimer=null; }
+  if(pixQrCountdown){ clearInterval(pixQrCountdown); pixQrCountdown=null; }
+}
+// Tela de pagamento Pix (gateway dentro do próprio site, sem redirecionar
+// para o BB) + polling de confirmação (5 s). Ao confirmar, mostra
+// "Pagamento aprovado!" e chama onPaid. O modal é criado na hora (não
+// existe no HTML) para não tocar no layout. Com REAL_PIX_ENABLED=false
+// esta tela só aparece no fluxo simulado; a cobrança real só acontece
+// com a flag ligada, depois do teste de R$ 1 na homologação.
 function showPixQr(charge,onPaid){
   closePixQr();
+  window._pixQrCharge=charge; window._pixQrOnPaid=onPaid;
   var m=document.createElement('div');
   m.id='pixQrModal';
-  m.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px';
+  m.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto';
   var total=charge.total!=null?br(Number(charge.total)):'';
-  m.innerHTML='<div style="background:#fff;border-radius:14px;max-width:420px;width:100%;padding:20px;text-align:center">'
-    +'<h3 style="margin:0 0 8px">Pague com Pix</h3>'
-    +'<p style="font-size:15px">Total: <b>'+total+'</b></p>'
-    +(charge.qr_image?'<img src="data:image/png;base64,'+charge.qr_image+'" alt="QR Code Pix" style="max-width:260px;width:100%">':'')
-    +'<p style="font-size:13px;word-break:break-all;background:#f5f5f5;padding:8px;border-radius:8px" id="pixCopiaCola">'+esc(charge.copia_e_cola||'')+'</p>'
-    +'<p><button class="btn gold" onclick="if(navigator.clipboard)navigator.clipboard.writeText(document.getElementById(\'pixCopiaCola\').textContent);alert(\'Código Pix copiado.\')">Copiar código Pix</button></p>'
-    +'<p id="pixQrStatus" style="font-size:15px">Aguardando pagamento…</p>'
+  var label=charge.label||(charge.kind==='kit'?'Kit':(charge.order_no?'Pedido '+charge.order_no:''));
+  var expiresAt=charge.expires_at?new Date(charge.expires_at).getTime():0;
+  var validText=expiresAt?('Válido até '+new Date(expiresAt).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})):'';
+  m.innerHTML='<div style="background:#fff;border-radius:14px;max-width:440px;width:100%;padding:22px;text-align:center">'
+    +'<p style="margin:0;font-size:13px;letter-spacing:2px;color:#8a6d00;font-weight:800">VIVARTH</p>'
+    +'<h3 style="margin:4px 0 2px">Pagamento via Pix</h3>'
+    +'<p style="margin:0 0 10px"><span style="display:inline-block;background:#ffd600;color:#003da5;font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px">Pix \u2022 Banco do Brasil</span></p>'
+    +(label?'<p style="font-size:15px;margin:0 0 2px">'+esc(label)+'</p>':'')
+    +'<p style="font-size:22px;margin:0 0 10px">Total: <b>'+total+'</b></p>'
+    +(charge.qr_image?'<img src="data:image/png;base64,'+charge.qr_image+'" alt="QR Code Pix" style="max-width:280px;width:100%;border:1px solid #eee;border-radius:8px">':'<p style="font-size:14px;color:#666">QR Code indisponível — use o código copia-e-cola abaixo.</p>')
+    +'<p style="font-size:14px;margin:12px 0 4px">Escaneie o QR Code com o aplicativo do seu banco, ou copie o código abaixo:</p>'
+    +'<p style="font-size:13px;word-break:break-all;background:#f5f5f5;padding:10px;border-radius:8px;text-align:left" id="pixCopiaCola">'+esc(charge.copia_e_cola||'')+'</p>'
+    +'<p><button class="btn gold" id="pixQrCopyBtn" onclick="pixQrCopyCode()">Copiar código Pix</button></p>'
+    +'<p id="pixQrCopyOk" style="font-size:13px;color:#137333;min-height:16px;margin:0"></p>'
+    +(validText?'<p id="pixQrValidity" style="font-size:13px;color:#666;margin:6px 0 0">'+validText+'</p>':'')
+    +'<p id="pixQrStatus" style="font-size:16px;margin:10px 0">Aguardando pagamento…</p>'
+    +'<p><button class="btn" id="pixQrCheckBtn" onclick="pixQrCheckNow(window._pixQrCharge,window._pixQrOnPaid)">Já paguei — verificar agora</button></p>'
     +'<p><button class="btn" onclick="closePixQr()">Fechar</button></p></div>';
   m.addEventListener('click',function(e){ if(e.target===m) closePixQr(); });
   document.body.appendChild(m);
-  var expiresAt=charge.expires_at?new Date(charge.expires_at).getTime():0;
+  if(expiresAt){
+    var tick=function(){
+      var left=expiresAt-Date.now();
+      var v=document.getElementById('pixQrValidity');
+      if(left<=0){ pixQrShowExpired(); return; }
+      var mm=Math.floor(left/60000), ss=Math.floor(left%60000/1000);
+      if(v) v.textContent=validText+' \u2022 expira em '+(mm<10?'0':'')+mm+':'+(ss<10?'0':'')+ss;
+    };
+    tick(); pixQrCountdown=setInterval(tick,1000);
+  }
   pixQrTimer=setInterval(async function(){
     try{
       var paid=charge.kind==='kit'?(await pixCheckKitPaid()).paid:await pixCheckPaid(charge.order_no);
-      if(paid){ closePixQr(); onPaid(); return; }
-      if(expiresAt&&Date.now()>expiresAt){ closePixQr(); alert('O QR Code do Pix expirou. Gere um novo na finalização do pedido.'); }
+      if(paid){ pixQrApproved(onPaid); return; }
+      if(expiresAt&&Date.now()>expiresAt){ pixQrShowExpired(); }
     }catch(e){}
   },5000);
 }
@@ -2813,7 +2877,7 @@ if(sb){
   await saveRecord('orders',{order_no:r.data.order_no,customer_name:nome,address:addr,cep:cep,customer_email:email||null,customer_phone:fone||null,payment:document.getElementById('ckPay').value,total:Number(r.data.total),items:items,consultant_code:(session?session.code:sponsor),sponsor_code:sponsor,visitor_id:visitorId(),buyer_code:(session?session.code:null),self_purchase:selfPurchase,coupon:couponOn?'VIVARTH10':null,discount:disc,status:'aguardando pagamento'});
   if(sponsor) markClickConverted(sponsor,'compra',{order_no:r.data.order_no,total:Number(r.data.total),nome:nome});
   if(couponOn)lsSet('vivarth_coupon_used',true);cart=[];lsSet('vivarth_cart',[]);couponOn=false;render();if(session)renderOffice();
-  // Pix real (Efí): com a flag ligada e pagamento em Pix, gera o QR Code
+  // Pix real (Banco do Brasil): com a flag ligada e pagamento em Pix, gera o QR Code
   // e aguarda a confirmação; com a flag desligada, vale o fluxo simulado.
   if(REAL_PIX_ENABLED&&document.getElementById('ckPay').value==='Pix'){
     document.getElementById('ckOk').innerHTML='<p style="font-size:18px"><b>Pedido registrado!</b></p><p style="font-size:22px">Número do pedido: <b>'+esc(r.data.order_no)+'</b></p><p>Gerando o QR Code do Pix…</p>';
@@ -3035,13 +3099,14 @@ function kitPaidUI(profile,real){
 async function payKitCurrent(method){
   if(sb){
     if(!sbUser){ const po0=document.getElementById('payOk'); if(po0) po0.textContent='Volte e conclua o cadastro antes de pagar.'; go('#/consultor'); return; }
-    // Pix real (Efí): com a flag ligada, gera o QR Code e aguarda; ao
+    // Pix real (Banco do Brasil): com a flag ligada, gera o QR Code e aguarda; ao
     // confirmar, o webhook já marcou o pagamento e emitiu o ID no banco.
     if(REAL_PIX_ENABLED&&method==='Pix'){
       const po2=document.getElementById('payOk');
       if(po2) po2.textContent='Gerando o QR Code do Pix…';
       try{
         const charge=await pixCreateKitCharge();
+        charge.label='Kit '+(document.getElementById('payKitName')?document.getElementById('payKitName').textContent:'');
         if(charge.paid){ const prof=await sbRefreshProfile(); if(prof) kitPaidUI(prof,true); return; }
         showPixQr(charge,async function(){
           const prof=await sbRefreshProfile();
