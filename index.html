@@ -1030,6 +1030,8 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <label>Nome<input id="ckNome" placeholder="Nome completo"></label><br><br>
 <label>Endereço<input id="ckEnd" placeholder="Endereço de entrega"></label><br><br>
 <label>CEP<input id="ckCep" placeholder="00000-000" inputmode="numeric" maxlength="9"></label><br><br>
+<label>E-mail (opcional)<input id="ckEmail" type="email" placeholder="Seu e-mail — para acompanhar o pedido" autocomplete="email"></label><br><br>
+<label>WhatsApp / telefone (opcional)<input id="ckFone" placeholder="(00) 00000-0000" inputmode="tel" autocomplete="tel"></label><br><br>
 <select id="ckPay"><option>Pix</option><option>Cartão de crédito</option></select><br><br>
 <button class="btn" onclick="checkout()">Confirmar pedido</button>
 <p id="ckOk"></p><button class="hbtn" onclick="toggleCart(false)">Fechar</button></div>
@@ -2573,7 +2575,7 @@ function applyCoupon(){var v=(document.getElementById('ckCoupon').value||'').tri
 function copyCoupon(){var c='VIVARTH10';if(navigator.clipboard)navigator.clipboard.writeText(c);alert('Cupom copiado: '+c);}
 function toggleCart(open){document.getElementById('drawer').classList.toggle('on',open);if(open){document.getElementById('cartItems').innerHTML=cart.length?cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);const cf=i.consult?1:0;return '<p><b>'+p.name+'</b>'+(i.consult&&consultPrice(p)!=null?' <span style="color:#8a6d00;font-weight:800">(preço de consultor)</span>':'')+'<br>'+br(cartPrice(i))+' &nbsp;<button class="qtybtn" aria-label="Diminuir" onclick="changeQty(\''+i.id+'\',-1,'+cf+')">−</button> '+i.qty+' <button class="qtybtn" aria-label="Aumentar" onclick="changeQty(\''+i.id+'\',1,'+cf+')">+</button> &nbsp;<button class="hbtn" onclick="changeQty(\''+i.id+'\',-999,'+cf+')">Remover</button></p>'}).join(''):'<p>Sacola vazia.</p>';
 const sp=session?session.code:parseIndicador();const cs=document.getElementById('cartSponsor');if(cs){cs.style.display=sp?'block':'none';cs.textContent=sp?('Compra pelo consultor '+sp+' — a venda fica registrada para ele.') :'';}const t=cart.reduce((a,i)=>a+i.qty*cartPrice(i),0);const pub=cart.filter(i=>!i.consult).reduce((a,i)=>a+i.qty*cartPrice(i),0);const disc=couponOn?Math.round(pub*0.10*100)/100:0;const tt=t-disc;document.getElementById('cartTotal').innerHTML=(disc?'<p>Desconto VIVARTH10: -'+br(disc)+'</p>':'')+'<p>Frete: '+(tt>=149.99?'<b>grátis</b>':'calculado na confirmação')+'</p><b>Total: '+br(tt)+'</b>';document.getElementById('shipBar').style.width=Math.min(100,tt/149.99*100)+'%';document.getElementById('shipInfo').innerHTML=tt>=149.99?'<p class="note">Você ganhou <b>frete grátis</b>!</p>':'<p style="font-size:13px">Faltam '+br(149.99-tt)+' para o frete grátis.</p>';}}
-async function checkout(){const nome=document.getElementById('ckNome').value.trim();const end=document.getElementById('ckEnd').value.trim();const cep=onlyDigits(document.getElementById('ckCep').value);if(!nome||!end||!cep||cep.length!==8||!cart.length){document.getElementById('ckOk').textContent='Informe seu nome, o endereço e o CEP de entrega (8 números) e adicione produtos à sacola.';return;}const addr=end+' — CEP '+cep.slice(0,5)+'-'+cep.slice(5);const t=cart.reduce((a,i)=>a+i.qty*cartPrice(i),0);const pub=cart.filter(i=>!i.consult).reduce((a,i)=>a+i.qty*cartPrice(i),0);const disc=couponOn?Math.round(pub*0.10*100)/100:0;const total=t-disc;const items=cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);return {id:i.id,qty:i.qty,price:cartPrice(i),pv:p.pv||0,consult:!!i.consult};});const sponsorRaw=session?session.code:(parseIndicador()||null);
+async function checkout(){const nome=document.getElementById('ckNome').value.trim();const end=document.getElementById('ckEnd').value.trim();const cep=onlyDigits(document.getElementById('ckCep').value);const email=(document.getElementById('ckEmail')?document.getElementById('ckEmail').value:'').trim();const fone=(document.getElementById('ckFone')?document.getElementById('ckFone').value:'').trim();if(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){document.getElementById('ckOk').textContent='Confira o e-mail ou deixe em branco.';return;}if(fone&&onlyDigits(fone).length<10){document.getElementById('ckOk').textContent='Confira o telefone ou deixe em branco.';return;}if(!nome||!end||!cep||cep.length!==8||!cart.length){document.getElementById('ckOk').textContent='Informe seu nome, o endereço e o CEP de entrega (8 números) e adicione produtos à sacola.';return;}const addr=end+' — CEP '+cep.slice(0,5)+'-'+cep.slice(5);const t=cart.reduce((a,i)=>a+i.qty*cartPrice(i),0);const pub=cart.filter(i=>!i.consult).reduce((a,i)=>a+i.qty*cartPrice(i),0);const disc=couponOn?Math.round(pub*0.10*100)/100:0;const total=t-disc;const items=cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);return {id:i.id,qty:i.qty,price:cartPrice(i),pv:p.pv||0,consult:!!i.consult};});const sponsorRaw=session?session.code:(parseIndicador()||null);
 // Anti-fraude: compra do próprio consultor logado não é venda da rede —
 // o patrocinador do pedido fica vazio e o pedido é marcado como próprio.
 const sponsor=(session&&sponsorRaw===session.code)?null:sponsorRaw;
@@ -2585,11 +2587,11 @@ if(sb){
   document.getElementById('ckOk').innerHTML=confirmHtml(r.data.order_no,document.getElementById('ckPay').value,Number(r.data.total));
   // Guarda uma cópia local com os itens — é ela que mostra o nome dos
   // produtos em "Seus pedidos" (o resumo do banco ainda não devolve itens).
-  await saveRecord('orders',{order_no:r.data.order_no,customer_name:nome,address:addr,cep:cep,payment:document.getElementById('ckPay').value,total:Number(r.data.total),items:items,consultant_code:(session?session.code:sponsor),sponsor_code:sponsor,visitor_id:visitorId(),buyer_code:(session?session.code:null),self_purchase:selfPurchase,coupon:couponOn?'VIVARTH10':null,discount:disc,status:'aguardando pagamento'});
+  await saveRecord('orders',{order_no:r.data.order_no,customer_name:nome,address:addr,cep:cep,customer_email:email||null,customer_phone:fone||null,payment:document.getElementById('ckPay').value,total:Number(r.data.total),items:items,consultant_code:(session?session.code:sponsor),sponsor_code:sponsor,visitor_id:visitorId(),buyer_code:(session?session.code:null),self_purchase:selfPurchase,coupon:couponOn?'VIVARTH10':null,discount:disc,status:'aguardando pagamento'});
   if(sponsor) markClickConverted(sponsor,'compra',{order_no:r.data.order_no,total:Number(r.data.total),nome:nome});
   if(couponOn)lsSet('vivarth_coupon_used',true);cart=[];lsSet('vivarth_cart',[]);couponOn=false;render();if(session)renderOffice();return;
 }
-const orderNo='VIV-'+Date.now().toString(36).toUpperCase();await saveRecord('orders',{order_no:orderNo,customer_name:nome,address:addr,cep:cep,payment:document.getElementById('ckPay').value,total:total,items:items,consultant_code:(session?session.code:sponsor),sponsor_code:sponsor,visitor_id:visitorId(),buyer_code:(session?session.code:null),self_purchase:selfPurchase,coupon:couponOn?'VIVARTH10':null,discount:disc,status:'aguardando pagamento'});if(sponsor) markClickConverted(sponsor,'compra',{order_no:orderNo,total:total,nome:nome});document.getElementById('ckOk').innerHTML=confirmHtml(orderNo,document.getElementById('ckPay').value,total);if(couponOn)lsSet('vivarth_coupon_used',true);cart=[];lsSet('vivarth_cart',[]);couponOn=false;render();if(session)renderOffice();}
+const orderNo='VIV-'+Date.now().toString(36).toUpperCase();await saveRecord('orders',{order_no:orderNo,customer_name:nome,address:addr,cep:cep,customer_email:email||null,customer_phone:fone||null,payment:document.getElementById('ckPay').value,total:total,items:items,consultant_code:(session?session.code:sponsor),sponsor_code:sponsor,visitor_id:visitorId(),buyer_code:(session?session.code:null),self_purchase:selfPurchase,coupon:couponOn?'VIVARTH10':null,discount:disc,status:'aguardando pagamento'});if(sponsor) markClickConverted(sponsor,'compra',{order_no:orderNo,total:total,nome:nome});document.getElementById('ckOk').innerHTML=confirmHtml(orderNo,document.getElementById('ckPay').value,total);if(couponOn)lsSet('vivarth_coupon_used',true);cart=[];lsSet('vivarth_cart',[]);couponOn=false;render();if(session)renderOffice();}
 // Rastrear pedido: consulta real — primeiro neste aparelho (localStorage)
 // e, com o Supabase ligado, uma tentativa honesta na tabela de pedidos
 // (o RLS só devolve pedidos do próprio comprador/consultor logado).
@@ -3045,6 +3047,17 @@ function localOrderItems(orderNo){
   var o=ls('vivarth_orders',[]).find(function(x){ return String(x.order_no||'').toUpperCase()===String(orderNo).toUpperCase(); });
   return o?o.items:null;
 }
+// Contato informado no checkout (e-mail/telefone opcionais), guardado neste
+// aparelho junto com o pedido — aparece em "Seus pedidos" no Escritório.
+function localOrderContact(orderNo){
+  if(!orderNo) return '';
+  var o=ls('vivarth_orders',[]).find(function(x){ return String(x.order_no||'').toUpperCase()===String(orderNo).toUpperCase(); });
+  if(!o) return '';
+  var c=[];
+  if(o.customer_email) c.push(esc(o.customer_email));
+  if(o.customer_phone) c.push(esc(o.customer_phone));
+  return c.length?('<br>Contato: '+c.join(' • ')):'';
+}
 function ledgerHtml(entries){
   if(!entries||!entries.length) return '<p>Nenhum lançamento ainda. Vendas e kits da sua rede aparecem aqui.</p>';
   return entries.map(function(e){ return '<div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px;margin-bottom:12px"><div style="font-size:16px;font-weight:700">'+esc(e.description||e.kind||'')+'</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0">'+br(Number(e.amount)||0)+'</div><div style="font-size:14px;line-height:1.5;color:#444">'+String(e.created_at||'').slice(0,10)+' • Nível '+(e.level||'—')+' • '+(e.pv||0)+' PV'+(e.origin?'<br>Trilha: '+esc(e.origin):'')+'</div></div>'; }).join('');
@@ -3286,7 +3299,7 @@ async function renderOfficeSb(){
   renderNetworkTable(net,orders,false);
   document.getElementById('offLedger').innerHTML=ledgerHtml(ledgerSb);
   renderBonusTrails(ledgerSb,extraSb);
-  const orderItems=((me.payment_status==='confirmado'&&me.kit)?[{label:'Kit '+esc(me.kit)+' (ativação)',date:String(me.payment_confirmed_at||'').slice(0,10),total:br(kitOf(me.kit).price),payment:esc(me.payment_method||'Pix')+' (simulado)',pv:kitOf(me.kit).pv+' PV'}]:[]).concat(orders.map(function(o){ return {label:esc(o.order_no),date:String(o.created_at||'').slice(0,10),total:br(Number(o.total)),payment:esc(o.payment),pv:o.pv_total+' PV',sub:orderItemsText(localOrderItems(o.order_no))}; }));
+  const orderItems=((me.payment_status==='confirmado'&&me.kit)?[{label:'Kit '+esc(me.kit)+' (ativação)',date:String(me.payment_confirmed_at||'').slice(0,10),total:br(kitOf(me.kit).price),payment:esc(me.payment_method||'Pix')+' (simulado)',pv:kitOf(me.kit).pv+' PV'}]:[]).concat(orders.map(function(o){ return {label:esc(o.order_no),date:String(o.created_at||'').slice(0,10),total:br(Number(o.total)),payment:esc(o.payment),pv:o.pv_total+' PV',sub:orderItemsText(localOrderItems(o.order_no))+localOrderContact(o.order_no)}; }));
   document.getElementById('offOrders').innerHTML=orderItems.length?ordersCardsHtml(orderItems):'<p>Nenhum pedido registrado ainda. Compre na loja logado ou divulgue seu link para somar pontos.</p>';
   document.getElementById('offMySales').textContent=br(Number(s.my_sales)||0);
   document.getElementById('offMySalesPV').textContent=pp+' PV';
