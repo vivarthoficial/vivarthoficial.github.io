@@ -1102,7 +1102,7 @@ async function pixCheckKitPaid(){
 var pixQrTimer=null;
 var pixQrTimer=null;
 var pixQrCountdown=null;
-function closePixQr(){ if(pixQrTimer){ clearInterval(pixQrTimer); pixQrTimer=null; } if(pixQrCountdown){ clearInterval(pixQrCountdown); pixQrCountdown=null; } var m=document.getElementById('pixQrModal'); if(m) m.remove(); }
+function closePixQr(){ if(pixQrTimer){ clearInterval(pixQrTimer); pixQrTimer=null; } if(pixQrCountdown){ clearInterval(pixQrCountdown); pixQrCountdown=null; } var cb=window._pixQrOnClose; window._pixQrOnClose=null; var m=document.getElementById('pixQrModal'); if(m) m.remove(); if(cb){ try{ cb(); }catch(e){} } }
 function pixQrCopyCode(){
   var el=document.getElementById('pixCopiaCola');
   var btn=document.getElementById('pixQrCopyBtn');
@@ -1118,8 +1118,35 @@ function pixQrCopyFallback(txt){
   try{ document.execCommand('copy'); }catch(e){}
   document.body.removeChild(ta);
 }
+// Pix simulado (REAL_PIX_ENABLED=false): gera uma cobrança de demonstração
+// para a tela de pagamento da loja. O código é um payload Pix EMV de
+// demonstração com chave inválida ("vivarth-demo" não é CPF, CNPJ, e-mail,
+// telefone nem UUID, então nenhum banco consegue pagar por ele) — nenhum
+// valor é cobrado. A aprovação é simulada pelo botão "Já paguei".
+function pixCrc16(str){ var crc=0xFFFF; for(var i=0;i<str.length;i++){ crc^=str.charCodeAt(i)<<8; for(var j=0;j<8;j++){ crc=(crc&0x8000)?((crc<<1)^0x1021):(crc<<1); crc&=0xFFFF; } } return ('0000'+crc.toString(16).toUpperCase()).slice(-4); }
+function pixDemoCode(total,orderNo){
+  var amt=Number(total||0).toFixed(2);
+  var txid=String(orderNo||'VIVDEMO').replace(/[^A-Za-z0-9]/g,'').slice(0,25)||'VIVDEMO';
+  var gui=function(id,v){ return id+String(v.length).padStart(2,'0')+v; };
+  var p=gui('00','01')+gui('26',gui('00','br.gov.bcb.pix')+gui('01','vivarth-demo'))+gui('52','0000')+gui('53','986')+gui('54',amt)+gui('58','BR')+gui('59','VIVARTH DEMO')+gui('60','BRASILIA')+gui('62',gui('05',txid))+'6304';
+  return p+pixCrc16(p);
+}
+function simulatedPixCharge(orderNo,total){
+  var code=pixDemoCode(total,orderNo);
+  return {order_no:orderNo,label:'Pedido '+orderNo,total:Number(total)||0,simulated:true,
+    copia_e_cola:code,
+    qr_url:'https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=8&data='+encodeURIComponent(code),
+    expires_at:new Date(Date.now()+30*60000).toISOString()};
+}
+function markLocalOrderPaid(orderNo){
+  try{ var all=ls('vivarth_orders',[]); var o=null;
+    for(var i=0;i<all.length;i++){ if(String(all[i].order_no||'').toUpperCase()===String(orderNo||'').toUpperCase()){ o=all[i]; break; } }
+    if(o){ o.status='confirmado (simulado)'; o.payment_status='confirmado'; lsSet('vivarth_orders',all); }
+  }catch(e){}
+}
 function pixQrCheckNow(charge,onPaid){
   var s=document.getElementById('pixQrStatus'); if(s) s.textContent='Verificando pagamento…';
+  if(charge&&charge.simulated){ setTimeout(function(){ pixQrApproved(onPaid); },900); return; }
   var p=charge.kind==='kit'?pixCheckKitPaid().then(function(r){ return r.paid; }):pixCheckPaid(charge.order_no);
   p.then(function(paid){ if(paid){ pixQrApproved(onPaid); } else if(s){ s.textContent='Aguardando pagamento…'; } }).catch(function(){ if(s) s.textContent='Aguardando pagamento…'; });
 }
@@ -1130,6 +1157,7 @@ function pixQrApproved(onPaid){
   var v=document.getElementById('pixQrCheckBtn'); if(v) v.disabled=true;
   if(pixQrTimer){ clearInterval(pixQrTimer); pixQrTimer=null; }
   if(pixQrCountdown){ clearInterval(pixQrCountdown); pixQrCountdown=null; }
+  window._pixQrOnClose=null;
   setTimeout(function(){ closePixQr(); onPaid(); },1500);
 }
 function pixQrShowExpired(){
@@ -1143,11 +1171,11 @@ function pixQrShowExpired(){
 // para o BB) + polling de confirmação (5 s). Ao confirmar, mostra
 // "Pagamento aprovado!" e chama onPaid. O modal é criado na hora (não
 // existe no HTML) para não tocar no layout. Com REAL_PIX_ENABLED=false
-// esta tela só aparece no fluxo simulado; a cobrança real só acontece
-// com a flag ligada, depois do teste de R$ 1 na homologação.
-function showPixQr(charge,onPaid){
+// a tela aparece com uma cobrança simulada (loja e kit); a cobrança real
+// só acontece com a flag ligada, depois do teste de R$ 1 na homologação.
+function showPixQr(charge,onPaid,onClose){
   closePixQr();
-  window._pixQrCharge=charge; window._pixQrOnPaid=onPaid;
+  window._pixQrCharge=charge; window._pixQrOnPaid=onPaid; window._pixQrOnClose=onClose||null;
   var m=document.createElement('div');
   m.id='pixQrModal';
   m.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto';
@@ -1161,17 +1189,21 @@ function showPixQr(charge,onPaid){
     +'<p style="margin:0 0 10px"><span style="display:inline-block;background:#ffd600;color:#003da5;font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px">Pix \u2022 Banco do Brasil</span></p>'
     +(label?'<p style="font-size:15px;margin:0 0 2px">'+esc(label)+'</p>':'')
     +'<p style="font-size:22px;margin:0 0 10px">Total: <b>'+total+'</b></p>'
-    +(charge.qr_image?'<img src="data:image/png;base64,'+charge.qr_image+'" alt="QR Code Pix" style="max-width:280px;width:100%;border:1px solid #eee;border-radius:8px">':'<p style="font-size:14px;color:#666">QR Code indisponível — use o código copia-e-cola abaixo.</p>')
+    +(charge.qr_image?'<img src="data:image/png;base64,'+charge.qr_image+'" alt="QR Code Pix" style="max-width:280px;width:100%;border:1px solid #eee;border-radius:8px">':(charge.qr_url?'<img src="'+esc(charge.qr_url)+'" alt="QR Code Pix" style="max-width:280px;width:100%;border:1px solid #eee;border-radius:8px">':''))
+    +((charge.qr_image||charge.qr_url)?'<p id="pixQrFallback" style="display:none;font-size:14px;color:#666">QR Code indisponível — use o código copia-e-cola abaixo.</p>':'<p style="font-size:14px;color:#666">QR Code indisponível — use o código copia-e-cola abaixo.</p>')
     +'<p style="font-size:14px;margin:12px 0 4px">Escaneie o QR Code com o aplicativo do seu banco, ou copie o código abaixo:</p>'
     +'<p style="font-size:13px;word-break:break-all;background:#f5f5f5;padding:10px;border-radius:8px;text-align:left" id="pixCopiaCola">'+esc(charge.copia_e_cola||'')+'</p>'
     +'<p><button class="btn gold" id="pixQrCopyBtn" onclick="pixQrCopyCode()">Copiar código Pix</button></p>'
     +'<p id="pixQrCopyOk" style="font-size:13px;color:#137333;min-height:16px;margin:0"></p>'
     +(validText?'<p id="pixQrValidity" style="font-size:13px;color:#666;margin:6px 0 0">'+validText+'</p>':'')
+    +(charge.simulated?'<p style="font-size:13px;color:#8a6d00;margin:6px 0 0">Pagamento simulado — nenhum valor é cobrado. Para testar a aprovação, toque em "Já paguei — verificar agora".</p>':'')
     +'<p id="pixQrStatus" style="font-size:16px;margin:10px 0">Aguardando pagamento…</p>'
     +'<p><button class="btn" id="pixQrCheckBtn" onclick="pixQrCheckNow(window._pixQrCharge,window._pixQrOnPaid)">Já paguei — verificar agora</button></p>'
     +'<p><button class="btn" onclick="closePixQr()">Fechar</button></p></div>';
   m.addEventListener('click',function(e){ if(e.target===m) closePixQr(); });
   document.body.appendChild(m);
+  var qri=m.querySelector('img[alt="QR Code Pix"]');
+  if(qri){ qri.addEventListener('error',function(){ qri.style.display='none'; var f=document.getElementById('pixQrFallback'); if(f) f.style.display='block'; }); }
   if(expiresAt){
     var tick=function(){
       var left=expiresAt-Date.now();
@@ -1183,6 +1215,7 @@ function showPixQr(charge,onPaid){
     tick(); pixQrCountdown=setInterval(tick,1000);
   }
   pixQrTimer=setInterval(async function(){
+    if(charge.simulated){ if(expiresAt&&Date.now()>expiresAt){ pixQrShowExpired(); } return; }
     try{
       var paid=charge.kind==='kit'?(await pixCheckKitPaid()).paid:await pixCheckPaid(charge.order_no);
       if(paid){ pixQrApproved(onPaid); return; }
@@ -2877,25 +2910,55 @@ if(sb){
   await saveRecord('orders',{order_no:r.data.order_no,customer_name:nome,address:addr,cep:cep,customer_email:email||null,customer_phone:fone||null,payment:document.getElementById('ckPay').value,total:Number(r.data.total),items:items,consultant_code:(session?session.code:sponsor),sponsor_code:sponsor,visitor_id:visitorId(),buyer_code:(session?session.code:null),self_purchase:selfPurchase,coupon:couponOn?'VIVARTH10':null,discount:disc,status:'aguardando pagamento'});
   if(sponsor) markClickConverted(sponsor,'compra',{order_no:r.data.order_no,total:Number(r.data.total),nome:nome});
   if(couponOn)lsSet('vivarth_coupon_used',true);cart=[];lsSet('vivarth_cart',[]);couponOn=false;render();if(session)renderOffice();
-  // Pix real (Banco do Brasil): com a flag ligada e pagamento em Pix, gera o QR Code
-  // e aguarda a confirmação; com a flag desligada, vale o fluxo simulado.
-  if(REAL_PIX_ENABLED&&document.getElementById('ckPay').value==='Pix'){
+  // Pix (Banco do Brasil): com a flag ligada, gera o QR Code real e aguarda a
+  // confirmação; com a flag desligada, mostra a mesma tela com uma cobrança
+  // simulada (nenhum valor é cobrado) e a aprovação é simulada no botão.
+  if(document.getElementById('ckPay').value==='Pix'){
     document.getElementById('ckOk').innerHTML='<p style="font-size:18px"><b>Pedido registrado!</b></p><p style="font-size:22px">Número do pedido: <b>'+esc(r.data.order_no)+'</b></p><p>Gerando o QR Code do Pix…</p>';
-    try{
-      const charge=await pixCreateCharge(r.data.order_no);
-      showPixQr(charge,function(){
-        document.getElementById('ckOk').innerHTML='<p style="font-size:18px"><b>Pagamento confirmado!</b></p><p>Pedido <b>'+esc(r.data.order_no)+'</b> pago no Pix. Acompanhe em <b>Rastrear Pedido</b>.</p>';
+    var onPixClose=function(){ var el=document.getElementById('ckOk'); if(el) el.innerHTML=confirmHtml(r.data.order_no,document.getElementById('ckPay').value,Number(r.data.total)); };
+    if(REAL_PIX_ENABLED){
+      try{
+        const charge=await pixCreateCharge(r.data.order_no);
+        showPixQr(charge,function(){
+          document.getElementById('ckOk').innerHTML='<p style="font-size:18px"><b>Pagamento confirmado!</b></p><p>Pedido <b>'+esc(r.data.order_no)+'</b> pago no Pix. Acompanhe em <b>Rastrear Pedido</b>.</p>';
+          if(session)renderOffice();
+        },onPixClose);
+      }catch(e){
+        document.getElementById('ckOk').innerHTML=confirmHtml(r.data.order_no,document.getElementById('ckPay').value,Number(r.data.total))+'<p style="color:#b3261e">Não foi possível gerar o Pix automático. Fale com a Vivarth pelo WhatsApp para pagar e confirmar.</p>';
+      }
+    }else{
+      showPixQr(simulatedPixCharge(r.data.order_no,Number(r.data.total)),function(){
+        markLocalOrderPaid(r.data.order_no);
+        document.getElementById('ckOk').innerHTML='<p style="font-size:18px"><b>Pagamento confirmado (simulado)!</b></p><p>Pedido <b>'+esc(r.data.order_no)+'</b> — nenhum valor foi cobrado. Acompanhe em <b>Rastrear Pedido</b>.</p>';
         if(session)renderOffice();
-      });
-    }catch(e){
-      document.getElementById('ckOk').innerHTML=confirmHtml(r.data.order_no,document.getElementById('ckPay').value,Number(r.data.total))+'<p style="color:#b3261e">Não foi possível gerar o Pix automático. Fale com a Vivarth pelo WhatsApp para pagar e confirmar.</p>';
+      },onPixClose);
     }
     return;
   }
   document.getElementById('ckOk').innerHTML=confirmHtml(r.data.order_no,document.getElementById('ckPay').value,Number(r.data.total));
   return;
 }
-const orderNo='VIV-'+Date.now().toString(36).toUpperCase();await saveRecord('orders',{order_no:orderNo,customer_name:nome,address:addr,cep:cep,customer_email:email||null,customer_phone:fone||null,payment:document.getElementById('ckPay').value,total:total,items:items,consultant_code:(session?session.code:sponsor),sponsor_code:sponsor,visitor_id:visitorId(),buyer_code:(session?session.code:null),self_purchase:selfPurchase,coupon:couponOn?'VIVARTH10':null,discount:disc,status:'aguardando pagamento'});if(sponsor) markClickConverted(sponsor,'compra',{order_no:orderNo,total:total,nome:nome});document.getElementById('ckOk').innerHTML=confirmHtml(orderNo,document.getElementById('ckPay').value,total);if(couponOn)lsSet('vivarth_coupon_used',true);cart=[];lsSet('vivarth_cart',[]);couponOn=false;render();if(session)renderOffice();}
+const orderNo='VIV-'+Date.now().toString(36).toUpperCase();await saveRecord('orders',{order_no:orderNo,customer_name:nome,address:addr,cep:cep,customer_email:email||null,customer_phone:fone||null,payment:document.getElementById('ckPay').value,total:total,items:items,consultant_code:(session?session.code:sponsor),sponsor_code:sponsor,visitor_id:visitorId(),buyer_code:(session?session.code:null),self_purchase:selfPurchase,coupon:couponOn?'VIVARTH10':null,discount:disc,status:'aguardando pagamento'});if(sponsor) markClickConverted(sponsor,'compra',{order_no:orderNo,total:total,nome:nome});if(document.getElementById('ckPay').value==='Pix'){
+  document.getElementById('ckOk').innerHTML='<p style="font-size:18px"><b>Pedido registrado!</b></p><p style="font-size:22px">Número do pedido: <b>'+esc(orderNo)+'</b></p><p>Gerando o QR Code do Pix…</p>';
+  var onPixCloseLocal=function(){ var el=document.getElementById('ckOk'); if(el) el.innerHTML=confirmHtml(orderNo,document.getElementById('ckPay').value,total); };
+  if(REAL_PIX_ENABLED){
+    try{
+      const chargeLocal=await pixCreateCharge(orderNo);
+      showPixQr(chargeLocal,function(){
+        document.getElementById('ckOk').innerHTML='<p style="font-size:18px"><b>Pagamento confirmado!</b></p><p>Pedido <b>'+esc(orderNo)+'</b> pago no Pix. Acompanhe em <b>Rastrear Pedido</b>.</p>';
+        if(session)renderOffice();
+      },onPixCloseLocal);
+    }catch(e){
+      document.getElementById('ckOk').innerHTML=confirmHtml(orderNo,document.getElementById('ckPay').value,total)+'<p style="color:#b3261e">Não foi possível gerar o Pix automático. Fale com a Vivarth pelo WhatsApp para pagar e confirmar.</p>';
+    }
+  }else{
+    showPixQr(simulatedPixCharge(orderNo,total),function(){
+      markLocalOrderPaid(orderNo);
+      document.getElementById('ckOk').innerHTML='<p style="font-size:18px"><b>Pagamento confirmado (simulado)!</b></p><p>Pedido <b>'+esc(orderNo)+'</b> — nenhum valor foi cobrado. Acompanhe em <b>Rastrear Pedido</b>.</p>';
+      if(session)renderOffice();
+    },onPixCloseLocal);
+  }
+}else{document.getElementById('ckOk').innerHTML=confirmHtml(orderNo,document.getElementById('ckPay').value,total);}if(couponOn)lsSet('vivarth_coupon_used',true);cart=[];lsSet('vivarth_cart',[]);couponOn=false;render();if(session)renderOffice();}
 // Rastrear pedido: consulta real — primeiro neste aparelho (localStorage)
 // e, com o Supabase ligado, uma tentativa honesta na tabela de pedidos
 // (o RLS só devolve pedidos do próprio comprador/consultor logado).
