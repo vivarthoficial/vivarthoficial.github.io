@@ -39,11 +39,11 @@
 --    (existentes ficam na Linha 1 — a colocação histórica não foi
 --    registrada; o patrocinador corrige com move_direct_line).
 -- b. create_consultant_profile ganha p_linha (opcional, no fim):
---    valida 1–4; sem valor, usa a primeira linha livre do patrocinador;
---    sem patrocinador, 1.
+--    valida 1–4; sem valor, usa a LINHA MAIS CURTA do patrocinador
+--    (menos pessoas no total; empate, menor número); sem patrocinador, 1.
 -- c. Nova RPC sponsor_lines(p_code): as 4 linhas do patrocinador com o
---    nome do primeiro direto de cada uma — alimenta o seletor de linha
---    no cadastro (pública, como sponsor_by_code).
+--    nome do primeiro direto de cada uma e o TOTAL DE PESSOAS da linha —
+--    alimenta o seletor de linha no cadastro (pública, como sponsor_by_code).
 -- d. Nova RPC move_direct_line(p_direct_code, p_linha): só o próprio
 --    patrocinador move os próprios diretos para outra linha (1–4).
 -- e. office_summary() recriada com: 'linha' em cada pessoa da rede,
@@ -247,19 +247,31 @@ begin
     end if;
   end if;
 
-  -- Linha (1–4): a escolhida no cadastro vale; sem ela, a primeira linha
-  -- livre do patrocinador; sem patrocinador, Linha 1.
+  -- Linha (1–4): a escolhida no cadastro vale; sem ela, a LINHA MAIS
+  -- CURTA do patrocinador (menos pessoas no total, contando diretos e
+  -- descendentes; empate, menor número); sem patrocinador, Linha 1.
   if p_linha is not null then
     if p_linha < 1 or p_linha > 4 then
       raise exception 'Linha inválida. Escolha a Linha 1, 2, 3 ou 4.' using errcode = '22023';
     end if;
     v_linha := p_linha;
   elsif v_sponsor_id is not null then
-    select min(g.n) into v_linha
+    with recursive network as (
+      select c.id, coalesce(c.linha, 1) as linha
+        from public.consultants c
+       where c.sponsor_id = v_sponsor_id and c.code is not null
+      union all
+      select c.id, n.linha
+        from public.consultants c
+        join network n on c.sponsor_id = n.id
+       where c.code is not null
+    )
+    select g.n into v_linha
       from generate_series(1, 4) g(n)
-     where not exists (select 1 from public.consultants c
-                        where c.sponsor_id = v_sponsor_id
-                          and coalesce(c.linha, 1) = g.n);
+      left join network nw on nw.linha = g.n
+     group by g.n
+     order by count(nw.id), g.n
+     limit 1;
     v_linha := coalesce(v_linha, 1);
   else
     v_linha := 1;
@@ -314,13 +326,27 @@ grant execute on function public.update_my_city(text) to authenticated;
 
 -- ---------------------------------------------------------------------
 -- RPC: as 4 linhas de um patrocinador, com o nome do primeiro direto
--- de cada linha — alimenta o seletor de linha no cadastro. Pública,
--- como sponsor_by_code: a página de cadastro é aberta.
+-- de cada linha e o TOTAL DE PESSOAS da linha (direto + descendentes) —
+-- alimenta o seletor de linha no cadastro e a regra da linha mais curta.
+-- Pública, como sponsor_by_code: a página de cadastro é aberta.
 -- ---------------------------------------------------------------------
 create or replace function public.sponsor_lines(p_code text)
 returns jsonb
 language sql stable security definer set search_path = public
 as $$
+  with recursive members as (
+    -- Diretos do patrocinador: a linha é a própria.
+    select c.id, c.code, c.nome, c.created_at, coalesce(c.linha, 1) as linha
+      from public.consultants c
+     where c.sponsor_code = upper(trim(p_code))
+       and c.code is not null
+    union all
+    -- Abaixo: herda a linha do pai.
+    select c.id, c.code, c.nome, c.created_at, m.linha
+      from public.consultants c
+      join members m on c.sponsor_id = m.id
+     where c.code is not null
+  )
   select coalesce(jsonb_agg(jsonb_build_object(
            'linha', g.n,
            'count', coalesce(d.cnt, 0),
@@ -330,12 +356,10 @@ as $$
     from generate_series(1, 4) g(n)
     left join lateral (
       select count(*) as cnt,
-             (array_agg(c.nome order by c.created_at))[1] as first_nome,
-             (array_agg(c.code order by c.created_at))[1] as first_code
-        from public.consultants c
-       where c.sponsor_code = upper(trim(p_code))
-         and c.code is not null
-         and coalesce(c.linha, 1) = g.n
+             (array_agg(m.nome order by m.created_at))[1] as first_nome,
+             (array_agg(m.code order by m.created_at))[1] as first_code
+        from members m
+       where m.linha = g.n
     ) d on true;
 $$;
 
