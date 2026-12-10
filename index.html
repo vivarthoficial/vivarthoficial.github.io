@@ -1073,7 +1073,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <div class="cookie" id="cookieBar"><span>Usamos cookies para lembrar sua sacola, seus favoritos e o consultor que indicou você. Veja nossa <a href="#/privacidade" style="text-decoration:underline">Política de Privacidade</a>.</span><button class="btn gold" onclick="acceptCookies()">Entendi</button></div>
 <div class="drawer" id="drawer"><h2>Sacola</h2><div id="shipInfo"></div><div class="shipbar"><div id="shipBar" style="width:0%"></div></div><div id="cartItems"></div><p id="cartTotal"></p><p style="font-size:14px;color:#666">Sem pedido mínimo — frete grátis acima de R$ 149,99.</p>
 <p><label>Cupom de desconto<br><input id="ckCoupon" placeholder="Digite seu cupom" style="margin-top:4px"></label> <button class="hbtn" onclick="applyCoupon()">Aplicar</button></p><p id="couponOk" style="font-size:14px"></p>
-<h3>Finalizar pedido</h3><p class="note" id="cartSponsor" style="display:none"></p><p class="note">Pagamento só por Pix (Banco do Brasil) por enquanto. <span style="font-size:14px;color:#666">Pagamento simulado por enquanto.</span></p>
+<h3>Finalizar pedido</h3><p class="note" id="cartSponsor" style="display:none"></p><p class="note">Pagamento só por Pix (Banco do Brasil) por enquanto. <span id="ckPixNote" style="font-size:14px;color:#666">Pagamento simulado por enquanto.</span></p>
 <label>Nome<input id="ckNome" placeholder="Nome completo"></label><br><br>
 <label>Endereço<input id="ckEnd" placeholder="Endereço de entrega"></label><br><br>
 <label>CEP<input id="ckCep" placeholder="00000-000" inputmode="numeric" maxlength="9" oninput="queueCheckoutFreight()" onchange="updateCheckoutFreight()"></label> <button type="button" class="hbtn" onclick="updateCheckoutFreight()">Calcular frete</button><br><p id="ckCityOut" style="font-size:14px;color:#137333;font-weight:700;margin:4px 0 0"></p><p id="ckFreightOut" style="font-size:14px;color:#555;margin:4px 0 0"></p><br>
@@ -1106,6 +1106,16 @@ const SUPABASE_ANON_KEY = "sb_publishable_NrM6Av7TxUeEOU6GmSILmg_rfIw_S-_";
 // do BB e a função pix-charge estar implantada. Para ligar:
 // REAL_PIX_ENABLED = true (só depois de testar com R$ 1 na homologação).
 const REAL_PIX_ENABLED = false;
+// Pix MANUAL (grátis, sem API do BB e sem certificado): o dono cola aqui
+// a chave Pix da conta PJ (a chave aleatória que já existe no app do BB).
+// Com a chave preenchida, o checkout da loja mostra o QR Code e o código
+// copia-e-cola DE VERDADE, com o valor do pedido — o cliente paga e o
+// dinheiro cai direto na conta PJ. Não há confirmação automática: o dono
+// confere o pagamento no aplicativo do BB e libera o pedido; o botão
+// "Já paguei" só avisa que o pedido está aguardando confirmação.
+// Deixe vazio ("") para continuar no modo demonstração atual.
+const MANUAL_PIX_KEY = "";
+function manualPixOn(){ return typeof MANUAL_PIX_KEY==='string'&&MANUAL_PIX_KEY.trim().length>0; }
 const PIX_FUNCTION_URL = SUPABASE_URL + '/functions/v1/pix-charge';
 const MAIL_FUNCTION_URL = SUPABASE_URL + '/functions/v1/send-mail';
 // E-mails automáticos (função send-mail): nunca travam a compra —
@@ -1182,16 +1192,34 @@ function pixQrCopyFallback(txt){
 // telefone nem UUID, então nenhum banco consegue pagar por ele) — nenhum
 // valor é cobrado. A aprovação é simulada pelo botão "Já paguei".
 function pixCrc16(str){ var crc=0xFFFF; for(var i=0;i<str.length;i++){ crc^=str.charCodeAt(i)<<8; for(var j=0;j<8;j++){ crc=(crc&0x8000)?((crc<<1)^0x1021):(crc<<1); crc&=0xFFFF; } } return ('0000'+crc.toString(16).toUpperCase()).slice(-4); }
-function pixDemoCode(total,orderNo){
+// Gerador de payload Pix EMV (padrão BCB). Reutilizado pelo modo
+// demonstração (chave inválida "vivarth-demo") e pelo Pix manual (chave
+// real da conta PJ em MANUAL_PIX_KEY).
+function pixEmvCode(key,total,orderNo,merchant){
   var amt=Number(total||0).toFixed(2);
-  var txid=String(orderNo||'VIVDEMO').replace(/[^A-Za-z0-9]/g,'').slice(0,25)||'VIVDEMO';
+  var txid=String(orderNo||'VIV').replace(/[^A-Za-z0-9]/g,'').slice(0,25)||'VIV';
   var gui=function(id,v){ return id+String(v.length).padStart(2,'0')+v; };
-  var p=gui('00','01')+gui('26',gui('00','br.gov.bcb.pix')+gui('01','vivarth-demo'))+gui('52','0000')+gui('53','986')+gui('54',amt)+gui('58','BR')+gui('59','VIVARTH DEMO')+gui('60','BRASILIA')+gui('62',gui('05',txid))+'6304';
+  var p=gui('00','01')+gui('26',gui('00','br.gov.bcb.pix')+gui('01',String(key||'').trim()))+gui('52','0000')+gui('53','986')+gui('54',amt)+gui('58','BR')+gui('59',merchant)+gui('60','BRASILIA')+gui('62',gui('05',txid))+'6304';
   return p+pixCrc16(p);
 }
+function pixDemoCode(total,orderNo){ return pixEmvCode('vivarth-demo',total,orderNo,'VIVARTH DEMO'); }
 function simulatedPixCharge(orderNo,total){
   var code=pixDemoCode(total,orderNo);
   return {order_no:orderNo,label:'Pedido '+orderNo,total:Number(total)||0,simulated:true,
+    copia_e_cola:code,
+    qr_url:'https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=8&data='+encodeURIComponent(code),
+    expires_at:new Date(Date.now()+30*60000).toISOString()};
+}
+// Pix manual (grátis): cobrança DE VERDADE na chave Pix da conta PJ.
+// O QR Code e o código copia-e-cola pagam na chave de MANUAL_PIX_KEY, com
+// o valor real do pedido e o número do pedido como txid. Não há
+// confirmação automática (manual:true, simulated:false): o botão
+// "Já paguei" NÃO aprova o pagamento — o pedido fica "aguardando
+// confirmação" até o dono conferir no app do BB e liberar.
+function pixManualCode(total,orderNo){ return pixEmvCode(MANUAL_PIX_KEY,total,orderNo,'VIVARTH'); }
+function manualPixCharge(orderNo,total,label){
+  var code=pixManualCode(total,orderNo);
+  return {order_no:orderNo,label:label||('Pedido '+orderNo),total:Number(total)||0,manual:true,simulated:false,
     copia_e_cola:code,
     qr_url:'https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=8&data='+encodeURIComponent(code),
     expires_at:new Date(Date.now()+30*60000).toISOString()};
@@ -1201,6 +1229,15 @@ function simulatedPixCharge(orderNo,total){
 // Pedido — só o Pix real (webhook do BB) confirma pagamento de verdade.
 function pixQrCheckNow(charge,onPaid){
   var s=document.getElementById('pixQrStatus'); if(s) s.textContent='Verificando pagamento…';
+  if(charge&&charge.manual){
+    // Pix manual: não existe confirmação automática. O dono confere o
+    // pagamento no aplicativo do BB e libera o pedido. O botão "Já
+    // paguei" NÃO marca o pedido como pago e NÃO dispara e-mail de
+    // aprovado — só avisa que o pedido está aguardando confirmação.
+    if(s) s.textContent='Pagamento aguardando confirmação. Depois de pagar, confirme o pedido pelo WhatsApp informando o número do pedido.';
+    var b=document.getElementById('pixQrCheckBtn'); if(b) b.disabled=true;
+    return;
+  }
   if(charge&&charge.simulated){ setTimeout(function(){ pixQrApproved(onPaid); },900); return; }
   var p=charge.kind==='kit'?pixCheckKitPaid().then(function(r){ return r.paid; }):pixCheckPaid(charge.order_no);
   p.then(function(paid){ if(paid){ pixQrApproved(onPaid); } else if(s){ s.textContent='Aguardando pagamento…'; } }).catch(function(){ if(s) s.textContent='Aguardando pagamento…'; });
@@ -1249,7 +1286,7 @@ function showPixQr(charge,onPaid,onClose,mail){
     +(charge.qr_image?'<img src="data:image/png;base64,'+charge.qr_image+'" alt="QR Code Pix" style="max-width:280px;width:100%;border:1px solid #eee;border-radius:8px">':(charge.qr_url?'<img src="'+esc(charge.qr_url)+'" alt="QR Code Pix" style="max-width:280px;width:100%;border:1px solid #eee;border-radius:8px">':''))
     +((charge.qr_image||charge.qr_url)?'<p id="pixQrFallback" style="display:none;font-size:14px;color:#666">QR Code indisponível — use o código copia-e-cola abaixo.</p>':'<p style="font-size:14px;color:#666">QR Code indisponível — use o código copia-e-cola abaixo.</p>')
     +(charge.simulated&&(charge.qr_image||charge.qr_url)?'<p style="font-size:14px;font-weight:800;color:#b3261e;margin:6px 0 0">QR Code de demonstração — não pague</p>':'')
-    +(charge.simulated?'<p style="font-size:14px;margin:12px 0 4px">Este é um código de demonstração — não escaneie para pagar. Toque em "Já paguei" abaixo para testar a aprovação:</p>':'<p style="font-size:14px;margin:12px 0 4px">Escaneie o QR Code com o aplicativo do seu banco, ou copie o código abaixo:</p>')
+    +(charge.manual?'<p style="font-size:14px;margin:12px 0 4px">Pague com o QR Code ou código copia-e-cola. Depois de pagar, toque em "Já paguei" e confirme o pedido pelo WhatsApp.</p>':(charge.simulated?'<p style="font-size:14px;margin:12px 0 4px">Este é um código de demonstração — não escaneie para pagar. Toque em "Já paguei" abaixo para testar a aprovação:</p>':'<p style="font-size:14px;margin:12px 0 4px">Escaneie o QR Code com o aplicativo do seu banco, ou copie o código abaixo:</p>'))
     +'<p style="font-size:14px;word-break:break-all;background:#f5f5f5;padding:10px;border-radius:8px;text-align:left" id="pixCopiaCola">'+esc(charge.copia_e_cola||'')+'</p>'
     +'<p><button class="btn gold" id="pixQrCopyBtn" onclick="pixQrCopyCode()">Copiar código Pix</button></p>'
     +'<p id="pixQrCopyOk" style="font-size:14px;color:#137333;min-height:16px;margin:0"></p>'
@@ -1273,7 +1310,7 @@ function showPixQr(charge,onPaid,onClose,mail){
     tick(); pixQrCountdown=setInterval(tick,1000);
   }
   pixQrTimer=setInterval(async function(){
-    if(charge.simulated){ if(expiresAt&&Date.now()>expiresAt){ pixQrShowExpired(); } return; }
+    if(charge.simulated||charge.manual){ if(expiresAt&&Date.now()>expiresAt){ pixQrShowExpired(); } return; }
     try{
       var paid=charge.kind==='kit'?(await pixCheckKitPaid()).paid:await pixCheckPaid(charge.order_no);
       if(paid){ pixQrApproved(onPaid); return; }
@@ -2764,6 +2801,10 @@ function renderKits(){ const g=document.getElementById('kitGrid'); if(!g) return
 function selectKit(name){ selectedKit=name; renderKits(); var nx=document.getElementById('leadKitNext'); if(nx) nx.disabled=false; if(typeof leadDone!=='undefined'&&leadDone&&leadDone.nome){ leadDone.kit=name; updateLeadSummary(); } }
 function showPayStep(kit){ const ps=document.getElementById('payStep'); if(!ps) return; ps.style.display='block';
   document.getElementById('payKitName').textContent=kit; document.getElementById('payKitPrice').textContent=br(kitOf(kit).price);
+  // Pix manual ligado: o pagamento do kit é DE VERDADE — nunca dizer
+  // "simulado" nem "nenhum valor é cobrado" nesse caso.
+  var _pb=ps.querySelector('button'); if(_pb) _pb.textContent=manualPixOn()?'Pagar com Pix':'Pagar com Pix (simulado)';
+  var _pn=ps.querySelector('p[style*="font-size:14px"]'); if(_pn) _pn.textContent=manualPixOn()?'Pagamento só por Pix (Banco do Brasil) por enquanto. Pague pelo QR Code ou código copia-e-cola e confirme com a Vivarth pelo WhatsApp.':'Pagamento só por Pix (Banco do Brasil) por enquanto. Pagamento simulado por enquanto: nenhum valor é cobrado.';
   if(typeof leadDone!=='undefined'&&leadDone&&leadDone.nome){ leadDone.kit=kit; }
   if(typeof setLeadStep==='function'){ setLeadStep(4); updateLeadSummary(); }
   if(ps.scrollIntoView) try{ps.scrollIntoView({behavior:'smooth'});}catch(e){} }
@@ -2921,6 +2962,8 @@ function render(){
  var lastEl=document.getElementById('secLast');
  if(seen.length){ lastEl.style.display='block'; document.getElementById('shelfLast').innerHTML=seen.map(id=>PRODUCTS.find(p=>p.id===id)).filter(Boolean).map(card).join(''); } else { lastEl.style.display='none'; }
  document.getElementById('cartN').textContent=cart.reduce((a,i)=>a+i.qty,0); const fn=document.getElementById('favN'); if(fn) fn.textContent=favs.length; updateSponsorBar();
+ // Pix manual ligado: o aviso do checkout fala de pagamento de verdade.
+ var _pn=document.getElementById('ckPixNote'); if(_pn) _pn.textContent=manualPixOn()?'Pagamento de verdade pelo Pix — pague e confirme com a Vivarth pelo WhatsApp.':'Pagamento simulado por enquanto.';
 }
 var showAllGrid=false;
 function showAllProducts(e){ if(e) e.preventDefault(); showAllGrid=true; if(location.hash!=='#/?cat=Todos') location.hash='#/?cat=Todos'; render(); var el=document.getElementById('secProdutos'); if(el){ el.style.display='block'; try{ el.scrollIntoView(); }catch(err){} } }
@@ -3057,7 +3100,7 @@ let addr=end+' — CEP '+cep.slice(0,5)+'-'+cep.slice(5);const t=cart.reduce((a,
 // o patrocinador do pedido fica vazio e o pedido é marcado como próprio.
 const sponsor=(session&&sponsorRaw===session.code)?null:sponsorRaw;
 const selfPurchase=!!(session&&sponsorRaw===session.code);
-const confirmHtml=function(orderNo,pay,tot){ return '<p style="font-size:18px"><b>Pedido registrado!</b></p><p style="font-size:22px">Número do pedido: <b>'+esc(orderNo)+'</b></p><p>Total '+br(tot)+' (inclui frete '+(freightVal>0?br(freightVal):'grátis')+') — pagamento escolhido: '+esc(pay)+' (simulado — nenhum valor foi cobrado — pedido aguardando pagamento real).</p><p><b>Próximo passo:</b> guarde o número do pedido e fale com a Vivarth pelo WhatsApp para confirmar o pagamento e a entrega. Você também pode acompanhar o pedido em <b>Rastrear Pedido</b> com este número.</p>'; };
+const confirmHtml=function(orderNo,pay,tot){ return '<p style="font-size:18px"><b>Pedido registrado!</b></p><p style="font-size:22px">Número do pedido: <b>'+esc(orderNo)+'</b></p><p>Total '+br(tot)+' (inclui frete '+(freightVal>0?br(freightVal):'grátis')+') — pagamento escolhido: '+esc(pay)+(manualPixOn()&&pay==='Pix'?' — pedido aguardando confirmação do pagamento. Pague pelo QR Code ou código copia-e-cola e confirme com a Vivarth pelo WhatsApp.':' (simulado — nenhum valor foi cobrado — pedido aguardando pagamento real).')+'</p><p><b>Próximo passo:</b> guarde o número do pedido e fale com a Vivarth pelo WhatsApp para confirmar o pagamento e a entrega. Você também pode acompanhar o pedido em <b>Rastrear Pedido</b> com este número.</p>'; };
 if(sb){
   const r=await sb.rpc('create_order',{p_customer_name:nome,p_address:addr,p_payment:document.getElementById('ckPay').value,p_items:items,p_coupon:couponOn?'VIVARTH10':null,p_consultant_code:sponsor,p_customer_email:email||null,p_customer_phone:fone||null});
   if(r.error){ ckDone(); document.getElementById('ckOk').textContent=sbMsg(r.error,'Não foi possível registrar o pedido. Tente de novo.'); return; }
@@ -3087,6 +3130,15 @@ if(sb){
       }catch(e){
         document.getElementById('ckOk').innerHTML=confirmHtml(r.data.order_no,document.getElementById('ckPay').value,totalFreight)+'<p style="color:#b3261e">Não foi possível gerar o Pix automático. Fale com a Vivarth pelo WhatsApp para pagar e confirmar.</p>';
       }
+    }else if(manualPixOn()){
+      // Pix manual: QR Code e código copia-e-cola DE VERDADE na chave Pix
+      // da conta PJ. Sem confirmação automática — o pedido continua
+      // "aguardando confirmação" até o dono conferir no app do BB.
+      // Sem e-mail automático aqui (o de pedido registrado já foi enviado).
+      showPixQr(manualPixCharge(r.data.order_no,totalFreight),function(){
+        document.getElementById('ckOk').innerHTML='<p style="font-size:18px"><b>Pedido aguardando confirmação.</b></p><p>Pedido <b>'+esc(r.data.order_no)+'</b> — se você já pagou pelo Pix, confirme o pagamento com a Vivarth pelo WhatsApp informando o número do pedido. Acompanhe em <b>Rastrear Pedido</b>.</p>';
+        if(session)renderOffice();
+      },onPixClose,null);
     }else{
       // Simulado: o pedido NÃO é marcado como pago — continua
       // "aguardando pagamento real" no Escritório e no Rastrear Pedido.
@@ -3116,6 +3168,14 @@ const orderNo='VIV-'+Date.now().toString(36).toUpperCase();await saveRecord('ord
     }catch(e){
       document.getElementById('ckOk').innerHTML=confirmHtml(orderNo,document.getElementById('ckPay').value,totalFreight)+'<p style="color:#b3261e">Não foi possível gerar o Pix automático. Fale com a Vivarth pelo WhatsApp para pagar e confirmar.</p>';
     }
+  }else if(manualPixOn()){
+    // Pix manual: QR Code e código copia-e-cola DE VERDADE na chave Pix
+    // da conta PJ. Sem confirmação automática — o pedido continua
+    // "aguardando confirmação" até o dono conferir no app do BB.
+    showPixQr(manualPixCharge(orderNo,totalFreight),function(){
+      document.getElementById('ckOk').innerHTML='<p style="font-size:18px"><b>Pedido aguardando confirmação.</b></p><p>Pedido <b>'+esc(orderNo)+'</b> — se você já pagou pelo Pix, confirme o pagamento com a Vivarth pelo WhatsApp informando o número do pedido. Acompanhe em <b>Rastrear Pedido</b>.</p>';
+      if(session)renderOffice();
+    },onPixCloseLocal,null);
   }else{
     // Simulado: o pedido NÃO é marcado como pago — continua
     // "aguardando pagamento real" no Escritório e no Rastrear Pedido.
@@ -3364,6 +3424,23 @@ async function payKitCurrent(method){
       }
       return;
     }
+    // Pix manual: mostra o QR Code e o código copia-e-cola DE VERDADE na
+    // chave Pix da conta PJ, com o valor do kit. O botão "Já paguei" NÃO
+    // libera o ID nem dispara o e-mail de boas-vindas — o kit fica
+    // "aguardando confirmação" até o dono conferir no app do BB.
+    if(manualPixOn()&&method==='Pix'){
+      const po3=document.getElementById('payOk');
+      if(po3) po3.textContent='Gerando o QR Code do Pix…';
+      var kitCharge=manualPixCharge('KIT-'+String(selectedKit||''),kitOf(selectedKit).price,'Kit '+selectedKit);
+      showPixQr(kitCharge,function(){
+        var po4=document.getElementById('payOk');
+        if(po4) po4.textContent='Pagamento aguardando confirmação. Se você já pagou o kit pelo Pix, confirme com a Vivarth pelo WhatsApp informando seu CPF.';
+      },function(){
+        var po5=document.getElementById('payOk');
+        if(po5) po5.textContent='Pagamento do kit aguardando confirmação. Pague pelo Pix e confirme com a Vivarth pelo WhatsApp.';
+      },null);
+      return;
+    }
     const r=await sb.rpc('confirm_kit_payment_simulated',{p_method:method});
     const po=document.getElementById('payOk');
     if(r.error){ if(po) po.textContent=sbMsg(r.error); return; }
@@ -3416,7 +3493,7 @@ function showStatus(c){
   if(c.status==='rejeitado'){ h+='<p>Seu cadastro <b>não foi aprovado</b>'+(c.rejection_reason?': '+esc(c.rejection_reason):'.')+' Confira os dados e documentos e faça um novo cadastro, se quiser.</p>'; }
   else if(sb&&!sbUser&&!c.code){ h+='<p>Para continuar (escolher kit e pagar), <a href="#/escritorio"><b>entre com seu e-mail e senha</b></a>.</p>'; }
   else if(!c.kit){ h+='<p><b>Escolha seu kit no topo da página.</b> O kit ativa descontos e bônus.</p>'; }
-  else if(c.payment_status!=='confirmado'){ h+='<p><b>Passo 3 — pague o kit ('+esc(c.kit)+'):</b> Pix (Banco do Brasil), sem boleto.</p><p><button class="btn gold" onclick="payKitCurrent(\'Pix\')">Pagar com Pix (simulado)</button></p><p style="font-size:14px;color:#666">Pagamento simulado por enquanto: nenhum valor é cobrado e nenhum gateway está ligado.</p>'; }
+  else if(c.payment_status!=='confirmado'){ h+='<p><b>Passo 3 — pague o kit ('+esc(c.kit)+'):</b> Pix (Banco do Brasil), sem boleto.</p><p><button class="btn gold" onclick="payKitCurrent(\'Pix\')">Pagar com Pix'+(manualPixOn()?'':' (simulado)')+'</button></p><p style="font-size:14px;color:#666">'+(manualPixOn()?'Pague pelo QR Code ou código copia-e-cola e confirme com a Vivarth pelo WhatsApp.':'Pagamento simulado por enquanto: nenhum valor é cobrado e nenhum gateway está ligado.')+'</p>'; }
   else if(!c.code){ h+='<p><b>Pagamento confirmado (simulado).</b> Seu ID está sendo liberado.</p>'; }
   if(c.code){ var _dp=c.kit?Math.round(kitOf(c.kit).disc*100):50;
     h='<div class="congrats-card"><h3>PARABÉNS</h3><p>Seu cadastro foi <b>concluído</b>.</p><p>Faça seu primeiro pedido com até <b>'+_dp+'% de desconto</b> nos produtos e se torne um empreendedor Vivarth.</p><p><button class="btn gold" onclick="go(\'#/\')">Fazer pedido</button></p></div>'+h;
