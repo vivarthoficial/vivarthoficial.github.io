@@ -1,5 +1,14 @@
 -- Vivarth — rastreamento do bônus Pioneiro da Cidade (forma de ganho nº 17)
 -- RODAR NO PAINEL SUPABASE (SQL Editor). Idempotente; pode rodar sozinho.
+-- CORREÇÃO 2026-12-10: a primeira tentativa de rodar este arquivo no
+-- painel devolveu ERROR 42703 column "endereco_entrega" of relation
+-- "orders" does not exist. Verificado no repositório: a coluna real do
+-- endereço de entrega é orders.address (supabase.sql, create_order e o
+-- site usam "address"); "endereco_entrega" NÃO existe em nenhum arquivo
+-- do projeto. Este arquivo agora resolve o endereço de forma dinâmica
+-- (to_jsonb / information_schema), com fallback address ->
+-- endereco_entrega -> endereco, e pode ser rodado de novo com segurança
+-- mesmo que a primeira execução já tenha aplicado parte dos comandos.
 -- Base: supabase-fix-cashback-rate.sql (já inclui 'items' nos pedidos e o
 -- cashback por link de 1%/5%/10% — NÃO mexe nas taxas de cashback).
 --
@@ -21,9 +30,10 @@
 --    Sem cidade, o consultor não entra em nenhuma apuração de cidade e
 --    a cidade vira pendência no Escritório.
 -- 2. Pedido: cidade do comprador quando ele é consultor com cidade
---    registrada; senão, a cidade do endereço de entrega ("..., Cidade/UF
---    - CEP ..."), extraída por city_from_address. Pedido sem cidade
---    determinável não entra na apuração de nenhuma cidade.
+--    registrada; senão, a cidade do endereço de entrega (coluna
+--    orders.address, "..., Cidade/UF - CEP ..."), extraída por
+--    city_from_address. Pedido sem cidade determinável não entra na
+--    apuração de nenhuma cidade.
 -- 3. Vendas da cidade no mês = pedidos avulsos da cidade no mês (sem
 --    itens de kit) + kits confirmados de consultores da cidade no mês.
 --    O kit nunca entra duas vezes: se um pedido contiver item de kit,
@@ -108,16 +118,25 @@ create trigger trg_consultants_cidade_norm
   before insert or update of cidade on public.consultants
   for each row execute function public.set_cidade_norm_consultants();
 
+-- A coluna real do endereço de entrega é orders.address (ver
+-- supabase.sql e create_order). A leitura é dinâmica (to_jsonb) para
+-- nunca quebrar com 42703 se o nome da coluna for outro no banco:
+-- tenta 'address', depois 'endereco_entrega', depois 'endereco'.
 create or replace function public.set_cidade_norm_orders()
 returns trigger language plpgsql as $$
-declare v_city text;
+declare
+  v_city text;
+  v_addr text;
 begin
   if new.buyer_consultant_id is not null then
     select cidade_norm into v_city
       from public.consultants where id = new.buyer_consultant_id;
   end if;
+  v_addr := coalesce((to_jsonb(new) ->> 'address'),
+                     (to_jsonb(new) ->> 'endereco_entrega'),
+                     (to_jsonb(new) ->> 'endereco'));
   new.cidade_norm := coalesce(v_city,
-    public.norm_city(public.city_from_address(new.address)));
+    public.norm_city(public.city_from_address(v_addr)));
   return new;
 end;
 $$;
@@ -127,17 +146,46 @@ create trigger trg_orders_cidade_norm
   for each row execute function public.set_cidade_norm_orders();
 
 -- Backfill do que já existe: cidade extraída do endereço, quando der.
-update public.consultants
-   set cidade = public.city_from_address(endereco)
- where cidade is null
-   and endereco is not null
-   and public.city_from_address(endereco) is not null;
+-- Os DO blocks descobrem a coluna de endereço em information_schema e
+-- só rodam o UPDATE se ela existir — sem coluna, o backfill é pulado
+-- (pedido sem cidade determinável não entra em nenhuma apuração).
+do $$
+begin
+  if exists (select 1 from information_schema.columns
+              where table_schema = 'public' and table_name = 'consultants'
+                and column_name = 'endereco') then
+    update public.consultants
+       set cidade = public.city_from_address(endereco)
+     where cidade is null
+       and endereco is not null
+       and public.city_from_address(endereco) is not null;
+  else
+    raise notice 'consultants sem coluna endereco — backfill de cidade pulado.';
+  end if;
+end $$;
 
-update public.orders o
-   set cidade_norm = coalesce(
-     (select cidade_norm from public.consultants c where c.id = o.buyer_consultant_id),
-     public.norm_city(public.city_from_address(o.address)))
- where o.cidade_norm is null;
+do $$
+declare v_addr_col text;
+begin
+  select column_name into v_addr_col
+    from information_schema.columns
+   where table_schema = 'public' and table_name = 'orders'
+     and column_name in ('address', 'endereco_entrega', 'endereco')
+   order by case column_name when 'address' then 1
+                             when 'endereco_entrega' then 2
+                             else 3 end
+   limit 1;
+  if v_addr_col is null then
+    raise notice 'orders sem coluna de endereço — backfill de cidade pulado.';
+  else
+    execute format(
+      'update public.orders o
+          set cidade_norm = coalesce(
+            (select cidade_norm from public.consultants c where c.id = o.buyer_consultant_id),
+            public.norm_city(public.city_from_address(o.%I)))
+        where o.cidade_norm is null', v_addr_col);
+  end if;
+end $$;
 
 -- ---------------------------------------------------------------------
 -- Cadastro: create_consultant_profile ganha p_cidade (opcional).
