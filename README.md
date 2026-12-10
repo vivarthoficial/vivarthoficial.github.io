@@ -448,7 +448,7 @@ daquele mês — o Escritório mostra “Ativação deste mês: X/200 pontos”
 com barra de progresso e painel de metas (pontos e linhas que faltam,
 próximo nível e prêmio). Premiações previstas por nível (plano inicial,
 sem data/modelo garantido): Vendedor prêmio em dinheiro; Líder viagens;
-Estrela iPhone; Safira relógio; Diamante Vivarth cruzeiro e relógios (Rolex);
+Estrela iPhone; Safira relógio; Diamante Vivarth cruzeiro;
 Lenda carros (inclusive importado) e viagem de luxo.
 
 1. Bloco "Acompanhe seu cadastro" recriado na `#/consultor`
