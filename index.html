@@ -577,7 +577,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <div class="lp-benefit"><span class="ic">R$</span><div><h3>3. Bônus de indicação por kit</h3><p>Valor fixo por indicado direto que entra com kit: R$ 50 (Básico), R$ 200 (Intermediário) ou R$ 500 (Premium).</p></div></div>
 <div class="lp-benefit"><span class="ic">🚀</span><div><h3>4. Bônus de arranque (72h)</h3><p>Seu primeiro direto nas primeiras 72 horas após o seu cadastro rende R$ 50,00 extra para você. Valor inicial, a confirmar.</p></div></div>
 <div class="lp-benefit"><span class="ic">🛒</span><div><h3>5. Bônus de indicação de cliente</h3><p>Cliente (não consultor) que compra pelo seu link gera cashback maior naquela compra: a taxa do seu kit + 5 pontos percentuais. Regra inicial, a confirmar.</p></div></div>
-<div class="lp-benefit"><span class="ic">🎁</span><div><h3>6. Cashback por link</h3><p>Quem compra pelo seu link gera cashback em produtos para você: 1% (Básico), 20% (Intermediário) ou 30% (Premium).</p></div></div>
+<div class="lp-benefit"><span class="ic">🎁</span><div><h3>6. Cashback por link</h3><p>Quem compra pelo seu link gera cashback em produtos para você: 1% (Básico), 5% (Intermediário) ou 10% (Premium).</p></div></div>
 <div class="lp-benefit"><span class="ic">🔁</span><div><h3>7. Bônus de recompra</h3><p>Cliente que compra de novo pelo seu link gera cashback dobrado naquele mês: a taxa do seu kit dobra na recompra.</p></div></div>
 <div class="lp-benefit"><span class="ic">↗</span><div><h3>8. Unilevel</h3><p>5% no nível 1, 3% no nível 2 e 2% no nível 3, sobre as compras avulsas da sua rede — nunca sobre o kit.</p></div></div>
 <div class="lp-benefit"><span class="ic">✅</span><div><h3>9. Bônus de ativação</h3><p>Ativou o mês com 200 pontos? Você ganha 5% de volta em produtos sobre a ativação — R$ 10,00 em saldo para trocar por produtos.</p></div></div>
@@ -1678,7 +1678,7 @@ function renderOwnerMessages(){
 // disponível para trocar por produtos 30 dias depois da data da compra.
 // Antes disso ele aparece como "a liberar em X dias" e NÃO pode ser usado.
 // O saldo usado para trocar por produtos só usa o disponível.
-const CASHBACK_RATE={'Básico':0.01,'Intermediário':0.20,'Premium':0.30};
+const CASHBACK_RATE={'Básico':0.01,'Intermediário':0.05,'Premium':0.10};
 const CASHBACK_HOLD_DAYS=30;
 const CASHBACK_HOLD_MS=CASHBACK_HOLD_DAYS*24*3600*1000;
 // Kits vendidos como produto na loja (cat. Kits): nunca geram cashback,

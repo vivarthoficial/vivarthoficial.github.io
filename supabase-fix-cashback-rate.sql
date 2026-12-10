@@ -3,13 +3,13 @@
 --
 -- PROBLEMA: office_summary calculava o cashback com public.kit_discount
 -- (desconto do kit: 20%/30%/50%), mas a regra publicada no site e no
--- código da página é outra: cashback por link de 1% (Básico), 20%
--- (Intermediário) e 30% (Premium), só sobre compras avulsas pelo link,
+-- código da página é outra: cashback por link de 1% (Básico), 5%
+-- (Intermediário) e 10% (Premium), só sobre compras avulsas pelo link,
 -- nunca sobre o kit, com carência de 30 dias e saldo em produtos.
 -- Prova: pedido de teste VIV-1003 (R$ 119,99, link de VIV721718 Premium)
--- gerou cashback de R$ 60,00 (50%); o certo é R$ 36,00 (30%).
+-- gerou cashback de R$ 60,00 (50%); o certo, por decisão do dono em 2026-12-10, é R$ 12,00 (10% no Premium).
 --
--- CORREÇÃO: cria public.cashback_rate(kit) = 0.01/0.20/0.30 e usa ela
+-- CORREÇÃO: cria public.cashback_rate(kit) = 0.01/0.05/0.10 e usa ela
 -- no cálculo do cashback (amount) e no campo 'rate'. Revenda e margem
 -- de revenda continuam usando kit_discount — isso está certo e NÃO muda.
 -- NÃO muda: indicação de cliente (+5 p.p.) e recompra dobrada — regras
@@ -19,8 +19,8 @@
 create or replace function public.cashback_rate(kit text)
 returns numeric language sql immutable as $$
   select case kit when 'Básico' then 0.01
-                  when 'Intermediário' then 0.20
-                  when 'Premium' then 0.30
+                  when 'Intermediário' then 0.05
+                  when 'Premium' then 0.10
                   else 0 end;
 $$;
 
