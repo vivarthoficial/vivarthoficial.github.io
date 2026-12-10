@@ -479,6 +479,11 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <label class="lp-check"><input required type="checkbox" name="privacidade" id="leadPrivacidade"><span>Concordo com a <a href="#/privacidade">Política de Privacidade</a> e autorizo o uso dos meus dados para o cadastro.</span></label>
 <span class="ferr" id="err-privacidade"></span>
 <div id="sponsorBlock"><span id="sponsorAvatar" aria-hidden="true">V</span><span><b>Seu patrocinador</b><small id="sponsorBlockText">Patrocinador • ID</small></span></div>
+<div id="leadLinhaBox" style="display:none;margin:10px 0 0;padding:12px;border:1px solid #e5d9a8;border-radius:12px;background:#fffbe8;text-align:left">
+<p style="margin:0 0 8px;font-size:15px"><b>Em qual linha você entra?</b><br><span style="color:#666">Seu patrocinador monta 4 linhas numeradas. Escolha com ele em qual linha você fica — depois você ajuda a formar essa linha.</span></p>
+<div id="leadLinhaBtns" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+<p id="leadLinhaNote" style="margin:8px 0 0;font-size:13px;color:#666"></p>
+</div>
 <button type="submit" class="lp-cta">Validar e continuar</button>
 </div>
 <div id="leadStep2" style="display:none">
@@ -712,7 +717,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <p style="margin:0;font-size:18px">Seu nível: <b id="offCareerLevel">Carregando…</b></p>
 <p style="margin:4px 0 0;color:#555">Você tem <b id="offCareerPoints">Carregando…</b> (<span id="offCareerPPPG">—</span> — 1 ponto = R$ 1,00 em vendas). <span id="offCareerNext">Carregando seus dados…</span></p>
 <div style="background:#eee;border-radius:9px;height:18px;margin:8px 0"><div id="offCareerBar" style="background:#c9a227;height:18px;border-radius:9px;width:0%"></div></div>
-<p style="margin:6px 0 0;font-size:16px" id="offCareerLines">Suas linhas ativas: <b>—</b></p>
+<p style="margin:6px 0 0;font-size:16px" id="offCareerLines">Suas linhas: <b>—</b></p>
 <p style="margin:6px 0 0;font-size:16px" id="offCareerGoal">Sua próxima meta: <b>Carregando…</b></p>
 <p style="margin:6px 0 0;font-size:16px;color:#666" id="offCareerNote">A partir de Líder você pode criar sua própria rede. Demais benefícios por nível em breve — a definir.</p>
 </div>
@@ -740,17 +745,18 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <div class="career-level"><h3>Iniciante</h3><p class="cl-req">0 PP</p><p class="cl-prize">Prêmio: <b>Em breve — a definir</b></p></div>
 <div class="career-level"><h3>Vendedor</h3><p class="cl-req">300 PP</p><p class="cl-prize">Prêmio: <b>Prêmio em dinheiro</b></p></div>
 <div class="career-level"><h3>Líder</h3><p class="cl-req">1.099 PP</p><p class="cl-prize">Prêmio: <b>Viagens</b></p></div>
-<div class="career-level"><h3>Estrela</h3><p class="cl-req">200 PP • 5.000 PG • 2 linhas ativas</p><p class="cl-prize">Prêmio: <b>iPhone</b></p></div>
-<div class="career-level"><h3>Safira</h3><p class="cl-req">200 PP • 15.000 PG • 3 linhas ativas</p><p class="cl-prize">Prêmio: <b>Relógio</b></p></div>
-<div class="career-level"><h3>Diamante Vivarth</h3><p class="cl-req">200 PP • 50.000 PG • 4 linhas ativas</p><p class="cl-prize">Prêmio: <b>Cruzeiro</b></p></div>
-<div class="career-level"><h3>Lenda</h3><p class="cl-req">600 PP • 100.000 PG * • 6 linhas ativas</p><p class="cl-prize">Prêmio: <b>Viagem para Dubai</b></p></div>
-<div class="career-level"><h3>Imperial Vivarth</h3><p class="cl-req">600 PP • 200.000 PG * • 6 linhas ativas</p><p class="cl-prize">Prêmio: <b>BYD Seal elétrico 0 km quitado</b></p></div>
-<div class="career-level"><h3>Diamante Imperial</h3><p class="cl-req">600 PP • 500.000 PG * • 7 linhas ativas</p><p class="cl-prize">Prêmio: <b>Viagem para Disney + BMW 320i 0 km quitada</b></p></div>
-<div class="career-level"><h3>Lenda Suprema</h3><p class="cl-req">600 PP • 1.000.000 PG * • 9 linhas ativas</p><p class="cl-prize">Prêmio: <b>Range Rover Evoque 0 km quitada + programa de super carros</b></p></div>
+<div class="career-level"><h3>Estrela</h3><p class="cl-req">200 PP • 5.000 PG • 2 linhas</p><p class="cl-prize">Prêmio: <b>iPhone</b></p></div>
+<div class="career-level"><h3>Safira</h3><p class="cl-req">200 PP • 15.000 PG • 3 linhas</p><p class="cl-prize">Prêmio: <b>Relógio</b></p></div>
+<div class="career-level"><h3>Diamante Vivarth</h3><p class="cl-req">200 PP • 50.000 PG • 4 linhas</p><p class="cl-prize">Prêmio: <b>Cruzeiro</b></p></div>
+<div class="career-level"><h3>Lenda</h3><p class="cl-req">600 PP • 100.000 PG * • 4 linhas (2 com Diamante Vivarth)</p><p class="cl-prize">Prêmio: <b>Viagem para Dubai</b></p></div>
+<div class="career-level"><h3>Imperial Vivarth</h3><p class="cl-req">600 PP • 200.000 PG * • 4 linhas (2 com Lenda)</p><p class="cl-prize">Prêmio: <b>BYD Seal elétrico 0 km quitado</b></p></div>
+<div class="career-level"><h3>Diamante Imperial</h3><p class="cl-req">600 PP • 500.000 PG * • 4 linhas (2 com Imperial Vivarth)</p><p class="cl-prize">Prêmio: <b>Viagem para Disney + BMW 320i 0 km quitada</b></p></div>
+<div class="career-level"><h3>Lenda Suprema</h3><p class="cl-req">600 PP • 1.000.000 PG * • 4 linhas (2 com Diamante Imperial)</p><p class="cl-prize">Prêmio: <b>Range Rover Evoque 0 km quitada + programa de super carros</b></p></div>
 </div>
-<p style="font-size:16px;color:#666">* Cortes do Lenda (100.000 PG), Imperial Vivarth (200.000 PG), Diamante Imperial (500.000 PG) e Lenda Suprema (1.000.000 PG) são iniciais, a confirmar. PP = pontos pessoais (suas vendas), PG = pontos de grupo (vendas da sua rede), 1 ponto = R$ 1,00. O nível sobe por PP + PG, independente do kit de entrada. Com o kit Premium (1.099 pontos pessoais) você já entra como Líder, com 50% de desconto. Todo mês é preciso ativar com 200 pontos pessoais para receber os bônus daquele mês.</p>
+<p style="font-size:16px;color:#666">* Cortes do Lenda (100.000 PG), Imperial Vivarth (200.000 PG), Diamante Imperial (500.000 PG) e Lenda Suprema (1.000.000 PG) são iniciais, a confirmar. PP = pontos pessoais (suas vendas), PG = pontos de grupo (vendas da sua rede), 1 ponto = R$ 1,00. O nível sobe por PP + PG, independente do kit de entrada. Com o kit Premium (1.099 pontos pessoais) você já entra como Líder, com 50% de desconto. Todo mês é preciso ativar com 200 pontos pessoais para receber os bônus daquele mês. São 4 linhas numeradas (1 a 4): cada indicado direto entra numa linha, e os níveis altos pedem linhas com líderes formados por você — por exemplo, Lenda pede 2 linhas com Diamante Vivarth. O título conquistado nunca se perde; a meta do mês (pontos pessoais + linhas ativas) vale para os bônus e os prêmios.</p>
 <p style="font-size:16px;color:#666;margin:6px 0 0">Plano inicial — as premiações e os cortes podem ser ajustados. Nenhum prêmio tem data ou modelo garantido. Os carros dos níveis 8, 9 e 10 são 0 km, ano 2026/2027, entregues quitados ao atingir a graduação.</p></details>
 </div>
+<div id="offMonthlyGoal"></div>
 <h2>Prêmios mensais por meta</h2>
 <div id="offMonthlyPrizes" style="border:1px solid #e5d9a8;background:#fffbe8;border-radius:10px;padding:12px;margin-bottom:12px">
 <p style="margin:0;font-size:16px;color:#555">Recompensas mensais por pontuação — em breve, a definir. Nenhuma recompensa tem entrega garantida nem é enviada automaticamente.</p>
@@ -839,7 +845,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <section class="off-panel" id="tab-network">
 <h2>Minha rede</h2>
 <div id="offLevelCounts"></div>
-<h2>Rede por linha</h2>
+<h2>Suas 4 linhas</h2>
 <div id="offLines"><p>Carregando…</p></div>
 <div id="offNetwork"><p>Carregando sua rede…</p></div>
 <h2>Lista completa da rede</h2>
@@ -1085,7 +1091,7 @@ function parseIndicadorLine(){
   let q = new URLSearchParams(location.search).get('linha');
   if (!q) { const h = location.hash.split('?')[1]||''; q = new URLSearchParams(h).get('linha'); }
   const n = parseInt(q||'', 10);
-  return (isNaN(n)||n<1)?null:Math.min(n,999);
+  return (isNaN(n)||n<1)?null:Math.min(n,MAX_LINES);
 }
 function visitorId(){
   let v = ls('vivarth_visitor_id','');
@@ -1147,12 +1153,16 @@ function dedupeConsultants(){ const cons=ls('vivarth_consultants',[]); const by=
     const old=byEmail[k];
     if(!old || (c.code&&!old.code) || (c.pass_hash&&!old.pass_hash)) byEmail[k]=Object.assign({},old,c); });
   const out=Object.values(byEmail); if(out.length!==cons.length) lsSet('vivarth_consultants',out); return out; }
-function normalizeLine(v){ const n=parseInt(v,10); return (isNaN(n)||n<1)?1:Math.min(n,999); }
-// Linha de colocação do indicado (Linha 1, 2, 3... sem limite).
+// Sistema de 4 linhas (2026-12-10): cada consultor tem exatamente 4 linhas
+// numeradas (1 a 4). A linha é o tronco: tudo que desce de um direto
+// pertence à linha dele. Ver sistema-4-linhas.md.
+var MAX_LINES=4;
+function normalizeLine(v){ const n=parseInt(v,10); return (isNaN(n)||n<1)?1:Math.min(n,MAX_LINES); }
+// Linha de colocação do indicado (Linha 1 a 4).
 // Demo/localStorage: fica no registro do consultor e no mapa local
 // vivarth_linhas (código → linha, e e-mail → linha enquanto o ID não sai).
-// No Supabase ainda NÃO há coluna para linha: sem SQL novo nesta tarefa,
-// a linha de quem cadastra com o banco fica só no mapa local (ver relatório).
+// Com o Supabase, a linha vai para a coluna consultants.linha
+// (supabase-linhas.sql) e o mapa local fica como reserva.
 function lineMapAll(){ return ls('vivarth_linhas',{}); }
 function lineOf(c){
   if(!c) return 1;
@@ -1190,17 +1200,90 @@ function lineCounts(code){
   ls('vivarth_precadastros',[]).forEach(function(p){ if(p.sponsor_code===code&&p.linha){ const n=normalizeLine(p.linha); counts[n]=(counts[n]||0)+1; } });
   return counts;
 }
-function nextLine(code){ const l=sponsorLines(code); return l.length?Math.max.apply(null,l)+1:1; }
-// Linha que o cadastro por link vai usar: pré-cadastro da consultora
-// (por CPF) vale primeiro; depois a linha que veio no link; sem nenhuma,
+// Nível por pontos de uma pessoa da rede (para linhas qualificadas):
+// PP = pontos próprios acumulados (pedidos + kit), PG = pontos de toda a
+// descendência dela. Só pontos — sem exigir as linhas dela, porque aqui
+// a pergunta é "alguém nesta linha já chegou a este nível?".
+function levelByPoints(pp,pg){
+  var idx=0;
+  for(var i=0;i<CAREER.length;i++){ var c=CAREER[i]; if(pp>=c.pp&&pg>=c.pg) idx=i; }
+  return idx;
+}
+// Estatísticas das 4 linhas a partir da rede (net) — usado na aba Minha
+// rede, na meta do mês e no cálculo do nível. Linha construída = direto
+// com kit pago. Linha ativa no mês = direto com kit pago + alguém na
+// linha com 200 PP no mês. Sem dado do mês, a pessoa não conta como
+// ativa — nunca se inventa atividade.
+function lineStats(net,orders,complete){
+  var byCode={};
+  (net||[]).forEach(function(c){ if(c.code) byCode[c.code]=c; });
+  function rootOf(c){
+    var cur=c, guard=0;
+    while(cur&&cur.sponsor_code&&byCode[cur.sponsor_code]&&guard++<50){ cur=byCode[cur.sponsor_code]; }
+    return cur||c;
+  }
+  // PG da descendência de cada pessoa: soma dos PV de todos abaixo dela.
+  var subPg={};
+  (net||[]).forEach(function(c){
+    var cur=c, guard=0;
+    while(cur&&cur.sponsor_code&&byCode[cur.sponsor_code]&&guard++<50){
+      cur=byCode[cur.sponsor_code];
+      subPg[cur.code]=(subPg[cur.code]||0)+(Number(c.pv)||0);
+    }
+  });
+  var stats={lines:{},builtLines:0,activeLinesMonth:0,pgMonth:0,people:0,
+    qualAccum:{},qualMonth:{}};
+  for(var n=1;n<=MAX_LINES;n++){
+    stats.lines[n]={n:n,directs:[],people:0,confirmed:0,pv:0,pgMonth:0,active:false,maxLevelIdx:0,maxLevelActiveIdx:0};
+  }
+  (net||[]).forEach(function(c){
+    var root=rootOf(c), ln=lineOf(root);
+    var L=stats.lines[ln]; if(!L) return;
+    var mpp=personMonthPP(c,orders,complete);
+    var active=(mpp!=null&&mpp>=200);
+    var lvlIdx=levelByPoints(Number(c.pv)||0,subPg[c.code]||0);
+    L.people++; stats.people++;
+    L.pv+=(Number(c.pv)||0);
+    if(mpp!=null){ L.pgMonth+=mpp; stats.pgMonth+=mpp; }
+    if(c.level===1){ L.directs.push(c); if(c.payment_status==='confirmado') L.confirmed++; }
+    if(lvlIdx>L.maxLevelIdx) L.maxLevelIdx=lvlIdx;
+    if(active&&lvlIdx>L.maxLevelActiveIdx) L.maxLevelActiveIdx=lvlIdx;
+    if(active) L._hasActive=true;
+  });
+  for(var n2=1;n2<=MAX_LINES;n2++){
+    var L2=stats.lines[n2];
+    L2.active=(L2.confirmed>0&&!!L2._hasActive); delete L2._hasActive;
+    if(L2.confirmed>0) stats.builtLines++;
+    if(L2.active) stats.activeLinesMonth++;
+    CAREER.forEach(function(c,idx){
+      if(idx===0) return;
+      if(L2.maxLevelIdx>=idx) stats.qualAccum[c.name]=(stats.qualAccum[c.name]||0)+1;
+      if(L2.active&&L2.maxLevelActiveIdx>=idx) stats.qualMonth[c.name]=(stats.qualMonth[c.name]||0)+1;
+    });
+  }
+  return stats;
+}
+// Primeira linha livre (1–4) do patrocinador, ou null quando as 4 já existem.
+function nextLine(code){ const l=sponsorLines(code); for(var n=1;n<=MAX_LINES;n++){ if(l.indexOf(n)<0) return n; } return null; }
+// Linha que o cadastro vai usar, sem a escolha do formulário:
+// pré-cadastro da consultora (por CPF) vale primeiro; depois a linha que
+// veio no link; depois a primeira linha livre do patrocinador; sem nenhuma,
 // Linha 1.
-function resolveLinhaForLead(sponsorCode,d){
+function suggestedLineForLead(sponsorCode,d){
   if(!sponsorCode) return 1;
   const pre=ls('vivarth_precadastros',[]).find(function(p){ return p.sponsor_code===sponsorCode&&onlyDigits(p.cpf)===onlyDigits(d.cpf); });
   if(pre&&pre.linha) return normalizeLine(pre.linha);
   const urlLine=ls('vivarth_sponsor_line','');
   if(urlLine) return normalizeLine(urlLine);
-  return 1;
+  const free=nextLine(sponsorCode);
+  return free||1;
+}
+// Linha final do cadastro: a escolha feita no formulário (quando há
+// patrocinador) vale primeiro; sem escolha, a sugestão acima.
+function resolveLinhaForLead(sponsorCode,d){
+  if(!sponsorCode) return 1;
+  if(typeof selectedLeadLine==='number'&&selectedLeadLineFor===sponsorCode) return normalizeLine(selectedLeadLine);
+  return suggestedLineForLead(sponsorCode,d);
 }
 function referralLink(code,line){ line=normalizeLine(line||''); return location.origin + location.pathname + '?indicador=' + code + (line>1?'&linha='+line:'') + '#/consultor'; }
 function productLink(code,id){ return location.origin + location.pathname + '?indicador=' + code + '#/produto/' + id; }
@@ -1216,12 +1299,9 @@ function updateShareLinks(code){
 }
 function renderShareLine(code){
   const el=document.getElementById('offShareLine'); if(!el||!code) return;
-  const lines=sponsorLines(code), cur=currentShareLine();
+  const cur=currentShareLine();
   const counts=lineCounts(code);
-  let opts=lines.map(function(n){ return '<option value="'+n+'"'+(n===cur?' selected':'')+'>Linha '+n+' ('+(counts[n]||0)+' pessoa(s))</option>'; }).join('');
-  const nx=lines.length?Math.max.apply(null,lines)+1:1;
-  opts+='<option value="'+nx+'"'+(lines.indexOf(cur)<0?' selected':'')+'>Nova linha (Linha '+nx+')</option>';
-  el.innerHTML=opts;
+  el.innerHTML=[1,2,3,4].map(function(n){ return '<option value="'+n+'"'+(n===cur?' selected':'')+'>Linha '+n+' ('+(counts[n]||0)+' pessoa(s))</option>'; }).join('');
 }
 let officeCode='';
 let lastOfficeNet=[];
@@ -1433,11 +1513,17 @@ async function sbRegister(d){
     }
     let profile=await sbRefreshProfile();
     if(!profile){
-      const r=await sb.rpc('create_consultant_profile',{
-        p_nome:d.nome,p_endereco:'',p_cpf:d.cpf,
+      // Linha do cadastro: passa p_linha quando o SQL novo já rodou; se o
+      // banco ainda não conhece p_linha, tenta de novo sem ele (a linha
+      // fica guardada no mapa local e vale na mesma).
+      const baseArgs={p_nome:d.nome,p_endereco:'',p_cpf:d.cpf,
         p_nascimento:d.nascimento,p_celular:d.celular||'',
         p_sponsor_code:(d.indicador||'').toUpperCase().trim()||null,
-        p_cidade:(d.cidade||'').trim()||null});
+        p_cidade:(d.cidade||'').trim()||null};
+      let r=await sb.rpc('create_consultant_profile',Object.assign({},baseArgs,{p_linha:(d.linha||null)}));
+      if(r.error&&/linha|could not find the function/i.test(r.error.message||'')){
+        r=await sb.rpc('create_consultant_profile',baseArgs);
+      }
       if(r.error){ out.textContent=sbMsg(r.error,'Não foi possível concluir o cadastro.'); return false; }
       profile=r.data; sbProfile=profile;
     }
@@ -1497,8 +1583,11 @@ const KITS=[
 function kitBonus(name){ var k=kitOf(name); return k?k.bonus:0; }
 // Plano de carreira (Maicon, 2026-12-09), no modelo do plano clássico de 2016:
 // PP = pontos pessoais (suas vendas), PG = pontos de grupo (vendas da rede),
-// 1 ponto = R$ 1,00. Nível por PP + PG + linhas ativas, independente do kit.
-// Cortes iniciais para aprovação do Maicon. Ativação mensal: 200 PP/mês.
+// 1 ponto = R$ 1,00. Nível por PP + PG + linhas, independente do kit.
+// Sistema de 4 linhas (2026-12-10): cada consultor tem 4 linhas numeradas
+// (1 a 4); do Diamante para cima o máximo são 4 linhas, e os níveis altos
+// pedem linhas com líderes formados (qlines/qlevel) — como a Hinode pedia
+// 5 linhas com 2 Duplos + 3 Diamantes para o Imperial. Ver sistema-4-linhas.md.
 const CAREER=[
  {name:'Iniciante',pp:0,pg:0,lines:0,prize:'Em breve — a definir'},
  {name:'Vendedor',pp:300,pg:0,lines:0,prize:'Prêmio em dinheiro'},
@@ -1506,10 +1595,10 @@ const CAREER=[
  {name:'Estrela',pp:200,pg:5000,lines:2,prize:'iPhone'},
  {name:'Safira',pp:200,pg:15000,lines:3,prize:'Relógio'},
  {name:'Diamante Vivarth',pp:200,pg:50000,lines:4,prize:'Cruzeiro'},
- {name:'Lenda',pp:600,pg:100000,lines:6,prize:'Viagem para Dubai'},
- {name:'Imperial Vivarth',pp:600,pg:200000,lines:6,prize:'BYD Seal elétrico 0 km quitado'},
- {name:'Diamante Imperial',pp:600,pg:500000,lines:7,prize:'Viagem para Disney + BMW 320i 0 km quitada'},
- {name:'Lenda Suprema',pp:600,pg:1000000,lines:9,prize:'Range Rover Evoque 0 km quitada + programa de super carros'}
+ {name:'Lenda',pp:600,pg:100000,lines:4,qlines:2,qlevel:'Diamante Vivarth',prize:'Viagem para Dubai'},
+ {name:'Imperial Vivarth',pp:600,pg:200000,lines:4,qlines:2,qlevel:'Lenda',prize:'BYD Seal elétrico 0 km quitado'},
+ {name:'Diamante Imperial',pp:600,pg:500000,lines:4,qlines:2,qlevel:'Imperial Vivarth',prize:'Viagem para Disney + BMW 320i 0 km quitada'},
+ {name:'Lenda Suprema',pp:600,pg:1000000,lines:4,qlines:2,qlevel:'Diamante Imperial',prize:'Range Rover Evoque 0 km quitada + programa de super carros'}
 ];
 window.KITS=KITS; window.CAREER=CAREER; // expostos no window para os testes (não muda nada no site)
 // Cortes do Lenda (100.000 PG), Imperial Vivarth (200.000 PG), Diamante Imperial
@@ -1519,17 +1608,22 @@ window.KITS=KITS; window.CAREER=CAREER; // expostos no window para os testes (n�
 // Escada em dois trilhos (modelo clássico): os 3 primeiros níveis sobem por PP
 // (suas vendas); a partir de Estrela, sobe por PG + linhas, com um piso de PP
 // (200 PP, ou 600 PP no Lenda). O nível é o maior dos dois trilhos.
-function careerLevel(pp,pg,lines){
+// "lines" = linhas construídas (distintas, com direto de kit pago — no máximo
+// 4, uma por tronco). "qual" = linhas qualificadas acumuladas (nome do nível
+// → quantas linhas têm alguém naquele nível); sem ele, a exigência de linhas
+// com líderes é ignorada (compatibilidade com chamadores antigos).
+function careerLevel(pp,pg,lines,qual){
   var idx=0;
   if(pp>=300) idx=1; if(pp>=1099) idx=2;
-  for(var i=3;i<CAREER.length;i++){ var c=CAREER[i]; if(pp>=c.pp&&pg>=c.pg&&lines>=c.lines) idx=i; }
+  for(var i=3;i<CAREER.length;i++){ var c=CAREER[i]; if(pp>=c.pp&&pg>=c.pg&&lines>=c.lines&&(!c.qlines||(qual&&(qual[c.qlevel]||0)>=c.qlines))) idx=i; }
   return CAREER[idx];
 }
-function careerMissing(pp,pg,lines,next){
+function careerMissing(pp,pg,lines,next,qual){
   var miss=[];
   if(pp<next.pp) miss.push((next.pp-pp).toLocaleString('pt-BR')+' pontos pessoais');
   if(pg<next.pg) miss.push((next.pg-pg).toLocaleString('pt-BR')+' pontos de grupo');
-  if(lines<next.lines) miss.push((next.lines-lines)+' linha(s) ativa(s)');
+  if(lines<next.lines) miss.push((next.lines-lines)+' linha(s)');
+  if(next.qlines&&((qual&&(qual[next.qlevel]||0))<next.qlines)) miss.push(((next.qlines-((qual&&(qual[next.qlevel]||0))||0)))+' linha(s) com '+next.qlevel);
   return miss;
 }
 var lastCareerIdx=0;
@@ -1555,7 +1649,8 @@ function resetOfficeLoading(){
   set('offCareerPoints','Carregando…');
   set('offCareerPPPG','—');
   set('offCareerNext','Carregando seus dados…');
-  setH('offCareerLines','Suas linhas ativas: <b>—</b>');
+  setH('offCareerLines','Suas linhas: <b>—</b>');
+  setH('offMonthlyGoal','');
   setH('offCareerGoal','Sua próxima meta: <b>Carregando…</b>');
   bar('offCareerBar'); bar('offActivationBar'); bar('offThermoBar');
   setH('offNextPrize','');
@@ -1578,11 +1673,12 @@ function resetOfficeLoading(){
   setH('offNetCount',''); setH('offRefSales','<p>Carregando sua rede…</p>');
   set('offLink',''); set('offLink2',''); setH('offShareLine','');
 }
-function renderCareer(pp,pg,lines,ppMonth){
+function renderCareer(pp,pg,lines,ppMonth,stats){
   if(typeof pp!=='number'){ pp=0; } if(typeof pg!=='number'){ pg=0; } if(typeof lines!=='number'){ lines=0; }
   if(typeof ppMonth!=='number'){ ppMonth=pp; }
+  var qual=(stats&&stats.qualAccum)||null;
   var total=pp+pg;
-  var lvl=careerLevel(pp,pg,lines), idx=CAREER.indexOf(lvl), next=CAREER[idx+1];
+  var lvl=careerLevel(pp,pg,lines,qual), idx=CAREER.indexOf(lvl), next=CAREER[idx+1];
   lastCareerIdx=idx;
   var set=function(id,t){ var el=document.getElementById(id); if(el) el.textContent=t; };
   var setH=function(id,t){ var el=document.getElementById(id); if(el) el.innerHTML=t; };
@@ -1595,11 +1691,11 @@ function renderCareer(pp,pg,lines,ppMonth){
   // Próximo prêmio em destaque no topo da Visão geral.
   var np=document.getElementById('offNextPrize');
   if(np) np.innerHTML=next
-    ?'<div style="border:2px solid #c9a227;background:linear-gradient(90deg,#fff8d6,#ffe9a8);border-radius:10px;padding:12px;margin-bottom:12px"><b>🎯 Próxima conquista: '+next.name+' — '+next.prize+'</b><br><span style="font-size:13px">Faltam '+careerMissing(pp,pg,lines,next).join(', ')+'.</span></div>'
+    ?'<div style="border:2px solid #c9a227;background:linear-gradient(90deg,#fff8d6,#ffe9a8);border-radius:10px;padding:12px;margin-bottom:12px"><b>🎯 Próxima conquista: '+next.name+' — '+next.prize+'</b><br><span style="font-size:13px">Faltam '+careerMissing(pp,pg,lines,next,qual).join(', ')+'.</span></div>'
     :'<div style="border:2px solid #c9a227;background:linear-gradient(90deg,#fff8d6,#ffe9a8);border-radius:10px;padding:12px;margin-bottom:12px"><b>🏆 Você chegou ao topo: Lenda Suprema!</b><br><span style="font-size:13px">Prêmio: '+lvl.prize+'.</span></div>';
   set('offCareerPoints',total.toLocaleString('pt-BR')+' pontos');
   set('offCareerPPPG',pp.toLocaleString('pt-BR')+' PP • '+pg.toLocaleString('pt-BR')+' PG');
-  set('offCareerNext',next?('Faltam '+careerMissing(pp,pg,lines,next).join(', ')+' para '+next.name+'.'):'Você chegou ao nível máximo: Lenda Suprema!');
+  set('offCareerNext',next?('Faltam '+careerMissing(pp,pg,lines,next,qual).join(', ')+' para '+next.name+'.'):'Você chegou ao nível máximo: Lenda Suprema!');
   var bar=document.getElementById('offCareerBar');
   if(bar) bar.style.width=(next?Math.min(100,Math.round(total/((next.pp+next.pg)||1)*100)):100)+'%';
   // Termômetro de metas: progresso visível para o próximo nível, com PP,
@@ -1612,8 +1708,8 @@ function renderCareer(pp,pg,lines,ppMonth){
     ?('Você tem <b>'+total.toLocaleString('pt-BR')+' pontos</b> de <b>'+target.toLocaleString('pt-BR')+'</b> para <b>'+next.name+'</b> — '+pct+'% do caminho.')
     :('Você tem <b>'+total.toLocaleString('pt-BR')+' pontos</b> — você chegou ao nível máximo, <b>Lenda Suprema</b>!'));
   setH('offThermoMissing',next
-    ?('Faltam <b>'+careerMissing(pp,pg,lines,next).join(', ')+'</b> para '+next.name+'. Prêmio: '+next.prize+'.<br>PP: <b>'+pp.toLocaleString('pt-BR')+'</b> • PG: <b>'+pg.toLocaleString('pt-BR')+'</b> • linhas ativas: <b>'+lines+'</b>.')
-    :('PP: <b>'+pp.toLocaleString('pt-BR')+'</b> • PG: <b>'+pg.toLocaleString('pt-BR')+'</b> • linhas ativas: <b>'+lines+'</b>. Prêmio: '+lvl.prize+'.'));
+    ?('Faltam <b>'+careerMissing(pp,pg,lines,next,qual).join(', ')+'</b> para '+next.name+'. Prêmio: '+next.prize+'.<br>PP: <b>'+pp.toLocaleString('pt-BR')+'</b> • PG: <b>'+pg.toLocaleString('pt-BR')+'</b> • linhas construídas: <b>'+lines+' de 4</b>.')
+    :('PP: <b>'+pp.toLocaleString('pt-BR')+'</b> • PG: <b>'+pg.toLocaleString('pt-BR')+'</b> • linhas construídas: <b>'+lines+' de 4</b>. Prêmio: '+lvl.prize+'.'));
   var note=document.getElementById('offCareerNote');
   if(note) note.textContent=(idx>=2?'Você já pode criar sua própria rede. ':'A partir de Líder você pode criar sua própria rede. ')+'Demais benefícios por nível em breve — a definir.';
   // Ativação mensal: 200 PP no mês para receber os bônus do mês.
@@ -1621,9 +1717,30 @@ function renderCareer(pp,pg,lines,ppMonth){
   var abar=document.getElementById('offActivationBar');
   if(abar) abar.style.width=Math.min(100,Math.round(ppMonth/200*100))+'%';
   set('offActivationNote',ppMonth>=200?'Ativação deste mês feita — seus bônus deste mês estão liberados.':'Faltam '+(200-ppMonth).toLocaleString('pt-BR')+' pontos pessoais (R$ '+(200-ppMonth).toLocaleString('pt-BR')+',00) para ativar este mês. Sem ativar, você não recebe os bônus deste mês.');
-  setH('offCareerLines','Suas linhas ativas: <b>'+lines+'</b>'+(next&&next.lines?(' — faltam '+(next.lines-lines)+' para '+next.name+'.'):''));
-  if(next){ var m=careerMissing(pp,pg,lines,next); setH('offCareerGoal','Sua próxima meta: <b>'+next.name+'</b> — '+(m.length?('faltam '+m.join(', ')+'. '):'requisitos cumpridos! ')+'Prêmio: '+next.prize+'.'); }
+  setH('offCareerLines','Suas linhas: <b>'+lines+' de 4 construídas</b> • <b>'+(stats?stats.activeLinesMonth:0)+' ativas neste mês</b>'+(next&&next.lines?(' — faltam '+(next.lines-lines)+' para '+next.name+'.'):''));
+  if(next){ var m=careerMissing(pp,pg,lines,next,qual); setH('offCareerGoal','Sua próxima meta: <b>'+next.name+'</b> — '+(m.length?('faltam '+m.join(', ')+'. '):'requisitos cumpridos! ')+'Prêmio: '+next.prize+'.'); }
   else setH('offCareerGoal','Sua próxima meta: <b>você chegou ao nível máximo, Lenda Suprema!</b> Prêmio: '+lvl.prize+'.');
+  // Meta do mês (sistema de 4 linhas): PP do mês, PG do mês e linhas
+  // ativas. Qualificado no mês = ativo (200 PP) + as linhas do seu nível
+  // ativas no mês. O título nunca se perde — a meta do mês vale para os
+  // bônus e para os prêmios.
+  var pgMonth=stats?stats.pgMonth:0, actMonth=stats?stats.activeLinesMonth:0;
+  var needLines=lvl.lines||0;
+  var monthQualified=ppMonth>=200&&actMonth>=needLines;
+  var mg=document.getElementById('offMonthlyGoal');
+  if(mg){
+    mg.innerHTML='<div style="border:1px solid #e5d9a8;background:#fffbe8;border-radius:10px;padding:12px;margin-bottom:12px">'
+      +'<h3 style="margin:0 0 6px">Meta do mês — 4 linhas</h3>'
+      +'<p style="margin:0;font-size:16px">PP do mês: <b>'+ppMonth.toLocaleString('pt-BR')+' / 200</b> • PG do mês: <b>'+pgMonth.toLocaleString('pt-BR')+' pontos</b> • Linhas ativas: <b>'+actMonth+' / 4</b></p>'
+      +'<p style="margin:6px 0 0;font-size:16px">'+(monthQualified
+        ?'<b style="color:#137333">✓ Mês qualificado</b> — você está ativo e com as linhas do seu nível em movimento. Seus bônus deste mês estão liberados.'
+        :(ppMonth<200
+          ?'Faltam <b>'+(200-ppMonth).toLocaleString('pt-BR')+' pontos pessoais</b> para ativar este mês. Sem ativar, você não recebe os bônus deste mês.'
+          :(needLines>0
+            ?'Você está ativo, mas faltam <b>'+(needLines-actMonth)+' linha(s) ativa(s)</b> para fechar a meta do seu nível ('+lvl.name+'). Ajude alguém da linha parada a vender neste mês.'
+            :'Você está ativo neste mês.')))+'</p>'
+      +'<p style="margin:6px 0 0;font-size:14px;color:#666">Uma linha fica ativa quando alguém nela faz 200 pontos neste mês. 4 linhas ativas = pelo menos 800 pontos de grupo no mês. O título conquistado nunca se perde — a meta do mês vale para os bônus e os prêmios.</p></div>';
+  }
 }
 // ===== Mensagens do dono por nível (2026-12-09) =====
 // Demo/localStorage: funciona de verdade neste aparelho — a mensagem é
@@ -1636,9 +1753,9 @@ function ownerMessages(){ return ls('vivarth_owner_messages',[]); }
 function visibleOwnerMessages(levelName){
   return ownerMessages().filter(function(m){ return m.audience==='Todos'||m.audience===levelName; });
 }
-function renderOwnerNotices(pp,pg,lines){
+function renderOwnerNotices(pp,pg,lines,qual){
   var box=document.getElementById('offNotices'); if(!box) return;
-  var lvl=careerLevel(pp||0,pg||0,lines||0);
+  var lvl=careerLevel(pp||0,pg||0,lines||0,qual||null);
   var list=visibleOwnerMessages(lvl.name);
   if(!list.length){ box.innerHTML=''; return; }
   box.innerHTML='<div style="border:2px solid #c9a227;background:#fffbe8;border-radius:10px;padding:12px;margin-bottom:12px"><h3 style="margin:0 0 4px">📢 Avisos da Vivarth</h3>'
@@ -2378,7 +2495,7 @@ function submitQuickRegister(e){
   var fone=(document.getElementById('qrFone').value||'').trim();
   var qrLinhaEl=document.getElementById('qrLinha');
   var qrLinhaVal=qrLinhaEl?(qrLinhaEl.value||''):''; 
-  var linhaQr=(qrLinhaVal==='nova')?nextLine(me.code):normalizeLine(qrLinhaVal);
+  var linhaQr=normalizeLine(qrLinhaVal);
   if(!nome||!validCpf(cpf)||!email||!fone){ if(out) out.textContent='Confira os dados: nome completo, CPF válido, e-mail e telefone são obrigatórios.'; return false; }
   var list=ls('vivarth_precadastros',[]);
   if(list.some(function(p){ return onlyDigits(p.cpf)===cpf; })){ if(out) out.textContent='Esta pessoa já tem um pré-cadastro. Envie o link de indicação para ela terminar o cadastro.'; renderQuickList(me.code); return false; }
@@ -2405,15 +2522,11 @@ function renderQuickList(code){
 }
 function renderQrLinha(code){
   const el=document.getElementById('qrLinha'); if(!el||!code) return;
-  const lines=sponsorLines(code);
   const counts=lineCounts(code);
   const cur=el.value;
-  let h=lines.map(function(n){ return '<option value="'+n+'">Linha '+n+' ('+(counts[n]||0)+' pessoa(s))</option>'; }).join('');
-  const nx=lines.length?Math.max.apply(null,lines)+1:1;
-  h+='<option value="nova">Nova linha (Linha '+nx+')</option>';
-  el.innerHTML=h;
+  el.innerHTML=[1,2,3,4].map(function(n){ return '<option value="'+n+'">Linha '+n+' ('+(counts[n]||0)+' pessoa(s))</option>'; }).join('');
   if(cur&&el.querySelector('option[value="'+cur+'"]')) el.value=cur;
-  else el.value=lines.length?String(lines[lines.length-1]):'nova';
+  else el.value='1';
 }
 function monthPP(myOrders,kitPv,confirmedAt){
   var now=new Date(), ym=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
@@ -2446,7 +2559,7 @@ function updateSponsorBar(){ const bar=document.getElementById('sponsorShipBar')
 /* O X da faixa precisa tirar o ?indicador= da URL também: sem isso o route()
    relê o parâmetro e a faixa reaparece na próxima navegação. */
 function stripIndicadorFromUrl(){ try{ const u=new URL(location.href); u.searchParams.delete('indicador'); u.searchParams.delete('linha'); const h=u.hash; const qi=h.indexOf('?'); if(qi>=0){ const hp=new URLSearchParams(h.slice(qi+1)); hp.delete('indicador'); hp.delete('linha'); const qs=hp.toString(); u.hash=h.slice(0,qi)+(qs?'?'+qs:''); } history.replaceState(null,'',u.toString()); }catch(e){} }
-function clearSponsor(){ lsSet('vivarth_sponsor',''); lsSet('vivarth_sponsor_line',''); stripIndicadorFromUrl(); document.getElementById('sponsorBanner').style.display='none'; const li=document.getElementById('leadIndicador'); if(li) li.value=''; const sb2=document.getElementById('sponsorBlock'); if(sb2) sb2.classList.remove('on'); const iw=document.getElementById('indicadorWrap'); if(iw) iw.style.display='grid'; const sl=document.getElementById('sponsorLookup'); if(sl) sl.textContent=''; sponsorFound=null; }
+function clearSponsor(){ lsSet('vivarth_sponsor',''); lsSet('vivarth_sponsor_line',''); stripIndicadorFromUrl(); document.getElementById('sponsorBanner').style.display='none'; const li=document.getElementById('leadIndicador'); if(li) li.value=''; const sb2=document.getElementById('sponsorBlock'); if(sb2) sb2.classList.remove('on'); const iw=document.getElementById('indicadorWrap'); if(iw) iw.style.display='grid'; const sl=document.getElementById('sponsorLookup'); if(sl) sl.textContent=''; sponsorFound=null; const lb=document.getElementById('leadLinhaBox'); if(lb) lb.style.display='none'; selectedLeadLine=null; selectedLeadLineFor=null; }
 let sponsorFound=null, sponsorLookupTimer=null;
 async function lookupSponsor(code){
   code=String(code||'').toUpperCase().trim();
@@ -2462,9 +2575,36 @@ async function lookupSponsor(code){
     else { sl.style.color='#8a6d00'; sl.textContent='ID não encontrado neste aparelho — o cadastro continua e o patrocinador fica como não confirmado.'; } }
   const sbk=document.getElementById('sponsorBlock'), sbt=document.getElementById('sponsorBlockText'), av=document.getElementById('sponsorAvatar');
   if(found&&sbk){ sbk.classList.add('on'); const _ln3=ls('vivarth_sponsor_line',''); if(sbt) sbt.textContent='Você foi indicado por '+found.nome+' • ID '+found.code+(_ln3?' • você entra na Linha '+_ln3:''); if(av) av.textContent=(found.nome||'V').trim().charAt(0).toUpperCase(); }
+  if(found) renderLeadLinha(found.code);
+  else { const lb2=document.getElementById('leadLinhaBox'); if(lb2) lb2.style.display='none'; selectedLeadLine=null; selectedLeadLineFor=null; }
   return found;
 }
 function queueSponsorLookup(){ clearTimeout(sponsorLookupTimer); const li=document.getElementById('leadIndicador'); sponsorLookupTimer=setTimeout(function(){ lookupSponsor(li?li.value:''); },350); }
+// Escolha da linha no cadastro (4 linhas numeradas): quando há patrocinador
+// confirmado, mostra 4 botões com o nome da primeira pessoa de cada linha.
+// A escolha nunca trava a venda — sem escolher, vale a sugestão
+// (pré-cadastro, link ou primeira linha livre).
+var selectedLeadLine=null, selectedLeadLineFor=null;
+async function renderLeadLinha(code){
+  var box=document.getElementById('leadLinhaBox'); if(!box) return;
+  if(!code){ box.style.display='none'; selectedLeadLine=null; selectedLeadLineFor=null; return; }
+  box.style.display='block';
+  var d={cpf:(document.getElementById('leadCpf')||{}).value||''};
+  if(selectedLeadLine==null||selectedLeadLineFor!==code){ selectedLeadLine=suggestedLineForLead(code,d); selectedLeadLineFor=code; }
+  var names={};
+  if(sb){ try{ var r=await sb.rpc('sponsor_lines',{p_code:code}); if(!r.error&&Array.isArray(r.data)) r.data.forEach(function(l){ if(l.first_name) names[l.linha]=l.first_name; }); }catch(e){} }
+  else { sponsorDirects(code).forEach(function(c){ var n=lineOf(c); if(!names[n]) names[n]=c.nome; }); }
+  var counts=lineCounts(code);
+  var btns=document.getElementById('leadLinhaBtns'); if(!btns) return;
+  btns.innerHTML=[1,2,3,4].map(function(n){
+    var first=names[n]?String(names[n]).split(' ')[0]:null;
+    var label='Linha '+n+(first?' — '+esc(first):'')+(counts[n]?' ('+counts[n]+')':'');
+    return '<button type="button" class="hbtn" onclick="pickLeadLinha('+n+')" style="'+(selectedLeadLine===n?'background:#111;color:#ffd94d;border-color:#111;font-weight:800':'')+'">'+label+'</button>';
+  }).join('');
+  var note=document.getElementById('leadLinhaNote');
+  if(note) note.textContent='Você entra na Linha '+selectedLeadLine+' de '+((sponsorFound&&sponsorFound.nome)||'seu patrocinador')+'.';
+}
+function pickLeadLinha(n){ selectedLeadLine=normalizeLine(n); var code=(sponsorFound&&sponsorFound.code)||parseIndicador(); selectedLeadLineFor=code; renderLeadLinha(code); }
 function acceptCookies(){ lsSet('vivarth_cookies_ok',true); document.getElementById('cookieBar').classList.remove('on'); }
 let session=ls('vivarth_session',null);
 const br=v=>v==null?'Preço a atualizar':'R$ '+(Math.floor((v+1e-9)*100)/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -2582,7 +2722,7 @@ const sponsor=(session&&sponsorRaw===session.code)?null:sponsorRaw;
 const selfPurchase=!!(session&&sponsorRaw===session.code);
 const confirmHtml=function(orderNo,pay,tot){ return '<p style="font-size:18px"><b>Pedido registrado!</b></p><p style="font-size:22px">Número do pedido: <b>'+esc(orderNo)+'</b></p><p>Total '+br(tot)+' — pagamento escolhido: '+esc(pay)+' (simulado — nenhum valor foi cobrado).</p><p><b>Próximo passo:</b> guarde o número do pedido e fale com a Vivarth pelo WhatsApp para confirmar o pagamento e a entrega. Você também pode acompanhar o pedido em <b>Rastrear Pedido</b> com este número.</p>'; };
 if(sb){
-  const r=await sb.rpc('create_order',{p_customer_name:nome,p_address:addr,p_payment:document.getElementById('ckPay').value,p_items:items,p_coupon:couponOn?'VIVARTH10':null,p_consultant_code:sponsor});
+  const r=await sb.rpc('create_order',{p_customer_name:nome,p_address:addr,p_payment:document.getElementById('ckPay').value,p_items:items,p_coupon:couponOn?'VIVARTH10':null,p_consultant_code:sponsor,p_customer_email:email||null,p_customer_phone:fone||null});
   if(r.error){ document.getElementById('ckOk').textContent=sbMsg(r.error,'Não foi possível registrar o pedido. Tente de novo.'); return; }
   document.getElementById('ckOk').innerHTML=confirmHtml(r.data.order_no,document.getElementById('ckPay').value,Number(r.data.total));
   // Guarda uma cópia local com os itens — é ela que mostra o nome dos
@@ -2742,9 +2882,10 @@ async function registerConsultant(e){e.preventDefault();const d={};new FormData(
  if(ind){ const found=await lookupSponsor(ind);
    if(!found&&sb) return fail('indicador','ID de quem indicou não encontrado. Confira o código ou apague para cadastrar sem indicação.'); }
  const linhaLead=resolveLinhaForLead(ind,d);
+ d.linha=linhaLead;
  setLine(null,d.email,linhaLead); // guarda a linha por e-mail até o ID sair (vale no Supabase também)
  document.getElementById('leadOk').textContent='Salvando seus dados, aguarde...';
- if(sb){ const ok=await sbRegister(d); if(ok){ pendingLead=null; e.target.reset(); restorePrivacy(); } return false; }
+ if(sb){ const ok=await sbRegister(d); if(ok){ pendingLead=null; e.target.reset(); restorePrivacy(); selectedLeadLine=null; selectedLeadLineFor=null; } return false; }
  const cons=dedupeConsultants();
  const dup=cons.find(function(c){ return onlyDigits(c.cpf)===d.cpf; });
  if(dup){ currentCpf=dup.cpf; if(dup.kit) selectedKit=dup.kit;
@@ -2764,7 +2905,7 @@ async function registerConsultant(e){e.preventDefault();const d={};new FormData(
  const box=document.getElementById('newIdBox'); box.style.display='block';
  box.innerHTML='Cadastro de <b>'+esc(d.nome)+'</b> recebido.'+progressHtml(rec);
  showPayStep(selectedKit); showStatus(rec);
- pendingLead=null; e.target.reset(); restorePrivacy(); return false;}
+ pendingLead=null; e.target.reset(); restorePrivacy(); selectedLeadLine=null; selectedLeadLineFor=null; return false;}
 async function chooseKit(kit){
   selectKit(kit);
   if(sb){
@@ -3142,19 +3283,24 @@ function filterNetwork(){
   });
   var c=document.getElementById('offNetCount'); if(c) c.textContent=n?(shown+' de '+n+' pessoa(s) na rede'+(q?' — filtro: "'+q+'"':'')):'';
 }
-// Rede por linha: diretos agrupados na linha escolhida pela consultora,
-// com pessoas, ativas, PV e vendas por linha.
-function linesHtml(net){
-  const by={};
-  (net||[]).filter(function(c){ return c.level===1; }).forEach(function(c){ const n=lineOf(c); (by[n]=by[n]||[]).push(c); });
-  const keys=Object.keys(by).map(Number).sort(function(a,b){ return a-b; });
-  if(!keys.length) return '<p>Você ainda não tem linhas. Cada indicado direto entra numa linha — escolha a linha no cadastro rápido ou no link que você divulga.</p>';
-  return '<table><tr><th>Linha</th><th>Pessoas</th><th>Ativas</th><th>PV</th><th>Vendas</th></tr>'+keys.map(function(n){
-    const list=by[n], conf=list.filter(function(c){ return c.payment_status==='confirmado'; }).length;
-    const pv=list.reduce(function(a,c){ return a+(Number(c.pv)||0); },0);
-    const sales=list.reduce(function(a,c){ return a+(Number(c.sales)||0); },0);
-    return '<tr><td><b>Linha '+n+'</b></td><td>'+list.length+'</td><td>'+conf+'</td><td>'+pv.toLocaleString('pt-BR')+' PV</td><td>'+br(sales)+'</td></tr>';
-  }).join('')+'</table>';
+// Suas 4 linhas: sempre as 4, com direto(s), pessoas, PV acumulado,
+// PG do mês e se está ativa neste mês. Linha vazia mostra como
+// cadastrar alguém nela.
+function linesHtml(net,orders,complete){
+  var st=lineStats(net,orders,complete);
+  var rows=[1,2,3,4].map(function(n){
+    var L=st.lines[n];
+    var names=L.directs.length?L.directs.map(function(c){ return esc(c.nome||c.code); }).join(', '):'—';
+    var status=L.active
+      ?'<span style="background:#e6f4ea;color:#137333;border-radius:20px;padding:2px 10px;font-size:13px;font-weight:700">Ativa neste mês</span>'
+      :(L.confirmed>0
+        ?'<span style="background:#f1f1f1;color:#555;border-radius:20px;padding:2px 10px;font-size:13px;font-weight:700">Parada neste mês</span>'
+        :'<span style="background:#fff3cd;color:#7a5c00;border-radius:20px;padding:2px 10px;font-size:13px;font-weight:700">Vazia — cadastre alguém aqui</span>');
+    var maxLvl=L.maxLevelIdx>0?CAREER[L.maxLevelIdx].name:'—';
+    return '<tr><td><b>Linha '+n+'</b><br><span style="font-size:13px;color:#666">'+names+'</span></td><td>'+L.people+'</td><td>'+L.pv.toLocaleString('pt-BR')+' PV</td><td>'+L.pgMonth.toLocaleString('pt-BR')+' PV</td><td>'+status+'<br><span style="font-size:13px;color:#666">Maior nível na linha: '+maxLvl+'</span></td></tr>';
+  }).join('');
+  return '<p style="font-size:15px">Você tem <b>'+st.builtLines+' de 4 linhas</b> construídas e <b>'+st.activeLinesMonth+' de 4 ativas neste mês</b>. Cada linha é um tronco: tudo que desce do direto dela pertence à mesma linha.</p>'
+    +'<table><tr><th>Linha</th><th>Pessoas</th><th>PV acumulado</th><th>PG do mês</th><th>Status</th></tr>'+rows+'</table>';
 }
 // Quem clicou no link da consultora: cada visitante do link aparece aqui,
 // com o que ele fez depois — clicou e não comprou, comprou, ou cadastrou
@@ -3246,14 +3392,15 @@ async function renderOfficeSb(){
   // Bônus de liderança (modelo 2016): 1% das vendas da rede, a partir de Líder.
   // Calculado aqui no painel; o resumo do banco (office_summary) ainda não inclui
   // este bônus — a atualização do SQL fica para o pai executar depois.
-  const activeLinesSb=net.filter(function(c){ return c.level===1&&c.payment_status==='confirmado'; }).length;
-  const lvlSb=careerLevel(pp,pg,activeLinesSb);
+  // Linhas: distintas (máx. 4), com linhas qualificadas — ver sistema-4-linhas.md.
+  const statsSb=lineStats(net,orders,false);
+  const lvlSb=careerLevel(pp,pg,statsSb.builtLines,statsSb.qualAccum);
   const leadSb=CAREER.indexOf(lvlSb)>=2?Math.round((Number(s.group_sales)||0)*0.01*100)/100:0;
   const _ymSb=new Date().toISOString().slice(0,7);
   const ppMonthSb=orders.filter(function(o){ return String(o.created_at||'').slice(0,7)===_ymSb; }).reduce(function(a,o){ return a+(Number(o.pv_total)||0); },0)
     + ((me.payment_status==='confirmado'&&String(me.payment_confirmed_at||'').slice(0,7)===_ymSb)?kitOf(me.kit).pv:0);
-  renderCareer(pp,pg,activeLinesSb,ppMonthSb);
-  renderOwnerNotices(pp,pg,activeLinesSb);
+  renderCareer(pp,pg,statsSb.builtLines,ppMonthSb,statsSb);
+  renderOwnerNotices(pp,pg,statsSb.builtLines,statsSb.qualAccum);
   // Cashback: com o SQL atualizado, o office_summary devolve as entradas
   // por pedido (data, valor, disponível/a liberar). Sem ele, cai no
   // agregado antigo: vendas do resumo menos o kit, tudo como "a liberar"
@@ -3312,7 +3459,7 @@ async function renderOfficeSb(){
   document.getElementById('offNetworkCount').textContent=net.length;
   document.getElementById('offRefOrders').textContent=net.reduce((a,c)=>a+(Number(c.orders_count)||0),0);
   renderNetworkTable(net,orders,false);
-  document.getElementById('offLines').innerHTML=linesHtml(net);
+  document.getElementById('offLines').innerHTML=linesHtml(net,orders,false);
   document.getElementById('offLinkClicks').innerHTML=linkClicksHtml(me,net);
   updateShareLinks(me.code); // repõe o seletor de linha agora com a rede carregada
   const setVal=(id,v)=>{ const el=document.getElementById(id); if(el&&v) el.value=v; };
@@ -3338,8 +3485,9 @@ function renderOffice(){ if(sb){ return renderOfficeSb(); } const me=session?ls(
  lastOfficeNet=net;
  const pg=net.reduce((a,c)=>a+c.pv,0);
  const netSales=net.reduce((a,c)=>a+(Number(c.sales)||0),0);
- const activeLines=net.filter(function(c){ return c.level===1&&c.payment_status==='confirmado'; }).length;
- const lvlDemo=careerLevel(pp,pg,activeLines);
+ const statsLocal=lineStats(net,orders,true);
+ const activeLines=statsLocal.builtLines;
+ const lvlDemo=careerLevel(pp,pg,activeLines,statsLocal.qualAccum);
  const lead=CAREER.indexOf(lvlDemo)>=2?Math.round(netSales*0.01*100)/100:0; // bônus de liderança: 1% das vendas da rede, a partir de Líder
  officeCode=me.code;
  const discRate=myDisc();
@@ -3368,8 +3516,8 @@ function renderOffice(){ if(sb){ return renderOfficeSb(); } const me=session?ls(
  renderPendencias(me);
  document.getElementById('offPP').textContent=pp+' PV'; document.getElementById('offPG').textContent=pg+' PV';
  var ppMonthLocal=monthPP(myOrders,me.payment_status==='confirmado'?myKit.pv:0,me.payment_confirmed_at);
- renderCareer(pp,pg,activeLines,ppMonthLocal);
- renderOwnerNotices(pp,pg,activeLines);
+ renderCareer(pp,pg,activeLines,ppMonthLocal,statsLocal);
+ renderOwnerNotices(pp,pg,activeLines,statsLocal.qualAccum);
  renderCashback(me.kit,orders.filter(function(o){ return o.sponsor_code===me.code; }),false,{code:me.code});
  renderNewGains(ppMonthLocal);
  renderExtraGains(me,{linkSales:linkSalesDemo,direct:direct});
@@ -3382,7 +3530,7 @@ function renderOffice(){ if(sb){ return renderOfficeSb(); } const me=session?ls(
  renderOfficeProducts();
  renderOfficeWelcome(me); renderOfficeActivation(me); renderOfficeExtra(me); maybeShowWelcomeModal(me);
   document.getElementById('offNetwork').innerHTML=networkHtml(net,orders,true);
-  document.getElementById('offLines').innerHTML=linesHtml(net);
+  document.getElementById('offLines').innerHTML=linesHtml(net,orders,true);
   document.getElementById('offLinkClicks').innerHTML=linkClicksHtml(me,net);
   renderNetworkTable(net,orders,true);
  const counts=levels.map(function(lv,i){ return {level:i+1,count:lv.length}; });
