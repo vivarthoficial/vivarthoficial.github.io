@@ -666,7 +666,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <p class="note" id="loginIdHint" style="display:none">Entrando com o ID: use o código Vivarth (VIV + números) e a senha criada no cadastro.</p>
 </div>
 <div id="officeDash" style="display:none">
-<div class="off-topbar"><span class="off-top-id"><b id="offNameTop"></b> &nbsp;·&nbsp; ID <span class="idchip" id="offCodeTop"></span></span><span class="off-top-tags"><span id="offLevelBadge" class="off-badge" style="background:#c9a227;color:#fff;border-radius:20px;padding:2px 10px;font-weight:800"></span><span id="offPioneerBadge" class="off-badge" style="display:none;background:#137333;color:#fff;border-radius:20px;padding:2px 10px;font-weight:800">📍 Pioneiro da Cidade</span><span id="offKitTop" class="off-badge" style="font-weight:800;color:#ffd94d"></span><button class="hbtn" onclick="officeLogout()">Sair</button></span></div>
+<div class="off-topbar"><span class="off-top-id"><b id="offNameTop"></b> &nbsp;·&nbsp; ID <span class="idchip" id="offCodeTop"></span></span><span class="off-top-tags"><span id="offLevelBadge" class="off-badge" style="display:none;background:#c9a227;color:#fff;border-radius:20px;padding:2px 10px;font-weight:800"></span><span id="offPioneerBadge" class="off-badge" style="display:none;background:#137333;color:#fff;border-radius:20px;padding:2px 10px;font-weight:800">📍 Pioneiro da Cidade</span><span id="offKitTop" class="off-badge" style="font-weight:800;color:#ffd94d"></span><button class="hbtn" onclick="officeLogout()">Sair</button></span></div>
 <div class="off-welcome">
 <h2>Seja bem-vindo(a) ao Grupo Vivarth</h2>
 <div class="avatar" id="offAvatar">👤</div>
@@ -694,25 +694,25 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <div id="offPayBox" style="display:none"></div>
 <h2>Seu resumo</h2>
 <div class="kpi">
-<div><span>Total ganho</span><b id="offTotal">R$ 0,00</b><span style="font-size:16px;color:#666">comissões registradas</span></div>
-<div><span>Para sacar</span><b id="offAvailable">R$ 0,00</b><span style="font-size:16px;color:#666">liberado para saque</span></div>
-<div><span>Neste mês</span><b id="offMonthTotal">R$ 0,00</b><span style="font-size:16px;color:#666">registrados no extrato</span></div>
-<div><span>Pontos pessoais</span><b id="offPP">0 PV</b></div>
-<div><span>Pontos de grupo</span><b id="offPG">0 PV</b></div>
-<div><span>Pedidos indicados</span><b id="offRefOrders">0</b></div>
-<div><span>Pessoas na rede</span><b id="offNetworkCount">0</b></div>
-<div><span>Bloqueado</span><b id="offBlocked">R$ 0,00</b><span style="font-size:16px;color:#666">libera com documento aprovado</span></div>
+<div><span>Total ganho</span><b id="offTotal">—</b><span style="font-size:16px;color:#666">comissões registradas</span></div>
+<div><span>Para sacar</span><b id="offAvailable">—</b><span style="font-size:16px;color:#666">liberado para saque</span></div>
+<div><span>Neste mês</span><b id="offMonthTotal">—</b><span style="font-size:16px;color:#666">registrados no extrato</span></div>
+<div><span>Pontos pessoais</span><b id="offPP">—</b></div>
+<div><span>Pontos de grupo</span><b id="offPG">—</b></div>
+<div><span>Pedidos indicados</span><b id="offRefOrders">—</b></div>
+<div><span>Pessoas na rede</span><b id="offNetworkCount">—</b></div>
+<div><span>Bloqueado</span><b id="offBlocked">—</b><span style="font-size:16px;color:#666">libera com documento aprovado</span></div>
 </div>
 <h2>Plano de carreira</h2>
 <div id="offCareer" style="border:1px solid #e5d9a8;background:#fffbe8;border-radius:10px;padding:12px;margin-bottom:12px">
 <div class="career-cards">
 <div class="career-card">
 <h3>Seu nível</h3>
-<p style="margin:0;font-size:18px">Seu nível: <b id="offCareerLevel">Iniciante</b></p>
-<p style="margin:4px 0 0;color:#555">Você tem <b id="offCareerPoints">0 pontos</b> (<span id="offCareerPPPG">0 PP • 0 PG</span> — 1 ponto = R$ 1,00 em vendas). <span id="offCareerNext">Faltam 300 pontos pessoais para Vendedor.</span></p>
+<p style="margin:0;font-size:18px">Seu nível: <b id="offCareerLevel">Carregando…</b></p>
+<p style="margin:4px 0 0;color:#555">Você tem <b id="offCareerPoints">Carregando…</b> (<span id="offCareerPPPG">—</span> — 1 ponto = R$ 1,00 em vendas). <span id="offCareerNext">Carregando seus dados…</span></p>
 <div style="background:#eee;border-radius:9px;height:18px;margin:8px 0"><div id="offCareerBar" style="background:#c9a227;height:18px;border-radius:9px;width:0%"></div></div>
-<p style="margin:6px 0 0;font-size:16px" id="offCareerLines">Suas linhas ativas: <b>0</b></p>
-<p style="margin:6px 0 0;font-size:16px" id="offCareerGoal">Sua próxima meta: <b>Vendedor</b> — faltam 300 pontos pessoais.</p>
+<p style="margin:6px 0 0;font-size:16px" id="offCareerLines">Suas linhas ativas: <b>—</b></p>
+<p style="margin:6px 0 0;font-size:16px" id="offCareerGoal">Sua próxima meta: <b>Carregando…</b></p>
 <p style="margin:6px 0 0;font-size:16px;color:#666" id="offCareerNote">A partir de Líder você pode criar sua própria rede. Demais benefícios por nível em breve — a definir.</p>
 </div>
 <div class="career-card">
@@ -765,7 +765,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <h2>Pendências</h2>
 <div id="offPendencias"></div>
 <h2>Seus pedidos</h2>
-<div id="offOrders"><p>Nenhum pedido registrado ainda.</p></div>
+<div id="offOrders"><p>Carregando seus pedidos…</p></div>
 </section>
 <section class="off-panel" id="tab-start">
 <h2>Seus primeiros 3 dias</h2>
@@ -797,19 +797,19 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <h2>Ganhos</h2>
 <div id="offWithdrawBox"></div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px">
-<div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700" id="offResaleLabel">1. Lucro de revenda</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offResale">R$ 0,00</div><div style="font-size:14px;line-height:1.5;color:#444">Você compra com o desconto do seu kit e revende a preço cheio.</div></div>
-<div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700">2. Bônus de primeiro pedido</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offFirstOrder">R$ 0,00</div><div style="font-size:14px;line-height:1.5;color:#444">Quando um novo consultor seu faz o primeiro pedido depois do kit. Básico R$ 10 • Intermediário R$ 50 • Premium R$ 100. Regra inicial, a confirmar.</div></div>
-<div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700">3. Bônus de indicação por kit</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offIndic">R$ 0,00</div><div style="font-size:14px;line-height:1.5;color:#444">Valor fixo por indicado direto: R$ 50 • R$ 200 • R$ 500, conforme o kit.</div></div>
+<div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700" id="offResaleLabel">1. Lucro de revenda</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offResale">—</div><div style="font-size:14px;line-height:1.5;color:#444">Você compra com o desconto do seu kit e revende a preço cheio.</div></div>
+<div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700">2. Bônus de primeiro pedido</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offFirstOrder">—</div><div style="font-size:14px;line-height:1.5;color:#444">Quando um novo consultor seu faz o primeiro pedido depois do kit. Básico R$ 10 • Intermediário R$ 50 • Premium R$ 100. Regra inicial, a confirmar.</div></div>
+<div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700">3. Bônus de indicação por kit</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offIndic">—</div><div style="font-size:14px;line-height:1.5;color:#444">Valor fixo por indicado direto: R$ 50 • R$ 200 • R$ 500, conforme o kit.</div></div>
 <div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700">4. Bônus de arranque (72h)</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offKickstart">R$ 0,00</div><div style="font-size:14px;line-height:1.5;color:#444">Primeiro direto nas primeiras 72h após o seu cadastro: R$ 50,00. Valor inicial, a confirmar.</div></div>
 <div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700">5. Bônus de indicação de cliente</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offClientReferral">R$ 0,00</div><div style="font-size:14px;line-height:1.5;color:#444">Cliente (não consultor) que compra pelo seu link: cashback com a taxa do seu kit + 5 pontos. Saldo em produtos, não vai para saque.</div></div>
-<div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700">6. Cashback por link — disponível</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offCashback">R$ 0,00</div><div style="font-size:14px;line-height:1.5;color:#444">Saldo em produtos, não vai para saque. O que ainda está na carência de 30 dias aparece no quadro abaixo.</div></div>
-<div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700">7. Bônus de recompra</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offRebuy">R$ 0,00</div><div style="font-size:14px;line-height:1.5;color:#444">Cliente que compra de novo pelo seu link: cashback dobrado naquele mês.</div></div>
-<div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700">8. Unilevel — nível 1 (5%)</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offU1">R$ 0,00</div><div style="font-size:14px;line-height:1.5;color:#444">5% sobre as compras avulsas dos seus diretos.</div></div>
-<div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700">8. Unilevel — nível 2 (3%)</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offU2">R$ 0,00</div><div style="font-size:14px;line-height:1.5;color:#444">3% sobre as compras avulsas do segundo nível da sua rede.</div></div>
-<div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700">8. Unilevel — nível 3 (2%)</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offU3">R$ 0,00</div><div style="font-size:14px;line-height:1.5;color:#444">2% sobre as compras avulsas do terceiro nível da sua rede.</div></div>
-<div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700">9. Bônus de ativação</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offActivationBonus">R$ 0,00</div><div style="font-size:14px;line-height:1.5;color:#444">Ativou o mês com 200 pontos: 5% de volta em produtos sobre a ativação (R$ 10,00).</div></div>
-<div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700">10. Bônus de liderança</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offLead">R$ 0,00</div><div style="font-size:14px;line-height:1.5;color:#444">1% das vendas da rede, a partir de Líder.</div></div>
-<div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700">11. Bônus de crescimento</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offGrowth">R$ 0,00</div><div style="font-size:14px;line-height:1.5;color:#444">Bônus único em dinheiro ao subir de nível no mês. Vendedor R$ 50 • Líder R$ 200 • Estrela R$ 500 • Safira R$ 1.000 • Diamante Vivarth R$ 5.000 • Lenda R$ 10.000. Valores iniciais, a confirmar.</div></div>
+<div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700">6. Cashback por link — disponível</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offCashback">—</div><div style="font-size:14px;line-height:1.5;color:#444">Saldo em produtos, não vai para saque. O que ainda está na carência de 30 dias aparece no quadro abaixo.</div></div>
+<div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700">7. Bônus de recompra</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offRebuy">—</div><div style="font-size:14px;line-height:1.5;color:#444">Cliente que compra de novo pelo seu link: cashback dobrado naquele mês.</div></div>
+<div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700">8. Unilevel — nível 1 (5%)</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offU1">—</div><div style="font-size:14px;line-height:1.5;color:#444">5% sobre as compras avulsas dos seus diretos.</div></div>
+<div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700">8. Unilevel — nível 2 (3%)</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offU2">—</div><div style="font-size:14px;line-height:1.5;color:#444">3% sobre as compras avulsas do segundo nível da sua rede.</div></div>
+<div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700">8. Unilevel — nível 3 (2%)</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offU3">—</div><div style="font-size:14px;line-height:1.5;color:#444">2% sobre as compras avulsas do terceiro nível da sua rede.</div></div>
+<div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700">9. Bônus de ativação</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offActivationBonus">—</div><div style="font-size:14px;line-height:1.5;color:#444">Ativou o mês com 200 pontos: 5% de volta em produtos sobre a ativação (R$ 10,00).</div></div>
+<div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700">10. Bônus de liderança</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offLead">—</div><div style="font-size:14px;line-height:1.5;color:#444">1% das vendas da rede, a partir de Líder.</div></div>
+<div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700">11. Bônus de crescimento</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offGrowth">—</div><div style="font-size:14px;line-height:1.5;color:#444">Bônus único em dinheiro ao subir de nível no mês. Vendedor R$ 50 • Líder R$ 200 • Estrela R$ 500 • Safira R$ 1.000 • Diamante Vivarth R$ 5.000 • Lenda R$ 10.000. Valores iniciais, a confirmar.</div></div>
 <div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700">12. Bônus de meta mensal</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offTeamGoal">a definir</div><div style="font-size:14px;line-height:1.5;color:#444">A equipe bate a meta do mês e o bônus extra é dividido. A definir.</div></div>
 <div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700">13. Prêmio mensal por pontos</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offMonthlyPrize">—</div><div style="font-size:14px;line-height:1.5;color:#444">Camisa, copo e outras recompensas por pontuação no mês. Ver Visão geral.</div></div>
 <div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700">14. Bônus de fidelidade</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offLoyalty">R$ 0,00</div><div style="font-size:14px;line-height:1.5;color:#444">Ativou 6 meses seguidos: R$ 200,00 extra. Valor inicial, a confirmar.</div></div>
@@ -822,31 +822,31 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700">20. Participação nos lucros</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offProfitShare">a definir</div><div style="font-size:14px;line-height:1.5;color:#444">A partir de Diamante Vivarth, parte do faturamento dividida entre os top. Percentual a definir.</div></div>
 </div>
 <h2>Suas cidades pioneiras</h2>
-<div id="offTerritoryBox"><p>Você ainda não é pioneiro de nenhuma cidade.</p></div>
+<div id="offTerritoryBox"><p>Carregando…</p></div>
 <h2>Trilha de cada bônus</h2>
 <p style="font-size:14px;color:#666">Cada bônus mostra aqui como foi gerado — quem, quando e qual pedido ou indicação. Sem origem registrada, o valor não aparece: fica R$ 0,00 até acontecer de verdade.</p>
-<div id="offBonusTrails"><p>Nenhum bônus com origem registrada neste mês.</p></div>
+<div id="offBonusTrails"><p>Carregando…</p></div>
 <p style="font-size:14px;color:#666">Bônus de primeiro pedido, de crescimento e de meta mensal aparecem aqui quando acontecerem — neste mês, ainda sem registro. Bônus de ativação e de recompra são saldo em produtos, como o cashback, e não vão para saque.</p>
 <p style="font-size:14px;color:#666">Forma e prazo de pagamento a confirmar.</p>
 <h2>Cashback por link</h2>
-<div id="offCashbackBox"><p>Você ainda não tem cashback por link.</p></div>
+<div id="offCashbackBox"><p>Carregando seu cashback…</p></div>
 <h2>Vendas</h2>
-<table style="font-size:15px"><tr><th></th><th>Valor</th><th>PV</th></tr><tr><td>Suas vendas</td><td id="offMySales">R$ 0,00</td><td id="offMySalesPV">0 PV</td></tr><tr><td>Vendas do grupo (sua rede)</td><td id="offGroupSales">R$ 0,00</td><td id="offGroupPV">0 PV</td></tr><tr><td><b>Total (você + grupo)</b></td><td id="offAllSales"><b>R$ 0,00</b></td><td id="offAllPV">0 PV</td></tr></table>
+<table style="font-size:15px"><tr><th></th><th>Valor</th><th>PV</th></tr><tr><td>Suas vendas</td><td id="offMySales">—</td><td id="offMySalesPV">—</td></tr><tr><td>Vendas do grupo (sua rede)</td><td id="offGroupSales">—</td><td id="offGroupPV">—</td></tr><tr><td><b>Total (você + grupo)</b></td><td id="offAllSales"><b>—</b></td><td id="offAllPV">—</td></tr></table>
 <h2>Extrato de pontos e comissões</h2>
-<div id="offLedger"><p>Nenhum lançamento ainda.</p></div>
+<div id="offLedger"><p>Carregando seu extrato…</p></div>
 </section>
 <section class="off-panel" id="tab-network">
 <h2>Minha rede</h2>
 <div id="offLevelCounts"></div>
 <h2>Rede por linha</h2>
-<div id="offLines"><p>Você ainda não tem linhas.</p></div>
-<div id="offNetwork"><p>Você ainda não tem indicados.</p></div>
+<div id="offLines"><p>Carregando…</p></div>
+<div id="offNetwork"><p>Carregando sua rede…</p></div>
 <h2>Lista completa da rede</h2>
 <p class="sub">Todos os seus indicados — diretos e indicados deles — sem limite. Use o filtro para achar alguém na lista.</p>
 <p><input id="offNetFilter" placeholder="Filtrar por nome ou ID Vivarth..." oninput="filterNetwork()" autocomplete="off"> <span id="offNetCount" style="font-size:13px;color:#666"></span></p>
-<div id="offRefSales"><p>Você ainda não tem indicados.</p></div>
+<div id="offRefSales"><p>Carregando sua rede…</p></div>
 <h2>Quem clicou no seu link</h2>
-<div id="offLinkClicks"><p>Ninguém clicou no seu link ainda.</p></div>
+<div id="offLinkClicks"><p>Carregando…</p></div>
 <h2>Cadastrar pessoas</h2>
 <p class="sub">Compartilhe seu link e cadastre novos consultores na sua rede. O ID de quem indicou já vem preenchido no cadastro.</p>
 <p><button class="btn gold" onclick="copyLink()">Copiar meu link</button> <button class="btn" onclick="shareWhats()">Divulgar no WhatsApp</button> <button class="btn" onclick="officeRegisterPerson()">Cadastrar uma pessoa</button></p>
@@ -1529,6 +1529,51 @@ function careerMissing(pp,pg,lines,next){
   return miss;
 }
 var lastCareerIdx=0;
+// Estado neutro do Escritório enquanto os dados carregam — e na troca de
+// conta: nenhum dado da sessão anterior (nome, nível, kit, pedidos, ganhos
+// ou rede de outro consultor) pode aparecer antes do office_summary da
+// sessão atual retornar. Também limpa o estado em memória da conta
+// anterior (officeCode/session/sbProfile/lastOfficeNet), para a loja com
+// desconto e os links não usarem o código antigo.
+function resetOfficeLoading(){
+  var set=function(id,t){ var el=document.getElementById(id); if(el) el.textContent=t; };
+  var setH=function(id,t){ var el=document.getElementById(id); if(el) el.innerHTML=t; };
+  var bar=function(id){ var el=document.getElementById(id); if(el) el.style.width='0%'; };
+  officeCode=''; session=null; sbProfile=null; lastOfficeNet=[];
+  set('offNameTop',''); set('offCodeTop',''); set('offKitTop','');
+  var lb=document.getElementById('offLevelBadge'); if(lb){ lb.textContent=''; lb.style.display='none'; }
+  var pb2=document.getElementById('offPioneerBadge'); if(pb2) pb2.style.display='none';
+  set('offName','Carregando seu Escritório...'); set('offCode',''); set('offKitLine','');
+  var av=document.getElementById('offAvatar'); if(av) av.textContent='👤';
+  set('offTotal','—'); set('offAvailable','—'); set('offMonthTotal','—'); set('offBlocked','—');
+  set('offPP','—'); set('offPG','—'); set('offRefOrders','—'); set('offNetworkCount','—');
+  set('offCareerLevel','Carregando…');
+  set('offCareerPoints','Carregando…');
+  set('offCareerPPPG','—');
+  set('offCareerNext','Carregando seus dados…');
+  setH('offCareerLines','Suas linhas ativas: <b>—</b>');
+  setH('offCareerGoal','Sua próxima meta: <b>Carregando…</b>');
+  bar('offCareerBar'); bar('offActivationBar'); bar('offThermoBar');
+  setH('offNextPrize','');
+  setH('offActivationMonth','Carregando…');
+  set('offActivationNote','');
+  setH('offThermoLabel',''); setH('offThermoMissing','');
+  setH('offActSteps',''); setH('offActivation',''); setH('offNotices','');
+  var pb=document.getElementById('offPayBox'); if(pb){ pb.style.display='none'; pb.innerHTML=''; }
+  setH('offWithdrawBox',''); setH('offPendencias',''); setH('offDocsStatus','');
+  set('offResale','—'); set('offIndic','—'); set('offU1','—'); set('offU2','—'); set('offU3','—'); set('offLead','—');
+  set('offFirstOrder','—'); set('offCashback','—'); set('offRebuy','—'); set('offActivationBonus','—'); set('offGrowth','—');
+  set('offMySales','—'); set('offMySalesPV','—'); set('offGroupSales','—'); set('offGroupPV','—'); set('offAllSales','—'); set('offAllPV','—');
+  setH('offOrders','<p>Carregando seus pedidos…</p>');
+  setH('offNetwork','<p>Carregando sua rede…</p>');
+  setH('offLines',''); setH('offLinkClicks',''); setH('offLevelCounts','');
+  setH('offLedger','<p>Carregando seu extrato…</p>');
+  setH('offBonusTrails',''); setH('offPotential','');
+  setH('offCashbackBox','<p>Carregando seu cashback…</p>');
+  setH('offTerritoryBox',''); setH('offTrainingGoalBar',''); setH('trList','');
+  setH('offNetCount',''); setH('offRefSales','<p>Carregando sua rede…</p>');
+  set('offLink',''); set('offLink2',''); setH('offShareLine','');
+}
 function renderCareer(pp,pg,lines,ppMonth){
   if(typeof pp!=='number'){ pp=0; } if(typeof pg!=='number'){ pg=0; } if(typeof lines!=='number'){ lines=0; }
   if(typeof ppMonth!=='number'){ ppMonth=pp; }
@@ -1539,7 +1584,10 @@ function renderCareer(pp,pg,lines,ppMonth){
   var setH=function(id,t){ var el=document.getElementById(id); if(el) el.innerHTML=t; };
   set('offCareerLevel',lvl.name);
   // Selo do nível atual, bem visível no topo do Escritório (todas as abas).
-  set('offLevelBadge','★ '+lvl.name);
+  // Só aparece depois que os dados carregam — durante o carregamento o selo
+  // fica escondido (ver resetCareerLoading, chamado em renderOfficeSb).
+  var _lb=document.getElementById('offLevelBadge');
+  if(_lb){ _lb.textContent='★ '+lvl.name; _lb.style.display=''; }
   // Próximo prêmio em destaque no topo da Visão geral.
   var np=document.getElementById('offNextPrize');
   if(np) np.innerHTML=next
@@ -2503,6 +2551,9 @@ if(sb){
   const r=await sb.rpc('create_order',{p_customer_name:nome,p_address:addr,p_payment:document.getElementById('ckPay').value,p_items:items,p_coupon:couponOn?'VIVARTH10':null,p_consultant_code:sponsor});
   if(r.error){ document.getElementById('ckOk').textContent=sbMsg(r.error,'Não foi possível registrar o pedido. Tente de novo.'); return; }
   document.getElementById('ckOk').innerHTML=confirmHtml(r.data.order_no,document.getElementById('ckPay').value,Number(r.data.total));
+  // Guarda uma cópia local com os itens — é ela que mostra o nome dos
+  // produtos em "Seus pedidos" (o resumo do banco ainda não devolve itens).
+  await saveRecord('orders',{order_no:r.data.order_no,customer_name:nome,address:addr,cep:cep,payment:document.getElementById('ckPay').value,total:Number(r.data.total),items:items,consultant_code:(session?session.code:sponsor),sponsor_code:sponsor,visitor_id:visitorId(),buyer_code:(session?session.code:null),self_purchase:selfPurchase,coupon:couponOn?'VIVARTH10':null,discount:disc,status:'aguardando pagamento'});
   if(sponsor) markClickConverted(sponsor,'compra',{order_no:r.data.order_no,total:Number(r.data.total),nome:nome});
   if(couponOn)lsSet('vivarth_coupon_used',true);cart=[];lsSet('vivarth_cart',[]);couponOn=false;render();if(session)renderOffice();return;
 }
@@ -2877,7 +2928,8 @@ async function officeLogin(e){e.preventDefault();
  session={code:c2.code,nome:c2.nome}; lsSet('vivarth_session',session); renderOffice(); return false;}
 async function officeLogout(){ session=null; officeCode=''; lsSet('vivarth_session',null);
  if(sb){ await sb.auth.signOut(); sbUser=null; sbProfile=null; sbIsAdmin=false; ownerAuthed=false; }
- document.getElementById('officeDash').style.display='none'; document.getElementById('officeLogin').style.display='block'; }
+ document.getElementById('officeDash').style.display='none'; document.getElementById('officeLogin').style.display='block';
+ resetOfficeLoading(); }
 function downline(code){ const cons=dedupeConsultants(); const levels=[]; let frontier=[code]; const seen={};
   // Anti-fraude: o próprio consultor nunca entra na própria rede, nem
   // um cadastro cujo patrocinador seja ele mesmo (autoindicação).
@@ -2941,7 +2993,24 @@ function requestWithdraw(){
 }
 function ordersCardsHtml(items){
   if(!items||!items.length) return '';
-  return '<div class="order-cards">'+items.map(function(o){ return '<div class="order-card"><div class="order-top"><b>'+o.label+'</b><b class="order-total">'+o.total+'</b></div><div class="order-meta">'+o.date+' • '+o.payment+'</div><div class="order-pv">'+o.pv+'</div></div>'; }).join('')+'</div>';
+  return '<div class="order-cards">'+items.map(function(o){ return '<div class="order-card"><div class="order-top"><b>'+o.label+'</b><b class="order-total">'+o.total+'</b></div>'+(o.sub?'<div class="order-items" style="font-size:14px;line-height:1.5;color:#444;margin-top:4px">'+o.sub+'</div>':'')+'<div class="order-meta">'+o.date+' • '+o.payment+'</div><div class="order-pv">'+o.pv+'</div></div>'; }).join('')+'</div>';
+}
+// Nomes dos produtos de um pedido, para a lista "Seus pedidos" — os itens
+// guardam só o id; o nome vem do catálogo da loja.
+function orderItemsText(items){
+  if(!items||!items.length) return '';
+  return items.map(function(i){
+    var p=PRODUCTS.find(function(x){ return x.id===i.id; });
+    var nm=p?p.name:(i.name||i.id||'Produto');
+    return (i.qty>1?(i.qty+'× '):'')+esc(nm);
+  }).join(' • ');
+}
+// Itens de um pedido guardado neste aparelho (checkout), pelo número —
+// o resumo do banco (office_summary) ainda não devolve os itens.
+function localOrderItems(orderNo){
+  if(!orderNo) return null;
+  var o=ls('vivarth_orders',[]).find(function(x){ return String(x.order_no||'').toUpperCase()===String(orderNo).toUpperCase(); });
+  return o?o.items:null;
 }
 function ledgerHtml(entries){
   if(!entries||!entries.length) return '<p>Nenhum lançamento ainda. Vendas e kits da sua rede aparecem aqui.</p>';
@@ -3085,8 +3154,11 @@ async function saveAddress(e){ e.preventDefault();
 async function renderOfficeSb(){
   const dash=document.getElementById('officeDash'), login=document.getElementById('officeLogin');
   if(!sbUser){ dash.style.display='none'; login.style.display='block'; prefillOfficeLogin(); return; }
+  // Troca de conta: limpa TUDO da sessão anterior antes de mostrar o
+  // Escritório — nenhum dado de outro consultor pode aparecer, nem por
+  // um instante, até o resumo da sessão atual chegar.
+  resetOfficeLoading();
   login.style.display='none'; dash.style.display='block';
-  const _nm=document.getElementById('offName'); if(_nm) _nm.textContent='Carregando seu Escritório...';
   const r=await sb.rpc('office_summary');
   if(r.error||!r.data){ dash.style.display='none'; login.style.display='block'; prefillOfficeLogin();
     document.getElementById('loginOk').textContent=r.error?sbMsg(r.error):'Entre com seu e-mail e senha.'; return; }
@@ -3174,7 +3246,7 @@ async function renderOfficeSb(){
   renderNetworkTable(net,orders,false);
   document.getElementById('offLedger').innerHTML=ledgerHtml(ledgerSb);
   renderBonusTrails(ledgerSb,extraSb);
-  const orderItems=((me.payment_status==='confirmado'&&me.kit)?[{label:'Kit '+esc(me.kit)+' (ativação)',date:String(me.payment_confirmed_at||'').slice(0,10),total:br(kitOf(me.kit).price),payment:esc(me.payment_method||'Pix')+' (simulado)',pv:kitOf(me.kit).pv+' PV'}]:[]).concat(orders.map(function(o){ return {label:esc(o.order_no),date:String(o.created_at||'').slice(0,10),total:br(Number(o.total)),payment:esc(o.payment),pv:o.pv_total+' PV'}; }));
+  const orderItems=((me.payment_status==='confirmado'&&me.kit)?[{label:'Kit '+esc(me.kit)+' (ativação)',date:String(me.payment_confirmed_at||'').slice(0,10),total:br(kitOf(me.kit).price),payment:esc(me.payment_method||'Pix')+' (simulado)',pv:kitOf(me.kit).pv+' PV'}]:[]).concat(orders.map(function(o){ return {label:esc(o.order_no),date:String(o.created_at||'').slice(0,10),total:br(Number(o.total)),payment:esc(o.payment),pv:o.pv_total+' PV',sub:orderItemsText(localOrderItems(o.order_no))}; }));
   document.getElementById('offOrders').innerHTML=orderItems.length?ordersCardsHtml(orderItems):'<p>Nenhum pedido registrado ainda. Compre na loja logado ou divulgue seu link para somar pontos.</p>';
   document.getElementById('offMySales').textContent=br(Number(s.my_sales)||0);
   document.getElementById('offMySalesPV').textContent=pp+' PV';
@@ -3195,6 +3267,7 @@ async function renderOfficeSb(){
   setVal('payAcc',me.payment_account); setVal('payPix',me.payment_pix);
 }
 function renderOffice(){ if(sb){ return renderOfficeSb(); } const me=session?ls('vivarth_consultants',[]).find(x=>x.code===session.code):null; if(!me){ document.getElementById('officeDash').style.display='none'; document.getElementById('officeLogin').style.display='block'; prefillOfficeLogin(); return; }
+ resetOfficeLoading(); session={code:me.code,nome:me.nome}; officeCode=me.code;
  document.getElementById('officeLogin').style.display='none'; document.getElementById('officeDash').style.display='block';
  const orders=ls('vivarth_orders',[]);
  const pvOf=list=>list.reduce((a,o)=>a+(o.items||[]).reduce((x,i)=>x+((!isKitItem(i))?i.qty*(i.pv||0):0),0),0);
@@ -3285,7 +3358,7 @@ function renderOffice(){ if(sb){ return renderOfficeSb(); } const me=session?ls(
  document.getElementById('offLedger').innerHTML=ledgerHtml(entries);
  renderBonusTrails(entries,extraDemo);
  renderPotential(me,entries,direct.length);
- const orderItems2=((me.payment_status==='confirmado'&&me.kit)?[{label:'Kit '+esc(me.kit)+' (ativação)',date:String(me.payment_confirmed_at||'').slice(0,10),total:br(myKit.price),payment:esc(me.payment_method||'Pix')+' (simulado)',pv:myKit.pv+' PV'}]:[]).concat(myOrders.map(function(o){ return {label:'Pedido '+esc(o.order_no||''),date:String(o.created_at||'').slice(0,10),total:br(o.total),payment:esc(o.payment),pv:pvOf([o])+' PV'}; }));
+ const orderItems2=((me.payment_status==='confirmado'&&me.kit)?[{label:'Kit '+esc(me.kit)+' (ativação)',date:String(me.payment_confirmed_at||'').slice(0,10),total:br(myKit.price),payment:esc(me.payment_method||'Pix')+' (simulado)',pv:myKit.pv+' PV'}]:[]).concat(myOrders.map(function(o){ return {label:'Pedido '+esc(o.order_no||''),date:String(o.created_at||'').slice(0,10),total:br(o.total),payment:esc(o.payment),pv:pvOf([o])+' PV',sub:orderItemsText(o.items)}; }));
  document.getElementById('offOrders').innerHTML=orderItems2.length?ordersCardsHtml(orderItems2):'<p>Nenhum pedido registrado ainda. Compre na loja logado com seu código para somar pontos.</p>';
  const groupSales=net.reduce((a,c)=>a+c.sales,0), mySales=totOf(myOrders)+(me.payment_status==='confirmado'?myKit.price:0);
  document.getElementById('offMySales').textContent=br(mySales);
@@ -3617,7 +3690,15 @@ function testiGo(d){ testiIndex+=d; testiShow(); }
 function testiGoTo(i){ testiIndex=i; testiShow(); }
 function route(){const h=location.hash||'#/';const prodMatch=h.match(/^#\/produto\/([a-z0-9]+)/i);const view=prodMatch?'loja':h.startsWith('#/nova-senha')?'nova-senha':h.startsWith('#/consultor')?'consultor':h.startsWith('#/area-do-dono')?'dono':h.startsWith('#/escritorio')?'escritorio':h.startsWith('#/divulgador')?'divulgador':h.startsWith('#/trabalhe')?'trabalho':h.startsWith('#/faq')?'faq':h.startsWith('#/privacidade')?'privacidade':h.startsWith('#/termos')?'termos':h.startsWith('#/trocas')?'trocas':h.startsWith('#/rastrear')?'rastrear':'loja';document.body.classList.toggle('lp-mode',view==='consultor');document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));document.getElementById('view-'+view).classList.add('on');
  const ind=parseIndicador();
- if(ind){ const banner=document.getElementById('sponsorBanner'); banner.style.display='block'; const avBar=document.getElementById('sponsorAvatarBar'); if(avBar) avBar.textContent='V'; document.getElementById('sponsorText').innerHTML='Consultor(a): <b>'+esc(ind)+'</b>'; updateSponsorBar(); lookupSponsor(ind).then(function(f){ if(f){ document.getElementById('sponsorText').innerHTML='Consultor(a): <b>'+esc(f.nome)+'</b> ('+esc(f.code)+')'; if(avBar) avBar.textContent=(f.nome||'V').trim().charAt(0).toUpperCase(); } }); const li=document.getElementById('leadIndicador'); if(li) li.value=ind; const sbk=document.getElementById('sponsorBlock'); if(sbk){ sbk.classList.add('on'); const _ln2=ls('vivarth_sponsor_line',''); document.getElementById('sponsorBlockText').textContent='Patrocinador • ID '+ind+(_ln2?' • você entra na Linha '+_ln2:''); } const iw=document.getElementById('indicadorWrap'); if(iw) iw.style.display='none'; }
+ if(ind){ const banner=document.getElementById('sponsorBanner'); const avBar=document.getElementById('sponsorAvatarBar'); if(avBar) avBar.textContent='V'; document.getElementById('sponsorText').innerHTML='Consultor(a): <b>'+esc(ind)+'</b>'; updateSponsorBar();
+  // A faixa só aparece depois que o nome do patrocinador resolve — o
+  // visitante anônimo vê o nome, como na Hinode, e não só o ID. Sem
+  // rede, mostra só o ID após 2,5 s em vez de sumir; se a faixa foi
+  // fechada, o temporizador não a reabre.
+  var _spShown=false; var _spShow=function(){ if(_spShown) return; _spShown=true; if(parseIndicador()) banner.style.display='block'; };
+  lookupSponsor(ind).then(function(f){ if(f){ document.getElementById('sponsorText').innerHTML='Consultor(a): <b>'+esc(f.nome)+'</b> ('+esc(f.code)+')'; if(avBar) avBar.textContent=(f.nome||'V').trim().charAt(0).toUpperCase(); } _spShow(); });
+  setTimeout(_spShow,2500);
+  const li=document.getElementById('leadIndicador'); if(li) li.value=ind; const sbk=document.getElementById('sponsorBlock'); if(sbk){ sbk.classList.add('on'); const _ln2=ls('vivarth_sponsor_line',''); document.getElementById('sponsorBlockText').textContent='Patrocinador • ID '+ind+(_ln2?' • você entra na Linha '+_ln2:''); } const iw=document.getElementById('indicadorWrap'); if(iw) iw.style.display='none'; }
  render(); if(view==='escritorio') renderOffice(); if(view==='dono') renderOwner(); if(view==='consultor'){ renderKits(); renderSim(); sim(); restoreLeadDraft(); if(ind) lookupSponsor(ind); }
  var anchorMatch=h.match(/^#(sec[A-Za-z0-9_-]+)$/);
  if(anchorMatch){ var aEl=document.getElementById(anchorMatch[1]); if(aEl&&aEl.scrollIntoView) aEl.scrollIntoView(); }
