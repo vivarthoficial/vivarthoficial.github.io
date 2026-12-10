@@ -1114,7 +1114,7 @@ const REAL_PIX_ENABLED = false;
 // confere o pagamento no aplicativo do BB e libera o pedido; o botão
 // "Já paguei" só avisa que o pedido está aguardando confirmação.
 // Deixe vazio ("") para continuar no modo demonstração atual.
-const MANUAL_PIX_KEY = "";
+const MANUAL_PIX_KEY = "31aaeed5-1303-4d94-8d52-a0afb752fdce";
 function manualPixOn(){ return typeof MANUAL_PIX_KEY==='string'&&MANUAL_PIX_KEY.trim().length>0; }
 const PIX_FUNCTION_URL = SUPABASE_URL + '/functions/v1/pix-charge';
 const MAIL_FUNCTION_URL = SUPABASE_URL + '/functions/v1/send-mail';
