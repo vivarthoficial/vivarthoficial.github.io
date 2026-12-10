@@ -1066,6 +1066,23 @@ const SUPABASE_ANON_KEY = "sb_publishable_NrM6Av7TxUeEOU6GmSILmg_rfIw_S-_";
 // REAL_PIX_ENABLED = true (só depois de testar com R$ 1 na homologação).
 const REAL_PIX_ENABLED = false;
 const PIX_FUNCTION_URL = SUPABASE_URL + '/functions/v1/pix-charge';
+const MAIL_FUNCTION_URL = SUPABASE_URL + '/functions/v1/send-mail';
+// E-mails automáticos (função send-mail): nunca travam a compra —
+// qualquer falha é ignorada e fica só no log da função. Sem e-mail
+// informado, não há o que enviar e a chamada é pulada.
+async function sendSiteMail(template,data){
+  try{
+    if(!data||!data.email) return;
+    await fetch(MAIL_FUNCTION_URL,{method:'POST',
+      headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY},
+      body:JSON.stringify({template:template,to:data.email,data:data})});
+  }catch(e){}
+}
+function orderMailData(orderNo,nome,email,addr,total,items,disc,pay,simulado){
+  return {order_no:orderNo,nome:nome,email:email||'',address:addr||'',total:total,
+    items:(items||[]).map(function(i){var p=PRODUCTS.find(function(x){return x.id===i.id;});return {name:p?p.name:(i.name||'Produto Vivarth'),qty:i.qty||1,price:i.price||0};}),
+    discount:disc||0,coupon:couponOn?'VIVARTH10':null,payment:pay||'Pix',simulado:!!simulado};
+}
 async function sbAccessToken(){ try{ const s=await sb.auth.getSession(); return s&&s.data&&s.data.session?s.data.session.access_token:null; }catch(e){ return null; } }
 async function pixCreateCharge(orderNo){
   const r=await fetch(PIX_FUNCTION_URL+'?action=create',{method:'POST',
@@ -1163,6 +1180,7 @@ function pixQrApproved(onPaid){
 function pixQrShowExpired(){
   var s=document.getElementById('pixQrStatus');
   if(s){ s.textContent='QR Code expirado. Feche e gere um novo código na finalização do pedido.'; s.style.color='#b3261e'; }
+  if(window._pixQrMail&&!window._pixQrExpiredMailed){ window._pixQrExpiredMailed=true; var _m=window._pixQrMail; sendSiteMail('pagamento-falhou',{order_no:_m.order_no,nome:_m.nome,email:_m.email,address:_m.address,total:_m.total,items:_m.items,discount:_m.discount,coupon:_m.coupon,payment:'Pix',motivo:'QR Code Pix expirado'}); }
   var v=document.getElementById('pixQrValidity'); if(v) v.textContent='Expirado';
   if(pixQrTimer){ clearInterval(pixQrTimer); pixQrTimer=null; }
   if(pixQrCountdown){ clearInterval(pixQrCountdown); pixQrCountdown=null; }
@@ -1173,9 +1191,9 @@ function pixQrShowExpired(){
 // existe no HTML) para não tocar no layout. Com REAL_PIX_ENABLED=false
 // a tela aparece com uma cobrança simulada (loja e kit); a cobrança real
 // só acontece com a flag ligada, depois do teste de R$ 1 na homologação.
-function showPixQr(charge,onPaid,onClose){
+function showPixQr(charge,onPaid,onClose,mail){
   closePixQr();
-  window._pixQrCharge=charge; window._pixQrOnPaid=onPaid; window._pixQrOnClose=onClose||null;
+  window._pixQrCharge=charge; window._pixQrOnPaid=onPaid; window._pixQrOnClose=onClose||null; window._pixQrMail=mail||null; window._pixQrExpiredMailed=false;
   var m=document.createElement('div');
   m.id='pixQrModal';
   m.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto';
@@ -2911,6 +2929,7 @@ if(sb){
   // produtos em "Seus pedidos" (o resumo do banco ainda não devolve itens).
   await saveRecord('orders',{order_no:r.data.order_no,customer_name:nome,address:addr,cep:cep,customer_email:email||null,customer_phone:fone||null,payment:document.getElementById('ckPay').value,total:Number(r.data.total),items:items,consultant_code:(session?session.code:sponsor),sponsor_code:sponsor,visitor_id:visitorId(),buyer_code:(session?session.code:null),self_purchase:selfPurchase,coupon:couponOn?'VIVARTH10':null,discount:disc,status:'aguardando pagamento'});
   if(sponsor) markClickConverted(sponsor,'compra',{order_no:r.data.order_no,total:Number(r.data.total),nome:nome});
+  sendSiteMail('pedido-registrado',orderMailData(r.data.order_no,nome,email,addr,Number(r.data.total),items,disc,document.getElementById('ckPay').value,false));
   if(couponOn)lsSet('vivarth_coupon_used',true);cart=[];lsSet('vivarth_cart',[]);couponOn=false;render();if(session)renderOffice();
   // Pix (Banco do Brasil): com a flag ligada, gera o QR Code real e aguarda a
   // confirmação; com a flag desligada, mostra a mesma tela com uma cobrança
@@ -2922,43 +2941,47 @@ if(sb){
       try{
         const charge=await pixCreateCharge(r.data.order_no);
         showPixQr(charge,function(){
+          sendSiteMail('pagamento-aprovado',orderMailData(r.data.order_no,nome,email,addr,Number(r.data.total),items,disc,'Pix',false));
           document.getElementById('ckOk').innerHTML='<p style="font-size:18px"><b>Pagamento confirmado!</b></p><p>Pedido <b>'+esc(r.data.order_no)+'</b> pago no Pix. Acompanhe em <b>Rastrear Pedido</b>.</p>';
           if(session)renderOffice();
-        },onPixClose);
+        },onPixClose,orderMailData(r.data.order_no,nome,email,addr,Number(r.data.total),items,disc,'Pix',false));
       }catch(e){
         document.getElementById('ckOk').innerHTML=confirmHtml(r.data.order_no,document.getElementById('ckPay').value,Number(r.data.total))+'<p style="color:#b3261e">Não foi possível gerar o Pix automático. Fale com a Vivarth pelo WhatsApp para pagar e confirmar.</p>';
       }
     }else{
       showPixQr(simulatedPixCharge(r.data.order_no,Number(r.data.total)),function(){
         markLocalOrderPaid(r.data.order_no);
+        sendSiteMail('pagamento-aprovado',orderMailData(r.data.order_no,nome,email,addr,Number(r.data.total),items,disc,'Pix',true));
         document.getElementById('ckOk').innerHTML='<p style="font-size:18px"><b>Pagamento confirmado (simulado)!</b></p><p>Pedido <b>'+esc(r.data.order_no)+'</b> — nenhum valor foi cobrado. Acompanhe em <b>Rastrear Pedido</b>.</p>';
         if(session)renderOffice();
-      },onPixClose);
+      },onPixClose,orderMailData(r.data.order_no,nome,email,addr,Number(r.data.total),items,disc,'Pix',true));
     }
     return;
   }
   document.getElementById('ckOk').innerHTML=confirmHtml(r.data.order_no,document.getElementById('ckPay').value,Number(r.data.total));
   return;
 }
-const orderNo='VIV-'+Date.now().toString(36).toUpperCase();await saveRecord('orders',{order_no:orderNo,customer_name:nome,address:addr,cep:cep,customer_email:email||null,customer_phone:fone||null,payment:document.getElementById('ckPay').value,total:total,items:items,consultant_code:(session?session.code:sponsor),sponsor_code:sponsor,visitor_id:visitorId(),buyer_code:(session?session.code:null),self_purchase:selfPurchase,coupon:couponOn?'VIVARTH10':null,discount:disc,status:'aguardando pagamento'});if(sponsor) markClickConverted(sponsor,'compra',{order_no:orderNo,total:total,nome:nome});if(document.getElementById('ckPay').value==='Pix'){
+const orderNo='VIV-'+Date.now().toString(36).toUpperCase();await saveRecord('orders',{order_no:orderNo,customer_name:nome,address:addr,cep:cep,customer_email:email||null,customer_phone:fone||null,payment:document.getElementById('ckPay').value,total:total,items:items,consultant_code:(session?session.code:sponsor),sponsor_code:sponsor,visitor_id:visitorId(),buyer_code:(session?session.code:null),self_purchase:selfPurchase,coupon:couponOn?'VIVARTH10':null,discount:disc,status:'aguardando pagamento'});if(sponsor) markClickConverted(sponsor,'compra',{order_no:orderNo,total:total,nome:nome});sendSiteMail('pedido-registrado',orderMailData(orderNo,nome,email,addr,total,items,disc,document.getElementById('ckPay').value,false));if(document.getElementById('ckPay').value==='Pix'){
   document.getElementById('ckOk').innerHTML='<p style="font-size:18px"><b>Pedido registrado!</b></p><p style="font-size:22px">Número do pedido: <b>'+esc(orderNo)+'</b></p><p>Gerando o QR Code do Pix…</p>';
   var onPixCloseLocal=function(){ var el=document.getElementById('ckOk'); if(el) el.innerHTML=confirmHtml(orderNo,document.getElementById('ckPay').value,total); };
   if(REAL_PIX_ENABLED){
     try{
       const chargeLocal=await pixCreateCharge(orderNo);
       showPixQr(chargeLocal,function(){
+        sendSiteMail('pagamento-aprovado',orderMailData(orderNo,nome,email,addr,total,items,disc,'Pix',false));
         document.getElementById('ckOk').innerHTML='<p style="font-size:18px"><b>Pagamento confirmado!</b></p><p>Pedido <b>'+esc(orderNo)+'</b> pago no Pix. Acompanhe em <b>Rastrear Pedido</b>.</p>';
         if(session)renderOffice();
-      },onPixCloseLocal);
+      },onPixCloseLocal,orderMailData(orderNo,nome,email,addr,total,items,disc,'Pix',false));
     }catch(e){
       document.getElementById('ckOk').innerHTML=confirmHtml(orderNo,document.getElementById('ckPay').value,total)+'<p style="color:#b3261e">Não foi possível gerar o Pix automático. Fale com a Vivarth pelo WhatsApp para pagar e confirmar.</p>';
     }
   }else{
     showPixQr(simulatedPixCharge(orderNo,total),function(){
       markLocalOrderPaid(orderNo);
+      sendSiteMail('pagamento-aprovado',orderMailData(orderNo,nome,email,addr,total,items,disc,'Pix',true));
       document.getElementById('ckOk').innerHTML='<p style="font-size:18px"><b>Pagamento confirmado (simulado)!</b></p><p>Pedido <b>'+esc(orderNo)+'</b> — nenhum valor foi cobrado. Acompanhe em <b>Rastrear Pedido</b>.</p>';
       if(session)renderOffice();
-    },onPixCloseLocal);
+    },onPixCloseLocal,orderMailData(orderNo,nome,email,addr,total,items,disc,'Pix',true));
   }
 }else{document.getElementById('ckOk').innerHTML=confirmHtml(orderNo,document.getElementById('ckPay').value,total);}if(couponOn)lsSet('vivarth_coupon_used',true);cart=[];lsSet('vivarth_cart',[]);couponOn=false;render();if(session)renderOffice();}
 // Rastrear pedido: consulta real — primeiro neste aparelho (localStorage)
@@ -3149,6 +3172,7 @@ async function chooseKit(kit){
 // Conclusão do pagamento do kit (mesma tela nos dois fluxos): mostra o
 // ID, libera o Escritório e registra a indicação. `real` = Pix de verdade.
 function kitPaidUI(profile,real){
+  sendSiteMail('bem-vindo',{nome:profile.nome,email:(sbUser&&sbUser.email)||'',code:profile.code,kit:profile.kit});
   sbProfile=profile;
   storeCodeEmail(profile.code, sbUser&&sbUser.email);
   if(profile.sponsor_code&&profile.code){ markClickConverted(profile.sponsor_code,'cadastro',{code:profile.code,nome:profile.nome,kit:profile.kit}); setLine(profile.code,sbUser&&sbUser.email,lineOf(profile)); }
@@ -3176,7 +3200,7 @@ async function payKitCurrent(method){
         showPixQr(charge,async function(){
           const prof=await sbRefreshProfile();
           if(prof) kitPaidUI(prof,true);
-        });
+        },null,{order_no:'Kit '+(selectedKit||''),nome:(sbProfile&&sbProfile.nome)||'',email:(sbUser&&sbUser.email)||'',address:'',total:charge.total,items:[{name:'Kit '+(selectedKit||''),qty:1,price:charge.total}],discount:0,coupon:null,payment:'Pix',simulado:false});
       }catch(e){
         if(po2) po2.textContent='Não foi possível gerar o Pix automático. Tente de novo ou fale com a Vivarth.';
       }
@@ -3194,6 +3218,7 @@ async function payKitCurrent(method){
   const rec=dedupeConsultants().find(function(x){ return onlyDigits(x.cpf)===onlyDigits(currentCpf); });
   if(rec&&rec.code){ session={code:rec.code,nome:rec.nome}; lsSet('vivarth_session',session); }
   if(rec&&rec.sponsor_code&&issued){ markClickConverted(rec.sponsor_code,'cadastro',{code:issued,nome:rec.nome,kit:rec.kit}); setLine(issued,rec.email,rec.linha||1); }
+  sendSiteMail('bem-vindo',{nome:rec.nome,email:rec.email||'',code:issued,kit:rec.kit});
   const ps=document.getElementById('payStep'); if(ps) ps.style.display='none';
   const po=document.getElementById('payOk'); if(po) po.textContent='Pagamento confirmado (simulado). Seu ID Vivarth é '+issued+'! Seu Escritório está liberado.';
   const lo=document.getElementById('leadOk'); if(lo) lo.textContent='Pagamento confirmado (simulado). Seu ID Vivarth é '+issued+'! Seu Escritório está liberado.';

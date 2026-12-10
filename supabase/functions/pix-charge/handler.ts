@@ -14,6 +14,7 @@ import {
 } from "./db.ts";
 import { newTxid } from "./provider.ts";
 import type { PixProvider } from "./provider.ts";
+import { notifyMail } from "./notify.ts";
 
 export const SITE_ORIGIN = "https://vivarthoficial.github.io";
 
@@ -227,20 +228,32 @@ export function makeHandler(deps: PixDeps) {
           }
           const order = await db.getOrderByTxid(ev.txid);
           if (order) {
-            out.push({
-              txid: ev.txid,
-              ...(await confirmPixPayment(db, { ...ev, raw })),
-            });
+            const res = await confirmPixPayment(db, { ...ev, raw });
+            out.push({ txid: ev.txid, ...res });
+            // Pagamento confirmado de verdade: e-mail de confirmação
+            // (com os dados da nota fiscal) para o cliente.
+            if (res.result === "confirmed") {
+              await notifyMail(config.supabaseUrl, config.serviceRoleKey, {
+                template: "pagamento-aprovado",
+                order_no: order.order_no,
+              });
+            }
             continue;
           }
           const kit: KitChargeRow | null = await db.getKitChargeByTxid(
             ev.txid,
           );
           if (kit) {
-            out.push({
-              txid: ev.txid,
-              ...(await confirmKitPayment(db, { ...ev, raw })),
-            });
+            const res = await confirmKitPayment(db, { ...ev, raw });
+            out.push({ txid: ev.txid, ...res });
+            // Kit pago de verdade: ID emitido + e-mail de boas-vindas
+            // com o ID para o novo consultor.
+            if (res.result === "confirmed") {
+              await notifyMail(config.supabaseUrl, config.serviceRoleKey, {
+                template: "bem-vindo",
+                consultant_id: kit.consultant_id,
+              });
+            }
             continue;
           }
           out.push({
