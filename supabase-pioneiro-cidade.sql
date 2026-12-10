@@ -519,12 +519,12 @@ begin
       join member_sales m on m.code = o.consultant_code
       left join order_avulsas oa on oa.id = o.id
     union all
-    select m.month::timestamptz, 'territorio', '—', 0, m.bonus,
+    select m.month::timestamptz, 'territorio', 0, 0, m.bonus,
            'Bônus de território — 1% das vendas de ' || m.display_city || ' em ' || to_char(m.month, 'MM/YYYY')
       from pioneer_months m
      where m.pioneer_code = v_me.code and m.bonus > 0
     union all
-    select coalesce(p.first_payment_confirmed_at, p.first_created_at), 'territorio', '—', 0, 500,
+    select coalesce(p.first_payment_confirmed_at, p.first_created_at), 'territorio', 0, 0, 500,
            'Bônus de território — primeiro consultor de ' || p.display_city || ' com kit Premium (único)'
       from city_pioneer p
      where p.pioneer_code = v_me.code
