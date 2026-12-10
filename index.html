@@ -1263,11 +1263,12 @@ function lineStats(net,orders,complete){
   }
   return stats;
 }
-// Primeira linha livre (1–4) do patrocinador, ou null quando as 4 já existem.
-function nextLine(code){ const l=sponsorLines(code); for(var n=1;n<=MAX_LINES;n++){ if(l.indexOf(n)<0) return n; } return null; }
+// Linha mais curta (1–4) do patrocinador: a com menos pessoas
+// (diretos + pré-cadastros, no mapa local); empate, menor número.
+function nextLine(code){ var counts=lineCounts(code), best=1, bestN=Infinity; for(var n=1;n<=MAX_LINES;n++){ var c=counts[n]||0; if(c<bestN){ bestN=c; best=n; } } return best; }
 // Linha que o cadastro vai usar, sem a escolha do formulário:
 // pré-cadastro da consultora (por CPF) vale primeiro; depois a linha que
-// veio no link; depois a primeira linha livre do patrocinador; sem nenhuma,
+// veio no link; depois a linha mais curta do patrocinador; sem nenhuma,
 // Linha 1.
 function suggestedLineForLead(sponsorCode,d){
   if(!sponsorCode) return 1;
@@ -2581,30 +2582,47 @@ async function lookupSponsor(code){
 }
 function queueSponsorLookup(){ clearTimeout(sponsorLookupTimer); const li=document.getElementById('leadIndicador'); sponsorLookupTimer=setTimeout(function(){ lookupSponsor(li?li.value:''); },350); }
 // Escolha da linha no cadastro (4 linhas numeradas): quando há patrocinador
-// confirmado, mostra 4 botões com o nome da primeira pessoa de cada linha.
+// confirmado, mostra 4 botões com o nome da primeira pessoa de cada linha
+// e quantas pessoas há nela. Quem se cadastra sozinho entra na LINHA MAIS
+// CURTA (pré-selecionada); o patrocinador pode trocar tocando em outra.
 // A escolha nunca trava a venda — sem escolher, vale a sugestão
-// (pré-cadastro, link ou primeira linha livre).
-var selectedLeadLine=null, selectedLeadLineFor=null;
+// (pré-cadastro, link ou linha mais curta).
+var selectedLeadLine=null, selectedLeadLineFor=null, leadLineManual=false, serverLineCounts=null;
+function shortestLineFromCounts(counts){ var best=1, bestN=Infinity; for(var n=1;n<=4;n++){ var c=(counts&&counts[n])||0; if(c<bestN){ bestN=c; best=n; } } return best; }
+function hasExplicitLeadLine(code,d){
+  var pre=ls('vivarth_precadastros',[]).find(function(p){ return p.sponsor_code===code&&onlyDigits(p.cpf)===onlyDigits(d.cpf); });
+  if(pre&&pre.linha) return true;
+  return !!ls('vivarth_sponsor_line','');
+}
 async function renderLeadLinha(code){
   var box=document.getElementById('leadLinhaBox'); if(!box) return;
-  if(!code){ box.style.display='none'; selectedLeadLine=null; selectedLeadLineFor=null; return; }
+  if(!code){ box.style.display='none'; selectedLeadLine=null; selectedLeadLineFor=null; leadLineManual=false; serverLineCounts=null; return; }
   box.style.display='block';
   var d={cpf:(document.getElementById('leadCpf')||{}).value||''};
-  if(selectedLeadLine==null||selectedLeadLineFor!==code){ selectedLeadLine=suggestedLineForLead(code,d); selectedLeadLineFor=code; }
+  if(selectedLeadLine==null||selectedLeadLineFor!==code){ selectedLeadLine=suggestedLineForLead(code,d); selectedLeadLineFor=code; leadLineManual=false; }
   var names={};
-  if(sb){ try{ var r=await sb.rpc('sponsor_lines',{p_code:code}); if(!r.error&&Array.isArray(r.data)) r.data.forEach(function(l){ if(l.first_name) names[l.linha]=l.first_name; }); }catch(e){} }
+  serverLineCounts=null;
+  if(sb){ try{ var r=await sb.rpc('sponsor_lines',{p_code:code}); if(!r.error&&Array.isArray(r.data)){ serverLineCounts={}; r.data.forEach(function(l){ if(l.first_name) names[l.linha]=l.first_name; serverLineCounts[l.linha]=Number(l.count)||0; }); } }catch(e){} }
   else { sponsorDirects(code).forEach(function(c){ var n=lineOf(c); if(!names[n]) names[n]=c.nome; }); }
-  var counts=lineCounts(code);
+  // Sem escolha explícita (pré-cadastro/link) e sem toque manual, a
+  // pré-seleção é a linha mais curta do servidor; sem servidor, a do mapa local.
+  var autoShortest=false;
+  if(!leadLineManual&&!hasExplicitLeadLine(code,d)){
+    if(serverLineCounts){ selectedLeadLine=shortestLineFromCounts(serverLineCounts); autoShortest=true; }
+    else { selectedLeadLine=suggestedLineForLead(code,d); autoShortest=true; }
+  }
+  var counts=serverLineCounts||lineCounts(code);
   var btns=document.getElementById('leadLinhaBtns'); if(!btns) return;
   btns.innerHTML=[1,2,3,4].map(function(n){
     var first=names[n]?String(names[n]).split(' ')[0]:null;
-    var label='Linha '+n+(first?' — '+esc(first):'')+(counts[n]?' ('+counts[n]+')':'');
+    var c=counts[n]||0;
+    var label='Linha '+n+(first?' — '+esc(first):'')+(c>0?' ('+c+(c===1?' pessoa':' pessoas')+')':' (vazia)');
     return '<button type="button" class="hbtn" onclick="pickLeadLinha('+n+')" style="'+(selectedLeadLine===n?'background:#111;color:#ffd94d;border-color:#111;font-weight:800':'')+'">'+label+'</button>';
   }).join('');
   var note=document.getElementById('leadLinhaNote');
-  if(note) note.textContent='Você entra na Linha '+selectedLeadLine+' de '+((sponsorFound&&sponsorFound.nome)||'seu patrocinador')+'.';
+  if(note) note.textContent='Você entra na Linha '+selectedLeadLine+' de '+((sponsorFound&&sponsorFound.nome)||'seu patrocinador')+(autoShortest?' — é a linha mais curta.':'.');
 }
-function pickLeadLinha(n){ selectedLeadLine=normalizeLine(n); var code=(sponsorFound&&sponsorFound.code)||parseIndicador(); selectedLeadLineFor=code; renderLeadLinha(code); }
+function pickLeadLinha(n){ selectedLeadLine=normalizeLine(n); leadLineManual=true; var code=(sponsorFound&&sponsorFound.code)||parseIndicador(); selectedLeadLineFor=code; renderLeadLinha(code); }
 function acceptCookies(){ lsSet('vivarth_cookies_ok',true); document.getElementById('cookieBar').classList.remove('on'); }
 let session=ls('vivarth_session',null);
 const br=v=>v==null?'Preço a atualizar':'R$ '+(Math.floor((v+1e-9)*100)/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
