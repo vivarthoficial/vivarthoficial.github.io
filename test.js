@@ -1096,17 +1096,17 @@ async function fillCheckout(dom, pay, cpf) {
     check('Candy Noir Nº 2 no card', /Viva Art Candy Noir Nº 2/.test(grid.textContent));
     check('Candy Noir Sweet Blend', /Sweet Blend/.test(grid.textContent));
     check('Deep Freeze Nº 3 no card', /Viva Art Deep Freeze Nº 3/.test(grid.textContent));
-    check('Deep Freeze Ice Accord e notas', /Ice Accord/.test(grid.textContent) && /hortelã-pimenta/i.test(grid.textContent) && /vetiver haitiano/i.test(grid.textContent));
+    check('Deep Freeze Ice Accord no card', /Ice Accord/.test(grid.textContent));
     check('sem filtros de gênero na aba', !w.document.querySelector('[data-autoral-filter]'));
     check('sem selo de gênero nos cards', !/Feminino|Masculino/.test(grid.textContent));
     check('Honey Noir Nº 4 no card', /Viva Art Honey Noir Nº 4/.test(grid.textContent));
-    check('Honey Noir Golden Seduction e notas', /Golden Seduction/.test(grid.textContent) && /mel absoluto/i.test(grid.textContent) && /benjoim do Sião/i.test(grid.textContent));
+    check('Honey Noir Golden Seduction no card', /Golden Seduction/.test(grid.textContent));
     check('Red Inferno Nº 5 no card', /Viva Art Red Inferno Nº 5/.test(grid.textContent));
-    check('Red Inferno Ember Force e notas', /Ember Force/.test(grid.textContent) && /folha de tomate/i.test(grid.textContent) && /guaiaco/i.test(grid.textContent));
+    check('Red Inferno Ember Force no card', /Ember Force/.test(grid.textContent));
     check('ordem Nº 1 a Nº 5', grid.textContent.indexOf('Bourbon') < grid.textContent.indexOf('Candy Noir') && grid.textContent.indexOf('Candy Noir') < grid.textContent.indexOf('Deep Freeze') && grid.textContent.indexOf('Deep Freeze') < grid.textContent.indexOf('Honey Noir') && grid.textContent.indexOf('Honey Noir') < grid.textContent.indexOf('Red Inferno'));
-    check('notas do Candy Noir', /cereja negra/i.test(grid.textContent) && /praliné/i.test(grid.textContent) && /benjoim/i.test(grid.textContent));
+    check('card enxuto sem descrição longa', !/cereja negra/i.test(grid.textContent) && !/Uma doçura rara/.test(grid.textContent) && !/Saída:/.test(grid.textContent));
     check('50 ml Parfum', /50 ml/.test(grid.textContent) && /Parfum/.test(grid.textContent));
-    check('notas de saída/coração/fundo com bourbon', /Saída:/.test(grid.textContent) && /Coração:/.test(grid.textContent) && /Fundo:/.test(grid.textContent) && /bourbon/i.test(grid.textContent));
+    check('grade só com foto, nome, valor e COMPRAR', grid.querySelectorAll('.autoral-card .buy').length === 5 && grid.querySelectorAll('.autoral-card img').length === 5);
     check('preço R$ 189,90', /R\$ 189,90/.test(grid.textContent), grid.textContent.slice(0, 200));
     check('imagem do produto no card', !!grid.querySelector('img'));
     check('selinho Até 12h de fixação nos 5 cards', grid.querySelectorAll('.fix-badge').length === 5 && [...grid.querySelectorAll('.fix-badge')].every(b => b.textContent === 'Até 12h de fixação'));
@@ -1139,7 +1139,9 @@ async function fillCheckout(dom, pay, cpf) {
     // Modal do produto
     w.openModal('bourbon-n1'); await sleep(50);
     check('modal com nome e preço', /Bourbon/.test(w.document.getElementById('mName').textContent) && /189,90/.test(w.document.getElementById('mPrice').textContent));
-    check('modal com notas na descrição', /Notas de saída/.test(w.document.getElementById('ptab0').textContent));
+    check('modal com pirâmide olfativa', /Pirâmide olfativa/.test(w.document.getElementById('ptab0').textContent) && /Notas de saída:/.test(w.document.getElementById('ptab0').textContent) && /bourbon envelhecido/i.test(w.document.getElementById('ptab0').textContent));
+    check('modal com família olfativa', /Família olfativa:/.test(w.document.getElementById('ptab0').textContent));
+    check('reguinhas no modal', w.document.querySelectorAll('#ptab0 .regua').length === 4 && /Intensidade/.test(w.document.getElementById('ptab0').textContent) && /Amadeirado/.test(w.document.getElementById('ptab0').textContent));
     check('selinho de fixação no modal', w.document.getElementById('mFixBadge').textContent === 'Até 12h de fixação' && w.document.getElementById('mFixBadge').style.display !== 'none');
     w.closeModal();
     // Catálogo da loja também lista
