@@ -1170,27 +1170,27 @@ async function fillCheckout(dom, pay, cpf) {
     buyBtn9.click(); await sleep(50);
     check('COMPRAR Saffron Amber coloca na sacola', w.document.getElementById('cartN').textContent === '9');
     w.openModal('madeleine-n8'); await sleep(50);
-    check('modal Madeleine com pirâmide e família', /Madeleine/.test(w.document.getElementById('mName').textContent) && /framboesa/i.test(w.document.getElementById('ptab0').textContent) && /Floral Oriental Gourmand/.test(w.document.getElementById('ptab0').textContent));
-    check('reguinhas da Madeleine no modal', w.document.querySelectorAll('#ptab0 .regua').length === 4);
+    check('modal Madeleine com pirâmide e família', /Madeleine/.test(w.document.getElementById('mName').textContent) && /framboesa/i.test(w.document.getElementById('ptab1').textContent) && /Floral Oriental Gourmand/.test(w.document.getElementById('ptab1').textContent));
+    check('reguinhas da Madeleine no modal', w.document.querySelectorAll('#ptab1 .regua').length === 4);
     w.closeModal(); await sleep(50);
     w.openModal('saffron-amber-n9'); await sleep(50);
-    check('modal Saffron Amber com pirâmide e família', /Saffron Amber/.test(w.document.getElementById('mName').textContent) && /açafrão/i.test(w.document.getElementById('ptab0').textContent) && /Oriental Especiada/.test(w.document.getElementById('ptab0').textContent));
-    check('reguinhas do Saffron Amber no modal', w.document.querySelectorAll('#ptab0 .regua').length === 4);
+    check('modal Saffron Amber com pirâmide e família', /Saffron Amber/.test(w.document.getElementById('mName').textContent) && /açafrão/i.test(w.document.getElementById('ptab1').textContent) && /Oriental Especiada/.test(w.document.getElementById('ptab1').textContent));
+    check('reguinhas do Saffron Amber no modal', w.document.querySelectorAll('#ptab1 .regua').length === 4);
     w.closeModal(); await sleep(50);
     w.openModal('cardamom-wood-n7'); await sleep(50);
-    check('modal Cardamom Wood com pirâmide e família', /Cardamom Wood/.test(w.document.getElementById('mName').textContent) && /cardamomo da Guatemala/i.test(w.document.getElementById('ptab0').textContent) && /Amadeirada Especiada/.test(w.document.getElementById('ptab0').textContent));
-    check('reguinhas do Cardamom Wood no modal', w.document.querySelectorAll('#ptab0 .regua').length === 4);
+    check('modal Cardamom Wood com pirâmide e família', /Cardamom Wood/.test(w.document.getElementById('mName').textContent) && /cardamomo da Guatemala/i.test(w.document.getElementById('ptab1').textContent) && /Amadeirada Especiada/.test(w.document.getElementById('ptab1').textContent));
+    check('reguinhas do Cardamom Wood no modal', w.document.querySelectorAll('#ptab1 .regua').length === 4);
     w.closeModal(); await sleep(50);
     w.openModal('blush-n6'); await sleep(50);
-    check('modal Blush com pirâmide e família', /Blush/.test(w.document.getElementById('mName').textContent) && /pera fresca/i.test(w.document.getElementById('ptab0').textContent) && /Floral Frutada/.test(w.document.getElementById('ptab0').textContent));
-    check('reguinhas do Blush no modal', w.document.querySelectorAll('#ptab0 .regua').length === 4);
+    check('modal Blush com pirâmide e família', /Blush/.test(w.document.getElementById('mName').textContent) && /pera fresca/i.test(w.document.getElementById('ptab1').textContent) && /Floral Frutada/.test(w.document.getElementById('ptab1').textContent));
+    check('reguinhas do Blush no modal', w.document.querySelectorAll('#ptab1 .regua').length === 4);
     w.closeModal(); await sleep(50);
     // Modal do produto
     w.openModal('bourbon-n1'); await sleep(50);
     check('modal com nome e preço', /Bourbon/.test(w.document.getElementById('mName').textContent) && /189,90/.test(w.document.getElementById('mPrice').textContent));
-    check('modal com pirâmide olfativa', /Pirâmide olfativa/.test(w.document.getElementById('ptab0').textContent) && /Notas de saída:/.test(w.document.getElementById('ptab0').textContent) && /bourbon envelhecido/i.test(w.document.getElementById('ptab0').textContent));
-    check('modal com família olfativa', /Família olfativa:/.test(w.document.getElementById('ptab0').textContent));
-    check('reguinhas no modal', w.document.querySelectorAll('#ptab0 .regua').length === 4 && /Intensidade/.test(w.document.getElementById('ptab0').textContent) && /Amadeirado/.test(w.document.getElementById('ptab0').textContent));
+    check('modal com pirâmide olfativa', /Pirâmide olfativa/.test(w.document.getElementById('ptab1').textContent) && /Notas de saída:/.test(w.document.getElementById('ptab1').textContent) && /bourbon envelhecido/i.test(w.document.getElementById('ptab1').textContent));
+    check('modal com família olfativa', /Família olfativa:/.test(w.document.getElementById('ptab1').textContent));
+    check('reguinhas no modal', w.document.querySelectorAll('#ptab1 .regua').length === 4 && /Intensidade/.test(w.document.getElementById('ptab1').textContent) && /Amadeirado/.test(w.document.getElementById('ptab1').textContent));
     check('bolinha 12h no modal', w.document.getElementById('mFixBadge').textContent === '12h' && w.document.getElementById('mFixBadge').style.display !== 'none');
     w.closeModal();
     // Catálogo da loja também lista
@@ -1459,7 +1459,9 @@ async function fillCheckout(dom, pay, cpf) {
     w.location.hash = '#/body-splash'; w.route(); await sleep(50);
     check('#/body-splash abre a coleção', w.document.getElementById('view-bodysplash').classList.contains('on'));
     const bs = w.document.getElementById('bsGrid');
-    check('coleção lista os body splashes existentes + Golden Bee', bs.querySelectorAll('.card').length === 6 && /Golden Bee/.test(bs.textContent) && /Body Splash Vivarth N-00/.test(bs.textContent), String(bs.querySelectorAll('.card').length));
+    check('coleção só com os três novos (Golden Bee, Ruby Glow, Purple Dream)', bs.querySelectorAll('.card').length === 3 && /Golden Bee/.test(bs.textContent) && /Ruby Glow/.test(bs.textContent) && /Purple Dream/.test(bs.textContent) && !/N-00|N-01|Árabe/.test(bs.textContent), String(bs.querySelectorAll('.card').length));
+    check('N-00 removido do catálogo', !w.eval("PRODUCTS.some(function(x){ return x.id === 'bs00'; })") && !/Body Splash Vivarth N-00/.test(w.document.body.textContent));
+    check('body splashes antigos continuam na loja geral', w.eval("PRODUCTS.some(function(x){ return x.id === 'bs01'; })") && w.eval("PRODUCTS.some(function(x){ return x.id === 'bs02'; })"));
     check('Golden Bee R$ 129,99 comprável', /129,99/.test(bs.textContent));
     w.openModal('golden-bee'); await sleep(50);
     check('modal do Golden Bee com pirâmide e reguinhas', /mel dourado/i.test(w.document.body.textContent) && /Perfil da fragrância/.test(w.document.body.textContent));
@@ -1550,6 +1552,57 @@ async function fillCheckout(dom, pay, cpf) {
     check('Purple Dream na Body Splash Collection R$ 129,99', /Purple Dream/.test(bs.textContent) && /129,99/.test(bs.textContent));
     w.openModal('purple-dream'); await sleep(50);
     check('modal do Purple Dream: violeta/íris e DREAMY FLORAL GLOW', /violeta/i.test(w.document.body.textContent) && /DREAMY FLORAL GLOW/.test(w.document.body.textContent));
+    // Descrição em abinha fechada; Notas em aba própria; preço/COMPRAR visíveis.
+    check('descrição vem fechada ao abrir o produto', !w.document.getElementById('ptab0').classList.contains('on') && !w.document.getElementById('ptab1').classList.contains('on'));
+    check('preço e COMPRAR visíveis sem abrir aba', /129,99/.test(w.document.getElementById('mPrice').textContent) && !!w.document.getElementById('mBuy'));
+    const btnDesc = Array.from(w.document.querySelectorAll('.ptabs button')).find(b => b.textContent === 'Descrição');
+    btnDesc.click(); await sleep(30);
+    check('aba Descrição abre ao apertar', w.document.getElementById('ptab0').classList.contains('on'));
+    btnDesc.click(); await sleep(30);
+    check('aba Descrição fecha ao apertar de novo', !w.document.getElementById('ptab0').classList.contains('on'));
+    const btnNotas = w.document.getElementById('ptabBtnNotas');
+    check('aba Notas visível no Purple Dream', btnNotas.style.display !== 'none');
+    btnNotas.click(); await sleep(30);
+    check('aba Notas mostra pirâmide e reguinhas', w.document.getElementById('ptab1').classList.contains('on') && /Pirâmide olfativa/.test(w.document.getElementById('ptab1').textContent) && /Perfil da fragrância/.test(w.document.getElementById('ptab1').textContent));
+    // Lightbox: clicar na foto abre em tela cheia; fecha no ×, fora, Esc e voltar.
+    w.document.getElementById('mImg').click(); await sleep(50);
+    check('clicar na foto abre tela cheia', w.document.getElementById('lightbox').classList.contains('on') && !!w.document.getElementById('lbImg').src);
+    check('foto única: setinhas escondidas', !w.document.getElementById('lbPrev').classList.contains('on') && !w.document.getElementById('mGalPrev').classList.contains('on'));
+    w.document.querySelector('.lb-close').click(); await sleep(80);
+    check('lightbox fecha no × e modal continua aberto', !w.document.getElementById('lightbox').classList.contains('on') && w.document.getElementById('modal').classList.contains('on'));
+    w.openLightbox(); await sleep(50);
+    w.document.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape' })); await sleep(80);
+    check('lightbox fecha com Esc', !w.document.getElementById('lightbox').classList.contains('on'));
+    w.openLightbox(); await sleep(50);
+    w.document.getElementById('lightbox').click(); await sleep(80);
+    check('lightbox fecha clicando fora da foto', !w.document.getElementById('lightbox').classList.contains('on'));
+    w.openLightbox(); await sleep(50);
+    w.history.back(); await sleep(120);
+    check('voltar do aparelho fecha a foto sem sair do modal', !w.document.getElementById('lightbox').classList.contains('on') && w.document.getElementById('modal').classList.contains('on'));
+    // Galeria com fotos extras (estrutura pronta p/ 2-3 fotos por produto).
+    const pd = w.eval("PRODUCTS.find(function(x){ return x.id === 'purple-dream'; })");
+    pd.photos = [pd.photos[0], 'img/banner-eclipse.jpg', 'img/banner-exotico.jpg'];
+    w.openModal('purple-dream'); await sleep(50);
+    check('galeria: setinhas e contador com 3 fotos', w.document.getElementById('mGalNext').classList.contains('on') && /1 \/ 3/.test(w.document.getElementById('mGalCount').textContent));
+    w.document.getElementById('mGalNext').click(); await sleep(30);
+    check('setinha próxima troca a foto do modal', /2 \/ 3/.test(w.document.getElementById('mGalCount').textContent));
+    w.document.getElementById('mGalPrev').click(); await sleep(30);
+    check('setinha anterior volta a foto do modal', /1 \/ 3/.test(w.document.getElementById('mGalCount').textContent));
+    const wrap = w.document.getElementById('mPhotoWrap');
+    const swipe = (el, x0, x1) => {
+      const mk = x => { const e = new w.Event(el === wrap ? 'touchstart' : 'touchend'); return e; };
+      const ts = new w.Event('touchstart'); ts.changedTouches = [{ clientX: x0, clientY: 100 }]; el.dispatchEvent(ts);
+      const te = new w.Event('touchend'); te.changedTouches = [{ clientX: x1, clientY: 100 }]; el.dispatchEvent(te);
+    };
+    swipe(wrap, 200, 80); await sleep(30);
+    check('swipe no modal avança a foto', /2 \/ 3/.test(w.document.getElementById('mGalCount').textContent));
+    w.openLightbox(); await sleep(50);
+    check('lightbox abre na foto atual com setas e bolinhas', /2 \/ 3/.test(w.document.getElementById('lbCount').textContent) && w.document.getElementById('lbDots').classList.contains('on'));
+    w.document.getElementById('lbNext').click(); await sleep(30);
+    check('setinha do lightbox avança', /3 \/ 3/.test(w.document.getElementById('lbCount').textContent));
+    swipe(w.document.getElementById('lightbox'), 80, 220); await sleep(30);
+    check('swipe no lightbox volta a foto', /2 \/ 3/.test(w.document.getElementById('lbCount').textContent));
+    w.closeLightbox(); await sleep(80);
     w.close();
   }
 

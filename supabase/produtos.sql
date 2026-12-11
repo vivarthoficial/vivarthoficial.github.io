@@ -15,7 +15,7 @@
 -- - Foto: URL https ou data URI otimizada (o painel reduz a foto no
 --   navegador antes de salvar). Foto vazia nos Viva Art do seed: o
 --   site mantém a foto embutida no código para esses ids.
--- - O seed abaixo traz os 43 produtos atuais (loja +
+-- - O seed abaixo traz os 42 produtos atuais (loja +
 --   10 Viva Art + Body Splash Collection). Rodar de novo NÃO sobrescreve edição do dono
 --   (on conflict do nothing).
 
@@ -88,11 +88,115 @@ begin
   if (p->>'price') is not null and (p->>'price')::numeric < 0 then raise exception 'preço inválido'; end if;
   if length(coalesce(p->>'image','')) > 400000 then raise exception 'foto muito grande: reduza a imagem'; end if;
   insert into public.products
+    (id,name,description,price,consult_price,pv,category,image,stock,active,sort_order,extra)
+  values
+    (v_id,
+     trim(p->>'name'),
+     coalesce(p->>'description',''),
+     (p->>'price')::numeric,
+     (p->>'consult_price')::numeric,
+     (p->>'pv')::numeric,
+     coalesce(nullif(trim(p->>'category'),''),'Perfumes'),
+     nullif(p->>'image',''),
+     (p->>'stock')::int,
+     coalesce((p->>'active')::boolean,true),
+     coalesce((p->>'sort_order')::int,0),
+     coalesce(p->'extra','{}'::jsonb))
+  on conflict (id) do update set
+    name = excluded.name,
+    description = excluded.description,
+    price = excluded.price,
+    consult_price = excluded.consult_price,
+    pv = excluded.pv,
+    category = excluded.category,
+    image = excluded.image,
+    stock = excluded.stock,
+    active = excluded.active,
+    sort_order = excluded.sort_order,
+    extra = excluded.extra,
+    deleted_at = null,
+    updated_at = now()
+  returning * into v_row;
+  return to_jsonb(v_row);
+end;
+$func$;
+
+-- Ativar/desativar na loja (sem apagar).
+create or replace function public.admin_set_product_active(p_id text, p_active boolean)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $func$
+declare v_row public.products;
+begin
+  if not public.is_vivarth_admin() then raise exception 'só o dono'; end if;
+  update public.products
+     set active = coalesce(p_active,true), updated_at = now()
+   where id = p_id and deleted_at is null
+  returning * into v_row;
+  if v_row.id is null then raise exception 'produto não encontrado'; end if;
+  return to_jsonb(v_row);
+end;
+$func$;
+
+-- Remover da loja (soft delete: histórico de pedidos fica íntegro).
+create or replace function public.admin_delete_product(p_id text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $func$
+declare v_row public.products;
+begin
+  if not public.is_vivarth_admin() then raise exception 'só o dono'; end if;
+  update public.products
+     set deleted_at = now(), active = false, updated_at = now()
+   where id = p_id and deleted_at is null
+  returning * into v_row;
+  if v_row.id is null then raise exception 'produto não encontrado'; end if;
+  return to_jsonb(v_row);
+end;
+$func$;
+
+-- Reordenar o catálogo (o painel manda a lista de ids na ordem nova).
+create or replace function public.admin_reorder_products(p_ids text[])
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $func$
+declare i int;
+begin
+  if not public.is_vivarth_admin() then raise exception 'só o dono'; end if;
+  if p_ids is null then raise exception 'lista vazia'; end if;
+  for i in 1 .. coalesce(array_length(p_ids,1),0) loop
+    update public.products
+       set sort_order = i - 1, updated_at = now()
+     where id = p_ids[i];
+  end loop;
+  return jsonb_build_object('ok', true, 'count', coalesce(array_length(p_ids,1),0));
+end;
+$func$;
+
+revoke all on function public.admin_list_products() from public, anon;
+revoke all on function public.admin_upsert_product(jsonb) from public, anon;
+revoke all on function public.admin_set_product_active(text, boolean) from public, anon;
+revoke all on function public.admin_delete_product(text) from public, anon;
+revoke all on function public.admin_reorder_products(text[]) from public, anon;
+grant execute on function public.admin_list_products() to authenticated;
+grant execute on function public.admin_upsert_product(jsonb) to authenticated;
+grant execute on function public.admin_set_product_active(text, boolean) to authenticated;
+grant execute on function public.admin_delete_product(text) to authenticated;
+grant execute on function public.admin_reorder_products(text[]) to authenticated;
+
+-- Seed: os 42 produtos atuais (loja + 10 Viva Art + Body Splash
+-- Collection). Rodar de novo não sobrescreve edição do dono.
+insert into public.products
   (id,name,description,price,consult_price,pv,category,image,stock,active,sort_order,extra)
 values
-  ('bs00','Body Splash Vivarth N-00 — Amadeirado Masculino 200 ml','Body Splash masculino amadeirado, 200 ml.',59.99,29.99,30,'Body Splash','img/body-splash-n00.jpg',null,true,0,'{"icon": "🧴", "collection": "body-splash"}'::jsonb),
-  ('bs01','Body Splash Vivarth N-01 — Feminino 200 ml','Body Splash feminino, 200 ml.',59.99,29.99,30,'Body Splash',null,null,true,1,'{"icon": "🧴", "collection": "body-splash"}'::jsonb),
-  ('bs02','Body Splash Árabe — Feminino 200 ml','Body Splash com fragrância árabe importada de Dubai.',59.99,29.99,30,'Body Splash',null,null,true,2,'{"icon": "🧴", "collection": "body-splash"}'::jsonb),
+  ('bs01','Body Splash Vivarth N-01 — Feminino 200 ml','Body Splash feminino, 200 ml.',59.99,29.99,30,'Body Splash',null,null,true,1,'{"icon": "🧴"}'::jsonb),
+  ('bs02','Body Splash Árabe — Feminino 200 ml','Body Splash com fragrância árabe importada de Dubai.',59.99,29.99,30,'Body Splash',null,null,true,2,'{"icon": "🧴"}'::jsonb),
   ('golden-bee','Vivarth Golden Bee — Body Splash 200 ml','Radiante como mel ao sol. Golden Bee é uma fragrância delicada e envolvente, inspirada na doçura dourada do mel e na beleza das flores — frescor, feminilidade e alegria em cada borrifada. Abre com notas frutadas luminosas, refrescantes e levemente adocicadas; no coração, flores delicadas se misturam à suavidade do mel dourado; ao fundo, baunilha cremosa e musk branco deixam uma assinatura macia e aconchegante de pele perfumada. Jovem, alegre e delicadamente doce, perfeita para todos os momentos do dia. GOLDEN BEE — GOLDEN HONEY GLOW. VIVARTH — Sua essência, seu brilho. Notas de saída: pera suculenta, mandarina e frutas amarelas. Coração: mel dourado, jasmim e flor de laranjeira. Fundo: baunilha, musk branco e âmbar suave. Body Splash 200 ml.',129.99,65,65,'Body Splash Collection',null,null,true,3,'{"icon": "🐝", "line": "Body Splash Collection", "collection": "body-splash", "autoral": {"descricao": "Radiante como mel ao sol. Golden Bee é uma fragrância delicada e envolvente, inspirada na doçura dourada do mel e na beleza das flores — frescor, feminilidade e alegria em cada borrifada. Abre com notas frutadas luminosas, refrescantes e levemente adocicadas; no coração, flores delicadas se misturam à suavidade do mel dourado; ao fundo, baunilha cremosa e musk branco deixam uma assinatura macia e aconchegante de pele perfumada. Jovem, alegre e delicadamente doce, perfeita para todos os momentos do dia. GOLDEN BEE — GOLDEN HONEY GLOW. VIVARTH — Sua essência, seu brilho.", "notas": {"saida": "pera suculenta, mandarina e frutas amarelas", "coracao": "mel dourado, jasmim e flor de laranjeira", "fundo": "baunilha, musk branco e âmbar suave"}, "familia": "Floral Frutada Gourmand", "reguas": {"intensidade": 50, "frescor": 85, "docura": 85, "amadeirado": 20}, "concentracao": "Body Splash", "volume": "200 ml", "nome": "Vivarth Golden Bee"}}'::jsonb),
   ('ruby-glow','Vivarth Ruby Glow — Body Splash 200 ml','Vibrante como frutas vermelhas ao sol. Ruby Glow é uma fragrância envolvente e irresistivelmente delicada, inspirada na intensidade das frutas vermelhas e na beleza das flores — feminilidade, alegria e sensualidade na medida certa. Abre com a suculência da cereja vermelha, da framboesa e do morango silvestre, uma explosão frutada, fresca e levemente adocicada. No coração, rosa, peônia e flor de cerejeira se encontram em um bouquet romântico e feminino, de suavidade e elegância. Ao fundo, a baunilha cremosa se mistura ao musk branco e ao âmbar suave, em um acabamento macio, aconchegante e delicadamente adocicado sobre a pele. Perfeito para acompanhar a rotina, com frescor e um toque irresistível de frutas vermelhas. RUBY GLOW — RED FRUITY BLOOM. VIVARTH — Sua essência, seu brilho. Notas de saída: cereja vermelha, framboesa e morango silvestre. Coração: rosa, peônia e flor de cerejeira. Fundo: baunilha, musk branco e âmbar suave. Body Splash 200 ml.',129.99,65,65,'Body Splash Collection',null,null,true,4,'{"icon": "🌹", "line": "Body Splash Collection", "collection": "body-splash", "autoral": {"descricao": "Vibrante como frutas vermelhas ao sol. Ruby Glow é uma fragrância envolvente e irresistivelmente delicada, inspirada na intensidade das frutas vermelhas e na beleza das flores — feminilidade, alegria e sensualidade na medida certa. Abre com a suculência da cereja vermelha, da framboesa e do morango silvestre, uma explosão frutada, fresca e levemente adocicada. No coração, rosa, peônia e flor de cerejeira se encontram em um bouquet romântico e feminino, de suavidade e elegância. Ao fundo, a baunilha cremosa se mistura ao musk branco e ao âmbar suave, em um acabamento macio, aconchegante e delicadamente adocicado sobre a pele. Perfeito para acompanhar a rotina, com frescor e um toque irresistível de frutas vermelhas. RUBY GLOW — RED FRUITY BLOOM. VIVARTH — Sua essência, seu brilho.", "notas": {"saida": "cereja vermelha, framboesa e morango silvestre", "coracao": "rosa, peônia e flor de cerejeira", "fundo": "baunilha, musk branco e âmbar suave"}, "familia": "Floral Frutada Gourmand", "reguas": {"intensidade": 65, "frescor": 55, "docura": 85, "amadeirado": 15}, "concentracao": "Body Splash", "volume": "200 ml", "nome": "Vivarth Ruby Glow"}}'::jsonb),
   ('purple-dream','Vivarth Purple Dream — Body Splash 200 ml','Delicado como um sonho lilás. Purple Dream é uma fragrância envolvente e encantadora, que combina a suculência das frutas com a elegância das flores — leveza, feminilidade e um toque de sofisticação. Abre frutado e luminoso, com pera, amora e framboesa negra em um frescor levemente adocicado e irresistível. No coração, a flor de violeta encontra a íris e a frésia em um bouquet sofisticado, macio e feminino. Ao fundo, a baunilha suave se mistura ao musk branco e à madeira de cashmere, em uma assinatura aconchegante, cremosa e delicadamente envolvente sobre a pele. Perfeito para acompanhar a rotina, trazendo leveza e um toque especial a cada momento. PURPLE DREAM — DREAMY FLORAL GLOW. VIVARTH — Sua essência, seu brilho. Notas de saída: pera, amora e framboesa negra. Coração: flor de violeta, íris e frésia. Fundo: baunilha suave, musk branco e madeira de cashmere. Body Splash 200 ml.',129.99,65,65,'Body Splash Collection',null,null,true,5,'{"icon": "💜", "line": "Body Splash Collection", "collection": "body-splash", "autoral": {"descricao": "Delicado como um sonho lilás. Purple Dream é uma fragrância envolvente e encantadora, que combina a suculência das frutas com a elegância das flores — leveza, feminilidade e um toque de sofisticação. Abre frutado e luminoso, com pera, amora e framboesa negra em um frescor levemente adocicado e irresistível. No coração, a flor de violeta encontra a íris e a frésia em um bouquet sofisticado, macio e feminino. Ao fundo, a baunilha suave se mistura ao musk branco e à madeira de cashmere, em uma assinatura aconchegante, cremosa e delicadamente envolvente sobre a pele. Perfeito para acompanhar a rotina, trazendo leveza e um toque especial a cada momento. PURPLE DREAM — DREAMY FLORAL GLOW. VIVARTH — Sua essência, seu brilho.", "notas": {"saida": "pera, amora e framboesa negra", "coracao": "flor de violeta, íris e frésia", "fundo": "baunilha suave, musk branco e madeira de cashmere"}, "familia": "Floral Frutada Musk", "reguas": {"intensidade": 50, "frescor": 65, "docura": 70, "amadeirado": 20}, "concentracao": "Body Splash", "volume": "200 ml", "nome": "Vivarth Purple Dream"}}'::jsonb),
