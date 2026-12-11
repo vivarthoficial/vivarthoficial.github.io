@@ -1,0 +1,135 @@
+// Acesso ao banco usado pela função card-charge. A implementação real
+// (Supabase service-role) fica em handler.ts (buildDeps); aqui ficam a
+// interface, a lógica de confirmação idempotente e os testes (banco
+// falso). Mesmo padrão da pix-charge: o pedido da loja vive em orders
+// (colunas card_*) e a cobrança do kit vive em card_charges.
+
+export interface CardOrderRow {
+  order_no: string;
+  total: number;
+  customer_email: string | null;
+  customer_name: string | null;
+  card_payment_id: string | null;
+  card_status: string | null;
+  card_paid_at: string | null;
+  card_brand: string | null;
+  card_last4: string | null;
+  card_installments: number | null;
+}
+
+export interface CardChargeRow {
+  payment_id: string;
+  consultant_id: string;
+  kit: string;
+  amount: number;
+  status: string;
+  paid_at: string | null;
+  brand: string | null;
+  last4: string | null;
+  installments: number | null;
+}
+
+export interface CardDb {
+  getOrderByNo(orderNo: string): Promise<CardOrderRow | null>;
+  getOrderByPaymentId(paymentId: string): Promise<CardOrderRow | null>;
+  saveCharge(
+    orderNo: string,
+    charge: {
+      paymentId: string;
+      status: number;
+      brand?: string;
+      last4?: string;
+      installments?: number;
+    },
+  ): Promise<void>;
+  /** Confirma o pedido; a trava é o UPDATE ... WHERE card_paid_at IS NULL. */
+  confirmOrder(
+    orderNo: string,
+    paymentId: string,
+  ): Promise<"confirmed" | "already-paid">;
+  insertEvent(e: {
+    paymentId: string;
+    orderNo: string | null;
+    changeType: number | null;
+    amount: number;
+    raw: unknown;
+  }): Promise<void>;
+  getKitChargeByPaymentId(paymentId: string): Promise<CardChargeRow | null>;
+  /** Última cobrança de kit do consultor (para não cobrar duas vezes
+   *  a mesma tentativa enquanto a anterior está pendente). */
+  getLatestKitChargeByConsultantId(
+    consultantId: string,
+  ): Promise<CardChargeRow | null>;
+  saveKitCharge(c: {
+    paymentId: string;
+    consultantId: string;
+    kit: string;
+    amount: number;
+    status: number;
+    brand?: string;
+    last4?: string;
+    installments?: number;
+  }): Promise<void>;
+  /** Confirma o kit: pagamento + emissão do ID (mesmo efeito do fluxo
+   *  simulado confirm_kit_payment_simulated). Idempotente. */
+  confirmKitCharge(
+    paymentId: string,
+  ): Promise<{ result: "confirmed" | "already-paid"; code: string | null }>;
+}
+
+/** Confirma um pagamento de PEDIDO já validado pela Cielo (status 2 +
+ *  valor igual ao pedido). Idempotente: confirmar pedido já pago não
+ *  duplica nada. */
+export async function confirmCardPayment(
+  db: CardDb,
+  ev: { paymentId: string; amount: number; raw: unknown },
+): Promise<{
+  result: "confirmed" | "already-paid" | "ignored";
+  reason?: string;
+}> {
+  const order = await db.getOrderByPaymentId(ev.paymentId);
+  if (!order) return { result: "ignored", reason: "payment-id-desconhecido" };
+  if (Math.abs(Number(order.total) - ev.amount) > 0.01) {
+    return { result: "ignored", reason: "valor-diferente" };
+  }
+  const res = await db.confirmOrder(order.order_no, ev.paymentId);
+  await db
+    .insertEvent({
+      paymentId: ev.paymentId,
+      orderNo: order.order_no,
+      changeType: 1,
+      amount: ev.amount,
+      raw: ev.raw,
+    })
+    .catch(() => undefined);
+  return { result: res };
+}
+
+/** Confirma um pagamento de KIT já validado pela Cielo. O pedido de kit
+ *  não passa pela tabela orders: a cobrança vive em card_charges e a
+ *  confirmação marca o consultor + emite o ID. */
+export async function confirmKitCardPayment(
+  db: CardDb,
+  ev: { paymentId: string; amount: number; raw: unknown },
+): Promise<{
+  result: "confirmed" | "already-paid" | "ignored";
+  reason?: string;
+  code?: string | null;
+}> {
+  const charge = await db.getKitChargeByPaymentId(ev.paymentId);
+  if (!charge) return { result: "ignored", reason: "payment-id-desconhecido" };
+  if (Math.abs(Number(charge.amount) - ev.amount) > 0.01) {
+    return { result: "ignored", reason: "valor-diferente" };
+  }
+  const res = await db.confirmKitCharge(ev.paymentId);
+  await db
+    .insertEvent({
+      paymentId: ev.paymentId,
+      orderNo: null,
+      changeType: 1,
+      amount: ev.amount,
+      raw: ev.raw,
+    })
+    .catch(() => undefined);
+  return { result: res.result, code: res.code };
+}
