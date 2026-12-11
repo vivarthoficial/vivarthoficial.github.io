@@ -931,14 +931,17 @@ body.viviTyping .viviBot{animation:viviBob .7s ease-in-out infinite}
 /* Letreiro de benefícios correndo continuamente (pedido do dono 11/12/2026):
    escritas passando da direita para a esquerda, sempre se movimentando,
    sem clique. Sequência repetida para loop infinito sem salto. */
-.benefitsStrip{overflow:hidden!important;scroll-snap-type:none!important;flex-wrap:nowrap!important;justify-content:flex-start!important;padding:10px 0!important;touch-action:pan-y}
-.benefitsTrack{display:flex;align-items:center;width:max-content;animation:benefitsMarquee 60s linear infinite;will-change:transform}
+.benefitsStrip{display:block!important;overflow:hidden!important;scroll-snap-type:none!important;padding:10px 0!important;touch-action:pan-y}
+.benefitsTrack{display:flex;align-items:center;flex:none;width:max-content;min-width:max-content;animation:benefitsMarquee 60s linear infinite!important;animation-play-state:running!important;will-change:transform}
+@media(min-width:701px){.benefitsTrack{animation:benefitsMarquee 60s linear infinite!important;animation-play-state:running!important}}
 @keyframes benefitsMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .benefitsTrack .benefitItem{flex:0 0 auto!important;white-space:nowrap!important;text-align:left;padding:4px 10px 4px 30px;font-size:15px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
 .benefitsTrack .benefitItem::after{content:"—";color:#c9a227;font-weight:900;margin-left:30px}
 .benefitDots{display:none!important}
 @media(max-width:700px){.benefitsTrack{animation-duration:50s}.benefitsTrack .benefitItem{font-size:14px;letter-spacing:.12em;padding:4px 8px 4px 24px}.benefitsTrack .benefitItem::after{margin-left:24px}}
-@media(prefers-reduced-motion:reduce){.benefitsTrack{animation:none;flex-wrap:wrap;justify-content:center;width:auto}.benefitsTrack .benefitDup{display:none}}
+/* Dono pediu o letreiro sempre correndo, igual no celular e no computador:
+   mesmo com movimento reduzido no sistema, ele continua, só mais lento. */
+@media(prefers-reduced-motion:reduce){.benefitsTrack{animation:benefitsMarquee 90s linear infinite!important;animation-play-state:running!important}}
 </style>
 </head>
 <body>
