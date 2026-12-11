@@ -589,7 +589,7 @@ async function fillCheckout(dom, pay, cpf) {
     check('sacola saneia item antigo inexistente', (()=>{ w.eval("cart=[{id:'produto-que-nao-existe',qty:2},{id:'golden-bee',qty:1}]; sanitizeCart();"); const c=w.eval('cart'); return c.length===1 && c[0].id==='golden-bee'; })());
     check('Bumby fora da Suplementacao', (()=>{ const b=w.eval("PRODUCTS.find(function(p){return p.id==='bumby'})"); return b && !w.eval("isSuplemento(PRODUCTS.find(function(p){return p.id==='bumby'}))"); })());
     check('sem Buscas populares no topo', !/Buscas populares/.test(w.document.body.innerHTML) && !w.document.querySelector('.popsearch'));
-    check('home no padrão do modelo: PARA PRESENTEAR + banner LANÇAMENTOS + cupom', !!w.document.querySelector('section.presentear #shelfKits') && !!w.document.querySelector('a.launchBanner[href="#/perfumes-autorais"]') && /Lançamentos/.test(w.document.querySelector('.launchBanner').textContent) && !!w.document.querySelector('section.coupon .code'));
+    check('home no padrão do modelo: PARA PRESENTEAR + banner LANÇAMENTOS + cupom', !!w.document.querySelector('section.presentear #shelfKits') && !!w.document.querySelector('a.launchBanner[href="#/lancamentos"]') && /Descubra o que acabou de chegar/.test(w.document.querySelector('.launchBanner').textContent) && /Lançamentos/.test(w.document.querySelector('.launchBanner').textContent) && !!w.document.querySelector('section.coupon .code'));
     w.toggleCart(false); await sleep(20);
     w.openModal('golden-bee'); await sleep(30);
     check('modal Body Splash sem selo 12h e sem Fechar órfão', w.document.getElementById('mFixBadge').style.display === 'none' && w.document.getElementById('mFixNote').style.display === 'none' && !Array.prototype.some.call(w.document.querySelectorAll('#modal button'), b => b.textContent.trim() === 'Fechar'));
@@ -1756,7 +1756,15 @@ async function fillCheckout(dom, pay, cpf) {
     check('card mostra parcelamento 3x', /em até 3x sem juros/.test(w.document.querySelector('#shelfKits').textContent));
     check('linhas com conheça a linha', w.document.querySelectorAll('.knowLine').length >= 2);
     check('cupom final com botão Aproveitar', /Aproveitar/.test(w.document.querySelector('.coupon').textContent));
-    check('rodapé com central de atendimento e CNPJ', /Central de atendimento/.test(w.document.body.textContent) && w.document.body.textContent.includes('41.993.477/0001-00'));
+    check('rodapé com central de atendimento e CNPJ', /Central de Atendimento/i.test(w.document.querySelector('footer.siteFooter').textContent) && w.document.querySelector('footer.siteFooter').textContent.includes('41.993.477/0001-00'));
+    check('rodapé simplificado sem categorias repetidas', (()=>{ const f=w.document.querySelector('footer.siteFooter'); const t=f.textContent; return !!f && !/Comprar|Empreender|Institucional/.test(t) && /GOAT ONE GROUP/.test(t) && /Nossas Linhas/.test(t) && !!f.querySelector('a[href="#/consultor"]') && !!f.querySelector('a[href="#/faq"]') && !!f.querySelector('a[href="#/privacidade"]') && !!f.querySelector('a[href="#/rastrear"]') && !!f.querySelector('a[href="#/lancamentos"]') && !!f.querySelector('a[href="#/perfumes-autorais"]') && !!f.querySelector('a[href="#/body-splash"]') && !!f.querySelector('a[href="#/suplementacao"]'); })());
+    check('rodapé: central amarela, WhatsApp, e-mail e chat da Vivi', (()=>{ const f=w.document.querySelector('footer.siteFooter'); return !!f.querySelector('a.centralBtn2[data-whatsapp-link]') && /chat da Vivi/.test(f.textContent) && f.textContent.includes('(51) 92001-2441') && f.textContent.includes('vivarthoficial@gmail.com'); })());
+    check('rodapé: pague com Pix e bandeiras, sem boleto', (()=>{ const t=w.document.querySelector('footer.siteFooter').textContent; return /Pague com/.test(t) && /Pix/.test(t) && /VISA/.test(t) && /Mastercard/.test(t) && /elo/.test(t) && /AMEX/.test(t) && /Hipercard/.test(t) && !/Boleto/i.test(t); })());
+    check('rodapé: marca, grupo, razão social e textos legais', (()=>{ const t=w.document.querySelector('footer.siteFooter').textContent; return /VIVARTH/.test(t) && /Todos os direitos reservados/.test(t) && /GOAT ONE GROUP/.test(t) && /MAICON AURELIO DO PRADO/.test(t) && /não se acumulam/.test(t) && /cookies/i.test(t); })());
+    check('lançamentos: banner vazado leva à página e lista recentes', (()=>{ const list=w.latestProducts(10); return list.length>=5 && list.length<=10 && list[0].id==='xplode'; })());
+    w.location.hash='#/lancamentos'; w.route(); await sleep(50);
+    check('página de lançamentos abre com grade de recentes', w.document.getElementById('view-lancamentos').classList.contains('on') && w.document.querySelectorAll('#launchGrid .card').length>=5 && /XPLODE/.test(w.document.getElementById('launchGrid').textContent));
+    check('lançamentos: produto novo por data entra no topo', (()=>{ const before=w.latestProducts(10)[0].id; w.eval("PRODUCTS.push({id:'novo-teste',name:'Novo Teste',cat:'Perfumes',price:10,photos:[],created_at:new Date(Date.now()+86400000).toISOString()})"); const top=w.latestProducts(10)[0].id; w.eval("PRODUCTS.splice(PRODUCTS.findIndex(function(p){return p.id==='novo-teste'}),1)"); return before==='xplode' && top==='novo-teste'; })());
     check('banner do meio pronto e oculto', !!w.document.getElementById('midBanner') && w.document.getElementById('midBanner').hidden === true);
     check('cupom PRIMEIRACOMPRA anunciado na home', /PRIMEIRACOMPRA/.test(w.document.querySelector('.coupon').textContent));
     w.slide(0); await sleep(10);
@@ -1767,7 +1775,7 @@ async function fillCheckout(dom, pay, cpf) {
     check('Meu site aplica WhatsApp e frete grátis', w.eval('WHATSAPP_NUMBER') === '5551988887777' && Math.abs(w.eval('FREIGHT_FREE_MIN') - 199.9) < 0.001);
 
     // Linha de Suplementação (2026-12-11)
-    check('menu e rodapé têm Suplementação', !!w.document.querySelector('nav a[href="#/suplementacao"]') && !!w.document.querySelector('footer a[href="#/suplementacao"]'));
+    check('menu e rodapé (Nossas Linhas) têm Suplementação', !!w.document.querySelector('nav a[href="#/suplementacao"]') && !!w.document.querySelector('footer a[href="#/suplementacao"]'));
     check('card da linha Suplementação na home', !!w.document.querySelector('.catShortcuts a[href="#/suplementacao"]'));
     w.location.hash = '#/suplementacao'; w.route(); await sleep(50);
     check('#/suplementacao abre a linha', w.document.getElementById('view-suplementacao').classList.contains('on'));
