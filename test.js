@@ -577,6 +577,12 @@ async function fillCheckout(dom, pay, cpf) {
     w.eval('cart.length=0; render();'); w.toggleCart(true); await sleep(20);
     check('sacola vazia sem checkout e sem linha de frete', /sacola está vazia/.test(w.document.getElementById('cartItems').textContent) && /Continuar comprando/.test(w.document.getElementById('cartItems').textContent) && w.document.getElementById('ckWrap').style.display === 'none' && w.document.getElementById('shipInfo').innerHTML === '' && w.document.querySelector('#drawer .shipbar').style.display === 'none');
     check('linhas no celular: 2 cards inteiros, nome sem cortar', /\.catShort\{flex:0 0 calc\(\(100% - 12px\)\/2\);min-width:0;scroll-snap-align:start\}/.test(HTML) && /\.catShort \.catName\{max-width:100%;text-align:center;overflow-wrap:break-word\}/.test(HTML));
+    check('Vivi robozinho no botao e no chat', !!w.document.querySelector('#viviBtn .viviBot') && !!w.document.querySelector('.viviAvatar .viviBot'));
+    check('Vivi atalhos organizados', (()=>{ w.openViviChat(); const ls=[...w.document.querySelectorAll('#viviQuick button')].map(b=>b.textContent); return ['Como começar como consultor','Kits e valores','Como comprar','Formas de pagamento','Frete e prazo'].every(x=>ls.includes(x)); })());
+    check('reveal suave armado sem esconder conteudo', /IntersectionObserver/.test(w.document.documentElement.innerHTML) && /prefers-reduced-motion/.test(w.document.documentElement.innerHTML));
+    check('sacola saneia item antigo inexistente', (()=>{ w.eval("cart=[{id:'produto-que-nao-existe',qty:2},{id:'golden-bee',qty:1}]; sanitizeCart();"); const c=w.eval('cart'); return c.length===1 && c[0].id==='golden-bee'; })());
+    check('Bumby fora da Suplementacao', (()=>{ const b=w.eval("PRODUCTS.find(function(p){return p.id==='bumby'})"); return b && !w.eval("isSuplemento(PRODUCTS.find(function(p){return p.id==='bumby'}))"); })());
+    check('sem Buscas populares no topo', !/Buscas populares/.test(w.document.body.innerHTML) && !w.document.querySelector('.popsearch'));
     check('home no padrão do modelo: PARA PRESENTEAR + banner LANÇAMENTOS + cupom', !!w.document.querySelector('section.presentear #shelfKits') && !!w.document.querySelector('a.launchBanner[href="#/perfumes-autorais"]') && /Lançamentos/.test(w.document.querySelector('.launchBanner').textContent) && !!w.document.querySelector('section.coupon .code'));
     w.toggleCart(false); await sleep(20);
     w.openModal('golden-bee'); await sleep(30);
@@ -1079,7 +1085,7 @@ async function fillCheckout(dom, pay, cpf) {
     const btn = w.document.getElementById('viviBtn');
     check('bolinha única da Vivi existe', !!btn);
     check('bolinha só com ícone, sem texto visível', !!btn && btn.textContent.trim() === '' && !!btn.querySelector('svg') && !btn.querySelector('img'));
-    check('ícone de balão amarelo', !!btn && /#ffc700/i.test(btn.innerHTML));
+    check('robozinho dourado da Vivi no botão', !!btn && !!btn.querySelector('.viviBot') && /#ffd94d/i.test(btn.innerHTML));
     check('número em constante única no código', (HTML.match(/WHATSAPP_NUMBER = "5551920012441"/g) || []).length === 1);
     check('links do rodapé usam a mesma constante',
       [...w.document.querySelectorAll('[data-whatsapp-link]')].every(a => a.href === 'https://wa.me/5551920012441'));
@@ -1450,7 +1456,7 @@ async function fillCheckout(dom, pay, cpf) {
     check('produto do banco aparece na loja', /Produto Novo do Painel/.test(w.document.getElementById('grid').textContent));
     check('preço editado no painel vale na loja (199,90)', /199,90/.test(w.document.getElementById('grid').textContent));
     w.location.hash = '#/perfumes-autorais'; w.route(); await sleep(50);
-    check('Viva Art do banco mantém foto do código (fallback de imagem)', /data:image\/jpeg/.test(w.document.getElementById('autoralGrid').innerHTML));
+    check('Viva Art do banco mantém foto do código (fallback de imagem)', /data:image\/webp/.test(w.document.getElementById('autoralGrid').innerHTML));
     w.close();
   }
   {
@@ -1713,8 +1719,9 @@ async function fillCheckout(dom, pay, cpf) {
     // Carrossel de Natal da capa (2026-12-11)
     const hero = w.document.getElementById('heroCarousel');
     const natalSlides = hero ? hero.querySelectorAll('.slide.natal') : [];
-    check('carrossel de Natal com 3 artes embutidas', natalSlides.length === 3 && Array.prototype.every.call(natalSlides, s => { const a = s.querySelector('img.art'); return a && a.src.indexOf('data:image/jpeg;base64,') === 0; }));
+    check('carrossel de Natal com 3 artes embutidas', natalSlides.length === 3 && Array.prototype.every.call(natalSlides, s => { const a = s.querySelector('img.art'); return a && a.src.indexOf('data:image/webp;base64,') === 0; }));
     check('carrossel: cliques levam a loja, Viva Art e presentes', natalSlides[0].getAttribute('href') === '#/?cat=Perfumes' && natalSlides[1].getAttribute('href') === '#/perfumes-autorais' && natalSlides[2].getAttribute('href') === '#/?cat=Kits');
+    check('fotos em alta qualidade (WebP q92, resolução original)', (()=>{ const p=w.eval("PRODUCTS.find(function(x){return x.id==='golden-bee'})"); const a=w.eval("AUTORAIS[0]"); return p.photos[0].indexOf('data:image/webp;base64,')===0 && p.photos[0].length>200000 && a.imagem.indexOf('data:image/webp;base64,')===0 && a.imagem.length>120000; })());
     check('carrossel: fundo desfocado da própria arte', Array.prototype.every.call(natalSlides, s => /data:image/.test(s.querySelector('.bgBlur').style.backgroundImage)));
     check('carrossel: setinhas e bolinhas presentes', !!hero.querySelector('.heroArrow.prev') && !!hero.querySelector('.heroArrow.next') && hero.querySelectorAll('.dots button').length === 3);
     w.slide(0); hero.dispatchEvent(new w.MouseEvent('mouseenter',{bubbles:true})); w.slideGo(1); await sleep(20);
