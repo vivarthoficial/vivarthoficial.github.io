@@ -745,6 +745,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <div><span>Pessoas na rede</span><b id="offNetworkCount">—</b></div>
 <div><span>Bloqueado</span><b id="offBlocked">—</b><span style="font-size:16px;color:#666">libera com documento aprovado</span></div>
 </div>
+<div id="offEstimateNote"></div>
 <details class="off-sec" open><summary>Plano de carreira</summary>
 <div id="offCareer" style="border:1px solid #e5d9a8;background:#fffbe8;border-radius:10px;padding:12px;margin-bottom:12px">
 <div class="career-cards">
@@ -840,7 +841,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <h2>Ganhos</h2>
 <div id="offWithdrawBox"></div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px">
-<div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700" id="offResaleLabel">1. Lucro de revenda</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offResale">—</div><div style="font-size:14px;line-height:1.5;color:#444">Você compra com o desconto do seu kit e revende a preço cheio.</div></div>
+<div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700" id="offResaleLabel">1. Lucro de revenda</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offResale">—</div><div style="font-size:14px;line-height:1.5;color:#444"><b>Margem potencial</b> das suas compras com o desconto do kit, se você revender a preço cheio. Só vira ganho quando você revende de verdade — <b>não entra no saldo para sacar</b>.</div></div>
 <div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700">2. Bônus de primeiro pedido</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offFirstOrder">—</div><div style="font-size:14px;line-height:1.5;color:#444">Quando um novo consultor seu faz o primeiro pedido depois do kit. Básico R$ 10 • Intermediário R$ 50 • Premium R$ 100. Regra inicial, a confirmar.</div></div>
 <div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700">3. Bônus de indicação por kit</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offIndic">—</div><div style="font-size:14px;line-height:1.5;color:#444">Valor fixo por indicado direto: R$ 50 • R$ 200 • R$ 500, conforme o kit.</div></div>
 <div style="background:#fff;border:1px solid #e5d9a8;border-radius:12px;padding:16px"><div style="font-size:16px;font-weight:700">4. Bônus de arranque (72h)</div><div style="font-size:22px;font-weight:800;color:#7a5c00;margin:6px 0" id="offKickstart">R$ 0,00</div><div style="font-size:14px;line-height:1.5;color:#444">Primeiro direto nas primeiras 72h após o seu cadastro: R$ 50,00. Valor inicial, a confirmar.</div></div>
@@ -912,7 +913,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <div id="qrList"></div>
 <h2>Registro de treinamento</h2>
 <p class="sub">Treinou sua rede e formou um novo Líder? Registre aqui: o bônus de treinamento é de R$ 300,00 (valor inicial, a confirmar) quando o novo Líder sobe de nível — e só entra no seu saldo depois que o dono aprovar o registro na Área do Dono. Sem aprovação, fica como pendente e não conta no saldo. Faça o treinamento ou a reunião, grave stories, poste no Instagram e cole o link aqui como prova: cada treinamento/reunião comprovado com o link do Instagram vale 50 pontos de atividade no mês; juntando 200 pontos no mês, você ganha R$ 20,00 em cashback para trocar por produtos (regra inicial, a confirmar).</p>
-<p class="note">Modo demonstração: o registro fica salvo só neste aparelho (localStorage). A aprovação no Supabase vem depois — ainda não há tabela no banco para treinamentos.</p>
+<p class="note">O registro vai para o servidor da Vivarth e a aprovação do dono lança o bônus no seu extrato. Sem internet/servidor, fica salvo neste aparelho até sincronizar.</p>
 <form onsubmit="return submitTraining(event)">
 <input required type="date" id="trData" aria-label="Data do treinamento">
 <input required placeholder="Tema do treinamento" id="trTema" autocomplete="off">
@@ -2495,8 +2496,14 @@ function sendOwnerMessage(e){
   if(!text){ if(out) out.textContent='Escreva a mensagem antes de enviar.'; return false; }
   if(OWNER_AUDIENCES.indexOf(aud)<0) aud='Todos';
   var list=ownerMessages();
-  list.push({id:'om-'+Date.now().toString(36),text:text,audience:aud,created_at:new Date().toISOString()});
+  var rec={id:'om-'+Date.now().toString(36),text:text,audience:aud,created_at:new Date().toISOString()};
+  list.push(rec);
   lsSet('vivarth_owner_messages',list);
+  if(sb&&sbUser){
+    sb.rpc('send_owner_message',{p_body:text,p_audience:aud})
+      .then(function(r){ if(r&&!r.error&&r.data&&r.data.id){ rec.id=r.data.id; lsSet('vivarth_owner_messages',list); } })
+      .catch(function(){});
+  }
   document.getElementById('omText').value='';
   if(out) out.textContent='Mensagem enviada para "'+aud+'". Ela aparece no Escritório dos consultores daquele nível neste aparelho.';
   renderOwnerMessages();
@@ -2504,7 +2511,18 @@ function sendOwnerMessage(e){
 }
 function deleteOwnerMessage(id){
   lsSet('vivarth_owner_messages',ownerMessages().filter(function(m){ return m.id!==id; }));
+  if(sb&&sbUser&&/^[0-9a-f-]{36}$/i.test(id)){ sb.rpc('delete_owner_message',{p_id:id}).catch(function(){}); }
   renderOwnerMessages();
+}
+async function syncOwnerMessagesFromServer(){
+  if(!sb) return;
+  try{
+    var r=await sb.rpc('owner_messages_list');
+    if(r.error||!Array.isArray(r.data)) return;
+    lsSet('vivarth_owner_messages',r.data.map(function(m){
+      return {id:m.id,text:m.body,audience:m.audience||'Todos',created_at:m.created_at};
+    }));
+  }catch(e){}
 }
 function renderOwnerMessages(){
   var el=document.getElementById('omList'); if(!el) return;
@@ -2608,6 +2626,7 @@ function useCashback(code,amount){
   var list=ls('vivarth_cashback_used_'+code,[]);
   list.push({amount:amount,created_at:new Date().toISOString()});
   lsSet('vivarth_cashback_used_'+code,list);
+  if(sb&&sbUser){ sb.rpc('use_cashback',{p_amount:amount}).catch(function(){}); }
   return {ok:true,msg:br(amount)+' de cashback usado para trocar por produtos. Guarde este registro e combine a troca com a Vivarth pelo WhatsApp.'};
 }
 function submitUseCashback(){
@@ -3030,10 +3049,16 @@ function submitTraining(e){
   // Anti-fraude: mesmo treinamento (mesma data + tema) não vale duas vezes.
   if(list.some(function(t){ return t.trainer_code===me.code&&t.date===date&&t.tema.toLowerCase()===tema.toLowerCase()&&t.status!=='reprovado'; }))
     return fail('Este treinamento já está registrado (mesma data e tema).');
-  list.push({id:'TR-'+Date.now().toString(36).toUpperCase(),trainer_code:me.code,trainer_name:me.nome,
+  var rec={id:'TR-'+Date.now().toString(36).toUpperCase(),trainer_code:me.code,trainer_name:me.nome,
     date:date,tema:tema,treinador:treinador,pessoas:pessoas,proof_type:tipo,proof:proof,
-    status:'pendente',created_at:new Date().toISOString(),decided_at:null});
+    status:'pendente',created_at:new Date().toISOString(),decided_at:null};
+  list.push(rec);
   lsSet('vivarth_treinamentos',list);
+  if(sb&&sbUser){
+    sb.rpc('register_training',{p_date:date,p_tema:tema,p_treinador:treinador,p_pessoas:pessoas,p_proof_type:tipo,p_proof:proof})
+      .then(function(r){ if(r&&!r.error&&r.data&&r.data.id){ rec.id=r.data.id; lsSet('vivarth_treinamentos',list); } })
+      .catch(function(){});
+  }
   if(out) out.textContent='Treinamento registrado! Fica como pendente até o dono aprovar na Área do Dono — sem aprovação, o bônus não entra no saldo.';
   ['trData','trTema','trPessoas','trProvaInsta','trProvaLink'].forEach(function(id){ var el=document.getElementById(id); if(el) el.value=''; });
   var pf=document.getElementById('trProvaFoto'); if(pf) pf.value='';
@@ -3075,8 +3100,25 @@ function decideTraining(id,status){
   if(!t) return false;
   t.status=status; t.decided_at=new Date().toISOString();
   lsSet('vivarth_treinamentos',list);
+  if(sb&&sbUser&&/^[0-9a-f-]{36}$/i.test(id)){
+    // Aprovar no servidor lança os R$ 300,00 no bonus_ledger.
+    sb.rpc('decide_training',{p_id:id,p_status:status}).catch(function(){});
+  }
   renderOwnerTrainings();
   return true;
+}
+async function syncTrainingsFromServer(){
+  if(!sb||!sbUser) return;
+  try{
+    var r=await sb.rpc(sbIsAdmin?'owner_trainings':'my_trainings');
+    if(r.error||!Array.isArray(r.data)) return;
+    lsSet('vivarth_treinamentos',r.data.map(function(t){
+      return {id:t.id,trainer_code:t.trainer_code,trainer_name:t.trainer_name,
+        date:String(t.training_date||'').slice(0,10),tema:t.tema,treinador:t.treinador,
+        pessoas:t.pessoas,proof_type:t.proof_type,proof:t.proof,status:t.status,
+        created_at:t.created_at,decided_at:t.decided_at};
+    }));
+  }catch(e){}
 }
 function approveTraining(id){ return decideTraining(id,'aprovado'); }
 function rejectTraining(id){ return decideTraining(id,'reprovado'); }
@@ -3101,6 +3143,39 @@ function trainingLedgerEntries(code){
       description:'Bônus de treinamento — '+t.tema,level:'—',pv:0,amount:TRAINING_BONUS,
       origin:'Treinamento \u201c'+t.tema+'\u201d, de '+t.treinador+' em '+t.date+' ('+t.pessoas+' pessoa(s)), prova: '+t.proof_type+' ('+t.proof+'), aprovado pelo dono em '+String(t.decided_at||'').slice(0,10)};
   });
+}
+// ===== Rastreabilidade (auditoria 11/12/2026) =====
+// Saldo pagável SÓ vem do servidor (office_summary + bonus_ledger
+// confirmado). Liderança, arranque, treinamento e território
+// calculados neste aparelho são ESTIMATIVA: aparecem separados,
+// nunca somam no total/para sacar. Quando a apuração roda no
+// servidor (supabase/rastreabilidade.sql), o lançamento confirmado
+// entra pelo my_bonus_ledger e a estimativa daquele bônus some.
+function clientLinkSales(orders,meCode,consultantCodes){
+  // Base do +5 p.p.: só compra de CLIENTE pelo link. Compra de
+  // consultor (da rede ou própria) NÃO entra.
+  var codes={}; (consultantCodes||[]).forEach(function(c){ if(c) codes[c]=1; });
+  return (orders||[]).filter(function(o){
+    return o&&o.sponsor_code===meCode&&!o.self_purchase
+      &&!(o.buyer_code&&codes[o.buyer_code]);
+  }).reduce(function(a,o){ return a+orderAvulsas(o); },0);
+}
+function renderEstimateNote(estimateMoney,ppMonth,fromServer){
+  var box=document.getElementById('offEstimateNote'); if(!box) return;
+  var parts=[];
+  if(estimateMoney>0) parts.push('Estimativa a confirmar no servidor: <b>'+br(estimateMoney)+'</b> (liderança/arranque/treinamento/território calculados neste aparelho). Não entra no saldo para sacar até a apuração no servidor confirmar.');
+  if(ppMonth!=null&&ppMonth<200) parts.push('Ativação do mês: <b>'+Math.floor(ppMonth)+'/200 PP</b> — sem ativar, os bônus deste mês <b>não liberam</b> (ficam bloqueados na apuração).');
+  else if(ppMonth!=null) parts.push('Ativação do mês: <b>ativa</b> ('+Math.floor(ppMonth)+' PP) — bônus do mês liberam na apuração.');
+  box.innerHTML=parts.length?'<p class="note">'+parts.join('<br>')+'</p>':'';
+}
+async function fetchServerBonusLedger(){
+  if(!sb||!sbUser) return null;
+  try{ var r=await sb.rpc('my_bonus_ledger'); if(r.error) return null; return Array.isArray(r.data)?r.data:[]; }
+  catch(e){ return null; }
+}
+function serverLedgerConfirmed(entries){
+  return (entries||[]).filter(function(e){ return e.status==='confirmado'&&e.payable!==false; })
+    .reduce(function(a,e){ return a+(Number(e.amount)||0); },0);
 }
 // ===== Ganhos extras no Escritório =====
 function renderExtraGains(me,opts){
@@ -3130,7 +3205,7 @@ function bonusTrailEntries(entries){
   var first=function(k){ var f=find(k); return f.length?f[0]:null; };
   var fmt=function(e){ return e?((e.origin||e.description||'')+' • '+String(e.created_at||'').slice(0,10)+' • '+br(Number(e.amount)||0)):'Sem registro neste mês — R$ 0,00.'; };
   return [
-    {name:'1. Revenda com desconto',value:first('revenda')?br(find('revenda').reduce(function(a,e){return a+(Number(e.amount)||0);},0)):'R$ 0,00',origin:first('revenda')?find('revenda').map(fmt).join(' | '):'Sem vendas registradas neste mês — R$ 0,00.'},
+    {name:'1. Margem potencial de revenda (não entra no saldo)',value:first('revenda')?br(find('revenda').reduce(function(a,e){return a+(Number(e.amount)||0);},0)):'R$ 0,00',origin:first('revenda')?find('revenda').map(fmt).join(' | '):'Sem vendas registradas neste mês — R$ 0,00.'},
     {name:'2. Bônus de primeiro pedido',value:'R$ 0,00',origin:'Sem primeiro pedido de direto registrado neste mês — R$ 0,00.'},
     {name:'3. Bônus de indicação por kit',value:first('kit')?br(find('kit').reduce(function(a,e){return a+(Number(e.amount)||0);},0)):'R$ 0,00',origin:first('kit')?find('kit').map(fmt).join(' | '):'Sem indicado direto com kit confirmado neste mês — R$ 0,00.'},
     {name:'4. Bônus de arranque (72h)',value:first('arranque')?br(Number(first('arranque').amount)||0):'R$ 0,00',origin:first('arranque')?fmt(first('arranque')):'Sem direto nas primeiras 72h após o cadastro — R$ 0,00.'},
@@ -3164,7 +3239,7 @@ function renderPotential(me,entries,directCount){
   var ym=new Date().toISOString().slice(0,7);
   var month=(entries||[]).filter(function(e){ return String(e.created_at||'').slice(0,7)===ym; });
   var sumKind=function(k){ return month.filter(function(e){ return e.kind===k; }).reduce(function(a,e){ return a+(Number(e.amount)||0); },0); };
-  var monthTotal=month.reduce(function(a,e){ return a+(Number(e.amount)||0); },0);
+  var monthTotal=month.filter(function(e){ return e.kind!=='revenda'&&e.kind!=='cliente'; }).reduce(function(a,e){ return a+(Number(e.amount)||0); },0);
   var mt=document.getElementById('offMonthTotal'); if(mt) mt.textContent=br(monthTotal);
   var lvl=CAREER[lastCareerIdx]||CAREER[0];
   var isLeader=lastCareerIdx>=2;
@@ -3177,7 +3252,7 @@ function renderPotential(me,entries,directCount){
       +'<div style="font-size:16px;line-height:1.6;color:#444">'+desc+'</div></div>';
   };
   var cards=[
-    card('💰','Ganhos deste mês',br(monthTotal),'Revenda '+br(sumKind('revenda'))+' • indicação '+br(sumKind('kit'))+' • unilevel '+br(sumKind('unilevel'))+'.'),
+    card('💰','Ganhos deste mês',br(monthTotal),'Indicação '+br(sumKind('kit'))+' • unilevel '+br(sumKind('unilevel'))+'. Margem potencial de revenda: '+br(sumKind('revenda'))+' (só vira ganho ao revender).'),
     card('👥','Seus diretos',(directCount||0)+' direto(s)','Cada novo direto com kit Premium rende R$ 500,00. 10 diretos com Premium = <b>'+br(10*kitBonus('Premium'))+'</b>.'),
     card('🎁','Cashback por link',br(lastCashbackVal),Math.round(lastCashbackRate*100)+'% do kit '+esc(me.kit||'—')+' — saldo em produtos, não vai para saque.'+(lastCashbackPending>0?' Mais '+br(lastCashbackPending)+' a liberar após 30 dias.':'')),
     card('⭐','Liderança','1% da rede','A partir de Líder, 1% das vendas da sua rede inteira, todo mês.'+(isLeader?' Você já recebe ('+lvl.name+').':'')),
@@ -3226,6 +3301,9 @@ function submitQuickRegister(e){
   if(list.some(function(p){ return onlyDigits(p.cpf)===cpf; })){ if(out) out.textContent='Esta pessoa já tem um pré-cadastro. Envie o link de indicação para ela terminar o cadastro.'; renderQuickList(me.code); return false; }
   list.push({nome:nome,cpf:cpf,email:email,celular:fone,sponsor_code:me.code,linha:linhaQr,created_at:new Date().toISOString(),status:'pre-cadastro'});
   lsSet('vivarth_precadastros',list);
+  if(sb&&sbUser){
+    sb.rpc('register_precadastro',{p_nome:nome,p_cpf:cpf,p_email:email,p_celular:fone,p_linha:linhaQr}).catch(function(){});
+  }
   if(out) out.innerHTML='Pré-cadastro criado na Linha '+linhaQr+'! Envie este link para '+esc(nome)+' terminar o cadastro no celular ou no computador: <span style="word-break:break-all">'+esc(referralLink(me.code,linhaQr))+'</span>';
   document.getElementById('qrNome').value=''; document.getElementById('qrCpf').value='';
   document.getElementById('qrEmail').value=''; document.getElementById('qrFone').value='';
@@ -4135,7 +4213,7 @@ function renderPendencias(me){
 }
 function publicPriceOf(id){ var p=PRODUCTS.find(function(x){ return x.id===id; }); return p&&p.price?p.price:0; }
 function resaleOfOrder(o,disc){ return (o.items||[]).reduce(function(a,i){ return a+((!isKitItem(i))?i.qty*publicPriceOf(i.id)*disc:0); },0); }
-let lastWithdrawAvailable=0;
+let lastWithdrawAvailable=0, withdrawSyncing=false;
 // Solicitar saque (aba Ganhos): só aparece com documentos aprovados e
 // saldo disponível > 0. Não há tabela de saques no Supabase nesta fase:
 // o pedido fica registrado neste aparelho (localStorage) e o pagamento
@@ -4143,6 +4221,13 @@ let lastWithdrawAvailable=0;
 function renderWithdraw(me,available,approved){
   const box=document.getElementById('offWithdrawBox'); if(!box||!me) return;
   lastWithdrawAvailable=available||0;
+  if(sb&&sbUser&&!withdrawSyncing){ withdrawSyncing=true; sb.rpc('my_withdrawals').then(function(r){ withdrawSyncing=false;
+    if(r&&!r.error&&Array.isArray(r.data)&&r.data.length){
+      lsSet('vivarth_withdrawals',r.data.map(function(w){ return {code:w.consultant_code,amount:Number(w.amount)||0,created_at:w.created_at,status:w.status}; }));
+      var el=document.getElementById('offWithdrawBox');
+      if(el&&lastWithdrawAvailable===available) renderWithdraw(me,available,approved);
+    }
+  }).catch(function(){ withdrawSyncing=false; }); }
   const last=(ls('vivarth_withdrawals',[]).filter(function(w){ return w.code===me.code; }).slice(-1))[0];
   let h='';
   if(last) h+='<p class="note">Última solicitação de saque: <b>'+br(Number(last.amount)||0)+'</b> em '+String(last.created_at||'').slice(0,10)+' — registrada, aguardando o dono.</p>';
@@ -4155,15 +4240,30 @@ function renderWithdraw(me,available,approved){
   }
   box.innerHTML=h;
 }
-function requestWithdraw(){
+async function requestWithdraw(){
   const me=myConsultant(); if(!me) return;
   const box=document.getElementById('offWithdrawBox'); if(!box) return;
   const available=lastWithdrawAvailable||0;
   if(!(me.docs_status==='aprovado')||!(available>0)){ renderWithdraw(me,available,me.docs_status==='aprovado'); return; }
+  const amount=Math.round(available*100)/100;
+  if(sb&&sbUser){
+    try{
+      const r=await sb.rpc('request_withdrawal',{p_amount:amount});
+      if(r.error) throw r.error;
+      const list=ls('vivarth_withdrawals',[]);
+      list.push({code:me.code,amount:amount,created_at:new Date().toISOString(),status:'solicitado'});
+      lsSet('vivarth_withdrawals',list);
+      box.innerHTML='<p class="note"><b>Solicitação de saque de '+br(amount)+' registrada no servidor.</b> O dono vê o pedido na Área do Dono. Nenhum prazo foi prometido.</p>';
+      return;
+    }catch(e){
+      box.innerHTML='<p class="note"><b>Não foi possível registrar o saque no servidor:</b> '+esc(sbMsg(e,'tente de novo em instantes.'))+' Nenhum pedido foi criado.</p>';
+      return;
+    }
+  }
   const list=ls('vivarth_withdrawals',[]);
-  list.push({code:me.code,amount:Math.round(available*100)/100,created_at:new Date().toISOString(),status:'solicitado'});
+  list.push({code:me.code,amount:amount,created_at:new Date().toISOString(),status:'solicitado'});
   lsSet('vivarth_withdrawals',list);
-  box.innerHTML='<p class="note"><b>Solicitação de saque de '+br(available)+' registrada.</b> O pagamento depende do dono da Vivarth — fale com ele pelo WhatsApp para confirmar. Nenhum prazo foi prometido.</p>';
+  box.innerHTML='<p class="note"><b>Solicitação de saque de '+br(amount)+' registrada neste aparelho (modo demonstração).</b> O pagamento depende do dono da Vivarth — fale com ele pelo WhatsApp para confirmar. Nenhum prazo foi prometido.</p>';
 }
 function ordersCardsHtml(items){
   if(!items||!items.length) return '';
@@ -4357,6 +4457,16 @@ async function renderOfficeSb(){
     document.getElementById('loginOk').textContent='Seu Escritório Virtual ainda não está liberado: '+statusLabel(me)+'. Acompanhe em Seja um Consultor.'; return; }
   session={code:me.code,nome:me.nome};
   storeCodeEmail(me.code, sbUser&&sbUser.email);
+  // Sincroniza do servidor o que antes era só localStorage
+  // (treinamentos, mensagens do dono, uso de cashback, pré-cadastros).
+  await syncTrainingsFromServer();
+  await syncOwnerMessagesFromServer();
+  try{
+    var _cu=await sb.rpc('my_cashback_uses');
+    if(!_cu.error&&Array.isArray(_cu.data)) lsSet('vivarth_cashback_used_'+me.code,_cu.data.map(function(u){ return {amount:Number(u.amount)||0,created_at:u.created_at}; }));
+    var _pre=await sb.rpc('my_precadastros');
+    if(!_pre.error&&Array.isArray(_pre.data)&&_pre.data.length) lsSet('vivarth_precadastros',_pre.data.map(function(x){ return {nome:x.nome,cpf:x.cpf,email:x.email,celular:x.celular,sponsor_code:x.sponsor_code,linha:x.linha,created_at:x.created_at,status:x.status}; }));
+  }catch(e){}
   login.style.display='none'; dash.style.display='block';
   const pp=Number(s.pp)||0, pg=Number(s.pg)||0, total=pp+pg;
   officeCode=me.code;
@@ -4366,9 +4476,15 @@ async function renderOfficeSb(){
   document.getElementById('offName').textContent=me.nome;
   document.getElementById('offCode').textContent=me.code;
   const kl2=document.getElementById('offKitLine'); if(kl2) kl2.textContent='Kit '+me.kit+' — '+Math.round((me.kit?kitOf(me.kit).disc:0.50)*100)+'% de desconto nas suas compras';
-  const rl2=document.getElementById('offResaleLabel'); if(rl2) rl2.textContent='1. Lucro de revenda ('+Math.round((me.kit?kitOf(me.kit).disc:0.50)*100)+'% das suas vendas)';
-  const balanceTotal=(s.balance_total!=null?Number(s.balance_total):resale+indic+u1+u2+u3);
-  const balanceAvailable=(s.balance_available!=null?Number(s.balance_available):balanceTotal);
+  const rl2=document.getElementById('offResaleLabel'); if(rl2) rl2.textContent='1. Margem potencial de revenda ('+Math.round((me.kit?kitOf(me.kit).disc:0.50)*100)+'% das suas vendas)';
+  // Rastreabilidade: revenda é margem POTENCIAL (não é saldo) e
+  // bônus calculados no navegador são estimativa. Saldo pagável =
+  // servidor (sem a revenda) + bonus_ledger confirmado.
+  const serverLedger=await fetchServerBonusLedger();
+  const confirmedExtra=serverLedgerConfirmed(serverLedger);
+  const balanceTotal=Math.max(0,(s.balance_total!=null?Number(s.balance_total):indic+u1+u2+u3)-resale)+confirmedExtra;
+  const balanceAvailable=Math.max(0,(s.balance_available!=null?Number(s.balance_available):balanceTotal)-resale)
+    +(me.docs_status==='aprovado'?confirmedExtra:0);
   document.getElementById('offTotal').textContent=br(balanceTotal);
   const oa=document.getElementById('offAvailable'); if(oa) oa.textContent=br(balanceAvailable);
   const ob=document.getElementById('offBlocked'); if(ob) ob.textContent=br(Number(s.balance_blocked)||0);
@@ -4416,8 +4532,15 @@ async function renderOfficeSb(){
   renderNewGains(ppMonthSb);
   renderQuickList(me.code);
   var directSb=net.filter(function(c){ return c.level===1; });
-  var extraSb=renderExtraGains(me,{linkSales:linkSalesSb,direct:directSb});
-  var ledgerSb=(s.ledger||[]).concat(trainingLedgerEntries(me.code));
+  // +5 p.p. de cliente: a base certa (só cliente, sem consultor da
+  // rede) é apurada no servidor; aqui não estimamos com base errada.
+  var extraSb=renderExtraGains(me,{linkSales:0,direct:directSb});
+  var serverKinds={}; (serverLedger||[]).forEach(function(e){ serverKinds[e.kind+':'+e.ym]=1; });
+  var ledgerSb=(s.ledger||[]).concat((serverLedger||[]).map(function(e){
+    return {created_at:e.created_at,kind:e.kind,description:e.description,level:'—',pv:0,
+      amount:Number(e.amount)||0,origin:(e.origin||'')+(e.status==='bloqueado_ativacao'?' [BLOQUEADO: sem ativação de 200 PP no mês]':' [confirmado no servidor]')};
+  }));
+  if(!serverLedger) ledgerSb=ledgerSb.concat(trainingLedgerEntries(me.code));
   var terrSb;
   if(s.territory){
     // Território já apurado no banco (o saldo e o extrato do servidor já
@@ -4431,14 +4554,16 @@ async function renderOfficeSb(){
     if(terrSb.premium>0) ledgerSb.push({created_at:new Date().toISOString(),kind:'territorio',description:'Bônus de território — primeiro consultor da cidade com kit Premium (único)',level:'—',pv:0,amount:terrSb.premium,origin:'Você cadastrou o primeiro consultor de '+terrSb.cities.filter(function(tc){ return tc.premium; }).map(function(tc){ return tc.city; }).join(', ')+' com o kit Premium — bônus único de '+br(terrSb.premium)+' + selo Pioneiro da Cidade.'});
   }
   var kickSb=kickstartQualifying(me,directSb);
-  if(kickSb) ledgerSb.push({created_at:kickSb.created_at,kind:'arranque',description:'Bônus de arranque (72h) — primeiro direto',level:1,pv:0,amount:KICKSTART_BONUS,origin:'Primeiro direto '+kickSb.nome+' ('+kickSb.code+') em '+String(kickSb.created_at).slice(0,10)+', dentro de 72h após o seu cadastro.'});
-  if(extraSb.clientReferral>0) ledgerSb.push({created_at:new Date().toISOString(),kind:'cliente',description:'Bônus de indicação de cliente — cashback extra 5 p.p.',level:'—',pv:0,amount:extraSb.clientReferral,origin:'Compras avulsas de clientes pelo seu link neste mês: '+br(linkSalesSb)+' × 5 pontos percentuais (saldo em produtos).'});
+  if(kickSb&&!serverKinds['arranque:'+String(kickSb.created_at).slice(0,7)]) ledgerSb.push({created_at:kickSb.created_at,kind:'arranque',description:'Bônus de arranque (72h) — primeiro direto (estimativa)',level:1,pv:0,amount:KICKSTART_BONUS,origin:'Primeiro direto '+kickSb.nome+' ('+kickSb.code+') em '+String(kickSb.created_at).slice(0,10)+', dentro de 72h após o seu cadastro. Estimativa: confirma na apuração do servidor.'});
   renderTrainings(); renderTrainingGoal(me);
-  document.getElementById('offLead').textContent=br(leadSb);
-  document.getElementById('offTotal').textContent=br(balanceTotal+leadSb+extraSb.money+terrSb.total);
-  const _oa2=document.getElementById('offAvailable'); if(_oa2) _oa2.textContent=br(balanceAvailable+(me.docs_status==='aprovado'?(leadSb+extraSb.money+terrSb.total):0));
-  const _ob2=document.getElementById('offBlocked'); if(_ob2) _ob2.textContent=br((Number(s.balance_blocked)||0)+(me.docs_status==='aprovado'?0:(leadSb+extraSb.money+terrSb.total)));
-  renderWithdraw(me,balanceAvailable+(me.docs_status==='aprovado'?(leadSb+extraSb.money+terrSb.total):0),me.docs_status==='aprovado');
+  var leadEstimate=serverKinds['lideranca:'+_ymSb]?0:leadSb;
+  document.getElementById('offLead').textContent=br(leadEstimate);
+  // Total/para sacar: SÓ servidor. Estimativa separada na nota.
+  document.getElementById('offTotal').textContent=br(balanceTotal);
+  const _oa2=document.getElementById('offAvailable'); if(_oa2) _oa2.textContent=br(balanceAvailable);
+  const _ob2=document.getElementById('offBlocked'); if(_ob2) _ob2.textContent=br(Math.max(0,balanceTotal-balanceAvailable));
+  renderWithdraw(me,balanceAvailable,me.docs_status==='aprovado');
+  renderEstimateNote(leadEstimate+(serverLedger?0:extraSb.money)+terrSb.total,ppMonthSb,true);
   document.getElementById('offNetwork').innerHTML=networkHtml(net,orders,false);
   document.getElementById('offLevelCounts').innerHTML=levelCountsHtml(s.level_counts);
   renderNetworkTable(net,orders,false);
@@ -4509,18 +4634,23 @@ function renderOffice(){ if(sb){ return renderOfficeSb(); } const me=session?ls(
  const u1=uni(1),u2=uni(2),u3=uni(3);
  // Vendas pelo link = pedidos com patrocinador = eu (compra própria tem
  // sponsor null e self_purchase, então não entra aqui).
- var linkSalesDemo=linkSalesAvulsas(orders.filter(function(o){ return o.sponsor_code===me.code; }));
+ var linkSalesDemo=clientLinkSales(orders,me.code,dedupeConsultants().map(function(c){ return c.code; }));
  var extraDemo=renderExtraGains(me,{linkSales:linkSalesDemo,direct:direct});
  var terrDemo=renderTerritory(me,dedupeConsultants(),orders);
- const tot=resale+indic+u1+u2+u3+lead+extraDemo.money+terrDemo.total;
+ // Rastreabilidade: revenda = margem potencial; liderança/arranque/
+ // treinamento/território locais = estimativa. Total = só o que tem
+ // origem registrada (indicação + unilevel neste modo local).
+ const tot=indic+u1+u2+u3;
+ const estimateLocal=lead+extraDemo.money+terrDemo.total;
  const approved=me.docs_status==='aprovado';
  document.getElementById('offName').textContent=me.nome; document.getElementById('offCode').textContent=me.code;
  const kl=document.getElementById('offKitLine'); if(kl) kl.textContent='Kit '+me.kit+' — '+Math.round(discRate*100)+'% de desconto nas suas compras';
- const rl=document.getElementById('offResaleLabel'); if(rl) rl.textContent='1. Lucro de revenda ('+Math.round(discRate*100)+'% das suas vendas)';
+ const rl=document.getElementById('offResaleLabel'); if(rl) rl.textContent='1. Margem potencial de revenda ('+Math.round(discRate*100)+'% das suas vendas)';
  document.getElementById('offTotal').textContent=br(tot);
  const oav=document.getElementById('offAvailable'); if(oav) oav.textContent=br(approved?tot:0);
  const ob=document.getElementById('offBlocked'); if(ob) ob.textContent=br(approved?0:tot);
  renderWithdraw(me,approved?tot:0,approved);
+ renderEstimateNote(estimateLocal,monthPP(myOrders,me.payment_status==='confirmado'?myKit.pv:0,me.payment_confirmed_at),false);
  renderPendencias(me);
  document.getElementById('offPP').textContent=pp+' PV'; document.getElementById('offPG').textContent=pg+' PV';
  var ppMonthLocal=monthPP(myOrders,me.payment_status==='confirmado'?myKit.pv:0,me.payment_confirmed_at);
@@ -4546,7 +4676,7 @@ function renderOffice(){ if(sb){ return renderOfficeSb(); } const me=session?ls(
  // Extrato: revenda própria + kit/vendas da rede (comissão até 3º nível; pontos sem limite)
  // Cada lançamento carrega a trilha (origin): quem, quando, qual pedido.
  const entries=[];
- myOrders.forEach(function(o){ if(!o.self_purchase) entries.push({created_at:o.created_at,kind:'revenda',description:'Venda pelo seu link ('+(o.order_no||'pedido')+')',level:0,pv:pvOf([o]),amount:resaleOfOrder(o,discRate),origin:'Pedido '+(o.order_no||'—')+' em '+String(o.created_at||'').slice(0,10)+' — venda pelo seu link.'}); });
+ myOrders.forEach(function(o){ entries.push({created_at:o.created_at,kind:'revenda',description:'Margem potencial de revenda ('+(o.order_no||'pedido')+')',level:0,pv:pvOf([o]),amount:resaleOfOrder(o,discRate),origin:'Pedido '+(o.order_no||'—')+' em '+String(o.created_at||'').slice(0,10)+' — margem potencial se revender a preço cheio; não entra no saldo.'}); });
  net.forEach(function(c){
    if(c.kit_value){ entries.push({created_at:c.created_at,kind:'kit',description:'Kit de '+c.nome+' ('+c.kit+') — bônus de indicação',level:c.level,pv:c.kit_pv,
      amount:(c.level===1?kitBonus(c.kit):0),origin:'Indicado direto '+c.nome+' ('+c.code+'), kit '+c.kit+' confirmado em '+String(c.created_at||'').slice(0,10)+'.'}); }
