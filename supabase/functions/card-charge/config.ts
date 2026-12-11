@@ -10,9 +10,11 @@
 // produção), CIELO_API_BASE, CIELO_QUERY_BASE, CIELO_SOP_AUTH_BASE,
 // CIELO_SOP_API_BASE, CIELO_SOP_SCRIPT_URL.
 //
-// SANDBOX: sem os secrets acima e com CIELO_SANDBOX=true, a função usa
-// as credenciais de TESTE da documentação oficial da Cielo
-// (docs.cielo.com.br) — são fixas, públicas e só valem no sandbox.
+// SANDBOX: com CIELO_SANDBOX=true, a função usa SEMPRE as credenciais
+// de TESTE da documentação oficial da Cielo (docs.cielo.com.br) —
+// são fixas, públicas e só valem no sandbox. As credenciais de
+// produção, mesmo salvas nos secrets, nunca valem nos endpoints de
+// sandbox (o OAuth2 do SOP devolve HTTP 400) e nunca vão para lá.
 // Em produção (CIELO_SANDBOX=false) sem secrets, a função recusa
 // qualquer cobrança. Nunca há secret de produção no código.
 export interface CieloConfig {
@@ -54,14 +56,22 @@ function env(name: string, fallback = ""): string {
 
 export function loadConfig(): CieloConfig {
   const sandbox = env("CIELO_SANDBOX", "true").toLowerCase() !== "false";
-  const merchantId = env("CIELO_MERCHANT_ID") ||
-    (sandbox ? SANDBOX_MERCHANT_ID : "");
-  const merchantKey = env("CIELO_MERCHANT_KEY") ||
-    (sandbox ? SANDBOX_MERCHANT_KEY : "");
-  const sopClientId = env("CIELO_SOP_CLIENT_ID") ||
-    (sandbox ? SANDBOX_SOP_CLIENT_ID : "");
-  const sopClientSecret = env("CIELO_SOP_CLIENT_SECRET") ||
-    (sandbox ? SANDBOX_SOP_CLIENT_SECRET : "");
+  // Em sandbox, SEMPRE as credenciais de TESTE: as credenciais de
+  // produção (salvas nos secrets) NÃO valem nos endpoints de sandbox
+  // (o OAuth2 do SOP devolve HTTP 400) e nunca podem vazar para lá.
+  // Em produção, só os secrets; sem eles a função recusa a cobrança.
+  const merchantId = sandbox
+    ? SANDBOX_MERCHANT_ID
+    : env("CIELO_MERCHANT_ID");
+  const merchantKey = sandbox
+    ? SANDBOX_MERCHANT_KEY
+    : env("CIELO_MERCHANT_KEY");
+  const sopClientId = sandbox
+    ? SANDBOX_SOP_CLIENT_ID
+    : env("CIELO_SOP_CLIENT_ID");
+  const sopClientSecret = sandbox
+    ? SANDBOX_SOP_CLIENT_SECRET
+    : env("CIELO_SOP_CLIENT_SECRET");
   return {
     merchantId,
     merchantKey,

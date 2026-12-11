@@ -1077,9 +1077,9 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <label>Nome<input id="ckNome" placeholder="Nome completo"></label><br><br>
 <label>Endereço<input id="ckEnd" placeholder="Endereço de entrega"></label><br><br>
 <label>CEP<input id="ckCep" placeholder="00000-000" inputmode="numeric" maxlength="9" oninput="queueCheckoutFreight()" onchange="updateCheckoutFreight()"></label> <button type="button" class="hbtn" onclick="updateCheckoutFreight()">Calcular frete</button><br><p id="ckCityOut" style="font-size:14px;color:#137333;font-weight:700;margin:4px 0 0"></p><p id="ckFreightOut" style="font-size:14px;color:#555;margin:4px 0 0"></p><br>
-<label>E-mail (opcional)<input id="ckEmail" type="email" placeholder="Seu e-mail — para acompanhar o pedido" autocomplete="email"></label><br><br>
-<label>WhatsApp / telefone (opcional)<input id="ckFone" placeholder="(00) 00000-0000" inputmode="tel" autocomplete="tel"></label><br><br>
-<label id="ckCpfWrap">CPF (para o Pix)<input id="ckCpf" placeholder="000.000.000-00" inputmode="numeric" maxlength="14" autocomplete="off"></label><br><br>
+<label>E-mail<input id="ckEmail" type="email" placeholder="Seu e-mail — para acompanhar o pedido e a nota fiscal" autocomplete="email"></label><br><br>
+<label>WhatsApp / telefone<input id="ckFone" placeholder="(00) 00000-0000" inputmode="tel" autocomplete="tel"></label><br><br>
+<label id="ckCpfWrap">CPF<input id="ckCpf" placeholder="000.000.000-00" inputmode="numeric" maxlength="14" autocomplete="off"></label><br><br>
 <input type="hidden" id="ckPay" value="Pix">
 <fieldset style="border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 8px"><legend style="font-weight:800;padding:0 4px">Pagamento</legend>
 <label style="display:block;padding:6px 0"><input type="radio" name="ckPayRadio" value="Pix" checked onchange="setPayMethod('Pix')"> <b>Pix (Cielo)</b> — QR Code e código copia-e-cola aparecem após confirmar o pedido.</label>
@@ -1098,6 +1098,53 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <div class="ptab" id="ptab1">Frete grátis a partir de R$ 149,99. Troca ou devolução em até 7 dias corridos após o recebimento, com o produto lacrado e sem sinais de uso.</div>
 <div class="ptab" id="ptab2">Pagamento por Pix (Cielo) ou cartão de crédito. Sem boleto. Cupom VIVARTH10: 10% OFF na primeira compra.</div>
 <div id="mSimilar"></div></div></div></div>
+
+<!-- Conta da Vivarth (cadastro/login do comprador): o checkout exige
+login. Cadastro rápido com nome, endereço, telefone, e-mail e CPF +
+senha; nas próximas compras só e-mail e senha, com os dados já
+preenchidos. "Esqueci a senha" manda um código de 6 dígitos por
+e-mail (função auth-reset) para criar uma senha nova. O mesmo login
+vale para virar consultor em Seja Consultor. -->
+<div id="authModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:10000;align-items:center;justify-content:center;padding:16px;overflow-y:auto">
+<div style="background:#fff;border-radius:14px;max-width:440px;width:100%;padding:22px">
+<p style="margin:0;font-size:14px;letter-spacing:2px;color:#8a6d00;font-weight:800">VIVARTH</p>
+<h3 style="margin:4px 0 2px" id="authTitle">Entre na sua conta</h3>
+<p style="font-size:15px;color:#666;margin:0 0 12px" id="authSub">Para comprar, entre com seu login ou crie sua conta — é rápido e seus dados ficam salvos para as próximas compras.</p>
+<div style="display:flex;gap:8px;margin-bottom:14px">
+<button type="button" class="hbtn" id="authTabLogin" onclick="setAuthTab('login')">Entrar</button>
+<button type="button" class="hbtn" id="authTabRegister" onclick="setAuthTab('register')">Criar conta</button>
+</div>
+<form id="authLoginForm" onsubmit="return customerLogin(event)">
+<label style="display:block;margin-bottom:8px">E-mail<input required type="email" id="authLoginEmail" placeholder="voce@exemplo.com" autocomplete="email" style="width:100%;padding:10px;margin-top:4px"></label>
+<label style="display:block;margin-bottom:12px">Senha<input required type="password" id="authLoginPass" placeholder="Sua senha" autocomplete="current-password" style="width:100%;padding:10px;margin-top:4px"></label>
+<p><button class="btn gold" style="width:100%">Entrar e continuar a compra</button></p>
+<p style="font-size:14px;margin:0"><a href="#" onclick="setAuthTab('reset');return false">Esqueci a senha</a></p>
+</form>
+<form id="authRegisterForm" style="display:none" onsubmit="return customerRegister(event)" novalidate>
+<label style="display:block;margin-bottom:8px">Nome completo<input required id="authRegNome" placeholder="Seu nome completo" autocomplete="name" style="width:100%;padding:10px;margin-top:4px"></label>
+<label style="display:block;margin-bottom:8px">Endereço de entrega<input required id="authRegEnd" placeholder="Rua, número, bairro, cidade/UF" autocomplete="street-address" style="width:100%;padding:10px;margin-top:4px"></label>
+<label style="display:block;margin-bottom:8px">CEP<input required id="authRegCep" placeholder="00000-000" inputmode="numeric" maxlength="9" autocomplete="postal-code" style="width:100%;padding:10px;margin-top:4px"></label>
+<label style="display:block;margin-bottom:8px">Telefone / WhatsApp<input required id="authRegFone" placeholder="(00) 00000-0000" inputmode="tel" autocomplete="tel" style="width:100%;padding:10px;margin-top:4px"></label>
+<label style="display:block;margin-bottom:8px">E-mail<input required type="email" id="authRegEmail" placeholder="voce@exemplo.com" autocomplete="email" style="width:100%;padding:10px;margin-top:4px"></label>
+<label style="display:block;margin-bottom:8px">CPF<input required id="authRegCpf" placeholder="000.000.000-00" inputmode="numeric" maxlength="14" autocomplete="off" style="width:100%;padding:10px;margin-top:4px"></label>
+<label style="display:block;margin-bottom:12px">Crie uma senha<input required type="password" id="authRegSenha" placeholder="Mínimo 6 caracteres" autocomplete="new-password" style="width:100%;padding:10px;margin-top:4px"></label>
+<p><button class="btn gold" style="width:100%">Criar conta e continuar a compra</button></p>
+<p style="font-size:14px;color:#666;margin:0">Ao criar a conta você concorda com a <a href="#/privacidade">Política de Privacidade</a> da Vivarth. Seus dados são usados para a entrega e para a nota fiscal da compra.</p>
+</form>
+<form id="authResetForm" style="display:none" onsubmit="return requestResetCode(event)">
+<label style="display:block;margin-bottom:8px">E-mail da conta<input required type="email" id="authResetEmail" placeholder="voce@exemplo.com" autocomplete="email" style="width:100%;padding:10px;margin-top:4px"></label>
+<p><button class="btn gold" style="width:100%">Enviar código por e-mail</button></p>
+<p style="font-size:14px;color:#666;margin:0">Enviamos um código de 6 dígitos para o seu e-mail. Ele vale por 15 minutos.</p>
+</form>
+<form id="authResetCodeForm" style="display:none" onsubmit="return resetPasswordWithCode(event)">
+<label style="display:block;margin-bottom:8px">Código de 6 dígitos<input required id="authResetCode" placeholder="000000" inputmode="numeric" maxlength="6" autocomplete="one-time-code" style="width:100%;padding:10px;margin-top:4px"></label>
+<label style="display:block;margin-bottom:12px">Nova senha<input required type="password" id="authResetPass" placeholder="Mínimo 6 caracteres" autocomplete="new-password" style="width:100%;padding:10px;margin-top:4px"></label>
+<p><button class="btn gold" style="width:100%">Redefinir senha</button></p>
+<p style="font-size:14px;margin:0"><a href="#" onclick="setAuthTab('reset');return false">Não recebi o código — enviar de novo</a></p>
+</form>
+<p id="authOk" role="status" style="font-size:15px;min-height:18px;margin:10px 0 0"></p>
+<p style="margin:12px 0 0"><button class="btn" onclick="closeAuthModal()">Fechar</button></p>
+</div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -1196,7 +1243,6 @@ function setPayMethod(m){
   if(n) n.innerHTML = m==='Pix'
     ? 'Pagamento: <b>Pix (Cielo)</b> — QR Code e código copia-e-cola aparecem após confirmar o pedido.'
     : 'Pagamento: <b>Cartão de crédito</b> — à vista ou em até 3x sem juros, pela Cielo. Preencha os dados do cartão após confirmar o pedido.';
-  var cw=document.getElementById('ckCpfWrap'); if(cw) cw.style.display=m==='Pix'?'':'none';
 }
 async function cardSopToken(){
   const r=await fetch(CARD_FUNCTION_URL+'?action=sop-token',{headers:{'apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY}});
@@ -1336,6 +1382,7 @@ async function payOrderWithCard(orderNo,ctx){
     try{
       var res=await cardCreateCharge(orderNo,tok.paymentToken,tok.brand,tok.installments,{name:tok.holderName,identity:tok.cpf});
       if(res.paid){
+        markLocalOrderPaid(orderNo);
         if(el) el.innerHTML='<p style="font-size:18px"><b>Pagamento confirmado!</b></p><p>Pedido <b>'+esc(orderNo)+'</b> pago no cartão'+(res.installments>1?' em '+res.installments+'x de '+br(ctx.totalFreight/res.installments):'')+'. Acompanhe em <b>Rastrear Pedido</b>.</p>';
         if(session)renderOffice();
       }else if(res.status===3){
@@ -1360,6 +1407,7 @@ async function payOrderWithPix(orderNo,ctx){
     var charge=await pixCreateCharge(orderNo,ctx.customer);
     charge.label='Pedido '+orderNo;
     if(charge.paid){
+      markLocalOrderPaid(orderNo);
       sendSiteMail('pagamento-aprovado',orderMailData(orderNo,ctx.nome,ctx.email,ctx.addr,ctx.totalFreight,ctx.items,ctx.disc,'Pix',ctx.freightVal));
       if(el) el.innerHTML='<p style="font-size:18px"><b>Pagamento confirmado!</b></p><p>Pedido <b>'+esc(orderNo)+'</b> pago no Pix. Acompanhe em <b>Rastrear Pedido</b>.</p>';
       if(session)renderOffice();
@@ -1368,6 +1416,7 @@ async function payOrderWithPix(orderNo,ctx){
     if(!charge.copia_e_cola) throw new Error('A Cielo não devolveu o código do Pix.');
     var onPixClose=function(){ var e2=document.getElementById('ckOk'); if(e2) e2.innerHTML=ctx.confirmHtml; };
     showPixQr(charge,function(){
+      markLocalOrderPaid(orderNo);
       sendSiteMail('pagamento-aprovado',orderMailData(orderNo,ctx.nome,ctx.email,ctx.addr,ctx.totalFreight,ctx.items,ctx.disc,'Pix',ctx.freightVal));
       if(el) el.innerHTML='<p style="font-size:18px"><b>Pagamento confirmado!</b></p><p>Pedido <b>'+esc(orderNo)+'</b> pago no Pix. Acompanhe em <b>Rastrear Pedido</b>.</p>';
       if(session)renderOffice();
@@ -1389,6 +1438,7 @@ function pollCardOrder(orderNo,ctx,el){
       var s=await cardCheckPaid(orderNo);
       if(s.paid){
         clearInterval(timer);
+        markLocalOrderPaid(orderNo);
         if(el) el.innerHTML='<p style="font-size:18px"><b>Pagamento confirmado!</b></p><p>Pedido <b>'+esc(orderNo)+'</b> pago no cartão. Acompanhe em <b>Rastrear Pedido</b>.</p>';
         if(session)renderOffice();
         return;
@@ -1915,6 +1965,7 @@ async function sbInit(){
     }
     if(sbUser){
       await sbRefreshProfile();
+      await sbRefreshCustomer();
       const a=await sb.rpc('my_is_admin');
       sbIsAdmin=!!(a&&a.data);
       if(sbIsAdmin){ ownerAuthed=true; }
@@ -2009,6 +2060,206 @@ async function sbRegister(d){
     showPayStep(selectedKit); showStatus(profile);
     return true;
   }catch(e){ out.textContent=sbMsg(e,'Não foi possível concluir o cadastro.'); return false; }
+}
+// ===== Conta do comprador (cadastro/login obrigatório no checkout) =====
+// O comprador cria login e senha com o Supabase Auth e os dados ficam
+// na tabela customers (RPCs my_customer_profile /
+// create_customer_profile, ver supabase/customers.sql). O MESMO login
+// vale para virar consultor: o cadastro de consultor puxa estes dados
+// e só pede o que falta. Sem login, o checkout não conclui a compra.
+// O e-mail de confirmação do cadastro vai pela send-mail (template
+// cadastro-confirmado); "Esqueci a senha" manda um código de 6 dígitos
+// por e-mail pela função auth-reset e redefine a senha com o código.
+var sbCustomer=null;
+const AUTH_RESET_URL = SUPABASE_URL + '/functions/v1/auth-reset';
+var resetEmailForCode='';
+function setAuthTab(tab){
+  var forms={login:'authLoginForm',register:'authRegisterForm',reset:'authResetForm','reset-code':'authResetCodeForm'};
+  Object.keys(forms).forEach(function(k){ var f=document.getElementById(forms[k]); if(f) f.style.display=(k===tab)?'block':'none'; });
+  var titles={login:'Entre na sua conta',register:'Crie sua conta',reset:'Esqueci a senha','reset-code':'Digite o código'};
+  var t=document.getElementById('authTitle'); if(t) t.textContent=titles[tab]||titles.login;
+  var tl=document.getElementById('authTabLogin'), tr=document.getElementById('authTabRegister');
+  if(tl) tl.style.fontWeight=(tab==='login')?'800':'';
+  if(tr) tr.style.fontWeight=(tab==='register')?'800':'';
+  var out=document.getElementById('authOk'); if(out&&tab!=='reset-code') out.textContent='';
+}
+function showAuthModal(mode){
+  var m=document.getElementById('authModal'); if(!m) return;
+  m.style.display='flex';
+  var le=document.getElementById('authLoginEmail'), re=document.getElementById('authRegEmail');
+  if(mode==='register'&&le&&le.value&&re&&!re.value) re.value=le.value;
+  if(mode==='login'&&re&&re.value&&le&&!le.value) le.value=re.value;
+  setAuthTab(mode==='register'?'register':'login');
+  var c=document.getElementById('authModal');
+  if(c&&c.scrollIntoView) try{ c.scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){}
+}
+function closeAuthModal(){ var m=document.getElementById('authModal'); if(m) m.style.display='none'; }
+async function sbRefreshCustomer(){
+  if(!sb||!sbUser){ sbCustomer=null; return null; }
+  try{
+    const r=await sb.rpc('my_customer_profile');
+    if(r.error){ sbCustomer=null; return null; }
+    sbCustomer=r.data||null;
+    return sbCustomer;
+  }catch(e){ sbCustomer=null; return null; }
+}
+// Preenche o checkout com os dados da conta (só os campos vazios, para
+// não apagar o que a pessoa já digitou). Sem conta de cliente, usa os
+// dados do cadastro de consultor, quando houver.
+function prefillCheckout(){
+  var src=sbCustomer||sbProfile||null;
+  if(!src) return;
+  var set=function(id,val,fmt){ var el=document.getElementById(id); if(!el||!val) return; if(el.value) return; el.value=val; if(fmt==='cpf') maskCpfInput(el); };
+  set('ckNome',src.nome);
+  set('ckEnd',src.endereco);
+  if(src.cep){ var cd=onlyDigits(src.cep); if(cd.length===8) set('ckCep',cd.slice(0,5)+'-'+cd.slice(5)); }
+  set('ckEmail',src.email||(sbUser&&sbUser.email));
+  set('ckFone',src.telefone||src.celular);
+  set('ckCpf',src.cpf,'cpf');
+}
+// Preenche o formulário de consultor com os dados da conta do cliente
+// (só os campos vazios): quem já comprou só completa o que falta.
+function prefillLeadFromCustomer(){
+  var src=sbCustomer||sbProfile||null;
+  if(!src) return;
+  var set=function(id,val){ var el=document.getElementById(id); if(el&&val&&!el.value) el.value=val; };
+  set('leadNome',src.nome);
+  set('leadEmail',src.email||(sbUser&&sbUser.email));
+  set('leadCelular',src.telefone||src.celular);
+  if(src.cpf){ var el=document.getElementById('leadCpf'); if(el&&!el.value){ el.value=src.cpf; maskCpfInput(el); } }
+  if(src.endereco){ var ce=document.getElementById('leadCidade'); if(ce&&!ce.value){ var m=String(src.endereco).match(/([A-Za-zÀ-ú ]+)\/([A-Za-z]{2})/); if(m) ce.value=m[0]; } }
+}
+async function customerRegister(e){
+  e.preventDefault();
+  var out=document.getElementById('authOk');
+  var nome=(document.getElementById('authRegNome').value||'').trim();
+  var end=(document.getElementById('authRegEnd').value||'').trim();
+  var cepDigits=onlyDigits(document.getElementById('authRegCep').value||'');
+  var fone=(document.getElementById('authRegFone').value||'').trim();
+  var email=(document.getElementById('authRegEmail').value||'').trim().toLowerCase();
+  var cpf=onlyDigits(document.getElementById('authRegCpf').value||'');
+  var senha=document.getElementById('authRegSenha').value||'';
+  if(!nome||nome.split(/\s+/).length<2){ out.textContent='Informe seu nome completo.'; return false; }
+  if(end.length<3){ out.textContent='Informe o endereço de entrega.'; return false; }
+  if(cepDigits.length!==8){ out.textContent='Informe o CEP com 8 números.'; return false; }
+  if(onlyDigits(fone).length<10){ out.textContent='Informe um telefone/WhatsApp válido, com DDD.'; return false; }
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ out.textContent='Informe um e-mail válido.'; return false; }
+  if(!validCpf(cpf)){ out.textContent='Informe um CPF válido.'; return false; }
+  if(senha.length<6){ out.textContent='Crie uma senha com pelo menos 6 caracteres.'; return false; }
+  if(!sb){ out.textContent='O cadastro precisa da conexão com a Vivarth. Confira sua internet e tente de novo.'; return false; }
+  out.textContent='Criando sua conta, aguarde...';
+  try{
+    const r=await sb.auth.signUp({email:email,password:senha});
+    if(r.error){ out.textContent=sbMsg(r.error); return false; }
+    if(r.data&&r.data.user&&Array.isArray(r.data.user.identities)&&r.data.user.identities.length===0){
+      out.textContent='Este e-mail já está cadastrado. Entre com ele na aba Entrar.';
+      var le=document.getElementById('authLoginEmail'); if(le) le.value=email;
+      setAuthTab('login'); return false;
+    }
+    if(!r.data||!r.data.session){
+      out.textContent='Conta criada! Confirme seu e-mail pelo link que enviamos e depois entre com ele.';
+      return false;
+    }
+    sbUser=r.data.session.user;
+    var prof=await sb.rpc('create_customer_profile',{p_nome:nome,p_endereco:end,p_cep:cepDigits,p_telefone:fone,p_email:email,p_cpf:cpf,p_cidade:null});
+    if(prof.error){
+      if(rpcFunctionMissing(prof.error)){
+        out.textContent='Conta criada, mas o cadastro ainda não está liberado no servidor. Entre com seu login e tente de novo em instantes.';
+      }else{
+        out.textContent=sbMsg(prof.error,'Não foi possível salvar seus dados. Tente de novo.');
+      }
+      var le2=document.getElementById('authLoginEmail'); if(le2) le2.value=email;
+      setAuthTab('login'); return false;
+    }
+    sbCustomer=prof.data||null;
+    sendSiteMail('cadastro-confirmado',{nome:nome,email:email});
+    closeAuthModal();
+    prefillCheckout();
+    toast('Conta criada! Seus dados já estão preenchidos — é só confirmar o pedido.');
+    return false;
+  }catch(err){ out.textContent=sbMsg(err,'Não foi possível criar sua conta. Tente de novo.'); return false; }
+}
+async function customerLogin(e){
+  e.preventDefault();
+  var out=document.getElementById('authOk');
+  var email=(document.getElementById('authLoginEmail').value||'').trim().toLowerCase();
+  var pass=document.getElementById('authLoginPass').value||'';
+  if(!sb){ out.textContent='O login precisa da conexão com a Vivarth. Confira sua internet e tente de novo.'; return false; }
+  out.textContent='Entrando, aguarde...';
+  try{
+    const r=await sb.auth.signInWithPassword({email:email,password:pass});
+    if(r.error){ out.textContent=sbMsg(r.error); return false; }
+    sbUser=r.data.user;
+    var cust=await sbRefreshCustomer();
+    if(!cust){
+      // Conta sem cadastro de cliente (ex.: consultor antigo): tenta
+      // criar a partir do cadastro de consultor; se faltar endereço
+      // ou CEP, abre o cadastro já preenchido para completar.
+      var prof=await sbRefreshProfile();
+      if(prof){
+        var cepM=String(prof.endereco||'').match(/(\d{5})-?(\d{3})/);
+        if(prof.nome&&prof.email&&prof.cpf&&prof.celular&&prof.endereco&&cepM){
+          var cr=await sb.rpc('create_customer_profile',{p_nome:prof.nome,p_endereco:prof.endereco,p_cep:cepM[1]+cepM[2],p_telefone:prof.celular,p_email:String(prof.email).toLowerCase(),p_cpf:onlyDigits(prof.cpf),p_cidade:prof.cidade||null});
+          if(!cr.error) sbCustomer=cr.data||null;
+        }
+        if(!sbCustomer){
+          var rn=document.getElementById('authRegNome'); if(rn&&prof.nome) rn.value=prof.nome;
+          var re=document.getElementById('authRegEmail'); if(re&&prof.email) re.value=String(prof.email).toLowerCase();
+          var rf=document.getElementById('authRegFone'); if(rf&&prof.celular) rf.value=prof.celular;
+          var rc=document.getElementById('authRegCpf'); if(rc&&prof.cpf){ rc.value=onlyDigits(prof.cpf); maskCpfInput(rc); }
+          var ra=document.getElementById('authRegEnd'); if(ra&&prof.endereco) ra.value=prof.endereco;
+          out.textContent='Complete seu endereço e CEP para terminar seu cadastro de cliente.';
+          setAuthTab('register'); return false;
+        }
+      }else{
+        var re2=document.getElementById('authRegEmail'); if(re2) re2.value=email;
+        out.textContent='Complete seus dados para terminar seu cadastro de cliente.';
+        setAuthTab('register'); return false;
+      }
+    }
+    closeAuthModal();
+    prefillCheckout();
+    toast('Login feito! Seus dados já estão preenchidos — é só confirmar o pedido.');
+    return false;
+  }catch(err){ out.textContent=sbMsg(err,'Não foi possível entrar. Tente de novo.'); return false; }
+}
+async function requestResetCode(e){
+  e.preventDefault();
+  var out=document.getElementById('authOk');
+  var email=(document.getElementById('authResetEmail').value||'').trim().toLowerCase();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ out.textContent='Informe um e-mail válido.'; return false; }
+  out.textContent='Enviando o código, aguarde...';
+  try{
+    const r=await fetch(AUTH_RESET_URL+'?action=request-code',{method:'POST',
+      headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY},
+      body:JSON.stringify({email:email})});
+    const j=await r.json().catch(function(){ return {}; });
+    if(!r.ok){ out.textContent=(j&&j.error)||'Não foi possível enviar o código. Tente de novo.'; return false; }
+    resetEmailForCode=email;
+    setAuthTab('reset-code');
+    out.textContent='Código enviado para '+email+'. Confira sua caixa de entrada e o spam.';
+    return false;
+  }catch(err){ out.textContent='Não foi possível enviar o código. Confira sua internet e tente de novo.'; return false; }
+}
+async function resetPasswordWithCode(e){
+  e.preventDefault();
+  var out=document.getElementById('authOk');
+  var code=onlyDigits(document.getElementById('authResetCode').value||'');
+  var pass=document.getElementById('authResetPass').value||'';
+  if(code.length!==6){ out.textContent='Digite o código de 6 dígitos enviado para o seu e-mail.'; return false; }
+  if(pass.length<6){ out.textContent='A nova senha precisa ter pelo menos 6 caracteres.'; return false; }
+  out.textContent='Redefinindo sua senha, aguarde...';
+  try{
+    const r=await fetch(AUTH_RESET_URL+'?action=reset',{method:'POST',
+      headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY},
+      body:JSON.stringify({email:resetEmailForCode,code:code,new_password:pass})});
+    const j=await r.json().catch(function(){ return {}; });
+    if(!r.ok){ out.textContent=(j&&j.error)||'Código inválido ou expirado. Confira o código ou peça outro.'; return false; }
+    var le=document.getElementById('authLoginEmail'); if(le&&resetEmailForCode) le.value=resetEmailForCode;
+    setAuthTab('login');
+    out.textContent='Senha redefinida! Entre com sua nova senha.';
+    return false;
+  }catch(err){ out.textContent='Não foi possível redefinir a senha. Tente de novo.'; return false; }
 }
 const PRODUCTS = [
  {id:'bs00',name:'Body Splash Vivarth N-00 — Amadeirado Masculino 200 ml',cat:'Body Splash',price:59.99,consult:29.99,pv:30,icon:'🧴',photos:['img/body-splash-n00.jpg'],desc:'Body Splash masculino amadeirado, 200 ml.'},
@@ -3299,7 +3550,14 @@ function applyCoupon(){var v=(document.getElementById('ckCoupon').value||'').tri
 function copyCoupon(){var c='VIVARTH10';if(navigator.clipboard)navigator.clipboard.writeText(c);toast('Cupom copiado: '+c);}
 function toggleCart(open){document.getElementById('drawer').classList.toggle('on',open);if(open){document.getElementById('cartItems').innerHTML=cart.length?cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);const cf=i.consult?1:0;return '<p><b>'+p.name+'</b>'+(i.consult&&consultPrice(p)!=null?' <span style="color:#8a6d00;font-weight:800">(preço de consultor)</span>':'')+'<br>'+br(cartPrice(i))+' &nbsp;<button class="qtybtn" aria-label="Diminuir" onclick="changeQty(\''+i.id+'\',-1,'+cf+')">−</button> '+i.qty+' <button class="qtybtn" aria-label="Aumentar" onclick="changeQty(\''+i.id+'\',1,'+cf+')">+</button> &nbsp;<button class="hbtn" onclick="changeQty(\''+i.id+'\',-999,'+cf+')">Remover</button></p>'}).join(''):'<p>Sacola vazia.</p>';
 const sp=session?session.code:parseIndicador();const cs=document.getElementById('cartSponsor');if(cs){cs.style.display=sp?'block':'none';cs.textContent=sp?('Compra pelo consultor '+sp+' — a venda fica registrada para ele.') :'';}const t=cart.reduce((a,i)=>a+i.qty*cartPrice(i),0);const pub=cart.filter(i=>!i.consult).reduce((a,i)=>a+i.qty*cartPrice(i),0);const disc=couponOn?Math.round(pub*0.10*100)/100:0;const tt=t-disc;var fv=cartFreightValue();var totF=fv==null?tt:tt+fv;document.getElementById('cartTotal').innerHTML=(disc?'<p>Desconto VIVARTH10: -'+br(disc)+'</p>':'')+'<p>Frete: '+(tt>=149.99?'<b>grátis</b>':(fv==null?'digite seu CEP e toque em Calcular frete':'<b>'+br(fv)+'</b>'+(cartFreight&&cartFreight.days?' ('+cartFreight.days+')':'')))+'</p><b>Total: '+br(totF)+'</b>';renderCheckoutReview();document.getElementById('shipBar').style.width=Math.min(100,tt/149.99*100)+'%';document.getElementById('shipInfo').innerHTML=tt>=149.99?'<p class="note">Você ganhou <b>frete grátis</b>!</p>':'<p style="font-size:14px">Faltam '+br(149.99-tt)+' para o frete grátis.</p>';}}
-async function checkout(){const nome=document.getElementById('ckNome').value.trim();const end=document.getElementById('ckEnd').value.trim();const cep=onlyDigits(document.getElementById('ckCep').value);const email=(document.getElementById('ckEmail')?document.getElementById('ckEmail').value:'').trim();const fone=(document.getElementById('ckFone')?document.getElementById('ckFone').value:'').trim();const cpf=onlyDigits(document.getElementById('ckCpf').value);if(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){document.getElementById('ckOk').textContent='Confira o e-mail ou deixe em branco.';return;}if(fone&&onlyDigits(fone).length<10){document.getElementById('ckOk').textContent='Confira o telefone ou deixe em branco.';return;}if(document.getElementById('ckPay').value==='Pix'&&!validCpf(cpf)){document.getElementById('ckOk').textContent='Informe um CPF válido para pagar com Pix.';return;}if(!nome||!end||!cep||cep.length!==8||!cart.length){document.getElementById('ckOk').textContent='Informe seu nome, o endereço e o CEP de entrega (8 números) e adicione produtos à sacola.';return;}
+async function checkout(){
+  if(!cart.length){document.getElementById('ckOk').textContent='Adicione produtos à sacola.';return;}
+  // Compra com cadastro obrigatório: sem login não conclui — abre o
+  // cadastro/login. No modo demonstração (sem Supabase) segue o fluxo
+  // antigo, com os campos obrigatórios no formulário.
+  if(sb&&!sbUser){ showAuthModal('login'); document.getElementById('ckOk').textContent='Para concluir a compra, entre com seu login ou crie sua conta — é rápido e seus dados ficam salvos para as próximas compras.'; return; }
+  prefillCheckout();
+  const nome=document.getElementById('ckNome').value.trim();const end=document.getElementById('ckEnd').value.trim();const cep=onlyDigits(document.getElementById('ckCep').value);const email=(document.getElementById('ckEmail')?document.getElementById('ckEmail').value:'').trim();const fone=(document.getElementById('ckFone')?document.getElementById('ckFone').value:'').trim();const cpf=onlyDigits(document.getElementById('ckCpf').value);if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){document.getElementById('ckOk').textContent='Informe um e-mail válido.';return;}if(!fone||onlyDigits(fone).length<10){document.getElementById('ckOk').textContent='Informe um telefone/WhatsApp válido, com DDD.';return;}if(!validCpf(cpf)){document.getElementById('ckOk').textContent='Informe um CPF válido.';return;}if(!nome||!end||!cep||cep.length!==8||!cart.length){document.getElementById('ckOk').textContent='Informe seu nome, o endereço e o CEP de entrega (8 números) e adicione produtos à sacola.';return;}
 var ckBtn=document.getElementById('ckConfirmBtn'); if(ckBtn){ ckBtn.disabled=true; ckBtn.textContent='Enviando…'; }
 var ckDone=function(){ if(ckBtn){ ckBtn.disabled=false; ckBtn.textContent='Confirmar pedido'; } };
 // Frete: ViaCEP (cidade/UF) com fallback offline por faixa de CEP.
@@ -3326,6 +3584,9 @@ if(sb){
   // Guarda uma cópia local com os itens — é ela que mostra o nome dos
   // produtos em "Seus pedidos" (o resumo do banco ainda não devolve itens).
   await saveRecord('orders',{order_no:r.data.order_no,customer_name:nome,address:addr,cep:cep,customer_email:email||null,customer_phone:fone||null,payment:document.getElementById('ckPay').value,total:totalFreight,items:items,consultant_code:(session?session.code:sponsor),sponsor_code:sponsor,visitor_id:visitorId(),buyer_code:(session?session.code:null),self_purchase:selfPurchase,coupon:couponOn?'VIVARTH10':null,discount:disc,freight:freightVal,freight_origin_cep:FREIGHT_ORIGIN_CEP,freight_dest_cep:cep,freight_uf:(fr&&fr.uf)||null,status:'aguardando pagamento'});
+  // Vincula o pedido à conta do comprador logado (não trava a venda
+  // se o SQL ainda não foi rodado no banco).
+  try{ await sb.rpc('link_order_to_me',{p_order_no:r.data.order_no}); }catch(e){}
   if(sponsor) markClickConverted(sponsor,'compra',{order_no:r.data.order_no,total:totalFreight,nome:nome});
   sendSiteMail('pedido-registrado',orderMailData(r.data.order_no,nome,email,addr,totalFreight,items,disc,document.getElementById('ckPay').value,freightVal));
   if(couponOn)lsSet('vivarth_coupon_used',true);cart=[];lsSet('vivarth_cart',[]);couponOn=false;render();if(session)renderOffice();
@@ -3356,22 +3617,45 @@ const orderNo='VIV-'+Date.now().toString(36).toUpperCase();await saveRecord('ord
   // do pedido no Supabase): o pedido fica registrado e nada é cobrado.
   document.getElementById('ckOk').innerHTML=confirmHtml(orderNo,document.getElementById('ckPay').value,totalFreight)+'<p style="color:#b3261e">Pagamento com Pix precisa da conexão com a Vivarth. O pedido foi registrado — tente de novo quando a conexão voltar.</p>';
 }else if(document.getElementById('ckPay').value==='Cartão de crédito'){document.getElementById('ckOk').innerHTML=confirmHtml(orderNo,document.getElementById('ckPay').value,totalFreight)+'<p style="color:#b3261e">Pagamento com cartão precisa da conexão com a Vivarth. O pedido foi registrado — tente de novo quando a conexão voltar.</p>';}else{document.getElementById('ckOk').innerHTML=confirmHtml(orderNo,document.getElementById('ckPay').value,totalFreight);}if(couponOn)lsSet('vivarth_coupon_used',true);cart=[];lsSet('vivarth_cart',[]);couponOn=false;render();if(session)renderOffice();ckDone();}
-// Rastrear pedido: consulta real — primeiro neste aparelho (localStorage)
-// e, com o Supabase ligado, uma tentativa honesta na tabela de pedidos
-// (o RLS só devolve pedidos do próprio comprador/consultor logado).
+// Marca o pedido como pago na cópia local (localStorage), usada pelo
+// #/rastrear e por "Seus pedidos" no Escritório. Chamado sempre que o
+// pagamento confirma no site (cartão ou Pix), para o status não ficar
+// 'aguardando pagamento' depois de pago (VIV-1014).
+function markLocalOrderPaid(orderNo){
+  var orders=ls('vivarth_orders',[]);
+  var found=false;
+  orders.forEach(function(o){ if(String(o.order_no||'').toUpperCase()===String(orderNo||'').toUpperCase()){ o.status='pago'; found=true; } });
+  if(found) lsSet('vivarth_orders',orders);
+  return found;
+}
+function orderStatusLabel(s){
+  if(s==='pago') return 'pago — pagamento confirmado';
+  return s||'registrado';
+}
+// Rastrear pedido: o Supabase é a fonte oficial — consulta o banco
+// primeiro e atualiza a cópia local com o status de lá; sem conexão
+// com o banco, vale a cópia deste aparelho. (Antes era o contrário: a
+// cópia local, salva como 'aguardando pagamento' na criação do pedido
+// e nunca atualizada, escondia o pagamento confirmado — VIV-1014.)
 async function trackOrder(e){ e.preventDefault();
   const code=(document.getElementById('trcInput').value||'').trim().toUpperCase();
   const out=document.getElementById('trcOk');
   if(!code){ out.textContent='Digite o número do pedido.'; return false; }
-  const show=function(o){ out.innerHTML='Pedido <b>'+esc(o.order_no)+'</b> encontrado.<br>Status: <b>'+esc(o.status||'registrado')+'</b> — total '+br(Number(o.total)||0)+' — pagamento: '+esc(o.payment||'—')+'.<br>Data: '+String(o.created_at||'').slice(0,10)+'.'; };
-  const found=ls('vivarth_orders',[]).find(function(o){ return String(o.order_no||'').toUpperCase()===code; });
-  if(found){ show(found); return false; }
+  const show=function(o){ out.innerHTML='Pedido <b>'+esc(o.order_no)+'</b> encontrado.<br>Status: <b>'+esc(orderStatusLabel(o.status))+'</b> — total '+br(Number(o.total)||0)+' — pagamento: '+esc(o.payment||'—')+'.<br>Data: '+String(o.created_at||'').slice(0,10)+'.'; };
   if(sb){
     try{
       const r=await sb.from('orders').select('order_no,total,status,created_at,payment').eq('order_no',code).maybeSingle();
-      if(!r.error&&r.data){ show(r.data); return false; }
+      if(!r.error&&r.data){
+        // Sincroniza a cópia local com o status do banco.
+        var orders=ls('vivarth_orders',[]);
+        var local=orders.find(function(o){ return String(o.order_no||'').toUpperCase()===code; });
+        if(local){ local.status=r.data.status||local.status; local.total=r.data.total||local.total; lsSet('vivarth_orders',orders); }
+        show(r.data); return false;
+      }
     }catch(err){}
   }
+  const found=ls('vivarth_orders',[]).find(function(o){ return String(o.order_no||'').toUpperCase()===code; });
+  if(found){ show(found); return false; }
   out.textContent='Não encontramos o pedido '+code+'. Confira o número ou fale com a Vivarth pelo WhatsApp.';
   return false; }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -3471,6 +3755,9 @@ function showLeadStep2(){ const s1=document.getElementById('leadStep1'), s2=docu
 function showLeadStep3(){ if(!selectedKit){ var _lo=document.getElementById('leadOk'); if(_lo) _lo.textContent='Escolha um kit para continuar.'; return; } const s1=document.getElementById('leadStep1'), s2=document.getElementById('leadStep2'), s3=document.getElementById('leadStep3'); if(s1) s1.style.display='none'; if(s2) s2.style.display='none'; if(s3) s3.style.display='block';
   if(leadDone&&leadDone.nome) leadDone.kit=selectedKit;
   setLeadStep(3); updateLeadSummary();
+  // Quem já tem login não cria outra senha: usa a conta que já tem.
+  var pwInput=document.getElementById('leadSenha');
+  if(pwInput){ var pwLab=pwInput.closest?pwInput.closest('label'):null; if(pwLab) pwLab.style.display=sbUser?'none':''; pwInput.required=!sbUser; }
   const c=document.getElementById('cadastroCard'); if(c&&c.scrollIntoView) try{c.scrollIntoView({behavior:'smooth'});}catch(e){} const p=document.getElementById('leadSenha'); if(p) setTimeout(function(){ try{p.focus({preventScroll:true});}catch(e){} },450); }
 async function registerConsultant(e){e.preventDefault();const d={};new FormData(e.target).forEach(function(v,k){ d[k]=v; });
  clearFieldErrors();
@@ -3513,7 +3800,7 @@ async function registerConsultant(e){e.preventDefault();const d={};new FormData(
  if(!(idade>=18)) return fail('nascimento','É preciso ser maior de 18 anos para ser consultor.');
  if(onlyDigits(d.celular).length<10) return fail('celular','Informe um celular/WhatsApp válido, com DDD.');
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email||'')) return fail('email','Informe um e-mail válido.');
- if(!d.senha||d.senha.length<6) return fail('senha','Crie uma senha com pelo menos 6 caracteres.');
+ if(!sbUser&&(!d.senha||d.senha.length<6)) return fail('senha','Crie uma senha com pelo menos 6 caracteres.');
  if(leadDone&&leadDone.nome){ leadDone.senha=true; leadDone.kit=selectedKit; updateLeadSummary(); }
  let ind=(d.indicador||'').toUpperCase().trim(); d.indicador=ind;
  if(ind&&isSelfReferral(ind,d)){ ind=''; d.indicador=''; }
@@ -3743,6 +4030,7 @@ async function officeLogin(e){e.preventDefault();
    }
    const a=await sb.rpc('my_is_admin'); sbIsAdmin=!!(a&&a.data); if(sbIsAdmin) ownerAuthed=true;
    const p=await sbRefreshProfile();
+   await sbRefreshCustomer();
    if(!p){ out.textContent='Login feito, mas ainda não há cadastro de consultor neste e-mail. Conclua o cadastro em Seja um Consultor com este mesmo e-mail.'; go('#/consultor'); return false; }
    if(!p.code){ out.textContent='Seu Escritório Virtual ainda não está liberado: '+statusLabel(p)+'. Veja seu progresso abaixo.'; go('#/consultor'); showStatus(p); return false; }
    applyRememberMe();
@@ -3763,7 +4051,7 @@ async function officeLogin(e){e.preventDefault();
  applyRememberMe();
  session={code:c2.code,nome:c2.nome}; lsSet('vivarth_session',session); renderOffice(); return false;}
 async function officeLogout(){ session=null; officeCode=''; lsSet('vivarth_session',null);
- if(sb){ await sb.auth.signOut(); sbUser=null; sbProfile=null; sbIsAdmin=false; ownerAuthed=false; }
+ if(sb){ await sb.auth.signOut(); sbUser=null; sbProfile=null; sbCustomer=null; sbIsAdmin=false; ownerAuthed=false; }
  document.getElementById('officeDash').style.display='none'; document.getElementById('officeLogin').style.display='block';
  resetOfficeLoading(); }
 function downline(code){ const cons=dedupeConsultants(); const levels=[]; let frontier=[code]; const seen={};
@@ -4575,7 +4863,7 @@ function route(){const h=location.hash||'#/';const prodMatch=h.match(/^#\/produt
   lookupSponsor(ind).then(function(f){ if(f){ document.getElementById('sponsorText').innerHTML='Consultor(a): <b>'+esc(f.nome)+'</b> ('+esc(f.code)+')'; if(avBar) avBar.textContent=(f.nome||'V').trim().charAt(0).toUpperCase(); var iw2=document.getElementById('indicadorWrap'); if(iw2) iw2.style.display='none'; } _spShow(); });
   setTimeout(_spShow,2500);
   const li=document.getElementById('leadIndicador'); if(li) li.value=ind; }
- render(); if(view==='escritorio') renderOffice(); if(view==='dono') renderOwner(); if(view==='consultor'){ renderKits(); renderSim(); sim(); restoreLeadDraft(); if(ind) lookupSponsor(ind); }
+ render(); if(view==='escritorio') renderOffice(); if(view==='dono') renderOwner(); if(view==='consultor'){ renderKits(); renderSim(); sim(); restoreLeadDraft(); prefillLeadFromCustomer(); if(ind) lookupSponsor(ind); }
  var anchorMatch=h.match(/^#(sec[A-Za-z0-9_-]+)$/);
  if(anchorMatch){ var aEl=document.getElementById(anchorMatch[1]); if(aEl&&aEl.scrollIntoView) aEl.scrollIntoView(); }
  else window.scrollTo(0,0);

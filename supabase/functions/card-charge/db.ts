@@ -7,6 +7,8 @@
 export interface CardOrderRow {
   order_no: string;
   total: number;
+  /** Status mostrado no #/rastrear ('aguardando pagamento' | 'pago'). */
+  status?: string | null;
   customer_email: string | null;
   customer_name: string | null;
   card_payment_id: string | null;

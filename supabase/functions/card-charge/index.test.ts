@@ -106,7 +106,10 @@ function fakeDb(order: CardOrderRow, kit?: CardChargeRow, pixKit?: PixChargeRow)
     confirmOrder: async () => {
       if (!o) return "already-paid";
       if (o.card_paid_at) return "already-paid";
-      o = { ...o, card_status: "2", card_paid_at: new Date().toISOString() };
+      // Espelha a RPC confirm_card_payment (supabase/order-status.sql):
+      // confirmação também marca orders.status='pago', que é o que o
+      // #/rastrear mostra.
+      o = { ...o, card_status: "2", card_paid_at: new Date().toISOString(), status: "pago" };
       state.confirmed++;
       return "confirmed";
     },
@@ -166,7 +169,9 @@ function fakeDb(order: CardOrderRow, kit?: CardChargeRow, pixKit?: PixChargeRow)
     confirmPixOrder: async () => {
       if (!o) return "already-paid";
       if (o.pix_paid_at) return "already-paid";
-      o = { ...o, pix_status: "2", pix_paid_at: new Date().toISOString() };
+      // Espelha o confirmPixOrder real (handler.ts): a confirmação do
+      // Pix também marca orders.status='pago' (o #/rastrear mostra).
+      o = { ...o, pix_status: "2", pix_paid_at: new Date().toISOString(), status: "pago" };
       state.pixConfirmed++;
       return "confirmed";
     },
@@ -1029,6 +1034,9 @@ Deno.test("confirmPixPayment é idempotente (pedido e kit)", async () => {
   assertEquals((await confirmPixPayment(f.db, ev)).result, "confirmed");
   assertEquals((await confirmPixPayment(f.db, ev)).result, "already-paid");
   assertEquals(f.state.pixConfirmed, 1);
+  // A confirmação do Pix marca orders.status='pago' (é o que o
+  // #/rastrear mostra — VIV-1014 ficou 'aguardando pagamento').
+  assertEquals(f.getOrder()?.status, "pago");
   assertEquals(f.state.pixEvents.length, 2);
   const kitF = fakeDb(
     {
@@ -1059,6 +1067,34 @@ Deno.test("confirmPixPayment é idempotente (pedido e kit)", async () => {
   assertEquals((await confirmKitPixPayment(kitF.db, kev)).result, "confirmed");
   assertEquals((await confirmKitPixPayment(kitF.db, kev)).result, "already-paid");
   assertEquals(kitF.state.pixKitConfirmed, 1);
+});
+
+Deno.test("confirmCardPayment marca o pedido como pago (status='pago')", async () => {
+  const f = fakeDb({
+    order_no: "VIV-TEST-2",
+    total: 100,
+    customer_email: "teste@exemplo.com",
+    customer_name: NOME,
+    card_payment_id: "pay-1",
+    card_status: "2",
+    card_paid_at: null,
+    card_brand: "Master",
+    card_last4: "4444",
+    card_installments: 1,
+  });
+  assertEquals(f.getOrder()?.status, undefined);
+  assertEquals(
+    (await confirmCardPayment(f.db, { paymentId: "pay-1", amount: 100, raw: {} })).result,
+    "confirmed",
+  );
+  // A confirmação com cartão marca orders.status='pago' (é o que o
+  // #/rastrear mostra — VIV-1014 ficou 'aguardando pagamento').
+  assertEquals(f.getOrder()?.status, "pago");
+  assertEquals(f.getOrder()?.card_paid_at !== null, true);
+  assertEquals(
+    (await confirmCardPayment(f.db, { paymentId: "pay-1", amount: 100, raw: {} })).result,
+    "already-paid",
+  );
 });
 
 Deno.test("pix sem credenciais em produção recusa (sem segredo no código)", async () => {
@@ -1254,6 +1290,9 @@ Deno.test("sandbox: handler create fim-a-fim com PaymentToken real", async () =>
   assertEquals(body.status, 2);
   assertEquals(body.installments, 2);
   assertEquals(f.state.confirmed, 1);
+  // Pedido pago no cartão fica com status='pago' no banco (é o que o
+  // #/rastrear mostra — VIV-1014 ficou 'aguardando pagamento').
+  assertEquals(f.getOrder()?.status, "pago");
 });
 
 // ---------- Pix real no sandbox da Cielo ----------

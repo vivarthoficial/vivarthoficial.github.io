@@ -950,10 +950,11 @@ export function buildDeps(): CardDeps {
     };
   };
   const cols =
-    "order_no,total,customer_email,customer_name,card_payment_id,card_status,card_paid_at,card_brand,card_last4,card_installments,pix_payment_id,pix_status,pix_txid,pix_paid_at,pix_expires_at";
+    "order_no,total,status,customer_email,customer_name,card_payment_id,card_status,card_paid_at,card_brand,card_last4,card_installments,pix_payment_id,pix_status,pix_txid,pix_paid_at,pix_expires_at";
   const mapOrder = (o: Record<string, unknown>): CardOrderRow => ({
     order_no: String(o.order_no),
     total: Number(o.total),
+    status: (o.status as string | null) ?? null,
     customer_email: (o.customer_email as string | null) ?? null,
     customer_name: (o.customer_name as string | null) ?? null,
     card_payment_id: (o.card_payment_id as string | null) ?? null,
@@ -1137,6 +1138,9 @@ export function buildDeps(): CardDeps {
       const { data, error } = await sb.from("orders").update({
         pix_status: "2",
         pix_paid_at: new Date().toISOString(),
+        // O #/rastrear mostra orders.status: sem isto o pedido ficava
+        // 'aguardando pagamento' para sempre, mesmo pago (VIV-1014).
+        status: "pago",
       }).eq("order_no", orderNo).eq("pix_payment_id", paymentId).is(
         "pix_paid_at",
         null,
