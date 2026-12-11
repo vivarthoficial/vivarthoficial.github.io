@@ -1459,13 +1459,97 @@ async function fillCheckout(dom, pay, cpf) {
     w.location.hash = '#/body-splash'; w.route(); await sleep(50);
     check('#/body-splash abre a coleção', w.document.getElementById('view-bodysplash').classList.contains('on'));
     const bs = w.document.getElementById('bsGrid');
-    check('coleção lista os body splashes existentes + Golden Bee', bs.querySelectorAll('.card').length === 4 && /Golden Bee/.test(bs.textContent) && /Body Splash Vivarth N-00/.test(bs.textContent), String(bs.querySelectorAll('.card').length));
+    check('coleção lista os body splashes existentes + Golden Bee', bs.querySelectorAll('.card').length === 6 && /Golden Bee/.test(bs.textContent) && /Body Splash Vivarth N-00/.test(bs.textContent), String(bs.querySelectorAll('.card').length));
     check('Golden Bee R$ 129,99 comprável', /129,99/.test(bs.textContent));
     w.openModal('golden-bee'); await sleep(50);
     check('modal do Golden Bee com pirâmide e reguinhas', /mel dourado/i.test(w.document.body.textContent) && /Perfil da fragrância/.test(w.document.body.textContent));
     w.closeModal(); await sleep(50);
     w.add('golden-bee', 1); await sleep(50);
     check('Golden Bee entra na sacola', /Golden Bee/.test(w.document.getElementById('cartItems').textContent));
+    w.close();
+  }
+
+
+  console.log('== cupons e métricas (fase 3) ==');
+  {
+    // Ruby Glow na coleção com descrição oficial.
+    const { dom } = makeDom({ fakeSb: true, rpcData: { public_products: [] } });
+    const w = dom.window; await sleep(300);
+    w.location.hash = '#/body-splash'; w.route(); await sleep(50);
+    const bs = w.document.getElementById('bsGrid');
+    check('Ruby Glow na Body Splash Collection R$ 129,99', /Ruby Glow/.test(bs.textContent) && /129,99/.test(bs.textContent));
+    w.openModal('ruby-glow'); await sleep(50);
+    check('modal do Ruby Glow: cereja/framboesa e RED FRUITY BLOOM', /cereja vermelha/i.test(w.document.body.textContent) && /RED FRUITY BLOOM/.test(w.document.body.textContent));
+    w.close();
+  }
+  {
+    // Cupom validado no servidor: desconto vem da resposta do banco.
+    const { dom, sbRpcCalls } = makeDom({ fakeSb: true, rpcData: {
+      public_products: [],
+      validate_coupon: { valid: true, code: 'TESTE20', kind: 'percent', value: 20, discount: 23.998 },
+    } });
+    const w = dom.window; await sleep(300);
+    w.add('gold00', 1); await sleep(50);
+    w.document.getElementById('ckCoupon').value = 'teste20';
+    await w.applyCoupon(); await sleep(50);
+    check('applyCoupon pergunta ao servidor (validate_coupon)', sbRpcCalls.some(c => c.name === 'validate_coupon' && c.args.p_code === 'TESTE20'));
+    check('desconto de 20% aplicado no total', Math.abs(w.cartTotalAfterDiscount() - 95.99) < 0.02, String(w.cartTotalAfterDiscount()));
+    check('mensagem de cupom aplicado', /TESTE20 aplicado/.test(w.document.getElementById('couponOk').textContent));
+    w.close();
+  }
+  {
+    // Cupom recusado pelo servidor não dá desconto.
+    const { dom } = makeDom({ fakeSb: true, rpcData: {
+      public_products: [],
+      validate_coupon: { valid: false, message: 'Este cupom já venceu.' },
+    } });
+    const w = dom.window; await sleep(300);
+    w.add('gold00', 1); await sleep(50);
+    w.document.getElementById('ckCoupon').value = 'VELHO10';
+    await w.applyCoupon(); await sleep(50);
+    check('cupom vencido recusado pelo servidor, sem desconto', /já venceu/.test(w.document.getElementById('couponOk').textContent) && Math.abs(w.cartTotalAfterDiscount() - 119.99) < 0.02);
+    w.close();
+  }
+  {
+    // Painel: aba Cupons + métricas no Resumo.
+    const { dom, sbRpcCalls } = makeDom({ fakeSb: true, isAdmin: true, rpcData: {
+      admin_panel_data: { summary: { sales_today: 189.90, orders_today: 1 }, orders: [], consultants: [], customers: [], withdrawals_pending: [] },
+      admin_list_consultants: [], public_products: [],
+      admin_metrics: { ticket_medio: 154.95, sales_by_day: [{ day: '2026-12-11', total: 189.90, orders: 1 }],
+        top_products: [{ id: 'bourbon-n1', qty: 3, total: 569.70 }],
+        orders_by_status: [{ status: 'pago', orders: 3, total: 569.70 }],
+        top_consultants: [{ code: 'VIV1001', orders: 2, total: 379.80 }],
+        consultants_by_day: [{ day: '2026-12-11', signups: 2 }], customers_by_day: [{ day: '2026-12-11', signups: 5 }],
+        coupon_uses: [{ code: 'VIVARTH10', uses: 2, discount_total: 37.98 }] },
+      admin_list_coupons: [{ code: 'VIVARTH10', kind: 'percent', value: 10, min_subtotal: 0, max_uses: null, uses_count: 2, ends_at: null, active: true }],
+      admin_upsert_coupon: {},
+    } });
+    const w = dom.window; await sleep(300);
+    w.location.hash = '#/admin'; w.route(); await sleep(200);
+    const panel = w.document.getElementById('adminPanel');
+    check('métricas: ticket médio e vendas por dia', /Ticket médio/.test(panel.textContent) && /154,95/.test(panel.textContent) && /Vendas por dia/.test(panel.textContent));
+    check('métricas: mais vendidos e quem vende', /Produtos mais vendidos/.test(panel.textContent) && /Bourbon/.test(panel.textContent) && /Consultores que mais vendem/.test(panel.textContent));
+    check('métricas: cadastros e cupons usados', /Cadastros nos últimos 30 dias/.test(panel.textContent) && /VIVARTH10/.test(panel.textContent));
+    w.adminShowTab('cupons'); await sleep(100);
+    check('aba Cupons lista cupons do servidor', /VIVARTH10/.test(w.document.getElementById('adminCoupons').textContent) && /10% de desconto/.test(w.document.getElementById('adminCoupons').textContent));
+    w.adminNewCoupon(); await sleep(50);
+    w.document.getElementById('acCode').value = 'NATAL15';
+    w.document.getElementById('acValue').value = '15';
+    await w.adminSaveCoupon({ preventDefault() {} }); await sleep(100);
+    const up = sbRpcCalls.find(c => c.name === 'admin_upsert_coupon');
+    check('criar cupom chama admin_upsert_coupon', !!up && up.args.p.code === 'NATAL15' && up.args.p.value === 15 && up.args.p.kind === 'percent');
+    w.close();
+  }
+
+
+  {
+    const { dom } = makeDom({ fakeSb: true, rpcData: { public_products: [] } });
+    const w = dom.window; await sleep(300);
+    w.location.hash = '#/body-splash'; w.route(); await sleep(50);
+    const bs = w.document.getElementById('bsGrid');
+    check('Purple Dream na Body Splash Collection R$ 129,99', /Purple Dream/.test(bs.textContent) && /129,99/.test(bs.textContent));
+    w.openModal('purple-dream'); await sleep(50);
+    check('modal do Purple Dream: violeta/íris e DREAMY FLORAL GLOW', /violeta/i.test(w.document.body.textContent) && /DREAMY FLORAL GLOW/.test(w.document.body.textContent));
     w.close();
   }
 
