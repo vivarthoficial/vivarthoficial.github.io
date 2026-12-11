@@ -212,7 +212,8 @@ grant execute on function public.admin_set_product_active(text, boolean) to auth
 grant execute on function public.admin_delete_product(text) to authenticated;
 grant execute on function public.admin_reorder_products(text[]) to authenticated;
 
--- Seed: os produtos atuais (inclui Vivarth XPLODE e os kits de presente, em breve sem preço) (loja + 10 Viva Art + Body Splash
+-- Seed: os produtos atuais (inclui Vivarth XPLODE com 2 fotos embutidas no site — principal +
+-- pote com sacola Vivarth — e os kits de presente, em breve sem preço) (loja + 10 Viva Art + Body Splash
 -- Collection). Rodar de novo não sobrescreve edição do dono.
 insert into public.products
   (id,name,description,price,consult_price,pv,category,image,stock,active,sort_order,extra)

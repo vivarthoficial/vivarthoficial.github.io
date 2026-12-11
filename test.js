@@ -589,7 +589,9 @@ async function fillCheckout(dom, pay, cpf) {
     check('sacola saneia item antigo inexistente', (()=>{ w.eval("cart=[{id:'produto-que-nao-existe',qty:2},{id:'golden-bee',qty:1}]; sanitizeCart();"); const c=w.eval('cart'); return c.length===1 && c[0].id==='golden-bee'; })());
     check('Bumby fora da Suplementacao', (()=>{ const b=w.eval("PRODUCTS.find(function(p){return p.id==='bumby'})"); return b && !w.eval("isSuplemento(PRODUCTS.find(function(p){return p.id==='bumby'}))"); })());
     check('sem Buscas populares no topo', !/Buscas populares/.test(w.document.body.innerHTML) && !w.document.querySelector('.popsearch'));
-    check('home no padrão do modelo: PARA PRESENTEAR + banner LANÇAMENTOS + cupom', !!w.document.querySelector('section.presentear #shelfKits') && !!w.document.querySelector('a.launchBanner[href="#/lancamentos"]') && /Descubra o que acabou de chegar/.test(w.document.querySelector('.launchBanner').textContent) && /Lançamentos/.test(w.document.querySelector('.launchBanner').textContent) && !!w.document.querySelector('section.coupon .code'));
+    check('home: PARA PRESENTEAR + letreiro LANÇAMENTOS + cupom ticket', !!w.document.querySelector('section.presentear #shelfKits') && !!w.document.querySelector('.launchStrip .launchTrack') && !w.document.querySelector('a.launchBanner') && /Descubra o que acabou de chegar/.test(w.document.querySelector('.launchStrip').textContent) && !!w.document.querySelector('section.coupon .couponTicket .code'));
+    check('letreiro LANÇAMENTOS correndo, não clicável, mesma sequência', (()=>{ const strip=w.document.querySelector('.launchStrip'); const items=[...strip.querySelectorAll('.benefitItem')]; const seq=['Descubra o que acabou de chegar','Lançamentos','Conheça as novidades']; const ordemOk=seq.every((x,i)=>items[i].textContent.trim()===x); const naoClicavel=strip.tagName==='DIV' && !strip.getAttribute('onclick') && items.every(e=>e.tagName==='SPAN' && !e.getAttribute('onclick') && !e.closest('a,button')); return naoClicavel && ordemOk && items.length===36 && seq.every(x=>items.filter(e=>e.textContent.trim()===x).length===12) && strip.classList.contains('benefitsStrip') && strip.querySelector('.launchTrack').classList.contains('benefitsTrack') && !/launchStrip:hover|launchStrip:active/.test(HTML); })());
+    check('cupom ticket branco PRIMEIRACOMPRA 10% com picotado e copia ao clicar', (()=>{ const c=w.document.querySelector('section.coupon'); return !!c.querySelector('.couponTicket .couponMain') && !!c.querySelector('.couponStub .code') && /10% OFF/.test(c.textContent) && /primeira compra/i.test(c.textContent) && c.querySelector('.code').textContent.trim()==='PRIMEIRACOMPRA' && /não promocionados/.test(c.textContent) && (c.getAttribute('onclick')||'').includes('copyCoupon') && /\.coupon\{background:#fff;color:#111;border:2px dashed/.test(HTML) && /\.couponStub\{[^}]*border-left:2px dashed/.test(HTML) && /\.coupon::before,\.coupon::after/.test(HTML); })());
     w.toggleCart(false); await sleep(20);
     w.openModal('golden-bee'); await sleep(30);
     check('modal Body Splash sem selo 12h e sem Fechar órfão', w.document.getElementById('mFixBadge').style.display === 'none' && w.document.getElementById('mFixNote').style.display === 'none' && !Array.prototype.some.call(w.document.querySelectorAll('#modal button'), b => b.textContent.trim() === 'Fechar'));
@@ -1761,7 +1763,7 @@ async function fillCheckout(dom, pay, cpf) {
     check('rodapé: central amarela, WhatsApp, e-mail e chat da Vivi', (()=>{ const f=w.document.querySelector('footer.siteFooter'); return !!f.querySelector('a.centralBtn2[data-whatsapp-link]') && /chat da Vivi/.test(f.textContent) && f.textContent.includes('(51) 92001-2441') && f.textContent.includes('vivarthoficial@gmail.com'); })());
     check('rodapé: pague com Pix e bandeiras, sem boleto', (()=>{ const t=w.document.querySelector('footer.siteFooter').textContent; return /Pague com/.test(t) && /Pix/.test(t) && /VISA/.test(t) && /Mastercard/.test(t) && /elo/.test(t) && /AMEX/.test(t) && /Hipercard/.test(t) && !/Boleto/i.test(t); })());
     check('rodapé: marca, grupo, razão social e textos legais', (()=>{ const t=w.document.querySelector('footer.siteFooter').textContent; return /VIVARTH/.test(t) && /Todos os direitos reservados/.test(t) && /GOAT ONE GROUP/.test(t) && /MAICON AURELIO DO PRADO/.test(t) && /não se acumulam/.test(t) && /cookies/i.test(t); })());
-    check('lançamentos: banner vazado leva à página e lista recentes', (()=>{ const list=w.latestProducts(10); return list.length>=5 && list.length<=10 && list[0].id==='xplode'; })());
+    check('lançamentos: página lista recentes (letreiro não clicável)', (()=>{ const list=w.latestProducts(10); return list.length>=5 && list.length<=10 && list[0].id==='xplode'; })());
     w.location.hash='#/lancamentos'; w.route(); await sleep(50);
     check('página de lançamentos abre com grade de recentes', w.document.getElementById('view-lancamentos').classList.contains('on') && w.document.querySelectorAll('#launchGrid .card').length>=5 && /XPLODE/.test(w.document.getElementById('launchGrid').textContent));
     check('lançamentos: produto novo por data entra no topo', (()=>{ const before=w.latestProducts(10)[0].id; w.eval("PRODUCTS.push({id:'novo-teste',name:'Novo Teste',cat:'Perfumes',price:10,photos:[],created_at:new Date(Date.now()+86400000).toISOString()})"); const top=w.latestProducts(10)[0].id; w.eval("PRODUCTS.splice(PRODUCTS.findIndex(function(p){return p.id==='novo-teste'}),1)"); return before==='xplode' && top==='novo-teste'; })());
@@ -1793,6 +1795,15 @@ async function fillCheckout(dom, pay, cpf) {
     w.openModal('xplode'); await sleep(30);
     const xpTxt = w.document.body.textContent;
     check('modal XPLODE: descrição, aviso e sem comprar', /Exploda seu potencial/.test(xpTxt) && /não são medicamentos/.test(xpTxt) && /Em breve/.test(xpTxt));
+    check('XPLODE com 2 fotos WebP embutidas e distintas', w.eval("(function(){var p=PRODUCTS.find(function(x){return x.id==='xplode'});return p.photos.length===2&&p.photos[0].indexOf('data:image/webp')===0&&p.photos[1].indexOf('data:image/webp')===0&&p.photos[0]!==p.photos[1]})()"));
+    check('galeria XPLODE: setinhas, contador 1/2 e miniaturas', w.document.getElementById('mGalPrev').classList.contains('on') && w.document.getElementById('mGalNext').classList.contains('on') && w.document.getElementById('mGalCount').textContent==='1 / 2' && w.document.querySelectorAll('#mThumbs img').length===2);
+    w.modalGallery(1); await sleep(20);
+    check('galeria XPLODE: próxima foto é a do pote com sacola (2/2)', w.document.getElementById('mGalCount').textContent==='2 / 2' && w.eval("document.getElementById('mImg').src===PRODUCTS.find(function(x){return x.id==='xplode'}).photos[1]"));
+    w.openLightbox(); await sleep(20);
+    check('lightbox XPLODE abre na 2ª foto com setinhas', w.document.getElementById('lightbox').classList.contains('on') && w.document.getElementById('lbCount').textContent==='2 / 2' && w.document.getElementById('lbNext').classList.contains('on'));
+    w.lightboxGallery(1); await sleep(20);
+    check('lightbox XPLODE volta para a 1ª foto', w.document.getElementById('lbCount').textContent==='1 / 2');
+    w.closeLightbox();
 
     // Kits de presente (2026-12-11): sem preço até o dono definir
     const giftShelf = w.document.getElementById('shelfKits');
@@ -1804,6 +1815,8 @@ async function fillCheckout(dom, pay, cpf) {
     w.openModal('kit-presente-golden-bee-cardamom-wood'); await sleep(30);
     check('modal kit Golden Bee + Cardamom Wood: descrição e sacola', /Brilho dourado/.test(w.document.body.textContent) && /especiarias amadeiradas/.test(w.document.body.textContent));
     check('kits de presente aparecem mesmo com catálogo do banco sem eles', w.eval("applyDbCatalog([{id:'kitb',name:'Kit Básico Vivarth',category:'Kits',price:299.99,description:'kit',extra:{}}]) && !!PRODUCTS.find(function(p){return p.id==='kit-presente-deep-freeze-candy-noir'}) && !!PRODUCTS.find(function(p){return p.id==='kit-presente-golden-bee-cardamom-wood'})"));
+    check('XPLODE mantém 2 fotos com catálogo do banco (sem foto no banco)', w.eval("applyDbCatalog([{id:'xplode',name:'Vivarth XPLODE',category:'Suplementação / Nutrição',price:null,description:'x',image:null,extra:{line:'Suplementação'}}]) && PRODUCTS.find(function(p){return p.id==='xplode'}).photos.length===2"));
+    check('XPLODE mantém 2ª foto mesmo com foto principal do banco', w.eval("(function(){var antes=PRODUCTS.find(function(p){return p.id==='xplode'}).photos[1]; return applyDbCatalog([{id:'xplode',name:'Vivarth XPLODE',category:'Suplementação / Nutrição',price:null,description:'x',image:'https://exemplo.com/xplode.jpg',extra:{line:'Suplementação'}}]) && PRODUCTS.find(function(p){return p.id==='xplode'}).photos.length===2 && PRODUCTS.find(function(p){return p.id==='xplode'}).photos[1]===antes})()"));
     w.close();
   }
 
