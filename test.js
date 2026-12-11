@@ -1082,7 +1082,7 @@ async function fillCheckout(dom, pay, cpf) {
     w.close();
   }
 
-  console.log('== aba Viva Art (sem filtro de gênero) + Nº 1, Nº 2 e Nº 3 ==');
+  console.log('== aba Viva Art (sem filtro de gênero) + Nº 1 a Nº 4 ==');
   {
     const { dom } = makeDom({ fakeSb: true });
     await sleep(200);
@@ -1099,7 +1099,9 @@ async function fillCheckout(dom, pay, cpf) {
     check('Deep Freeze Ice Accord e notas', /Ice Accord/.test(grid.textContent) && /hortelã-pimenta/i.test(grid.textContent) && /vetiver haitiano/i.test(grid.textContent));
     check('sem filtros de gênero na aba', !w.document.querySelector('[data-autoral-filter]'));
     check('sem selo de gênero nos cards', !/Feminino|Masculino/.test(grid.textContent));
-    check('ordem Nº 1, Nº 2, Nº 3', grid.textContent.indexOf('Bourbon') < grid.textContent.indexOf('Candy Noir') && grid.textContent.indexOf('Candy Noir') < grid.textContent.indexOf('Deep Freeze'));
+    check('Honey Noir Nº 4 no card', /Viva Art Honey Noir Nº 4/.test(grid.textContent));
+    check('Honey Noir Golden Seduction e notas', /Golden Seduction/.test(grid.textContent) && /mel absoluto/i.test(grid.textContent) && /benjoim do Sião/i.test(grid.textContent));
+    check('ordem Nº 1 a Nº 4', grid.textContent.indexOf('Bourbon') < grid.textContent.indexOf('Candy Noir') && grid.textContent.indexOf('Candy Noir') < grid.textContent.indexOf('Deep Freeze') && grid.textContent.indexOf('Deep Freeze') < grid.textContent.indexOf('Honey Noir'));
     check('notas do Candy Noir', /cereja negra/i.test(grid.textContent) && /praliné/i.test(grid.textContent) && /benjoim/i.test(grid.textContent));
     check('50 ml Parfum', /50 ml/.test(grid.textContent) && /Parfum/.test(grid.textContent));
     check('notas de saída/coração/fundo com bourbon', /Saída:/.test(grid.textContent) && /Coração:/.test(grid.textContent) && /Fundo:/.test(grid.textContent) && /bourbon/i.test(grid.textContent));
@@ -1121,6 +1123,11 @@ async function fillCheckout(dom, pay, cpf) {
     const buyBtn3 = [...freezeCard.querySelectorAll('button')].find(b => b.textContent === 'COMPRAR');
     buyBtn3.click(); await sleep(50);
     check('COMPRAR Deep Freeze coloca na sacola', w.document.getElementById('cartN').textContent === '3');
+    const honeyCard = [...grid.querySelectorAll('.autoral-card')].find(c => /Honey Noir/.test(c.textContent));
+    check('preço Honey Noir R$ 189,90', /R\$ 189,90/.test(honeyCard.textContent));
+    const buyBtn4 = [...honeyCard.querySelectorAll('button')].find(b => b.textContent === 'COMPRAR');
+    buyBtn4.click(); await sleep(50);
+    check('COMPRAR Honey Noir coloca na sacola', w.document.getElementById('cartN').textContent === '4');
     // Modal do produto
     w.openModal('bourbon-n1'); await sleep(50);
     check('modal com nome e preço', /Bourbon/.test(w.document.getElementById('mName').textContent) && /189,90/.test(w.document.getElementById('mPrice').textContent));
@@ -1128,7 +1135,7 @@ async function fillCheckout(dom, pay, cpf) {
     w.closeModal();
     // Catálogo da loja também lista
     w.location.hash = '#/?cat=' + encodeURIComponent('Viva Art'); w.route(); await sleep(50);
-    check('categoria Viva Art no catálogo', /Bourbon/.test(w.document.getElementById('grid').textContent) && /Candy Noir/.test(w.document.getElementById('grid').textContent) && /Deep Freeze/.test(w.document.getElementById('grid').textContent));
+    check('categoria Viva Art no catálogo', /Bourbon/.test(w.document.getElementById('grid').textContent) && /Candy Noir/.test(w.document.getElementById('grid').textContent) && /Deep Freeze/.test(w.document.getElementById('grid').textContent) && /Honey Noir/.test(w.document.getElementById('grid').textContent));
     w.close();
   }
 
