@@ -551,7 +551,7 @@ async function fillCheckout(dom, pay, cpf) {
     check('modal fecha após tokenizar', !doc.getElementById('cardModal'));
 
     // Home espelhando o modelo: benefícios, atalhos e prateleiras (2026-12-11)
-    check('topo: faixa de benefícios', /3x sem juros/.test(w.document.querySelector('.topBenefits').textContent) && /Pix/.test(w.document.querySelector('.topBenefits').textContent));
+    check('topo: faixa só com frete grátis', /Frete grátis a partir de/.test(w.document.querySelector('.topBenefits').textContent) && !/3x sem juros|Pix/.test(w.document.querySelector('.topBenefits').textContent));
     check('atalhos de categoria em círculos', w.document.querySelectorAll('.catShortcuts .catShort').length >= 6 && !!w.document.querySelector('.catShortcuts a[href="#/perfumes-autorais"]') && !!w.document.querySelector('.catShortcuts a[href="#/body-splash"]'));
     w.render(); await sleep(30);
     check('prateleira Lançamentos Viva Art com os 10', w.document.querySelectorAll('#shelfVivaArt .card').length === 10);
@@ -1521,6 +1521,33 @@ async function fillCheckout(dom, pay, cpf) {
     w.close();
   }
   {
+    // PRIMEIRACOMPRA: servidor valida 1ª compra do cliente logado.
+    const { dom, sbRpcCalls } = makeDom({ fakeSb: true, rpcData: {
+      public_products: [],
+      validate_coupon: { valid: true, code: 'PRIMEIRACOMPRA', kind: 'percent', value: 10, discount: 11.999 },
+    } });
+    const w = dom.window; await sleep(300);
+    w.add('gold00', 1); await sleep(50);
+    w.document.getElementById('ckCoupon').value = 'primeiracompra';
+    await w.applyCoupon(); await sleep(50);
+    check('PRIMEIRACOMPRA validado no servidor com e-mail do logado', sbRpcCalls.some(c => c.name === 'validate_coupon' && c.args.p_code === 'PRIMEIRACOMPRA' && !!c.args.p_email));
+    check('PRIMEIRACOMPRA dá 10% OFF', Math.abs(w.cartTotalAfterDiscount() - 107.99) < 0.02, String(w.cartTotalAfterDiscount()));
+    w.close();
+  }
+  {
+    // PRIMEIRACOMPRA recusado (já comprou) não dá desconto.
+    const { dom } = makeDom({ fakeSb: true, rpcData: {
+      public_products: [],
+      validate_coupon: { valid: false, message: 'O cupom PRIMEIRACOMPRA vale só na primeira compra, e sua conta já tem compra concluída.' },
+    } });
+    const w = dom.window; await sleep(300);
+    w.add('gold00', 1); await sleep(50);
+    w.document.getElementById('ckCoupon').value = 'PRIMEIRACOMPRA';
+    await w.applyCoupon(); await sleep(50);
+    check('PRIMEIRACOMPRA recusado para quem já comprou', /primeira compra/.test(w.document.getElementById('couponOk').textContent) && Math.abs(w.cartTotalAfterDiscount() - 119.99) < 0.02);
+    w.close();
+  }
+  {
     // Painel: aba Cupons + métricas no Resumo.
     const { dom, sbRpcCalls } = makeDom({ fakeSb: true, isAdmin: true, rpcData: {
       admin_panel_data: { summary: { sales_today: 189.90, orders_today: 1 }, orders: [], consultants: [], customers: [], withdrawals_pending: [] },
@@ -1615,10 +1642,16 @@ async function fillCheckout(dom, pay, cpf) {
     // Estrutura modelo: topo, busca, confiança, consultor (2026-12-11)
     const hdr = w.document.querySelector('header');
     check('topo: busca "O que você procura hoje?"', w.document.getElementById('q').placeholder === 'O que você procura hoje?');
-    check('topo: Seja um Consultor em destaque', !!hdr.querySelector('a.consultorBtn[href="#/consultor"]'));
+    check('topo: Seja um Consultor uma vez só + Escritório Virtual', w.document.querySelectorAll('.topbar a[href="#/consultor"], header a[href="#/consultor"]').length === 1 && !!w.document.querySelector('.topbar a[href="#/escritorio"]'));
+    check('topo: sem Rastrear Pedido no topo/menu', w.document.querySelectorAll('.topbar a[href="#/rastrear"], header a[href="#/rastrear"], nav a[href="#/rastrear"]').length === 0);
     w.eval('sbUser=null; updateHeaderAccount();');
     check('topo: Entre ou cadastre-se', /entre ou/.test(hdr.textContent) && /cadastre-se/.test(hdr.textContent));
     check('topo: Favoritos e Sacola com contador', !!w.document.getElementById('favN') && !!w.document.getElementById('cartN'));
+    w.eval('cart.length=0; favs.length=0; render();'); await sleep(20);
+    check('contadores escondidos quando zero', w.document.getElementById('favN').style.display === 'none' && w.document.getElementById('cartN').style.display === 'none');
+    w.eval("cart.push({id:'gold00',qty:2}); favs.push('gold00'); render();"); await sleep(20);
+    check('contadores aparecem com item', w.document.getElementById('cartN').style.display !== 'none' && w.document.getElementById('cartN').textContent === '2' && w.document.getElementById('favN').style.display !== 'none' && w.document.getElementById('favN').textContent === '1');
+    w.eval('cart.length=0; favs.length=0; render();'); await sleep(20);
     check('topo: sem link do painel admin', w.document.querySelectorAll('header a[href="#/admin"], nav a[href="#/admin"], footer a[href="#/admin"]').length === 0);
     check('menu: Viva Art e Body Splash Collection', !!w.document.querySelector('nav a[href="#/perfumes-autorais"]') && !!w.document.querySelector('nav a[href="#/body-splash"]'));
     w.document.querySelector('.accountBtn').click(); await sleep(60);
@@ -1627,10 +1660,8 @@ async function fillCheckout(dom, pay, cpf) {
     const q = w.document.getElementById('q'); q.value = 'Golden Bee'; w.render(); await sleep(30);
     check('busca encontra Golden Bee', /Golden Bee/.test(w.document.getElementById('grid').textContent) && w.document.getElementById('secProdutos').style.display === 'block');
     q.value = ''; w.render(); await sleep(30);
-    const trust = w.document.querySelector('.trustStrip');
-    check('faixa de confiança na home', !!trust && /Pagamento seguro/.test(trust.textContent) && /Troca em até 7 dias/.test(trust.textContent) && /Frete grátis/.test(trust.textContent) && /149,99/.test(trust.textContent) && /WhatsApp/.test(trust.textContent));
-    const cb = w.document.querySelector('.consultorBlock');
-    check('bloco Seja Consultor com suporte e Escritório', !!cb && /Seja um Consultor/.test(cb.textContent) && /Suporte e treinamento/.test(cb.textContent) && /Escritório Virtual/.test(cb.textContent) && /não são promessa de renda/.test(cb.textContent));
+    check('home sem faixa amarela de confiança', !w.document.querySelector('.trustStrip'));
+    check('home sem bloco Empreenda/Seja Consultor', !w.document.querySelector('.consultorBlock'));
     check('rodapé com selos de confiança', /Compra protegida/.test(w.document.querySelector('.footTrust').textContent) && /Pagamento seguro/.test(w.document.querySelector('.footTrust').textContent));
 
     // Cadastro completo + Meu site (2026-12-11)
@@ -1641,9 +1672,47 @@ async function fillCheckout(dom, pay, cpf) {
     gb.stock = 0; w.renderBodySplash(); await sleep(30);
     check('produto sem estoque aparece Esgotado', /Esgotado/.test(w.document.getElementById('bsGrid').textContent));
     gb.stock = null; w.renderBodySplash(); await sleep(30);
+
+    // Carrossel de Natal da capa (2026-12-11)
+    const hero = w.document.getElementById('heroCarousel');
+    const natalSlides = hero ? hero.querySelectorAll('.slide.natal') : [];
+    check('carrossel de Natal com 3 artes embutidas', natalSlides.length === 3 && Array.prototype.every.call(natalSlides, s => { const a = s.querySelector('img.art'); return a && a.src.indexOf('data:image/jpeg;base64,') === 0; }));
+    check('carrossel: cliques levam a loja, Viva Art e presentes', natalSlides[0].getAttribute('href') === '#/?cat=Perfumes' && natalSlides[1].getAttribute('href') === '#/perfumes-autorais' && natalSlides[2].getAttribute('href') === '#/?cat=Kits');
+    check('carrossel: fundo desfocado da própria arte', Array.prototype.every.call(natalSlides, s => /data:image/.test(s.querySelector('.bgBlur').style.backgroundImage)));
+    check('carrossel: setinhas e bolinhas presentes', !!hero.querySelector('.heroArrow.prev') && !!hero.querySelector('.heroArrow.next') && hero.querySelectorAll('.dots button').length === 3);
+    hero.dispatchEvent(new w.MouseEvent('mouseenter',{bubbles:true})); w.slideGo(1); await sleep(20);
+    check('carrossel: setinha avança para o banner 2', natalSlides[1].classList.contains('on') && hero.querySelectorAll('.dots button')[1].classList.contains('on'));
+    w.slideGo(-1); w.slideGo(-1); await sleep(20);
+    check('carrossel: setinha volta e gira para o banner 3', natalSlides[2].classList.contains('on'));
+    hero.querySelectorAll('.dots button')[0].click(); await sleep(20);
+    check('carrossel: bolinha volta ao banner 1', natalSlides[0].classList.contains('on'));
+    hero.dispatchEvent(new w.MouseEvent('mouseenter')); await sleep(10);
+    const pausedOnHover = w.eval('heroPaused');
+    hero.dispatchEvent(new w.MouseEvent('mouseleave')); await sleep(10);
+    check('carrossel: pausa com mouse em cima e retoma ao sair', pausedOnHover === true && w.eval('heroPaused') === false);
+    const ts = new w.Event('touchstart'); ts.touches = [{ clientX: 300 }]; hero.dispatchEvent(ts);
+    const te = new w.Event('touchend'); te.changedTouches = [{ clientX: 180 }]; hero.dispatchEvent(te); await sleep(20);
+    check('carrossel: swipe para a esquerda avança o banner', natalSlides[1].classList.contains('on'));
+    check('carrossel: título da capa oculto sobre a arte', w.document.getElementById('heroOv1').hidden === true);
+    check('celular: menu hambúrguer com Entrar, Escritório e Favoritos', w.document.querySelectorAll('nav .menuOnly').length >= 4 && /Entre ou Cadastre-se/.test(w.document.querySelector('nav').textContent) && /Escritório Virtual/.test(w.document.querySelector('nav').textContent) && /Favoritos/.test(w.document.querySelector('nav').textContent));
+    check('busca com lupinha', /🔍/.test(w.document.querySelector('.search button').textContent));
+    const strip = w.document.querySelector('.benefitsStrip');
+    check('faixinha de benefícios rolável', !!strip && /3x sem juros/.test(strip.textContent) && !/10x/.test(strip.textContent) && /Frete grátis nas compras a partir de R\$ 149,99/.test(strip.textContent) && /Envio rápido para todo o Brasil/.test(strip.textContent) && /PRIMEIRACOMPRA/.test(strip.textContent));
+    check('seção Para presentear', /Para presentear/.test(w.document.getElementById('view-loja').textContent));
+    check('topo mostra frete grátis dinâmico', /Frete grátis a partir de/.test(w.document.getElementById('topbarText').textContent) && !!w.document.getElementById('topFreteFill'));
+    check('menu tem Quero ser consultor', /Quero ser consultor/.test(w.document.querySelector('nav').textContent));
+    check('prateleiras com setas', w.document.querySelectorAll('.shelfArrow').length >= 2);
+    check('card mostra parcelamento 3x', /em até 3x de/.test(w.document.querySelector('#shelfKits').textContent));
+    check('linhas com conheça a linha', w.document.querySelectorAll('.knowLine').length >= 2);
+    check('cupom final com botão Aproveitar', /Aproveitar/.test(w.document.querySelector('.coupon').textContent));
+    check('rodapé com central de atendimento e CNPJ', /Central de Atendimento/.test(w.document.body.textContent) && w.document.body.textContent.includes('41.993.477/0001-00'));
+    check('banner do meio pronto e oculto', !!w.document.getElementById('midBanner') && w.document.getElementById('midBanner').hidden === true);
+    check('cupom PRIMEIRACOMPRA anunciado na home', /PRIMEIRACOMPRA/.test(w.document.querySelector('.coupon').textContent));
+    w.slide(0); await sleep(10);
     w.applySiteSettings({ banner_title: 'Coleção Nova', banner_subtitle: 'Sub novo', home_heading: 'Novidades', whatsapp_number: '5551988887777', free_shipping_min: 199.9, topbar_text: 'Aviso novo do topo' });
     await sleep(30);
     check('Meu site aplica capa e textos', w.document.getElementById('heroTitle1').textContent === 'Coleção Nova' && w.document.getElementById('homeHeading').textContent === 'Novidades' && w.document.getElementById('topbarText').textContent === 'Aviso novo do topo');
+    check('Meu site: título editado aparece sobre a capa', w.document.getElementById('heroOv1').hidden === false);
     check('Meu site aplica WhatsApp e frete grátis', w.eval('WHATSAPP_NUMBER') === '5551988887777' && Math.abs(w.eval('FREIGHT_FREE_MIN') - 199.9) < 0.001);
     w.close();
   }
