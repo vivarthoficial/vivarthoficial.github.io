@@ -1751,6 +1751,21 @@ async function fillCheckout(dom, pay, cpf) {
     check('Meu site aplica capa e textos', w.document.getElementById('heroTitle1').textContent === 'Coleção Nova' && w.document.getElementById('homeHeading').textContent === 'Novidades' && w.document.getElementById('topbarText').textContent === 'Aviso novo do topo');
     check('Meu site: título editado aparece sobre a capa', w.document.getElementById('heroOv1').hidden === false);
     check('Meu site aplica WhatsApp e frete grátis', w.eval('WHATSAPP_NUMBER') === '5551988887777' && Math.abs(w.eval('FREIGHT_FREE_MIN') - 199.9) < 0.001);
+
+    // Linha de Suplementação (2026-12-11)
+    check('menu e rodapé têm Suplementação', !!w.document.querySelector('nav a[href="#/suplementacao"]') && !!w.document.querySelector('footer a[href="#/suplementacao"]'));
+    check('card da linha Suplementação na home', !!w.document.querySelector('.catShortcuts a[href="#/suplementacao"]'));
+    w.location.hash = '#/suplementacao'; w.route(); await sleep(50);
+    check('#/suplementacao abre a linha', w.document.getElementById('view-suplementacao').classList.contains('on'));
+    const supTxt = w.document.getElementById('view-suplementacao').textContent;
+    check('suplementação: aguardando lançamento, sem promessa de saúde', /Aguardando lançamento/.test(supTxt) && /não são medicamentos/.test(supTxt) && !/emagreça|perca peso|cura/i.test(supTxt));
+    const supCards = w.document.querySelectorAll('#supGrid .card');
+    check('suplementação lista produtos existentes em breve', supCards.length >= 3 && /Thermo Pro/.test(supTxt) && /Creatine Gummies/.test(supTxt));
+    check('suplementação sem botão de compra (sem preço)', !w.document.querySelector('#supGrid button.buy') && /Em breve/.test(w.document.getElementById('supGrid').textContent));
+    check('prateleira Suplementação na home', w.document.querySelectorAll('#shelfSuplementacao .card').length >= 3);
+    check('isSuplemento reconhece categoria do CMS', w.eval("isSuplemento({cat:'Suplementação'}) && isSuplemento({cat:'Suplementação / Nutrição'}) && !isSuplemento({cat:'Perfumes'})"));
+    const supForm = w.adminProductFormHtml({ id: 'y', name: 'Y' });
+    check('painel oferece categoria Suplementação', /Suplementação/.test(supForm));
     w.close();
   }
 
