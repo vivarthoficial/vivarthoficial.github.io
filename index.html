@@ -475,9 +475,9 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 .autoral-empty h2{font-family:Georgia,'Times New Roman',serif;font-size:26px;margin:0 0 8px}
 .autoral-empty p{color:#666;font-size:15px;line-height:1.6;max-width:520px;margin:0 auto}
 .autoral-card .ph{height:240px}
-.fix-badge{position:absolute;left:10px;bottom:10px;z-index:2;background:linear-gradient(135deg,#111 0%,#3a2c08 100%);color:#f3d27a;border:1px solid #c9a227;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.3px;box-shadow:0 2px 8px rgba(0,0,0,.25);pointer-events:none;white-space:nowrap}
+.fix-badge{position:absolute;left:10px;bottom:10px;z-index:2;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 32% 28%,#4a380e 0%,#111 72%);color:#f3d27a;border:1.5px solid #c9a227;font-size:14px;font-weight:900;letter-spacing:.2px;box-shadow:0 2px 8px rgba(0,0,0,.3);pointer-events:none}
 .modal-photo-wrap{position:relative}
-.modal-photo-wrap .fix-badge{left:12px;bottom:12px;font-size:13px;padding:6px 12px}
+.modal-photo-wrap .fix-badge{left:12px;bottom:12px;width:50px;height:50px;font-size:16px}
 .autoral-card .bd h3{min-height:0}
 .piramide{margin:14px 0;padding:14px 16px;background:#fdfaf2;border:1px solid #e8dcc0;border-radius:12px}
 .piramide h4{margin:0 0 8px;font-family:Georgia,serif;font-size:16px;color:#8a6d00;letter-spacing:.5px}
@@ -494,6 +494,21 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 .autoral-notes b{color:#8a6d00}
 .autoral-desc{font-size:14px;color:#555;line-height:1.55;margin:0 0 10px}
 @media(max-width:700px){.autoral-hero h1{font-size:28px}.autoral-card .ph{height:190px}}
+/* ===== Painel do Dono (#/admin, 2026-12-11) ===== */
+.admin-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.admin-card{border:1px solid #e8e2d4;border-radius:12px;background:#fdfaf2;padding:14px}
+.admin-card span{display:block;font-size:13px;font-weight:800;color:#8a6d00;letter-spacing:.4px;text-transform:uppercase}
+.admin-card b{display:block;font-size:24px;margin-top:4px;color:#111}
+.admin-card small{font-size:13px;color:#666}
+.admin-order{border:1px solid #e8e2d4;border-radius:12px;padding:12px 14px;margin:10px 0;background:#fff}
+.admin-order .ao-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.admin-order .ao-detail{display:none;margin-top:10px;font-size:15px;line-height:1.6;color:#333}
+.admin-order.open .ao-detail{display:block}
+.admin-tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:800;background:#f3ecd9;color:#6b5400}
+.admin-tag.ok{background:#e2f2e4;color:#1c6b2a}.admin-tag.wait{background:#fdeeda;color:#9a5b00}
+.admin-ship{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.admin-ship input{flex:1;min-width:160px;min-height:44px}
+.admin-person{border-bottom:1px solid #eee3c8;padding:8px 0;font-size:15px;line-height:1.55}
 </style>
 </head>
 <body>
@@ -1062,7 +1077,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <!-- ÁREA DO DONO -->
 <div id="view-dono" class="view"><main>
 <div class="viewlogo"><a href="#/" aria-label="Vivarth — página inicial"><span class="logoimg"><img src="img/logo-oficial-horizontal.png" alt="Vivarth"></span></a></div>
-<h1>Área do Dono</h1><p class="sub">Aprovação de documentos dos consultores.</p>
+<h1>Painel do Dono</h1><p class="sub">Vendas, pedidos para embalar e enviar, cadastros e aprovações da Vivarth.</p>
 <div id="ownerLogin">
 <form onsubmit="return ownerLogin(event)">
 <input type="email" placeholder="E-mail do dono" id="ownerEmail" autocomplete="username" style="display:none">
@@ -1073,7 +1088,9 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <p class="note" id="ownerNote">Área restrita ao dono da Vivarth.</p>
 </div>
 <div id="ownerDash" style="display:none">
-<p><button class="hbtn" onclick="ownerLogout()">Sair da Área do Dono</button> <button class="hbtn" onclick="renderOwner()">Atualizar lista</button></p>
+<p><button class="hbtn" onclick="ownerLogout()">Sair do Painel do Dono</button> <button class="hbtn" onclick="renderOwner()">Atualizar</button></p>
+<div id="adminPanel"><p>Carregando vendas e pedidos...</p></div>
+<h2>Documentos dos consultores</h2>
 <p class="note">Quem enviou documentos aparece primeiro.</p>
 <h2>Mensagens para os consultores</h2>
 <p class="sub">Escreva um aviso e escolha quem vai ver no Escritório Virtual.</p>
@@ -1175,7 +1192,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <div id="ckReview"></div><button class="btn" id="ckConfirmBtn" onclick="checkout()">Confirmar pedido</button>
 <p id="ckOk"></p><button class="hbtn" onclick="toggleCart(false)">Fechar</button></div>
 <div class="stickyBuy" id="stickyBuy" style="display:none"><b id="stickyPrice"></b><button type="button" id="stickyBtn" onclick="document.getElementById('mBuy').click()">COMPRAR AGORA</button></div>
-<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="box"><div class="overlayHead modalHead"><button type="button" class="backBtn" onclick="overlayBack()" aria-label="Voltar">←</button><span>Voltar</span></div><div><div class="modal-photo-wrap"><img class="main" id="mImg" alt=""><span class="fix-badge" id="mFixBadge" style="display:none"></span></div><div class="thumbs" id="mThumbs"></div></div><div><p style="font-size:14px;color:#888;margin:0" id="mCrumb"></p><h2 id="mName" style="margin-top:4px"></h2><p style="font-size:14px;color:#888" id="mCode"></p><p id="mDesc"></p><p><span class="old" id="mOld"></span><br><span class="price" id="mPrice" style="font-size:26px"></span></p><p id="mPv"></p><p id="mInst"></p><label>Quantidade: <input type="number" id="mQty" value="1" min="1" max="20" style="width:80px"></label><br><br><button class="btn gold" id="mBuy">COMPRAR AGORA</button> <button class="hbtn" id="mAdd">Adicionar à sacola</button> <button class="hbtn" onclick="closeModal()">Fechar</button><div id="mShip"></div><div class="shipbar"><div id="mShipBar" style="width:0%"></div></div>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="box"><div class="overlayHead modalHead"><button type="button" class="backBtn" onclick="overlayBack()" aria-label="Voltar">←</button><span>Voltar</span></div><div><div class="modal-photo-wrap"><img class="main" id="mImg" alt=""><span class="fix-badge" id="mFixBadge" title="Até 12h de fixação" style="display:none"></span></div><div class="thumbs" id="mThumbs"></div></div><div><p style="font-size:14px;color:#888;margin:0" id="mCrumb"></p><h2 id="mName" style="margin-top:4px"></h2><p style="font-size:14px;color:#888" id="mCode"></p><p id="mDesc"></p><p><span class="old" id="mOld"></span><br><span class="price" id="mPrice" style="font-size:26px"></span></p><p id="mPv"></p><p id="mInst"></p><label>Quantidade: <input type="number" id="mQty" value="1" min="1" max="20" style="width:80px"></label><br><br><button class="btn gold" id="mBuy">COMPRAR AGORA</button> <button class="hbtn" id="mAdd">Adicionar à sacola</button> <button class="hbtn" onclick="closeModal()">Fechar</button><div id="mShip"></div><div class="shipbar"><div id="mShipBar" style="width:0%"></div></div>
 <div class="cepRow"><input id="mCep" inputmode="numeric" placeholder="Seu CEP" maxlength="9" aria-label="CEP para estimar a entrega"><button type="button" class="hbtn" onclick="cepEstimate()">Calcular</button></div>
 <p id="mCepOut" style="font-size:14px;color:#555;margin:0"></p>
 <p class="note" style="margin-top:12px">Pagamento por Pix (Cielo) ou cartão de crédito. Cupom <b>VIVARTH10</b> <button class="hbtn" onclick="copyCoupon()">Copiar</button></p>
@@ -2566,7 +2583,7 @@ const AUTORAIS = [
 ];
 AUTORAIS.forEach(function(a){
   PRODUCTS.push({id:a.id, name:a.nome+' — '+a.volume,
-    cat:'Viva Art', line:'Viva Art', price:a.preco, fixacao:(a.fixacao||'Até 12h de fixação'),
+    cat:'Viva Art', line:'Viva Art', price:a.preco, fixacao:(a.fixacao||'12h'),
     autoral:{descricao:a.descricao, notas:a.notas, familia:a.familia, reguas:a.reguas, concentracao:a.concentracao, volume:a.volume},
     consult:a.preco==null?null:Math.round(a.preco*50)/100,
     pv:a.preco==null?null:Math.round(a.preco/2), icon:'✨',
@@ -2581,7 +2598,7 @@ function autoralCard(a){ var p=PRODUCTS.find(function(x){ return x.id===a.id; })
   var favBtn=p?'<button class="fav'+(favs.includes(a.id)?' on':'')+'" aria-label="Favoritar" onclick="toggleFav(\''+a.id+'\',event)">'+(favs.includes(a.id)?'♥':'♡')+'</button>':'';
   return '<div class="card autoral-card"><div class="ph" onclick="openModal(\''+a.id+'\')">'+favBtn
     +(a.preco==null?'<span class="badge">Em breve</span>':(cb?'<span class="badge">-'+Math.round(myDisc()*100)+'% consultor</span>':''))
-    +'<span class="fix-badge">'+esc(a.fixacao||'Até 12h de fixação')+'</span>'
+    +'<span class="fix-badge" title="Até 12h de fixação">'+esc(a.fixacao||'12h')+'</span>'
     +(a.imagem?'<img loading="lazy" src="'+a.imagem+'" alt="'+esc(a.nome)+' — perfume Viva Art '+a.volume+'">':'<span class="phold">VIVARTH<small>FOTO EM BREVE</small></span>')
     +'</div><div class="bd"><h3 onclick="openModal(\''+a.id+'\')">'+esc(a.nome)+'</h3>'
     +'<p class="autoral-meta">'+esc(a.concentracao)+' • '+esc(a.volume)+'</p>'
@@ -3802,7 +3819,7 @@ function toast(msg){
   toastTimer=setTimeout(function(){ t.classList.remove('on'); },3000);
 }
 function notifyLaunch(id){ const p=PRODUCTS.find(function(x){ return x.id===id; }); if(!p) return; const list=ls('vivarth_notify',[]); if(!list.includes(id)){ list.push(id); lsSet('vivarth_notify',list); } toast('Pronto! Você será avisado quando “'+p.name+'” lançar.'); render(); }
-function card(p){var notified=p.comingSoon&&ls('vivarth_notify',[]).includes(p.id);var buy=p.comingSoon?'<button class="buy" onclick="notifyLaunch(\''+p.id+'\')">'+(notified?'Aviso ativado ✓':'Avise-me quando lançar')+'</button>':(p.price?'<button class="buy" onclick="add(\''+p.id+'\',1)">COMPRAR</button>':'<span class="soon">Em breve</span>');var ep=effPrice(p);var cb=isConsultBuy(p);return '<div class="card"><div class="ph" onclick="openModal(\''+p.id+'\')"><button class="fav'+(favs.includes(p.id)?' on':'')+'" aria-label="Favoritar" onclick="toggleFav(\''+p.id+'\',event)">'+(favs.includes(p.id)?'♥':'♡')+'</button>'+(p.price?(cb?'<span class="badge">-'+Math.round(myDisc()*100)+'% consultor</span>':''):'<span class="badge">Em breve</span>')+(p.fixacao?'<span class="fix-badge">'+esc(p.fixacao)+'</span>':'')+photoHtml(p)+'</div><div class="bd"><span class="line-label">'+lineLabel(p)+'</span><h3 onclick="openModal(\''+p.id+'\')">'+p.name+'</h3><span class="old">'+(cb?'de '+br(p.price):'')+'</span><span class="price">'+(ep==null?'Em breve':br(ep))+'</span><span style="font-size:14px;color:#666">'+(cb?'preço de consultor':'')+'</span>'+(p.pv?'<span class="pv">'+p.pv+' PV</span>':'')+buy+'</div></div>'}
+function card(p){var notified=p.comingSoon&&ls('vivarth_notify',[]).includes(p.id);var buy=p.comingSoon?'<button class="buy" onclick="notifyLaunch(\''+p.id+'\')">'+(notified?'Aviso ativado ✓':'Avise-me quando lançar')+'</button>':(p.price?'<button class="buy" onclick="add(\''+p.id+'\',1)">COMPRAR</button>':'<span class="soon">Em breve</span>');var ep=effPrice(p);var cb=isConsultBuy(p);return '<div class="card"><div class="ph" onclick="openModal(\''+p.id+'\')"><button class="fav'+(favs.includes(p.id)?' on':'')+'" aria-label="Favoritar" onclick="toggleFav(\''+p.id+'\',event)">'+(favs.includes(p.id)?'♥':'♡')+'</button>'+(p.price?(cb?'<span class="badge">-'+Math.round(myDisc()*100)+'% consultor</span>':''):'<span class="badge">Em breve</span>')+(p.fixacao?'<span class="fix-badge" title="Até 12h de fixação">'+esc(p.fixacao)+'</span>':'')+photoHtml(p)+'</div><div class="bd"><span class="line-label">'+lineLabel(p)+'</span><h3 onclick="openModal(\''+p.id+'\')">'+p.name+'</h3><span class="old">'+(cb?'de '+br(p.price):'')+'</span><span class="price">'+(ep==null?'Em breve':br(ep))+'</span><span style="font-size:14px;color:#666">'+(cb?'preço de consultor':'')+'</span>'+(p.pv?'<span class="pv">'+p.pv+' PV</span>':'')+buy+'</div></div>'}
 let goldTabSex='M';
 let goldSelNum=null;
 function goldPad(n){ return (n<10?'0':'')+n; }
@@ -4067,6 +4084,13 @@ function orderStatusLabel(s){
   if(s==='pago') return 'pago — pagamento confirmado';
   return s||'registrado';
 }
+function orderShipLabel(o){
+  if(!o) return '';
+  if(o.fulfillment_status==='enviado') return 'enviado'+(o.tracking_code?' — código de rastreio: '+o.tracking_code:'');
+  if(o.fulfillment_status==='embalado') return 'embalado — preparando para envio';
+  if(o.status==='pago') return 'pagamento confirmado — preparando seu pedido';
+  return '';
+}
 // Rastrear pedido: o Supabase é a fonte oficial — consulta o banco
 // primeiro e atualiza a cópia local com o status de lá; sem conexão
 // com o banco, vale a cópia deste aparelho. (Antes era o contrário: a
@@ -4076,10 +4100,11 @@ async function trackOrder(e){ e.preventDefault();
   const code=(document.getElementById('trcInput').value||'').trim().toUpperCase();
   const out=document.getElementById('trcOk');
   if(!code){ out.textContent='Digite o número do pedido.'; return false; }
-  const show=function(o){ out.innerHTML='Pedido <b>'+esc(o.order_no)+'</b> encontrado.<br>Status: <b>'+esc(orderStatusLabel(o.status))+'</b> — total '+br(Number(o.total)||0)+' — pagamento: '+esc(o.payment||'—')+'.<br>Data: '+String(o.created_at||'').slice(0,10)+'.'; };
+  const show=function(o){ var ship=orderShipLabel(o); out.innerHTML='Pedido <b>'+esc(o.order_no)+'</b> encontrado.<br>Status: <b>'+esc(orderStatusLabel(o.status))+'</b>'+(ship?'<br>Envio: <b>'+esc(ship)+'</b>':'')+'<br>Total '+br(Number(o.total)||0)+' — pagamento: '+esc(o.payment||'—')+'.<br>Data: '+String(o.created_at||'').slice(0,10)+'.'; };
   if(sb){
     try{
-      const r=await sb.from('orders').select('order_no,total,status,created_at,payment').eq('order_no',code).maybeSingle();
+      let r=await sb.from('orders').select('order_no,total,status,created_at,payment,fulfillment_status,tracking_code').eq('order_no',code).maybeSingle();
+      if(r.error) r=await sb.from('orders').select('order_no,total,status,created_at,payment').eq('order_no',code).maybeSingle();
       if(!r.error&&r.data){
         // Sincroniza a cópia local com o status do banco.
         var orders=ls('vivarth_orders',[]);
@@ -4402,9 +4427,141 @@ async function ownerLogout(){ ownerAuthed=false; sbIsAdmin=false;
 async function renderOwner(){ const login=document.getElementById('ownerLogin'), dash=document.getElementById('ownerDash'); if(!login||!dash) return; login.style.display=ownerAuthed?'none':'block'; dash.style.display=ownerAuthed?'block':'none'; if(!ownerAuthed) return;
   renderOwnerMessages();
   if(!sb){ const list=document.getElementById('ownerList'); if(list) list.innerHTML='<p>A Área do Dono exige o Supabase ligado. No modo demonstração, a aprovação de documentos não está disponível neste aparelho.</p>';
+    const ap=document.getElementById('adminPanel'); if(ap) ap.innerHTML='<h2>Resumo da loja</h2><p class="note">Sem dados ainda: o resumo de vendas e pedidos só aparece com o Supabase ligado e o login do dono. No modo demonstração nada é inventado.</p>';
     if(ownerAuthed) renderOwnerTrainings();
     return; }
+  renderAdminPanel();
   return renderOwnerSb();
+}
+
+// ===== Painel do Dono (#/admin): vendas, pedidos, cadastros, saques =====
+// Dados SÓ do servidor (RPC admin_panel_data, que exige
+// is_vivarth_admin no banco — ver supabase/admin-painel.sql). Sem
+// login de dono, sem SQL rodado ou sem conexão, mostra o motivo —
+// nunca número inventado.
+let adminData=null;
+function adminDate(v){ var d=String(v||'').slice(0,10); if(!/^\d{4}-\d{2}-\d{2}$/.test(d)) return '—'; return d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4); }
+function adminItemsHtml(items){
+  if(!Array.isArray(items)||!items.length) return 'Itens não registrados.';
+  return items.map(function(i){
+    var prod=PRODUCTS.find(function(x){ return x.id===i.id; });
+    var nome=i.name||i.nome||(prod?prod.name:i.id)||'Produto';
+    return esc(nome)+' × '+(Number(i.qty)||1)+(i.price!=null?' — '+br(Number(i.price)*(Number(i.qty)||1)):'');
+  }).join('<br>');
+}
+function adminOrderTag(o){
+  if(o.status!=='pago') return '<span class="admin-tag wait">'+esc(o.status||'aguardando pagamento')+'</span>';
+  if(o.fulfillment_status==='enviado') return '<span class="admin-tag ok">enviado</span>';
+  if(o.fulfillment_status==='embalado') return '<span class="admin-tag">embalado</span>';
+  return '<span class="admin-tag ok">pago — aguardando envio</span>';
+}
+function adminPanelHtml(d){
+  var sm=d.summary||{};
+  var card=function(label,value,sub){ return '<div class="admin-card"><span>'+label+'</span><b>'+value+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</div>'; };
+  var h='<h2>Resumo da loja</h2><div class="admin-cards">'
+    +card('Vendas hoje',br(Number(sm.sales_today)||0),(Number(sm.orders_today)||0)+' pedido(s) pago(s)')
+    +card('Últimos 7 dias',br(Number(sm.sales_7d)||0),(Number(sm.orders_7d)||0)+' pedido(s) pago(s)')
+    +card('Este mês',br(Number(sm.sales_month)||0),(Number(sm.orders_month)||0)+' pedido(s) pago(s)')
+    +card('Total vendido',br(Number(sm.sales_total)||0),(Number(sm.orders_paid_total)||0)+' pedido(s) pago(s)')
+    +card('Aguardando pagamento',String(Number(sm.orders_waiting_payment)||0),'pedido(s)')
+    +card('Para embalar/enviar',String(Number(sm.orders_to_ship)||0),'pago(s) aguardando envio')
+    +card('Enviados',String(Number(sm.orders_shipped)||0),'pedido(s)')
+    +card('Consultores',String(Number(d.consultants_total)||0),(Number(d.consultants_kit_paid)||0)+' com kit pago')
+    +card('Clientes',String(Number(d.customers_total)||0),'cadastro(s) de compra')
+    +'</div>'
+    +'<p class="note">Visitas ao site: sem dados ainda (não há medição de visitas ligada). Vendas contam só pedidos pagos da loja.</p>';
+  var orders=Array.isArray(d.orders)?d.orders:[];
+  h+='<h2>Pedidos recentes</h2>';
+  if(!orders.length) h+='<p>Nenhum pedido ainda.</p>';
+  orders.forEach(function(o){
+    var no=String(o.order_no||'');
+    h+='<div class="admin-order" id="ao-'+esc(no)+'"><div class="ao-head"><span><b>'+esc(no)+'</b> · '+adminDate(o.created_at)+' · '+esc(o.customer_name||'—')+'</span>'
+      +'<span>'+adminOrderTag(o)+' <b>'+br(Number(o.total)||0)+'</b> · '+esc(o.payment||'—')+'</span>'
+      +'<button type="button" class="hbtn" onclick="adminToggleOrder(\''+esc(no)+'\')">Ver / embalar</button></div>'
+      +'<div class="ao-detail"><p><b>Itens:</b><br>'+adminItemsHtml(o.items)+'</p>'
+      +'<p><b>Entregar para:</b> '+esc(o.customer_name||'—')+'<br>'+esc(o.address||'Endereço não registrado')
+      +(o.freight_dest_cep?'<br>CEP: '+esc(o.freight_dest_cep):'')
+      +'<br>Telefone/WhatsApp: '+esc(o.customer_phone||'—')+'<br>E-mail: '+esc(o.customer_email||'—')
+      +(o.consultant_code?'<br>Consultor do pedido: '+esc(o.consultant_code):'')
+      +(o.freight!=null?'<br>Frete: '+br(Number(o.freight)||0):'')
+      +(o.tracking_code?'<br>Código de rastreio: <b>'+esc(o.tracking_code)+'</b>':'')+'</p>';
+    if(o.status==='pago'){
+      h+='<div class="admin-ship"><input id="track-'+esc(no)+'" placeholder="Código de rastreio (opcional)" value="'+esc(o.tracking_code||'')+'">'
+        +'<button type="button" class="btn" onclick="adminSetShipping(\''+esc(no)+'\',\'embalado\')">Marcar embalado</button>'
+        +'<button type="button" class="btn gold" onclick="adminSetShipping(\''+esc(no)+'\',\'enviado\')">Marcar enviado</button></div>'
+        +'<p class="note">Ao marcar enviado, o cliente vê no Rastrear Pedido.</p>';
+    }else{
+      h+='<p class="note">Aguardando pagamento — embalar só depois de pago.</p>';
+    }
+    h+='</div></div>';
+  });
+  var cons=Array.isArray(d.consultants)?d.consultants:[];
+  h+='<h2>Consultores recentes</h2>';
+  if(!cons.length) h+='<p>Nenhum consultor cadastrado ainda.</p>';
+  cons.slice(0,20).forEach(function(c){
+    h+='<div class="admin-person"><b>'+esc(c.nome||'—')+'</b> · '+adminDate(c.created_at)
+      +' · Kit: '+esc(c.kit||'não escolhido')
+      +' · '+(c.payment_status==='confirmado'?'<span class="admin-tag ok">kit pago</span>':'<span class="admin-tag wait">aguardando kit</span>')
+      +(c.code?' · ID '+esc(c.code):'')+'<br><span style="color:#666">'+esc(c.email||'')+(c.celular?' · '+esc(c.celular):'')+'</span></div>';
+  });
+  var cust=Array.isArray(d.customers)?d.customers:[];
+  h+='<h2>Clientes recentes</h2>';
+  if(!cust.length) h+='<p>Nenhum cliente cadastrado ainda.</p>';
+  cust.slice(0,20).forEach(function(c){
+    h+='<div class="admin-person"><b>'+esc(c.nome||'—')+'</b> · '+adminDate(c.created_at)
+      +'<br><span style="color:#666">'+esc(c.email||'')+(c.telefone?' · '+esc(c.telefone):'')+(c.cidade?' · '+esc(c.cidade):'')+'</span></div>';
+  });
+  var wd=Array.isArray(d.withdrawals_pending)?d.withdrawals_pending:[];
+  h+='<h2>Saques pendentes</h2>';
+  if(!wd.length) h+='<p>Nenhum saque aguardando decisão.</p>';
+  wd.forEach(function(w){
+    h+='<div class="admin-person"><b>'+br(Number(w.amount)||0)+'</b> · consultor '+esc(w.consultant_code||'—')
+      +' · pedido em '+adminDate(w.created_at)
+      +' <button type="button" class="hbtn" onclick="adminDecideWithdrawal(\''+esc(w.id)+'\',\'pago\')">Marcar pago</button>'
+      +' <button type="button" class="hbtn" onclick="adminDecideWithdrawal(\''+esc(w.id)+'\',\'recusado\')">Recusar</button></div>';
+  });
+  return h;
+}
+async function renderAdminPanel(){
+  var el=document.getElementById('adminPanel'); if(!el) return;
+  if(!sb||!ownerAuthed){ el.innerHTML='<h2>Resumo da loja</h2><p class="note">Entre com o login do dono para ver vendas e pedidos.</p>'; return; }
+  el.innerHTML='<p>Carregando vendas e pedidos...</p>';
+  try{
+    var r=await sb.rpc('admin_panel_data');
+    if(r.error){
+      adminData=null;
+      el.innerHTML='<h2>Resumo da loja</h2><p class="note">'
+        +(rpcFunctionMissing(r.error)
+          ? 'O painel ainda não foi ligado no banco: falta rodar o arquivo supabase/admin-painel.sql no SQL Editor do Supabase. Nada foi inventado aqui.'
+          : 'Não foi possível carregar o painel: '+esc(sbMsg(r.error)))
+        +'</p>';
+      return;
+    }
+    adminData=r.data||{};
+    el.innerHTML=adminPanelHtml(adminData);
+  }catch(e){
+    el.innerHTML='<h2>Resumo da loja</h2><p class="note">Não foi possível carregar o painel: '+esc(sbMsg(e))+'</p>';
+  }
+}
+function adminToggleOrder(no){
+  var el=document.getElementById('ao-'+no);
+  if(el) el.classList.toggle('open');
+}
+async function adminSetShipping(no,status){
+  if(!sb||!ownerAuthed){ toast('Entre com o login do dono.'); return; }
+  var input=document.getElementById('track-'+no);
+  var tracking=input?input.value.trim():'';
+  var r=await sb.rpc('admin_set_order_shipping',{p_order_no:no,p_status:status,p_tracking_code:tracking||null});
+  if(r.error){ toast(sbMsg(r.error,'Não foi possível atualizar o pedido.')); return; }
+  toast(status==='enviado'?'Pedido '+no+' marcado como enviado.':'Pedido '+no+' marcado como embalado.');
+  renderAdminPanel();
+}
+async function adminDecideWithdrawal(id,status){
+  if(!sb||!ownerAuthed){ toast('Entre com o login do dono.'); return; }
+  var r=await sb.rpc('decide_withdrawal',{p_id:id,p_status:status,p_note:null});
+  if(r.error){ toast(sbMsg(r.error,'Não foi possível decidir o saque.')); return; }
+  toast(status==='pago'?'Saque marcado como pago.':'Saque recusado.');
+  renderAdminPanel();
 }
 async function renderOwnerSb(){
   const list=document.getElementById('ownerList');
@@ -5437,7 +5594,7 @@ function route(){const h=location.hash||'#/';const prodMatch=h.match(/^#\/produt
    overlayBaseHash=(_prod&&_prod.autoral)?'#/perfumes-autorais':'#/';
    try{ history.replaceState(null,'',overlayBaseHash); }catch(e){}
  }
- let view=prodMatch?((_prod&&_prod.autoral)?'autorais':'loja'):h.startsWith('#/nova-senha')?'nova-senha':h.startsWith('#/perfumes-autorais')?'autorais':h.startsWith('#/consultor')?'consultor':h.startsWith('#/area-do-dono')?'dono':h.startsWith('#/escritorio')?'escritorio':h.startsWith('#/divulgador')?'divulgador':h.startsWith('#/trabalhe')?'trabalho':h.startsWith('#/faq')?'faq':h.startsWith('#/privacidade')?'privacidade':h.startsWith('#/termos')?'termos':h.startsWith('#/trocas')?'trocas':h.startsWith('#/rastrear')?'rastrear':'loja';document.body.classList.toggle('lp-mode',view==='consultor');document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));document.getElementById('view-'+view).classList.add('on');
+ let view=prodMatch?((_prod&&_prod.autoral)?'autorais':'loja'):h.startsWith('#/nova-senha')?'nova-senha':h.startsWith('#/perfumes-autorais')?'autorais':h.startsWith('#/consultor')?'consultor':(h.startsWith('#/area-do-dono')||h.startsWith('#/admin'))?'dono':h.startsWith('#/escritorio')?'escritorio':h.startsWith('#/divulgador')?'divulgador':h.startsWith('#/trabalhe')?'trabalho':h.startsWith('#/faq')?'faq':h.startsWith('#/privacidade')?'privacidade':h.startsWith('#/termos')?'termos':h.startsWith('#/trocas')?'trocas':h.startsWith('#/rastrear')?'rastrear':'loja';document.body.classList.toggle('lp-mode',view==='consultor');document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));document.getElementById('view-'+view).classList.add('on');
  const ind=parseIndicador();
  if(ind){ const banner=document.getElementById('sponsorBanner'); const avBar=document.getElementById('sponsorAvatarBar'); if(avBar) avBar.textContent='V'; document.getElementById('sponsorText').innerHTML='Consultor(a): <b>'+esc(ind)+'</b>'; updateSponsorBar();
   // A faixa só aparece depois que o nome do patrocinador resolve — o

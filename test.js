@@ -88,6 +88,8 @@ function makeDom(opts) {
           },
           rpc: async (name, args) => {
             sbRpcCalls.push({ name: name, args: args });
+            if (opts.rpcErrors && name in opts.rpcErrors) return { data: null, error: opts.rpcErrors[name] };
+            if (opts.rpcData && name in opts.rpcData) return { data: opts.rpcData[name], error: null };
             if (name === 'create_order') {
               // Simula o banco sem o SQL do frete rodado: a sobrecarga
               // com p_freight não existe (PGRST202) e o site tem que
@@ -98,7 +100,7 @@ function makeDom(opts) {
               return { data: { order_no: 'VIV-TESTE-PIX' } };
             }
             if (name === 'my_profile') return { data: opts.sbProfile || { nome: 'Teste Consultor', cpf: '12345678909', kit: 'Básico', code: 'VIV1001', payment_status: 'confirmado', status: 'aprovado', docs_status: 'pendente' } };
-            if (name === 'my_is_admin') return { data: false };
+            if (name === 'my_is_admin') return { data: !!opts.isAdmin };
             if (name === 'choose_kit') return { data: opts.sbProfile || { nome: 'Teste Consultor', cpf: '12345678909', kit: 'Básico', payment_status: 'aguardando pagamento' } };
             if (name === 'my_customer_profile') return { data: opts.sbCustomer || null };
             if (name === 'create_customer_profile') {
@@ -1116,7 +1118,7 @@ async function fillCheckout(dom, pay, cpf) {
     check('grade só com foto, nome, valor e COMPRAR', grid.querySelectorAll('.autoral-card .buy').length === 7 && grid.querySelectorAll('.autoral-card img').length === 7);
     check('preço R$ 189,90', /R\$ 189,90/.test(grid.textContent), grid.textContent.slice(0, 200));
     check('imagem do produto no card', !!grid.querySelector('img'));
-    check('selinho Até 12h de fixação nos 7 cards', grid.querySelectorAll('.fix-badge').length === 7 && [...grid.querySelectorAll('.fix-badge')].every(b => b.textContent === 'Até 12h de fixação'));
+    check('bolinha 12h nos 7 cards', grid.querySelectorAll('.fix-badge').length === 7 && [...grid.querySelectorAll('.fix-badge')].every(b => b.textContent === '12h' && b.title === 'Até 12h de fixação'));
     const buyBtn = [...grid.querySelectorAll('button')].find(b => b.textContent === 'COMPRAR');
     check('botão COMPRAR existe', !!buyBtn);
     buyBtn.click(); await sleep(50);
@@ -1167,7 +1169,7 @@ async function fillCheckout(dom, pay, cpf) {
     check('modal com pirâmide olfativa', /Pirâmide olfativa/.test(w.document.getElementById('ptab0').textContent) && /Notas de saída:/.test(w.document.getElementById('ptab0').textContent) && /bourbon envelhecido/i.test(w.document.getElementById('ptab0').textContent));
     check('modal com família olfativa', /Família olfativa:/.test(w.document.getElementById('ptab0').textContent));
     check('reguinhas no modal', w.document.querySelectorAll('#ptab0 .regua').length === 4 && /Intensidade/.test(w.document.getElementById('ptab0').textContent) && /Amadeirado/.test(w.document.getElementById('ptab0').textContent));
-    check('selinho de fixação no modal', w.document.getElementById('mFixBadge').textContent === 'Até 12h de fixação' && w.document.getElementById('mFixBadge').style.display !== 'none');
+    check('bolinha 12h no modal', w.document.getElementById('mFixBadge').textContent === '12h' && w.document.getElementById('mFixBadge').style.display !== 'none');
     w.closeModal();
     // Catálogo da loja também lista
     w.location.hash = '#/?cat=' + encodeURIComponent('Viva Art'); w.route(); await sleep(50);
@@ -1217,6 +1219,75 @@ async function fillCheckout(dom, pay, cpf) {
     check('link direto abre o perfume', w.document.getElementById('modal').classList.contains('on'));
     w.history.back(); await sleep(100);
     check('voltar do link direto cai na aba Viva Art', !w.document.getElementById('modal').classList.contains('on') && w.location.hash === '#/perfumes-autorais' && w.document.getElementById('view-autorais').classList.contains('on'), w.location.hash);
+    w.close();
+  }
+
+
+  console.log('== painel do dono (#/admin) ==');
+  {
+    // Sem login de dono: só a tela de login, nenhum dado pedido ao servidor.
+    const { dom, sbRpcCalls } = makeDom({ fakeSb: true, sbSession: null });
+    const w = dom.window; await sleep(150);
+    w.location.hash = '#/admin'; w.route(); await sleep(50);
+    check('#/admin abre a Área do Dono', w.document.getElementById('view-dono').classList.contains('on'));
+    check('sem login: tela de login do dono visível', w.document.getElementById('ownerLogin').style.display !== 'none');
+    check('sem login: painel escondido', w.document.getElementById('ownerDash').style.display === 'none');
+    check('sem login: não chama admin_panel_data', !sbRpcCalls.some(c => c.name === 'admin_panel_data'));
+    w.close();
+  }
+  {
+    // Login comum (não é dono): negado, painel continua escondido.
+    const { dom } = makeDom({ fakeSb: true, sbSession: null, isAdmin: false });
+    const w = dom.window; await sleep(150);
+    w.location.hash = '#/admin'; w.route(); await sleep(50);
+    w.document.getElementById('ownerEmail').value = 'cliente@exemplo.com';
+    w.document.getElementById('ownerCode').value = 'Senha1';
+    await w.ownerLogin({ preventDefault() {} }); await sleep(50);
+    check('login sem permissão de dono é negado', /não tem permissão de dono/.test(w.document.getElementById('ownerOk').textContent));
+    check('negado: painel continua escondido', w.document.getElementById('ownerDash').style.display === 'none');
+    w.close();
+  }
+  {
+    // Dono logado: resumo, pedidos, cadastros e saques do servidor (mock).
+    const panelData = {
+      summary: { sales_today: 189.90, orders_today: 1, sales_7d: 379.80, orders_7d: 2, sales_month: 569.70, orders_month: 3, sales_total: 569.70, orders_paid_total: 3, orders_waiting_payment: 1, orders_to_ship: 1, orders_shipped: 1 },
+      orders: [
+        { order_no: 'VIV-9001', created_at: '2026-12-11T10:00:00Z', customer_name: 'Maria Teste', address: 'Rua A, 123 — CEP 89400-000', customer_phone: '51999990000', customer_email: 'maria@exemplo.com', payment: 'Pix', total: 189.90, status: 'pago', fulfillment_status: null, items: [{ id: 'bourbon-n1', qty: 1, price: 189.90 }] },
+        { order_no: 'VIV-9002', created_at: '2026-12-11T09:00:00Z', customer_name: 'João Teste', address: 'Rua B, 45', payment: 'Cartão de crédito', total: 59.99, status: 'aguardando pagamento', items: [{ id: 'splash', qty: 1, price: 59.99 }] },
+      ],
+      consultants: [{ nome: 'Consultora Teste', email: 'cons@exemplo.com', celular: '51988880000', kit: 'Premium', payment_status: 'confirmado', code: 'VIV1001', created_at: '2026-12-10T10:00:00Z' }],
+      consultants_total: 1, consultants_kit_paid: 1,
+      customers: [{ nome: 'Cliente Teste', email: 'cli@exemplo.com', telefone: '51977770000', cidade: 'Porto União/SC', created_at: '2026-12-11T08:00:00Z' }],
+      customers_total: 1,
+      withdrawals_pending: [{ id: '11111111-1111-1111-1111-111111111111', consultant_code: 'VIV1001', amount: 50, status: 'solicitado', created_at: '2026-12-11T07:00:00Z' }],
+    };
+    const { dom, sbRpcCalls } = makeDom({ fakeSb: true, isAdmin: true, rpcData: { admin_panel_data: panelData, admin_set_order_shipping: {}, decide_withdrawal: {}, admin_list_consultants: [] } });
+    const w = dom.window; await sleep(250);
+    w.location.hash = '#/admin'; w.route(); await sleep(150);
+    const panel = w.document.getElementById('adminPanel');
+    check('dono logado vê o painel', w.document.getElementById('ownerDash').style.display !== 'none');
+    check('resumo: vendas hoje', /Vendas hoje/.test(panel.textContent) && /189,90/.test(panel.textContent));
+    check('resumo: para embalar/enviar e aguardando pagamento', /Para embalar\/enviar/.test(panel.textContent) && /Aguardando pagamento/.test(panel.textContent));
+    check('resumo honesto sem visitas inventadas', /Visitas ao site: sem dados ainda/.test(panel.textContent));
+    check('pedido pago listado com cliente e total', /VIV-9001/.test(panel.textContent) && /Maria Teste/.test(panel.textContent));
+    check('pedido aguardando pagamento sem botão de enviar', /VIV-9002/.test(panel.textContent) && panel.querySelectorAll('.admin-order').length === 2);
+    w.adminToggleOrder('VIV-9001');
+    check('detalhe do pedido abre com endereço e itens', w.document.getElementById('ao-VIV-9001').classList.contains('open') && /Rua A, 123/.test(panel.textContent) && /Bourbon/.test(panel.textContent));
+    w.document.getElementById('track-VIV-9001').value = 'BR123456789';
+    await w.adminSetShipping('VIV-9001', 'enviado'); await sleep(50);
+    const shipCall = sbRpcCalls.find(c => c.name === 'admin_set_order_shipping');
+    check('marcar enviado chama o RPC com rastreio', !!shipCall && shipCall.args.p_order_no === 'VIV-9001' && shipCall.args.p_status === 'enviado' && shipCall.args.p_tracking_code === 'BR123456789');
+    check('consultores recentes com kit pago', /Consultora Teste/.test(panel.textContent) && /kit pago/.test(panel.textContent));
+    check('clientes recentes', /Cliente Teste/.test(panel.textContent));
+    check('saque pendente visível', /Saques pendentes/.test(panel.textContent) && /VIV1001/.test(panel.textContent));
+    w.close();
+  }
+  {
+    // SQL do painel ainda não rodado: mensagem honesta, sem número falso.
+    const { dom } = makeDom({ fakeSb: true, isAdmin: true, rpcErrors: { admin_panel_data: { code: 'PGRST202', message: 'Could not find the function public.admin_panel_data in the schema cache' } }, rpcData: { admin_list_consultants: [] } });
+    const w = dom.window; await sleep(250);
+    w.location.hash = '#/admin'; w.route(); await sleep(150);
+    check('sem SQL rodado: avisa que falta admin-painel.sql', /admin-painel\.sql/.test(w.document.getElementById('adminPanel').textContent));
     w.close();
   }
 
