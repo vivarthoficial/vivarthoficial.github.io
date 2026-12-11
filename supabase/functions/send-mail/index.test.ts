@@ -13,6 +13,8 @@ import {
   sendViaResend,
   type MailProviderConfig,
   type OrderMailData,
+  type CadastroConfirmadoMailData,
+  type ResetSenhaMailData,
   type WelcomeMailData,
 } from "./email.ts";
 import { makeMailHandler } from "./index.ts";
@@ -33,6 +35,40 @@ const WELCOME: WelcomeMailData = {
   code: "VIV123456",
   kit: "Premium",
 };
+
+const CADASTRO: CadastroConfirmadoMailData = {
+  nome: "Ana Cliente",
+  email: "ana@exemplo.com",
+};
+
+const RESET: ResetSenhaMailData = {
+  nome: "Ana Cliente",
+  email: "ana@exemplo.com",
+  codigo: "123456",
+  expira_minutos: 15,
+};
+
+Deno.test("cadastro-confirmado traz assunto exato, nome e login por e-mail e senha", () => {
+  const m = renderTemplate("cadastro-confirmado", CADASTRO);
+  assertEquals(m.subject, "Cadastro confirmado — bem-vindo(a) à Vivarth");
+  assertStringIncludes(m.html, "Ana Cliente");
+  assertStringIncludes(m.html, "e-mail e sua senha");
+  assertStringIncludes(m.text, "e-mail e sua senha");
+  // Sem promessa de renda ou prêmio.
+  assert(!/renda|ganh[oe]|prêmio|premio/i.test(m.html), "não pode prometer renda ou prêmio");
+  assert(!/renda|ganh[oe]|prêmio|premio/i.test(m.text), "não pode prometer renda ou prêmio");
+});
+
+Deno.test("redefinir-senha traz assunto exato, código em destaque, validade e aviso", () => {
+  const m = renderTemplate("redefinir-senha", RESET);
+  assertEquals(m.subject, "Seu código para redefinir a senha — Vivarth");
+  assertStringIncludes(m.html, "123456");
+  assertStringIncludes(m.html, "15 minutos");
+  assertStringIncludes(m.html, "Não compartilhe este código");
+  assertStringIncludes(m.text, "123456");
+  assertStringIncludes(m.text, "15 minutos");
+  assertStringIncludes(m.text, "Não compartilhe este código");
+});
 
 Deno.test("bem-vindo traz nome, ID, kit e link do Escritório", () => {
   const m = renderTemplate("bem-vindo", WELCOME);
@@ -330,4 +366,98 @@ Deno.test("handler: limite de 5 por hora por destinatário", async () => {
   });
   const r = await h(mailReq({ template: "pedido-registrado", order_no: "VIV-1005" }));
   assertEquals(r.status, 429);
+});
+
+Deno.test("handler: cadastro-confirmado envia pelo site (anon) e a segunda vez é ja-enviado", async () => {
+  const tables: Record<string, Array<Record<string, unknown>>> = { email_log: [] };
+  const sent: Array<unknown> = [];
+  const h = makeMailHandler({
+    supabaseUrl: "https://x.supabase.co",
+    serviceRoleKey: "service-role-teste",
+    anonKey: "anon-teste",
+    client: fakeClient(tables),
+    sendFn: async (_cfg, mail) => {
+      sent.push(mail);
+      return { messageId: "m1", provider: "gmail" };
+    },
+  });
+  const body = {
+    template: "cadastro-confirmado",
+    data: { nome: "Ana Cliente", email: "ana@exemplo.com" },
+  };
+  const r1 = await h(mailReq(body, "anon-teste"));
+  assertEquals(r1.status, 200);
+  assertEquals((await r1.json()).sent, true);
+  assertEquals(sent.length, 1);
+  const r2 = await h(mailReq(body, "anon-teste"));
+  assertEquals((await r2.json()).reason, "ja-enviado");
+  assertEquals(sent.length, 1);
+});
+
+Deno.test("handler: redefinir-senha envia um código novo mesmo após outro código enviado", async () => {
+  const tables: Record<string, Array<Record<string, unknown>>> = {
+    email_log: [{
+      template: "redefinir-senha",
+      recipient: "ana@exemplo.com",
+      order_no: null,
+      consultant_id: null,
+      status: "enviado",
+      created_at: new Date().toISOString(),
+    }],
+  };
+  const sent: Array<{ subject: string; html: string }> = [];
+  const h = makeMailHandler({
+    supabaseUrl: "https://x.supabase.co",
+    serviceRoleKey: "service-role-teste",
+    anonKey: "anon-teste",
+    client: fakeClient(tables),
+    sendFn: async (_cfg, mail) => {
+      sent.push(mail);
+      return { messageId: "m1", provider: "gmail" };
+    },
+  });
+  const r = await h(mailReq({
+    template: "redefinir-senha",
+    data: { nome: "Ana Cliente", email: "ana@exemplo.com", codigo: "654321", expira_minutos: 15 },
+  }));
+  assertEquals(r.status, 200);
+  assertEquals((await r.json()).sent, true);
+  assertEquals(sent.length, 1);
+  assertStringIncludes(sent[0].html, "654321");
+});
+
+Deno.test("handler: redefinir-senha com código fora do formato é recusado", async () => {
+  const h = makeMailHandler({
+    supabaseUrl: "https://x.supabase.co",
+    serviceRoleKey: "service-role-teste",
+    anonKey: "anon-teste",
+    client: fakeClient({ email_log: [] }),
+    sendFn: async () => ({ messageId: "m1", provider: "gmail" }),
+  });
+  const r = await h(mailReq({
+    template: "redefinir-senha",
+    data: { nome: "Ana", email: "ana@exemplo.com", codigo: "abc", expira_minutos: 15 },
+  }));
+  assertEquals(r.status, 400);
+});
+
+Deno.test("handler: redefinir-senha via service_role funciona", async () => {
+  const sent: Array<unknown> = [];
+  const h = makeMailHandler({
+    supabaseUrl: "https://x.supabase.co",
+    serviceRoleKey: "service-role-teste",
+    anonKey: "anon-teste",
+    client: fakeClient({ email_log: [] }),
+    sendFn: async (_cfg, mail) => {
+      sent.push(mail);
+      return { messageId: "m1", provider: "gmail" };
+    },
+  });
+  const r = await h(mailReq({
+    template: "redefinir-senha",
+    data: { nome: "Ana", email: "ana@exemplo.com", codigo: "123456", expira_minutos: 15 },
+  }, "service-role-teste"));
+  assertEquals(r.status, 200);
+  assertEquals((await r.json()).sent, true);
+  assertEquals(sent.length, 1);
 });

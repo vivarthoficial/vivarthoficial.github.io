@@ -9,7 +9,6 @@
 // (tabela email_log) e limite de 5 e-mails por destinatário/hora.
 // O checkout nunca quebra por causa de e-mail: erro aqui não volta
 // para a tela de compra (o site ignora a falha e o erro fica no log).
-import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import {
   GMAIL_FROM,
@@ -22,6 +21,8 @@ import {
   type MailData,
   type MailTemplate,
   type OrderMailData,
+  type CadastroConfirmadoMailData,
+  type ResetSenhaMailData,
   type WelcomeMailData,
 } from "./email.ts";
 
@@ -132,7 +133,31 @@ export function makeMailHandler(deps: {
 
     try {
       // --- resolve os dados e o destinatário (fonte: o banco) ---
-      if (orderNo) {
+      // Templates de cadastro/senha: os dados vêm do site ou de outra
+      // função (auth-reset), com service_role ou com a chave anon.
+      if (template === "cadastro-confirmado" || template === "redefinir-senha") {
+        const nome = String(extra.nome ?? "").trim();
+        if (!nome) return json(400, { error: "informe o nome" });
+        if (template === "cadastro-confirmado") {
+          data = { nome, email: String(extra.email ?? "") } as CadastroConfirmadoMailData;
+        } else {
+          const codigo = String(extra.codigo ?? "").trim();
+          const expira = Number(extra.expira_minutos ?? 15);
+          if (!/^\d{6}$/.test(codigo)) {
+            return json(400, { error: "código inválido" });
+          }
+          if (!Number.isFinite(expira) || expira <= 0) {
+            return json(400, { error: "validade do código inválida" });
+          }
+          data = {
+            nome,
+            email: String(extra.email ?? ""),
+            codigo,
+            expira_minutos: expira,
+          } as ResetSenhaMailData;
+        }
+        to = (data as CadastroConfirmadoMailData).email.toLowerCase();
+      } else if (orderNo) {
         const { data: row, error } = await sb.from("orders").select(
           "order_no,customer_name,customer_email,address,total,items,payment,created_at",
         ).eq("order_no", orderNo).maybeSingle();
@@ -197,17 +222,28 @@ export function makeMailHandler(deps: {
       }
 
       // --- trava anti-duplicata (um e-mail por template/pedido) ---
+      // "redefinir-senha" fica FORA da trava: cada código novo precisa
+      // chegar, mesmo que outro código já tenha sido enviado antes.
+      // O limite de 5 e-mails por destinatário/hora continua valendo.
+      // "cadastro-confirmado" não tem pedido nem consultor: a trava é
+      // por (template, destinatário) — uma confirmação por e-mail.
       const dedupe = { template, order_no: orderNo || null, consultant_id: consultantId || null };
-      let seenQ = sb.from("email_log").select("id")
-        .eq("template", template).eq("status", "enviado");
-      seenQ = dedupe.order_no
-        ? seenQ.eq("order_no", dedupe.order_no)
-        : seenQ.is("order_no", null);
-      seenQ = dedupe.consultant_id
-        ? seenQ.eq("consultant_id", dedupe.consultant_id)
-        : seenQ.is("consultant_id", null);
-      const { data: seen } = await seenQ.maybeSingle();
-      if (seen) return json(200, { sent: false, reason: "ja-enviado" });
+      if (template !== "redefinir-senha") {
+        let seenQ = sb.from("email_log").select("id")
+          .eq("template", template).eq("status", "enviado");
+        if (template === "cadastro-confirmado") {
+          seenQ = seenQ.eq("recipient", to);
+        } else {
+          seenQ = dedupe.order_no
+            ? seenQ.eq("order_no", dedupe.order_no)
+            : seenQ.is("order_no", null);
+          seenQ = dedupe.consultant_id
+            ? seenQ.eq("consultant_id", dedupe.consultant_id)
+            : seenQ.is("consultant_id", null);
+        }
+        const { data: seen } = await seenQ.maybeSingle();
+        if (seen) return json(200, { sent: false, reason: "ja-enviado" });
+      }
 
       // --- limite: 5 e-mails por destinatário/hora ---
       const since = new Date(Date.now() - 60 * 60 * 1000).toISOString();
@@ -265,5 +301,3 @@ export default function handler(req: Request): Promise<Response> {
   const anonKey = Deno.env.get("SUPABASE_ANON_KEY") ?? "";
   return makeMailHandler({ supabaseUrl, serviceRoleKey, anonKey })(req);
 }
-
-serve(handler);

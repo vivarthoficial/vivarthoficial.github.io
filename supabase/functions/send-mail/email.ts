@@ -22,13 +22,17 @@ export type MailTemplate =
   | "bem-vindo"
   | "pedido-registrado"
   | "pagamento-aprovado"
-  | "pagamento-falhou";
+  | "pagamento-falhou"
+  | "cadastro-confirmado"
+  | "redefinir-senha";
 
 export const MAIL_TEMPLATES: MailTemplate[] = [
   "bem-vindo",
   "pedido-registrado",
   "pagamento-aprovado",
   "pagamento-falhou",
+  "cadastro-confirmado",
+  "redefinir-senha",
 ];
 
 export interface MailItem {
@@ -60,7 +64,25 @@ export interface WelcomeMailData {
   kit: string;
 }
 
-export type MailData = OrderMailData | WelcomeMailData;
+/** Cadastro de cliente confirmado (sem ID de consultor). */
+export interface CadastroConfirmadoMailData {
+  nome: string;
+  email: string;
+}
+
+/** Código de redefinição de senha (6 dígitos, validade em minutos). */
+export interface ResetSenhaMailData {
+  nome: string;
+  email: string;
+  codigo: string;
+  expira_minutos: number;
+}
+
+export type MailData =
+  | OrderMailData
+  | WelcomeMailData
+  | CadastroConfirmadoMailData
+  | ResetSenhaMailData;
 
 export interface RenderedMail {
   subject: string;
@@ -157,6 +179,34 @@ export function renderTemplate(
         `<p>Acesse seu Escritório Virtual com seu e-mail e senha: <a href="${link}">${link}</a></p>` +
         `<p>Envie documento, foto do rosto e endereço nas Pendências do Escritório para liberar tudo.</p>`),
       text: `Bem-vindo(a) à Vivarth, ${d.nome}!\n\nSeu cadastro de consultor foi concluído e o pagamento do kit ${d.kit} foi confirmado.\n\nSeu ID Vivarth: ${d.code}\n\nSeu link de indicação: ${SITE_URL}/#/consultor?indicador=${d.code}\n\nAcesse seu Escritório Virtual com seu e-mail e senha: ${link}\n\nEnvie documento, foto do rosto e endereço nas Pendências do Escritório para liberar tudo.\n`,
+    };
+  }
+
+  if (template === "cadastro-confirmado") {
+    const d = data as CadastroConfirmadoMailData;
+    return {
+      subject: "Cadastro confirmado — bem-vindo(a) à Vivarth",
+      html: layout("Cadastro confirmado!", `<p>Olá, <b>${esc(d.nome)}</b>!</p>` +
+        `<p>Seu cadastro na Vivarth foi confirmado. Obrigado por se cadastrar!</p>` +
+        `<p>Você já pode comprar no site entrando com seu e-mail e sua senha. Nas próximas compras, seus dados já vão estar preenchidos.</p>` +
+        `<p>Acesse a loja em <a href="${SITE_URL}">${SITE_URL}</a>.</p>` +
+        `<p>Se não foi você que fez este cadastro, ignore este e-mail.</p>`),
+      text: `Olá, ${d.nome}!\n\nSeu cadastro na Vivarth foi confirmado. Obrigado por se cadastrar!\n\nVocê já pode comprar no site entrando com seu e-mail e sua senha. Nas próximas compras, seus dados já vão estar preenchidos.\n\nAcesse a loja em ${SITE_URL}.\n\nSe não foi você que fez este cadastro, ignore este e-mail.\n`,
+    };
+  }
+
+  if (template === "redefinir-senha") {
+    const d = data as ResetSenhaMailData;
+    const minutos = Number(d.expira_minutos) || 15;
+    return {
+      subject: "Seu código para redefinir a senha — Vivarth",
+      html: layout("Redefinir sua senha", `<p>Olá, <b>${esc(d.nome)}</b>!</p>` +
+        `<p>Você pediu para redefinir a senha da sua conta na Vivarth. Use o código abaixo:</p>` +
+        `<p style="font-size:32px;letter-spacing:6px;text-align:center"><b>${esc(d.codigo)}</b></p>` +
+        `<p>Este código vale por <b>${minutos} minutos</b>. Digite o código no site para criar uma nova senha.</p>` +
+        `<p><b>Não compartilhe este código com ninguém.</b> A Vivarth nunca pede sua senha ou seu código por telefone, WhatsApp ou e-mail.</p>` +
+        `<p>Se não foi você que pediu, ignore este e-mail — sua senha continua a mesma.</p>`),
+      text: `Olá, ${d.nome}!\n\nVocê pediu para redefinir a senha da sua conta na Vivarth. Use o código abaixo:\n\n${d.codigo}\n\nEste código vale por ${minutos} minutos. Digite o código no site para criar uma nova senha.\n\nNão compartilhe este código com ninguém. A Vivarth nunca pede sua senha ou seu código por telefone, WhatsApp ou e-mail.\n\nSe não foi você que pediu, ignore este e-mail — sua senha continua a mesma.\n`,
     };
   }
 
