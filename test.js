@@ -1793,6 +1793,17 @@ async function fillCheckout(dom, pay, cpf) {
     w.openModal('xplode'); await sleep(30);
     const xpTxt = w.document.body.textContent;
     check('modal XPLODE: descrição, aviso e sem comprar', /Exploda seu potencial/.test(xpTxt) && /não são medicamentos/.test(xpTxt) && /Em breve/.test(xpTxt));
+
+    // Kits de presente (2026-12-11): sem preço até o dono definir
+    const giftShelf = w.document.getElementById('shelfKits');
+    const giftTxt = giftShelf.textContent;
+    check('kits de presente na prateleira Para presentear', /Kit Presente Deep Freeze \+ Candy Noir/.test(giftTxt) && /Kit Presente Golden Bee \+ Cardamom Wood/.test(giftTxt));
+    check('kits de presente sem preço, em breve e sem botão de compra', w.eval("['kit-presente-deep-freeze-candy-noir','kit-presente-golden-bee-cardamom-wood'].every(function(id){var p=PRODUCTS.find(function(x){return x.id===id});return p&&p.cat==='Kits'&&p.price==null&&p.photos[0].indexOf('data:image/webp')===0})") && (giftTxt.match(/Em breve/g)||[]).length >= 2);
+    w.openModal('kit-presente-deep-freeze-candy-noir'); await sleep(30);
+    check('modal kit Deep Freeze + Candy Noir: descrição e sacola', /frescor gelado/.test(w.document.body.textContent) && /sacola de presente Vivarth/.test(w.document.body.textContent));
+    w.openModal('kit-presente-golden-bee-cardamom-wood'); await sleep(30);
+    check('modal kit Golden Bee + Cardamom Wood: descrição e sacola', /Brilho dourado/.test(w.document.body.textContent) && /especiarias amadeiradas/.test(w.document.body.textContent));
+    check('kits de presente aparecem mesmo com catálogo do banco sem eles', w.eval("applyDbCatalog([{id:'kitb',name:'Kit Básico Vivarth',category:'Kits',price:299.99,description:'kit',extra:{}}]) && !!PRODUCTS.find(function(p){return p.id==='kit-presente-deep-freeze-candy-noir'}) && !!PRODUCTS.find(function(p){return p.id==='kit-presente-golden-bee-cardamom-wood'})"));
     w.close();
   }
 
