@@ -58,7 +58,7 @@ function makeDom(opts) {
   const DEFAULT_SESSION = { access_token: 'tok-teste', user: { id: 'user-1', email: 'teste@exemplo.com' } };
   const pixStatusQueue = Array.isArray(opts.pixStatusQueue) ? [...opts.pixStatusQueue] : null;
   const dom = new JSDOM(HTML, {
-    url: 'https://vivarthoficial.github.io/',
+    url: opts.url || 'https://vivarthoficial.github.io/',
     runScripts: 'dangerously',
     pretendToBeVisual: true,
     virtualConsole: vc,
@@ -1082,7 +1082,7 @@ async function fillCheckout(dom, pay, cpf) {
     w.close();
   }
 
-  console.log('== aba Viva Art (sem filtro de gênero) + Nº 1 a Nº 5 ==');
+  console.log('== aba Viva Art (sem filtro de gênero) + Nº 1 a Nº 6 ==');
   {
     const { dom } = makeDom({ fakeSb: true });
     await sleep(200);
@@ -1103,13 +1103,15 @@ async function fillCheckout(dom, pay, cpf) {
     check('Honey Noir Golden Seduction no card', /Golden Seduction/.test(grid.textContent));
     check('Red Inferno Nº 5 no card', /Viva Art Red Inferno Nº 5/.test(grid.textContent));
     check('Red Inferno Ember Force no card', /Ember Force/.test(grid.textContent));
-    check('ordem Nº 1 a Nº 5', grid.textContent.indexOf('Bourbon') < grid.textContent.indexOf('Candy Noir') && grid.textContent.indexOf('Candy Noir') < grid.textContent.indexOf('Deep Freeze') && grid.textContent.indexOf('Deep Freeze') < grid.textContent.indexOf('Honey Noir') && grid.textContent.indexOf('Honey Noir') < grid.textContent.indexOf('Red Inferno'));
+    check('Blush Nº 6 no card', /Viva Art Blush Nº 6/.test(grid.textContent));
+    check('Blush Soft Floral Fruity', /Soft Floral Fruity/.test(grid.textContent));
+    check('ordem Nº 1 a Nº 6', grid.textContent.indexOf('Bourbon') < grid.textContent.indexOf('Candy Noir') && grid.textContent.indexOf('Candy Noir') < grid.textContent.indexOf('Deep Freeze') && grid.textContent.indexOf('Deep Freeze') < grid.textContent.indexOf('Honey Noir') && grid.textContent.indexOf('Honey Noir') < grid.textContent.indexOf('Red Inferno') && grid.textContent.indexOf('Red Inferno') < grid.textContent.indexOf('Blush'));
     check('card enxuto sem descrição longa', !/cereja negra/i.test(grid.textContent) && !/Uma doçura rara/.test(grid.textContent) && !/Saída:/.test(grid.textContent));
     check('50 ml Parfum', /50 ml/.test(grid.textContent) && /Parfum/.test(grid.textContent));
-    check('grade só com foto, nome, valor e COMPRAR', grid.querySelectorAll('.autoral-card .buy').length === 5 && grid.querySelectorAll('.autoral-card img').length === 5);
+    check('grade só com foto, nome, valor e COMPRAR', grid.querySelectorAll('.autoral-card .buy').length === 6 && grid.querySelectorAll('.autoral-card img').length === 6);
     check('preço R$ 189,90', /R\$ 189,90/.test(grid.textContent), grid.textContent.slice(0, 200));
     check('imagem do produto no card', !!grid.querySelector('img'));
-    check('selinho Até 12h de fixação nos 5 cards', grid.querySelectorAll('.fix-badge').length === 5 && [...grid.querySelectorAll('.fix-badge')].every(b => b.textContent === 'Até 12h de fixação'));
+    check('selinho Até 12h de fixação nos 6 cards', grid.querySelectorAll('.fix-badge').length === 6 && [...grid.querySelectorAll('.fix-badge')].every(b => b.textContent === 'Até 12h de fixação'));
     const buyBtn = [...grid.querySelectorAll('button')].find(b => b.textContent === 'COMPRAR');
     check('botão COMPRAR existe', !!buyBtn);
     buyBtn.click(); await sleep(50);
@@ -1136,6 +1138,15 @@ async function fillCheckout(dom, pay, cpf) {
     const buyBtn5 = [...infernoCard.querySelectorAll('button')].find(b => b.textContent === 'COMPRAR');
     buyBtn5.click(); await sleep(50);
     check('COMPRAR Red Inferno coloca na sacola', w.document.getElementById('cartN').textContent === '5');
+    const blushCard = [...grid.querySelectorAll('.autoral-card')].find(c => /Blush/.test(c.textContent));
+    check('preço Blush R$ 189,90', /R\$ 189,90/.test(blushCard.textContent));
+    const buyBtn6 = [...blushCard.querySelectorAll('button')].find(b => b.textContent === 'COMPRAR');
+    buyBtn6.click(); await sleep(50);
+    check('COMPRAR Blush coloca na sacola', w.document.getElementById('cartN').textContent === '6');
+    w.openModal('blush-n6'); await sleep(50);
+    check('modal Blush com pirâmide e família', /Blush/.test(w.document.getElementById('mName').textContent) && /pera fresca/i.test(w.document.getElementById('ptab0').textContent) && /Floral Frutada/.test(w.document.getElementById('ptab0').textContent));
+    check('reguinhas do Blush no modal', w.document.querySelectorAll('#ptab0 .regua').length === 4);
+    w.closeModal(); await sleep(50);
     // Modal do produto
     w.openModal('bourbon-n1'); await sleep(50);
     check('modal com nome e preço', /Bourbon/.test(w.document.getElementById('mName').textContent) && /189,90/.test(w.document.getElementById('mPrice').textContent));
@@ -1146,7 +1157,52 @@ async function fillCheckout(dom, pay, cpf) {
     w.closeModal();
     // Catálogo da loja também lista
     w.location.hash = '#/?cat=' + encodeURIComponent('Viva Art'); w.route(); await sleep(50);
-    check('categoria Viva Art no catálogo', /Bourbon/.test(w.document.getElementById('grid').textContent) && /Candy Noir/.test(w.document.getElementById('grid').textContent) && /Deep Freeze/.test(w.document.getElementById('grid').textContent) && /Honey Noir/.test(w.document.getElementById('grid').textContent) && /Red Inferno/.test(w.document.getElementById('grid').textContent));
+    check('categoria Viva Art no catálogo', /Bourbon/.test(w.document.getElementById('grid').textContent) && /Candy Noir/.test(w.document.getElementById('grid').textContent) && /Deep Freeze/.test(w.document.getElementById('grid').textContent) && /Honey Noir/.test(w.document.getElementById('grid').textContent) && /Red Inferno/.test(w.document.getElementById('grid').textContent) && /Blush/.test(w.document.getElementById('grid').textContent));
+    w.close();
+  }
+
+  console.log('== voltar dentro do site (flechinha + botão do aparelho) ==');
+  {
+    const { dom } = makeDom({ fakeSb: true });
+    const w = dom.window;
+    const modalOn = () => w.document.getElementById('modal').classList.contains('on');
+    const drawerOn = () => w.document.getElementById('drawer').classList.contains('on');
+    const autoraisOn = () => w.document.getElementById('view-autorais').classList.contains('on');
+    w.location.hash = '#/perfumes-autorais'; w.route(); await sleep(50);
+    check('aba Viva Art visível', autoraisOn());
+    w.openModal('bourbon-n1'); await sleep(50);
+    check('modal do perfume abre', modalOn());
+    check('flechinha de voltar no modal', !!w.document.querySelector('#modal .backBtn'));
+    check('abrir produto registra no histórico', w.location.hash === '#/produto/bourbon-n1', w.location.hash);
+    w.history.back(); await sleep(100);
+    check('voltar do aparelho fecha o modal', !modalOn());
+    check('voltar retorna para a aba Viva Art', w.location.hash === '#/perfumes-autorais' && autoraisOn(), w.location.hash);
+    // Flechinha do modal
+    w.openModal('candy-noir-n2'); await sleep(50);
+    w.document.querySelector('#modal .backBtn').click(); await sleep(100);
+    check('flechinha fecha o modal e volta para a aba', !modalOn() && w.location.hash === '#/perfumes-autorais' && autoraisOn(), w.location.hash);
+    // Sacola: voltar fecha sem sair da aba
+    w.toggleCart(true); await sleep(50);
+    check('sacola abre com flechinha', drawerOn() && !!w.document.querySelector('#drawer .backBtn'));
+    w.history.back(); await sleep(100);
+    check('voltar fecha a sacola sem sair da aba', !drawerOn() && w.location.hash === '#/perfumes-autorais' && autoraisOn(), w.location.hash);
+    // Login sobre a sacola: cada voltar fecha só a tela de cima
+    w.toggleCart(true); w.showAuthModal('login'); await sleep(50);
+    check('login abre sobre a sacola', w.document.getElementById('authModal').style.display === 'flex' && drawerOn());
+    check('flechinha no login', !!w.document.querySelector('#authModal .backBtn'));
+    w.history.back(); await sleep(100);
+    check('voltar fecha só o login, sacola continua', w.document.getElementById('authModal').style.display === 'none' && drawerOn());
+    w.history.back(); await sleep(100);
+    check('voltar de novo fecha a sacola', !drawerOn() && autoraisOn());
+    w.close();
+  }
+  {
+    // Link direto de produto (compartilhado pelo consultor)
+    const { dom } = makeDom({ fakeSb: true, url: 'https://vivarthoficial.github.io/?indicador=VIV1001#/produto/bourbon-n1' });
+    const w = dom.window; await sleep(100);
+    check('link direto abre o perfume', w.document.getElementById('modal').classList.contains('on'));
+    w.history.back(); await sleep(100);
+    check('voltar do link direto cai na aba Viva Art', !w.document.getElementById('modal').classList.contains('on') && w.location.hash === '#/perfumes-autorais' && w.document.getElementById('view-autorais').classList.contains('on'), w.location.hash);
     w.close();
   }
 
