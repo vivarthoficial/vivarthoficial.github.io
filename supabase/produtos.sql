@@ -29,6 +29,11 @@ create table if not exists public.products (
   category text not null default 'Perfumes',
   image text,
   stock int,
+  sku text,
+  weight_g int,
+  height_cm numeric(8,2),
+  width_cm numeric(8,2),
+  length_cm numeric(8,2),
   active boolean not null default true,
   sort_order int not null default 0,
   extra jsonb not null default '{}'::jsonb,
@@ -86,9 +91,16 @@ begin
   if v_id = '' or length(v_id) > 60 then raise exception 'id inválido'; end if;
   if coalesce(trim(p->>'name'),'') = '' then raise exception 'nome obrigatório'; end if;
   if (p->>'price') is not null and (p->>'price')::numeric < 0 then raise exception 'preço inválido'; end if;
+  if (p->>'stock') is not null and ((p->>'stock')::int < 0 or (p->>'stock')::int > 1000000) then
+    raise exception 'estoque inválido';
+  end if;
+  if (p->>'weight_g') is not null and ((p->>'weight_g')::int < 0 or (p->>'weight_g')::int > 1000000) then
+    raise exception 'peso inválido';
+  end if;
   if length(coalesce(p->>'image','')) > 400000 then raise exception 'foto muito grande: reduza a imagem'; end if;
   insert into public.products
-    (id,name,description,price,consult_price,pv,category,image,stock,active,sort_order,extra)
+    (id,name,description,price,consult_price,pv,category,image,stock,active,sort_order,extra,
+     sku,weight_g,height_cm,width_cm,length_cm)
   values
     (v_id,
      trim(p->>'name'),
@@ -101,7 +113,12 @@ begin
      (p->>'stock')::int,
      coalesce((p->>'active')::boolean,true),
      coalesce((p->>'sort_order')::int,0),
-     coalesce(p->'extra','{}'::jsonb))
+     coalesce(p->'extra','{}'::jsonb),
+     nullif(trim(coalesce(p->>'sku','')),''),
+     (p->>'weight_g')::int,
+     (p->>'height_cm')::numeric,
+     (p->>'width_cm')::numeric,
+     (p->>'length_cm')::numeric)
   on conflict (id) do update set
     name = excluded.name,
     description = excluded.description,
@@ -114,6 +131,11 @@ begin
     active = excluded.active,
     sort_order = excluded.sort_order,
     extra = excluded.extra,
+    sku = excluded.sku,
+    weight_g = excluded.weight_g,
+    height_cm = excluded.height_cm,
+    width_cm = excluded.width_cm,
+    length_cm = excluded.length_cm,
     deleted_at = null,
     updated_at = now()
   returning * into v_row;

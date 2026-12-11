@@ -1603,6 +1603,40 @@ async function fillCheckout(dom, pay, cpf) {
     swipe(w.document.getElementById('lightbox'), 80, 220); await sleep(30);
     check('swipe no lightbox volta a foto', /2 \/ 3/.test(w.document.getElementById('lbCount').textContent));
     w.closeLightbox(); await sleep(80);
+
+    // Estrutura modelo: topo, busca, confiança, consultor (2026-12-11)
+    const hdr = w.document.querySelector('header');
+    check('topo: busca "O que você procura hoje?"', w.document.getElementById('q').placeholder === 'O que você procura hoje?');
+    check('topo: Seja um Consultor em destaque', !!hdr.querySelector('a.consultorBtn[href="#/consultor"]'));
+    w.eval('sbUser=null; updateHeaderAccount();');
+    check('topo: Entre ou cadastre-se', /entre ou/.test(hdr.textContent) && /cadastre-se/.test(hdr.textContent));
+    check('topo: Favoritos e Sacola com contador', !!w.document.getElementById('favN') && !!w.document.getElementById('cartN'));
+    check('topo: sem link do painel admin', w.document.querySelectorAll('header a[href="#/admin"], nav a[href="#/admin"], footer a[href="#/admin"]').length === 0);
+    check('menu: Viva Art e Body Splash Collection', !!w.document.querySelector('nav a[href="#/perfumes-autorais"]') && !!w.document.querySelector('nav a[href="#/body-splash"]'));
+    w.document.querySelector('.accountBtn').click(); await sleep(60);
+    check('Entre/cadastre-se abre o login', w.document.getElementById('authModal').style.display === 'flex');
+    w.closeAuthModal(); await sleep(60);
+    const q = w.document.getElementById('q'); q.value = 'Golden Bee'; w.render(); await sleep(30);
+    check('busca encontra Golden Bee', /Golden Bee/.test(w.document.getElementById('grid').textContent) && w.document.getElementById('secProdutos').style.display === 'block');
+    q.value = ''; w.render(); await sleep(30);
+    const trust = w.document.querySelector('.trustStrip');
+    check('faixa de confiança na home', !!trust && /Pagamento seguro/.test(trust.textContent) && /Troca em até 7 dias/.test(trust.textContent) && /Frete grátis/.test(trust.textContent) && /149,99/.test(trust.textContent) && /WhatsApp/.test(trust.textContent));
+    const cb = w.document.querySelector('.consultorBlock');
+    check('bloco Seja Consultor com suporte e Escritório', !!cb && /Seja um Consultor/.test(cb.textContent) && /Suporte e treinamento/.test(cb.textContent) && /Escritório Virtual/.test(cb.textContent) && /não são promessa de renda/.test(cb.textContent));
+    check('rodapé com selos de confiança', /Compra protegida/.test(w.document.querySelector('.footTrust').textContent) && /Pagamento seguro/.test(w.document.querySelector('.footTrust').textContent));
+
+    // Cadastro completo + Meu site (2026-12-11)
+    const formHtml = w.adminProductFormHtml({ id: 'x', name: 'X', stock: 10, sku: 'SKU-9', weight_g: 350, height_cm: 12, width_cm: 8, length_cm: 8 });
+    check('formulário tem SKU, peso, dimensões e estoque', /apSku/.test(formHtml) && /apWeight/.test(formHtml) && /apHeight/.test(formHtml) && /apWidth/.test(formHtml) && /apLength/.test(formHtml) && /apStock/.test(formHtml) && /SKU-9/.test(formHtml));
+    check('painel tem aba Meu site', !!w.document.querySelector('[data-tab-btn="meusite"]'));
+    const gb = w.eval("PRODUCTS.find(function(x){ return x.id === 'golden-bee'; })");
+    gb.stock = 0; w.renderBodySplash(); await sleep(30);
+    check('produto sem estoque aparece Esgotado', /Esgotado/.test(w.document.getElementById('bsGrid').textContent));
+    gb.stock = null; w.renderBodySplash(); await sleep(30);
+    w.applySiteSettings({ banner_title: 'Coleção Nova', banner_subtitle: 'Sub novo', home_heading: 'Novidades', whatsapp_number: '5551988887777', free_shipping_min: 199.9, topbar_text: 'Aviso novo do topo' });
+    await sleep(30);
+    check('Meu site aplica capa e textos', w.document.getElementById('heroTitle1').textContent === 'Coleção Nova' && w.document.getElementById('homeHeading').textContent === 'Novidades' && w.document.getElementById('topbarText').textContent === 'Aviso novo do topo');
+    check('Meu site aplica WhatsApp e frete grátis', w.eval('WHATSAPP_NUMBER') === '5551988887777' && Math.abs(w.eval('FREIGHT_FREE_MIN') - 199.9) < 0.001);
     w.close();
   }
 
