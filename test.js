@@ -1025,24 +1025,27 @@ async function fillCheckout(dom, pay, cpf) {
     w.close();
   }
 
-  console.log('== botão flutuante de WhatsApp ==');
+  console.log('== botão flutuante único (bolinha da Vivi) ==');
   {
     const { dom } = makeDom({ fakeSb: true });
     await sleep(200);
     const w = dom.window;
-    const btn = w.document.getElementById('whatsappFloat');
-    check('botão flutuante existe', !!btn);
-    check('link vai para o WhatsApp da empresa com mensagem pronta',
-      !!btn && btn.href === 'https://wa.me/5551920012441?text=' + encodeURIComponent('Olá! Vim pelo site da Vivarth e quero atendimento.'),
-      btn && btn.href);
-    check('ícone é SVG inline (sem imagem externa)', !!btn && !!btn.querySelector('svg') && !btn.querySelector('img'));
-    check('abre em nova aba com segurança', !!btn && btn.target === '_blank' && /noopener/.test(btn.rel));
+    check('sem bolinha flutuante de WhatsApp', !w.document.getElementById('whatsappFloat') && !w.document.querySelector('.wa'));
+    const btn = w.document.getElementById('viviBtn');
+    check('bolinha única da Vivi existe', !!btn);
+    check('bolinha só com ícone, sem texto visível', !!btn && btn.textContent.trim() === '' && !!btn.querySelector('svg') && !btn.querySelector('img'));
+    check('ícone de balão amarelo', !!btn && /#ffc700/i.test(btn.innerHTML));
     check('número em constante única no código', (HTML.match(/WHATSAPP_NUMBER = "5551920012441"/g) || []).length === 1);
     check('links do rodapé usam a mesma constante',
       [...w.document.querySelectorAll('[data-whatsapp-link]')].every(a => a.href === 'https://wa.me/5551920012441'));
+    btn.click(); await sleep(50);
+    check('bolinha abre o chat da Vivi', w.document.getElementById('viviPanel').classList.contains('on'));
+    check('botão Falar no WhatsApp dentro do chat continua',
+      w.document.getElementById('viviWhats').href === 'https://wa.me/5551920012441?text=' + encodeURIComponent('Olá! Vim pelo site da Vivarth e quero atendimento.'));
+    w.closeViviChat();
     w.location.hash = '#/consultor'; w.route(); await sleep(50);
-    check('visível também no Seja Consultor (lp-mode não esconde)',
-      w.document.body.classList.contains('lp-mode') && !/lp-mode[^}]*\.wa/.test(HTML.replace(/body\.lp-mode \.wa\{bottom[^}]*\}/, '')));
+    check('bolinha visível também no Seja Consultor (lp-mode não esconde)',
+      w.document.body.classList.contains('lp-mode') && !!w.document.getElementById('viviBtn'));
     w.close();
   }
 
@@ -1052,7 +1055,7 @@ async function fillCheckout(dom, pay, cpf) {
     await sleep(200);
     const w = dom.window;
     const btn = w.document.getElementById('viviBtn');
-    check('botão "Tire sua dúvida" existe', !!btn && /Tire sua dúvida/.test(btn.textContent));
+    check('bolinha da Vivi com rótulo acessível', !!btn && /Tire sua dúvida/.test(btn.getAttribute('aria-label') || ''));
     check('painel começa fechado', !w.document.getElementById('viviPanel').classList.contains('on'));
     w.openViviChat();
     await sleep(50);
@@ -1082,7 +1085,7 @@ async function fillCheckout(dom, pay, cpf) {
     w.close();
   }
 
-  console.log('== aba Viva Art (sem filtro de gênero) + Nº 1 a Nº 6 ==');
+  console.log('== aba Viva Art (sem filtro de gênero) + Nº 1 a Nº 7 ==');
   {
     const { dom } = makeDom({ fakeSb: true });
     await sleep(200);
@@ -1105,13 +1108,15 @@ async function fillCheckout(dom, pay, cpf) {
     check('Red Inferno Ember Force no card', /Ember Force/.test(grid.textContent));
     check('Blush Nº 6 no card', /Viva Art Blush Nº 6/.test(grid.textContent));
     check('Blush Soft Floral Fruity', /Soft Floral Fruity/.test(grid.textContent));
-    check('ordem Nº 1 a Nº 6', grid.textContent.indexOf('Bourbon') < grid.textContent.indexOf('Candy Noir') && grid.textContent.indexOf('Candy Noir') < grid.textContent.indexOf('Deep Freeze') && grid.textContent.indexOf('Deep Freeze') < grid.textContent.indexOf('Honey Noir') && grid.textContent.indexOf('Honey Noir') < grid.textContent.indexOf('Red Inferno') && grid.textContent.indexOf('Red Inferno') < grid.textContent.indexOf('Blush'));
+    check('Cardamom Wood Nº 7 no card', /Viva Art Cardamom Wood Nº 7/.test(grid.textContent));
+    check('Cardamom Wood Spicy Woody', /Spicy Woody/.test(grid.textContent));
+    check('ordem Nº 1 a Nº 7', grid.textContent.indexOf('Bourbon') < grid.textContent.indexOf('Candy Noir') && grid.textContent.indexOf('Candy Noir') < grid.textContent.indexOf('Deep Freeze') && grid.textContent.indexOf('Deep Freeze') < grid.textContent.indexOf('Honey Noir') && grid.textContent.indexOf('Honey Noir') < grid.textContent.indexOf('Red Inferno') && grid.textContent.indexOf('Red Inferno') < grid.textContent.indexOf('Blush') && grid.textContent.indexOf('Blush') < grid.textContent.indexOf('Cardamom Wood'));
     check('card enxuto sem descrição longa', !/cereja negra/i.test(grid.textContent) && !/Uma doçura rara/.test(grid.textContent) && !/Saída:/.test(grid.textContent));
     check('50 ml Parfum', /50 ml/.test(grid.textContent) && /Parfum/.test(grid.textContent));
-    check('grade só com foto, nome, valor e COMPRAR', grid.querySelectorAll('.autoral-card .buy').length === 6 && grid.querySelectorAll('.autoral-card img').length === 6);
+    check('grade só com foto, nome, valor e COMPRAR', grid.querySelectorAll('.autoral-card .buy').length === 7 && grid.querySelectorAll('.autoral-card img').length === 7);
     check('preço R$ 189,90', /R\$ 189,90/.test(grid.textContent), grid.textContent.slice(0, 200));
     check('imagem do produto no card', !!grid.querySelector('img'));
-    check('selinho Até 12h de fixação nos 6 cards', grid.querySelectorAll('.fix-badge').length === 6 && [...grid.querySelectorAll('.fix-badge')].every(b => b.textContent === 'Até 12h de fixação'));
+    check('selinho Até 12h de fixação nos 7 cards', grid.querySelectorAll('.fix-badge').length === 7 && [...grid.querySelectorAll('.fix-badge')].every(b => b.textContent === 'Até 12h de fixação'));
     const buyBtn = [...grid.querySelectorAll('button')].find(b => b.textContent === 'COMPRAR');
     check('botão COMPRAR existe', !!buyBtn);
     buyBtn.click(); await sleep(50);
@@ -1143,6 +1148,15 @@ async function fillCheckout(dom, pay, cpf) {
     const buyBtn6 = [...blushCard.querySelectorAll('button')].find(b => b.textContent === 'COMPRAR');
     buyBtn6.click(); await sleep(50);
     check('COMPRAR Blush coloca na sacola', w.document.getElementById('cartN').textContent === '6');
+    const cardamomCard = [...grid.querySelectorAll('.autoral-card')].find(c => /Cardamom Wood/.test(c.textContent));
+    check('preço Cardamom Wood R$ 189,90', /R\$ 189,90/.test(cardamomCard.textContent));
+    const buyBtn7 = [...cardamomCard.querySelectorAll('button')].find(b => b.textContent === 'COMPRAR');
+    buyBtn7.click(); await sleep(50);
+    check('COMPRAR Cardamom Wood coloca na sacola', w.document.getElementById('cartN').textContent === '7');
+    w.openModal('cardamom-wood-n7'); await sleep(50);
+    check('modal Cardamom Wood com pirâmide e família', /Cardamom Wood/.test(w.document.getElementById('mName').textContent) && /cardamomo da Guatemala/i.test(w.document.getElementById('ptab0').textContent) && /Amadeirada Especiada/.test(w.document.getElementById('ptab0').textContent));
+    check('reguinhas do Cardamom Wood no modal', w.document.querySelectorAll('#ptab0 .regua').length === 4);
+    w.closeModal(); await sleep(50);
     w.openModal('blush-n6'); await sleep(50);
     check('modal Blush com pirâmide e família', /Blush/.test(w.document.getElementById('mName').textContent) && /pera fresca/i.test(w.document.getElementById('ptab0').textContent) && /Floral Frutada/.test(w.document.getElementById('ptab0').textContent));
     check('reguinhas do Blush no modal', w.document.querySelectorAll('#ptab0 .regua').length === 4);
@@ -1157,7 +1171,7 @@ async function fillCheckout(dom, pay, cpf) {
     w.closeModal();
     // Catálogo da loja também lista
     w.location.hash = '#/?cat=' + encodeURIComponent('Viva Art'); w.route(); await sleep(50);
-    check('categoria Viva Art no catálogo', /Bourbon/.test(w.document.getElementById('grid').textContent) && /Candy Noir/.test(w.document.getElementById('grid').textContent) && /Deep Freeze/.test(w.document.getElementById('grid').textContent) && /Honey Noir/.test(w.document.getElementById('grid').textContent) && /Red Inferno/.test(w.document.getElementById('grid').textContent) && /Blush/.test(w.document.getElementById('grid').textContent));
+    check('categoria Viva Art no catálogo', /Bourbon/.test(w.document.getElementById('grid').textContent) && /Candy Noir/.test(w.document.getElementById('grid').textContent) && /Deep Freeze/.test(w.document.getElementById('grid').textContent) && /Honey Noir/.test(w.document.getElementById('grid').textContent) && /Red Inferno/.test(w.document.getElementById('grid').textContent) && /Blush/.test(w.document.getElementById('grid').textContent) && /Cardamom Wood/.test(w.document.getElementById('grid').textContent));
     w.close();
   }
 
