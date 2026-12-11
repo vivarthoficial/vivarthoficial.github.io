@@ -15,6 +15,12 @@ export interface CardOrderRow {
   card_brand: string | null;
   card_last4: string | null;
   card_installments: number | null;
+  /** Pix Cielo (colunas pix_* em orders). */
+  pix_payment_id?: string | null;
+  pix_status?: string | null;
+  pix_txid?: string | null;
+  pix_paid_at?: string | null;
+  pix_expires_at?: string | null;
 }
 
 export interface CardChargeRow {
@@ -27,6 +33,29 @@ export interface CardChargeRow {
   brand: string | null;
   last4: string | null;
   installments: number | null;
+}
+
+/** Pedido da loja com Pix Cielo (colunas pix_* em orders). */
+export interface PixOrderRow {
+  order_no: string;
+  total: number;
+  pix_payment_id: string | null;
+  pix_status: string | null;
+  pix_txid: string | null;
+  pix_paid_at: string | null;
+  pix_expires_at: string | null;
+}
+
+/** Cobrança Pix do kit (tabela cielo_pix_charges). */
+export interface PixChargeRow {
+  payment_id: string;
+  consultant_id: string;
+  kit: string;
+  amount: number;
+  status: string;
+  txid: string | null;
+  expires_at: string | null;
+  paid_at: string | null;
 }
 
 export interface CardDb {
@@ -73,6 +102,49 @@ export interface CardDb {
   /** Confirma o kit: pagamento + emissão do ID (mesmo efeito do fluxo
    *  simulado confirm_kit_payment_simulated). Idempotente. */
   confirmKitCharge(
+    paymentId: string,
+  ): Promise<{ result: "confirmed" | "already-paid"; code: string | null }>;
+  // --- Pix Cielo (colunas pix_* em orders, tabelas cielo_pix_*) ---
+  getOrderByPixPaymentId(paymentId: string): Promise<PixOrderRow | null>;
+  savePixCharge(
+    orderNo: string,
+    charge: {
+      paymentId: string;
+      status: number;
+      txid?: string;
+      expiresAt?: string;
+    },
+  ): Promise<void>;
+  /** Confirma o pedido por Pix; a trava é o UPDATE ... WHERE
+   *  pix_paid_at IS NULL. */
+  confirmPixOrder(
+    orderNo: string,
+    paymentId: string,
+  ): Promise<"confirmed" | "already-paid">;
+  insertPixEvent(e: {
+    paymentId: string;
+    orderNo: string | null;
+    changeType: number | null;
+    amount: number;
+    raw: unknown;
+  }): Promise<void>;
+  getPixChargeByPaymentId(paymentId: string): Promise<PixChargeRow | null>;
+  /** Última cobrança Pix de kit do consultor (para não gerar outro QR
+   *  enquanto o anterior está pendente). */
+  getLatestPixChargeByConsultantId(
+    consultantId: string,
+  ): Promise<PixChargeRow | null>;
+  saveKitPixCharge(c: {
+    paymentId: string;
+    consultantId: string;
+    kit: string;
+    amount: number;
+    status: number;
+    txid?: string;
+    expiresAt?: string;
+  }): Promise<void>;
+  /** Confirma o kit por Pix: pagamento + emissão do ID. Idempotente. */
+  confirmKitPixCharge(
     paymentId: string,
   ): Promise<{ result: "confirmed" | "already-paid"; code: string | null }>;
 }
@@ -124,6 +196,63 @@ export async function confirmKitCardPayment(
   const res = await db.confirmKitCharge(ev.paymentId);
   await db
     .insertEvent({
+      paymentId: ev.paymentId,
+      orderNo: null,
+      changeType: 1,
+      amount: ev.amount,
+      raw: ev.raw,
+    })
+    .catch(() => undefined);
+  return { result: res.result, code: res.code };
+}
+
+/** Confirma um pagamento PIX de PEDIDO já validado pela Cielo (status 2
+ *  + valor igual ao pedido). Espelha confirmCardPayment, nas colunas
+ *  pix_*; idempotente pela trava em pix_paid_at IS NULL. */
+export async function confirmPixPayment(
+  db: CardDb,
+  ev: { paymentId: string; amount: number; raw: unknown },
+): Promise<{
+  result: "confirmed" | "already-paid" | "ignored";
+  reason?: string;
+}> {
+  const order = await db.getOrderByPixPaymentId(ev.paymentId);
+  if (!order) return { result: "ignored", reason: "payment-id-desconhecido" };
+  if (Math.abs(Number(order.total) - ev.amount) > 0.01) {
+    return { result: "ignored", reason: "valor-diferente" };
+  }
+  const res = await db.confirmPixOrder(order.order_no, ev.paymentId);
+  await db
+    .insertPixEvent({
+      paymentId: ev.paymentId,
+      orderNo: order.order_no,
+      changeType: 1,
+      amount: ev.amount,
+      raw: ev.raw,
+    })
+    .catch(() => undefined);
+  return { result: res };
+}
+
+/** Confirma um pagamento PIX de KIT já validado pela Cielo. A cobrança
+ *  vive em cielo_pix_charges e a confirmação marca o consultor + emite
+ *  o ID, como no cartão. */
+export async function confirmKitPixPayment(
+  db: CardDb,
+  ev: { paymentId: string; amount: number; raw: unknown },
+): Promise<{
+  result: "confirmed" | "already-paid" | "ignored";
+  reason?: string;
+  code?: string | null;
+}> {
+  const charge = await db.getPixChargeByPaymentId(ev.paymentId);
+  if (!charge) return { result: "ignored", reason: "payment-id-desconhecido" };
+  if (Math.abs(Number(charge.amount) - ev.amount) > 0.01) {
+    return { result: "ignored", reason: "valor-diferente" };
+  }
+  const res = await db.confirmKitPixCharge(ev.paymentId);
+  await db
+    .insertPixEvent({
       paymentId: ev.paymentId,
       orderNo: null,
       changeType: 1,

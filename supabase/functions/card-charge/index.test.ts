@@ -3,22 +3,36 @@
 // Unitários com banco e Cielo falsos + integração real no sandbox da
 // Cielo (credenciais de TESTE da documentação oficial — sem dinheiro
 // de verdade; o provedor do sandbox é simulado).
-import { assertEquals } from "jsr:@std/assert@1";
+import {
+  assertEquals,
+  assertRejects,
+  assertStringIncludes,
+} from "jsr:@std/assert@1";
 import { loadConfig, type CieloConfig } from "./config.ts";
 import {
   HttpCieloClient,
+  PIX_QR_EXPIRATION_SECONDS,
   type CieloClient,
+  type CieloPixSaleResult,
   type CieloSaleResult,
   type SopTokenResult,
 } from "./cielo.ts";
 import {
   confirmCardPayment,
   confirmKitCardPayment,
+  confirmKitPixPayment,
+  confirmPixPayment,
   type CardChargeRow,
   type CardDb,
   type CardOrderRow,
+  type PixChargeRow,
 } from "./db.ts";
-import { makeHandler, validCpf, type CardDeps } from "./handler.ts";
+import {
+  makeHandler,
+  sanitizeMerchantOrderId,
+  validCpf,
+  type CardDeps,
+} from "./handler.ts";
 
 const CPF_VALIDO = "12345678909";
 const NOME = "Comprador Teste Cielo";
@@ -40,16 +54,36 @@ function sale(
   };
 }
 
+/** Venda Pix falsa (pendente, com QR). */
+function pixSale(
+  over: Partial<CieloPixSaleResult> = {},
+): CieloPixSaleResult {
+  return {
+    paymentId: "pay-pix-1",
+    status: 12,
+    statusLabel: "pendente",
+    returnCode: "0",
+    returnMessage: "QR Code PIX gerado com sucesso.",
+    amountCents: 10000,
+    qrCodeBase64: "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+    qrCodeString: "00020126370014BR.GOV.BCB.PIX0115pix@example.com5204000053039865406100.005802BR5913FULANO DE TAL6008BRASILIA62070503***6304",
+    txid: "txid-teste-1",
+    ...over,
+  };
+}
+
 // ---------- banco falso em memória ----------
-function fakeDb(order: CardOrderRow, kit?: CardChargeRow): {
+function fakeDb(order: CardOrderRow, kit?: CardChargeRow, pixKit?: PixChargeRow): {
   db: CardDb;
-  state: { confirmed: number; kitConfirmed: number; events: unknown[]; mails: number };
+  state: { confirmed: number; kitConfirmed: number; events: unknown[]; mails: number; pixConfirmed: number; pixKitConfirmed: number; pixEvents: unknown[] };
   getOrder: () => CardOrderRow | null;
   getKit: () => CardChargeRow | null;
+  getPixKit: () => PixChargeRow | null;
 } {
-  const state = { confirmed: 0, kitConfirmed: 0, events: [] as unknown[], mails: 0 };
+  const state = { confirmed: 0, kitConfirmed: 0, events: [] as unknown[], mails: 0, pixConfirmed: 0, pixKitConfirmed: 0, pixEvents: [] as unknown[] };
   let o: CardOrderRow | null = { ...order };
   let k: CardChargeRow | null = kit ? { ...kit } : null;
+  let pk: PixChargeRow | null = pixKit ? { ...pixKit } : null;
   const db: CardDb = {
     getOrderByNo: async (n) => (o && o.order_no === n ? { ...o } : null),
     getOrderByPaymentId: async (p) =>
@@ -102,16 +136,78 @@ function fakeDb(order: CardOrderRow, kit?: CardChargeRow): {
       state.kitConfirmed++;
       return { result: "confirmed", code: "VIV123456" };
     },
+    // --- Pix Cielo ---
+    getOrderByPixPaymentId: async (p) =>
+      o && o.pix_payment_id === p
+        ? {
+          order_no: o.order_no,
+          total: o.total,
+          pix_payment_id: o.pix_payment_id,
+          pix_status: o.pix_status ?? null,
+          pix_txid: o.pix_txid ?? null,
+          pix_paid_at: o.pix_paid_at ?? null,
+          pix_expires_at: o.pix_expires_at ?? null,
+        }
+        : null,
+    savePixCharge: async (_n, c) => {
+      if (o) {
+        o = {
+          ...o,
+          pix_payment_id: c.paymentId,
+          pix_status: String(c.status),
+          pix_txid: c.txid ?? o.pix_txid ?? null,
+          pix_expires_at: c.expiresAt ?? o.pix_expires_at ?? null,
+        };
+      }
+    },
+    confirmPixOrder: async () => {
+      if (!o) return "already-paid";
+      if (o.pix_paid_at) return "already-paid";
+      o = { ...o, pix_status: "2", pix_paid_at: new Date().toISOString() };
+      state.pixConfirmed++;
+      return "confirmed";
+    },
+    insertPixEvent: async (e) => {
+      state.pixEvents.push(e);
+    },
+    getPixChargeByPaymentId: async (p) =>
+      pk && pk.payment_id === p ? { ...pk } : null,
+    getLatestPixChargeByConsultantId: async (id) =>
+      pk && pk.consultant_id === id ? { ...pk } : null,
+    saveKitPixCharge: async (c) => {
+      pk = {
+        payment_id: c.paymentId,
+        consultant_id: c.consultantId,
+        kit: c.kit,
+        amount: c.amount,
+        status: String(c.status),
+        txid: c.txid ?? null,
+        expires_at: c.expiresAt ?? pk?.expires_at ?? null,
+        paid_at: pk?.paid_at ?? null,
+      };
+    },
+    confirmKitPixCharge: async (paymentId) => {
+      if (!pk || pk.payment_id !== paymentId) {
+        return { result: "already-paid", code: null };
+      }
+      if (pk.paid_at) return { result: "already-paid", code: null };
+      pk = { ...pk, status: "2", paid_at: new Date().toISOString() };
+      state.pixKitConfirmed++;
+      return { result: "confirmed", code: "VIV123456" };
+    },
   };
-  return { db, state, getOrder: () => o, getKit: () => k };
+  return { db, state, getOrder: () => o, getKit: () => k, getPixKit: () => pk };
 }
 
 // ---------- Cielo falsa ----------
 function fakeCielo(next: CieloSaleResult, opts: {
   onCreate?: () => void;
   getSaleResult?: CieloSaleResult;
-} = {}): { cielo: CieloClient; calls: { create: number; get: number; void: number } } {
-  const calls = { create: 0, get: 0, void: 0 };
+  pixNext?: CieloPixSaleResult;
+  getPixSaleResult?: CieloPixSaleResult;
+  onPixCreate?: (r: unknown) => void;
+} = {}): { cielo: CieloClient; calls: { create: number; get: number; void: number; pixCreate: number; pixGet: number } } {
+  const calls = { create: 0, get: 0, void: 0, pixCreate: 0, pixGet: 0 };
   const cielo: CieloClient = {
     createSale: async (_r) => {
       calls.create++;
@@ -133,6 +229,15 @@ function fakeCielo(next: CieloSaleResult, opts: {
       scriptUrl: "https://example.invalid/sop.js",
       expiresIn: "2026-12-10T21:17:24",
     }),
+    createPixCharge: async (r) => {
+      calls.pixCreate++;
+      opts.onPixCreate?.(r);
+      return { ...(opts.pixNext ?? pixSale()) };
+    },
+    getPixSale: async (_p) => {
+      calls.pixGet++;
+      return { ...(opts.getPixSaleResult ?? opts.pixNext ?? pixSale()) };
+    },
   };
   return { cielo, calls };
 }
@@ -156,11 +261,12 @@ const TEST_CONFIG: CieloConfig = {
 function testDeps(over: {
   order?: CardOrderRow;
   kit?: CardChargeRow;
+  pixKit?: PixChargeRow;
   cieloResult?: CieloSaleResult;
   cieloOpts?: Parameters<typeof fakeCielo>[1];
   isAdminValue?: boolean;
   consultant?: { id: string; kit: string | null; payment_status: string | null; code: string | null } | null;
-}): { handler: ReturnType<typeof makeHandler>; f: ReturnType<typeof fakeDb>; calls: { create: number; get: number; void: number }; mails: Array<Record<string, unknown>>; restore: () => void } {
+}): { handler: ReturnType<typeof makeHandler>; f: ReturnType<typeof fakeDb>; calls: { create: number; get: number; void: number; pixCreate: number; pixGet: number }; mails: Array<Record<string, unknown>>; restore: () => void } {
   const order: CardOrderRow = over.order ?? {
     order_no: 'VIV-TEST-1',
     total: 100,
@@ -172,8 +278,13 @@ function testDeps(over: {
     card_brand: null,
     card_last4: null,
     card_installments: null,
+    pix_payment_id: null,
+    pix_status: null,
+    pix_txid: null,
+    pix_paid_at: null,
+    pix_expires_at: null,
   };
-  const f = fakeDb(order, over.kit);
+  const f = fakeDb(order, over.kit, over.pixKit);
   const { cielo, calls } = fakeCielo(over.cieloResult ?? sale(), over.cieloOpts);
   const mails: Array<Record<string, unknown>> = [];
   const origFetch = globalThis.fetch;
@@ -557,6 +668,356 @@ Deno.test("confirmCardPayment é idempotente", async () => {
   );
 });
 
+Deno.test("sanitizeMerchantOrderId tira hífen e limita a 25", () => {
+  assertEquals(sanitizeMerchantOrderId("VIV-1008"), "VIV1008");
+  assertEquals(sanitizeMerchantOrderId("KIT-abcdef12"), "KITabcdef12");
+  assertEquals(sanitizeMerchantOrderId("VIV-TEST-1"), "VIVTEST1");
+  assertEquals(
+    sanitizeMerchantOrderId("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"),
+    "ABCDEFGHIJKLMNOPQRSTUVWXY",
+  );
+});
+
+const PIX_CREATE_BODY = {
+  order_no: "VIV-TEST-1",
+  customer: { name: NOME, identity: CPF_VALIDO },
+};
+
+Deno.test("pix-create pedido devolve QR, txid e expiração de 30 min", async () => {
+  let sentOrderNo = "";
+  const { handler, f, restore } = testDeps({
+    cieloOpts: {
+      onPixCreate: (r) => {
+        sentOrderNo = String((r as { orderNo: string }).orderNo);
+      },
+    },
+  });
+  try {
+    const before = Date.now();
+    const { status, body } = await req(handler, "?action=pix-create", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(PIX_CREATE_BODY),
+    });
+    assertEquals(status, 200);
+    assertEquals(body.paid, false);
+    assertEquals(body.status, 12);
+    assertEquals(body.status_label, "pendente");
+    assertEquals(body.payment_id, "pay-pix-1");
+    assertEquals(body.order_no, "VIV-TEST-1");
+    assertEquals(body.amount_cents, 10000);
+    assertEquals(String(body.qr_code_base64).startsWith("iVBOR"), true);
+    assertEquals(String(body.qr_code_string).startsWith("000201"), true);
+    assertEquals(body.txid, "txid-teste-1");
+    const exp = Date.parse(String(body.expires_at));
+    assertEquals(
+      exp >= before + (PIX_QR_EXPIRATION_SECONDS - 60) * 1000 &&
+        exp <= before + (PIX_QR_EXPIRATION_SECONDS + 60) * 1000,
+      true,
+    );
+    // MerchantOrderId enviado à Cielo sem o hífen.
+    assertEquals(sentOrderNo, "VIVTEST1");
+    assertEquals(f.getOrder()?.pix_payment_id, "pay-pix-1");
+    assertEquals(f.getOrder()?.pix_txid, "txid-teste-1");
+    assertEquals(f.state.pixConfirmed, 0);
+  } finally {
+    restore();
+  }
+});
+
+Deno.test("pix-create pedido pendente depois confirma no pix-status", async () => {
+  const { handler, f, mails, restore } = testDeps({
+    cieloOpts: { getPixSaleResult: pixSale({ status: 2 }) },
+  });
+  try {
+    const c = await req(handler, "?action=pix-create", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(PIX_CREATE_BODY),
+    });
+    assertEquals(c.body.paid, false);
+    assertEquals(c.body.status, 12);
+    assertEquals(f.state.pixConfirmed, 0);
+    const s = await req(handler, "?action=pix-status&order_no=VIV-TEST-1");
+    assertEquals(s.body.paid, true);
+    assertEquals(s.body.status, 2);
+    assertEquals(s.body.payment_id, "pay-pix-1");
+    assertEquals(s.body.order_no, "VIV-TEST-1");
+    assertEquals(s.body.qr_code_base64, null);
+    assertEquals(f.state.pixConfirmed, 1);
+    assertEquals(mails.length, 1);
+    assertEquals(mails[0].template, "pagamento-aprovado");
+    assertEquals(mails[0].order_no, "VIV-TEST-1");
+    // pix-status de pedido já pago devolve o atalho.
+    const again = await req(handler, "?action=pix-status&order_no=VIV-TEST-1");
+    assertEquals(again.body, {
+      paid: true,
+      payment_id: "pay-pix-1",
+      order_no: "VIV-TEST-1",
+    });
+  } finally {
+    restore();
+  }
+});
+
+Deno.test("pix-create não gera outro QR com tentativa pendente", async () => {
+  const { handler, calls, restore } = testDeps({
+    order: {
+      order_no: "VIV-TEST-1",
+      total: 100,
+      customer_email: "teste@exemplo.com",
+      customer_name: NOME,
+      card_payment_id: null,
+      card_status: null,
+      card_paid_at: null,
+      card_brand: null,
+      card_last4: null,
+      card_installments: null,
+      pix_payment_id: "pay-pix-pendente",
+      pix_status: "12",
+      pix_txid: "txid-pendente",
+      pix_paid_at: null,
+      pix_expires_at: new Date(Date.now() + 1800_000).toISOString(),
+    },
+    cieloOpts: {
+      getPixSaleResult: pixSale({ paymentId: "pay-pix-pendente", status: 2 }),
+    },
+  });
+  try {
+    const { status, body } = await req(handler, "?action=pix-create", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(PIX_CREATE_BODY),
+    });
+    assertEquals(status, 200);
+    assertEquals(body.paid, true);
+    assertEquals(calls.pixCreate, 0);
+    assertEquals(calls.pixGet, 1);
+  } finally {
+    restore();
+  }
+});
+
+Deno.test("pix-create kit confirmado emite código e manda boas-vindas", async () => {
+  const { handler, f, mails, restore } = testDeps({
+    consultant: { id: "cons-1", kit: "Básico", payment_status: "aguardando", code: null },
+    cieloOpts: { pixNext: pixSale({ status: 2, amountCents: 29999 }) },
+  });
+  try {
+    const { status, body } = await req(handler, "?action=pix-create", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer token-do-usuario",
+      },
+      body: JSON.stringify({ kind: "kit", customer: { name: NOME, identity: CPF_VALIDO } }),
+    });
+    assertEquals(status, 200);
+    assertEquals(body.paid, true);
+    assertEquals(body.kind, "kit");
+    assertEquals(body.code, "VIV123456");
+    assertEquals(body.amount_cents, 29999);
+    assertEquals(f.state.pixKitConfirmed, 1);
+    assertEquals(mails.length, 1);
+    assertEquals(mails[0].template, "bem-vindo");
+  } finally {
+    restore();
+  }
+});
+
+Deno.test("pix-create recusa sem login no kit e pedido inexistente", async () => {
+  const { handler, restore } = testDeps({
+    consultant: { id: "cons-1", kit: "Básico", payment_status: "aguardando", code: null },
+  });
+  try {
+    const noAuth = await req(handler, "?action=pix-create", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ kind: "kit", customer: { name: NOME, identity: CPF_VALIDO } }),
+    });
+    assertEquals(noAuth.status, 401);
+    const noOrder = await req(handler, "?action=pix-create", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ order_no: "VIV-INEXISTENTE", customer: { name: NOME, identity: CPF_VALIDO } }),
+    });
+    assertEquals(noOrder.status, 404);
+    const badCpf = await req(handler, "?action=pix-create", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...PIX_CREATE_BODY, customer: { name: NOME, identity: "11111111111" } }),
+    });
+    assertEquals(badCpf.status, 400);
+  } finally {
+    restore();
+  }
+});
+
+Deno.test("webhook Pix confirma pedido, ignora valor diferente e desconhecido", async () => {
+  const { handler, f, mails, restore } = testDeps({
+    order: {
+      order_no: "VIV-TEST-1",
+      total: 100,
+      customer_email: "teste@exemplo.com",
+      customer_name: NOME,
+      card_payment_id: null,
+      card_status: null,
+      card_paid_at: null,
+      card_brand: null,
+      card_last4: null,
+      card_installments: null,
+      pix_payment_id: "pay-pix-1",
+      pix_status: "12",
+      pix_txid: "txid-teste-1",
+      pix_paid_at: null,
+      pix_expires_at: null,
+    },
+    cieloOpts: { getPixSaleResult: pixSale({ status: 2 }) },
+  });
+  try {
+    const ok = await req(handler, "?action=webhook", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ PaymentId: "pay-pix-1", ChangeType: 1 }),
+    });
+    assertEquals(ok.status, 200);
+    assertEquals(ok.body.result, "confirmed");
+    assertEquals(f.state.pixConfirmed, 1);
+    assertEquals(mails.length, 1);
+    assertEquals(mails[0].template, "pagamento-aprovado");
+    const again = await req(handler, "?action=webhook", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ PaymentId: "pay-pix-1", ChangeType: 1 }),
+    });
+    assertEquals(again.body.result, "already-paid");
+    assertEquals(f.state.pixConfirmed, 1);
+    assertEquals(mails.length, 1);
+    const unknown = await req(handler, "?action=webhook", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ PaymentId: "pay-pix-desconhecido", ChangeType: 1 }),
+    });
+    assertEquals(unknown.body.result, "ignored");
+  } finally {
+    restore();
+  }
+  // Valor diferente do pedido: ignorado, sem confirmar.
+  const wrong = testDeps({
+    order: {
+      order_no: "VIV-TEST-1",
+      total: 50,
+      customer_email: "teste@exemplo.com",
+      customer_name: NOME,
+      card_payment_id: null,
+      card_status: null,
+      card_paid_at: null,
+      card_brand: null,
+      card_last4: null,
+      card_installments: null,
+      pix_payment_id: "pay-pix-1",
+      pix_status: "12",
+      pix_txid: "txid-teste-1",
+      pix_paid_at: null,
+      pix_expires_at: null,
+    },
+    cieloOpts: { getPixSaleResult: pixSale({ status: 2 }) },
+  });
+  try {
+    const r = await req(wrong.handler, "?action=webhook", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ PaymentId: "pay-pix-1", ChangeType: 1 }),
+    });
+    assertEquals(r.body.result, "ignored");
+    assertEquals(r.body.reason, "valor-diferente");
+    assertEquals(wrong.f.state.pixConfirmed, 0);
+  } finally {
+    wrong.restore();
+  }
+});
+
+Deno.test("confirmPixPayment é idempotente (pedido e kit)", async () => {
+  const f = fakeDb({
+    order_no: "VIV-TEST-1",
+    total: 100,
+    customer_email: "teste@exemplo.com",
+    customer_name: NOME,
+    card_payment_id: null,
+    card_status: null,
+    card_paid_at: null,
+    card_brand: null,
+    card_last4: null,
+    card_installments: null,
+    pix_payment_id: "pay-pix-1",
+    pix_status: "12",
+    pix_txid: "txid-teste-1",
+    pix_paid_at: null,
+    pix_expires_at: null,
+  });
+  const ev = { paymentId: "pay-pix-1", amount: 100, raw: {} };
+  assertEquals((await confirmPixPayment(f.db, ev)).result, "confirmed");
+  assertEquals((await confirmPixPayment(f.db, ev)).result, "already-paid");
+  assertEquals(f.state.pixConfirmed, 1);
+  assertEquals(f.state.pixEvents.length, 2);
+  const kitF = fakeDb(
+    {
+      order_no: "VIV-TEST-1",
+      total: 100,
+      customer_email: null,
+      customer_name: null,
+      card_payment_id: null,
+      card_status: null,
+      card_paid_at: null,
+      card_brand: null,
+      card_last4: null,
+      card_installments: null,
+    },
+    undefined,
+    {
+      payment_id: "pay-pix-kit-1",
+      consultant_id: "cons-1",
+      kit: "Básico",
+      amount: 299.99,
+      status: "12",
+      txid: "txid-kit-1",
+      expires_at: null,
+      paid_at: null,
+    },
+  );
+  const kev = { paymentId: "pay-pix-kit-1", amount: 299.99, raw: {} };
+  assertEquals((await confirmKitPixPayment(kitF.db, kev)).result, "confirmed");
+  assertEquals((await confirmKitPixPayment(kitF.db, kev)).result, "already-paid");
+  assertEquals(kitF.state.pixKitConfirmed, 1);
+});
+
+Deno.test("pix sem credenciais em produção recusa (sem segredo no código)", async () => {
+  const cfg: CieloConfig = {
+    ...TEST_CONFIG,
+    sandbox: false,
+    merchantId: "",
+    merchantKey: "",
+  };
+  const client = new HttpCieloClient(cfg);
+  await assertRejects(
+    () =>
+      client.createPixCharge({
+        orderNo: "VIVTEST1",
+        customerName: NOME,
+        customerIdentity: CPF_VALIDO,
+        identityType: "CPF",
+        amountCents: 10000,
+      }),
+    Error,
+    "Cielo sem credenciais",
+  );
+  await assertRejects(
+    () => client.getPixSale("pay-qualquer"),
+    Error,
+    "Cielo sem credenciais",
+  );
+});
+
 // ---------- integração real com o sandbox da Cielo ----------
 // Cartões de teste da documentação oficial. O provedor do sandbox é
 // simulado: nenhum valor é cobrado de verdade.
@@ -723,4 +1184,108 @@ Deno.test("sandbox: handler create fim-a-fim com PaymentToken real", async () =>
   assertEquals(body.status, 2);
   assertEquals(body.installments, 2);
   assertEquals(f.state.confirmed, 1);
+});
+
+// ---------- Pix real no sandbox da Cielo ----------
+// A documentação (docs.cielo.com.br, "Create a Pix QR Code", Cielo2)
+// afirma que "a nova integração Pix ainda não tem ambiente sandbox
+// disponível". Comportamento observado em 10/12/2026, com as
+// credenciais de TESTE da documentação:
+//   - Provider "Cielo2": HTTP 400, [{Code: 129, Message:
+//     "Affiliation not found"}] — o sandbox recusa o Pix Cielo2.
+//   - Provider "Simulado": HTTP 201, Status 12, ReturnCode "0", QR
+//     Code de teste (QrCodeString falso, pix@example.com), consulta
+//     devolve 12 e o void (remoção do QR) devolve Status 10.
+// Por isso o cliente usa "Simulado" no sandbox (padrão) e "Cielo2"
+// só em produção. Estes testes documentam o comportamento real
+// observado — se a Cielo liberar o sandbox do Cielo2, o primeiro
+// teste falha e precisa ser atualizado.
+Deno.test("sandbox: Pix Cielo2 recusado (Code 129, Affiliation not found)", async () => {
+  const client = new HttpCieloClient(loadConfig());
+  let msg = "";
+  try {
+    await client.createPixCharge({
+      orderNo: "VIVPIXTESTCIELO2",
+      customerName: NOME,
+      customerIdentity: CPF_VALIDO,
+      identityType: "CPF",
+      amountCents: 10000,
+      provider: "Cielo2",
+    });
+  } catch (e) {
+    msg = String((e as Error).message ?? e);
+  }
+  assertStringIncludes(msg, "129");
+  assertStringIncludes(msg, "Affiliation not found");
+});
+
+Deno.test("sandbox: Pix Simulado cria QR, consulta e remove (void)", async () => {
+  const client = new HttpCieloClient(loadConfig());
+  const pix = await client.createPixCharge({
+    orderNo: "VIVPIXTESTSIM",
+    customerName: NOME,
+    customerIdentity: CPF_VALIDO,
+    identityType: "CPF",
+    amountCents: 10000,
+    provider: "Simulado",
+  });
+  assertEquals(pix.status, 12);
+  assertEquals(pix.returnCode, "0");
+  assertEquals(pix.amountCents, 10000);
+  assertEquals(pix.paymentId.length, 36);
+  assertEquals(pix.qrCodeBase64.startsWith("iVBOR"), true);
+  assertEquals(pix.qrCodeString.startsWith("000201"), true);
+  assertEquals(pix.txid.length > 0, true);
+  const found = await client.getPixSale(pix.paymentId);
+  assertEquals(found.paymentId, pix.paymentId);
+  assertEquals(found.status, 12);
+  assertEquals(found.amountCents, 10000);
+  const voided = await client.voidSale(pix.paymentId);
+  assertEquals(voided.status, 10);
+});
+
+Deno.test("sandbox: handler pix-create fim-a-fim com Pix Simulado", async () => {
+  const cfg = loadConfig();
+  const f = fakeDb({
+    order_no: "VIV-TEST-LIVE-PIX",
+    total: 100,
+    customer_email: "teste@exemplo.com",
+    customer_name: NOME,
+    card_payment_id: null,
+    card_status: null,
+    card_paid_at: null,
+    card_brand: null,
+    card_last4: null,
+    card_installments: null,
+    pix_payment_id: null,
+    pix_status: null,
+    pix_txid: null,
+    pix_paid_at: null,
+    pix_expires_at: null,
+  });
+  const handler = makeHandler({
+    config: { ...cfg, supabaseUrl: "https://example.invalid", serviceRoleKey: "x" },
+    cielo: new HttpCieloClient(cfg),
+    db: f.db,
+    getUserId: async () => null,
+    isAdmin: async () => false,
+    getConsultantByUserId: async () => null,
+  });
+  const { status, body } = await req(handler, "?action=pix-create", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      order_no: "VIV-TEST-LIVE-PIX",
+      customer: { name: NOME, identity: CPF_VALIDO },
+    }),
+  });
+  assertEquals(status, 200);
+  assertEquals(body.paid, false);
+  assertEquals(body.status, 12);
+  assertEquals(body.amount_cents, 10000);
+  assertEquals(String(body.qr_code_base64).startsWith("iVBOR"), true);
+  assertEquals(String(body.qr_code_string).startsWith("000201"), true);
+  assertEquals(String(body.txid).length > 0, true);
+  assertEquals(Date.parse(String(body.expires_at)) > Date.now(), true);
+  assertEquals(f.state.pixConfirmed, 0);
 });

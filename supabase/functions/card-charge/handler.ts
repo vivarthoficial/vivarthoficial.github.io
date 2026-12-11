@@ -13,8 +13,13 @@
 //                      até a Cielo confirmar (status 2).
 //   status (GET)     — reconsulta a venda na Cielo e sincroniza o
 //                      banco (polling do site quando fica pendente).
+//   pix-create (POST) — cobrança Pix Cielo2 (pedido da loja ou kit):
+//                      devolve QR Code + copia-e-cola, expiração 30 min.
+//   pix-status (GET) — reconsulta o Pix na Cielo e sincroniza o banco
+//                      (polling do site enquanto o QR está pendente).
 //   webhook (POST)   — Post de Notificação da Cielo ({PaymentId,
 //                      ChangeType}); reconsulta antes de confirmar.
+//                      Resolve cartão e Pix (pedido e kit).
 //   void (POST)      — cancela/estorna uma venda (só o dono, logado).
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import {
@@ -25,16 +30,21 @@ import {
 } from "./config.ts";
 import {
   HttpCieloClient,
+  PIX_QR_EXPIRATION_SECONDS,
   saleStatusLabel,
   type CieloClient,
+  type CieloPixSaleResult,
   type CieloSaleResult,
 } from "./cielo.ts";
 import {
   confirmCardPayment,
   confirmKitCardPayment,
+  confirmKitPixPayment,
+  confirmPixPayment,
   type CardChargeRow,
   type CardDb,
   type CardOrderRow,
+  type PixChargeRow,
 } from "./db.ts";
 import { notifyMail } from "./notify.ts";
 
@@ -89,6 +99,64 @@ export function validCpf(v: string): boolean {
 
 function toCents(total: number): number {
   return Math.round(Number(total || 0) * 100);
+}
+
+/** MerchantOrderId do Pix: só alfanumérico, máx. 25 caracteres (a
+ *  Cielo recusa hífen, espaço e outros caracteres especiais).
+ *  Ex.: "VIV-1008" vira "VIV1008". */
+export function sanitizeMerchantOrderId(orderNo: string): string {
+  return String(orderNo ?? "").replace(/[^A-Za-z0-9]/g, "").slice(0, 25);
+}
+
+/** Validação do titular (nome + CPF/CNPJ), igual para cartão e Pix. */
+function parseCustomer(body: {
+  customer?: { name?: string; identity?: string; identity_type?: string };
+}): {
+  name: string;
+  identity: string;
+  identityType: "CPF" | "CNPJ";
+  error?: string;
+} {
+  const customer = body.customer ?? {};
+  const name = String(customer.name ?? "").trim();
+  const identity = String(customer.identity ?? "").replace(/\D/g, "");
+  const identityType = identity.length === 14 ? "CNPJ" : "CPF";
+  if (!name) return { name, identity, identityType, error: "nome do titular obrigatório" };
+  if (identityType === "CPF" && !validCpf(identity)) {
+    return { name, identity, identityType, error: "CPF inválido" };
+  }
+  if (identityType === "CNPJ" && identity.length !== 14) {
+    return { name, identity, identityType, error: "CNPJ inválido" };
+  }
+  return { name, identity, identityType };
+}
+
+/** ISO da expiração do QR Code Pix (criação + 30 min). */
+function pixExpiresAt(from: Date = new Date()): string {
+  return new Date(from.getTime() + PIX_QR_EXPIRATION_SECONDS * 1000)
+    .toISOString();
+}
+
+/** Resposta do Pix (contrato com o site): pix-create e pix-status
+ *  devolvem sempre estes campos. Quando pago, paid=true e o QR vem
+ *  vazio (qr_code_base64/qr_code_string null). */
+function pixResponse(
+  r: CieloPixSaleResult,
+  extra: Record<string, unknown> = {},
+): Record<string, unknown> {
+  const paid = r.status === 2;
+  return {
+    paid,
+    payment_id: r.paymentId,
+    status: r.status,
+    status_label: r.statusLabel,
+    qr_code_base64: paid || !r.qrCodeBase64 ? null : r.qrCodeBase64,
+    qr_code_string: paid || !r.qrCodeString ? null : r.qrCodeString,
+    txid: r.txid || null,
+    expires_at: paid ? null : (r.expiresAt ?? null),
+    amount_cents: r.amountCents,
+    ...extra,
+  };
 }
 
 function saleResponse(
@@ -153,17 +221,11 @@ export function makeHandler(deps: CardDeps) {
         if (!token) {
           return json(400, { error: "payment_token obrigatório" });
         }
-        const customer = body.customer ?? {};
-        const name = String(customer.name ?? "").trim();
-        const identity = String(customer.identity ?? "").replace(/\D/g, "");
-        const identityType = identity.length === 14 ? "CNPJ" : "CPF";
-        if (!name) return json(400, { error: "nome do titular obrigatório" });
-        if (identityType === "CPF" && !validCpf(identity)) {
-          return json(400, { error: "CPF inválido" });
-        }
-        if (identityType === "CNPJ" && identity.length !== 14) {
-          return json(400, { error: "CNPJ inválido" });
-        }
+        const cust = parseCustomer(body);
+        if (cust.error) return json(400, { error: cust.error });
+        const name = cust.name;
+        const identity = cust.identity;
+        const identityType = cust.identityType;
 
         if (body.kind === "kit") {
           const tok = bearerToken(req);
@@ -330,6 +392,280 @@ export function makeHandler(deps: CardDeps) {
         return json(200, saleResponse(sale, { order_no: orderNo }));
       }
 
+      // --- criar Pix (pedido da loja ou kit do cadastro) ---
+      // POST {order_no | kind:"kit", customer:{name, identity}}.
+      // Devolve o QR Code + código copia-e-cola; o pedido fica
+      // "aguardando confirmação" até a Cielo confirmar (status 2),
+      // pelo webhook ou pelo polling de pix-status. Expiração do QR:
+      // 30 min. MerchantOrderId sem caracteres especiais.
+      if (action === "pix-create" && req.method === "POST") {
+        const body = (await req.json().catch(() => ({}))) as {
+          order_no?: string;
+          kind?: string;
+          customer?: { name?: string; identity?: string; identity_type?: string };
+        };
+        const cust = parseCustomer(body);
+        if (cust.error) return json(400, { error: cust.error });
+
+        if (body.kind === "kit") {
+          const tok = bearerToken(req);
+          if (!tok) return json(401, { error: "login necessário" });
+          const userId = await deps.getUserId(tok);
+          if (!userId) return json(401, { error: "sessão inválida" });
+          const c = await deps.getConsultantByUserId(userId);
+          if (!c || !c.kit) {
+            return json(400, { error: "escolha o kit antes de pagar" });
+          }
+          if (c.payment_status === "confirmado") {
+            return json(200, { kind: "kit", paid: true, code: c.code });
+          }
+          // QR anterior ainda pendente na Cielo: reconsulta em vez de
+          // gerar outro QR (evita dois QRs para o mesmo kit).
+          const prev = await db.getLatestPixChargeByConsultantId(c.id);
+          if (prev && ["1", "12"].includes(prev.status)) {
+            const prevPix = await cielo.getPixSale(prev.payment_id);
+            prevPix.expiresAt = prev.expires_at ?? undefined;
+            await db.saveKitPixCharge({
+              paymentId: prevPix.paymentId,
+              consultantId: c.id,
+              kit: c.kit,
+              amount: prev.amount,
+              status: prevPix.status,
+              txid: prevPix.txid,
+            });
+            if (prevPix.status === 2) {
+              const res = await confirmKitPixPayment(db, {
+                paymentId: prevPix.paymentId,
+                amount: prev.amount,
+                raw: prevPix,
+              });
+              if (res.result === "confirmed") {
+                await notifyMail(config.supabaseUrl, config.serviceRoleKey, {
+                  template: "bem-vindo",
+                  consultant_id: c.id,
+                });
+              }
+              return json(200, pixResponse(prevPix, {
+                kind: "kit",
+                code: res.code ?? c.code,
+              }));
+            }
+            return json(200, pixResponse(prevPix, { kind: "kit" }));
+          }
+          const amount = KIT_PRICES[c.kit];
+          if (!amount) return json(400, { error: "kit inválido" });
+          const orderNo = sanitizeMerchantOrderId(`KIT-${c.id.slice(0, 8)}`);
+          const pix = await cielo.createPixCharge({
+            orderNo,
+            customerName: cust.name,
+            customerIdentity: cust.identity,
+            identityType: cust.identityType,
+            amountCents: toCents(amount),
+          });
+          pix.expiresAt = pixExpiresAt();
+          await db.saveKitPixCharge({
+            paymentId: pix.paymentId,
+            consultantId: c.id,
+            kit: c.kit,
+            amount,
+            status: pix.status,
+            txid: pix.txid,
+            expiresAt: pix.expiresAt,
+          });
+          if (pix.status === 2) {
+            const res = await confirmKitPixPayment(db, {
+              paymentId: pix.paymentId,
+              amount,
+              raw: pix,
+            });
+            if (res.result === "confirmed") {
+              await notifyMail(config.supabaseUrl, config.serviceRoleKey, {
+                template: "bem-vindo",
+                consultant_id: c.id,
+              });
+            }
+            return json(200, pixResponse(pix, {
+              kind: "kit",
+              code: res.code ?? c.code,
+            }));
+          }
+          return json(200, pixResponse(pix, { kind: "kit" }));
+        }
+
+        const orderNo = String(body.order_no ?? "").trim().toUpperCase();
+        if (!orderNo) return json(400, { error: "order_no obrigatório" });
+        const order: CardOrderRow | null = await db.getOrderByNo(orderNo);
+        if (!order) return json(404, { error: "pedido não encontrado" });
+        if (order.pix_paid_at) {
+          return json(200, {
+            order_no: orderNo,
+            paid: true,
+            payment_id: order.pix_payment_id,
+          });
+        }
+        if (!(order.total > 0)) {
+          return json(400, { error: "pedido sem valor" });
+        }
+        // QR anterior ainda pendente na Cielo: reconsulta em vez de
+        // gerar outro QR (evita dois QRs para o mesmo pedido).
+        if (order.pix_payment_id && ["1", "12"].includes(order.pix_status ?? "")) {
+          const prevPix = await cielo.getPixSale(order.pix_payment_id);
+          prevPix.expiresAt = order.pix_expires_at ?? undefined;
+          await db.savePixCharge(orderNo, {
+            paymentId: prevPix.paymentId,
+            status: prevPix.status,
+            txid: prevPix.txid,
+          });
+          if (prevPix.status === 2) {
+            const res = await confirmPixPayment(db, {
+              paymentId: prevPix.paymentId,
+              amount: order.total,
+              raw: prevPix,
+            });
+            if (res.result === "confirmed") {
+              await notifyMail(config.supabaseUrl, config.serviceRoleKey, {
+                template: "pagamento-aprovado",
+                order_no: orderNo,
+              });
+            }
+          }
+          return json(200, pixResponse(prevPix, { order_no: orderNo }));
+        }
+        const pix = await cielo.createPixCharge({
+          orderNo: sanitizeMerchantOrderId(orderNo),
+          customerName: cust.name,
+          customerIdentity: cust.identity,
+          identityType: cust.identityType,
+          amountCents: toCents(order.total),
+        });
+        pix.expiresAt = pixExpiresAt();
+        await db.savePixCharge(orderNo, {
+          paymentId: pix.paymentId,
+          status: pix.status,
+          txid: pix.txid,
+          expiresAt: pix.expiresAt,
+        });
+        if (pix.status === 2) {
+          const res = await confirmPixPayment(db, {
+            paymentId: pix.paymentId,
+            amount: order.total,
+            raw: pix,
+          });
+          if (res.result === "confirmed") {
+            await notifyMail(config.supabaseUrl, config.serviceRoleKey, {
+              template: "pagamento-aprovado",
+              order_no: orderNo,
+            });
+          }
+          return json(200, pixResponse(pix, { order_no: orderNo }));
+        }
+        return json(200, pixResponse(pix, { order_no: orderNo }));
+      }
+
+      // --- consultar status do Pix (polling do site) ---
+      // GET ?order_no=... | ?payment_id=... | ?kind=kit (logado).
+      // Pago: {paid:true, payment_id, order_no}.
+      if (action === "pix-status" && req.method === "GET") {
+        const kind = url.searchParams.get("kind") ?? "";
+        if (kind === "kit") {
+          const tok = bearerToken(req);
+          if (!tok) return json(401, { error: "login necessário" });
+          const userId = await deps.getUserId(tok);
+          if (!userId) return json(401, { error: "sessão inválida" });
+          const c = await deps.getConsultantByUserId(userId);
+          if (!c) return json(404, { error: "cadastro não encontrado" });
+          if (c.payment_status === "confirmado") {
+            return json(200, { kind: "kit", paid: true, code: c.code });
+          }
+          const latest = await db.getLatestPixChargeByConsultantId(c.id);
+          if (!latest) return json(200, { kind: "kit", paid: false, code: null });
+          if (latest.paid_at) {
+            return json(200, {
+              kind: "kit",
+              paid: true,
+              payment_id: latest.payment_id,
+              code: c.code,
+            });
+          }
+          const pix = await cielo.getPixSale(latest.payment_id);
+          pix.expiresAt = latest.expires_at ?? undefined;
+          await db.saveKitPixCharge({
+            paymentId: pix.paymentId,
+            consultantId: c.id,
+            kit: latest.kit,
+            amount: latest.amount,
+            status: pix.status,
+            txid: pix.txid,
+          });
+          if (pix.status === 2) {
+            const res = await confirmKitPixPayment(db, {
+              paymentId: pix.paymentId,
+              amount: latest.amount,
+              raw: pix,
+            });
+            if (res.result === "confirmed") {
+              await notifyMail(config.supabaseUrl, config.serviceRoleKey, {
+                template: "bem-vindo",
+                consultant_id: c.id,
+              });
+            }
+            return json(200, pixResponse(pix, {
+              kind: "kit",
+              code: res.code ?? c.code,
+            }));
+          }
+          return json(200, pixResponse(pix, { kind: "kit" }));
+        }
+        const orderNo = (url.searchParams.get("order_no") ?? "")
+          .trim()
+          .toUpperCase();
+        const paymentId = (url.searchParams.get("payment_id") ?? "").trim();
+        const order = orderNo
+          ? await db.getOrderByNo(orderNo)
+          : paymentId
+          ? await db.getOrderByPixPaymentId(paymentId)
+          : null;
+        if (!order) return json(404, { error: "pedido não encontrado" });
+        if (order.pix_paid_at) {
+          return json(200, {
+            paid: true,
+            payment_id: order.pix_payment_id,
+            order_no: order.order_no,
+          });
+        }
+        if (!order.pix_payment_id) {
+          return json(200, {
+            paid: false,
+            payment_id: null,
+            status: null,
+            order_no: order.order_no,
+          });
+        }
+        // Reconsulta na Cielo e sincroniza (o webhook pode não ter
+        // chegado ainda; a confirmação aqui tem o mesmo efeito).
+        const pix = await cielo.getPixSale(order.pix_payment_id);
+        pix.expiresAt = order.pix_expires_at ?? undefined;
+        await db.savePixCharge(order.order_no, {
+          paymentId: pix.paymentId,
+          status: pix.status,
+          txid: pix.txid,
+        });
+        if (pix.status === 2) {
+          const res = await confirmPixPayment(db, {
+            paymentId: pix.paymentId,
+            amount: order.total,
+            raw: pix,
+          });
+          if (res.result === "confirmed") {
+            await notifyMail(config.supabaseUrl, config.serviceRoleKey, {
+              template: "pagamento-aprovado",
+              order_no: order.order_no,
+            });
+          }
+        }
+        return json(200, pixResponse(pix, { order_no: order.order_no }));
+      }
+
       // --- consultar status (polling do site quando fica pendente) ---
       if (action === "status" && req.method === "GET") {
         const kind = url.searchParams.get("kind") ?? "";
@@ -480,6 +816,68 @@ export function makeHandler(deps: CardDeps) {
           }
           return json(200, { received: 1, result: "status-atualizado", status: sale.status });
         }
+        // Pix da loja: reconsulta o QR na Cielo (a notificação é só o
+        // gatilho) e confirma quando o status for 2.
+        const pixOrder = await db.getOrderByPixPaymentId(paymentId);
+        if (pixOrder) {
+          const pix = await cielo.getPixSale(paymentId).catch(() => null);
+          if (!pix) {
+            return json(200, { received: 1, result: "ignored", reason: "venda-nao-encontrada" });
+          }
+          await db.savePixCharge(pixOrder.order_no, {
+            paymentId: pix.paymentId,
+            status: pix.status,
+            txid: pix.txid,
+          });
+          if (pix.status === 2) {
+            const res = await confirmPixPayment(db, {
+              paymentId,
+              amount: pix.amountCents / 100,
+              raw,
+            });
+            if (res.result === "confirmed") {
+              await notifyMail(config.supabaseUrl, config.serviceRoleKey, {
+                template: "pagamento-aprovado",
+                order_no: pixOrder.order_no,
+              });
+            }
+            return json(200, { received: 1, ...res });
+          }
+          return json(200, { received: 1, result: "status-atualizado", status: pix.status });
+        }
+        // Pix do kit.
+        const pixKit: PixChargeRow | null = await db.getPixChargeByPaymentId(
+          paymentId,
+        );
+        if (pixKit) {
+          const pix = await cielo.getPixSale(paymentId).catch(() => null);
+          if (!pix) {
+            return json(200, { received: 1, result: "ignored", reason: "venda-nao-encontrada" });
+          }
+          await db.saveKitPixCharge({
+            paymentId: pix.paymentId,
+            consultantId: pixKit.consultant_id,
+            kit: pixKit.kit,
+            amount: pixKit.amount,
+            status: pix.status,
+            txid: pix.txid,
+          });
+          if (pix.status === 2) {
+            const res = await confirmKitPixPayment(db, {
+              paymentId,
+              amount: pix.amountCents / 100,
+              raw,
+            });
+            if (res.result === "confirmed") {
+              await notifyMail(config.supabaseUrl, config.serviceRoleKey, {
+                template: "bem-vindo",
+                consultant_id: pixKit.consultant_id,
+              });
+            }
+            return json(200, { received: 1, ...res });
+          }
+          return json(200, { received: 1, result: "status-atualizado", status: pix.status });
+        }
         return json(200, { received: 1, result: "ignored", reason: "payment-id-desconhecido" });
       }
 
@@ -521,7 +919,7 @@ export function makeHandler(deps: CardDeps) {
       }
 
       return json(404, {
-        error: "ação inválida (use action=sop-token|create|status|webhook|void)",
+        error: "ação inválida (use action=sop-token|create|status|pix-create|pix-status|webhook|void)",
       });
     } catch (e) {
       console.error(e);
@@ -539,7 +937,7 @@ export function buildDeps(): CardDeps {
     auth: { persistSession: false },
   });
   const cols =
-    "order_no,total,customer_email,customer_name,card_payment_id,card_status,card_paid_at,card_brand,card_last4,card_installments";
+    "order_no,total,customer_email,customer_name,card_payment_id,card_status,card_paid_at,card_brand,card_last4,card_installments,pix_payment_id,pix_status,pix_txid,pix_paid_at,pix_expires_at";
   const mapOrder = (o: Record<string, unknown>): CardOrderRow => ({
     order_no: String(o.order_no),
     total: Number(o.total),
@@ -551,7 +949,43 @@ export function buildDeps(): CardDeps {
     card_brand: (o.card_brand as string | null) ?? null,
     card_last4: (o.card_last4 as string | null) ?? null,
     card_installments: (o.card_installments as number | null) ?? null,
+    pix_payment_id: (o.pix_payment_id as string | null) ?? null,
+    pix_status: (o.pix_status as string | null) ?? null,
+    pix_txid: (o.pix_txid as string | null) ?? null,
+    pix_paid_at: (o.pix_paid_at as string | null) ?? null,
+    pix_expires_at: (o.pix_expires_at as string | null) ?? null,
   });
+  // Marca o consultor como pago e emite o ID (VIV + 6 dígitos), com o
+  // mesmo efeito do fluxo do Pix. Usado pela confirmação do kit por
+  // cartão e por Pix; devolve o código emitido (ou o que já existia).
+  async function confirmKitConsultant(
+    consultantId: string,
+  ): Promise<string | null> {
+    const now = new Date().toISOString();
+    const { data: prof, error: perr } = await sb.from("consultants")
+      .update({
+        payment_status: "confirmado",
+        payment_confirmed_at: now,
+      }).eq("id", consultantId).neq("payment_status", "confirmado")
+      .select("code");
+    if (perr) throw new Error("confirmar kit: " + perr.message);
+    let code: string | null = Array.isArray(prof) && prof.length > 0
+      ? String((prof[0] as Record<string, unknown>).code ?? "") || null
+      : null;
+    if (!code) {
+      for (let t = 0; t < 20 && !code; t++) {
+        const cand = "VIV" +
+          String(100000 + Math.floor(Math.random() * 900000));
+        const { error: cerr } = await sb.from("consultants").update({
+          code: cand,
+          status: "ativo",
+          id_issued_at: now,
+        }).eq("id", consultantId).is("code", null);
+        if (!cerr) code = cand;
+      }
+    }
+    return code;
+  }
   const db: CardDb = {
     async getOrderByNo(orderNo) {
       const { data, error } = await sb.from("orders").select(cols).eq(
@@ -668,30 +1102,130 @@ export function buildDeps(): CardDeps {
       const consultantId = String(
         (data[0] as Record<string, unknown>).consultant_id,
       );
-      // Mesmo efeito do fluxo do Pix: pagamento confirmado + ID emitido.
-      const now = new Date().toISOString();
-      const { data: prof, error: perr } = await sb.from("consultants")
-        .update({
-          payment_status: "confirmado",
-          payment_confirmed_at: now,
-        }).eq("id", consultantId).neq("payment_status", "confirmado")
-        .select("code");
-      if (perr) throw new Error("confirmar kit: " + perr.message);
-      let code: string | null = Array.isArray(prof) && prof.length > 0
-        ? String((prof[0] as Record<string, unknown>).code ?? "") || null
-        : null;
-      if (!code) {
-        for (let t = 0; t < 20 && !code; t++) {
-          const cand = "VIV" +
-            String(100000 + Math.floor(Math.random() * 900000));
-          const { error: cerr } = await sb.from("consultants").update({
-            code: cand,
-            status: "ativo",
-            id_issued_at: now,
-          }).eq("id", consultantId).is("code", null);
-          if (!cerr) code = cand;
-        }
+      const code = await confirmKitConsultant(consultantId);
+      return { result: "confirmed", code };
+    },
+    // --- Pix Cielo ---
+    async getOrderByPixPaymentId(paymentId) {
+      if (!paymentId) return null;
+      const { data, error } = await sb.from("orders").select(cols).eq(
+        "pix_payment_id",
+        paymentId,
+      ).maybeSingle();
+      if (error || !data) return null;
+      const o = data as Record<string, unknown>;
+      return {
+        order_no: String(o.order_no),
+        total: Number(o.total),
+        pix_payment_id: (o.pix_payment_id as string | null) ?? null,
+        pix_status: (o.pix_status as string | null) ?? null,
+        pix_txid: (o.pix_txid as string | null) ?? null,
+        pix_paid_at: (o.pix_paid_at as string | null) ?? null,
+        pix_expires_at: (o.pix_expires_at as string | null) ?? null,
+      };
+    },
+    async savePixCharge(orderNo, c) {
+      const patch: Record<string, unknown> = {
+        pix_payment_id: c.paymentId,
+        pix_status: String(c.status),
+      };
+      if (c.txid) patch.pix_txid = c.txid;
+      if (c.expiresAt) patch.pix_expires_at = c.expiresAt;
+      const { error } = await sb.from("orders").update(patch).eq(
+        "order_no",
+        orderNo,
+      );
+      if (error) throw new Error("salvar cobrança Pix: " + error.message);
+    },
+    async confirmPixOrder(orderNo, paymentId) {
+      const { data, error } = await sb.from("orders").update({
+        pix_status: "2",
+        pix_paid_at: new Date().toISOString(),
+      }).eq("order_no", orderNo).eq("pix_payment_id", paymentId).is(
+        "pix_paid_at",
+        null,
+      ).select("order_no");
+      if (error) throw new Error("confirmar pedido Pix: " + error.message);
+      return Array.isArray(data) && data.length > 0
+        ? "confirmed"
+        : "already-paid";
+    },
+    async insertPixEvent(e) {
+      const { error } = await sb.from("cielo_pix_events").insert({
+        payment_id: e.paymentId,
+        order_no: e.orderNo,
+        change_type: e.changeType,
+        amount: e.amount,
+        raw: e.raw,
+      });
+      if (error) throw new Error("log evento Pix: " + error.message);
+    },
+    async getPixChargeByPaymentId(paymentId) {
+      if (!paymentId) return null;
+      const { data, error } = await sb.from("cielo_pix_charges").select(
+        "payment_id,consultant_id,kit,amount,status,txid,expires_at,paid_at",
+      ).eq("payment_id", paymentId).maybeSingle();
+      if (error || !data) return null;
+      const d = data as Record<string, unknown>;
+      return {
+        payment_id: String(d.payment_id),
+        consultant_id: String(d.consultant_id),
+        kit: String(d.kit),
+        amount: Number(d.amount),
+        status: String(d.status),
+        txid: (d.txid as string | null) ?? null,
+        expires_at: (d.expires_at as string | null) ?? null,
+        paid_at: (d.paid_at as string | null) ?? null,
+      };
+    },
+    async getLatestPixChargeByConsultantId(consultantId) {
+      const { data, error } = await sb.from("cielo_pix_charges").select(
+        "payment_id,consultant_id,kit,amount,status,txid,expires_at,paid_at",
+      ).eq("consultant_id", consultantId).order("created_at", {
+        ascending: false,
+      }).limit(1).maybeSingle();
+      if (error || !data) return null;
+      const d = data as Record<string, unknown>;
+      return {
+        payment_id: String(d.payment_id),
+        consultant_id: String(d.consultant_id),
+        kit: String(d.kit),
+        amount: Number(d.amount),
+        status: String(d.status),
+        txid: (d.txid as string | null) ?? null,
+        expires_at: (d.expires_at as string | null) ?? null,
+        paid_at: (d.paid_at as string | null) ?? null,
+      };
+    },
+    async saveKitPixCharge(c) {
+      const { error } = await sb.from("cielo_pix_charges").upsert({
+        payment_id: c.paymentId,
+        consultant_id: c.consultantId,
+        kit: c.kit,
+        amount: c.amount,
+        status: String(c.status),
+        txid: c.txid ?? null,
+        expires_at: c.expiresAt ?? null,
+      }, { onConflict: "payment_id" });
+      if (error) {
+        throw new Error("salvar cobrança Pix do kit: " + error.message);
       }
+    },
+    async confirmKitPixCharge(paymentId) {
+      const { data, error } = await sb.from("cielo_pix_charges").update({
+        status: "2",
+        paid_at: new Date().toISOString(),
+      }).eq("payment_id", paymentId).is("paid_at", null).select(
+        "payment_id,consultant_id",
+      );
+      if (error) throw new Error("confirmar kit Pix: " + error.message);
+      if (!Array.isArray(data) || data.length === 0) {
+        return { result: "already-paid", code: null };
+      }
+      const consultantId = String(
+        (data[0] as Record<string, unknown>).consultant_id,
+      );
+      const code = await confirmKitConsultant(consultantId);
       return { result: "confirmed", code };
     },
   };
