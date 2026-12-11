@@ -1082,6 +1082,42 @@ async function fillCheckout(dom, pay, cpf) {
     w.close();
   }
 
+  console.log('== aba Perfumes Autorais + Bourbon Nº 1 ==');
+  {
+    const { dom } = makeDom({ fakeSb: true });
+    await sleep(200);
+    const w = dom.window;
+    check('link Perfumes Autorais no menu', !!w.document.querySelector('nav a[href="#/perfumes-autorais"]'));
+    w.location.hash = '#/perfumes-autorais'; w.route(); await sleep(50);
+    check('aba abre na view autorais', w.document.getElementById('view-autorais').classList.contains('on'));
+    const grid = w.document.getElementById('autoralGrid');
+    check('Bourbon Nº 1 no card', /Vivarth Bourbon Nº 1/.test(grid.textContent));
+    check('masculino 50 ml Parfum', /Masculino/.test(grid.textContent) && /50 ml/.test(grid.textContent) && /Parfum/.test(grid.textContent));
+    check('notas de saída/coração/fundo com bourbon', /Saída:/.test(grid.textContent) && /Coração:/.test(grid.textContent) && /Fundo:/.test(grid.textContent) && /bourbon/i.test(grid.textContent));
+    check('preço R$ 189,90', /R\$ 189,90/.test(grid.textContent), grid.textContent.slice(0, 200));
+    check('imagem do produto no card', !!grid.querySelector('img'));
+    const buyBtn = [...grid.querySelectorAll('button')].find(b => b.textContent === 'COMPRAR');
+    check('botão COMPRAR existe', !!buyBtn);
+    buyBtn.click(); await sleep(50);
+    check('COMPRAR coloca na sacola', w.document.getElementById('cartN').textContent === '1');
+    // Filtro feminino: vazio elegante, sem produto fictício
+    w.setAutoralFilter('feminino', w.document.querySelector('[data-autoral-filter="feminino"]'));
+    await sleep(50);
+    check('filtro feminino mostra estado vazio', /Novos perfumes autorais chegando/.test(w.document.getElementById('autoralEmpty').textContent) && !/Bourbon/.test(grid.textContent));
+    w.setAutoralFilter('masculino', w.document.querySelector('[data-autoral-filter="masculino"]'));
+    await sleep(50);
+    check('filtro masculino volta o Bourbon', /Vivarth Bourbon Nº 1/.test(grid.textContent));
+    // Modal do produto
+    w.openModal('bourbon-n1'); await sleep(50);
+    check('modal com nome e preço', /Bourbon/.test(w.document.getElementById('mName').textContent) && /189,90/.test(w.document.getElementById('mPrice').textContent));
+    check('modal com notas na descrição', /Notas de saída/.test(w.document.getElementById('ptab0').textContent));
+    w.closeModal();
+    // Catálogo da loja também lista
+    w.location.hash = '#/?cat=' + encodeURIComponent('Perfumes Autorais'); w.route(); await sleep(50);
+    check('categoria Perfumes Autorais no catálogo', /Bourbon/.test(w.document.getElementById('grid').textContent));
+    w.close();
+  }
+
   console.log('\n' + pass + ' passaram, ' + fail + ' falharam.');
   process.exit(fail ? 1 : 0);
 })().catch(e => { console.error('ERRO NO TESTE:', e); process.exit(1); });
