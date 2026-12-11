@@ -23,6 +23,16 @@ manual do Banco do Brasil foi retirado do site.
   `card_charges` (kit) e `card_events` (log do webhook).
 - `../pix-cielo.sql` — colunas `pix_*` em `orders`, tabelas
   `cielo_pix_charges` (kit) e `cielo_pix_events` (log do webhook).
+- `../card-confirm.sql` — RPCs `confirm_card_payment` e
+  `confirm_kit_card_payment`: a confirmação com cartão acontece
+  numa só transação no banco (trava em `card_paid_at IS NULL` /
+  `paid_at IS NULL`, emissão do ID no kit). A função chama estas
+  RPCs — o SQL precisa estar rodado **antes** do redeploy.
+- `../order-freight.sql` — colunas `freight*` em `orders` e
+  sobrecarga de `create_order` com o frete: o total do pedido passa
+  a incluir o frete, para o valor cobrado ser igual ao total
+  mostrado ao cliente. O site passa o frete que já calcula; sem o
+  SQL rodado, o site volta ao `create_order` original.
 
 ## Ações da função
 
@@ -133,19 +143,27 @@ Opcionais: `CIELO_API_BASE`, `CIELO_QUERY_BASE`,
 2. Rodar `supabase/pix-cielo.sql` no SQL Editor (colunas `pix_*` em
    `orders`, tabelas `cielo_pix_charges` e `cielo_pix_events`; sem
    RLS — revisar antes de produção).
-3. Deploy da função (CLI na pasta `supabase`, com `--use-api`):
+3. Rodar `supabase/card-confirm.sql` no SQL Editor (RPCs de
+   confirmação com cartão; só a service_role executa). **Antes** do
+   redeploy da função, que já chama estas RPCs.
+4. Rodar `supabase/order-freight.sql` no SQL Editor (colunas
+   `freight*` em `orders` + `create_order` com frete). Antes de
+   rodar, confira a definição atual com
+   `select pg_get_functiondef(oid) from pg_proc where proname =
+   'create_order';` — ela deve retornar o pedido com `order_no`.
+5. Deploy da função (CLI na pasta `supabase`, com `--use-api`):
    `supabase functions deploy card-charge --use-api`
-4. Salvar os secrets de **produção** no Supabase
+6. Salvar os secrets de **produção** no Supabase
    (`CIELO_MERCHANT_ID`, `CIELO_MERCHANT_KEY`,
    `CIELO_SOP_CLIENT_ID`, `CIELO_SOP_CLIENT_SECRET`) e
    `CIELO_SANDBOX=false`.
-5. No portal Cielo, habilitar o **Pix** no cadastro (só um tipo de
+7. No portal Cielo, habilitar o **Pix** no cadastro (só um tipo de
    Pix pode estar ativo por CNPJ) e cadastrar a URL de notificação
    (Post de Notificação, **a mesma do cartão** — um só webhook
    resolve os dois):
    `https://<project-ref>.supabase.co/functions/v1/card-charge?action=webhook`
    e selecionar o evento de mudança de status.
-6. Teste com Pix real (o plano do dono é um produto a R$ 1,00) e com
+8. Teste com Pix real (o plano do dono é um produto a R$ 1,00) e com
    cartão real.
 
 ## Limitação do sandbox (Pix)
@@ -184,18 +202,21 @@ para a conta do dono (não cai direto no BB).
 # Função (a partir desta pasta; --node-modules-dir=false porque a raiz
 # do projeto tem package.json dos testes jsdom do site):
 deno test --allow-all --node-modules-dir=false index.test.ts
-# Resultado em 10/12/2026: 30/30 — unitários (falsos, cartão + Pix)
-# + integração real no sandbox (SOP, venda 1x e 3x, negação, consulta,
-# void, handler; Pix Cielo2 recusado com Code 129 e Pix Simulado com
-# QR, consulta, void e handler fim-a-fim).
+# Resultado em 10/12/2026: 32/32 — unitários (falsos, cartão + Pix,
+# incluindo as RPCs de confirmação) + integração real no sandbox
+# (SOP, venda 1x e 3x, negação, consulta, void, handler; Pix Cielo2
+# recusado com Code 129 e Pix Simulado com QR, consulta, void e
+# handler fim-a-fim).
 ```
 
 Teste jsdom do checkout (`test.js`, na raiz do trabalho local):
-46/46 em 10/12/2026 — seletor Pix/cartão, Pix manual intacto (QR de
-verdade, sem banner de demonstração), SOP sem vazar número/CVV,
-CPF inválido, débito recusado, confirmação/negação do pedido, kit,
-parcelamento no produto, preços/frete sem mudança. **O site ainda
-não foi migrado para o Pix Cielo — outro agente cuida disso.**
+130/130 em 10/12/2026 — seletor Pix/cartão, Pix da Cielo (QR,
+código, polling, "Já paguei", expiração, erro sem fallback), SOP sem
+vazar número/CVV, CPF inválido, débito recusado, confirmação/negação
+do pedido, kit, parcelamento no produto, frete no `create_order`
+(valor, origem e destino, volta ao original sem o SQL, frete zero
+acima de R$ 149,99), sem boleto em lugar nenhum, preços/frete sem
+mudança.
 
 ## O que NÃO está aqui (próximos passos)
 

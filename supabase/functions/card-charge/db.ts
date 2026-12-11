@@ -262,3 +262,47 @@ export async function confirmKitPixPayment(
     .catch(() => undefined);
   return { result: res.result, code: res.code };
 }
+
+/** Chamada RPC genérica (o cliente Supabase da função, com a chave de
+ *  serviço). A confirmação com cartão usa as RPCs confirm_card_payment
+ *  e confirm_kit_card_payment (ver supabase/card-confirm.sql): a
+ *  confirmação acontece numa só transação no banco, em vez de vários
+ *  UPDATEs soltos na função. */
+export type RpcCall = (
+  name: string,
+  args: Record<string, unknown>,
+) => Promise<{ data: unknown; error: { message: string } | null }>;
+
+/** Confirma um PEDIDO pela RPC confirm_card_payment (trava em
+ *  card_paid_at IS NULL, no banco). Idempotente: confirmar de novo
+ *  devolve 'already-paid' sem duplicar nada. */
+export async function confirmOrderByRpc(
+  callRpc: RpcCall,
+  orderNo: string,
+  paymentId: string,
+): Promise<"confirmed" | "already-paid"> {
+  const { data, error } = await callRpc("confirm_card_payment", {
+    p_order_no: orderNo,
+    p_payment_id: paymentId,
+  });
+  if (error) throw new Error("confirmar pedido: " + error.message);
+  return data === "confirmed" ? "confirmed" : "already-paid";
+}
+
+/** Confirma um KIT pela RPC confirm_kit_card_payment (marca a cobrança,
+ *  confirma o consultor e emite o ID, tudo numa só transação).
+ *  Idempotente. */
+export async function confirmKitChargeByRpc(
+  callRpc: RpcCall,
+  paymentId: string,
+): Promise<{ result: "confirmed" | "already-paid"; code: string | null }> {
+  const { data, error } = await callRpc("confirm_kit_card_payment", {
+    p_payment_id: paymentId,
+  });
+  if (error) throw new Error("confirmar kit: " + error.message);
+  const d = (data ?? {}) as { result?: unknown; code?: unknown };
+  return {
+    result: d.result === "confirmed" ? "confirmed" : "already-paid",
+    code: typeof d.code === "string" && d.code ? d.code : null,
+  };
+}

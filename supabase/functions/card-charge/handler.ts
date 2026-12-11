@@ -39,12 +39,15 @@ import {
 import {
   confirmCardPayment,
   confirmKitCardPayment,
+  confirmKitChargeByRpc,
   confirmKitPixPayment,
+  confirmOrderByRpc,
   confirmPixPayment,
   type CardChargeRow,
   type CardDb,
   type CardOrderRow,
   type PixChargeRow,
+  type RpcCall,
 } from "./db.ts";
 import { notifyMail } from "./notify.ts";
 
@@ -936,6 +939,16 @@ export function buildDeps(): CardDeps {
   const sb = createClient(config.supabaseUrl, config.serviceRoleKey, {
     auth: { persistSession: false },
   });
+  // Chamadas RPC com a chave de serviço (a confirmação com cartão usa
+  // as RPCs confirm_card_payment / confirm_kit_card_payment, em
+  // supabase/card-confirm.sql).
+  const callRpc: RpcCall = async (name, args) => {
+    const r = await sb.rpc(name, args);
+    return {
+      data: r.data as unknown,
+      error: r.error ? { message: r.error.message } : null,
+    };
+  };
   const cols =
     "order_no,total,customer_email,customer_name,card_payment_id,card_status,card_paid_at,card_brand,card_last4,card_installments,pix_payment_id,pix_status,pix_txid,pix_paid_at,pix_expires_at";
   const mapOrder = (o: Record<string, unknown>): CardOrderRow => ({
@@ -976,12 +989,16 @@ export function buildDeps(): CardDeps {
       for (let t = 0; t < 20 && !code; t++) {
         const cand = "VIV" +
           String(100000 + Math.floor(Math.random() * 900000));
-        const { error: cerr } = await sb.from("consultants").update({
-          code: cand,
-          status: "ativo",
-          id_issued_at: now,
-        }).eq("id", consultantId).is("code", null);
-        if (!cerr) code = cand;
+        const { data: cdata, error: cerr } = await sb.from("consultants")
+          .update({
+            code: cand,
+            status: "ativo",
+            id_issued_at: now,
+          }).eq("id", consultantId).is("code", null).select("code");
+        // Só vale se a linha foi realmente gravada: sem .select, 0
+        // linhas atualizadas não dá erro e devolveria um código que
+        // não foi salvo (consultor que já tinha ID).
+        if (!cerr && Array.isArray(cdata) && cdata.length > 0) code = cand;
       }
     }
     return code;
@@ -1014,17 +1031,8 @@ export function buildDeps(): CardDeps {
       if (error) throw new Error("salvar cobrança: " + error.message);
     },
     async confirmOrder(orderNo, paymentId) {
-      const { data, error } = await sb.from("orders").update({
-        card_status: "2",
-        card_paid_at: new Date().toISOString(),
-      }).eq("order_no", orderNo).eq("card_payment_id", paymentId).is(
-        "card_paid_at",
-        null,
-      ).select("order_no");
-      if (error) throw new Error("confirmar pedido: " + error.message);
-      return Array.isArray(data) && data.length > 0
-        ? "confirmed"
-        : "already-paid";
+      // Confirmação pela RPC (trava em card_paid_at IS NULL, no banco).
+      return confirmOrderByRpc(callRpc, orderNo, paymentId);
     },
     async insertEvent(e) {
       const { error } = await sb.from("card_events").insert({
@@ -1089,21 +1097,9 @@ export function buildDeps(): CardDeps {
       if (error) throw new Error("salvar cobrança do kit: " + error.message);
     },
     async confirmKitCharge(paymentId) {
-      const { data, error } = await sb.from("card_charges").update({
-        status: "2",
-        paid_at: new Date().toISOString(),
-      }).eq("payment_id", paymentId).is("paid_at", null).select(
-        "payment_id,consultant_id",
-      );
-      if (error) throw new Error("confirmar kit: " + error.message);
-      if (!Array.isArray(data) || data.length === 0) {
-        return { result: "already-paid", code: null };
-      }
-      const consultantId = String(
-        (data[0] as Record<string, unknown>).consultant_id,
-      );
-      const code = await confirmKitConsultant(consultantId);
-      return { result: "confirmed", code };
+      // Confirmação pela RPC (marca a cobrança, confirma o consultor e
+      // emite o ID, tudo numa só transação no banco).
+      return confirmKitChargeByRpc(callRpc, paymentId);
     },
     // --- Pix Cielo ---
     async getOrderByPixPaymentId(paymentId) {

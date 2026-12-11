@@ -1818,6 +1818,12 @@ function sbMsg(error, fallback){
   if(/Database error querying schema/i.test(m)) return 'Não conseguimos entrar com este cadastro no momento. Tente de novo em instantes; se persistir, entre com o e-mail do cadastro na aba E-mail.';
   return m||fallback||'Algo deu errado. Tente de novo.';
 }
+// PostgREST devolve PGRST202 quando a função chamada (com estes
+// parâmetros) não existe no banco — é o sinal de que um SQL novo
+// (ex.: supabase/order-freight.sql) ainda não foi rodado.
+function rpcFunctionMissing(error){
+  return !!error && (error.code==='PGRST202' || /Could not find the function/i.test(String(error.message||'')));
+}
 function sbUi(){
   if(!sb) return;
   const sub=document.getElementById('officeSub');
@@ -3307,7 +3313,15 @@ const sponsor=(session&&sponsorRaw===session.code)?null:sponsorRaw;
 const selfPurchase=!!(session&&sponsorRaw===session.code);
 const confirmHtml=function(orderNo,pay,tot){ return '<p style="font-size:18px"><b>Pedido registrado!</b></p><p style="font-size:22px">Número do pedido: <b>'+esc(orderNo)+'</b></p><p>Total '+br(tot)+' (inclui frete '+(freightVal>0?br(freightVal):'grátis')+') — pagamento escolhido: '+esc(pay)+(pay==='Pix'?' — pague pelo QR Code ou código copia-e-cola; a confirmação é automática.':pay==='Cartão de crédito'?' — pagamento com cartão aguardando confirmação da Cielo.':'')+'</p><p><b>Próximo passo:</b> guarde o número do pedido. Você também pode acompanhar o pedido em <b>Rastrear Pedido</b> com este número.</p>'; };
 if(sb){
-  const r=await sb.rpc('create_order',{p_customer_name:nome,p_address:addr,p_payment:document.getElementById('ckPay').value,p_items:items,p_coupon:couponOn?'VIVARTH10':null,p_consultant_code:sponsor,p_customer_email:email||null,p_customer_phone:fone||null});
+  // Frete no total do pedido: o create_order com frete (sobrecarga em
+  // supabase/order-freight.sql) soma o frete no orders.total, para o
+  // valor cobrado (Pix e cartão) ser igual ao total mostrado ao
+  // cliente. Se o SQL ainda não foi rodado no banco, volta ao
+  // create_order original para não travar a venda (o frete fica fora
+  // do total, como antes).
+  const orderArgs={p_customer_name:nome,p_address:addr,p_payment:document.getElementById('ckPay').value,p_items:items,p_coupon:couponOn?'VIVARTH10':null,p_consultant_code:sponsor,p_customer_email:email||null,p_customer_phone:fone||null};
+  let r=await sb.rpc('create_order',Object.assign({},orderArgs,{p_freight:freightVal,p_freight_origin_cep:FREIGHT_ORIGIN_CEP,p_freight_dest_cep:cep,p_freight_uf:(fr&&fr.uf)||null}));
+  if(r.error&&rpcFunctionMissing(r.error)) r=await sb.rpc('create_order',orderArgs);
   if(r.error){ ckDone(); document.getElementById('ckOk').textContent=sbMsg(r.error,'Não foi possível registrar o pedido. Tente de novo.'); return; }
   // Guarda uma cópia local com os itens — é ela que mostra o nome dos
   // produtos em "Seus pedidos" (o resumo do banco ainda não devolve itens).

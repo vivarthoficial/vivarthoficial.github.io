@@ -20,12 +20,15 @@ import {
 import {
   confirmCardPayment,
   confirmKitCardPayment,
+  confirmKitChargeByRpc,
   confirmKitPixPayment,
+  confirmOrderByRpc,
   confirmPixPayment,
   type CardChargeRow,
   type CardDb,
   type CardOrderRow,
   type PixChargeRow,
+  type RpcCall,
 } from "./db.ts";
 import {
   makeHandler,
@@ -665,6 +668,73 @@ Deno.test("confirmCardPayment é idempotente", async () => {
   assertEquals(
     (await confirmKitCardPayment(kitF.db, kev)).result,
     "already-paid",
+  );
+});
+
+Deno.test("confirmOrderByRpc chama confirm_card_payment e mapeia o retorno", async () => {
+  const calls: Array<{ name: string; args: Record<string, unknown> }> = [];
+  const ok: RpcCall = async (name, args) => {
+    calls.push({ name, args });
+    return { data: "confirmed", error: null };
+  };
+  assertEquals(
+    await confirmOrderByRpc(ok, "VIV-TEST-1", "pay-1"),
+    "confirmed",
+  );
+  assertEquals(calls.length, 1);
+  assertEquals(calls[0].name, "confirm_card_payment");
+  assertEquals(calls[0].args, {
+    p_order_no: "VIV-TEST-1",
+    p_payment_id: "pay-1",
+  });
+  const already: RpcCall = async () => ({
+    data: "already-paid",
+    error: null,
+  });
+  assertEquals(
+    await confirmOrderByRpc(already, "VIV-TEST-1", "pay-1"),
+    "already-paid",
+  );
+  const failing: RpcCall = async () => ({
+    data: null,
+    error: { message: "function does not exist" },
+  });
+  await assertRejects(
+    () => confirmOrderByRpc(failing, "VIV-TEST-1", "pay-1"),
+    Error,
+    "confirmar pedido",
+  );
+});
+
+Deno.test("confirmKitChargeByRpc chama confirm_kit_card_payment e devolve o código", async () => {
+  const calls: Array<{ name: string; args: Record<string, unknown> }> = [];
+  const ok: RpcCall = async (name, args) => {
+    calls.push({ name, args });
+    return { data: { result: "confirmed", code: "VIV123456" }, error: null };
+  };
+  assertEquals(await confirmKitChargeByRpc(ok, "pay-kit-1"), {
+    result: "confirmed",
+    code: "VIV123456",
+  });
+  assertEquals(calls.length, 1);
+  assertEquals(calls[0].name, "confirm_kit_card_payment");
+  assertEquals(calls[0].args, { p_payment_id: "pay-kit-1" });
+  const already: RpcCall = async () => ({
+    data: { result: "already-paid", code: null },
+    error: null,
+  });
+  assertEquals(await confirmKitChargeByRpc(already, "pay-kit-1"), {
+    result: "already-paid",
+    code: null,
+  });
+  const failing: RpcCall = async () => ({
+    data: null,
+    error: { message: "function does not exist" },
+  });
+  await assertRejects(
+    () => confirmKitChargeByRpc(failing, "pay-kit-1"),
+    Error,
+    "confirmar kit",
   );
 });
 
