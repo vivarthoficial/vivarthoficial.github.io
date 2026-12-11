@@ -1119,10 +1119,10 @@ async function fillCheckout(dom, pay, cpf) {
     check('ordem Nº 1 a Nº 9', grid.textContent.indexOf('Bourbon') < grid.textContent.indexOf('Candy Noir') && grid.textContent.indexOf('Candy Noir') < grid.textContent.indexOf('Deep Freeze') && grid.textContent.indexOf('Deep Freeze') < grid.textContent.indexOf('Honey Noir') && grid.textContent.indexOf('Honey Noir') < grid.textContent.indexOf('Red Inferno') && grid.textContent.indexOf('Red Inferno') < grid.textContent.indexOf('Blush') && grid.textContent.indexOf('Blush') < grid.textContent.indexOf('Cardamom Wood') && grid.textContent.indexOf('Cardamom Wood') < grid.textContent.indexOf('Madeleine') && grid.textContent.indexOf('Madeleine') < grid.textContent.indexOf('Saffron Amber'));
     check('card enxuto sem descrição longa', !/cereja negra/i.test(grid.textContent) && !/Uma doçura rara/.test(grid.textContent) && !/Saída:/.test(grid.textContent));
     check('50 ml Parfum', /50 ml/.test(grid.textContent) && /Parfum/.test(grid.textContent));
-    check('grade só com foto, nome, valor e COMPRAR', grid.querySelectorAll('.autoral-card .buy').length === 9 && grid.querySelectorAll('.autoral-card img').length === 9);
+    check('grade só com foto, nome, valor e COMPRAR', grid.querySelectorAll('.autoral-card .buy').length === 10 && grid.querySelectorAll('.autoral-card img').length === 10);
     check('preço R$ 189,90', /R\$ 189,90/.test(grid.textContent), grid.textContent.slice(0, 200));
     check('imagem do produto no card', !!grid.querySelector('img'));
-    check('bolinha 12h nos 9 cards', grid.querySelectorAll('.fix-badge').length === 9 && [...grid.querySelectorAll('.fix-badge')].every(b => b.textContent === '12h' && b.title === 'Até 12h de fixação'));
+    check('bolinha 12h nos 10 cards', grid.querySelectorAll('.fix-badge').length === 10 && [...grid.querySelectorAll('.fix-badge')].every(b => b.textContent === '12h' && b.title === 'Até 12h de fixação'));
     const buyBtn = [...grid.querySelectorAll('button')].find(b => b.textContent === 'COMPRAR');
     check('botão COMPRAR existe', !!buyBtn);
     buyBtn.click(); await sleep(50);
@@ -1391,6 +1391,81 @@ async function fillCheckout(dom, pay, cpf) {
     await w.trackOrder({ preventDefault() {} }); await sleep(50);
     check('rastrear usa a RPC track_order', sbRpcCalls.some(c => c.name === 'track_order'));
     check('rastrear mostra envio e rastreio da RPC', /enviado/.test(w.document.getElementById('trcOk').textContent) && /BR999/.test(w.document.getElementById('trcOk').textContent));
+    w.close();
+  }
+
+
+  console.log('== produtos pelo painel (fase 2) ==');
+  {
+    // Catálogo vem do banco: produto novo do painel aparece na loja.
+    const dbRows = [
+      { id: 'novo-do-painel', name: 'Produto Novo do Painel', description: 'Cadastrado pelo dono', price: 49.90, consult_price: 24.95, pv: 25, category: 'Perfumes', image: null, stock: 10, active: true, sort_order: 0, extra: {} },
+      { id: 'bourbon-n1', name: 'Viva Art Bourbon Nº 1 — 50 ml', description: 'desc', price: 199.90, consult_price: 99.95, pv: 95, category: 'Viva Art', image: null, stock: null, active: true, sort_order: 1, extra: { fixacao: '12h', autoral: { nome: 'Viva Art Bourbon Nº 1', concentracao: 'Parfum', volume: '50 ml', familia: 'Amadeirada', descricao: 'desc autoral', notas: { saida: 'a', coracao: 'b', fundo: 'c' }, reguas: { intensidade: 80 } } } },
+    ];
+    const { dom } = makeDom({ fakeSb: true, rpcData: { public_products: dbRows } });
+    const w = dom.window; await sleep(300);
+    check('produto do banco aparece na loja', /Produto Novo do Painel/.test(w.document.getElementById('grid').textContent));
+    check('preço editado no painel vale na loja (199,90)', /199,90/.test(w.document.getElementById('grid').textContent));
+    w.location.hash = '#/perfumes-autorais'; w.route(); await sleep(50);
+    check('Viva Art do banco mantém foto do código (fallback de imagem)', /data:image\/jpeg/.test(w.document.getElementById('autoralGrid').innerHTML));
+    w.close();
+  }
+  {
+    // Banco vazio/sem SQL: fallback para o catálogo do código.
+    const { dom } = makeDom({ fakeSb: true, rpcData: { public_products: [] } });
+    const w = dom.window; await sleep(300);
+    check('banco vazio: loja usa catálogo do código (nunca vazia)', /Vivarth Gold/.test(w.document.getElementById('grid').textContent));
+    w.location.hash = '#/perfumes-autorais'; w.route(); await sleep(50);
+    const grid = w.document.getElementById('autoralGrid');
+    check('coleção Viva Art fecha 10 perfumes', grid.querySelectorAll('.autoral-card').length === 10, String(grid.querySelectorAll('.autoral-card').length));
+    check('Libre Éclat Nº 10 na aba com bolinha 12h', /Libre Éclat Nº 10/.test(grid.textContent) && /12h/.test(grid.textContent));
+    w.openModal('libre-eclat-n10'); await sleep(50);
+    check('modal do Libre Éclat com pirâmide e reguinhas', /lavanda francesa/i.test(w.document.body.textContent) && /Perfil da fragrância/.test(w.document.body.textContent));
+    w.close();
+  }
+  {
+    // Painel: aba Produtos lista, cadastra e desativa via RPCs do dono.
+    const adminRows = [
+      { id: 'gold00', name: 'Vivarth Gold Nº 00', description: '', price: 119.99, consult_price: 59.99, pv: 60, category: 'Perfumes', image: null, stock: null, active: true, sort_order: 0, extra: {}, deleted_at: null },
+    ];
+    const { dom, sbRpcCalls } = makeDom({ fakeSb: true, isAdmin: true, rpcData: {
+      admin_panel_data: { summary: {}, orders: [], consultants: [], customers: [], withdrawals_pending: [] },
+      admin_list_consultants: [], admin_list_products: adminRows,
+      admin_upsert_product: {}, admin_set_product_active: true, public_products: [],
+    } });
+    const w = dom.window; await sleep(300);
+    w.location.hash = '#/admin'; w.route(); await sleep(150);
+    check('painel tem abas intuitivas', !!w.document.querySelector('[data-tab-btn="produtos"]') && !!w.document.querySelector('[data-tab-btn="pedidos"]') && !!w.document.querySelector('[data-tab-btn="configuracoes"]'));
+    w.adminShowTab('produtos'); await sleep(100);
+    check('aba Produtos lista o catálogo do banco', /Vivarth Gold Nº 00/.test(w.document.getElementById('adminProducts').textContent));
+    check('aba Produtos esconde o resumo', w.document.getElementById('adminPanel').style.display === 'none');
+    w.adminNewProduct(); await sleep(50);
+    w.document.getElementById('apName').value = 'Perfume Teste Novo';
+    w.document.getElementById('apPrice').value = '149,90';
+    await w.adminSaveProduct({ preventDefault() {} }); await sleep(100);
+    const up = sbRpcCalls.find(c => c.name === 'admin_upsert_product');
+    check('cadastrar produto chama admin_upsert_product com preço certo', !!up && up.args.p.name === 'Perfume Teste Novo' && up.args.p.price === 149.90 && up.args.p.id === 'perfume-teste-novo');
+    await w.adminSetProductActive('gold00', false); await sleep(50);
+    check('desativar produto chama o RPC certo', sbRpcCalls.some(c => c.name === 'admin_set_product_active' && c.args.p_id === 'gold00' && c.args.p_active === false));
+    w.close();
+  }
+
+
+  {
+    // Body Splash Collection: aba própria reaproveitando os itens da loja.
+    const { dom } = makeDom({ fakeSb: true, rpcData: { public_products: [] } });
+    const w = dom.window; await sleep(300);
+    check('menu tem Body Splash Collection', /href="#\/body-splash"/.test(w.document.body.innerHTML));
+    w.location.hash = '#/body-splash'; w.route(); await sleep(50);
+    check('#/body-splash abre a coleção', w.document.getElementById('view-bodysplash').classList.contains('on'));
+    const bs = w.document.getElementById('bsGrid');
+    check('coleção lista os body splashes existentes + Golden Bee', bs.querySelectorAll('.card').length === 4 && /Golden Bee/.test(bs.textContent) && /Body Splash Vivarth N-00/.test(bs.textContent), String(bs.querySelectorAll('.card').length));
+    check('Golden Bee R$ 129,99 comprável', /129,99/.test(bs.textContent));
+    w.openModal('golden-bee'); await sleep(50);
+    check('modal do Golden Bee com pirâmide e reguinhas', /mel dourado/i.test(w.document.body.textContent) && /Perfil da fragrância/.test(w.document.body.textContent));
+    w.closeModal(); await sleep(50);
+    w.add('golden-bee', 1); await sleep(50);
+    check('Golden Bee entra na sacola', /Golden Bee/.test(w.document.getElementById('cartItems').textContent));
     w.close();
   }
 
