@@ -549,6 +549,14 @@ async function fillCheckout(dom, pay, cpf) {
     check('SOP em sandbox, sem tokenizar no servidor', sopCalls[0] && sopCalls[0].environment === 'sandbox' && sopCalls[0].enableTokenize === false);
     check('onToken recebe PaymentToken + CPF + parcelas', !!token && token.paymentToken === 'tok-fake-123' && token.cpf === '12345678909' && token.installments === 1, JSON.stringify(token));
     check('modal fecha após tokenizar', !doc.getElementById('cardModal'));
+
+    // Home espelhando o modelo: benefícios, atalhos e prateleiras (2026-12-11)
+    check('topo: faixa de benefícios', /3x sem juros/.test(w.document.querySelector('.topBenefits').textContent) && /Pix/.test(w.document.querySelector('.topBenefits').textContent));
+    check('atalhos de categoria em círculos', w.document.querySelectorAll('.catShortcuts .catShort').length >= 6 && !!w.document.querySelector('.catShortcuts a[href="#/perfumes-autorais"]') && !!w.document.querySelector('.catShortcuts a[href="#/body-splash"]'));
+    w.render(); await sleep(30);
+    check('prateleira Lançamentos Viva Art com os 10', w.document.querySelectorAll('#shelfVivaArt .card').length === 10);
+    check('prateleira Body Splash Collection só com os 3', w.document.querySelectorAll('#shelfBodySplash .card').length === 3 && /Golden Bee/.test(w.document.getElementById('shelfBodySplash').textContent));
+    check('prateleira Kits e Presentes', w.document.querySelectorAll('#shelfKits .card').length >= 1);
     w.close();
   }
 

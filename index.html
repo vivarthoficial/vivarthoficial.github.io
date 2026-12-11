@@ -601,10 +601,19 @@ section{margin:34px 0}
  .consultorBlock ul{grid-template-columns:1fr}
  .topbar{font-size:13px}
 }
+.catShortcuts{max-width:1200px;margin:20px auto 4px;padding:0 16px;display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.catShortcuts::-webkit-scrollbar{display:none}
+.catShort{flex:0 0 auto;width:92px;text-align:center;text-decoration:none;color:#111;font-size:13px;font-weight:700}
+.catShort .circ{width:78px;height:78px;margin:0 auto 7px;border-radius:50%;overflow:hidden;border:2px solid var(--gold2,#c9a227);background:var(--beige,#faf6ec);display:flex;align-items:center;justify-content:center;font-size:26px}
+.catShort .circ img{width:100%;height:100%;object-fit:cover}
+.shelfHead{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.shelfHead a{font-size:14px;font-weight:800;white-space:nowrap}
+.topBenefits{display:flex;gap:22px;flex-wrap:wrap;justify-content:center}
+@media(max-width:700px){.topBenefits{gap:10px}.catShort{width:78px}.catShort .circ{width:66px;height:66px}}
 </style>
 </head>
 <body>
-<div class="topbar"><span id="topbarText">Frete <b>GRÁTIS</b> nas compras a partir de <b>R$ 149,99</b> para todo o Brasil</span><span><a href="#/consultor">SEJA UM CONSULTOR</a> &nbsp;·&nbsp; <a class="office-link" href="#/escritorio">Escritório Virtual</a> &nbsp;·&nbsp; <a class="office-link" href="#/rastrear">Rastrear pedido</a></span></div>
+<div class="topbar"><span class="topBenefits"><span id="topbarText">Frete <b>GRÁTIS</b> a partir de <b>R$ 149,99</b></span><span>Parcele em até <b>3x sem juros</b></span><span>Pague no <b>Pix</b> ou cartão</span></span><span><a href="#/consultor">SEJA UM CONSULTOR</a> &nbsp;·&nbsp; <a class="office-link" href="#/escritorio">Escritório Virtual</a> &nbsp;·&nbsp; <a class="office-link" href="#/rastrear">Rastrear pedido</a></span></div>
 <header>
 <button class="hbtn menuBtn" onclick="document.querySelector('nav').classList.toggle('open')" aria-label="Abrir menu">☰</button><a class="brand" href="#/" aria-label="Vivarth — página inicial"><span class="logoimg"><img src="img/logo-oficial-horizontal.png" alt="Vivarth"></span></a>
 <div class="search"><input id="q" type="search" aria-label="Buscar produtos" placeholder="O que você procura hoje?" oninput="render()" onkeydown="if(event.key==='Enter'){event.preventDefault();submitSearch();}"><button type="button" onclick="submitSearch()" aria-label="Buscar">Buscar</button></div>
@@ -633,9 +642,21 @@ section{margin:34px 0}
 <div class="trustItem"><div class="tic">🚚</div><b>Frete grátis</b><span>Nas compras a partir de R$ 149,99</span></div>
 <div class="trustItem"><div class="tic">💳</div><b>Até 3x sem juros</b><span>No cartão de crédito</span></div>
 </section>
+<nav class="catShortcuts" aria-label="Categorias em destaque">
+<a class="catShort" href="#/perfumes-autorais"><span class="circ"><img src="img/banner-eclipse.jpg" alt=""></span>Viva Art</a>
+<a class="catShort" href="#/body-splash"><span class="circ">✨</span>Body Splash Collection</a>
+<a class="catShort" href="#/?cat=Perfumes"><span class="circ"><img src="img/gold-00.jpg" alt=""></span>Perfumes</a>
+<a class="catShort" href="#/?cat=Perfumes%20de%20Nicho"><span class="circ"><img src="img/arte-de-viver.jpg" alt=""></span>Nicho</a>
+<a class="catShort" href="#/?cat=Kits"><span class="circ">🎁</span>Kits e Presentes</a>
+<a class="catShort" href="#/?cat=Suplementa%C3%A7%C3%A3o%20%2F%20Nutri%C3%A7%C3%A3o"><span class="circ"><img src="img/thermo-pro-1.jpg" alt=""></span>Suplementação</a>
+<a class="catShort" href="#/?cat=Lan%C3%A7amentos"><span class="circ">★</span>Lançamentos</a>
+</nav>
 <section class="launch-feature"><img src="img/arte-de-viver.jpg" alt="فن العيش — perfume de nicho, frasco inspirado no Museu do Futuro de Dubai"><div><span class="line-label">Lançamento em breve · Perfume de Nicho</span><h2><span dir="rtl" lang="ar">فن العيش</span></h2><p>Perfume de nicho, com frasco inspirado no Museu do Futuro de Dubai. Preço e data de lançamento a definir.</p><button class="btn gold" onclick="notifyLaunch('arteviver')">Avise-me quando lançar</button> <button class="hbtn" onclick="openModal('arteviver')">Ver detalhes</button></div></section>
 <main>
 <section><h2 class="center" id="homeHeading">Para Você</h2><p class="sub center" id="homeIntro">Perfumes, body splashes e cuidados com qualidade — compre com segurança e receba em casa.</p><p class="sub center"><a href="#/?cat=Todos" onclick="showAllProducts(event)"><b>VER TUDO →</b></a></p><div class="shelf" id="shelfPara" style="margin-top:14px"></div></section>
+<section><div class="shelfHead"><h2>Lançamentos Viva Art</h2><a href="#/perfumes-autorais">Ver tudo →</a></div><div class="shelf" id="shelfVivaArt"></div></section>
+<section><div class="shelfHead"><h2>Body Splash Collection</h2><a href="#/body-splash">Ver tudo →</a></div><div class="shelf" id="shelfBodySplash"></div></section>
+<section><div class="shelfHead"><h2>Kits e Presentes</h2><a href="#/?cat=Kits">Ver tudo →</a></div><div class="shelf" id="shelfKits"></div></section>
 <section class="consultorBlock"><div><span class="line-label" style="color:var(--gold2)">Empreenda com a Vivarth</span><h2>Seja um Consultor Vivarth</h2><p>Revenda produtos de qualidade com o desconto do seu kit (20%, 30% ou 50%), tenha seu próprio link de indicação e entre no multinível com suporte de verdade — você não fica sozinho.</p><ul><li><b>Suporte e treinamento</b>Orientação para começar e materiais de apoio no Escritório Virtual.</li><li><b>Escritório Virtual</b>Sua rede, pedidos, pontos e ganhos acompanhados em um só lugar.</li><li><b>Seu link de indicação</b>Compartilhe e acompanhe quem se cadastra com você.</li><li><b>Comece com um kit</b>Kits a partir de R$ 299,99, no Pix ou cartão em até 3x sem juros.</li></ul></div><div class="consultorCtas"><a class="main" href="#/consultor">Quero ser consultor</a><a class="alt" href="#/escritorio">Já sou consultor — Escritório Virtual</a><p class="fine">Valores de exemplo do plano não são promessa de renda ou ganho garantido. Resultados dependem de vendas e do seu trabalho.</p></div></section>
 <section id="secLinhas"><h2>Nossas Linhas</h2><div class="lines">
 <div class="line gold"><img src="img/gold-00.jpg" alt="Vivarth Gold Nº 00"><h3>Vivarth Gold</h3><p>Perfumes numerados Nº 00 a 99. R$ 119,99.</p><a href="#secGold"><b>Conhecer a linha →</b></a></div>
@@ -4102,6 +4123,9 @@ function render(){
  var shelf=function(ids){return ids.map(byId).filter(Boolean).map(card).join('');};
  document.getElementById('shelfPara').innerHTML=shelf(['golden-bee','gold00','gold01','gold02']);
  document.getElementById('shelfNew').innerHTML=shelf(['bs01','bs02','gold03','gold04']);
+ var _va=document.getElementById('shelfVivaArt'); if(_va) _va.innerHTML=shelf(['bourbon-n1','candy-noir-n2','deep-freeze-n3','honey-noir-n4','red-inferno-n5','blush-n6','cardamom-wood-n7','madeleine-n8','saffron-amber-n9','libre-eclat-n10']);
+ var _bs=document.getElementById('shelfBodySplash'); if(_bs) _bs.innerHTML=shelf(['golden-bee','ruby-glow','purple-dream']);
+ var _kt=document.getElementById('shelfKits'); if(_kt) _kt.innerHTML=shelf(['kitb','kiti','kitp']);
  var lastEl=document.getElementById('secLast');
  if(seen.length){ lastEl.style.display='block'; document.getElementById('shelfLast').innerHTML=seen.map(id=>PRODUCTS.find(p=>p.id===id)).filter(Boolean).map(card).join(''); } else { lastEl.style.display='none'; }
  document.getElementById('cartN').textContent=cart.reduce((a,i)=>a+i.qty,0); const fn=document.getElementById('favN'); if(fn) fn.textContent=favs.length; updateHeaderAccount(); updateSponsorBar();
