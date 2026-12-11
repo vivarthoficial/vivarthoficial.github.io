@@ -239,7 +239,7 @@ async function fillCheckout(dom, pay, cpf) {
     check('seletor tem Pix e Cartão de crédito', radios.length === 2 && radios.includes('Pix') && radios.includes('Cartão de crédito'), radios.join(','));
     check('Pix é o padrão', doc.getElementById('ckPay').value === 'Pix');
     check('nota fala dos dois meios', (doc.getElementById('ckPayNote').textContent || '').includes('Pix') && (doc.getElementById('ckPayNote').textContent || '').includes('QR Code'));
-    check('nota do Pix fala da Cielo', /Cielo/.test(doc.getElementById('ckPayNote').textContent || ''));
+    check('nota do Pix sem citar operadora', /Pix/.test(doc.getElementById('ckPayNote').textContent || '') && !/Cielo/.test(doc.getElementById('ckPayNote').textContent || ''));
     const cpfWrap = doc.getElementById('ckCpfWrap');
     check('campo CPF existe no checkout', !!doc.getElementById('ckCpf'));
     check('campo CPF visível com Pix (padrão)', !!cpfWrap && cpfWrap.style.display !== 'none');
@@ -306,7 +306,7 @@ async function fillCheckout(dom, pay, cpf) {
     }
     if (modal) {
       const txt = modal.textContent || '';
-      check('selo é Pix Cielo', /Pix\s*•\s*Cielo/.test(txt));
+      check('selo é só Pix, sem operadora', /Pix/.test(txt) && !/Cielo/.test(txt));
       check('sem banner de demonstração', !/DEMONSTRAÇÃO/i.test(txt));
       check('sem menção ao Banco do Brasil', !/Banco do Brasil/.test(txt));
       const img = doc.querySelector('#pixQrModal img[alt="QR Code Pix"]');
@@ -557,6 +557,39 @@ async function fillCheckout(dom, pay, cpf) {
     check('prateleira Lançamentos Viva Art com os 10', w.document.querySelectorAll('#shelfVivaArt .card').length === 10);
     check('prateleira Body Splash Collection só com os 3', w.document.querySelectorAll('#shelfBodySplash .card').length === 3 && /Golden Bee/.test(w.document.getElementById('shelfBodySplash').textContent));
     check('prateleira Kits e Presentes', w.document.querySelectorAll('#shelfKits .card').length >= 1);
+
+    // Auditoria celular + correções do dono (2026-12-11)
+    const _vis = w.document.body.cloneNode(true); _vis.querySelectorAll('script,style').forEach(e=>e.remove()); check('sem "Cielo" visível no corpo da página', !/Cielo/.test(_vis.textContent));
+    check('home sem Nossas Linhas/Gold numerado/em breve de nicho', !w.document.getElementById('secLinhas') && !w.document.getElementById('secGold') && !/Avise-me quando lançar|pesquise o número|Nossas Linhas/.test(w.document.getElementById('view-loja').textContent));
+    check('nota do desconto de consultor sob o carrossel', /até 50% para consultores/.test(w.document.querySelector('.heroNote').textContent));
+    const bsShelf = w.document.getElementById('shelfBodySplash');
+    check('selo 12h só na Viva Art (fora do Body Splash)', !bsShelf.querySelector('.fix-badge') && !/12h/.test(bsShelf.textContent) && w.document.querySelectorAll('#shelfVivaArt .fix-badge').length === 10);
+    check('PV escondido do visitante', !/PV/.test(w.document.getElementById('shelfKits').textContent) && !/PV/.test(w.document.getElementById('shelfPara').textContent));
+    check('parcelas fecham o total (59,99)', w.instText(59.99) === 'em até 3x sem juros: 2x de R$ 20,00 + 1x de R$ 19,99', w.instText(59.99));
+    check('parcelas exatas mantêm formato curto', w.instText(99.99) === 'em até 3x de R$ 33,33 sem juros', w.instText(99.99));
+    const q2 = w.document.getElementById('q'); q2.value = 'xyzzy-nada'; w.render(); await sleep(20);
+    check('busca sem resultado: título, contagem e limpar', /Resultados para/.test(w.document.getElementById('prodHeading').textContent) && /0 produtos/.test(w.document.getElementById('prodCount').textContent) && w.document.getElementById('clearSearchBtn').style.display !== 'none' && !!w.document.querySelector('#grid .emptyMsg'));
+    w.clearSearch(); await sleep(20);
+    check('limpar busca / ver todos limpa o campo', q2.value === '' && w.document.getElementById('prodHeading').textContent === 'Produtos');
+    q2.value = 'Golden'; w.render(); await sleep(20);
+    check('busca com resultado mostra contagem', /Resultados para/.test(w.document.getElementById('prodHeading').textContent) && /produto/.test(w.document.getElementById('prodCount').textContent));
+    w.clearSearch(); await sleep(20);
+    w.eval('cart.length=0; render();'); w.toggleCart(true); await sleep(20);
+    check('sacola vazia sem checkout', /sacola está vazia/.test(w.document.getElementById('cartItems').textContent) && /Continuar comprando/.test(w.document.getElementById('cartItems').textContent) && w.document.getElementById('ckWrap').style.display === 'none');
+    w.toggleCart(false); await sleep(20);
+    w.openModal('golden-bee'); await sleep(30);
+    check('modal Body Splash sem selo 12h e sem Fechar órfão', w.document.getElementById('mFixBadge').style.display === 'none' && w.document.getElementById('mFixNote').style.display === 'none' && !Array.prototype.some.call(w.document.querySelectorAll('#modal button'), b => b.textContent.trim() === 'Fechar'));
+    check('modal foto única sem miniatura duplicada', w.document.getElementById('mThumbs').innerHTML === '');
+    w.closeModal(); await sleep(30);
+    w.openModal('bourbon-n1'); await sleep(30);
+    check('modal Viva Art com nota 12h', w.document.getElementById('mFixNote').style.display !== 'none' && /12h de fixação/.test(w.document.getElementById('mFixNote').textContent));
+    w.closeModal(); await sleep(30);
+    check('consultor: 4 etapas e sem promessa de mil reais', /4 etapas para ser consultor/.test(w.document.getElementById('view-consultor').textContent) && !/MIL REAIS/.test(w.document.getElementById('view-consultor').textContent) && /sem promessa de renda/.test(w.document.getElementById('view-consultor').textContent));
+    check('escritório: rótulos fixos e mostrar senha', !!w.document.getElementById('loginIdLabel') && /Senha/.test(w.document.getElementById('officeLogin').textContent) && !!w.document.querySelector('#officeLogin .passToggle'));
+    w.togglePass('loginPass', w.document.querySelector('#officeLogin .passToggle'));
+    check('mostrar senha alterna o tipo', w.document.getElementById('loginPass').type === 'text');
+    w.togglePass('loginPass', w.document.querySelector('#officeLogin .passToggle'));
+    check('rodapé: copyright com ano e sem valores de exemplo', /© 2026 Vivarth/.test(w.document.querySelector('footer').textContent) && !/Valores de exemplo/.test(_vis.textContent));
     w.close();
   }
 
@@ -676,7 +709,7 @@ async function fillCheckout(dom, pay, cpf) {
     dom.window.openModal('gold00');
     await sleep(50);
     const inst = (dom.window.document.getElementById('mInst') || {}).textContent || '';
-    check('modal do produto mostra 3x sem juros', /3x de .* sem juros no cartão/.test(inst), inst);
+    check('modal do produto mostra 3x sem juros', /3x sem juros.*no cartão/.test(inst), inst);
     dom.window.close();
   }
 
@@ -1662,7 +1695,7 @@ async function fillCheckout(dom, pay, cpf) {
     q.value = ''; w.render(); await sleep(30);
     check('home sem faixa amarela de confiança', !w.document.querySelector('.trustStrip'));
     check('home sem bloco Empreenda/Seja Consultor', !w.document.querySelector('.consultorBlock'));
-    check('rodapé com selos de confiança', /Compra protegida/.test(w.document.querySelector('.footTrust').textContent) && /Pagamento seguro/.test(w.document.querySelector('.footTrust').textContent));
+    check('rodapé sem selos/faixas de confiança', !w.document.querySelector('.footTrust') && !/Compra protegida|Pagamento seguro/.test(w.document.querySelector('footer').textContent));
 
     // Cadastro completo + Meu site (2026-12-11)
     const formHtml = w.adminProductFormHtml({ id: 'x', name: 'X', stock: 10, sku: 'SKU-9', weight_g: 350, height_cm: 12, width_cm: 8, length_cm: 8 });
@@ -1680,7 +1713,7 @@ async function fillCheckout(dom, pay, cpf) {
     check('carrossel: cliques levam a loja, Viva Art e presentes', natalSlides[0].getAttribute('href') === '#/?cat=Perfumes' && natalSlides[1].getAttribute('href') === '#/perfumes-autorais' && natalSlides[2].getAttribute('href') === '#/?cat=Kits');
     check('carrossel: fundo desfocado da própria arte', Array.prototype.every.call(natalSlides, s => /data:image/.test(s.querySelector('.bgBlur').style.backgroundImage)));
     check('carrossel: setinhas e bolinhas presentes', !!hero.querySelector('.heroArrow.prev') && !!hero.querySelector('.heroArrow.next') && hero.querySelectorAll('.dots button').length === 3);
-    hero.dispatchEvent(new w.MouseEvent('mouseenter',{bubbles:true})); w.slideGo(1); await sleep(20);
+    w.slide(0); hero.dispatchEvent(new w.MouseEvent('mouseenter',{bubbles:true})); w.slideGo(1); await sleep(20);
     check('carrossel: setinha avança para o banner 2', natalSlides[1].classList.contains('on') && hero.querySelectorAll('.dots button')[1].classList.contains('on'));
     w.slideGo(-1); w.slideGo(-1); await sleep(20);
     check('carrossel: setinha volta e gira para o banner 3', natalSlides[2].classList.contains('on'));
@@ -1695,17 +1728,17 @@ async function fillCheckout(dom, pay, cpf) {
     check('carrossel: swipe para a esquerda avança o banner', natalSlides[1].classList.contains('on'));
     check('carrossel: título da capa oculto sobre a arte', w.document.getElementById('heroOv1').hidden === true);
     check('celular: menu hambúrguer com Entrar, Escritório e Favoritos', w.document.querySelectorAll('nav .menuOnly').length >= 4 && /Entre ou Cadastre-se/.test(w.document.querySelector('nav').textContent) && /Escritório Virtual/.test(w.document.querySelector('nav').textContent) && /Favoritos/.test(w.document.querySelector('nav').textContent));
-    check('busca com lupinha', /🔍/.test(w.document.querySelector('.search button').textContent));
+    check('busca com lupa em SVG (sem emoji)', !!w.document.querySelector('.search button svg') && !/🔍/.test(w.document.querySelector('.search button').textContent));
     const strip = w.document.querySelector('.benefitsStrip');
-    check('faixinha de benefícios rolável', !!strip && /3x sem juros/.test(strip.textContent) && !/10x/.test(strip.textContent) && /Frete grátis nas compras a partir de R\$ 149,99/.test(strip.textContent) && /Envio rápido para todo o Brasil/.test(strip.textContent) && /PRIMEIRACOMPRA/.test(strip.textContent));
+    check('faixinha de benefícios rolável', !!strip && /3x sem juros/.test(strip.textContent) && !/10x/.test(strip.textContent) && /Frete grátis nas compras a partir de R\$ 149,99/.test(strip.textContent) && /Envio rápido para todo o Brasil/.test(strip.textContent) && !/PRIMEIRACOMPRA/.test(strip.textContent));
     check('seção Para presentear', /Para presentear/.test(w.document.getElementById('view-loja').textContent));
     check('topo mostra frete grátis dinâmico', /Frete grátis a partir de/.test(w.document.getElementById('topbarText').textContent) && !!w.document.getElementById('topFreteFill'));
     check('menu tem Quero ser consultor', /Quero ser consultor/.test(w.document.querySelector('nav').textContent));
     check('prateleiras com setas', w.document.querySelectorAll('.shelfArrow').length >= 2);
-    check('card mostra parcelamento 3x', /em até 3x de/.test(w.document.querySelector('#shelfKits').textContent));
+    check('card mostra parcelamento 3x', /em até 3x sem juros/.test(w.document.querySelector('#shelfKits').textContent));
     check('linhas com conheça a linha', w.document.querySelectorAll('.knowLine').length >= 2);
     check('cupom final com botão Aproveitar', /Aproveitar/.test(w.document.querySelector('.coupon').textContent));
-    check('rodapé com central de atendimento e CNPJ', /Central de Atendimento/.test(w.document.body.textContent) && w.document.body.textContent.includes('41.993.477/0001-00'));
+    check('rodapé com central de atendimento e CNPJ', /Central de atendimento/.test(w.document.body.textContent) && w.document.body.textContent.includes('41.993.477/0001-00'));
     check('banner do meio pronto e oculto', !!w.document.getElementById('midBanner') && w.document.getElementById('midBanner').hidden === true);
     check('cupom PRIMEIRACOMPRA anunciado na home', /PRIMEIRACOMPRA/.test(w.document.querySelector('.coupon').textContent));
     w.slide(0); await sleep(10);
