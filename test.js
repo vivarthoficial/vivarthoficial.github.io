@@ -575,7 +575,9 @@ async function fillCheckout(dom, pay, cpf) {
     check('busca com resultado mostra contagem', /Resultados para/.test(w.document.getElementById('prodHeading').textContent) && /produto/.test(w.document.getElementById('prodCount').textContent));
     w.clearSearch(); await sleep(20);
     w.eval('cart.length=0; render();'); w.toggleCart(true); await sleep(20);
-    check('sacola vazia sem checkout', /sacola está vazia/.test(w.document.getElementById('cartItems').textContent) && /Continuar comprando/.test(w.document.getElementById('cartItems').textContent) && w.document.getElementById('ckWrap').style.display === 'none');
+    check('sacola vazia sem checkout e sem linha de frete', /sacola está vazia/.test(w.document.getElementById('cartItems').textContent) && /Continuar comprando/.test(w.document.getElementById('cartItems').textContent) && w.document.getElementById('ckWrap').style.display === 'none' && w.document.getElementById('shipInfo').innerHTML === '' && w.document.querySelector('#drawer .shipbar').style.display === 'none');
+    check('linhas no celular: 2 cards inteiros, nome sem cortar', /\.catShort\{flex:0 0 calc\(\(100% - 12px\)\/2\);min-width:0;scroll-snap-align:start\}/.test(HTML) && /\.catShort \.catName\{max-width:100%;text-align:center;overflow-wrap:break-word\}/.test(HTML));
+    check('home no padrão do modelo: PARA PRESENTEAR + banner LANÇAMENTOS + cupom', !!w.document.querySelector('section.presentear #shelfKits') && !!w.document.querySelector('a.launchBanner[href="#/perfumes-autorais"]') && /Lançamentos/.test(w.document.querySelector('.launchBanner').textContent) && !!w.document.querySelector('section.coupon .code'));
     w.toggleCart(false); await sleep(20);
     w.openModal('golden-bee'); await sleep(30);
     check('modal Body Splash sem selo 12h e sem Fechar órfão', w.document.getElementById('mFixBadge').style.display === 'none' && w.document.getElementById('mFixNote').style.display === 'none' && !Array.prototype.some.call(w.document.querySelectorAll('#modal button'), b => b.textContent.trim() === 'Fechar'));

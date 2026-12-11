@@ -790,8 +790,9 @@ footer .socialLinks{display:flex;gap:14px;flex-wrap:wrap}
  .benefitsStrip{padding:6px 0 2px}
  .benefitItem{padding:6px 30px}
  .benefitDots{padding-bottom:6px}
- .catShortcuts{gap:12px;padding:4px 12px}
- .catShort{flex:0 0 calc(50% - 6px)}
+ .catShortcuts{gap:12px;padding:4px 12px;scroll-snap-type:x mandatory;scroll-padding-left:12px}
+ .catShort{flex:0 0 calc((100% - 12px)/2);min-width:0;scroll-snap-align:start}
+ .catShort .catName{max-width:100%;text-align:center;overflow-wrap:break-word}
  .catShort .circ{width:100%;height:auto;aspect-ratio:4/3;border-radius:16px}
  .shelf .card{flex-basis:62%}
  .ph{height:180px}
@@ -800,6 +801,37 @@ footer .socialLinks{display:flex;gap:14px;flex-wrap:wrap}
  #mBuy{display:none}
  .drawer{width:100vw}
  footer{padding-bottom:110px}
+}
+
+/* Aproximação do modelo (2026-12-11): estrutura igual, cores Vivarth */
+@media(min-width:701px){
+ nav{background:#111;border-bottom:none}
+ nav a{color:#fff;letter-spacing:.4px}
+ nav a:hover,nav a.on{background:var(--gold2);color:#111}
+ .hero{max-width:1200px;margin:14px auto 0;border-radius:18px;overflow:hidden}
+ .catShortcuts{gap:14px;padding:6px 16px}
+ .catShort{flex:0 0 168px;width:168px;font-size:15px;display:flex;flex-direction:column;align-items:center;gap:3px;scroll-snap-align:start}
+ .catShort .circ{width:100%;height:126px;border-radius:16px;border:none}
+ .catShort .catName{max-width:100%;text-align:center;overflow-wrap:break-word}
+ .knowLine{display:block;font-size:13px;font-weight:600;text-decoration:underline;text-decoration-color:var(--gold2);text-decoration-thickness:2px;text-underline-offset:3px}
+ section{margin:38px 0}
+ .shelfHead{margin-bottom:12px}
+ .shelfHead h2,.homeHeading{font-size:28px;letter-spacing:.2px}
+}
+.presentear .shelfHead{flex-direction:column;align-items:center;text-align:center;gap:2px}
+.presentear .shelfHead h2{text-transform:uppercase;letter-spacing:2px}
+.launchBanner{display:block;background:linear-gradient(100deg,#111 55%,#8a6d00);color:#fff;text-align:center;text-decoration:none;border-radius:18px;padding:26px 18px;margin:38px 0}
+.launchBanner b{display:block;font-size:26px;letter-spacing:3px;text-transform:uppercase}
+.launchBanner span{display:block;margin-top:6px;font-size:15px;font-weight:700;color:var(--gold2);text-transform:uppercase;letter-spacing:1px}
+.card .price{font-size:22px}
+.card .buy{padding:13px;letter-spacing:.6px;text-transform:uppercase}
+.card .inst{margin:2px 0 8px}
+@media(max-width:700px){
+ section{margin:30px 0}
+ .launchBanner{margin:30px 0;padding:22px 14px;border-radius:16px}
+ .launchBanner b{font-size:21px;letter-spacing:2px}
+ .coupon h2{font-size:24px}
+ .shelfHead{margin-bottom:10px}
 }
 </style>
 </head>
@@ -848,12 +880,13 @@ footer .socialLinks{display:flex;gap:14px;flex-wrap:wrap}
 <section><h2 class="center" id="homeHeading">Para Você</h2><p class="sub center" id="homeIntro">Perfumes, body splashes e cuidados com qualidade — compre com segurança e receba em casa.</p><p class="sub center"><a href="#/?cat=Todos" onclick="showAllProducts(event)"><b>VER TUDO →</b></a></p><div class="shelf" id="shelfPara" style="margin-top:14px"></div></section>
 <section><div class="shelfHead"><h2>Lançamentos Viva Art</h2><a href="#/perfumes-autorais">Ver tudo →</a></div><div class="shelf" id="shelfVivaArt"></div></section>
 <section><div class="shelfHead"><h2>Body Splash Collection</h2><a href="#/body-splash">Ver tudo →</a></div><p class="sub">Linha premium de body splashes (200 ml) — diferente da linha Body Splash comum.</p><div class="shelf" id="shelfBodySplash"></div></section>
-<section><div class="shelfHead"><h2>Para presentear</h2><a href="#/?cat=Kits">Ver tudo →</a></div><div class="shelf" id="shelfKits"></div></section>
+<section class="presentear"><div class="shelfHead"><h2>Para presentear</h2><a href="#/?cat=Kits">Ver tudo →</a></div><div class="shelf" id="shelfKits"></div></section>
 <section id="secProdutos" style="display:none"><div class="searchHead"><h2 id="prodHeading">Produtos</h2><span id="prodCount" class="sub" style="margin:0"></span><button type="button" class="hbtn" id="clearSearchBtn" style="display:none" onclick="clearSearch()">Limpar busca</button></div>
 <div class="tabs" id="tabs"></div><div class="grid" id="grid"></div></section>
 <!-- Banner do meio da página: estrutura pronta; a imagem entra
      aqui (trocar o src e tirar o hidden) quando o dono enviar. -->
 <section class="midBanner" id="midBanner" hidden><a href="#/?cat=Lançamentos" aria-label="Banner Vivarth"><img id="midBannerImg" src="" alt="Campanha Vivarth"></a></section>
+<a class="launchBanner" href="#/perfumes-autorais"><b>Lançamentos</b><span>Conheça as novidades &rsaquo;</span></a>
 <section class="coupon"><h2><span class="pct">10% OFF</span> na sua primeira compra</h2><p>Use o cupom <b>PRIMEIRACOMPRA</b> no fechamento do pedido — válido uma vez por cliente, em produtos não promocionados.</p><div class="code">PRIMEIRACOMPRA</div><br><button class="btn" onclick="copyCoupon()">Aproveitar</button></section>
 <section id="secLast" style="display:none"><h2>Últimos Vistos</h2><p class="sub" id="lastSeen">Produtos que você viu nesta visita.</p><div class="shelf" id="shelfLast"></div></section>
 </main>
@@ -4544,7 +4577,7 @@ async function applyCoupon(){
 function copyCoupon(){var c='PRIMEIRACOMPRA';if(navigator.clipboard)navigator.clipboard.writeText(c);toast('Cupom copiado: '+c);}
 function closeCartDom(){ document.getElementById('drawer').classList.remove('on'); }
 function toggleCart(open){document.getElementById('drawer').classList.toggle('on',open);if(open)overlayOpened('sacola');else overlayClosed('sacola');if(open){document.getElementById('cartItems').innerHTML=cart.length?cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);const cf=i.consult?1:0;return '<p><b>'+p.name+'</b>'+(i.consult&&consultPrice(p)!=null?' <span style="color:#8a6d00;font-weight:800">(preço de consultor)</span>':'')+'<br>'+br(cartPrice(i))+' &nbsp;<button class="qtybtn" aria-label="Diminuir" onclick="changeQty(\''+i.id+'\',-1,'+cf+')">−</button> '+i.qty+' <button class="qtybtn" aria-label="Aumentar" onclick="changeQty(\''+i.id+'\',1,'+cf+')">+</button> &nbsp;<button class="hbtn" onclick="changeQty(\''+i.id+'\',-999,'+cf+')">Remover</button></p>'}).join(''):'<div class="cartEmpty"><p>Sua sacola está vazia.</p><button type="button" class="btn gold" onclick="toggleCart(false)">Continuar comprando</button></div>'; var _cw=document.getElementById('ckWrap'); if(_cw) _cw.style.display=cart.length?'':'none'; var _sb=document.querySelector('#drawer .shipbar'); if(_sb) _sb.style.display=cart.length?'':'none'; var _si=document.getElementById('shipInfo'); if(_si&&!cart.length) _si.innerHTML='';
-const sp=session?session.code:parseIndicador();const cs=document.getElementById('cartSponsor');if(cs){cs.style.display=sp?'block':'none';cs.textContent=sp?('Compra pelo consultor '+sp+' — a venda fica registrada para ele.') :'';}const t=cart.reduce((a,i)=>a+i.qty*cartPrice(i),0);const pub=cart.filter(i=>!i.consult).reduce((a,i)=>a+i.qty*cartPrice(i),0);const disc=couponDiscountFor(pub);const tt=t-disc;var fv=cartFreightValue();var totF=fv==null?tt:tt+fv;document.getElementById('cartTotal').innerHTML=(disc?'<p>Desconto VIVARTH10: -'+br(disc)+'</p>':'')+'<p>Frete: '+(tt>=FREIGHT_FREE_MIN?'<b>grátis</b>':(fv==null?'digite seu CEP e toque em Calcular frete':'<b>'+br(fv)+'</b>'+(cartFreight&&cartFreight.days?' ('+cartFreight.days+')':'')))+'</p><b>Total: '+br(totF)+'</b>';renderCheckoutReview();document.getElementById('shipBar').style.width=Math.min(100,tt/FREIGHT_FREE_MIN*100)+'%';document.getElementById('shipInfo').innerHTML=tt>=FREIGHT_FREE_MIN?'<p class="note">Você ganhou <b>frete grátis</b>!</p>':'<p style="font-size:14px">Faltam '+br(FREIGHT_FREE_MIN-tt)+' para o frete grátis.</p>';}}
+const sp=session?session.code:parseIndicador();const cs=document.getElementById('cartSponsor');if(cs){cs.style.display=sp?'block':'none';cs.textContent=sp?('Compra pelo consultor '+sp+' — a venda fica registrada para ele.') :'';}const t=cart.reduce((a,i)=>a+i.qty*cartPrice(i),0);const pub=cart.filter(i=>!i.consult).reduce((a,i)=>a+i.qty*cartPrice(i),0);const disc=couponDiscountFor(pub);const tt=t-disc;var fv=cartFreightValue();var totF=fv==null?tt:tt+fv;document.getElementById('cartTotal').innerHTML=(disc?'<p>Desconto VIVARTH10: -'+br(disc)+'</p>':'')+'<p>Frete: '+(tt>=FREIGHT_FREE_MIN?'<b>grátis</b>':(fv==null?'digite seu CEP e toque em Calcular frete':'<b>'+br(fv)+'</b>'+(cartFreight&&cartFreight.days?' ('+cartFreight.days+')':'')))+'</p><b>Total: '+br(totF)+'</b>';renderCheckoutReview();document.getElementById('shipBar').style.width=Math.min(100,tt/FREIGHT_FREE_MIN*100)+'%';document.getElementById('shipInfo').innerHTML=!cart.length?'':(tt>=FREIGHT_FREE_MIN?'<p class="note">Você ganhou <b>frete grátis</b>!</p>':'<p style="font-size:14px">Faltam '+br(FREIGHT_FREE_MIN-tt)+' para o frete grátis.</p>');}}
 async function checkout(){
   if(!cart.length){document.getElementById('ckOk').textContent='Adicione produtos à sacola.';return;}
   // Compra com cadastro obrigatório: sem login não conclui — abre o
