@@ -927,10 +927,23 @@ body.viviTyping .viviBot{animation:viviBob .7s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){
  .benefitsStrip{scroll-behavior:auto}
 }
+
+/* Letreiro de benefícios correndo continuamente (pedido do dono 11/12/2026):
+   escritas passando da direita para a esquerda, sempre se movimentando,
+   sem clique. Sequência repetida para loop infinito sem salto. */
+.benefitsStrip{overflow:hidden!important;scroll-snap-type:none!important;flex-wrap:nowrap!important;justify-content:flex-start!important;padding:10px 0!important;touch-action:pan-y}
+.benefitsTrack{display:flex;align-items:center;width:max-content;animation:benefitsMarquee 28s linear infinite;will-change:transform}
+@keyframes benefitsMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.benefitsStrip:hover .benefitsTrack,.benefitsStrip:active .benefitsTrack{animation-play-state:paused}
+.benefitsTrack .benefitItem{flex:0 0 auto!important;white-space:nowrap!important;text-align:left;padding:4px 10px 4px 30px;font-size:15px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.benefitsTrack .benefitItem::after{content:"—";color:#c9a227;font-weight:900;margin-left:30px}
+.benefitDots{display:none!important}
+@media(max-width:700px){.benefitsTrack{animation-duration:22s}.benefitsTrack .benefitItem{font-size:14px;letter-spacing:.12em;padding:4px 8px 4px 24px}.benefitsTrack .benefitItem::after{margin-left:24px}}
+@media(prefers-reduced-motion:reduce){.benefitsTrack{animation:none;flex-wrap:wrap;justify-content:center;width:auto}.benefitsTrack .benefitDup{display:none}}
 </style>
 </head>
 <body>
-<div class="topbar"><span class="topBenefits"><span id="topbarText">Frete grátis a partir de <b>R$ 149,99</b></span></span><span><a class="consultorTop" href="#/consultor">Seja um Consultor</a> &nbsp;·&nbsp; <a class="office-link" href="#/escritorio">Escritório Virtual</a></span></div>
+<div class="topbar"><span class="topBenefits"><span id="topbarText">Frete grátis nas compras a partir de <b>R$ 149,99</b></span></span><span><a class="consultorTop" href="#/consultor">Seja um Consultor</a> &nbsp;·&nbsp; <a class="office-link" href="#/escritorio">Escritório Virtual</a></span></div>
 <header>
 <button class="hbtn menuBtn" onclick="document.querySelector('nav').classList.toggle('open')" aria-label="Abrir menu">☰</button><a class="brand" href="#/" aria-label="Vivarth — página inicial"><span class="logoimg"><img src="img/logo-oficial-horizontal.png" alt="Vivarth"></span></a>
 <div class="search"><input id="q" type="search" aria-label="Buscar produtos" placeholder="O que você procura hoje?" oninput="render()" onkeydown="if(event.key==='Enter'){event.preventDefault();submitSearch();}"><button type="button" onclick="submitSearch()" aria-label="Buscar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button></div>
@@ -952,13 +965,7 @@ body.viviTyping .viviBot{animation:viviBob .7s ease-in-out infinite}
 <div class="dots"><button type="button" class="on" onclick="slide(0);heroRestart()" aria-label="Banner 1: Promoção de Natal"></button><button type="button" onclick="slide(1);heroRestart()" aria-label="Banner 2: Perfumes de nicho"></button><button type="button" onclick="slide(2);heroRestart()" aria-label="Banner 3: Presente ideal para Natal"></button></div>
 </div>
 <p class="heroNote">Descontos de até 50% para consultores</p>
-<div class="benefitsStrip" aria-label="Benefícios da Vivarth">
-<span class="benefitItem">Parcele em até <b>3x sem juros</b></span>
-<span class="benefitItem">Frete grátis nas compras a partir de <b>R$ 149,99</b></span>
-<span class="benefitItem">Envio rápido para <b>todo o Brasil</b></span>
-<span class="benefitItem">Pague no <b>Pix</b> ou cartão de crédito</span>
-</div>
-<div class="benefitDots" id="benefitDots" aria-hidden="true"></div>
+<div class="benefitsStrip" aria-label="Benefícios da Vivarth"><div class="benefitsTrack"><span class="benefitItem">Parcele em até <b>3x sem juros</b></span><span class="benefitItem">Frete grátis nas compras a partir de <b>R$ 149,99</b></span><span class="benefitItem">Envio rápido para <b>todo o Brasil</b></span><span class="benefitItem">Pague no <b>Pix</b> ou cartão de crédito</span><span class="benefitItem"><b>Seja um consultor</b></span><span class="benefitItem benefitDup" aria-hidden="true">Parcele em até <b>3x sem juros</b></span><span class="benefitItem benefitDup" aria-hidden="true">Frete grátis nas compras a partir de <b>R$ 149,99</b></span><span class="benefitItem benefitDup" aria-hidden="true">Envio rápido para <b>todo o Brasil</b></span><span class="benefitItem benefitDup" aria-hidden="true">Pague no <b>Pix</b> ou cartão de crédito</span><span class="benefitItem benefitDup" aria-hidden="true"><b>Seja um consultor</b></span><span class="benefitItem benefitDup" aria-hidden="true">Parcele em até <b>3x sem juros</b></span><span class="benefitItem benefitDup" aria-hidden="true">Frete grátis nas compras a partir de <b>R$ 149,99</b></span><span class="benefitItem benefitDup" aria-hidden="true">Envio rápido para <b>todo o Brasil</b></span><span class="benefitItem benefitDup" aria-hidden="true">Pague no <b>Pix</b> ou cartão de crédito</span><span class="benefitItem benefitDup" aria-hidden="true"><b>Seja um consultor</b></span><span class="benefitItem benefitDup" aria-hidden="true">Parcele em até <b>3x sem juros</b></span><span class="benefitItem benefitDup" aria-hidden="true">Frete grátis nas compras a partir de <b>R$ 149,99</b></span><span class="benefitItem benefitDup" aria-hidden="true">Envio rápido para <b>todo o Brasil</b></span><span class="benefitItem benefitDup" aria-hidden="true">Pague no <b>Pix</b> ou cartão de crédito</span><span class="benefitItem benefitDup" aria-hidden="true"><b>Seja um consultor</b></span></div></div>
 
 <div class="catShortcuts" role="navigation" aria-label="Categorias em destaque">
 <a class="catShort" href="#/perfumes-autorais"><span class="circ"><img src="img/banner-eclipse.jpg" alt=""></span><span class="catName">Viva Art</span><span class="knowLine">conheça a linha</span></a>
@@ -6800,18 +6807,7 @@ function updateTopFrete(){var el=document.getElementById('topbarText');if(!el)re
    passando sozinha devagar, sem clique nem arrasto. Pausa ao tocar e
    respeita prefers-reduced-motion. No computador os itens ficam lado
    a lado, como no site modelo. */
-var benefitIdx=0,benefitTimer=null,benefitPaused=false;
-function benefitGo(n){var strip=document.querySelector('.benefitsStrip');if(!strip)return;var items=strip.querySelectorAll('.benefitItem');if(!items.length)return;benefitIdx=((n%items.length)+items.length)%items.length;try{strip.scrollTo({left:benefitIdx*strip.clientWidth,behavior:'smooth'});}catch(e){strip.scrollLeft=benefitIdx*strip.clientWidth;}var bd=document.getElementById('benefitDots');if(bd){var h='';for(var i=0;i<items.length;i++)h+='<i class="'+(i===benefitIdx?'on':'')+'"></i>';bd.innerHTML=h;}}
-function benefitsInit(){var strip=document.querySelector('.benefitsStrip');if(!strip||strip.dataset.benefitsInit)return;strip.dataset.benefitsInit='1';
- if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- var resumeT=null;
- function pause(){benefitPaused=true;if(resumeT)clearTimeout(resumeT);}
- function resume(){if(resumeT)clearTimeout(resumeT);resumeT=setTimeout(function(){benefitPaused=false;},2500);}
- strip.addEventListener('touchstart',pause,{passive:true});
- strip.addEventListener('touchend',resume,{passive:true});
- strip.addEventListener('mouseenter',pause);
- strip.addEventListener('mouseleave',resume);
- benefitTimer=setInterval(function(){if(benefitPaused||document.hidden)return;if(window.innerWidth>700)return;benefitGo(benefitIdx+1);},3500);}
+function benefitsInit(){/* letreiro contínuo em CSS (benefitsMarquee); sem intervalo nem clique */}
 function shelfInit(){document.querySelectorAll('.shelf').forEach(function(sh){if(sh.dataset.shelfInit)return;sh.dataset.shelfInit='1';var wrap=document.createElement('div');wrap.className='shelfWrap';sh.parentNode.insertBefore(wrap,sh);wrap.appendChild(sh);var prev=document.createElement('button');prev.type='button';prev.className='shelfArrow prev';prev.setAttribute('aria-label','Produtos anteriores');prev.textContent='‹';prev.onclick=function(){sh.scrollBy({left:-Math.max(240,sh.clientWidth*0.8),behavior:'smooth'});};var next=document.createElement('button');next.type='button';next.className='shelfArrow next';next.setAttribute('aria-label','Próximos produtos');next.textContent='›';next.onclick=function(){sh.scrollBy({left:Math.max(240,sh.clientWidth*0.8),behavior:'smooth'});};wrap.appendChild(prev);wrap.appendChild(next);var dots=document.createElement('div');dots.className='shelfDots';dots.setAttribute('aria-hidden','true');wrap.appendChild(dots);var paint=function(){var n=Math.max(1,Math.ceil(sh.scrollWidth/Math.max(1,sh.clientWidth)));var cur=Math.min(n-1,Math.round(sh.scrollLeft/Math.max(1,sh.clientWidth)));var h='';for(var i=0;i<n;i++)h+='<i class="'+(i===cur?'on':'')+'"></i>';dots.innerHTML=h;};sh.addEventListener('scroll',paint,{passive:true});paint();});
  var strip=document.querySelector('.benefitsStrip'),bd=document.getElementById('benefitDots');if(strip&&bd){var paintB=function(){var items=strip.querySelectorAll('.benefitItem');var cur=Math.min(items.length-1,Math.round(strip.scrollLeft/Math.max(1,strip.clientWidth)));var h='';for(var i=0;i<items.length;i++)h+='<i class="'+(i===cur?'on':'')+'"></i>';bd.innerHTML=h;};strip.addEventListener('scroll',paintB,{passive:true});paintB();}}
 function heroInit(){var hero=document.getElementById('heroCarousel');if(!hero)return;refreshHeroBg();slide(0);heroRestart();
