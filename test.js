@@ -1046,6 +1046,42 @@ async function fillCheckout(dom, pay, cpf) {
     w.close();
   }
 
+  console.log('== chat da Vivi (assistente virtual) ==');
+  {
+    const { dom, fetchCalls } = makeDom({ fakeSb: true });
+    await sleep(200);
+    const w = dom.window;
+    const btn = w.document.getElementById('viviBtn');
+    check('botão "Tire sua dúvida" existe', !!btn && /Tire sua dúvida/.test(btn.textContent));
+    check('painel começa fechado', !w.document.getElementById('viviPanel').classList.contains('on'));
+    w.openViviChat();
+    await sleep(50);
+    check('painel abre', w.document.getElementById('viviPanel').classList.contains('on'));
+    check('saudação apresenta a Vivi', /Eu sou a Vivi, assistente virtual da Vivarth/.test(w.document.getElementById('viviMsgs').textContent));
+    const quick = [...w.document.querySelectorAll('#viviQuick button')].map(b => b.textContent);
+    check('respostas prontas aparecem', quick.includes('Como começar como consultor') && quick.includes('Frete e prazo') && quick.includes('Tirar uma dúvida'), quick.join('|'));
+    check('botão Falar no WhatsApp sempre visível no chat',
+      w.document.getElementById('viviWhats').href === 'https://wa.me/5551920012441?text=' + encodeURIComponent('Olá! Vim pelo site da Vivarth e quero atendimento.'));
+    // Resposta pronta: kits (instantânea, base local).
+    [...w.document.querySelectorAll('#viviQuick button')].find(b => b.textContent === 'Kits e valores').click();
+    await sleep(50);
+    check('resposta pronta de kits com preços reais', /R\$ 299,99/.test(w.document.getElementById('viviMsgs').textContent) && /R\$ 1\.099,99/.test(w.document.getElementById('viviMsgs').textContent));
+    // Pergunta livre: função responde 404 no mock -> fallback local da base.
+    setVal(dom, 'viviInput', 'como funciona o frete?');
+    await w.sendViviChat({ preventDefault() {} });
+    await sleep(100);
+    check('pergunta livre chamou a função support-chat', fetchCalls.some(c => c.url.includes('/functions/v1/support-chat')));
+    check('sem função no ar, responde pela base local (frete grátis)', /Frete GRÁTIS nas compras a partir de R\$ 149,99/.test(w.document.getElementById('viviMsgs').textContent));
+    // Pergunta fora da base: não inventa, oferece WhatsApp.
+    setVal(dom, 'viviInput', 'qual a previsão do tempo amanhã?');
+    await w.sendViviChat({ preventDefault() {} });
+    await sleep(100);
+    check('fora da base: não inventa e oferece o WhatsApp', /não consigo responder com certeza/.test(w.document.getElementById('viviMsgs').textContent));
+    w.closeViviChat();
+    check('painel fecha', !w.document.getElementById('viviPanel').classList.contains('on'));
+    w.close();
+  }
+
   console.log('\n' + pass + ' passaram, ' + fail + ' falharam.');
   process.exit(fail ? 1 : 0);
 })().catch(e => { console.error('ERRO NO TESTE:', e); process.exit(1); });

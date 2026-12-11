@@ -115,6 +115,39 @@ footer{background:#faf6ec;padding:30px 16px;margin-top:30px}
 .foot{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
 .foot small{color:#999}.tiny{font-size:14px;color:#bbb}
 .wa{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));background:#25d366;color:#fff;width:56px;height:56px;min-width:56px;min-height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:35;box-shadow:0 6px 20px rgba(0,0,0,.28);text-decoration:none;transition:bottom .25s ease,transform .15s ease}.wa:hover{transform:scale(1.06)}.wa:focus-visible{outline:3px solid #111;outline-offset:3px}.wa svg{width:32px;height:32px;display:block}body.lp-mode .wa{bottom:calc(88px + env(safe-area-inset-bottom))}body:has(.cookie.on) .wa{bottom:calc(112px + env(safe-area-inset-bottom))}
+/* Vivi — assistente virtual de atendimento (chat no site).
+   Botão acima do WhatsApp flutuante (.wa), sem cobrir compra/checkout:
+   segue os mesmos deslocamentos de lp-mode, cookie e modal. */
+.viviBtn{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(84px + env(safe-area-inset-bottom));z-index:35;display:flex;align-items:center;gap:8px;min-height:48px;padding:10px 18px 10px 14px;border:none;border-radius:999px;background:#111;color:#fff;font-size:15px;font-weight:800;box-shadow:0 6px 20px rgba(0,0,0,.28);transition:bottom .25s ease,transform .15s ease}
+.viviBtn:hover{transform:scale(1.04)}
+.viviBtn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.viviBtn svg{width:24px;height:24px;display:block;flex:none}
+body.lp-mode .viviBtn{bottom:calc(156px + env(safe-area-inset-bottom))}
+body:has(.cookie.on) .viviBtn{bottom:calc(180px + env(safe-area-inset-bottom))}
+.viviPanel{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:calc(144px + env(safe-area-inset-bottom));z-index:55;width:min(360px,calc(100vw - 24px));max-height:min(560px,calc(100dvh - 170px));background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 44px rgba(0,0,0,.3);display:none;flex-direction:column;overflow:hidden}
+.viviPanel.on{display:flex}
+body.lp-mode .viviPanel{bottom:calc(216px + env(safe-area-inset-bottom))}
+body:has(.cookie.on) .viviPanel{bottom:calc(240px + env(safe-area-inset-bottom))}
+.viviHead{display:flex;align-items:center;gap:10px;background:#111;color:#fff;padding:12px 14px}
+.viviAvatar{width:40px;height:40px;flex:none;border-radius:50%;background:var(--gold2);color:#111;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:19px}
+.viviHead b{font-size:16px;display:block;line-height:1.2}
+.viviHead span{font-size:13px;color:#ddd;display:block;line-height:1.2}
+.viviClose{margin-left:auto;width:44px;height:44px;flex:none;border:none;border-radius:50%;background:transparent;color:#fff;font-size:22px;line-height:1}
+.viviMsgs{padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;background:#fbf8f1;min-height:180px}
+.viviMsg{max-width:88%;padding:10px 13px;border-radius:14px;font-size:15px;line-height:1.45;white-space:pre-line;word-wrap:break-word}
+.viviMsg.bot{background:#fff;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+.viviMsg.user{background:#111;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.viviMsg.typing{color:#888;font-style:italic}
+.viviQuick{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px 4px;background:#fbf8f1}
+.viviQuick button{min-height:44px;padding:8px 14px;border:1px solid var(--gold);border-radius:999px;background:#fff;color:#111;font-size:14px;font-weight:700}
+.viviQuick button:hover{background:var(--beige)}
+.viviFoot{padding:10px 12px 12px;background:#fff;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.viviWhats{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:999px;background:var(--green);color:#fff;font-weight:800;font-size:15px;text-decoration:none}
+.viviRow{display:flex;gap:8px}
+.viviRow input{flex:1;min-width:0;min-height:44px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;font-size:15px;font-family:inherit}
+.viviSend{width:48px;height:48px;flex:none;border:none;border-radius:50%;background:var(--gold2);color:#111;font-size:19px;font-weight:900}
+.viviSend:disabled{background:#ddd;color:#888}
+@media(max-width:700px){body.modalOpen .viviBtn{bottom:calc(156px + env(safe-area-inset-bottom))}body.modalOpen .viviPanel{bottom:calc(216px + env(safe-area-inset-bottom))}}
 .drawer{position:fixed;right:0;top:0;bottom:0;width:360px;max-width:94vw;background:#fff;box-shadow:-4px 0 20px rgba(0,0,0,.2);padding:18px 18px 96px;display:none;z-index:30;overflow:auto}
 .drawer.on{display:block}.note{background:#fff8db;border:1px solid #f0d97a;padding:12px;border-radius:10px;font-size:15px;line-height:1.5}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:40;padding:16px}
@@ -1071,6 +1104,16 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <div class="legal">Frete grátis a partir de R$ 149,99. Pagamento por Pix (Cielo) ou cartão de crédito. Valores de exemplo não são promessa de ganho.</div>
 <p style="text-align:center;color:#999;font-size:14px">© Vivarth — CNPJ 41.993.477/0001-00 — Todos os direitos reservados.</p></footer>
 <a class="wa" id="whatsappFloat" data-whatsapp-float target="_blank" rel="noopener" href="https://wa.me/5551920012441?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Vivarth%20e%20quero%20atendimento." aria-label="Falar com a Vivarth no WhatsApp" title="Falar com a Vivarth no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" d="M16 3.2a12.6 12.6 0 0 0-10.9 18.9L3.6 28.4l6.5-1.7A12.6 12.6 0 1 0 16 3.2z"/><g transform="translate(7.6 7.6) scale(0.7)"><path fill="#fff" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></g></svg></a>
+<button type="button" class="viviBtn" id="viviBtn" onclick="toggleViviChat()" aria-haspopup="dialog" aria-expanded="false" aria-controls="viviPanel" aria-label="Tire sua dúvida com a Vivi, assistente virtual da Vivarth"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#ffc700" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2z"/><circle cx="8" cy="12" r="1.6" fill="#111"/><circle cx="12" cy="12" r="1.6" fill="#111"/><circle cx="16" cy="12" r="1.6" fill="#111"/></svg>Tire sua dúvida</button>
+<div class="viviPanel" id="viviPanel" role="dialog" aria-label="Chat de atendimento com a Vivi, assistente virtual da Vivarth">
+<div class="viviHead"><div class="viviAvatar" aria-hidden="true">V</div><div><b>Vivi</b><span>Assistente virtual da Vivarth</span></div><button type="button" class="viviClose" onclick="closeViviChat()" aria-label="Fechar o chat">×</button></div>
+<div class="viviMsgs" id="viviMsgs" aria-live="polite"></div>
+<div class="viviQuick" id="viviQuick"></div>
+<div class="viviFoot">
+<a class="viviWhats" id="viviWhats" href="https://wa.me/5551920012441" target="_blank" rel="noopener">Falar no WhatsApp</a>
+<form class="viviRow" onsubmit="return sendViviChat(event)"><input id="viviInput" type="text" maxlength="500" placeholder="Escreva sua dúvida…" aria-label="Escreva sua dúvida para a Vivi" autocomplete="off"><button type="submit" class="viviSend" id="viviSend" aria-label="Enviar pergunta">➤</button></form>
+</div>
+</div>
 <div class="cookie" id="cookieBar"><span>Usamos cookies para lembrar sua sacola, seus favoritos e o consultor que indicou você. Veja nossa <a href="#/privacidade" style="text-decoration:underline">Política de Privacidade</a>.</span><button class="btn gold" onclick="acceptCookies()">Entendi</button></div>
 <div class="drawer" id="drawer"><h2>Sacola</h2><div id="shipInfo"></div><div class="shipbar"><div id="shipBar" style="width:0%"></div></div><div id="cartItems"></div><p id="cartTotal"></p><p style="font-size:14px;color:#666">Sem pedido mínimo — frete grátis acima de R$ 149,99.</p>
 <p><label>Cupom de desconto<br><input id="ckCoupon" placeholder="Digite seu cupom" style="margin-top:4px"></label> <button class="hbtn" onclick="applyCoupon()">Aplicar</button></p><p id="couponOk" style="font-size:14px"></p>
@@ -1158,6 +1201,117 @@ const WHATSAPP_MESSAGE = "Olá! Vim pelo site da Vivarth e quero atendimento.";
 function whatsappUrl(withMessage){ return "https://wa.me/"+WHATSAPP_NUMBER+(withMessage?"?text="+encodeURIComponent(WHATSAPP_MESSAGE):""); }
 document.querySelectorAll("[data-whatsapp-link]").forEach(function(a){ a.href=whatsappUrl(false); });
 document.querySelectorAll("[data-whatsapp-float]").forEach(function(a){ a.href=whatsappUrl(true); });
+// ===== Vivi — assistente virtual de atendimento (chat no site) =====
+// Respostas prontas e fallback local usam a mesma base de conhecimento
+// da função support-chat (supabase/functions/support-chat/knowledge.ts):
+// só fatos reais do site, sem inventar preço/prazo/promessa. Pergunta
+// livre vai para a função (IA gratuita quando a chave estiver
+// configurada no Supabase; senão a própria função responde pela base).
+// Se a função falhar, responde a base local; se não souber, WhatsApp.
+const SUPPORT_CHAT_URL = SUPABASE_URL + '/functions/v1/support-chat';
+const VIVI_FALLBACK = "Essa eu não consigo responder com certeza por aqui. Para não te passar informação errada, fala com a nossa equipe no botão \"Falar no WhatsApp\" aqui do chat — eles te ajudam rapidinho. 💬";
+const VIVI_TOPICS = [{"id":"como-comecar","keywords":["como comecar","como comeco","ser consultor","virar consultor","tornar consultor","cadastro consultor","cadastrar consultor","quero revender","revender","trabalhar com a vivarth","entrar na vivarth","como funciona a vivarth","multinivel","marketing de rede","oportunidade"],"answer":"Para começar como consultor(a) Vivarth é assim:\n1. Toque em \"Seja um Consultor\" aqui no site e preencha seus dados.\n2. Escolha um kit de entrada (a partir de R$ 299,99) — o cadastro em si não tem taxa, você paga o kit.\n3. Crie sua senha e pague o kit por Pix ou cartão.\nCom o kit pago, você recebe seu ID Vivarth, seu link de indicação e acesso ao Escritório Virtual, onde acompanha sua rede, seus pedidos e seus ganhos. Quer que eu te conte os kits?"},{"id":"kits","keywords":["kit","kits","quanto custa para entrar","valor para comecar","investimento","basico","intermediario","premium"],"answer":"São 3 kits de entrada:\n• Básico — R$ 299,99: 3 perfumes Vivarth Gold + 1 Body Splash (R$ 419,96 em produtos) e 20% de desconto nas suas compras.\n• Intermediário — R$ 799,99: 8 Vivarth Gold + 3 Body Splash (R$ 1.139,89 em produtos) e 30% de desconto.\n• Premium — R$ 1.099,99: 15 Vivarth Gold + 6 Body Splash (R$ 2.159,79 em produtos) e 50% de desconto.\nO kit pode ser pago por Pix ou cartão de crédito em até 3x sem juros."},{"id":"como-comprar","keywords":["como comprar","como compro","quero comprar","fazer pedido","comprar produto","sacola","carrinho","finalizar compra"],"answer":"Comprar é rapidinho:\n1. Escolha o produto e toque em COMPRAR.\n2. Confira sua sacola (o frete aparece ao informar seu CEP).\n3. Crie sua conta ou entre — cadastro simples, só nome, e-mail e senha.\n4. Preencha endereço, telefone e CPF e pague por Pix ou cartão de crédito.\nNão tem pedido mínimo. Nas próximas compras, seus dados já vêm preenchidos."},{"id":"pagamento","keywords":["pagamento","pagar","pix","cartao","boleto","parcela","parcelar","formas de pagamento","debito","credito"],"answer":"Aceitamos Pix e cartão de crédito, pela Cielo:\n• Pix: ao confirmar o pedido, aparecem o QR Code e o código copia-e-cola na tela.\n• Cartão de crédito: à vista ou em até 3x sem juros.\nNão trabalhamos com boleto nem cartão de débito por enquanto."},{"id":"frete","keywords":["frete","entrega","prazo","quanto tempo","envio","cep","chega em","dias uteis"],"answer":"O frete é calculado pelo seu CEP na sacola, saindo de Porto União/SC:\n• Frete GRÁTIS nas compras a partir de R$ 149,99, para todo o Brasil.\n• Abaixo disso, o valor estimado por região vai de R$ 14,90 (SC) a R$ 39,90 (Norte), e o prazo estimado aparece junto na sacola antes de você confirmar.\nÉ só digitar seu CEP na sacola para ver o valor e o prazo certinhos para o seu endereço."},{"id":"produtos","keywords":["produto","produtos","perfume","body splash","preco","quanto custa","catalogo","gold","fragrancia","fixacao"],"answer":"Os produtos à venda hoje no site:\n• Perfumes Vivarth Gold (100 ml, numerados) — R$ 119,99. Alta fixação, duração de até 8 horas na pele.\n• Body Splash Vivarth (200 ml) — R$ 59,99.\nConsultor compra com o desconto do kit (20%, 30% ou 50%). Outros itens do catálogo estão marcados como \"em breve\", ainda sem preço definido. Quer ajuda para escolher?"},{"id":"desconto","keywords":["desconto","lucro","margem","ganho revendendo","revenda"],"answer":"O desconto do consultor depende do kit: Básico 20%, Intermediário 30% e Premium 50% nas compras de produtos. É essa diferença entre o preço de consultor e o preço de venda que forma sua margem de revenda. Os valores de exemplo do plano não são promessa de ganho — o resultado depende do seu trabalho."},{"id":"comissoes","keywords":["comissao","comissoes","bonus","ganhar dinheiro","quanto ganho","vou ganhar","renda","indicacao","unilevel","cashback","rede","equipe","ativacao","pontos","pp","pg"],"answer":"As principais formas de ganho do consultor:\n• Indicação de kit: bônus fixo de R$ 50,00 (Básico), R$ 200,00 (Intermediário) ou R$ 500,00 (Premium) por consultor que você indica direto e paga o kit.\n• Comissão de rede (unilevel): 5%, 3% e 2% sobre as compras avulsas da sua rede, nos 3 primeiros níveis.\n• Cashback do seu link: 1%, 5% ou 10% (conforme o kit) nas compras de clientes pelo seu link, em saldo para produtos.\nPara receber os bônus do mês, o consultor precisa estar ativo com 200 pontos no mês. Tudo fica registrado e visível no Escritório Virtual. Importante: não é promessa de renda — ganhos dependem de vendas e do seu trabalho."},{"id":"escritorio","keywords":["escritorio","escritorio virtual","meu id","codigo vivarth","acessar minha conta de consultor","link de indicacao"],"answer":"O Escritório Virtual é a área do consultor: você entra com seu ID Vivarth ou seu e-mail, na página \"Escritório Virtual\" aqui do site. Lá você vê sua rede, seus pedidos, seus ganhos e seu link de indicação para compartilhar."},{"id":"rastrear","keywords":["rastrear","rastreio","meu pedido","status do pedido","onde esta","acompanhar pedido"],"answer":"Para acompanhar seu pedido, use a página \"Rastrear Pedido\" aqui do site e digite o número do pedido (ex.: VIV-XXXXXX). Mostramos o status registrado do pedido. Se precisar de mais ajuda com uma entrega, fala com a gente no WhatsApp informando o número do pedido."},{"id":"trocas","keywords":["troca","trocar","devolucao","devolver","reembolso","arrependi","produto com defeito"],"answer":"Você pode solicitar troca ou devolução em até 7 dias corridos após o recebimento, desde que o produto esteja lacrado e sem sinais de uso. Para solicitar, fala com a Vivarth pelo WhatsApp informando o número do pedido — o botão está aqui no chat."},{"id":"conta-senha","keywords":["senha","esqueci","criar conta","cadastro de compra","login","entrar na conta","minha conta"],"answer":"Para comprar, o cadastro é simples: nome, e-mail e senha (de 6 a 8 caracteres, com pelo menos 1 letra maiúscula e 1 número). Endereço, telefone e CPF você preenche só na hora da compra. Esqueceu a senha? Na tela de entrar, toque em \"Esqueci minha senha\" que enviamos um código para o seu e-mail."},{"id":"patrocinador","keywords":["patrocinador","quem me indicou","indicador","fui indicado","link de alguem"],"answer":"Se alguém te indicou, cadastre-se pelo link de indicação dessa pessoa — assim ela fica registrada como seu patrocinador. Se você já tem o código dela, também pode informar no campo de patrocinador durante o cadastro de consultor."},{"id":"saque","keywords":["saque","sacar","receber meu dinheiro","saldo"],"answer":"O saldo de bônus confirmado fica visível no Escritório Virtual, e é por lá que o consultor pede o saque. Saldos em produtos (como cashback) são para trocar por produtos e não vão para saque. Se tiver dúvida sobre um valor específico da sua conta, fala com a equipe no WhatsApp."},{"id":"contato","keywords":["contato","telefone","whatsapp","email","falar com alguem","atendente","humano","suporte"],"answer":"Você pode falar com a nossa equipe pelo WhatsApp (51) 92001-2441 — o botão \"Falar no WhatsApp\" está aqui no chat — ou pelo e-mail vivarthoficial@gmail.com."},{"id":"saudacao","keywords":["oi","ola","bom dia","boa tarde","boa noite","eae"],"answer":"Olá! 👋 Eu sou a Vivi, assistente virtual da Vivarth. Posso te ajudar a comprar, explicar como começar como consultor(a), falar de kits, pagamento e frete. O que você quer saber?"}];
+const VIVI_QUICK = [
+  {label:'Como começar como consultor', topic:'como-comecar'},
+  {label:'Kits e valores', topic:'kits'},
+  {label:'Como comprar', topic:'como-comprar'},
+  {label:'Formas de pagamento', topic:'pagamento'},
+  {label:'Frete e prazo', topic:'frete'},
+  {label:'Tirar uma dúvida', topic:null}
+];
+var viviOpened=false, viviBusy=false, viviHistory=[];
+function viviNormalize(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim(); }
+function viviLocalAnswer(q){
+  var s=' '+viviNormalize(q)+' '; if(s.trim().length<2) return null;
+  var best=null,bestScore=0;
+  VIVI_TOPICS.forEach(function(t){
+    var score=0;
+    t.keywords.forEach(function(kw){
+      if(s.trim()===kw) score+=3;
+      else if(kw.indexOf(' ')>=0){ if(s.indexOf(kw)>=0) score+=3; }
+      else if(s.indexOf(' '+kw+' ')>=0||s.indexOf(' '+kw+'s ')>=0) score+=kw.length>=5?2:1;
+    });
+    if(score>bestScore){ bestScore=score; best=t; }
+  });
+  return (best&&bestScore>=2)?best.answer:null;
+}
+function viviTopicAnswer(id){ var t=VIVI_TOPICS.find(function(x){return x.id===id;}); return t?t.answer:VIVI_FALLBACK; }
+function viviAddMsg(text,who){
+  var box=document.getElementById('viviMsgs'); if(!box) return null;
+  var d=document.createElement('div');
+  d.className='viviMsg '+who; d.textContent=text;
+  box.appendChild(d); box.scrollTop=box.scrollHeight;
+  return d;
+}
+function viviRenderQuick(){
+  var box=document.getElementById('viviQuick'); if(!box||box.children.length) return;
+  VIVI_QUICK.forEach(function(q){
+    var b=document.createElement('button'); b.type='button'; b.textContent=q.label;
+    b.onclick=function(){ viviQuick(q); };
+    box.appendChild(b);
+  });
+}
+function viviQuick(q){
+  if(viviBusy) return;
+  if(!q.topic){ var i=document.getElementById('viviInput'); if(i) i.focus(); return; }
+  viviAddMsg(q.label,'user');
+  var answer=viviTopicAnswer(q.topic);
+  viviAddMsg(answer,'bot');
+  viviHistory.push({role:'user',text:q.label},{role:'assistant',text:answer});
+  viviHistory=viviHistory.slice(-6);
+}
+function toggleViviChat(){
+  var p=document.getElementById('viviPanel'); if(!p) return;
+  if(p.classList.contains('on')) closeViviChat(); else openViviChat();
+}
+function openViviChat(){
+  var p=document.getElementById('viviPanel'); if(!p) return;
+  p.classList.add('on');
+  var btn=document.getElementById('viviBtn'); if(btn) btn.setAttribute('aria-expanded','true');
+  var wa=document.getElementById('viviWhats'); if(wa) wa.href=whatsappUrl(true);
+  viviRenderQuick();
+  if(!viviOpened){
+    viviOpened=true;
+    viviAddMsg('Olá! 👋 Eu sou a Vivi, assistente virtual da Vivarth. Posso te ajudar a comprar, explicar como começar como consultor(a), falar de kits, pagamento e frete. Toque numa opção abaixo ou escreva sua dúvida.','bot');
+  }
+  var i=document.getElementById('viviInput'); if(i) i.focus();
+}
+function closeViviChat(){
+  var p=document.getElementById('viviPanel'); if(p) p.classList.remove('on');
+  var btn=document.getElementById('viviBtn'); if(btn) btn.setAttribute('aria-expanded','false');
+}
+async function sendViviChat(ev){
+  if(ev) ev.preventDefault();
+  if(viviBusy) return false;
+  var input=document.getElementById('viviInput');
+  var q=input?input.value.trim():'';
+  if(!q) return false;
+  if(input) input.value='';
+  viviAddMsg(q,'user');
+  viviBusy=true;
+  var send=document.getElementById('viviSend'); if(send) send.disabled=true;
+  var typing=viviAddMsg('Vivi está digitando…','bot typing');
+  var answer=null;
+  try{
+    var ctrl=(typeof AbortController!=='undefined')?new AbortController():null;
+    var timer=ctrl?setTimeout(function(){ctrl.abort();},12000):null;
+    var r=await fetch(SUPPORT_CHAT_URL,{method:'POST',
+      headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY},
+      body:JSON.stringify({question:q.slice(0,500),history:viviHistory.slice(-6)}),
+      signal:ctrl?ctrl.signal:undefined});
+    if(timer) clearTimeout(timer);
+    var j=await r.json().catch(function(){return {};});
+    if(r.ok&&j&&j.answer) answer=String(j.answer);
+  }catch(e){}
+  if(!answer) answer=viviLocalAnswer(q)||VIVI_FALLBACK;
+  if(typing) typing.remove();
+  viviAddMsg(answer,'bot');
+  viviHistory.push({role:'user',text:q},{role:'assistant',text:answer});
+  viviHistory=viviHistory.slice(-6);
+  viviBusy=false;
+  if(send) send.disabled=false;
+  return false;
+}
 // Pagamento via Pix — Cielo (automático, sem certificado): o QR Code e o
 // código copia-e-cola vêm da função card-charge (?action=pix-create) e a
 // confirmação chega por polling (?action=pix-status). Não há Pix manual,
