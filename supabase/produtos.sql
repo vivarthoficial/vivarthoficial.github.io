@@ -212,7 +212,7 @@ grant execute on function public.admin_set_product_active(text, boolean) to auth
 grant execute on function public.admin_delete_product(text) to authenticated;
 grant execute on function public.admin_reorder_products(text[]) to authenticated;
 
--- Seed: os 42 produtos atuais (loja + 10 Viva Art + Body Splash
+-- Seed: os produtos atuais (inclui Vivarth XPLODE, suplementação em breve) (loja + 10 Viva Art + Body Splash
 -- Collection). Rodar de novo não sobrescreve edição do dono.
 insert into public.products
   (id,name,description,price,consult_price,pv,category,image,stock,active,sort_order,extra)
@@ -232,6 +232,7 @@ values
   ('excl01','Perfume Exclusivo Vivarth — Embalagem Exclusiva','Perfume exclusivo com embalagem exclusiva. Faixa de preço prevista: R$ 800,00 a R$ 900,00 — preço final a definir. Em breve.',null,null,null,'Perfumes Exclusivos',null,null,true,13,'{"icon": "💎", "line": "Perfumes Exclusivos"}'::jsonb),
   ('prem01','Perfume Premium Vivarth — Autoral 100 ml','Perfume premium autoral 100 ml.',null,null,null,'Perfumes Premium',null,null,true,14,'{"icon": "💎"}'::jsonb),
   ('prem02','Perfume Premium Vivarth — Árabe 100 ml','Perfume premium com fragrância árabe, 100 ml.',null,null,null,'Perfumes Premium',null,null,true,15,'{"icon": "💎"}'::jsonb),
+  ('xplode','Vivarth XPLODE — Creatina em pó 300 g, 25 porções','A força começa de dentro. A performance não tem limites. Vivarth XPLODE é a creatina da linha Performance, criada para acompanhar atletas e praticantes de atividades físicas que buscam intensidade, disciplina e evolução nos treinos. Suplemento alimentar em pó, peso líquido 300 g, 25 porções. Exploda seu potencial. Em breve — aguardando lançamento. Suplementos alimentares não são medicamentos. Siga sempre as orientações do rótulo.',null,null,null,'Suplementação / Nutrição',null,null,true,15,'{"icon": "💥", "line": "Suplementação"}'::jsonb),
   ('thermo','Thermo Pro+ — Suplemento em cápsulas, 30 cápsulas','Extrato de laranja moro, psyllium e cafeína. 30 cápsulas.',null,null,null,'Suplementação / Nutrição','img/thermo-pro-1.jpg',null,true,16,'{"icon": "💊"}'::jsonb),
   ('creatina','Creatine Gummies — Creatina em gomas, 60 gomas, frutas vermelhas, 5 g por porção','Creatina monohidratada em gomas, frutas vermelhas. 60 gomas.',null,null,null,'Suplementação / Nutrição','img/creatine-gummies-1.jpg',null,true,17,'{"icon": "🍬"}'::jsonb),
   ('whey01','Whey Protein Vivarth — em pó','Whey protein em pó. Em breve — sabor, tamanho e preço a definir.',null,null,null,'Suplementação / Nutrição',null,null,true,18,'{"icon": "🥛"}'::jsonb),

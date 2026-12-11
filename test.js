@@ -1766,6 +1766,11 @@ async function fillCheckout(dom, pay, cpf) {
     check('isSuplemento reconhece categoria do CMS', w.eval("isSuplemento({cat:'Suplementação'}) && isSuplemento({cat:'Suplementação / Nutrição'}) && !isSuplemento({cat:'Perfumes'})"));
     const supForm = w.adminProductFormHtml({ id: 'y', name: 'Y' });
     check('painel oferece categoria Suplementação', /Suplementação/.test(supForm));
+    check('XPLODE cadastrado em breve na Suplementação', /XPLODE/.test(supTxt) && /300 g/.test(supTxt) && w.eval("!!PRODUCTS.find(function(p){return p.id==='xplode'&&p.price==null&&isSuplemento(p)})"));
+    check('XPLODE na prateleira da home sem compra', /XPLODE/.test(w.document.getElementById('shelfSuplementacao').textContent));
+    w.openModal('xplode'); await sleep(30);
+    const xpTxt = w.document.body.textContent;
+    check('modal XPLODE: descrição, aviso e sem comprar', /Exploda seu potencial/.test(xpTxt) && /não são medicamentos/.test(xpTxt) && /Em breve/.test(xpTxt));
     w.close();
   }
 
