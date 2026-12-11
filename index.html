@@ -886,10 +886,51 @@ body.viviTyping .viviBot{animation:viviBob .7s ease-in-out infinite}
  .viviPanel{width:calc(100vw - 20px);height:min(620px,calc(100dvh - 100px))}
  .viviQuick{grid-template-columns:1fr 1fr}
 }
+
+/* ===== Correção linhas desktop + detalhes (2026-12-11) =====
+   A faixa das linhas era um <nav> e herdava o fundo preto do menu no
+   desktop: o nome escuro sumia sobre o preto e só aparecia no hover
+   (fundo dourado). Agora é um <div> com fundo transparente e nome
+   sempre visível, sem depender de hover, no desktop e no celular. */
+.catShortcuts{background:transparent;box-shadow:none;border-bottom:none}
+.catShortcuts .catShort{color:#111;text-transform:none;padding:0;min-height:0;background:transparent}
+.catShortcuts .catShort:hover,.catShortcuts .catShort:focus-visible{background:transparent;color:#111}
+.catShort .catName{display:block;color:#111;opacity:1;visibility:visible}
+.catShort .knowLine{display:block;color:#8a6d00;opacity:1;visibility:visible;font-size:12.5px;font-weight:600;text-decoration:underline;text-decoration-color:var(--gold2);text-decoration-thickness:2px;text-underline-offset:3px}
+@media(min-width:701px){
+ /* Todos os cards cabem na largura: nenhum cortado na borda. */
+ .catShortcuts{overflow:visible;scroll-snap-type:none}
+ .catShortcuts .catShort{flex:1 1 0;width:auto;min-width:0}
+ .catShort .circ{height:auto;aspect-ratio:4/3}
+}
+/* Topo: progresso do frete sem trilho cinza (só o preenchimento dourado,
+   e a barra só existe com item na sacola — ver updateTopFrete). */
+.topFreteBar{background:transparent}
+/* Vivi: painel acompanha o conteúdo (sem vão vazio entre a saudação e
+   os atalhos) e botão do WhatsApp na paleta preto/dourado da marca. */
+.viviPanel{height:auto}
+.viviMsgs{flex:0 1 auto;max-height:min(380px,45dvh)}
+.viviWhats{background:#111;color:var(--gold2);border:1.5px solid var(--gold)}
+.viviWhats:hover{background:var(--gold2);color:#111}
+/* Lightbox: foto inteira, sem cortar a base do frasco. */
+.lightbox{padding:56px 16px 28px;box-sizing:border-box}
+.lightbox img.lb-img{max-width:min(94vw,1100px);max-height:calc(100dvh - 96px);object-fit:contain}
+
+/* Notinha do carrossel legível, nas palavras do dono. */
+.heroNote{font-size:14px;font-weight:600;color:#555}
+/* Benefícios: no celular passam sozinhos, um por vez, devagar e sem
+   clique/arrasto; no computador ficam lado a lado (padrão do modelo). */
+.benefitItem{cursor:default;user-select:none;-webkit-user-select:none}
+@media(max-width:700px){
+ .benefitsStrip{overflow:hidden;scroll-snap-type:none;touch-action:pan-y}
+}
+@media(prefers-reduced-motion:reduce){
+ .benefitsStrip{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
-<div class="topbar"><span class="topBenefits"><span id="topbarText">Frete grátis a partir de <b>R$ 149,99</b><span class="topFreteBar" aria-hidden="true"><i id="topFreteFill" style="width:0%"></i></span></span></span><span><a class="consultorTop" href="#/consultor">Seja um Consultor</a> &nbsp;·&nbsp; <a class="office-link" href="#/escritorio">Escritório Virtual</a></span></div>
+<div class="topbar"><span class="topBenefits"><span id="topbarText">Frete grátis a partir de <b>R$ 149,99</b></span></span><span><a class="consultorTop" href="#/consultor">Seja um Consultor</a> &nbsp;·&nbsp; <a class="office-link" href="#/escritorio">Escritório Virtual</a></span></div>
 <header>
 <button class="hbtn menuBtn" onclick="document.querySelector('nav').classList.toggle('open')" aria-label="Abrir menu">☰</button><a class="brand" href="#/" aria-label="Vivarth — página inicial"><span class="logoimg"><img src="img/logo-oficial-horizontal.png" alt="Vivarth"></span></a>
 <div class="search"><input id="q" type="search" aria-label="Buscar produtos" placeholder="O que você procura hoje?" oninput="render()" onkeydown="if(event.key==='Enter'){event.preventDefault();submitSearch();}"><button type="button" onclick="submitSearch()" aria-label="Buscar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button></div>
@@ -910,7 +951,7 @@ body.viviTyping .viviBot{animation:viviBob .7s ease-in-out infinite}
 <button type="button" class="heroArrow next" onclick="slideGo(1)" aria-label="Próximo banner">›</button>
 <div class="dots"><button type="button" class="on" onclick="slide(0);heroRestart()" aria-label="Banner 1: Promoção de Natal"></button><button type="button" onclick="slide(1);heroRestart()" aria-label="Banner 2: Perfumes de nicho"></button><button type="button" onclick="slide(2);heroRestart()" aria-label="Banner 3: Presente ideal para Natal"></button></div>
 </div>
-<p class="heroNote">Desconto de até 50% para consultores, conforme o kit escolhido.</p>
+<p class="heroNote">Descontos de até 50% para consultores</p>
 <div class="benefitsStrip" aria-label="Benefícios da Vivarth">
 <span class="benefitItem">Parcele em até <b>3x sem juros</b></span>
 <span class="benefitItem">Frete grátis nas compras a partir de <b>R$ 149,99</b></span>
@@ -919,7 +960,7 @@ body.viviTyping .viviBot{animation:viviBob .7s ease-in-out infinite}
 </div>
 <div class="benefitDots" id="benefitDots" aria-hidden="true"></div>
 
-<nav class="catShortcuts" aria-label="Categorias em destaque">
+<div class="catShortcuts" role="navigation" aria-label="Categorias em destaque">
 <a class="catShort" href="#/perfumes-autorais"><span class="circ"><img src="img/banner-eclipse.jpg" alt=""></span><span class="catName">Viva Art</span><span class="knowLine">conheça a linha</span></a>
 <a class="catShort" href="#/body-splash"><span class="circ"><img src="img/banner-exotico.jpg" alt=""></span><span class="catName">Body Splash Collection</span><span class="knowLine">conheça a linha</span></a>
 <a class="catShort" href="#/?cat=Perfumes"><span class="circ"><img src="img/gold-00.jpg" alt=""></span><span class="catName">Perfumes</span><span class="knowLine">conheça a linha</span></a>
@@ -927,7 +968,7 @@ body.viviTyping .viviBot{animation:viviBob .7s ease-in-out infinite}
 <a class="catShort" href="#/?cat=Kits"><span class="circ"><img src="img/banner-lancamento.jpg" alt=""></span><span class="catName">Kits e Presentes</span><span class="knowLine">conheça a linha</span></a>
 <a class="catShort" href="#/suplementacao"><span class="circ"><img src="img/thermo-pro-1.jpg" alt=""></span><span class="catName">Suplementação</span><span class="knowLine">conheça a linha</span></a>
 <a class="catShort" href="#/?cat=Lan%C3%A7amentos"><span class="circ"><img src="img/banner-eclipse.jpg" alt=""></span><span class="catName">Lançamentos</span><span class="knowLine">conheça a linha</span></a>
-</nav>
+</div>
 <main>
 <section><h2 class="center" id="homeHeading">Para Você</h2><p class="sub center" id="homeIntro">Perfumes, body splashes e cuidados com qualidade — compre com segurança e receba em casa.</p><p class="sub center"><a href="#/?cat=Todos" onclick="showAllProducts(event)"><b>VER TUDO →</b></a></p><div class="shelf" id="shelfPara" style="margin-top:14px"></div></section>
 <section><div class="shelfHead"><h2>Lançamentos Viva Art</h2><a href="#/perfumes-autorais">Ver tudo →</a></div><div class="shelf" id="shelfVivaArt"></div></section>
@@ -1746,7 +1787,7 @@ function openViviChat(){
   viviRenderQuick();
   if(!viviOpened){
     viviOpened=true;
-    viviAddMsg('Olá! 👋 Eu sou a Vivi, assistente virtual da Vivarth. Posso te ajudar a comprar, explicar como começar como consultor(a), falar de kits, pagamento e frete. Toque numa opção abaixo ou escreva sua dúvida.','bot');
+    viviAddMsg('Olá! 👋 Eu sou a Vivi, assistente virtual da Vivarth. Posso te ajudar a comprar, explicar como começar como consultor(a), falar de kits, pagamento e frete. Escolha uma opção abaixo ou escreva sua dúvida.','bot');
   }
   var i=document.getElementById('viviInput'); if(i) i.focus();
 }
@@ -4452,7 +4493,7 @@ function showModalPhoto(){ const p=PRODUCTS.find(x=>x.id===modalId); const img=d
  var multi=fotos.length>1;
  ['mGalPrev','mGalNext'].forEach(function(id){ var b=document.getElementById(id); if(b) b.classList.toggle('on',multi); });
  var cnt=document.getElementById('mGalCount'); if(cnt){ cnt.classList.toggle('on',multi); cnt.textContent=multi?((modalPhoto+1)+' / '+fotos.length):''; }
- var hint=document.getElementById('mGalHint'); if(hint) hint.style.display=fotos.length?'':'none';
+ var hint=document.getElementById('mGalHint'); if(hint){ hint.style.display=fotos.length?'':'none'; hint.textContent=window.innerWidth>700?'Clique para ampliar':'Toque para ampliar'; } img.title=window.innerWidth>700?'Clique para ampliar':'Toque para ampliar';
  if(fotos.length){ img.src=safeImgSrc(fotos[modalPhoto]); img.alt=p.name; img.style.display='block';
    document.getElementById('mThumbs').innerHTML=multi?fotos.map((s,i)=>'<img src="'+esc(safeImgSrc(s))+'" class="'+(i===modalPhoto?'on':'')+'" onclick="modalPhoto='+i+';showModalPhoto()">').join(''):'';
  } else { img.style.display='none'; document.getElementById('mThumbs').innerHTML='<span class="phold">VIVARTH</span><p style="font-size:14px;color:#666">Foto em breve.</p>'; }
@@ -6753,7 +6794,24 @@ function slide(n){var slides=heroSlides();if(!slides.length)return;heroIdx=((n%s
 function slideGo(d){slide(heroIdx+d);heroRestart();}
 function heroRestart(){if(heroTimer)clearInterval(heroTimer);heroTimer=setInterval(function(){if(!heroPaused&&!document.hidden)slide(heroIdx+1);},5000);}
 function refreshHeroBg(){document.querySelectorAll('#heroCarousel .slide.natal').forEach(function(s){var art=s.querySelector('img.art'),bg=s.querySelector('.bgBlur');if(art&&bg&&art.src)bg.style.backgroundImage='url("'+art.src+'")';});}
-function updateTopFrete(){var el=document.getElementById('topbarText');if(!el)return;if(typeof SITE_SETTINGS!=='undefined'&&SITE_SETTINGS&&SITE_SETTINGS.topbar_text)return;var t=cart.reduce(function(a,i){return a+i.qty*cartPrice(i);},0);var pub=cart.filter(function(i){return !i.consult;}).reduce(function(a,i){return a+i.qty*cartPrice(i);},0);var total=Math.max(0,t-couponDiscountFor(pub));var pct=FREIGHT_FREE_MIN>0?Math.min(100,total/FREIGHT_FREE_MIN*100):0;var bar='<span class="topFreteBar" aria-hidden="true"><i id="topFreteFill" style="width:'+pct+'%"></i></span>';if(total>=FREIGHT_FREE_MIN)el.innerHTML='Você ganhou <b>frete grátis</b>!'+bar;else if(total>0)el.innerHTML='Faltam <b>'+br(FREIGHT_FREE_MIN-total)+'</b> para frete grátis'+bar;else el.innerHTML='Frete grátis a partir de <b>'+br(FREIGHT_FREE_MIN)+'</b>'+bar;}
+function updateTopFrete(){var el=document.getElementById('topbarText');if(!el)return;if(typeof SITE_SETTINGS!=='undefined'&&SITE_SETTINGS&&SITE_SETTINGS.topbar_text)return;var t=cart.reduce(function(a,i){return a+i.qty*cartPrice(i);},0);var pub=cart.filter(function(i){return !i.consult;}).reduce(function(a,i){return a+i.qty*cartPrice(i);},0);var total=Math.max(0,t-couponDiscountFor(pub));var pct=FREIGHT_FREE_MIN>0?Math.min(100,total/FREIGHT_FREE_MIN*100):0;var bar=total>0?'<span class="topFreteBar" aria-hidden="true"><i id="topFreteFill" style="width:'+pct+'%"></i></span>':'';if(total>=FREIGHT_FREE_MIN)el.innerHTML='Você ganhou <b>frete grátis</b>!'+bar;else if(total>0)el.innerHTML='Faltam <b>'+br(FREIGHT_FREE_MIN-total)+'</b> para frete grátis'+bar;else el.innerHTML='Frete grátis a partir de <b>'+br(FREIGHT_FREE_MIN)+'</b>'+bar;}
+
+/* Faixinha de benefícios automática (celular): uma informação por vez,
+   passando sozinha devagar, sem clique nem arrasto. Pausa ao tocar e
+   respeita prefers-reduced-motion. No computador os itens ficam lado
+   a lado, como no site modelo. */
+var benefitIdx=0,benefitTimer=null,benefitPaused=false;
+function benefitGo(n){var strip=document.querySelector('.benefitsStrip');if(!strip)return;var items=strip.querySelectorAll('.benefitItem');if(!items.length)return;benefitIdx=((n%items.length)+items.length)%items.length;try{strip.scrollTo({left:benefitIdx*strip.clientWidth,behavior:'smooth'});}catch(e){strip.scrollLeft=benefitIdx*strip.clientWidth;}var bd=document.getElementById('benefitDots');if(bd){var h='';for(var i=0;i<items.length;i++)h+='<i class="'+(i===benefitIdx?'on':'')+'"></i>';bd.innerHTML=h;}}
+function benefitsInit(){var strip=document.querySelector('.benefitsStrip');if(!strip||strip.dataset.benefitsInit)return;strip.dataset.benefitsInit='1';
+ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var resumeT=null;
+ function pause(){benefitPaused=true;if(resumeT)clearTimeout(resumeT);}
+ function resume(){if(resumeT)clearTimeout(resumeT);resumeT=setTimeout(function(){benefitPaused=false;},2500);}
+ strip.addEventListener('touchstart',pause,{passive:true});
+ strip.addEventListener('touchend',resume,{passive:true});
+ strip.addEventListener('mouseenter',pause);
+ strip.addEventListener('mouseleave',resume);
+ benefitTimer=setInterval(function(){if(benefitPaused||document.hidden)return;if(window.innerWidth>700)return;benefitGo(benefitIdx+1);},3500);}
 function shelfInit(){document.querySelectorAll('.shelf').forEach(function(sh){if(sh.dataset.shelfInit)return;sh.dataset.shelfInit='1';var wrap=document.createElement('div');wrap.className='shelfWrap';sh.parentNode.insertBefore(wrap,sh);wrap.appendChild(sh);var prev=document.createElement('button');prev.type='button';prev.className='shelfArrow prev';prev.setAttribute('aria-label','Produtos anteriores');prev.textContent='‹';prev.onclick=function(){sh.scrollBy({left:-Math.max(240,sh.clientWidth*0.8),behavior:'smooth'});};var next=document.createElement('button');next.type='button';next.className='shelfArrow next';next.setAttribute('aria-label','Próximos produtos');next.textContent='›';next.onclick=function(){sh.scrollBy({left:Math.max(240,sh.clientWidth*0.8),behavior:'smooth'});};wrap.appendChild(prev);wrap.appendChild(next);var dots=document.createElement('div');dots.className='shelfDots';dots.setAttribute('aria-hidden','true');wrap.appendChild(dots);var paint=function(){var n=Math.max(1,Math.ceil(sh.scrollWidth/Math.max(1,sh.clientWidth)));var cur=Math.min(n-1,Math.round(sh.scrollLeft/Math.max(1,sh.clientWidth)));var h='';for(var i=0;i<n;i++)h+='<i class="'+(i===cur?'on':'')+'"></i>';dots.innerHTML=h;};sh.addEventListener('scroll',paint,{passive:true});paint();});
  var strip=document.querySelector('.benefitsStrip'),bd=document.getElementById('benefitDots');if(strip&&bd){var paintB=function(){var items=strip.querySelectorAll('.benefitItem');var cur=Math.min(items.length-1,Math.round(strip.scrollLeft/Math.max(1,strip.clientWidth)));var h='';for(var i=0;i<items.length;i++)h+='<i class="'+(i===cur?'on':'')+'"></i>';bd.innerHTML=h;};strip.addEventListener('scroll',paintB,{passive:true});paintB();}}
 function heroInit(){var hero=document.getElementById('heroCarousel');if(!hero)return;refreshHeroBg();slide(0);heroRestart();
@@ -6889,7 +6947,7 @@ function route(){const h=location.hash||'#/';const prodMatch=h.match(/^#\/produt
  else window.scrollTo(0,0);
  if(prodMatch) openModal(prodMatch[1].toLowerCase());}
 const _li=document.getElementById('leadIndicador'); if(_li) _li.addEventListener('input',queueSponsorLookup);
-window.addEventListener('hashchange',route);var _nav=document.querySelector('nav'); if(_nav) _nav.addEventListener('click',function(e){ if(e.target&&e.target.tagName==='A') _nav.classList.remove('open'); });route(); sbInit(); if(!ls('vivarth_cookies_ok',false)) document.getElementById('cookieBar').classList.add('on');heroInit(); shelfInit(); updateTopFrete();
+window.addEventListener('hashchange',route);var _nav=document.querySelector('nav'); if(_nav) _nav.addEventListener('click',function(e){ if(e.target&&e.target.tagName==='A') _nav.classList.remove('open'); });route(); sbInit(); if(!ls('vivarth_cookies_ok',false)) document.getElementById('cookieBar').classList.add('on');heroInit(); shelfInit(); benefitsInit(); updateTopFrete();
 
 /* Scroll reveal (Seja Consultor): o conteúdo nasce VISÍVEL no CSS. Só aqui o
    JS esconde temporariamente e revela ao entrar na tela — sem JS, nada some.
