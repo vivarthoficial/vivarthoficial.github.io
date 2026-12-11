@@ -1109,6 +1109,7 @@ async function fillCheckout(dom, pay, cpf) {
     check('notas de saída/coração/fundo com bourbon', /Saída:/.test(grid.textContent) && /Coração:/.test(grid.textContent) && /Fundo:/.test(grid.textContent) && /bourbon/i.test(grid.textContent));
     check('preço R$ 189,90', /R\$ 189,90/.test(grid.textContent), grid.textContent.slice(0, 200));
     check('imagem do produto no card', !!grid.querySelector('img'));
+    check('selinho Até 12h de fixação nos 5 cards', grid.querySelectorAll('.fix-badge').length === 5 && [...grid.querySelectorAll('.fix-badge')].every(b => b.textContent === 'Até 12h de fixação'));
     const buyBtn = [...grid.querySelectorAll('button')].find(b => b.textContent === 'COMPRAR');
     check('botão COMPRAR existe', !!buyBtn);
     buyBtn.click(); await sleep(50);
@@ -1139,6 +1140,7 @@ async function fillCheckout(dom, pay, cpf) {
     w.openModal('bourbon-n1'); await sleep(50);
     check('modal com nome e preço', /Bourbon/.test(w.document.getElementById('mName').textContent) && /189,90/.test(w.document.getElementById('mPrice').textContent));
     check('modal com notas na descrição', /Notas de saída/.test(w.document.getElementById('ptab0').textContent));
+    check('selinho de fixação no modal', w.document.getElementById('mFixBadge').textContent === 'Até 12h de fixação' && w.document.getElementById('mFixBadge').style.display !== 'none');
     w.closeModal();
     // Catálogo da loja também lista
     w.location.hash = '#/?cat=' + encodeURIComponent('Viva Art'); w.route(); await sleep(50);

@@ -470,6 +470,9 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 .autoral-empty h2{font-family:Georgia,'Times New Roman',serif;font-size:26px;margin:0 0 8px}
 .autoral-empty p{color:#666;font-size:15px;line-height:1.6;max-width:520px;margin:0 auto}
 .autoral-card .ph{height:240px}
+.fix-badge{position:absolute;left:10px;bottom:10px;z-index:2;background:linear-gradient(135deg,#111 0%,#3a2c08 100%);color:#f3d27a;border:1px solid #c9a227;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.3px;box-shadow:0 2px 8px rgba(0,0,0,.25);pointer-events:none;white-space:nowrap}
+.modal-photo-wrap{position:relative}
+.modal-photo-wrap .fix-badge{left:12px;bottom:12px;font-size:13px;padding:6px 12px}
 .autoral-meta{font-size:14px;color:#666;font-weight:700;margin:0 0 6px}
 .autoral-notes{font-size:14px;color:#555;line-height:1.55;margin:0 0 8px}
 .autoral-notes b{color:#8a6d00}
@@ -1157,7 +1160,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <div id="ckReview"></div><button class="btn" id="ckConfirmBtn" onclick="checkout()">Confirmar pedido</button>
 <p id="ckOk"></p><button class="hbtn" onclick="toggleCart(false)">Fechar</button></div>
 <div class="stickyBuy" id="stickyBuy" style="display:none"><b id="stickyPrice"></b><button type="button" id="stickyBtn" onclick="document.getElementById('mBuy').click()">COMPRAR AGORA</button></div>
-<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="box"><div><img class="main" id="mImg" alt=""><div class="thumbs" id="mThumbs"></div></div><div><p style="font-size:14px;color:#888;margin:0" id="mCrumb"></p><h2 id="mName" style="margin-top:4px"></h2><p style="font-size:14px;color:#888" id="mCode"></p><p id="mDesc"></p><p><span class="old" id="mOld"></span><br><span class="price" id="mPrice" style="font-size:26px"></span></p><p id="mPv"></p><p id="mInst"></p><label>Quantidade: <input type="number" id="mQty" value="1" min="1" max="20" style="width:80px"></label><br><br><button class="btn gold" id="mBuy">COMPRAR AGORA</button> <button class="hbtn" id="mAdd">Adicionar à sacola</button> <button class="hbtn" onclick="closeModal()">Fechar</button><div id="mShip"></div><div class="shipbar"><div id="mShipBar" style="width:0%"></div></div>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="box"><div><div class="modal-photo-wrap"><img class="main" id="mImg" alt=""><span class="fix-badge" id="mFixBadge" style="display:none"></span></div><div class="thumbs" id="mThumbs"></div></div><div><p style="font-size:14px;color:#888;margin:0" id="mCrumb"></p><h2 id="mName" style="margin-top:4px"></h2><p style="font-size:14px;color:#888" id="mCode"></p><p id="mDesc"></p><p><span class="old" id="mOld"></span><br><span class="price" id="mPrice" style="font-size:26px"></span></p><p id="mPv"></p><p id="mInst"></p><label>Quantidade: <input type="number" id="mQty" value="1" min="1" max="20" style="width:80px"></label><br><br><button class="btn gold" id="mBuy">COMPRAR AGORA</button> <button class="hbtn" id="mAdd">Adicionar à sacola</button> <button class="hbtn" onclick="closeModal()">Fechar</button><div id="mShip"></div><div class="shipbar"><div id="mShipBar" style="width:0%"></div></div>
 <div class="cepRow"><input id="mCep" inputmode="numeric" placeholder="Seu CEP" maxlength="9" aria-label="CEP para estimar a entrega"><button type="button" class="hbtn" onclick="cepEstimate()">Calcular</button></div>
 <p id="mCepOut" style="font-size:14px;color:#555;margin:0"></p>
 <p class="note" style="margin-top:12px">Pagamento por Pix (Cielo) ou cartão de crédito. Cupom <b>VIVARTH10</b> <button class="hbtn" onclick="copyCoupon()">Copiar</button></p>
@@ -2527,7 +2530,7 @@ const AUTORAIS = [
 ];
 AUTORAIS.forEach(function(a){
   PRODUCTS.push({id:a.id, name:a.nome+' — '+a.volume,
-    cat:'Viva Art', line:'Viva Art', price:a.preco,
+    cat:'Viva Art', line:'Viva Art', price:a.preco, fixacao:(a.fixacao||'Até 12h de fixação'),
     consult:a.preco==null?null:Math.round(a.preco*50)/100,
     pv:a.preco==null?null:Math.round(a.preco/2), icon:'✨',
     photos:a.imagem?[a.imagem]:[],
@@ -2541,6 +2544,7 @@ function autoralCard(a){ var p=PRODUCTS.find(function(x){ return x.id===a.id; })
   var favBtn=p?'<button class="fav'+(favs.includes(a.id)?' on':'')+'" aria-label="Favoritar" onclick="toggleFav(\''+a.id+'\',event)">'+(favs.includes(a.id)?'♥':'♡')+'</button>':'';
   return '<div class="card autoral-card"><div class="ph" onclick="openModal(\''+a.id+'\')">'+favBtn
     +(a.preco==null?'<span class="badge">Em breve</span>':(cb?'<span class="badge">-'+Math.round(myDisc()*100)+'% consultor</span>':''))
+    +'<span class="fix-badge">'+esc(a.fixacao||'Até 12h de fixação')+'</span>'
     +(a.imagem?'<img loading="lazy" src="'+a.imagem+'" alt="'+esc(a.nome)+' — perfume Viva Art '+a.volume+'">':'<span class="phold">VIVARTH<small>FOTO EM BREVE</small></span>')
     +'</div><div class="bd"><span class="line-label">Viva Art</span>'
     +'<h3 onclick="openModal(\''+a.id+'\')">'+esc(a.nome)+'</h3>'
@@ -3753,7 +3757,7 @@ function toast(msg){
   toastTimer=setTimeout(function(){ t.classList.remove('on'); },3000);
 }
 function notifyLaunch(id){ const p=PRODUCTS.find(function(x){ return x.id===id; }); if(!p) return; const list=ls('vivarth_notify',[]); if(!list.includes(id)){ list.push(id); lsSet('vivarth_notify',list); } toast('Pronto! Você será avisado quando “'+p.name+'” lançar.'); render(); }
-function card(p){var notified=p.comingSoon&&ls('vivarth_notify',[]).includes(p.id);var buy=p.comingSoon?'<button class="buy" onclick="notifyLaunch(\''+p.id+'\')">'+(notified?'Aviso ativado ✓':'Avise-me quando lançar')+'</button>':(p.price?'<button class="buy" onclick="add(\''+p.id+'\',1)">COMPRAR</button>':'<span class="soon">Em breve</span>');var ep=effPrice(p);var cb=isConsultBuy(p);return '<div class="card"><div class="ph" onclick="openModal(\''+p.id+'\')"><button class="fav'+(favs.includes(p.id)?' on':'')+'" aria-label="Favoritar" onclick="toggleFav(\''+p.id+'\',event)">'+(favs.includes(p.id)?'♥':'♡')+'</button>'+(p.price?(cb?'<span class="badge">-'+Math.round(myDisc()*100)+'% consultor</span>':''):'<span class="badge">Em breve</span>')+photoHtml(p)+'</div><div class="bd"><span class="line-label">'+lineLabel(p)+'</span><h3 onclick="openModal(\''+p.id+'\')">'+p.name+'</h3><span class="old">'+(cb?'de '+br(p.price):'')+'</span><span class="price">'+(ep==null?'Em breve':br(ep))+'</span><span style="font-size:14px;color:#666">'+(cb?'preço de consultor':'')+'</span>'+(p.pv?'<span class="pv">'+p.pv+' PV</span>':'')+buy+'</div></div>'}
+function card(p){var notified=p.comingSoon&&ls('vivarth_notify',[]).includes(p.id);var buy=p.comingSoon?'<button class="buy" onclick="notifyLaunch(\''+p.id+'\')">'+(notified?'Aviso ativado ✓':'Avise-me quando lançar')+'</button>':(p.price?'<button class="buy" onclick="add(\''+p.id+'\',1)">COMPRAR</button>':'<span class="soon">Em breve</span>');var ep=effPrice(p);var cb=isConsultBuy(p);return '<div class="card"><div class="ph" onclick="openModal(\''+p.id+'\')"><button class="fav'+(favs.includes(p.id)?' on':'')+'" aria-label="Favoritar" onclick="toggleFav(\''+p.id+'\',event)">'+(favs.includes(p.id)?'♥':'♡')+'</button>'+(p.price?(cb?'<span class="badge">-'+Math.round(myDisc()*100)+'% consultor</span>':''):'<span class="badge">Em breve</span>')+(p.fixacao?'<span class="fix-badge">'+esc(p.fixacao)+'</span>':'')+photoHtml(p)+'</div><div class="bd"><span class="line-label">'+lineLabel(p)+'</span><h3 onclick="openModal(\''+p.id+'\')">'+p.name+'</h3><span class="old">'+(cb?'de '+br(p.price):'')+'</span><span class="price">'+(ep==null?'Em breve':br(ep))+'</span><span style="font-size:14px;color:#666">'+(cb?'preço de consultor':'')+'</span>'+(p.pv?'<span class="pv">'+p.pv+' PV</span>':'')+buy+'</div></div>'}
 let goldTabSex='M';
 let goldSelNum=null;
 function goldPad(n){ return (n<10?'0':'')+n; }
@@ -3811,7 +3815,7 @@ function showAllProducts(e){ if(e) e.preventDefault(); showAllGrid=true; if(loca
 let modalId=null, modalPhoto=0;
 function openModal(id){ const p=PRODUCTS.find(x=>x.id===id); if(!p) return; modalId=id; modalPhoto=0;
  if(!seen.includes(id)){seen.unshift(id);seen=seen.slice(0,4);lsSet('vivarth_seen',seen);}
- document.getElementById('mName').textContent=p.name; document.getElementById('mDesc').textContent=''; document.getElementById('ptab0').textContent=p.desc; document.getElementById('mCepOut').textContent=''; document.getElementById('mCrumb').textContent='Início › '+p.cat; document.getElementById('mCode').textContent='Código do produto: '+p.id.toUpperCase(); const sim=PRODUCTS.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,3); document.getElementById('mSimilar').innerHTML=sim.length?'<h3>Você também pode gostar</h3>'+sim.map(x=>'<p><a href="#/?cat='+encodeURIComponent(x.cat)+'" onclick="openModal(\''+x.id+'\');return false"><b>'+x.name+'</b></a> — '+(x.price==null?'Em breve':br(x.price))+'</p>').join(''):'';
+ document.getElementById('mName').textContent=p.name; var _fb=document.getElementById('mFixBadge'); if(_fb){ _fb.textContent=p.fixacao||''; _fb.style.display=p.fixacao?'':'none'; } document.getElementById('mDesc').textContent=''; document.getElementById('ptab0').textContent=p.desc; document.getElementById('mCepOut').textContent=''; document.getElementById('mCrumb').textContent='Início › '+p.cat; document.getElementById('mCode').textContent='Código do produto: '+p.id.toUpperCase(); const sim=PRODUCTS.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,3); document.getElementById('mSimilar').innerHTML=sim.length?'<h3>Você também pode gostar</h3>'+sim.map(x=>'<p><a href="#/?cat='+encodeURIComponent(x.cat)+'" onclick="openModal(\''+x.id+'\');return false"><b>'+x.name+'</b></a> — '+(x.price==null?'Em breve':br(x.price))+'</p>').join(''):'';
  var ep=effPrice(p); var cb=isConsultBuy(p);
  document.getElementById('mOld').textContent=cb?('de '+br(p.price)):'';
  document.getElementById('mPrice').textContent=ep==null?'Em breve':br(ep);
