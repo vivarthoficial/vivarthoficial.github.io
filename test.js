@@ -1682,6 +1682,8 @@ async function fillCheckout(dom, pay, cpf) {
     w.eval('sbUser=null; updateHeaderAccount();');
     check('topo: Entre ou cadastre-se', /entre ou/.test(hdr.textContent) && /cadastre-se/.test(hdr.textContent));
     check('topo: Favoritos e Sacola com contador', !!w.document.getElementById('favN') && !!w.document.getElementById('cartN'));
+    const cartBtn = w.document.querySelector('header .hIconBtn.cart');
+    check('topo: sacola só com ícone, sem a palavra Sacola (aria-label mantido)', !!cartBtn && cartBtn.getAttribute('aria-label') === 'Sacola' && !/Sacola/.test(cartBtn.textContent) && !!cartBtn.querySelector('svg'));
     w.eval('cart.length=0; favs.length=0; render();'); await sleep(20);
     check('contadores escondidos quando zero', w.document.getElementById('favN').style.display === 'none' && w.document.getElementById('cartN').style.display === 'none');
     w.eval("cart.push({id:'gold00',qty:2}); favs.push('gold00'); render();"); await sleep(20);
