@@ -8,6 +8,15 @@
 <link rel="canonical" href="https://vivarthoficial.github.io/">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <meta name="theme-color" content="#111111">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- Blindagem (2026-12-11): CSP via meta (GitHub Pages não aceita headers).
+     'unsafe-inline' continua necessário porque o site é um arquivo só com
+     scripts/handlers inline; mesmo assim a CSP bloqueia script de origem
+     estranha, objeto/plugin, base sequestrada e formulário para fora
+     (exceto o Silent Order Post da Cielo/pagador). Origens liberadas:
+     Supabase (dados/auth/funções), jsDelivr (supabase-js), ViaCEP (frete),
+     pagador.com.br (script do cartão Cielo, sandbox e produção). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.pagador.com.br https://transactionsandbox.pagador.com.br; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ayjhtartapdlsuynfqwm.supabase.co; connect-src 'self' https://ayjhtartapdlsuynfqwm.supabase.co wss://ayjhtartapdlsuynfqwm.supabase.co https://viacep.com.br https://www.pagador.com.br https://transactionsandbox.pagador.com.br; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self' https://www.pagador.com.br https://transactionsandbox.pagador.com.br; frame-src https://www.pagador.com.br https://transactionsandbox.pagador.com.br">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vivarth">
 <meta property="og:locale" content="pt_BR">
@@ -1083,8 +1092,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <input type="email" placeholder="E-mail do dono" id="ownerEmail" autocomplete="username" style="display:none">
 <input required type="password" placeholder="Senha do dono" id="ownerCode" autocomplete="current-password">
 <button class="btn">Entrar na Área do Dono</button><p id="ownerOk"></p></form>
-<p class="note">Modo demonstração (só neste aparelho, sem Supabase): o dono pode entrar para aprovar os treinamentos registrados. A aprovação de documentos continua exigindo o Supabase ligado.</p>
-<p><button type="button" class="hbtn" onclick="demoOwnerLogin()">Entrar em modo demonstração (só neste aparelho)</button></p>
+<p class="note">Acesso restrito: só o dono, com e-mail e senha de administrador.</p>
 <p class="note" id="ownerNote">Área restrita ao dono da Vivarth.</p>
 </div>
 <div id="ownerDash" style="display:none">
@@ -1161,7 +1169,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <div><b>Ajuda</b><p><a href="#/faq">Perguntas Frequentes (FAQ)</a><br><a href="#/trocas">Trocas e Devoluções</a><br><a href="#/rastrear">Rastrear Pedido</a></p></div>
 <div><b>Institucional</b><p><a href="#/privacidade">Política de Privacidade</a><br><a href="#/termos">Termos de Uso</a></p></div>
 <div><b>Contato</b><p><a href="https://wa.me/5551920012441" data-whatsapp-link>WhatsApp: (51) 92001-2441</a><br><a href="mailto:vivarthoficial@gmail.com">E-mail: vivarthoficial@gmail.com</a><br><b>Pague com</b><span class="payChips"><span>Pix</span><span>Cielo</span><span>Cartão</span></span></p></div>
-</div><p style="text-align:center"><a class="tiny" href="#/trabalhe-conosco">Trabalhe Conosco</a> &nbsp;·&nbsp; <a class="tiny" href="#/divulgador">Seja um Divulgador</a> &nbsp;·&nbsp; <a class="tiny" href="#/area-do-dono">Área do Dono</a></p>
+</div><p style="text-align:center"><a class="tiny" href="#/trabalhe-conosco">Trabalhe Conosco</a> &nbsp;·&nbsp; <a class="tiny" href="#/divulgador">Seja um Divulgador</a></p>
 <div class="legal">Frete grátis a partir de R$ 149,99. Pagamento por Pix (Cielo) ou cartão de crédito. Valores de exemplo não são promessa de ganho.</div>
 <p style="text-align:center;color:#999;font-size:14px">© Vivarth — CNPJ 41.993.477/0001-00 — Todos os direitos reservados.</p></footer>
 <button type="button" class="viviBtn" id="viviBtn" onclick="toggleViviChat()" aria-haspopup="dialog" aria-expanded="false" aria-controls="viviPanel" aria-label="Tire sua dúvida com a Vivi, assistente virtual da Vivarth" title="Tire sua dúvida"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#ffc700" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2z"/><circle cx="8" cy="12" r="1.6" fill="#111"/><circle cx="12" cy="12" r="1.6" fill="#111"/><circle cx="16" cy="12" r="1.6" fill="#111"/></svg></button>
@@ -2083,7 +2091,8 @@ function sbMsg(error, fallback){
   if(/consultants_email|duplicate key.*email/i.test(m)) return 'Este e-mail já está cadastrado.';
   if(/Failed to fetch|NetworkError|Load failed/i.test(m)) return 'Sem conexão com o servidor. Confira sua internet e tente de novo.';
   if(/Database error querying schema/i.test(m)) return 'Não conseguimos entrar com este cadastro no momento. Tente de novo em instantes; se persistir, entre com o e-mail do cadastro na aba E-mail.';
-  return m||fallback||'Algo deu errado. Tente de novo.';
+  if(/só o dono|sem permissão|permission denied|not authorized/i.test(m)) return 'Você não tem permissão para isso.';
+  return fallback||'Algo deu errado. Tente de novo.';
 }
 // PostgREST devolve PGRST202 quando a função chamada (com estes
 // parâmetros) não existe no banco — é o sinal de que um SQL novo
@@ -2412,10 +2421,13 @@ async function customerLogin(e){
   var email=(document.getElementById('authLoginEmail').value||'').trim().toLowerCase();
   var pass=document.getElementById('authLoginPass').value||'';
   if(!sb){ out.textContent='O login precisa da conexão com a Vivarth. Confira sua internet e tente de novo.'; return false; }
+  var _blk=loginBlockedFor('cliente');
+  if(_blk){ out.textContent='Muitas tentativas de login. Aguarde '+_blk+' segundos e tente de novo.'; return false; }
   out.textContent='Entrando, aguarde...';
   try{
     const r=await sb.auth.signInWithPassword({email:email,password:pass});
-    if(r.error){ out.textContent=sbMsg(r.error); return false; }
+    if(r.error){ loginRegisterFail('cliente'); out.textContent=sbMsg(r.error); return false; }
+    loginRegisterOk('cliente');
     sbUser=r.data.user;
     var cust=await sbRefreshCustomer();
     if(!cust){
@@ -2621,7 +2633,7 @@ function autoralCard(a){ var p=PRODUCTS.find(function(x){ return x.id===a.id; })
   return '<div class="card autoral-card"><div class="ph" onclick="openModal(\''+a.id+'\')">'+favBtn
     +(a.preco==null?'<span class="badge">Em breve</span>':(cb?'<span class="badge">-'+Math.round(myDisc()*100)+'% consultor</span>':''))
     +'<span class="fix-badge" title="Até 12h de fixação">'+esc(a.fixacao||'12h')+'</span>'
-    +(a.imagem?'<img loading="lazy" src="'+a.imagem+'" alt="'+esc(a.nome)+' — perfume Viva Art '+a.volume+'">':'<span class="phold">VIVARTH<small>FOTO EM BREVE</small></span>')
+    +(safeImgSrc(a.imagem)?'<img loading="lazy" src="'+esc(safeImgSrc(a.imagem))+'" alt="'+esc(a.nome)+' — perfume Viva Art '+esc(a.volume)+'">':'<span class="phold">VIVARTH<small>FOTO EM BREVE</small></span>')
     +'</div><div class="bd"><h3 onclick="openModal(\''+a.id+'\')">'+esc(a.nome)+'</h3>'
     +'<p class="autoral-meta">'+esc(a.concentracao)+' • '+esc(a.volume)+'</p>'
     +'<span class="old">'+(cb?'de '+br(a.preco):'')+'</span><span class="price">'+(ep==null?'Em breve':br(ep))+'</span>'
@@ -3437,10 +3449,10 @@ function renderTrainingGoal(me){
   setH('offActivityPoints','Pontos de atividade neste mês: <b>'+pts+'</b> — '+(pts>=ACTIVITY_POINTS_GOAL?('você juntou '+pts+' pontos: <b>'+br(cb)+' em cashback</b> para trocar por produtos.'):'faltam '+(ACTIVITY_POINTS_GOAL-pts)+' pontos para R$ 20,00 em cashback.')+' Cada treinamento comprovado com link do Instagram vale 50 pontos (após aprovação do dono). Regra inicial, a confirmar.');
 }
 // ===== Área do Dono (demo): aprovar/reprovar treinamentos =====
-function demoOwnerLogin(){
-  if(sb){ toast('Com o Supabase ligado, entre com o e-mail e a senha do dono.'); return; }
-  ownerAuthed=true; renderOwner();
-}
+// Blindagem (2026-12-11): NÃO existe login de demonstração do dono.
+// Só entra quem o servidor reconhece como administrador
+// (is_vivarth_admin no banco). Função mantida só para negar.
+function demoOwnerLogin(){ toast('Entre com o e-mail e a senha do dono.'); }
 function decideTraining(id,status){
   if(!ownerAuthed){ toast('Só o dono pode aprovar ou reprovar treinamentos. Entre na Área do Dono.'); return false; }
   if(status!=='aprovado'&&status!=='reprovado') return false;
@@ -3830,7 +3842,7 @@ function consultPrice(p){ if(!p||p.price==null||!myOfficeCode()) return null;
   return Math.floor(p.price*(1-myDisc())*100+1e-6)/100; }
 function effPrice(p){ if(!p) return null; var cp=consultPrice(p); return cp!=null?cp:p.price; }
 function isConsultBuy(p){ return !!(p&&p.price!=null&&myOfficeCode()); }
-function photoHtml(p){ if(p.photos&&p.photos.length) return '<img loading="lazy" src="'+p.photos[0]+'" alt="'+p.name+'">'; return '<span class="phold">VIVARTH<small>FOTO EM BREVE</small></span>'; }
+function photoHtml(p){ var _src=p.photos&&p.photos.length?safeImgSrc(p.photos[0]):''; if(_src) return '<img loading="lazy" src="'+esc(_src)+'" alt="'+esc(p.name)+'">'; return '<span class="phold">VIVARTH<small>FOTO EM BREVE</small></span>'; }
 function lineLabel(p){ return p.line||(p.cat==='Perfumes'?'Vivarth Gold':p.cat); }
 var toastTimer=null;
 function toast(msg){
@@ -3841,7 +3853,7 @@ function toast(msg){
   toastTimer=setTimeout(function(){ t.classList.remove('on'); },3000);
 }
 function notifyLaunch(id){ const p=PRODUCTS.find(function(x){ return x.id===id; }); if(!p) return; const list=ls('vivarth_notify',[]); if(!list.includes(id)){ list.push(id); lsSet('vivarth_notify',list); } toast('Pronto! Você será avisado quando “'+p.name+'” lançar.'); render(); }
-function card(p){var notified=p.comingSoon&&ls('vivarth_notify',[]).includes(p.id);var buy=p.comingSoon?'<button class="buy" onclick="notifyLaunch(\''+p.id+'\')">'+(notified?'Aviso ativado ✓':'Avise-me quando lançar')+'</button>':(p.price?'<button class="buy" onclick="add(\''+p.id+'\',1)">COMPRAR</button>':'<span class="soon">Em breve</span>');var ep=effPrice(p);var cb=isConsultBuy(p);return '<div class="card"><div class="ph" onclick="openModal(\''+p.id+'\')"><button class="fav'+(favs.includes(p.id)?' on':'')+'" aria-label="Favoritar" onclick="toggleFav(\''+p.id+'\',event)">'+(favs.includes(p.id)?'♥':'♡')+'</button>'+(p.price?(cb?'<span class="badge">-'+Math.round(myDisc()*100)+'% consultor</span>':''):'<span class="badge">Em breve</span>')+(p.fixacao?'<span class="fix-badge" title="Até 12h de fixação">'+esc(p.fixacao)+'</span>':'')+photoHtml(p)+'</div><div class="bd"><span class="line-label">'+lineLabel(p)+'</span><h3 onclick="openModal(\''+p.id+'\')">'+p.name+'</h3><span class="old">'+(cb?'de '+br(p.price):'')+'</span><span class="price">'+(ep==null?'Em breve':br(ep))+'</span><span style="font-size:14px;color:#666">'+(cb?'preço de consultor':'')+'</span>'+(p.pv?'<span class="pv">'+p.pv+' PV</span>':'')+buy+'</div></div>'}
+function card(p){var notified=p.comingSoon&&ls('vivarth_notify',[]).includes(p.id);var buy=p.comingSoon?'<button class="buy" onclick="notifyLaunch(\''+p.id+'\')">'+(notified?'Aviso ativado ✓':'Avise-me quando lançar')+'</button>':(p.price?'<button class="buy" onclick="add(\''+p.id+'\',1)">COMPRAR</button>':'<span class="soon">Em breve</span>');var ep=effPrice(p);var cb=isConsultBuy(p);return '<div class="card"><div class="ph" onclick="openModal(\''+p.id+'\')"><button class="fav'+(favs.includes(p.id)?' on':'')+'" aria-label="Favoritar" onclick="toggleFav(\''+p.id+'\',event)">'+(favs.includes(p.id)?'♥':'♡')+'</button>'+(p.price?(cb?'<span class="badge">-'+Math.round(myDisc()*100)+'% consultor</span>':''):'<span class="badge">Em breve</span>')+(p.fixacao?'<span class="fix-badge" title="Até 12h de fixação">'+esc(p.fixacao)+'</span>':'')+photoHtml(p)+'</div><div class="bd"><span class="line-label">'+esc(lineLabel(p))+'</span><h3 onclick="openModal(\''+p.id+'\')">'+esc(p.name)+'</h3><span class="old">'+(cb?'de '+br(p.price):'')+'</span><span class="price">'+(ep==null?'Em breve':br(ep))+'</span><span style="font-size:14px;color:#666">'+(cb?'preço de consultor':'')+'</span>'+(p.pv?'<span class="pv">'+p.pv+' PV</span>':'')+buy+'</div></div>'}
 let goldTabSex='M';
 let goldSelNum=null;
 function goldPad(n){ return (n<10?'0':'')+n; }
@@ -3916,8 +3928,8 @@ function openModal(id){ const p=PRODUCTS.find(x=>x.id===id); if(!p) return; moda
  showModalPhoto(); document.getElementById('modal').classList.add('on'); overlayOpened('produto',id); render();
 }
 function showModalPhoto(){ const p=PRODUCTS.find(x=>x.id===modalId); const img=document.getElementById('mImg');
- if(p.photos&&p.photos.length){ img.src=p.photos[modalPhoto]; img.style.display='block';
-   document.getElementById('mThumbs').innerHTML=p.photos.map((s,i)=>'<img src="'+s+'" class="'+(i===modalPhoto?'on':'')+'" onclick="modalPhoto='+i+';showModalPhoto()">').join('');
+ if(p.photos&&p.photos.length&&safeImgSrc(p.photos[modalPhoto])){ img.src=safeImgSrc(p.photos[modalPhoto]); img.style.display='block';
+   document.getElementById('mThumbs').innerHTML=p.photos.map((s,i)=>'<img src="'+esc(safeImgSrc(s))+'" class="'+(i===modalPhoto?'on':'')+'" onclick="modalPhoto='+i+';showModalPhoto()">').join('');
  } else { img.style.display='none'; document.getElementById('mThumbs').innerHTML='<span class="phold">VIVARTH</span><p style="font-size:14px;color:#666">Foto em breve.</p>'; }
 }
 function closeModalDom(){ document.getElementById('modal').classList.remove('on'); document.getElementById('stickyBuy').style.display='none'; document.body.classList.remove('modalOpen'); }
@@ -4125,6 +4137,16 @@ async function trackOrder(e){ e.preventDefault();
   const show=function(o){ var ship=orderShipLabel(o); out.innerHTML='Pedido <b>'+esc(o.order_no)+'</b> encontrado.<br>Status: <b>'+esc(orderStatusLabel(o.status))+'</b>'+(ship?'<br>Envio: <b>'+esc(ship)+'</b>':'')+'<br>Total '+br(Number(o.total)||0)+' — pagamento: '+esc(o.payment||'—')+'.<br>Data: '+String(o.created_at||'').slice(0,10)+'.'; };
   if(sb){
     try{
+      // Blindagem: rastreamento pela RPC track_order (devolve só
+      // número/total/status/envio, sem dados pessoais). Se o SQL de
+      // segurança ainda não foi rodado, volta à leitura antiga.
+      var tr=await sb.rpc('track_order',{p_order_no:code});
+      if(!tr.error&&tr.data){
+        var orders0=ls('vivarth_orders',[]);
+        var local0=orders0.find(function(o){ return String(o.order_no||'').toUpperCase()===code; });
+        if(local0){ local0.status=tr.data.status||local0.status; local0.total=tr.data.total||local0.total; lsSet('vivarth_orders',orders0); }
+        show(tr.data); return false;
+      }
       let r=await sb.from('orders').select('order_no,total,status,created_at,payment,fulfillment_status,tracking_code').eq('order_no',code).maybeSingle();
       if(r.error) r=await sb.from('orders').select('order_no,total,status,created_at,payment').eq('order_no',code).maybeSingle();
       if(!r.error&&r.data){
@@ -4140,6 +4162,49 @@ async function trackOrder(e){ e.preventDefault();
   if(found){ show(found); return false; }
   out.textContent='Não encontramos o pedido '+code+'. Confira o número ou fale com a Vivarth pelo WhatsApp.';
   return false; }
+// ===== Blindagem (2026-12-11) =====
+// Limite de tentativas de login neste aparelho: 5 falhas em 5 min
+// bloqueiam novas tentativas por 1 min (o servidor do Supabase Auth
+// também limita; isto é a primeira barreira e o aviso claro).
+function loginGuardState(key){
+  var now=Date.now(), rec=ls('vivarth_login_guard_'+key,{fails:[],blockedUntil:0});
+  rec.fails=(rec.fails||[]).filter(function(t){ return now-t<5*60*1000; });
+  return rec;
+}
+function loginBlockedFor(key){
+  var rec=loginGuardState(key), now=Date.now();
+  if(rec.blockedUntil&&rec.blockedUntil>now) return Math.ceil((rec.blockedUntil-now)/1000);
+  return 0;
+}
+function loginRegisterFail(key){
+  var rec=loginGuardState(key); rec.fails.push(Date.now());
+  if(rec.fails.length>=5){ rec.blockedUntil=Date.now()+60*1000; rec.fails=[]; }
+  lsSet('vivarth_login_guard_'+key,rec);
+  return loginBlockedFor(key);
+}
+function loginRegisterOk(key){ lsSet('vivarth_login_guard_'+key,{fails:[],blockedUntil:0}); }
+// Sessão do Painel do Dono expira: 12h no total ou 2h sem uso.
+var OWNER_SESSION_MAX_MS=12*60*60*1000, OWNER_IDLE_MAX_MS=2*60*60*1000;
+function ownerSessionTouch(){ lsSet('vivarth_owner_activity',Date.now()); }
+function ownerSessionStart(){ lsSet('vivarth_owner_since',Date.now()); ownerSessionTouch(); }
+function ownerSessionExpired(now){
+  now=now||Date.now();
+  var since=Number(ls('vivarth_owner_since',0))||0;
+  var act=Number(ls('vivarth_owner_activity',0))||0;
+  if(!since) return false; // sessão antiga (antes da blindagem): não derruba
+  return (now-since>OWNER_SESSION_MAX_MS)||(act&&now-act>OWNER_IDLE_MAX_MS);
+}
+// Só imagem de origem conhecida entra no HTML: data:image, blob,
+// https ou caminho relativo do próprio site. javascript:/data:text
+// e afins são descartados (anti-XSS via foto de produto).
+function safeImgSrc(u){
+  u=String(u||'').trim();
+  if(/^data:image\/(png|jpe?g|webp|gif);base64,/i.test(u)) return u;
+  if(/^blob:/i.test(u)) return u;
+  if(/^https:\/\//i.test(u)) return u;
+  if(/^[a-z0-9._\/-]+$/i.test(u)&&u.indexOf('..')<0) return u;
+  return '';
+}
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function statusLabel(c){
   if(!c) return '';
@@ -4433,20 +4498,25 @@ async function checkStatus(e){ e.preventDefault(); const cpfEl=document.getEleme
 let ownerAuthed=false;
 async function ownerLogin(e){ e.preventDefault();
  if(sb){
+   var _blk=loginBlockedFor('dono');
+   if(_blk){ document.getElementById('ownerOk').textContent='Muitas tentativas de login. Aguarde '+_blk+' segundos e tente de novo.'; return false; }
    const email=document.getElementById('ownerEmail').value.trim().toLowerCase();
    const pass=document.getElementById('ownerCode').value;
    const r=await sb.auth.signInWithPassword({email:email,password:pass});
-   if(r.error){ document.getElementById('ownerOk').textContent=sbMsg(r.error); return false; }
+   if(r.error){ loginRegisterFail('dono'); document.getElementById('ownerOk').textContent=sbMsg(r.error); return false; }
+   loginRegisterOk('dono');
    sbUser=r.data.user;
    const a=await sb.rpc('my_is_admin'); sbIsAdmin=!!(a&&a.data);
    if(!sbIsAdmin){ ownerAuthed=false; document.getElementById('ownerOk').textContent='Este e-mail não tem permissão de dono. Confira o e-mail de administrador cadastrado.'; renderOwner(); return false; }
-   ownerAuthed=true; await sbRefreshProfile(); renderOwner(); return false;
+   ownerAuthed=true; ownerSessionStart(); await sbRefreshProfile(); renderOwner(); return false;
  }
  document.getElementById('ownerOk').textContent='A Área do Dono exige o Supabase ligado: entre com o e-mail e a senha de administrador. No modo demonstração, a aprovação de documentos não está disponível.'; return false; }
-async function ownerLogout(){ ownerAuthed=false; sbIsAdmin=false;
+async function ownerLogout(){ ownerAuthed=false; sbIsAdmin=false; lsSet('vivarth_owner_since',0); lsSet('vivarth_owner_activity',0);
  if(sb){ await sb.auth.signOut(); sbUser=null; sbProfile=null; session=null; }
  renderOwner(); }
-async function renderOwner(){ const login=document.getElementById('ownerLogin'), dash=document.getElementById('ownerDash'); if(!login||!dash) return; login.style.display=ownerAuthed?'none':'block'; dash.style.display=ownerAuthed?'block':'none'; if(!ownerAuthed) return;
+async function renderOwner(){ const login=document.getElementById('ownerLogin'), dash=document.getElementById('ownerDash'); if(!login||!dash) return;
+ if(ownerAuthed&&ownerSessionExpired()){ await ownerLogout(); var _ok=document.getElementById('ownerOk'); if(_ok) _ok.textContent='Sua sessão do painel expirou por segurança. Entre de novo.'; return; }
+ if(ownerAuthed) ownerSessionTouch(); login.style.display=ownerAuthed?'none':'block'; dash.style.display=ownerAuthed?'block':'none'; if(!ownerAuthed) return;
   renderOwnerMessages();
   if(!sb){ const list=document.getElementById('ownerList'); if(list) list.innerHTML='<p>A Área do Dono exige o Supabase ligado. No modo demonstração, a aprovação de documentos não está disponível neste aparelho.</p>';
     const ap=document.getElementById('adminPanel'); if(ap) ap.innerHTML='<h2>Resumo da loja</h2><p class="note">Sem dados ainda: o resumo de vendas e pedidos só aparece com o Supabase ligado e o login do dono. No modo demonstração nada é inventado.</p>';
@@ -4617,6 +4687,7 @@ async function rejectConsultant(id){ const reason=prompt('Motivo da rejeição d
     if(r.error){ toast(sbMsg(r.error)); return; } renderOwner(); }
 async function officeLogin(e){e.preventDefault();
  const out=document.getElementById('loginOk');
+ if(sb){ var _blk=loginBlockedFor('escritorio'); if(_blk){ out.textContent='Muitas tentativas de login. Aguarde '+_blk+' segundos e tente de novo.'; return false; } }
  const pass=document.getElementById('loginPass').value;
  const raw=(document.getElementById('loginId').value||'').trim();
  if(sb){
@@ -4634,14 +4705,15 @@ async function officeLogin(e){e.preventDefault();
      }
      if(!email){ out.textContent='Não encontramos um cadastro com este ID. Confira o código ou entre com o e-mail do cadastro na aba E-mail.'; return false; }
      const r=await sb.auth.signInWithPassword({email:email,password:pass});
-     if(r.error){ out.textContent=sbMsg(r.error); return false; }
+     if(r.error){ loginRegisterFail('escritorio'); out.textContent=sbMsg(r.error); return false; }
      sbUser=r.data.user;
    }else{
      const email=raw.toLowerCase();
      const r=await sb.auth.signInWithPassword({email:email,password:pass});
-     if(r.error){ out.textContent=sbMsg(r.error); return false; }
+     if(r.error){ loginRegisterFail('escritorio'); out.textContent=sbMsg(r.error); return false; }
      sbUser=r.data.user;
    }
+   loginRegisterOk('escritorio');
    const a=await sb.rpc('my_is_admin'); sbIsAdmin=!!(a&&a.data); if(sbIsAdmin) ownerAuthed=true;
    const p=await sbRefreshProfile();
    await sbRefreshCustomer();

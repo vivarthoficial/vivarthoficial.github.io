@@ -1352,6 +1352,48 @@ async function fillCheckout(dom, pay, cpf) {
     w.close();
   }
 
+
+  console.log('== blindagem (fase 1) ==');
+  {
+    check('CSP presente e bloqueia objetos', /Content-Security-Policy/.test(HTML) && /object-src 'none'/.test(HTML));
+    check('CSP libera Supabase e Cielo/pagador', /ayjhtartapdlsuynfqwm\.supabase\.co/.test(HTML) && /pagador\.com\.br/.test(HTML));
+    check('sem link da Área do Dono no site público', !/href="#\/area-do-dono"/.test(HTML));
+    check('sem botão de login de demonstração do dono', !/Entrar em modo demonstração/.test(HTML));
+    const { dom } = makeDom({ fakeSb: true, sbSession: null });
+    const w = dom.window; await sleep(150);
+    check('safeImgSrc barra javascript: e data:text', w.safeImgSrc('javascript:alert(1)') === '' && w.safeImgSrc('data:text/html;base64,PHNjcmlwdD4=') === '');
+    check('safeImgSrc aceita data:image e caminho do site', /^data:image\/jpeg/.test(w.safeImgSrc('data:image/jpeg;base64,/9j/abc')) && w.safeImgSrc('img/gold-00.jpg') === 'img/gold-00.jpg');
+    const evil = w.card({ id: 'x1', name: '<script>alert(1)</' + 'script>', cat: 'Perfumes', price: 10, photos: ['javascript:alert(1)'] });
+    check('card escapa nome e descarta foto perigosa (anti-XSS)', !/<script>alert/.test(evil) && !/javascript:/.test(evil) && /&lt;script&gt;/.test(evil));
+    // Limite de tentativas: 5 falhas bloqueiam.
+    for (let i = 0; i < 5; i++) w.loginRegisterFail('teste');
+    check('5 falhas de login bloqueiam por 1 min', w.loginBlockedFor('teste') > 0);
+    w.loginRegisterOk('teste');
+    check('login certo limpa o bloqueio', w.loginBlockedFor('teste') === 0);
+    // Sessão do painel expira (12h total / 2h ocioso).
+    const now = Date.now();
+    w.localStorage.setItem('vivarth_owner_since', JSON.stringify(now - 13 * 60 * 60 * 1000));
+    w.localStorage.setItem('vivarth_owner_activity', JSON.stringify(now));
+    check('sessão do painel expira após 12h', w.ownerSessionExpired(now) === true);
+    w.localStorage.setItem('vivarth_owner_since', JSON.stringify(now));
+    w.localStorage.setItem('vivarth_owner_activity', JSON.stringify(now - 3 * 60 * 60 * 1000));
+    check('sessão do painel expira após 2h sem uso', w.ownerSessionExpired(now) === true);
+    w.localStorage.setItem('vivarth_owner_activity', JSON.stringify(now));
+    check('sessão recente do painel continua válida', w.ownerSessionExpired(now) === false);
+    check('sbMsg não vaza mensagem crua do servidor', w.sbMsg({ message: 'relation "public.orders" does not exist at character 15' }) === 'Algo deu errado. Tente de novo.');
+    w.close();
+  }
+  {
+    // Rastreamento pela RPC mínima (sem dados pessoais).
+    const { dom, sbRpcCalls } = makeDom({ fakeSb: true, sbSession: null, rpcData: { track_order: { order_no: 'VIV-7777', total: 189.90, status: 'pago', payment: 'Pix', fulfillment_status: 'enviado', tracking_code: 'BR999' } } });
+    const w = dom.window; await sleep(150);
+    w.document.getElementById('trcInput').value = 'VIV-7777';
+    await w.trackOrder({ preventDefault() {} }); await sleep(50);
+    check('rastrear usa a RPC track_order', sbRpcCalls.some(c => c.name === 'track_order'));
+    check('rastrear mostra envio e rastreio da RPC', /enviado/.test(w.document.getElementById('trcOk').textContent) && /BR999/.test(w.document.getElementById('trcOk').textContent));
+    w.close();
+  }
+
   console.log('\n' + pass + ' passaram, ' + fail + ' falharam.');
   process.exit(fail ? 1 : 0);
 })().catch(e => { console.error('ERRO NO TESTE:', e); process.exit(1); });
