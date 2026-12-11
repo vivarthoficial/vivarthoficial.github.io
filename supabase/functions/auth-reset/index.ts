@@ -14,13 +14,25 @@
 // esqueceu a senha não tem como se autenticar); o CORS só libera o
 // site. Só service_role acessa a tabela (RLS ligada sem políticas
 // para anon/authenticated).
+// servidor. Mesmo padrão da send-mail: sem serve(handler) a função
+// sobe mas a chamada trava (erro 546 WORKER_RESOURCE_LIMIT).
 import { createClient } from "jsr:@supabase/supabase-js@2";
+import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
 
 export const SITE_ORIGIN = "https://vivarthoficial.github.io";
 export const CODE_TTL_MINUTES = 15;
 export const MAX_CODES_PER_HOUR = 5;
 export const MAX_ATTEMPTS_PER_CODE = 5;
-export const MIN_PASSWORD_LENGTH = 6;
+
+// Regra de senha da Vivarth (igual no site): de 6 a 8 caracteres,
+// com pelo menos 1 letra maiúscula e 1 número. Vale para o cadastro
+// de compra, o cadastro de consultor e a redefinição de senha.
+export const PASSWORD_RULE_MSG =
+  "A senha precisa ter de 6 a 8 caracteres, com pelo menos 1 letra maiúscula e 1 número.";
+export function isValidPassword(p: string): boolean {
+  return p.length >= 6 && p.length <= 8 && /[A-Z]/.test(p) &&
+    /[0-9]/.test(p);
+}
 
 const GENERIC_CODE_ERROR = "código inválido ou expirado";
 
@@ -188,10 +200,8 @@ export function makeResetHandler(deps: {
       // --- reset: valida o código e redefine a senha ---
       const code = String(body.code ?? "").trim();
       const newPassword = String(body.new_password ?? "");
-      if (newPassword.length < MIN_PASSWORD_LENGTH) {
-        return json(400, {
-          error: "a senha precisa ter no mínimo 6 caracteres",
-        });
+      if (!isValidPassword(newPassword)) {
+        return json(400, { error: PASSWORD_RULE_MSG });
       }
       if (!/^\d{6}$/.test(code)) return json(400, { error: GENERIC_CODE_ERROR });
 
@@ -241,3 +251,6 @@ export default function handler(req: Request): Promise<Response> {
   const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
   return makeResetHandler({ supabaseUrl, serviceRoleKey })(req);
 }
+
+// Entrypoint: sem isto a função sobe mas não responde (erro 546).
+serve(handler);
