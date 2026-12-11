@@ -531,7 +531,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <div id="leadStep3" style="display:none">
 <p class="lp-form-sec">Etapa 3 de 4 — Crie sua senha</p>
 <p class="sub" style="text-align:left">Sua senha protege o Escritório Virtual. Guarde-a com você.</p>
-<label>Crie uma senha<input required type="password" placeholder="Mínimo 6 caracteres" name="senha" id="leadSenha" minlength="6" autocomplete="new-password"><span class="ferr" id="err-senha"></span></label>
+<label>Crie uma senha<input required type="password" placeholder="Ex.: Abc123" name="senha" id="leadSenha" minlength="6" maxlength="8" autocomplete="new-password"><span style="font-size:13px;color:#666">De 6 a 8 caracteres, com pelo menos 1 letra maiúscula e 1 número.</span><span class="ferr" id="err-senha"></span></label>
 <button type="submit" class="lp-cta">Continuar para o pagamento</button>
 <button type="button" class="lp-back" onclick="showLeadStep2()">← Voltar ao kit</button>
 </div>
@@ -1019,8 +1019,8 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <h1>Defina sua senha</h1>
 <p class="sub">Você chegou por um convite ou link de recuperação da Vivarth. Crie sua senha para entrar na Área do Dono ou no Escritório Virtual com seu e-mail.</p>
 <form id="npForm" onsubmit="return submitNewPassword(event)">
-<label>Nova senha<input required type="password" id="npPass" minlength="6" autocomplete="new-password" placeholder="Pelo menos 6 caracteres"></label>
-<label>Repita a nova senha<input required type="password" id="npPass2" minlength="6" autocomplete="new-password" placeholder="Repita a senha"></label>
+<label>Nova senha<input required type="password" id="npPass" minlength="6" maxlength="8" autocomplete="new-password" placeholder="Ex.: Abc123"><span style="font-size:13px;color:#666">De 6 a 8 caracteres, com pelo menos 1 letra maiúscula e 1 número.</span></label>
+<label>Repita a nova senha<input required type="password" id="npPass2" minlength="6" maxlength="8" autocomplete="new-password" placeholder="Repita a senha"></label>
 <button class="btn" id="npBtn">Salvar nova senha</button><p id="npOk"></p></form>
 <div id="npDone" style="display:none">
 <p class="note"><b>Senha definida com sucesso.</b> Agora entre com seu e-mail e a nova senha:</p>
@@ -1122,12 +1122,8 @@ vale para virar consultor em Seja Consultor. -->
 </form>
 <form id="authRegisterForm" style="display:none" onsubmit="return customerRegister(event)" novalidate>
 <label style="display:block;margin-bottom:8px">Nome completo<input required id="authRegNome" placeholder="Seu nome completo" autocomplete="name" style="width:100%;padding:10px;margin-top:4px"></label>
-<label style="display:block;margin-bottom:8px">Endereço de entrega<input required id="authRegEnd" placeholder="Rua, número, bairro, cidade/UF" autocomplete="street-address" style="width:100%;padding:10px;margin-top:4px"></label>
-<label style="display:block;margin-bottom:8px">CEP<input required id="authRegCep" placeholder="00000-000" inputmode="numeric" maxlength="9" autocomplete="postal-code" style="width:100%;padding:10px;margin-top:4px"></label>
-<label style="display:block;margin-bottom:8px">Telefone / WhatsApp<input required id="authRegFone" placeholder="(00) 00000-0000" inputmode="tel" autocomplete="tel" style="width:100%;padding:10px;margin-top:4px"></label>
 <label style="display:block;margin-bottom:8px">E-mail<input required type="email" id="authRegEmail" placeholder="voce@exemplo.com" autocomplete="email" style="width:100%;padding:10px;margin-top:4px"></label>
-<label style="display:block;margin-bottom:8px">CPF<input required id="authRegCpf" placeholder="000.000.000-00" inputmode="numeric" maxlength="14" autocomplete="off" style="width:100%;padding:10px;margin-top:4px"></label>
-<label style="display:block;margin-bottom:12px">Crie uma senha<input required type="password" id="authRegSenha" placeholder="Mínimo 6 caracteres" autocomplete="new-password" style="width:100%;padding:10px;margin-top:4px"></label>
+<label style="display:block;margin-bottom:12px">Crie uma senha<input required type="password" id="authRegSenha" placeholder="Ex.: Abc123" autocomplete="new-password" maxlength="8" style="width:100%;padding:10px;margin-top:4px"><span style="font-size:13px;color:#666">De 6 a 8 caracteres, com pelo menos 1 letra maiúscula e 1 número.</span></label>
 <p><button class="btn gold" style="width:100%">Criar conta e continuar a compra</button></p>
 <p style="font-size:14px;color:#666;margin:0">Ao criar a conta você concorda com a <a href="#/privacidade">Política de Privacidade</a> da Vivarth. Seus dados são usados para a entrega e para a nota fiscal da compra.</p>
 </form>
@@ -1138,7 +1134,7 @@ vale para virar consultor em Seja Consultor. -->
 </form>
 <form id="authResetCodeForm" style="display:none" onsubmit="return resetPasswordWithCode(event)">
 <label style="display:block;margin-bottom:8px">Código de 6 dígitos<input required id="authResetCode" placeholder="000000" inputmode="numeric" maxlength="6" autocomplete="one-time-code" style="width:100%;padding:10px;margin-top:4px"></label>
-<label style="display:block;margin-bottom:12px">Nova senha<input required type="password" id="authResetPass" placeholder="Mínimo 6 caracteres" autocomplete="new-password" style="width:100%;padding:10px;margin-top:4px"></label>
+<label style="display:block;margin-bottom:12px">Nova senha<input required type="password" id="authResetPass" placeholder="Ex.: Abc123" autocomplete="new-password" maxlength="8" style="width:100%;padding:10px;margin-top:4px"><span style="font-size:13px;color:#666">De 6 a 8 caracteres, com pelo menos 1 letra maiúscula e 1 número.</span></label>
 <p><button class="btn gold" style="width:100%">Redefinir senha</button></p>
 <p style="font-size:14px;margin:0"><a href="#" onclick="setAuthTab('reset');return false">Não recebi o código — enviar de novo</a></p>
 </form>
@@ -1920,7 +1916,7 @@ async function submitNewPassword(e){
   const pass2=document.getElementById('npPass2').value||'';
   const out=document.getElementById('npOk');
   const btn=document.getElementById('npBtn');
-  if(pass.length<6){ out.textContent='A senha precisa ter pelo menos 6 caracteres.'; return false; }
+  if(!validPassword(pass)){ out.textContent=PASSWORD_RULE_MSG; return false; }
   if(pass!==pass2){ out.textContent='As senhas não são iguais. Digite a mesma senha nos dois campos.'; return false; }
   btn.disabled=true; out.textContent='Salvando sua nova senha...';
   try{
@@ -1966,6 +1962,7 @@ async function sbInit(){
     if(sbUser){
       await sbRefreshProfile();
       await sbRefreshCustomer();
+      await loadFavs();
       const a=await sb.rpc('my_is_admin');
       sbIsAdmin=!!(a&&a.data);
       if(sbIsAdmin){ ownerAuthed=true; }
@@ -2129,23 +2126,20 @@ function prefillLeadFromCustomer(){
   if(src.cpf){ var el=document.getElementById('leadCpf'); if(el&&!el.value){ el.value=src.cpf; maskCpfInput(el); } }
   if(src.endereco){ var ce=document.getElementById('leadCidade'); if(ce&&!ce.value){ var m=String(src.endereco).match(/([A-Za-zÀ-ú ]+)\/([A-Za-z]{2})/); if(m) ce.value=m[0]; } }
 }
+// Regra de senha da Vivarth (igual para compra, consultor e
+// redefinição): de 6 a 8 caracteres, com pelo menos 1 letra
+// maiúscula e 1 número. A mesma regra vale no servidor (auth-reset).
+const PASSWORD_RULE_MSG='A senha precisa ter de 6 a 8 caracteres, com pelo menos 1 letra maiúscula e 1 número.';
+function validPassword(p){ p=String(p||''); return p.length>=6&&p.length<=8&&/[A-Z]/.test(p)&&/[0-9]/.test(p); }
 async function customerRegister(e){
   e.preventDefault();
   var out=document.getElementById('authOk');
   var nome=(document.getElementById('authRegNome').value||'').trim();
-  var end=(document.getElementById('authRegEnd').value||'').trim();
-  var cepDigits=onlyDigits(document.getElementById('authRegCep').value||'');
-  var fone=(document.getElementById('authRegFone').value||'').trim();
   var email=(document.getElementById('authRegEmail').value||'').trim().toLowerCase();
-  var cpf=onlyDigits(document.getElementById('authRegCpf').value||'');
   var senha=document.getElementById('authRegSenha').value||'';
   if(!nome||nome.split(/\s+/).length<2){ out.textContent='Informe seu nome completo.'; return false; }
-  if(end.length<3){ out.textContent='Informe o endereço de entrega.'; return false; }
-  if(cepDigits.length!==8){ out.textContent='Informe o CEP com 8 números.'; return false; }
-  if(onlyDigits(fone).length<10){ out.textContent='Informe um telefone/WhatsApp válido, com DDD.'; return false; }
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ out.textContent='Informe um e-mail válido.'; return false; }
-  if(!validCpf(cpf)){ out.textContent='Informe um CPF válido.'; return false; }
-  if(senha.length<6){ out.textContent='Crie uma senha com pelo menos 6 caracteres.'; return false; }
+  if(!validPassword(senha)){ out.textContent=PASSWORD_RULE_MSG; return false; }
   if(!sb){ out.textContent='O cadastro precisa da conexão com a Vivarth. Confira sua internet e tente de novo.'; return false; }
   out.textContent='Criando sua conta, aguarde...';
   try{
@@ -2161,7 +2155,11 @@ async function customerRegister(e){
       return false;
     }
     sbUser=r.data.session.user;
-    var prof=await sb.rpc('create_customer_profile',{p_nome:nome,p_endereco:end,p_cep:cepDigits,p_telefone:fone,p_email:email,p_cpf:cpf,p_cidade:null});
+    // Cadastro de compra simples: o perfil nasce só com nome e
+    // e-mail; endereço, CEP, telefone e CPF são completados no
+    // checkout (o create_customer_profile aceita nulos e não apaga
+    // o que já existe quando o campo vem nulo).
+    var prof=await sb.rpc('create_customer_profile',{p_nome:nome,p_endereco:null,p_cep:null,p_telefone:null,p_email:email,p_cpf:null,p_cidade:null});
     if(prof.error){
       if(rpcFunctionMissing(prof.error)){
         out.textContent='Conta criada, mas o cadastro ainda não está liberado no servidor. Entre com seu login e tente de novo em instantes.';
@@ -2175,7 +2173,9 @@ async function customerRegister(e){
     sendSiteMail('cadastro-confirmado',{nome:nome,email:email});
     closeAuthModal();
     prefillCheckout();
-    toast('Conta criada! Seus dados já estão preenchidos — é só confirmar o pedido.');
+    await loadFavs();
+    if(await applyFavPending()) toast('Conta criada! Produto salvo nos seus favoritos.');
+    else toast('Conta criada! Seus dados já estão preenchidos — é só confirmar o pedido.');
     return false;
   }catch(err){ out.textContent=sbMsg(err,'Não foi possível criar sua conta. Tente de novo.'); return false; }
 }
@@ -2203,23 +2203,24 @@ async function customerLogin(e){
           if(!cr.error) sbCustomer=cr.data||null;
         }
         if(!sbCustomer){
+          // O cadastro de compra agora é simples (só nome, e-mail e
+          // senha): endereço e CEP ficam para o checkout.
           var rn=document.getElementById('authRegNome'); if(rn&&prof.nome) rn.value=prof.nome;
           var re=document.getElementById('authRegEmail'); if(re&&prof.email) re.value=String(prof.email).toLowerCase();
-          var rf=document.getElementById('authRegFone'); if(rf&&prof.celular) rf.value=prof.celular;
-          var rc=document.getElementById('authRegCpf'); if(rc&&prof.cpf){ rc.value=onlyDigits(prof.cpf); maskCpfInput(rc); }
-          var ra=document.getElementById('authRegEnd'); if(ra&&prof.endereco) ra.value=prof.endereco;
-          out.textContent='Complete seu endereço e CEP para terminar seu cadastro de cliente.';
+          out.textContent='Crie sua conta para continuar a compra — é rápido, só nome, e-mail e senha.';
           setAuthTab('register'); return false;
         }
       }else{
         var re2=document.getElementById('authRegEmail'); if(re2) re2.value=email;
-        out.textContent='Complete seus dados para terminar seu cadastro de cliente.';
+        out.textContent='Crie sua conta para continuar a compra — é rápido, só nome, e-mail e senha.';
         setAuthTab('register'); return false;
       }
     }
     closeAuthModal();
     prefillCheckout();
-    toast('Login feito! Seus dados já estão preenchidos — é só confirmar o pedido.');
+    await loadFavs();
+    if(await applyFavPending()) toast('Login feito! Produto salvo nos seus favoritos.');
+    else toast('Login feito! Seus dados já estão preenchidos — é só confirmar o pedido.');
     return false;
   }catch(err){ out.textContent=sbMsg(err,'Não foi possível entrar. Tente de novo.'); return false; }
 }
@@ -2247,7 +2248,7 @@ async function resetPasswordWithCode(e){
   var code=onlyDigits(document.getElementById('authResetCode').value||'');
   var pass=document.getElementById('authResetPass').value||'';
   if(code.length!==6){ out.textContent='Digite o código de 6 dígitos enviado para o seu e-mail.'; return false; }
-  if(pass.length<6){ out.textContent='A nova senha precisa ter pelo menos 6 caracteres.'; return false; }
+  if(!validPassword(pass)){ out.textContent=PASSWORD_RULE_MSG; return false; }
   out.textContent='Redefinindo sua senha, aguarde...';
   try{
     const r=await fetch(AUTH_RESET_URL+'?action=reset',{method:'POST',
@@ -3276,7 +3277,46 @@ let cart=ls('vivarth_cart',[]);
 let couponOn=false;
 let seen=ls('vivarth_seen',[]);
 let favs=ls('vivarth_favs',[]);
-function toggleFav(id,ev){ if(ev) ev.stopPropagation(); favs=favs.includes(id)?favs.filter(x=>x!==id):favs.concat(id); lsSet('vivarth_favs',favs); render(); }
+// Favorito pendente: produto que a pessoa tocou no coração antes de
+// entrar — salvo na conta assim que o login/cadastro terminar.
+var favPending=null;
+// Favoritos ficam na CONTA (tabela favorites), não só no navegador:
+// o coração só salva depois do login, igual Shopee/Mercado Livre.
+// Sem conexão com o banco (modo demonstração), vale o cache local.
+async function loadFavs(){
+  if(!sb||!sbUser) return;
+  try{
+    const r=await sb.from('favorites').select('product_id');
+    if(!r.error&&Array.isArray(r.data)){
+      favs=r.data.map(function(x){ return x.product_id; }).filter(Boolean);
+      lsSet('vivarth_favs',favs); render();
+    }
+  }catch(e){}
+}
+function toggleFav(id,ev){
+  if(ev) ev.stopPropagation();
+  // Sem login não salva: abre o cadastro/login e guarda o produto
+  // para favoritar assim que a pessoa entrar.
+  if(sb&&!sbUser){ favPending=id; showAuthModal('login'); var ao=document.getElementById('authOk'); if(ao) ao.textContent='Entre ou crie sua conta para salvar seus favoritos.'; return; }
+  var on=favs.includes(id);
+  favs=on?favs.filter(function(x){ return x!==id; }):favs.concat(id);
+  lsSet('vivarth_favs',favs); render();
+  if(sb&&sbUser){
+    if(on){ sb.from('favorites').delete().eq('user_id',sbUser.id).eq('product_id',id).then(function(){}); }
+    else { sb.from('favorites').insert({user_id:sbUser.id,product_id:id}).then(function(){}); }
+  }
+}
+// Salva na conta o favorito que ficou pendente do login/cadastro.
+// Devolve true quando salvou algum.
+async function applyFavPending(){
+  if(!favPending) return false;
+  var id=favPending; favPending=null;
+  if(!favs.includes(id)){
+    favs=favs.concat(id); lsSet('vivarth_favs',favs); render();
+    if(sb&&sbUser){ try{ await sb.from('favorites').insert({user_id:sbUser.id,product_id:id}); }catch(e){} }
+  }
+  return true;
+}
 function showFavs(){ const q=document.getElementById('q'); if(q) q.value=''; location.hash='#/?cat=Todos'; render(); const list=PRODUCTS.filter(p=>favs.includes(p.id)); document.getElementById('secProdutos').style.display='block'; document.getElementById('grid').innerHTML=list.length?list.map(card).join(''):'<p>Você ainda não favoritou produtos. Toque no coração de um produto para guardar aqui.</p>'; window.scrollTo(0,0); }
 /* Faixa do patrocinador no topo da loja: barra de frete grátis (R$ 149,99)
    com o total da sacola — mesmo cálculo do checkout (cartPrice + cupom). */
@@ -3587,6 +3627,11 @@ if(sb){
   // Vincula o pedido à conta do comprador logado (não trava a venda
   // se o SQL ainda não foi rodado no banco).
   try{ await sb.rpc('link_order_to_me',{p_order_no:r.data.order_no}); }catch(e){}
+  // Salva endereço/CEP/telefone/CPF do checkout no perfil, para a
+  // próxima compra já vir preenchida (o cadastro de compra só pede
+  // nome, e-mail e senha; o resto é completado aqui, sem travar a
+  // venda se o SQL ainda não foi rodado no banco).
+  try{ var sp=await sb.rpc('create_customer_profile',{p_nome:nome,p_endereco:end,p_cep:cep,p_telefone:fone,p_email:email,p_cpf:cpf,p_cidade:null}); if(!sp.error) sbCustomer=sp.data||sbCustomer; }catch(e){}
   if(sponsor) markClickConverted(sponsor,'compra',{order_no:r.data.order_no,total:totalFreight,nome:nome});
   sendSiteMail('pedido-registrado',orderMailData(r.data.order_no,nome,email,addr,totalFreight,items,disc,document.getElementById('ckPay').value,freightVal));
   if(couponOn)lsSet('vivarth_coupon_used',true);cart=[];lsSet('vivarth_cart',[]);couponOn=false;render();if(session)renderOffice();
@@ -3800,7 +3845,7 @@ async function registerConsultant(e){e.preventDefault();const d={};new FormData(
  if(!(idade>=18)) return fail('nascimento','É preciso ser maior de 18 anos para ser consultor.');
  if(onlyDigits(d.celular).length<10) return fail('celular','Informe um celular/WhatsApp válido, com DDD.');
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email||'')) return fail('email','Informe um e-mail válido.');
- if(!sbUser&&(!d.senha||d.senha.length<6)) return fail('senha','Crie uma senha com pelo menos 6 caracteres.');
+ if(!sbUser&&!validPassword(d.senha)) return fail('senha',PASSWORD_RULE_MSG);
  if(leadDone&&leadDone.nome){ leadDone.senha=true; leadDone.kit=selectedKit; updateLeadSummary(); }
  let ind=(d.indicador||'').toUpperCase().trim(); d.indicador=ind;
  if(ind&&isSelfReferral(ind,d)){ ind=''; d.indicador=''; }
@@ -4031,6 +4076,7 @@ async function officeLogin(e){e.preventDefault();
    const a=await sb.rpc('my_is_admin'); sbIsAdmin=!!(a&&a.data); if(sbIsAdmin) ownerAuthed=true;
    const p=await sbRefreshProfile();
    await sbRefreshCustomer();
+   await loadFavs();
    if(!p){ out.textContent='Login feito, mas ainda não há cadastro de consultor neste e-mail. Conclua o cadastro em Seja um Consultor com este mesmo e-mail.'; go('#/consultor'); return false; }
    if(!p.code){ out.textContent='Seu Escritório Virtual ainda não está liberado: '+statusLabel(p)+'. Veja seu progresso abaixo.'; go('#/consultor'); showStatus(p); return false; }
    applyRememberMe();
@@ -4051,6 +4097,9 @@ async function officeLogin(e){e.preventDefault();
  applyRememberMe();
  session={code:c2.code,nome:c2.nome}; lsSet('vivarth_session',session); renderOffice(); return false;}
 async function officeLogout(){ session=null; officeCode=''; lsSet('vivarth_session',null);
+ // Saiu da conta: os favoritos da conta somem da tela (o cache local
+ // é limpo; no próximo login eles voltam da tabela favorites).
+ favs=[]; lsSet('vivarth_favs',[]); favPending=null; render();
  if(sb){ await sb.auth.signOut(); sbUser=null; sbProfile=null; sbCustomer=null; sbIsAdmin=false; ownerAuthed=false; }
  document.getElementById('officeDash').style.display='none'; document.getElementById('officeLogin').style.display='block';
  resetOfficeLoading(); }

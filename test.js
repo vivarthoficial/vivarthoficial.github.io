@@ -1,0 +1,1030 @@
+// Teste do Pix da Cielo na Vivarth (jsdom, DOM real).
+// Uso: node test.js
+// Cobre: seletor de pagamento (Pix padrão, cartão 1x-3x, CPF exigido
+// só com Pix), Pix manual do BB totalmente ausente, Pix da Cielo
+// (pix-create mockado devolve QR + código; tela renderiza; polling
+// chama pix-status; "Já paguei"; expiração; erro da função sem
+// fallback; kit com Pix), formulário do cartão com classes do Silent
+// Order Post, CPF inválido bloqueia, cartão de débito é recusado,
+// checkout com cartão confirmado mostra "Pagamento confirmado!", sem
+// opção de boleto em lugar nenhum, frete no create_order (valor,
+// origem e destino), volta ao create_order original quando o SQL do
+// frete ainda não foi rodado, frete zero acima de R$ 149,99, e
+// preços/produtos/frete sem mudança.
+const fs = require('fs');
+const { JSDOM, VirtualConsole } = require('jsdom');
+
+const HTML = fs.readFileSync(__dirname + '/index.html', 'utf-8');
+// QR 1x1 (PNG) usado como qr_code_base64 falso da Cielo.
+const QR_B64 = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
+const PIX_CODE = '00020101021226810014br.gov.bcb.pix2568pix.cielo.exemplo/qr-teste5204000053039865406119.995802BR5909VIVARTH6008BRASILIA62070503VIV6304ABCD';
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+let pass = 0, fail = 0;
+function check(name, cond, extra) {
+  if (cond) { pass++; console.log('  PASS', name); }
+  else { fail++; console.log('  FAIL', name, extra || ''); }
+}
+
+function sbQueryStub(table) {
+  const q = {};
+  q.select = function() { return q; };
+  q.eq = function() { return q; };
+  q.order = function() { return q; };
+  q.limit = function() { return q; };
+  q.insert = function() { return Promise.resolve({ data: null, error: null }); };
+  q.delete = function() { return q; };
+  q.update = function() { return q; };
+  q.maybeSingle = async () => ({ data: null, error: null });
+  q.single = async () => ({ data: null, error: null });
+  q.then = function(res) { return Promise.resolve({ data: [], error: null }).then(res); };
+  return q;
+}
+
+function makeDom(opts) {
+  opts = opts || {};
+  const errors = [];
+  const vc = new VirtualConsole();
+  vc.on('jsdomError', e => errors.push(String(e && e.message || e)));
+  const fetchCalls = [];
+  const sopCalls = [];
+  const sbRpcCalls = [];
+  const authCalls = [];
+  // Chamadas à tabela favorites (insert/delete/eq) para os testes de favorito.
+  const favCalls = [];
+  // Sessão padrão do teste: conta logada (o checkout exige login).
+  // Para testar SEM login, passe sbSession: null explicitamente.
+  const DEFAULT_SESSION = { access_token: 'tok-teste', user: { id: 'user-1', email: 'teste@exemplo.com' } };
+  const pixStatusQueue = Array.isArray(opts.pixStatusQueue) ? [...opts.pixStatusQueue] : null;
+  const dom = new JSDOM(HTML, {
+    url: 'https://vivarthoficial.github.io/',
+    runScripts: 'dangerously',
+    pretendToBeVisual: true,
+    virtualConsole: vc,
+    beforeParse(window) {
+      window.alert = () => {};
+      window.scrollTo = () => {};
+      // Supabase falso (só quando o teste pede): o script do site cria
+      // o cliente a partir de window.supabase no carregamento.
+      if (opts.fakeSb) {
+        const fakeSb = {
+          auth: {
+            getSession: async () => ({ data: { session: ('sbSession' in opts) ? opts.sbSession : DEFAULT_SESSION } }),
+            onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }),
+            signOut: async () => ({}),
+            signUp: async (args) => {
+              authCalls.push({ method: 'signUp', email: args.email });
+              if (opts.signUpError) return { data: null, error: opts.signUpError };
+              return { data: { session: { access_token: 'tok-novo', user: { id: 'user-2', email: args.email } }, user: { id: 'user-2', email: args.email } }, error: null };
+            },
+            signInWithPassword: async (args) => {
+              authCalls.push({ method: 'signInWithPassword', email: args.email });
+              if (opts.signInError) return { data: null, error: opts.signInError };
+              return { data: { session: { access_token: 'tok-login', user: { id: 'user-1', email: args.email } }, user: { id: 'user-1', email: args.email } }, error: null };
+            },
+            resetPasswordForEmail: async () => ({}),
+            updateUser: async () => ({ data: {}, error: null }),
+          },
+          rpc: async (name, args) => {
+            sbRpcCalls.push({ name: name, args: args });
+            if (name === 'create_order') {
+              // Simula o banco sem o SQL do frete rodado: a sobrecarga
+              // com p_freight não existe (PGRST202) e o site tem que
+              // voltar ao create_order original sem travar a venda.
+              if (opts.createOrderFreightMissing && args && 'p_freight' in args) {
+                return { data: null, error: { code: 'PGRST202', message: 'Could not find the function public.create_order(p_customer_name, p_address, p_payment, p_items, p_coupon, p_consultant_code, p_customer_email, p_customer_phone, p_freight, p_freight_origin_cep, p_freight_dest_cep, p_freight_uf) in the schema cache' } };
+              }
+              return { data: { order_no: 'VIV-TESTE-PIX' } };
+            }
+            if (name === 'my_profile') return { data: opts.sbProfile || { nome: 'Teste Consultor', cpf: '12345678909', kit: 'Básico', code: 'VIV1001', payment_status: 'confirmado', status: 'aprovado', docs_status: 'pendente' } };
+            if (name === 'my_is_admin') return { data: false };
+            if (name === 'choose_kit') return { data: opts.sbProfile || { nome: 'Teste Consultor', cpf: '12345678909', kit: 'Básico', payment_status: 'aguardando pagamento' } };
+            if (name === 'my_customer_profile') return { data: opts.sbCustomer || null };
+            if (name === 'create_customer_profile') {
+              if (opts.createCustomerError) return { data: null, error: opts.createCustomerError };
+              return { data: { id: 'cust-1', user_id: 'user-2', nome: args.p_nome, email: args.p_email, cpf: args.p_cpf, telefone: args.p_telefone, endereco: args.p_endereco, cep: args.p_cep, cidade: args.p_cidade || null } };
+            }
+            if (name === 'link_order_to_me') return { data: true };
+            return { data: null };
+          },
+          from: (table) => {
+            const q = sbQueryStub(table);
+            if (table === 'orders' && opts.trackOrderRow) {
+              q.maybeSingle = async () => ({ data: opts.trackOrderRow, error: null });
+            }
+            if (table === 'favorites') {
+              // Favoritos da conta (opts.sbFavorites) + registro das
+              // gravações, para os testes de coração.
+              const origEq = q.eq;
+              q.eq = function(col, val) { favCalls.push({ method: 'eq', col: col, val: val }); return origEq(col, val); };
+              const origInsert = q.insert;
+              q.insert = function(row) { favCalls.push({ method: 'insert', row: row }); return origInsert(row); };
+              q.delete = function() { favCalls.push({ method: 'delete' }); return q; };
+              q.then = function(res) { return Promise.resolve({ data: (opts.sbFavorites || []).map(function(id) { return { product_id: id }; }), error: null }).then(res); };
+            }
+            return q;
+          },
+          storage: { from: () => ({ upload: async () => ({ error: null }), createSignedUrl: async () => ({ data: null }) }) },
+        };
+        window.supabase = { createClient: function() { return fakeSb; } };
+      }
+      // Silent Order Post da Cielo (falso): devolve PaymentToken sem
+      // sair do navegador, como o script real faz.
+      window.bpSop_silentOrderPost = function(o) {
+        sopCalls.push(o);
+        const type = opts.sopCardType || 'Crédito';
+        setTimeout(() => o.onSuccess({
+          PaymentToken: 'tok-fake-123',
+          Brand: 'Master',
+          CardBin: '555555',
+          CardLast4Digits: '4444',
+          CardType: type,
+        }), 10);
+      };
+      window.fetch = async (url, init) => {
+        const u = String(url);
+        const body = (init && init.body) || '';
+        fetchCalls.push({ url: u, body: body, headers: (init && init.headers) || {} });
+        if (u.includes('viacep.com.br')) {
+          return { ok: true, status: 200, json: async () => ({ localidade: 'Porto Alegre', uf: 'RS' }) };
+        }
+        if (u.includes('card-charge') && u.includes('action=pix-create')) {
+          if (opts.pixCreateError) {
+            return { ok: false, status: opts.pixCreateError.status || 500, json: async () => ({ error: opts.pixCreateError.error || 'Falha na Cielo' }) };
+          }
+          const reqBody = JSON.parse(body || '{}');
+          const r = Object.assign({
+            paid: false, payment_id: 'pix-fake-1', status: 1, status_label: 'aguardando pagamento',
+            qr_code_base64: QR_B64, qr_code_string: PIX_CODE, txid: 'VIVTESTEPIX',
+            expires_at: new Date(Date.now() + 30 * 60000).toISOString(),
+            amount_cents: 11999, order_no: reqBody.order_no || 'VIV-TESTE-PIX',
+          }, opts.pixCreate || {});
+          if (reqBody.kind === 'kit') { r.kind = 'kit'; delete r.order_no; }
+          return { ok: true, status: 200, json: async () => r };
+        }
+        if (u.includes('card-charge') && u.includes('action=pix-status')) {
+          let paid;
+          if (pixStatusQueue && pixStatusQueue.length) paid = pixStatusQueue.shift();
+          else paid = !!opts.pixStatusPaid;
+          const isKit = u.includes('kind=kit');
+          return { ok: true, status: 200, json: async () => (isKit ? { kind: 'kit', paid: paid, code: paid ? 'VIV1001' : null } : { paid: paid, payment_id: 'pix-fake-1', status: paid ? 2 : 1 }) };
+        }
+        if (u.includes('card-charge') && u.includes('sop-token')) {
+          return { ok: true, status: 200, json: async () => ({ merchant_id: 'sandbox-merchant', environment: 'sandbox', access_token: 'sop-at-fake', script_url: 'https://example.invalid/sop.js' }) };
+        }
+        if (u.includes('card-charge') && u.includes('action=create')) {
+          const reqBody = JSON.parse(body || '{}');
+          return { ok: true, status: 200, json: async () => (opts.cardCreate || { paid: true, payment_id: 'pay-fake-1', status: 2, status_label: 'pagamento confirmado', return_code: '6', return_message: 'Operation Successful', amount_cents: 10000, installments: reqBody.installments || 1, brand: 'Master', last4: '4444' }) };
+        }
+        if (u.includes('card-charge') && u.includes('action=status')) {
+          return { ok: true, status: 200, json: async () => ({ paid: true, payment_id: 'pay-fake-1', status: 2 }) };
+        }
+        if (u.includes('send-mail')) {
+          return { ok: true, status: 200, json: async () => ({ ok: true }) };
+        }
+        if (u.includes('auth-reset') && u.includes('action=request-code')) {
+          return { ok: true, status: 200, json: async () => ({ ok: true }) };
+        }
+        if (u.includes('auth-reset') && u.includes('action=reset')) {
+          if (opts.resetError) return { ok: false, status: 400, json: async () => ({ error: opts.resetError }) };
+          return { ok: true, status: 200, json: async () => ({ ok: true }) };
+        }
+        return { ok: false, status: 404, json: async () => ({}) };
+      };
+    }
+  });
+  return { dom, errors, fetchCalls, sopCalls, sbRpcCalls, authCalls, favCalls };
+}
+
+function setVal(dom, id, v) {
+  const el = dom.window.document.getElementById(id);
+  if (!el) throw new Error('campo ausente: ' + id);
+  el.value = v;
+  el.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+}
+
+// Coloca um produto na sacola pela interface (modal do produto).
+async function addProduct(dom, id) {
+  dom.window.openModal(id);
+  await sleep(50);
+  dom.window.document.getElementById('mBuy').click();
+  await sleep(50);
+}
+
+async function fillCheckout(dom, pay, cpf) {
+  setVal(dom, 'ckNome', 'Teste Comprador');
+  setVal(dom, 'ckEnd', 'Rua Teste, 123');
+  setVal(dom, 'ckCep', '90010000');
+  setVal(dom, 'ckEmail', 'teste@exemplo.com');
+  setVal(dom, 'ckFone', '(11) 99999-9999');
+  setVal(dom, 'ckCpf', cpf === undefined ? '12345678909' : cpf);
+  if (pay) {
+    const radio = dom.window.document.querySelector('input[name="ckPayRadio"][value="' + pay + '"]');
+    if (!radio) throw new Error('radio de pagamento ausente: ' + pay);
+    radio.click();
+    await sleep(30);
+  }
+}
+
+(async () => {
+  console.log('== seletor de pagamento ==');
+  {
+    const { dom } = makeDom();
+    await sleep(200);
+    const doc = dom.window.document;
+    const radios = [...doc.querySelectorAll('input[name="ckPayRadio"]')].map(r => r.value);
+    check('seletor tem Pix e Cartão de crédito', radios.length === 2 && radios.includes('Pix') && radios.includes('Cartão de crédito'), radios.join(','));
+    check('Pix é o padrão', doc.getElementById('ckPay').value === 'Pix');
+    check('nota fala dos dois meios', (doc.getElementById('ckPayNote').textContent || '').includes('Pix') && (doc.getElementById('ckPayNote').textContent || '').includes('QR Code'));
+    check('nota do Pix fala da Cielo', /Cielo/.test(doc.getElementById('ckPayNote').textContent || ''));
+    const cpfWrap = doc.getElementById('ckCpfWrap');
+    check('campo CPF existe no checkout', !!doc.getElementById('ckCpf'));
+    check('campo CPF visível com Pix (padrão)', !!cpfWrap && cpfWrap.style.display !== 'none');
+    const cardRadio = doc.querySelector('input[name="ckPayRadio"][value="Cartão de crédito"]');
+    cardRadio.click();
+    await sleep(30);
+    check('escolher cartão muda ckPay', doc.getElementById('ckPay').value === 'Cartão de crédito');
+    check('nota do cartão fala de 3x sem juros', (doc.getElementById('ckPayNote').textContent || '').includes('3x sem juros'));
+    check('campo CPF continua com cartão (CPF é obrigatório para a nota fiscal)', cpfWrap.style.display !== 'none');
+    const pixRadio = doc.querySelector('input[name="ckPayRadio"][value="Pix"]');
+    pixRadio.click();
+    await sleep(30);
+    check('voltar para Pix restaura ckPay', doc.getElementById('ckPay').value === 'Pix');
+    check('campo CPF volta com Pix', cpfWrap.style.display !== 'none');
+    dom.window.close();
+  }
+
+  console.log('== sem boleto em lugar nenhum ==');
+  {
+    const { dom } = makeDom();
+    await sleep(200);
+    const doc = dom.window.document;
+    const text = doc.body.innerText || doc.body.textContent;
+    check('nenhum "Pagar com boleto"', !/pagar com boleto/i.test(text));
+    check('nenhum botão de boleto', ![...doc.querySelectorAll('button')].some(b => /boleto/i.test(b.textContent || '') && !/sem boleto/i.test(b.textContent || '')));
+    const payValues = [...doc.querySelectorAll('input[name="ckPayRadio"]')].map(r => r.value);
+    check('só Pix e cartão como meios de pagamento', payValues.length === 2);
+    dom.window.close();
+  }
+
+  console.log('== Pix manual do BB totalmente ausente ==');
+  {
+    const banned = ['MANUAL_PIX_KEY', 'manualPix', 'pixEmv', 'pixDemoCode', 'pixManualCode',
+      'manualPixCharge', 'simulatedPixCharge', 'vivarth-demo', 'DEMONSTRAÇÃO',
+      'Banco do Brasil', 'REAL_PIX_ENABLED', 'pix-charge', 'qrserver.com',
+      'confirm_kit_payment_simulated', 'Pagar com Pix (simulado)', 'Pagamento simulado'];
+    for (const t of banned) {
+      check('sem "' + t + '" no index.html', !HTML.includes(t));
+    }
+    check('sem "simulado" no index.html', !/simulado/i.test(HTML));
+    check('sem "demonstração" em contexto de Pix', !HTML.includes('DEMONSTRAÇÃO') && !HTML.includes('QR Code de demonstração') && !HTML.includes('demonstração — não pague'));
+    check('sem confirmação de Pix pelo WhatsApp', !/confirme .* pelo WhatsApp|pague com Pix pelo WhatsApp/i.test(HTML));
+  }
+
+  console.log('== Pix da Cielo — checkout completo (Supabase simulado) ==');
+  {
+    const { dom, errors, fetchCalls } = makeDom({ fakeSb: true, pixStatusQueue: [true] });
+    await sleep(200);
+    await addProduct(dom, 'gold00');
+    await fillCheckout(dom, 'Pix', '12345678909');
+    dom.window.document.getElementById('ckConfirmBtn').click();
+    await sleep(800);
+    const doc = dom.window.document;
+    const modal = doc.getElementById('pixQrModal');
+    check('tela de Pix aparece', !!modal, 'sem pixQrModal');
+    check('sem erros de JS na página', errors.length === 0, errors.join(' | ').slice(0, 300));
+    const create = fetchCalls.find(c => c.url.includes('action=pix-create'));
+    check('chamou card-charge pix-create', !!create);
+    if (create) {
+      const b = JSON.parse(create.body);
+      check('pix-create usa order_no da loja', b.order_no === 'VIV-TESTE-PIX', create.body.slice(0, 160));
+      check('pix-create envia nome + CPF do cliente', b.customer && b.customer.name === 'Teste Comprador' && b.customer.identity === '12345678909', create.body.slice(0, 160));
+      check('pix-create vai para card-charge (não pix-charge)', create.url.includes('/functions/v1/card-charge'));
+    }
+    if (modal) {
+      const txt = modal.textContent || '';
+      check('selo é Pix Cielo', /Pix\s*•\s*Cielo/.test(txt));
+      check('sem banner de demonstração', !/DEMONSTRAÇÃO/i.test(txt));
+      check('sem menção ao Banco do Brasil', !/Banco do Brasil/.test(txt));
+      const img = doc.querySelector('#pixQrModal img[alt="QR Code Pix"]');
+      check('QR Code é a imagem base64 da Cielo', !!img && (img.getAttribute('src') || '').startsWith('data:image/png;base64,' + QR_B64));
+      const code = (doc.getElementById('pixCopiaCola') || {}).textContent || '';
+      check('código copia-e-cola é o da Cielo', code === PIX_CODE, code.slice(0, 60));
+      check('mostra total do Pix (amount_cents)', /R\$ 119,99/.test(txt), txt.slice(0, 200));
+      check('status é Aguardando pagamento…', /Aguardando pagamento/.test(txt));
+      check('validade com contagem regressiva', /expira em \d\d:\d\d/.test(txt), (doc.getElementById('pixQrValidity') || {}).textContent || '');
+      check('botão Já paguei existe', !!doc.getElementById('pixQrCheckBtn'));
+      check('botão Copiar existe', !!doc.getElementById('pixQrCopyBtn'));
+    }
+    await sleep(7000);
+    const ok = (doc.getElementById('ckOk') || {}).textContent || '';
+    check('polling aprovou: Pagamento confirmado!', /Pagamento confirmado/i.test(ok), ok.slice(0, 120));
+    check('polling chamou pix-status', fetchCalls.some(c => c.url.includes('action=pix-status') && c.url.includes('order_no=VIV-TESTE-PIX')));
+    check('modal fechou após aprovar', !doc.getElementById('pixQrModal'));
+    dom.window.close();
+  }
+
+  console.log('== Pix da Cielo — polling consulta até aprovar ==');
+  {
+    const { dom, fetchCalls } = makeDom({ fakeSb: true, pixStatusQueue: [false, true] });
+    await sleep(200);
+    await addProduct(dom, 'gold00');
+    await fillCheckout(dom, 'Pix', '12345678909');
+    dom.window.document.getElementById('ckConfirmBtn').click();
+    await sleep(800);
+    check('tela de Pix aparece', !!dom.window.document.getElementById('pixQrModal'));
+    await sleep(11500);
+    const ok = (dom.window.document.getElementById('ckOk') || {}).textContent || '';
+    check('aprovou após 2ª consulta', /Pagamento confirmado/i.test(ok), ok.slice(0, 120));
+    const polls = fetchCalls.filter(c => c.url.includes('action=pix-status'));
+    check('pix-status chamado 2 vezes', polls.length === 2, 'chamadas=' + polls.length);
+    dom.window.close();
+  }
+
+  console.log('== Pix da Cielo — Já paguei verifica agora ==');
+  {
+    const { dom } = makeDom({ fakeSb: true, pixStatusPaid: true });
+    await sleep(200);
+    await addProduct(dom, 'gold00');
+    await fillCheckout(dom, 'Pix', '12345678909');
+    dom.window.document.getElementById('ckConfirmBtn').click();
+    await sleep(800);
+    const btn = dom.window.document.getElementById('pixQrCheckBtn');
+    check('botão Já paguei existe', !!btn);
+    if (btn) btn.click();
+    await sleep(2500);
+    const ok = (dom.window.document.getElementById('ckOk') || {}).textContent || '';
+    check('Já paguei aprovou o pedido', /Pagamento confirmado/i.test(ok), ok.slice(0, 120));
+    dom.window.close();
+  }
+
+  console.log('== Pix da Cielo — pix-create já pago aprova direto ==');
+  {
+    const { dom } = makeDom({ fakeSb: true, pixCreate: { paid: true, payment_id: 'pix-fake-9', status: 2, status_label: 'pagamento confirmado', qr_code_base64: null, qr_code_string: null, expires_at: null, amount_cents: 11999, order_no: 'VIV-TESTE-PIX' } });
+    await sleep(200);
+    await addProduct(dom, 'gold00');
+    await fillCheckout(dom, 'Pix', '12345678909');
+    dom.window.document.getElementById('ckConfirmBtn').click();
+    await sleep(800);
+    const ok = (dom.window.document.getElementById('ckOk') || {}).textContent || '';
+    check('mostra Pagamento confirmado!', /Pagamento confirmado/i.test(ok), ok.slice(0, 120));
+    check('não abre a tela de Pix', !dom.window.document.getElementById('pixQrModal'));
+    dom.window.close();
+  }
+
+  console.log('== Pix da Cielo — erro da função sem QR nem fallback ==');
+  {
+    const { dom, fetchCalls } = makeDom({ fakeSb: true, pixCreateError: { status: 500, error: 'Cielo indisponível' } });
+    await sleep(200);
+    await addProduct(dom, 'gold00');
+    await fillCheckout(dom, 'Pix', '12345678909');
+    dom.window.document.getElementById('ckConfirmBtn').click();
+    await sleep(800);
+    const doc = dom.window.document;
+    const ok = (doc.getElementById('ckOk') || {}).textContent || '';
+    check('pedido continua registrado', /Pedido registrado/i.test(ok), ok.slice(0, 160));
+    check('mensagem de erro clara', /Não foi possível gerar o Pix/i.test(ok) && /Cielo indisponível/.test(ok), ok.slice(0, 160));
+    check('não abre tela de Pix', !doc.getElementById('pixQrModal'));
+    check('não há QR nem código na página', !doc.querySelector('#pixQrModal img') && !doc.getElementById('pixCopiaCola'));
+    check('não oferece WhatsApp nem fallback manual', !/WhatsApp|DEMONSTRAÇÃO|simulado/i.test(ok));
+    check('pix-create foi tentado', fetchCalls.some(c => c.url.includes('action=pix-create')));
+    dom.window.close();
+  }
+
+  console.log('== Pix da Cielo — expiração do QR ==');
+  {
+    const { dom } = makeDom({ fakeSb: true, pixCreate: { expires_at: new Date(Date.now() + 2000).toISOString() } });
+    await sleep(200);
+    await addProduct(dom, 'gold00');
+    await fillCheckout(dom, 'Pix', '12345678909');
+    dom.window.document.getElementById('ckConfirmBtn').click();
+    await sleep(800);
+    check('tela de Pix aparece', !!dom.window.document.getElementById('pixQrModal'));
+    await sleep(3500);
+    const doc = dom.window.document;
+    const st = (doc.getElementById('pixQrStatus') || {}).textContent || '';
+    const va = (doc.getElementById('pixQrValidity') || {}).textContent || '';
+    check('status avisa QR expirado', /QR Code expirado/i.test(st), st);
+    check('validade marca Expirado', /Expirado/.test(va), va);
+    dom.window.close();
+  }
+
+  console.log('== Pix da Cielo — CPF inválido bloqueia o checkout ==');
+  {
+    const { dom, fetchCalls } = makeDom({ fakeSb: true });
+    await sleep(200);
+    await addProduct(dom, 'gold00');
+    await fillCheckout(dom, 'Pix', '11111111111');
+    dom.window.document.getElementById('ckConfirmBtn').click();
+    await sleep(500);
+    const ok = (dom.window.document.getElementById('ckOk') || {}).textContent || '';
+    check('pede CPF válido', /Informe um CPF válido/i.test(ok), ok.slice(0, 120));
+    check('não chamou pix-create com CPF inválido', !fetchCalls.some(c => c.url.includes('action=pix-create')));
+    check('não abre tela de Pix', !dom.window.document.getElementById('pixQrModal'));
+    dom.window.close();
+  }
+
+  console.log('== Pix da Cielo — checkout sem Supabase avisa sem quebrar ==');
+  {
+    const { dom, fetchCalls } = makeDom();
+    await sleep(200);
+    await addProduct(dom, 'gold00');
+    await fillCheckout(dom, 'Pix', '12345678909');
+    dom.window.document.getElementById('ckConfirmBtn').click();
+    await sleep(800);
+    const doc = dom.window.document;
+    const ok = (doc.getElementById('ckOk') || {}).textContent || '';
+    check('pedido registrado com Pix', /Pedido registrado/i.test(ok));
+    check('avisa que Pix precisa de conexão', /precisa da conexão/i.test(ok), ok.slice(0, 160));
+    check('não chamou pix-create sem Supabase', !fetchCalls.some(c => c.url.includes('pix-create')));
+    check('não abre tela de Pix', !doc.getElementById('pixQrModal'));
+    dom.window.close();
+  }
+
+  console.log('== Pix da Cielo — kit com Pix ==');
+  {
+    const { dom, errors, fetchCalls } = makeDom({
+      fakeSb: true,
+      sbSession: { access_token: 'tok-kit', user: { id: 'user-1', email: 'teste@exemplo.com' } },
+      sbProfile: { nome: 'Teste Consultor', cpf: '12345678909', kit: 'Básico', code: 'VIV1001', payment_status: 'confirmado', status: 'aprovado', docs_status: 'pendente' },
+      pixStatusQueue: [true],
+    });
+    await sleep(300);
+    dom.window.selectKit('Básico');
+    await sleep(50);
+    dom.window.payKitCurrent('Pix');
+    await sleep(800);
+    const doc = dom.window.document;
+    const modal = doc.getElementById('pixQrModal');
+    check('tela de Pix do kit aparece', !!modal, 'sem pixQrModal');
+    check('sem erros de JS na página', errors.length === 0, errors.join(' | ').slice(0, 300));
+    const create = fetchCalls.find(c => c.url.includes('action=pix-create'));
+    check('kit chamou pix-create', !!create);
+    if (create) {
+      const b = JSON.parse(create.body);
+      check('kit envia kind=kit', b.kind === 'kit', create.body.slice(0, 160));
+      check('kit envia CPF do cadastro', b.customer && b.customer.identity === '12345678909', create.body.slice(0, 160));
+      const auth = (create.headers && create.headers.Authorization) || '';
+      check('kit usa Bearer do usuário logado', auth === 'Bearer tok-kit', auth);
+    }
+    await sleep(7000);
+    const payOk = (doc.getElementById('payOk') || {}).textContent || '';
+    check('kit pago: ID emitido', /Pagamento confirmado/.test(payOk) && /VIV1001/.test(payOk), payOk.slice(0, 160));
+    check('kit não diz simulado', !/simulado/i.test(payOk));
+    check('modal fechou após aprovar', !doc.getElementById('pixQrModal'));
+    dom.window.close();
+  }
+
+  console.log('== Pix da Cielo — kit com Pix falha sem fallback ==');
+  {
+    const { dom } = makeDom({
+      fakeSb: true,
+      sbSession: { access_token: 'tok-kit', user: { id: 'user-1', email: 'teste@exemplo.com' } },
+      pixCreateError: { status: 500, error: 'Cielo indisponível' },
+    });
+    await sleep(300);
+    dom.window.selectKit('Básico');
+    await sleep(50);
+    dom.window.payKitCurrent('Pix');
+    await sleep(800);
+    const payOk = (dom.window.document.getElementById('payOk') || {}).textContent || '';
+    check('kit avisa que não gerou o Pix', /Não foi possível gerar o Pix/i.test(payOk), payOk.slice(0, 160));
+    check('kit não abre tela de Pix', !dom.window.document.getElementById('pixQrModal'));
+    dom.window.close();
+  }
+
+  console.log('== Pix da Cielo — kit sem conexão avisa ==');
+  {
+    const { dom } = makeDom();
+    await sleep(200);
+    dom.window.payKitCurrent('Pix');
+    await sleep(200);
+    const payOk = (dom.window.document.getElementById('payOk') || {}).textContent || '';
+    check('kit sem Supabase avisa que precisa de conexão', /precisa da conexão/i.test(payOk), payOk.slice(0, 120));
+    dom.window.close();
+  }
+
+  console.log('== checkout com cartão (local, sem Supabase) avisa sem quebrar ==');
+  {
+    const { dom, fetchCalls } = makeDom();
+    await sleep(200);
+    await addProduct(dom, 'gold00');
+    await fillCheckout(dom, 'Cartão de crédito');
+    dom.window.document.getElementById('ckConfirmBtn').click();
+    await sleep(800);
+    const doc = dom.window.document;
+    const ok = (doc.getElementById('ckOk') || {}).textContent || '';
+    check('pedido registrado com cartão', /Pedido registrado/i.test(ok));
+    check('avisa que cartão precisa de conexão', /precisa da conexão/i.test(ok));
+    check('não chamou card-charge sem Supabase', !fetchCalls.some(c => c.url.includes('card-charge')));
+    dom.window.close();
+  }
+
+  console.log('== formulário do cartão (SOP) ==');
+  {
+    const { dom, fetchCalls, sopCalls } = makeDom();
+    await sleep(200);
+    const w = dom.window;
+    let token = null;
+    w.showCardForm({ label: 'Pedido VIV-TESTE', total: 100, onToken: t => { token = t; } });
+    await sleep(50);
+    const doc = w.document;
+    check('modal do cartão abre', !!doc.getElementById('cardModal'));
+    const inst = [...doc.querySelectorAll('#cardInst option')].map(o => o.value);
+    check('parcelas 1x a 3x', inst.join(',') === '1,2,3', inst.join(','));
+    check('3x mostra valor sem juros', /3x de R\$ 33,33 sem juros/.test(doc.getElementById('cardInst').textContent));
+    check('campos têm classes do SOP', !!doc.querySelector('.bp-sop-cardholdername') && !!doc.querySelector('.bp-sop-cardnumber') && !!doc.querySelector('.bp-sop-cardexpirationdate') && !!doc.querySelector('.bp-sop-cardcvv'));
+    setVal(dom, 'cardHolder', 'Comprador Teste Cielo');
+    setVal(dom, 'cardNumber', '5555555555554444');
+    setVal(dom, 'cardExp', '122030');
+    check('validade vira MM/AAAA', doc.getElementById('cardExp').value === '12/2030', doc.getElementById('cardExp').value);
+    setVal(dom, 'cardCvv', '123');
+    setVal(dom, 'cardCpf', '12345678909');
+    doc.getElementById('cardPayBtn').click();
+    await sleep(300);
+    check('SOP chamado com o token', sopCalls.length === 1 && sopCalls[0].accessToken === 'sop-at-fake', 'sopCalls=' + sopCalls.length);
+    check('SOP em sandbox, sem tokenizar no servidor', sopCalls[0] && sopCalls[0].environment === 'sandbox' && sopCalls[0].enableTokenize === false);
+    check('onToken recebe PaymentToken + CPF + parcelas', !!token && token.paymentToken === 'tok-fake-123' && token.cpf === '12345678909' && token.installments === 1, JSON.stringify(token));
+    check('modal fecha após tokenizar', !doc.getElementById('cardModal'));
+    w.close();
+  }
+
+  console.log('== CPF inválido bloqueia antes do SOP ==');
+  {
+    const { dom, sopCalls } = makeDom();
+    await sleep(200);
+    dom.window.showCardForm({ label: 'Pedido VIV-TESTE', total: 100, onToken: () => {} });
+    await sleep(50);
+    setVal(dom, 'cardHolder', 'Comprador Teste');
+    setVal(dom, 'cardNumber', '5555555555554444');
+    setVal(dom, 'cardExp', '122030');
+    setVal(dom, 'cardCvv', '123');
+    setVal(dom, 'cardCpf', '11111111111');
+    dom.window.document.getElementById('cardPayBtn').click();
+    await sleep(200);
+    check('erro de CPF aparece', /Confira o CPF/.test(dom.window.document.getElementById('cardErr').textContent));
+    check('SOP não chamado com CPF inválido', sopCalls.length === 0);
+    dom.window.close();
+  }
+
+  console.log('== cartão de débito é recusado ==');
+  {
+    const { dom, fetchCalls } = makeDom({ sopCardType: 'Débito' });
+    await sleep(200);
+    dom.window.showCardForm({ label: 'Pedido VIV-TESTE', total: 100, onToken: () => {} });
+    await sleep(50);
+    setVal(dom, 'cardHolder', 'Comprador Teste');
+    setVal(dom, 'cardNumber', '5555555555554444');
+    setVal(dom, 'cardExp', '122030');
+    setVal(dom, 'cardCvv', '123');
+    setVal(dom, 'cardCpf', '12345678909');
+    dom.window.document.getElementById('cardPayBtn').click();
+    await sleep(300);
+    check('avisa que débito não é aceito', /débito/i.test(dom.window.document.getElementById('cardErr').textContent));
+    check('não cria venda com débito', !fetchCalls.some(c => c.url.includes('action=create')));
+    dom.window.close();
+  }
+
+  console.log('== pagar pedido com cartão (fluxo completo, Supabase simulado) ==');
+  {
+    const { dom, fetchCalls } = makeDom();
+    await sleep(200);
+    const w = dom.window;
+    // Simula o que o checkout faz: abre o formulário e cobra.
+    w.payOrderWithCard('VIV-TESTE-1', {
+      nome: 'Teste Comprador', email: 'teste@exemplo.com', addr: 'Rua Teste, 123 — CEP 90010-000',
+      totalFreight: 100, items: [{ id: 'gold00', qty: 1, price: 100 }], disc: 0, freightVal: 0,
+      confirmHtml: '<p>Pedido registrado!</p>',
+    });
+    await sleep(50);
+    setVal(dom, 'cardHolder', 'Comprador Teste Cielo');
+    setVal(dom, 'cardNumber', '5555555555554444');
+    setVal(dom, 'cardExp', '122030');
+    setVal(dom, 'cardCvv', '123');
+    setVal(dom, 'cardCpf', '12345678909');
+    const inst = w.document.getElementById('cardInst');
+    inst.value = '3';
+    w.document.getElementById('cardPayBtn').click();
+    await sleep(500);
+    const create = fetchCalls.find(c => c.url.includes('action=create'));
+    check('chamou card-charge create', !!create);
+    if (create) {
+      const b = JSON.parse(create.body);
+      check('envia só o PaymentToken', b.payment_token === 'tok-fake-123' && !('card_number' in b) && !('cvv' in b) && !('security_code' in b) && !JSON.stringify(b).includes('5555555555554444'), create.body.slice(0, 200));
+      check('envia 3x + CPF + nome', b.installments === 3 && b.customer.identity === '12345678909' && b.customer.name === 'Comprador Teste Cielo');
+      check('valor vem do pedido (order_no)', b.order_no === 'VIV-TESTE-1');
+    }
+    const ok = (w.document.getElementById('ckOk') || {}).textContent || '';
+    check('mostra Pagamento confirmado!', /Pagamento confirmado/i.test(ok), ok.slice(0, 120));
+    check('mostra 3x na confirmação', /3x/.test(ok));
+    w.close();
+  }
+
+  console.log('== cartão negado oferece tentar de novo ==');
+  {
+    const { dom } = makeDom({ cardCreate: { paid: false, payment_id: 'pay-fake-2', status: 3, status_label: 'negado', return_code: '05', return_message: 'Not Authorized', amount_cents: 10000, installments: 1, brand: 'Master', last4: '4444' } });
+    await sleep(200);
+    const w = dom.window;
+    w.payOrderWithCard('VIV-TESTE-2', {
+      nome: 'Teste Comprador', email: 'teste@exemplo.com', addr: 'Rua Teste, 123',
+      totalFreight: 100, items: [], disc: 0, freightVal: 0, confirmHtml: '<p>Pedido registrado!</p>',
+    });
+    await sleep(50);
+    setVal(dom, 'cardHolder', 'Comprador Teste Cielo');
+    setVal(dom, 'cardNumber', '5555555555554444');
+    setVal(dom, 'cardExp', '122030');
+    setVal(dom, 'cardCvv', '123');
+    setVal(dom, 'cardCpf', '12345678909');
+    w.document.getElementById('cardPayBtn').click();
+    await sleep(500);
+    const ok = (w.document.getElementById('ckOk') || {}).innerHTML || '';
+    check('mostra Cartão não autorizado', /Cartão não autorizado/i.test(ok));
+    check('oferece tentar com outro cartão', /Tentar com outro cartão/.test(ok));
+    check('não marca como pago', !/Pagamento confirmado/i.test(ok));
+    w.close();
+  }
+
+  console.log('== kit com cartão ==');
+  {
+    const { dom } = makeDom();
+    await sleep(200);
+    const doc = dom.window.document;
+    const kitBtn = doc.querySelector('#payStep button[onclick*="Cartão de crédito"]');
+    check('botão Pagar com cartão no kit', !!kitBtn);
+    dom.window.payKitCurrent('Cartão de crédito');
+    await sleep(200);
+    const payOk = (doc.getElementById('payOk') || {}).textContent || '';
+    check('sem Supabase, cartão no kit avisa sem simular', /precisa da conexão/i.test(payOk), payOk.slice(0, 120));
+    dom.window.close();
+  }
+
+  console.log('== produto mostra parcelamento ==');
+  {
+    const { dom } = makeDom();
+    await sleep(200);
+    dom.window.openModal('gold00');
+    await sleep(50);
+    const inst = (dom.window.document.getElementById('mInst') || {}).textContent || '';
+    check('modal do produto mostra 3x sem juros', /3x de .* sem juros no cartão/.test(inst), inst);
+    dom.window.close();
+  }
+
+  console.log('== frete entra no total do pedido (create_order com frete) ==');
+  {
+    const { dom, sbRpcCalls } = makeDom({ fakeSb: true, pixStatusQueue: [true] });
+    await sleep(200);
+    await addProduct(dom, 'gold00');
+    await fillCheckout(dom, 'Pix', '12345678909');
+    dom.window.document.getElementById('ckConfirmBtn').click();
+    await sleep(800);
+    const create = sbRpcCalls.find(c => c.name === 'create_order');
+    check('create_order chamado', !!create);
+    if (create) {
+      check('frete de RS (R$ 19,90) enviado', create.args.p_freight === 19.90, JSON.stringify(create.args));
+      check('origem do frete é Porto União', create.args.p_freight_origin_cep === '89400-000', create.args.p_freight_origin_cep);
+      check('destino do frete é o CEP do cliente', create.args.p_freight_dest_cep === '90010000', create.args.p_freight_dest_cep);
+      check('UF do frete é RS', create.args.p_freight_uf === 'RS', create.args.p_freight_uf);
+      check('pedido continua com os dados de sempre', create.args.p_customer_name === 'Teste Comprador' && create.args.p_payment === 'Pix', JSON.stringify(create.args));
+    }
+    check('fluxo do Pix continuou após o pedido', !!dom.window.document.getElementById('pixQrModal'));
+    dom.window.close();
+  }
+
+  console.log('== create_order sem o SQL do frete volta ao original sem travar ==');
+  {
+    const { dom, sbRpcCalls } = makeDom({ fakeSb: true, createOrderFreightMissing: true, pixStatusQueue: [true] });
+    await sleep(200);
+    await addProduct(dom, 'gold00');
+    await fillCheckout(dom, 'Pix', '12345678909');
+    dom.window.document.getElementById('ckConfirmBtn').click();
+    await sleep(800);
+    const creates = sbRpcCalls.filter(c => c.name === 'create_order');
+    check('tentou com frete primeiro', creates.length >= 1 && creates[0].args.p_freight === 19.90, JSON.stringify(creates.map(c => c.args)));
+    check('voltou ao create_order original', creates.length === 2 && !('p_freight' in creates[1].args), 'chamadas=' + creates.length);
+    check('fluxo do Pix continuou', !!dom.window.document.getElementById('pixQrModal'));
+    dom.window.close();
+  }
+
+  console.log('== frete grátis acima de R$ 149,99 manda frete zero ==');
+  {
+    const { dom, sbRpcCalls } = makeDom({ fakeSb: true, pixStatusQueue: [true] });
+    await sleep(200);
+    await addProduct(dom, 'gold00');
+    await addProduct(dom, 'gold00');
+    await fillCheckout(dom, 'Pix', '12345678909');
+    dom.window.document.getElementById('ckConfirmBtn').click();
+    await sleep(800);
+    const create = sbRpcCalls.find(c => c.name === 'create_order');
+    check('create_order chamado', !!create);
+    if (create) check('frete zero no pedido', create.args.p_freight === 0, JSON.stringify(create.args));
+    dom.window.close();
+  }
+
+  console.log('== preços, produtos e frete sem mudança ==');
+  {
+    const { dom } = makeDom();
+    await sleep(200);
+    dom.window.openModal('gold00');
+    await sleep(50);
+    const price = (dom.window.document.getElementById('mPrice') || {}).textContent || '';
+    check('preço do produto continua', price.includes('R$'), price);
+    check('frete grátis acima de R$ 149,99 continua', /149,99/.test(dom.window.document.body.textContent));
+    check('frete por CEP continua no checkout', !!dom.window.document.getElementById('ckCep'));
+    dom.window.close();
+  }
+
+  console.log('== TAREFA 0 — rastrear mostra pago (banco primeiro, local desatualizado) ==');
+  {
+    const { dom } = makeDom({ fakeSb: true, trackOrderRow: { order_no: 'VIV-1014', total: 74.89, status: 'pago', created_at: '2026-12-11', payment: 'Cartão de crédito' } });
+    await sleep(200);
+    const w = dom.window;
+    w.localStorage.setItem('vivarth_orders', JSON.stringify([{ order_no: 'VIV-1014', total: 74.89, status: 'aguardando pagamento', payment: 'Cartão de crédito', created_at: '2026-12-11' }]));
+    w.document.getElementById('trcInput').value = 'VIV-1014';
+    await w.trackOrder({ preventDefault() {} });
+    await sleep(100);
+    const out = (w.document.getElementById('trcOk') || {}).innerHTML || '';
+    check('rastrear mostra pago do banco', /pago — pagamento confirmado/i.test(out), out.slice(0, 160));
+    const local = JSON.parse(w.localStorage.getItem('vivarth_orders') || '[]');
+    check('cópia local sincronizada para pago', !!(local[0] && local[0].status === 'pago'), JSON.stringify(local));
+    w.close();
+  }
+
+  console.log('== TAREFA 0 — rastrear sem Supabase mostra a cópia local ==');
+  {
+    const { dom } = makeDom();
+    await sleep(200);
+    const w = dom.window;
+    w.localStorage.setItem('vivarth_orders', JSON.stringify([{ order_no: 'VIV-1014', total: 74.89, status: 'aguardando pagamento', payment: 'Cartão de crédito', created_at: '2026-12-11' }]));
+    w.document.getElementById('trcInput').value = 'VIV-1014';
+    await w.trackOrder({ preventDefault() {} });
+    await sleep(100);
+    const out = (w.document.getElementById('trcOk') || {}).innerHTML || '';
+    check('sem Supabase, mostra a cópia local', /aguardando pagamento/i.test(out), out.slice(0, 160));
+    w.close();
+  }
+
+  console.log('== TAREFA 0 — markLocalOrderPaid atualiza a cópia local ==');
+  {
+    const { dom } = makeDom();
+    await sleep(200);
+    const w = dom.window;
+    w.localStorage.setItem('vivarth_orders', JSON.stringify([{ order_no: 'VIV-1', total: 10, status: 'aguardando pagamento' }]));
+    check('markLocalOrderPaid marca pago', w.markLocalOrderPaid('VIV-1') === true);
+    const local = JSON.parse(w.localStorage.getItem('vivarth_orders') || '[]');
+    check('status local virou pago', local[0] && local[0].status === 'pago', JSON.stringify(local));
+    check('pedido inexistente não marca', w.markLocalOrderPaid('VIV-XXX') === false);
+    w.close();
+  }
+
+  console.log('== TAREFA 0 — cartão confirmado marca o pedido local como pago ==');
+  {
+    const { dom } = makeDom({ fakeSb: true });
+    await sleep(200);
+    const w = dom.window;
+    w.localStorage.setItem('vivarth_orders', JSON.stringify([{ order_no: 'VIV-TESTE-1', total: 100, status: 'aguardando pagamento', payment: 'Cartão de crédito', created_at: '2026-12-11' }]));
+    w.payOrderWithCard('VIV-TESTE-1', {
+      nome: 'Teste Comprador', email: 'teste@exemplo.com', addr: 'Rua Teste, 123 — CEP 90010-000',
+      totalFreight: 100, items: [{ id: 'gold00', qty: 1, price: 100 }], disc: 0, freightVal: 0,
+      confirmHtml: '<p>Pedido registrado!</p>',
+    });
+    await sleep(50);
+    setVal(dom, 'cardHolder', 'Comprador Teste Cielo');
+    setVal(dom, 'cardNumber', '5555555555554444');
+    setVal(dom, 'cardExp', '122030');
+    setVal(dom, 'cardCvv', '123');
+    setVal(dom, 'cardCpf', '12345678909');
+    w.document.getElementById('cardPayBtn').click();
+    await sleep(500);
+    const ok = (w.document.getElementById('ckOk') || {}).textContent || '';
+    check('mostra Pagamento confirmado!', /Pagamento confirmado/i.test(ok), ok.slice(0, 120));
+    const local = JSON.parse(w.localStorage.getItem('vivarth_orders') || '[]');
+    check('pedido local ficou pago', !!(local[0] && local[0].status === 'pago'), JSON.stringify(local));
+    w.close();
+  }
+
+  console.log('== TAREFA 0 — Pix confirmado marca o pedido local como pago ==');
+  {
+    const { dom } = makeDom({ fakeSb: true, pixStatusQueue: [true] });
+    await sleep(200);
+    await addProduct(dom, 'gold00');
+    await fillCheckout(dom, 'Pix', '12345678909');
+    dom.window.document.getElementById('ckConfirmBtn').click();
+    await sleep(800);
+    check('tela de Pix aparece', !!dom.window.document.getElementById('pixQrModal'));
+    await sleep(7000);
+    const ok = (dom.window.document.getElementById('ckOk') || {}).textContent || '';
+    check('mostra Pagamento confirmado!', /Pagamento confirmado/i.test(ok), ok.slice(0, 120));
+    const local = JSON.parse(dom.window.localStorage.getItem('vivarth_orders') || '[]');
+    const ord = local.find(o => o.order_no === 'VIV-TESTE-PIX');
+    check('pedido local ficou pago', !!(ord && ord.status === 'pago'), JSON.stringify(local));
+    dom.window.close();
+  }
+
+  console.log('== cadastro obrigatório — checkout sem login abre o modal ==');
+  {
+    const { dom, sbRpcCalls } = makeDom({ fakeSb: true, sbSession: null });
+    await sleep(200);
+    await addProduct(dom, 'gold00');
+    await fillCheckout(dom, 'Pix', '12345678909');
+    dom.window.document.getElementById('ckConfirmBtn').click();
+    await sleep(500);
+    const doc = dom.window.document;
+    check('modal de conta abriu', doc.getElementById('authModal').style.display === 'flex');
+    check('avisa que precisa entrar ou criar conta', /entre com seu login ou crie sua conta/i.test((doc.getElementById('ckOk') || {}).textContent || ''));
+    check('pedido NÃO foi criado sem login', !sbRpcCalls.some(c => c.name === 'create_order'));
+    dom.window.close();
+  }
+
+  console.log('== cadastro de compra simples — formulário tem só nome, e-mail e senha ==');
+  {
+    const { dom } = makeDom({ fakeSb: true, sbSession: null });
+    await sleep(200);
+    const w = dom.window;
+    const doc = w.document;
+    check('campo nome existe', !!doc.getElementById('authRegNome'));
+    check('campo e-mail existe', !!doc.getElementById('authRegEmail'));
+    check('campo senha existe', !!doc.getElementById('authRegSenha'));
+    check('sem campo endereço no cadastro', !doc.getElementById('authRegEnd'));
+    check('sem campo CEP no cadastro', !doc.getElementById('authRegCep'));
+    check('sem campo telefone no cadastro', !doc.getElementById('authRegFone'));
+    check('sem campo CPF no cadastro', !doc.getElementById('authRegCpf'));
+    check('dica da regra de senha aparece no cadastro', /6 a 8 caracteres, com pelo menos 1 letra maiúscula e 1 número/.test(doc.getElementById('authRegisterForm').textContent || ''));
+    w.close();
+  }
+
+  console.log('== cadastro de compra simples — regra de senha (fraca bloqueia, válida cria) ==');
+  {
+    const { dom, authCalls } = makeDom({ fakeSb: true, sbSession: null });
+    await sleep(200);
+    const w = dom.window;
+    check('regra aceita Abc123', w.validPassword('Abc123') === true);
+    check('regra rejeita sem maiúscula', w.validPassword('abc123') === false);
+    check('regra rejeita sem número', w.validPassword('Abcdef') === false);
+    check('regra rejeita curta', w.validPassword('Ab1') === false);
+    check('regra rejeita longa (9 caracteres)', w.validPassword('Abc123456') === false);
+    w.showAuthModal('register');
+    setVal(dom, 'authRegNome', 'Teste Comprador');
+    setVal(dom, 'authRegEmail', 'novo@exemplo.com');
+    setVal(dom, 'authRegSenha', 'senha123');
+    await w.customerRegister({ preventDefault() {} });
+    await sleep(100);
+    check('senha fraca mostra a regra', /6 a 8 caracteres, com pelo menos 1 letra maiúscula e 1 número/.test((w.document.getElementById('authOk') || {}).textContent || ''));
+    check('não chamou signUp com senha fraca', !authCalls.some(c => c.method === 'signUp'));
+    setVal(dom, 'authRegSenha', 'Abc123');
+    await w.customerRegister({ preventDefault() {} });
+    await sleep(200);
+    check('senha válida chamou signUp', authCalls.some(c => c.method === 'signUp' && c.email === 'novo@exemplo.com'));
+    check('modal fechou após o cadastro', w.document.getElementById('authModal').style.display === 'none');
+    w.close();
+  }
+
+  console.log('== cadastro de compra simples — cadastro válido cria conta, perfil só com nome/e-mail e manda e-mail ==');
+  {
+    const { dom, authCalls, sbRpcCalls, fetchCalls } = makeDom({ fakeSb: true, sbSession: null });
+    await sleep(200);
+    const w = dom.window;
+    w.showAuthModal('register');
+    setVal(dom, 'authRegNome', 'Novo Comprador');
+    setVal(dom, 'authRegEmail', 'novo@exemplo.com');
+    setVal(dom, 'authRegSenha', 'Abc123');
+    await w.customerRegister({ preventDefault() {} });
+    await sleep(200);
+    check('chamou signUp', authCalls.some(c => c.method === 'signUp' && c.email === 'novo@exemplo.com'));
+    const prof = sbRpcCalls.find(c => c.name === 'create_customer_profile');
+    check('salvou o perfil só com nome e e-mail', !!prof && prof.args.p_nome === 'Novo Comprador' && prof.args.p_email === 'novo@exemplo.com' && prof.args.p_cpf === null && prof.args.p_endereco === null && prof.args.p_cep === null && prof.args.p_telefone === null, JSON.stringify(prof && prof.args));
+    const mail = fetchCalls.find(c => c.url.includes('send-mail'));
+    check('enviou e-mail de confirmação do cadastro', !!mail && JSON.parse(mail.body).template === 'cadastro-confirmado', mail ? mail.body.slice(0, 160) : 'sem send-mail');
+    check('modal fechou após o cadastro', w.document.getElementById('authModal').style.display === 'none');
+    w.close();
+  }
+
+  console.log('== cadastro obrigatório — login preenche o checkout ==');
+  {
+    const { dom, authCalls } = makeDom({ fakeSb: true, sbSession: null, sbCustomer: { id: 'cust-1', user_id: 'user-1', nome: 'Cliente Logado', email: 'teste@exemplo.com', cpf: '12345678909', telefone: '(11) 99999-9999', endereco: 'Rua Logada, 789', cep: '90010000', cidade: null } });
+    await sleep(200);
+    const w = dom.window;
+    w.showAuthModal('login');
+    setVal(dom, 'authLoginEmail', 'teste@exemplo.com');
+    setVal(dom, 'authLoginPass', 'senha123');
+    await w.customerLogin({ preventDefault() {} });
+    await sleep(200);
+    check('chamou signInWithPassword', authCalls.some(c => c.method === 'signInWithPassword' && c.email === 'teste@exemplo.com'));
+    check('modal fechou após o login', w.document.getElementById('authModal').style.display === 'none');
+    check('checkout preenchido com o nome', w.document.getElementById('ckNome').value === 'Cliente Logado');
+    check('checkout preenchido com o e-mail', w.document.getElementById('ckEmail').value === 'teste@exemplo.com');
+    check('checkout preenchido com o CPF', w.document.getElementById('ckCpf').value === '123.456.789-09', w.document.getElementById('ckCpf').value);
+    w.close();
+  }
+
+  console.log('== cadastro obrigatório — esqueci a senha pede código e redefine ==');
+  {
+    const { dom, fetchCalls } = makeDom({ fakeSb: true, sbSession: null });
+    await sleep(200);
+    const w = dom.window;
+    w.showAuthModal('reset');
+    setVal(dom, 'authResetEmail', 'teste@exemplo.com');
+    await w.requestResetCode({ preventDefault() {} });
+    await sleep(200);
+    const req = fetchCalls.find(c => c.url.includes('auth-reset') && c.url.includes('action=request-code'));
+    check('pediu o código para o e-mail', !!req && JSON.parse(req.body).email === 'teste@exemplo.com', req ? req.body : 'sem request-code');
+    check('tela do código apareceu', w.document.getElementById('authResetCodeForm').style.display === 'block');
+    setVal(dom, 'authResetCode', '123456');
+    setVal(dom, 'authResetPass', 'Nova123');
+    await w.resetPasswordWithCode({ preventDefault() {} });
+    await sleep(200);
+    const rst = fetchCalls.find(c => c.url.includes('auth-reset') && c.url.includes('action=reset'));
+    check('redefiniu com o código', !!rst && JSON.parse(rst.body).code === '123456' && JSON.parse(rst.body).new_password === 'Nova123', rst ? rst.body : 'sem reset');
+    check('voltou para o login', w.document.getElementById('authLoginForm').style.display === 'block');
+    w.close();
+  }
+
+  console.log('== cadastro obrigatório — código errado não redefine ==');
+  {
+    const { dom, fetchCalls } = makeDom({ fakeSb: true, sbSession: null, resetError: 'código inválido ou expirado' });
+    await sleep(200);
+    const w = dom.window;
+    w.showAuthModal('reset');
+    setVal(dom, 'authResetEmail', 'teste@exemplo.com');
+    await w.requestResetCode({ preventDefault() {} });
+    await sleep(100);
+    setVal(dom, 'authResetCode', '000000');
+    setVal(dom, 'authResetPass', 'Nova123');
+    await w.resetPasswordWithCode({ preventDefault() {} });
+    await sleep(100);
+    check('código errado mostra erro', /código inválido ou expirado/i.test((w.document.getElementById('authOk') || {}).textContent || ''));
+    check('chamou o reset mesmo assim', fetchCalls.some(c => c.url.includes('auth-reset') && c.url.includes('action=reset')));
+    w.close();
+  }
+
+  console.log('== cadastro de consultor — puxa os dados e pula a senha quando logado ==');
+  {
+    const { dom } = makeDom({ fakeSb: true, sbCustomer: { id: 'cust-1', user_id: 'user-1', nome: 'Cliente Logado', email: 'teste@exemplo.com', cpf: '12345678909', telefone: '(11) 99999-9999', endereco: 'Rua Logada, 789', cep: '90010000', cidade: 'Porto União/SC' } });
+    await sleep(200);
+    const w = dom.window;
+    w.location.hash = '#/consultor';
+    w.route();
+    await sleep(100);
+    check('cadastro de consultor puxou o nome', w.document.getElementById('leadNome').value === 'Cliente Logado');
+    check('cadastro de consultor puxou o e-mail', w.document.getElementById('leadEmail').value === 'teste@exemplo.com');
+    check('cadastro de consultor puxou o celular', w.document.getElementById('leadCelular').value === '(11) 99999-9999');
+    w.selectKit('Básico');
+    w.showLeadStep3();
+    const pw = w.document.getElementById('leadSenha');
+    check('senha escondida para quem já tem login', pw.closest('label').style.display === 'none');
+    w.close();
+  }
+
+  console.log('== favoritos — coração sem login abre o modal e não salva ==');
+  {
+    const { dom, favCalls } = makeDom({ fakeSb: true, sbSession: null });
+    await sleep(200);
+    const w = dom.window;
+    w.toggleFav('gold00');
+    await sleep(100);
+    check('modal de conta abriu', w.document.getElementById('authModal').style.display === 'flex');
+    check('avisa que precisa entrar para favoritar', /para salvar seus favoritos/i.test((w.document.getElementById('authOk') || {}).textContent || ''));
+    check('contador de favoritos continua zero', (w.document.getElementById('favN') || {}).textContent === '0');
+    check('nada foi salvo na conta', !favCalls.some(c => c.method === 'insert'));
+    w.close();
+  }
+
+  console.log('== favoritos — coração logado salva na conta, lista mostra e desfavoritar apaga ==');
+  {
+    const { dom, favCalls } = makeDom({ fakeSb: true });
+    await sleep(200);
+    const w = dom.window;
+    w.toggleFav('gold00');
+    await sleep(100);
+    check('contador de favoritos virou 1', (w.document.getElementById('favN') || {}).textContent === '1');
+    const ins = favCalls.find(c => c.method === 'insert');
+    check('salvou na tabela favorites', !!ins && ins.row.product_id === 'gold00' && ins.row.user_id === 'user-1', JSON.stringify(ins && ins.row));
+    w.showFavs();
+    check('lista de favoritos mostra o produto', /Gold Nº 00/.test(w.document.getElementById('grid').innerHTML));
+    w.toggleFav('gold00');
+    await sleep(100);
+    check('contador voltou a zero', (w.document.getElementById('favN') || {}).textContent === '0');
+    check('apagou da tabela favorites', favCalls.some(c => c.method === 'delete') && favCalls.some(c => c.method === 'eq' && c.col === 'product_id' && c.val === 'gold00'));
+    w.close();
+  }
+
+  console.log('== favoritos — coração antes do login salva depois que a pessoa entra ==');
+  {
+    const { dom, favCalls } = makeDom({ fakeSb: true, sbSession: null, sbCustomer: { id: 'cust-1', user_id: 'user-1', nome: 'Cliente Logado', email: 'teste@exemplo.com', cpf: '12345678909', telefone: '(11) 99999-9999', endereco: 'Rua Logada, 789', cep: '90010000', cidade: null } });
+    await sleep(200);
+    const w = dom.window;
+    w.toggleFav('gold00');
+    await sleep(100);
+    check('modal abriu para o favorito pendente', w.document.getElementById('authModal').style.display === 'flex');
+    setVal(dom, 'authLoginEmail', 'teste@exemplo.com');
+    setVal(dom, 'authLoginPass', 'senha123');
+    await w.customerLogin({ preventDefault() {} });
+    await sleep(200);
+    check('favorito pendente foi salvo na conta', favCalls.some(c => c.method === 'insert' && c.row.product_id === 'gold00'));
+    check('contador de favoritos virou 1', (w.document.getElementById('favN') || {}).textContent === '1');
+    w.close();
+  }
+
+  console.log('\n' + pass + ' passaram, ' + fail + ' falharam.');
+  process.exit(fail ? 1 : 0);
+})().catch(e => { console.error('ERRO NO TESTE:', e); process.exit(1); });
