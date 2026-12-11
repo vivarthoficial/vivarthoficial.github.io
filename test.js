@@ -84,7 +84,7 @@ function makeDom(opts) {
               return { data: { session: { access_token: 'tok-login', user: { id: 'user-1', email: args.email } }, user: { id: 'user-1', email: args.email } }, error: null };
             },
             resetPasswordForEmail: async () => ({}),
-            updateUser: async () => ({ data: {}, error: null }),
+            updateUser: async (args) => { authCalls.push({ method: 'updateUser', password: args && args.password }); if (opts.updateUserError) return { data: null, error: opts.updateUserError }; return { data: {}, error: null }; },
           },
           rpc: async (name, args) => {
             sbRpcCalls.push({ name: name, args: args });
@@ -1087,7 +1087,7 @@ async function fillCheckout(dom, pay, cpf) {
     w.close();
   }
 
-  console.log('== aba Viva Art (sem filtro de gênero) + Nº 1 a Nº 7 ==');
+  console.log('== aba Viva Art (sem filtro de gênero) + Nº 1 a Nº 9 ==');
   {
     const { dom } = makeDom({ fakeSb: true });
     await sleep(200);
@@ -1112,13 +1112,17 @@ async function fillCheckout(dom, pay, cpf) {
     check('Blush Soft Floral Fruity', /Soft Floral Fruity/.test(grid.textContent));
     check('Cardamom Wood Nº 7 no card', /Viva Art Cardamom Wood Nº 7/.test(grid.textContent));
     check('Cardamom Wood Spicy Woody', /Spicy Woody/.test(grid.textContent));
-    check('ordem Nº 1 a Nº 7', grid.textContent.indexOf('Bourbon') < grid.textContent.indexOf('Candy Noir') && grid.textContent.indexOf('Candy Noir') < grid.textContent.indexOf('Deep Freeze') && grid.textContent.indexOf('Deep Freeze') < grid.textContent.indexOf('Honey Noir') && grid.textContent.indexOf('Honey Noir') < grid.textContent.indexOf('Red Inferno') && grid.textContent.indexOf('Red Inferno') < grid.textContent.indexOf('Blush') && grid.textContent.indexOf('Blush') < grid.textContent.indexOf('Cardamom Wood'));
+    check('Madeleine Nº 8 no card', /Viva Art Madeleine Nº 8/.test(grid.textContent));
+    check('Madeleine Floral Oriental Gourmand no card', /Floral Oriental Gourmand/.test(grid.textContent));
+    check('Saffron Amber Nº 9 no card', /Viva Art Saffron Amber Nº 9/.test(grid.textContent));
+    check('Saffron Amber Oriental Spicy no card', /Oriental Spicy/.test(grid.textContent));
+    check('ordem Nº 1 a Nº 9', grid.textContent.indexOf('Bourbon') < grid.textContent.indexOf('Candy Noir') && grid.textContent.indexOf('Candy Noir') < grid.textContent.indexOf('Deep Freeze') && grid.textContent.indexOf('Deep Freeze') < grid.textContent.indexOf('Honey Noir') && grid.textContent.indexOf('Honey Noir') < grid.textContent.indexOf('Red Inferno') && grid.textContent.indexOf('Red Inferno') < grid.textContent.indexOf('Blush') && grid.textContent.indexOf('Blush') < grid.textContent.indexOf('Cardamom Wood') && grid.textContent.indexOf('Cardamom Wood') < grid.textContent.indexOf('Madeleine') && grid.textContent.indexOf('Madeleine') < grid.textContent.indexOf('Saffron Amber'));
     check('card enxuto sem descrição longa', !/cereja negra/i.test(grid.textContent) && !/Uma doçura rara/.test(grid.textContent) && !/Saída:/.test(grid.textContent));
     check('50 ml Parfum', /50 ml/.test(grid.textContent) && /Parfum/.test(grid.textContent));
-    check('grade só com foto, nome, valor e COMPRAR', grid.querySelectorAll('.autoral-card .buy').length === 7 && grid.querySelectorAll('.autoral-card img').length === 7);
+    check('grade só com foto, nome, valor e COMPRAR', grid.querySelectorAll('.autoral-card .buy').length === 9 && grid.querySelectorAll('.autoral-card img').length === 9);
     check('preço R$ 189,90', /R\$ 189,90/.test(grid.textContent), grid.textContent.slice(0, 200));
     check('imagem do produto no card', !!grid.querySelector('img'));
-    check('bolinha 12h nos 7 cards', grid.querySelectorAll('.fix-badge').length === 7 && [...grid.querySelectorAll('.fix-badge')].every(b => b.textContent === '12h' && b.title === 'Até 12h de fixação'));
+    check('bolinha 12h nos 9 cards', grid.querySelectorAll('.fix-badge').length === 9 && [...grid.querySelectorAll('.fix-badge')].every(b => b.textContent === '12h' && b.title === 'Até 12h de fixação'));
     const buyBtn = [...grid.querySelectorAll('button')].find(b => b.textContent === 'COMPRAR');
     check('botão COMPRAR existe', !!buyBtn);
     buyBtn.click(); await sleep(50);
@@ -1155,6 +1159,24 @@ async function fillCheckout(dom, pay, cpf) {
     const buyBtn7 = [...cardamomCard.querySelectorAll('button')].find(b => b.textContent === 'COMPRAR');
     buyBtn7.click(); await sleep(50);
     check('COMPRAR Cardamom Wood coloca na sacola', w.document.getElementById('cartN').textContent === '7');
+    const madeleineCard = [...grid.querySelectorAll('.autoral-card')].find(c => /Madeleine/.test(c.textContent));
+    check('preço Madeleine R$ 189,90', /R\$ 189,90/.test(madeleineCard.textContent));
+    const buyBtn8 = [...madeleineCard.querySelectorAll('button')].find(b => b.textContent === 'COMPRAR');
+    buyBtn8.click(); await sleep(50);
+    check('COMPRAR Madeleine coloca na sacola', w.document.getElementById('cartN').textContent === '8');
+    const saffronCard = [...grid.querySelectorAll('.autoral-card')].find(c => /Saffron Amber/.test(c.textContent));
+    check('preço Saffron Amber R$ 189,90', /R\$ 189,90/.test(saffronCard.textContent));
+    const buyBtn9 = [...saffronCard.querySelectorAll('button')].find(b => b.textContent === 'COMPRAR');
+    buyBtn9.click(); await sleep(50);
+    check('COMPRAR Saffron Amber coloca na sacola', w.document.getElementById('cartN').textContent === '9');
+    w.openModal('madeleine-n8'); await sleep(50);
+    check('modal Madeleine com pirâmide e família', /Madeleine/.test(w.document.getElementById('mName').textContent) && /framboesa/i.test(w.document.getElementById('ptab0').textContent) && /Floral Oriental Gourmand/.test(w.document.getElementById('ptab0').textContent));
+    check('reguinhas da Madeleine no modal', w.document.querySelectorAll('#ptab0 .regua').length === 4);
+    w.closeModal(); await sleep(50);
+    w.openModal('saffron-amber-n9'); await sleep(50);
+    check('modal Saffron Amber com pirâmide e família', /Saffron Amber/.test(w.document.getElementById('mName').textContent) && /açafrão/i.test(w.document.getElementById('ptab0').textContent) && /Oriental Especiada/.test(w.document.getElementById('ptab0').textContent));
+    check('reguinhas do Saffron Amber no modal', w.document.querySelectorAll('#ptab0 .regua').length === 4);
+    w.closeModal(); await sleep(50);
     w.openModal('cardamom-wood-n7'); await sleep(50);
     check('modal Cardamom Wood com pirâmide e família', /Cardamom Wood/.test(w.document.getElementById('mName').textContent) && /cardamomo da Guatemala/i.test(w.document.getElementById('ptab0').textContent) && /Amadeirada Especiada/.test(w.document.getElementById('ptab0').textContent));
     check('reguinhas do Cardamom Wood no modal', w.document.querySelectorAll('#ptab0 .regua').length === 4);
@@ -1173,7 +1195,7 @@ async function fillCheckout(dom, pay, cpf) {
     w.closeModal();
     // Catálogo da loja também lista
     w.location.hash = '#/?cat=' + encodeURIComponent('Viva Art'); w.route(); await sleep(50);
-    check('categoria Viva Art no catálogo', /Bourbon/.test(w.document.getElementById('grid').textContent) && /Candy Noir/.test(w.document.getElementById('grid').textContent) && /Deep Freeze/.test(w.document.getElementById('grid').textContent) && /Honey Noir/.test(w.document.getElementById('grid').textContent) && /Red Inferno/.test(w.document.getElementById('grid').textContent) && /Blush/.test(w.document.getElementById('grid').textContent) && /Cardamom Wood/.test(w.document.getElementById('grid').textContent));
+    check('categoria Viva Art no catálogo', /Bourbon/.test(w.document.getElementById('grid').textContent) && /Candy Noir/.test(w.document.getElementById('grid').textContent) && /Deep Freeze/.test(w.document.getElementById('grid').textContent) && /Honey Noir/.test(w.document.getElementById('grid').textContent) && /Red Inferno/.test(w.document.getElementById('grid').textContent) && /Blush/.test(w.document.getElementById('grid').textContent) && /Cardamom Wood/.test(w.document.getElementById('grid').textContent) && /Madeleine/.test(w.document.getElementById('grid').textContent) && /Saffron Amber/.test(w.document.getElementById('grid').textContent));
     w.close();
   }
 
@@ -1288,6 +1310,45 @@ async function fillCheckout(dom, pay, cpf) {
     const w = dom.window; await sleep(250);
     w.location.hash = '#/admin'; w.route(); await sleep(150);
     check('sem SQL rodado: avisa que falta admin-painel.sql', /admin-painel\.sql/.test(w.document.getElementById('adminPanel').textContent));
+    w.close();
+  }
+
+  {
+    // Link de recuperação do Supabase (#access_token=...&type=recovery):
+    // abre a tela de definir nova senha, aceita senha longa do cofre
+    // (6+ caracteres, sem o teto de 8) e mostra o botão do painel.
+    const { dom, authCalls } = makeDom({ fakeSb: true, url: 'https://vivarthoficial.github.io/#access_token=tok-recuperacao&refresh_token=tok-r&expires_in=3600&type=recovery' });
+    const w = dom.window; await sleep(250);
+    check('link de recuperação abre a tela de nova senha', w.document.getElementById('view-nova-senha').classList.contains('on'));
+    check('formulário de nova senha visível', w.document.getElementById('npForm').style.display !== 'none');
+    w.document.getElementById('npPass').value = 'senha-longa-do-cofre-123';
+    w.document.getElementById('npPass2').value = 'senha-longa-do-cofre-123';
+    await w.submitNewPassword({ preventDefault() {} }); await sleep(50);
+    const upd = authCalls.find(c => c.method === 'updateUser');
+    check('salvar chama updateUser com a senha longa', !!upd && upd.password === 'senha-longa-do-cofre-123');
+    check('sucesso mostra botão Entrar no Painel do Dono (#/admin)', w.document.getElementById('npDone').style.display === 'block' && /Entrar no Painel do Dono/.test(w.document.getElementById('npDone').textContent) && /#\/admin/.test(w.document.getElementById('npDone').innerHTML));
+    w.close();
+  }
+  {
+    // Senha curta ou diferente nos dois campos: bloqueia sem chamar o servidor.
+    const { dom, authCalls } = makeDom({ fakeSb: true, url: 'https://vivarthoficial.github.io/#access_token=tok-recuperacao&type=recovery' });
+    const w = dom.window; await sleep(250);
+    w.document.getElementById('npPass').value = 'abc';
+    w.document.getElementById('npPass2').value = 'abc';
+    await w.submitNewPassword({ preventDefault() {} }); await sleep(50);
+    check('senha curta é recusada na tela de recuperação', /pelo menos 6 caracteres/.test(w.document.getElementById('npOk').textContent) && !authCalls.find(c => c.method === 'updateUser'));
+    w.document.getElementById('npPass').value = 'SenhaBoa1';
+    w.document.getElementById('npPass2').value = 'OutraSenha1';
+    await w.submitNewPassword({ preventDefault() {} }); await sleep(50);
+    check('senhas diferentes são recusadas', /não são iguais/.test(w.document.getElementById('npOk').textContent) && !authCalls.find(c => c.method === 'updateUser'));
+    w.close();
+  }
+  {
+    // Link expirado: mensagem clara em português, formulário escondido.
+    const { dom } = makeDom({ fakeSb: true, sbSession: null, url: 'https://vivarthoficial.github.io/#error=access_denied&error_code=otp_expired&error_description=Email+link+is+invalid+or+has+expired' });
+    const w = dom.window; await sleep(250);
+    check('link expirado mostra mensagem clara', w.document.getElementById('view-nova-senha').classList.contains('on') && w.document.getElementById('npExpired').style.display === 'block' && /expirou ou já foi usado/.test(w.document.getElementById('npExpired').textContent));
+    check('link expirado esconde o formulário', w.document.getElementById('npForm').style.display === 'none');
     w.close();
   }
 
