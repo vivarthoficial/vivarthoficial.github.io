@@ -7,19 +7,38 @@
 //
 // Como o SQL do create_order original não está no repositório (só no
 // banco), esta migração NÃO reescreve o corpo dele: cria uma
-// SOBRECARGA com 4 parâmetros novos (com valor padrão, então chamadas
-// antigas continuam funcionando) que chama o create_order original e
-// soma o frete no total do pedido criado. O PostgREST escolhe a
+// SOBRECARGA com 4 parâmetros novos que chama o create_order original
+// e soma o frete no total do pedido criado. O PostgREST escolhe a
 // sobrecarga pelos parâmetros enviados (documentado em
-// docs.postgrest.org — "Overloaded functions"). O site passa o frete
-// que já calcula (tabela por região, grátis acima de R$ 149,99);
-// enquanto este SQL não for rodado, o site volta ao create_order
-// original (sem frete) para não travar a venda.
+// docs.postgrest.org — "Overloaded functions"). ATENÇÃO: os 4
+// parâmetros de frete NÃO têm valor padrão — e não podem ter. O
+// PostgreSQL NÃO prefere a função de 8 argumentos quando existe uma
+// sobrecarga de 12 com padrões: uma chamada com 8 argumentos passa a
+// ser ambígua ("function create_order(...) is not unique", verificado
+// em PostgreSQL 16 local), o que quebraria tanto a chamada interna da
+// sobrecarga ao original quanto as chamadas antigas de 8 args do
+// site (o fallback). Sem padrões, 8 args só casam com o original e
+// 12 args só casam com a sobrecarga. O site sempre envia os 12
+// argumentos quando usa a sobrecarga, então nada muda para ele.
+// O site passa o frete que já calcula (tabela por região, grátis
+// acima de R$ 149,99); enquanto este SQL não for rodado, o site volta
+// ao create_order original (sem frete) para não travar a venda.
 // ANTES DE RODAR, confira a definição atual no banco:
 //   select pg_get_functiondef(oid) from pg_proc where proname = 'create_order';
-// Ela deve devolver uma única linha que retorna o pedido com order_no
-// (é o que o site lê em r.data.order_no) — é o que a sobrecarga usa
-// para achar o pedido criado.
+// Definição real verificada no banco em 10/12/2026 (pg_get_functiondef
+// + teste no SQL Editor): uma única sobrecarga,
+//   create_order(p_customer_name text, p_address text, p_payment text,
+//     p_items jsonb, p_coupon text DEFAULT NULL,
+//     p_consultant_code text DEFAULT NULL,
+//     p_customer_email text DEFAULT NULL,
+//     p_customer_phone text DEFAULT NULL) returns jsonb,
+// que devolve o order_no DENTRO de um jsonb
+// (jsonb_build_object('order_no', ...)), não como coluna de uma linha
+// de public.orders. Por isso a sobrecarga extrai o número com
+// ->>'order_no': "select o.order_no ... from create_order(...) as o"
+// falha com ERROR 42703 (column o.order_no does not exist). O site lê
+// o número em r.data.order_no, que funciona nos dois casos (jsonb do
+// original e linha de orders da sobrecarga).
 
 alter table public.orders
   add column if not exists freight numeric(12,2),
@@ -36,10 +55,10 @@ create function public.create_order(
   p_consultant_code text,
   p_customer_email text,
   p_customer_phone text,
-  p_freight numeric default 0,
-  p_freight_origin_cep text default null,
-  p_freight_dest_cep text default null,
-  p_freight_uf text default null
+  p_freight numeric,
+  p_freight_origin_cep text,
+  p_freight_dest_cep text,
+  p_freight_uf text
 )
 returns public.orders
 language plpgsql
@@ -54,12 +73,16 @@ begin
   -- pedido, desconto do cupom, PV, patrocinador) e depois soma o
   -- frete no total. O total cobrado (Pix e cartão) passa a ser igual
   -- ao total mostrado ao cliente na confirmação do pedido.
-  select o.order_no
-    into v_order_no
-    from public.create_order(
+  -- O create_order original devolve o order_no DENTRO de um jsonb
+  -- (jsonb_build_object('order_no', ...)), não como coluna de uma
+  -- linha: "select o.order_no ... from create_order(...) as o" falha
+  -- com ERROR 42703 (column o.order_no does not exist), verificado
+  -- no SQL Editor em 10/12/2026. Extrai do jsonb com ->>'order_no'.
+  select (public.create_order(
       p_customer_name, p_address, p_payment, p_items,
       p_coupon, p_consultant_code, p_customer_email, p_customer_phone
-    ) as o;
+    ))->>'order_no'
+    into v_order_no;
   if v_order_no is null then
     raise exception 'create_order: pedido não criado';
   end if;
