@@ -114,8 +114,8 @@ details{border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 
 footer{background:#faf6ec;padding:30px 16px;margin-top:30px}
 .foot{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
 .foot small{color:#999}.tiny{font-size:14px;color:#bbb}
-.wa{position:fixed;right:16px;bottom:16px;background:var(--green);color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;z-index:20}
-.drawer{position:fixed;right:0;top:0;bottom:0;width:360px;max-width:94vw;background:#fff;box-shadow:-4px 0 20px rgba(0,0,0,.2);padding:18px;display:none;z-index:30;overflow:auto}
+.wa{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));background:#25d366;color:#fff;width:56px;height:56px;min-width:56px;min-height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:35;box-shadow:0 6px 20px rgba(0,0,0,.28);text-decoration:none;transition:bottom .25s ease,transform .15s ease}.wa:hover{transform:scale(1.06)}.wa:focus-visible{outline:3px solid #111;outline-offset:3px}.wa svg{width:32px;height:32px;display:block}body.lp-mode .wa{bottom:calc(88px + env(safe-area-inset-bottom))}body:has(.cookie.on) .wa{bottom:calc(112px + env(safe-area-inset-bottom))}
+.drawer{position:fixed;right:0;top:0;bottom:0;width:360px;max-width:94vw;background:#fff;box-shadow:-4px 0 20px rgba(0,0,0,.2);padding:18px 18px 96px;display:none;z-index:30;overflow:auto}
 .drawer.on{display:block}.note{background:#fff8db;border:1px solid #f0d97a;padding:12px;border-radius:10px;font-size:15px;line-height:1.5}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:40;padding:16px}
 .modal.on{display:flex}.modal .box{background:#fff;border-radius:14px;max-width:860px;width:100%;max-height:92vh;overflow:auto;padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -129,7 +129,7 @@ footer{background:#faf6ec;padding:30px 16px;margin-top:30px}
 @media(max-width:700px){.menuBtn{display:inline-block}nav{display:none}nav.open{display:block}nav div{flex-direction:column}nav a{border-top:1px solid rgba(0,0,0,.08)}.benefits{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}.slide h1{font-size:26px}.modal .box{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.ph{height:150px}.card h3{font-size:15px;min-height:52px}.search{order:3;flex-basis:100%}.hbtn{padding:9px 10px;font-size:14px}table{display:block;overflow-x:auto;white-space:nowrap}.topbar{justify-content:center;text-align:center}.kpi{grid-template-columns:1fr 1fr}.off-topbar{flex-direction:column;align-items:flex-start}}
 
 /* ===== Seja Consultor: landing standalone (sem chrome de loja) ===== */
-body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearch,body.lp-mode #sponsorBanner,body.lp-mode footer,body.lp-mode .wa,body.lp-mode .cookie,body.lp-mode .stickyBuy{display:none!important}
+body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearch,body.lp-mode #sponsorBanner,body.lp-mode footer,body.lp-mode .cookie,body.lp-mode .stickyBuy{display:none!important}
 #view-consultor{background:#fff;padding:0 0 8px}
 #view-consultor main{max-width:1080px;padding:0 16px 40px}
 #view-consultor section{margin:64px 0}
@@ -335,7 +335,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 .cepRow{display:flex;gap:8px;margin:10px 0}.cepRow input{flex:1}.cepRow button{white-space:nowrap}
 .stickyBuy{display:none}
 .payChips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.payChips span{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;font-weight:800;font-size:14px}
-@media(max-width:700px){.stickyBuy{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;background:#fff;border-top:1px solid var(--line);padding:10px 14px;gap:12px;align-items:center;box-shadow:0 -4px 18px rgba(0,0,0,.12)}.stickyBuy b{font-size:19px}.stickyBuy button{flex:1;background:var(--gold2);border:none;padding:14px;border-radius:25px;font-weight:900}.stickyBuy button:disabled{background:#ddd;color:#888}body.modalOpen .wa{display:none}}
+@media(max-width:700px){.stickyBuy{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;background:#fff;border-top:1px solid var(--line);padding:10px 14px;gap:12px;align-items:center;box-shadow:0 -4px 18px rgba(0,0,0,.12)}.stickyBuy b{font-size:19px}.stickyBuy button{flex:1;background:var(--gold2);border:none;padding:14px;border-radius:25px;font-weight:900}.stickyBuy button:disabled{background:#ddd;color:#888}body.modalOpen .wa{bottom:calc(88px + env(safe-area-inset-bottom))}}
 @media(max-width:700px){#view-consultor main{padding:0 12px 36px}#view-consultor section{margin:40px 0}#view-consultor h2{font-size:26px}.lp-hero-form{grid-template-columns:1fr}.lp-hero{min-height:420px}.lp-hero h1{font-size:28px}.lp-steps-grid{grid-template-columns:1fr}.sim-grid{gap:10px}.lp-card{padding:18px}.off-grid{grid-template-columns:1fr;gap:10px}}
 
 /* ===== Seja Consultor: reveal, etapas, resumo, leitura, sonho (2026-12-09) ===== */
@@ -683,7 +683,7 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 </main>
 <footer class="lp-footer">
 <img src="img/logo-oficial.png" alt="Vivarth">
-<p><a href="https://wa.me/5551920012441">WhatsApp</a> &nbsp;·&nbsp; <a href="mailto:vivarthoficial@gmail.com">vivarthoficial@gmail.com</a> &nbsp;·&nbsp; <a href="#/privacidade">Política de Privacidade</a> &nbsp;·&nbsp; <a href="#/escritorio">Já sou consultor — entrar no Escritório</a> &nbsp;·&nbsp; <a href="#/">Ver a loja</a></p>
+<p><a href="https://wa.me/5551920012441" data-whatsapp-link>WhatsApp</a> &nbsp;·&nbsp; <a href="mailto:vivarthoficial@gmail.com">vivarthoficial@gmail.com</a> &nbsp;·&nbsp; <a href="#/privacidade">Política de Privacidade</a> &nbsp;·&nbsp; <a href="#/escritorio">Já sou consultor — entrar no Escritório</a> &nbsp;·&nbsp; <a href="#/">Ver a loja</a></p>
 <p>© Vivarth — CNPJ 41.993.477/0001-00 — Todos os direitos reservados.</p>
 </footer>
 <div class="lp-sticky-cta"><button type="button" onclick="scrollLead()">Cadastre-se agora</button></div>
@@ -1066,11 +1066,11 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode .popsearc
 <div><b>Empreender</b><p><a href="#/consultor">Seja um Consultor</a><br><a href="#/escritorio">Escritório Virtual</a></p></div>
 <div><b>Ajuda</b><p><a href="#/faq">Perguntas Frequentes (FAQ)</a><br><a href="#/trocas">Trocas e Devoluções</a><br><a href="#/rastrear">Rastrear Pedido</a></p></div>
 <div><b>Institucional</b><p><a href="#/privacidade">Política de Privacidade</a><br><a href="#/termos">Termos de Uso</a></p></div>
-<div><b>Contato</b><p><a href="https://wa.me/5551920012441">WhatsApp: (51) 92001-2441</a><br><a href="mailto:vivarthoficial@gmail.com">E-mail: vivarthoficial@gmail.com</a><br><b>Pague com</b><span class="payChips"><span>Pix</span><span>Cielo</span><span>Cartão</span></span></p></div>
+<div><b>Contato</b><p><a href="https://wa.me/5551920012441" data-whatsapp-link>WhatsApp: (51) 92001-2441</a><br><a href="mailto:vivarthoficial@gmail.com">E-mail: vivarthoficial@gmail.com</a><br><b>Pague com</b><span class="payChips"><span>Pix</span><span>Cielo</span><span>Cartão</span></span></p></div>
 </div><p style="text-align:center"><a class="tiny" href="#/trabalhe-conosco">Trabalhe Conosco</a> &nbsp;·&nbsp; <a class="tiny" href="#/divulgador">Seja um Divulgador</a> &nbsp;·&nbsp; <a class="tiny" href="#/area-do-dono">Área do Dono</a></p>
 <div class="legal">Frete grátis a partir de R$ 149,99. Pagamento por Pix (Cielo) ou cartão de crédito. Valores de exemplo não são promessa de ganho.</div>
 <p style="text-align:center;color:#999;font-size:14px">© Vivarth — CNPJ 41.993.477/0001-00 — Todos os direitos reservados.</p></footer>
-<a class="wa" href="https://wa.me/5551920012441" aria-label="WhatsApp">💬</a>
+<a class="wa" id="whatsappFloat" data-whatsapp-float target="_blank" rel="noopener" href="https://wa.me/5551920012441?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Vivarth%20e%20quero%20atendimento." aria-label="Falar com a Vivarth no WhatsApp" title="Falar com a Vivarth no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" d="M16 3.2a12.6 12.6 0 0 0-10.9 18.9L3.6 28.4l6.5-1.7A12.6 12.6 0 1 0 16 3.2z"/><g transform="translate(7.6 7.6) scale(0.7)"><path fill="#fff" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></g></svg></a>
 <div class="cookie" id="cookieBar"><span>Usamos cookies para lembrar sua sacola, seus favoritos e o consultor que indicou você. Veja nossa <a href="#/privacidade" style="text-decoration:underline">Política de Privacidade</a>.</span><button class="btn gold" onclick="acceptCookies()">Entendi</button></div>
 <div class="drawer" id="drawer"><h2>Sacola</h2><div id="shipInfo"></div><div class="shipbar"><div id="shipBar" style="width:0%"></div></div><div id="cartItems"></div><p id="cartTotal"></p><p style="font-size:14px;color:#666">Sem pedido mínimo — frete grátis acima de R$ 149,99.</p>
 <p><label>Cupom de desconto<br><input id="ckCoupon" placeholder="Digite seu cupom" style="margin-top:4px"></label> <button class="hbtn" onclick="applyCoupon()">Aplicar</button></p><p id="couponOk" style="font-size:14px"></p>
@@ -1151,6 +1151,13 @@ vale para virar consultor em Seja Consultor. -->
 // NUNCA coloque aqui a chave service_role/secret.
 const SUPABASE_URL = "https://ayjhtartapdlsuynfqwm.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_NrM6Av7TxUeEOU6GmSILmg_rfIw_S-_";
+// WhatsApp da empresa (trocar aqui quando o WhatsApp Business oficial
+// estiver pronto — botão flutuante e links do rodapé usam esta constante).
+const WHATSAPP_NUMBER = "5551920012441";
+const WHATSAPP_MESSAGE = "Olá! Vim pelo site da Vivarth e quero atendimento.";
+function whatsappUrl(withMessage){ return "https://wa.me/"+WHATSAPP_NUMBER+(withMessage?"?text="+encodeURIComponent(WHATSAPP_MESSAGE):""); }
+document.querySelectorAll("[data-whatsapp-link]").forEach(function(a){ a.href=whatsappUrl(false); });
+document.querySelectorAll("[data-whatsapp-float]").forEach(function(a){ a.href=whatsappUrl(true); });
 // Pagamento via Pix — Cielo (automático, sem certificado): o QR Code e o
 // código copia-e-cola vêm da função card-charge (?action=pix-create) e a
 // confirmação chega por polling (?action=pix-status). Não há Pix manual,

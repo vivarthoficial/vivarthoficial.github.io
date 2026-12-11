@@ -1025,6 +1025,27 @@ async function fillCheckout(dom, pay, cpf) {
     w.close();
   }
 
+  console.log('== botão flutuante de WhatsApp ==');
+  {
+    const { dom } = makeDom({ fakeSb: true });
+    await sleep(200);
+    const w = dom.window;
+    const btn = w.document.getElementById('whatsappFloat');
+    check('botão flutuante existe', !!btn);
+    check('link vai para o WhatsApp da empresa com mensagem pronta',
+      !!btn && btn.href === 'https://wa.me/5551920012441?text=' + encodeURIComponent('Olá! Vim pelo site da Vivarth e quero atendimento.'),
+      btn && btn.href);
+    check('ícone é SVG inline (sem imagem externa)', !!btn && !!btn.querySelector('svg') && !btn.querySelector('img'));
+    check('abre em nova aba com segurança', !!btn && btn.target === '_blank' && /noopener/.test(btn.rel));
+    check('número em constante única no código', (HTML.match(/WHATSAPP_NUMBER = "5551920012441"/g) || []).length === 1);
+    check('links do rodapé usam a mesma constante',
+      [...w.document.querySelectorAll('[data-whatsapp-link]')].every(a => a.href === 'https://wa.me/5551920012441'));
+    w.location.hash = '#/consultor'; w.route(); await sleep(50);
+    check('visível também no Seja Consultor (lp-mode não esconde)',
+      w.document.body.classList.contains('lp-mode') && !/lp-mode[^}]*\.wa/.test(HTML.replace(/body\.lp-mode \.wa\{bottom[^}]*\}/, '')));
+    w.close();
+  }
+
   console.log('\n' + pass + ' passaram, ' + fail + ' falharam.');
   process.exit(fail ? 1 : 0);
 })().catch(e => { console.error('ERRO NO TESTE:', e); process.exit(1); });
