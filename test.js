@@ -620,6 +620,8 @@ async function fillCheckout(dom, pay, cpf) {
     w.openModal('bourbon-n1'); await sleep(30);
     check('modal Viva Art sem nota 12h', !/12h de fixação/.test(w.document.getElementById('modal').textContent));
     w.closeModal(); await sleep(30);
+    check('consultor: hero Ice com desconto até 50% e botão Cadastre-se', !!w.document.querySelector('.lp-hero-ice img[alt="Perfume Vivarth Ice"]') && /até 50% de desconto/.test(w.document.querySelector('.lp-hero-ice').textContent) && /Cadastre-se/.test(w.document.querySelector('.lp-hero-ice .lp-cta').textContent));
+    check('consultor: texto abaixo e fora da foto Ice, sem overlay', /\.lp-hero-ice \.lp-hero-txt\{position:static;/.test(HTML) && !/\.lp-hero-ice \.lp-hero-txt\{[^}]*linear-gradient/.test(HTML) && /\.lp-hero-ice>img\{[^}]*object-fit:contain/.test(HTML));
     check('consultor: 4 etapas e sem promessa de mil reais', /4 etapas para ser consultor/.test(w.document.getElementById('view-consultor').textContent) && !/MIL REAIS/.test(w.document.getElementById('view-consultor').textContent) && /sem promessa de renda/.test(w.document.getElementById('view-consultor').textContent));
     check('escritório: rótulos fixos e mostrar senha', !!w.document.getElementById('loginIdLabel') && /Senha/.test(w.document.getElementById('officeLogin').textContent) && !!w.document.querySelector('#officeLogin .passToggle'));
     w.togglePass('loginPass', w.document.querySelector('#officeLogin .passToggle'));
@@ -1152,15 +1154,15 @@ async function fillCheckout(dom, pay, cpf) {
     setVal(dom, 'viviInput', 'como funciona o frete?');
     await w.sendViviChat({ preventDefault() {} });
     await sleep(100);
-    check('pergunta conhecida responde local sem depender da função', /Frete GRÁTIS/.test(w.document.getElementById('viviMsgs').textContent));
-    check('sem função no ar, responde pela base local (frete grátis)', /Frete GRÁTIS nas compras a partir de R\$ 149,99/.test(w.document.getElementById('viviMsgs').textContent));
+    check('pergunta conhecida responde local sem depender da função', /Frete grátis/.test(w.document.getElementById('viviMsgs').textContent));
+    check('sem função no ar, responde pela base local (frete grátis)', /Frete grátis nas compras a partir de R\$ 149,99/.test(w.document.getElementById('viviMsgs').textContent));
     // Pergunta fora da base: não inventa, oferece WhatsApp.
     setVal(dom, 'viviInput', 'qual a previsão do tempo amanhã?');
     await w.sendViviChat({ preventDefault() {} });
     await sleep(100);
-    check('fora da base: não inventa e oferece o WhatsApp na mensagem', /não sei responder com certeza/.test(w.document.getElementById('viviMsgs').textContent) && !!w.document.querySelector('#viviMsgs .viviWhats') && w.document.querySelector('#viviMsgs .viviWhats').href === 'https://wa.me/5551920012441?text=' + encodeURIComponent('Olá! Vim pelo site da Vivarth e quero atendimento.'));
+    check('fora da base: não inventa e oferece o WhatsApp na mensagem', /prefiro não passar uma informação incorreta/.test(w.document.getElementById('viviMsgs').textContent) && !!w.document.querySelector('#viviMsgs .viviWhats') && w.document.querySelector('#viviMsgs .viviWhats').href === 'https://wa.me/5551920012441?text=' + encodeURIComponent('Olá! Vim pelo site da Vivarth e quero atendimento.'));
     w.closeViviChat();
-    check('Vivi: atendente nas caixinhas e Gold por número/referência', [...w.document.querySelectorAll('#viviQuick button')].some(b=>b.textContent==='Falar com atendente') && /Sauvage/.test(w.viviLocalAnswer('qual o gold numero 0?')||'') && /Nº 51/.test(w.viviLocalAnswer('tem La Vie Est Belle?')||'') && /qual é o problema/.test(w.viviLocalAnswer('quero falar com atendente')||'') && /7 a 14 dias/.test(w.viviLocalAnswer('qual o prazo de entrega?')||'') && /14 a 21 dias/.test(w.viviLocalAnswer('cade meu produto?')||'') && /VIV-1234/.test(w.viviLocalAnswer('meu pedido é VIV-1234')||'') && /R\$ 189,90/.test(w.viviLocalAnswer('quanto custa a Viva Art?')||''));
+    check('Vivi: atendente nas caixinhas e Gold por número/referência', [...w.document.querySelectorAll('#viviQuick button')].some(b=>b.textContent==='Falar com atendente') && /Sauvage/.test(w.viviLocalAnswer('qual o gold numero 0?')||'') && /Nº 51/.test(w.viviLocalAnswer('tem La Vie Est Belle?')||'') && /qual é a sua dúvida/.test(w.viviLocalAnswer('quero falar com atendente')||'') && /7 a 14 dias/.test(w.viviLocalAnswer('qual o prazo de entrega?')||'') && /14 a 21 dias/.test(w.viviLocalAnswer('cade meu produto?')||'') && /VIV-1234/.test(w.viviLocalAnswer('meu pedido é VIV-1234')||'') && /R\$ 189,90/.test(w.viviLocalAnswer('quanto custa a Viva Art?')||''));
     check('painel fecha', !w.document.getElementById('viviPanel').classList.contains('on'));
     w.close();
   }

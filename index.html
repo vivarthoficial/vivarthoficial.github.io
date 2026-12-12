@@ -447,16 +447,16 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode #sponsorB
 #view-consultor .lp-cta{min-height:52px}
 @media(max-width:700px){#view-consultor h2{font-size:24px}}
 /* Selo 20 formas de ganho no hero */
-/* Hero Seja Consultor — imagem Ice inteira, texto só na base (2026-12-12) */
+/* Hero Seja Consultor — imagem Ice inteira, texto abaixo e fora da foto (2026-12-12) */
 .lp-hero-ice{background:#fff;color:#111;min-height:0;border:1px solid #eee5cf;display:block}
-.lp-hero-ice>img{position:static;display:block;width:100%;height:min(82vh,760px);object-fit:contain;object-position:center top;background:#fff}
+.lp-hero-ice>img{position:static;display:block;width:100%;height:auto;max-height:min(82vh,760px);object-fit:contain;object-position:center top;background:#fff}
 .lp-hero-ice::after{display:none}
-.lp-hero-ice .lp-hero-txt{position:absolute;left:0;right:0;bottom:0;z-index:1;margin:0;padding:64px 26px 24px;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.94) 38%,#fff 62%)}
+.lp-hero-ice .lp-hero-txt{position:static;margin:0;padding:24px 26px 26px;background:#fff}
 .lp-hero-ice h1{color:#111;font-size:34px;margin:0 0 8px}
 .lp-hero-ice h1 .hl-gold{color:#8a6d00}
 .lp-hero-ice p{color:#333;margin:0 0 10px;font-size:16px}
 .lp-hero-ice .lp-cta{margin:6px 0 0;cursor:pointer}
-@media(max-width:700px){.lp-hero-ice>img{height:min(76vh,620px)}.lp-hero-ice h1{font-size:26px}.lp-hero-ice .lp-hero-txt{padding:52px 18px 18px}.lp-hero-ice p{font-size:15px}}
+@media(max-width:700px){.lp-hero-ice>img{max-height:min(76vh,620px)}.lp-hero-ice h1{font-size:26px}.lp-hero-ice .lp-hero-txt{padding:20px 18px 22px}.lp-hero-ice p{font-size:15px}}
 /* Benefícios Seja Consultor (2026-12-12) */
 .lp-perks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:22px 0}
 .lp-perk{background:#fff;border:1px solid #eee5cf;border-radius:18px;padding:22px;box-shadow:0 4px 16px rgba(0,0,0,.05);text-align:left}
