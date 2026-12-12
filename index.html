@@ -228,6 +228,11 @@ body:has(.cookie.on) .viviPanel{bottom:calc(180px + env(safe-area-inset-bottom))
 .cartSummary .csTotal{display:flex;justify-content:space-between;font-size:17px;font-weight:800;padding-top:8px}
 .cartActions{display:flex;flex-direction:column;gap:10px;margin:12px 0 4px}
 .cartActions .btn{width:100%;text-align:center}
+.ckSteps{display:flex;gap:6px;margin:10px 0 14px;font-size:12px;color:#888}
+.ckSteps span{flex:1;text-align:center;padding:7px 2px;border-top:3px solid #e5e0d0}
+.ckSteps span.on{color:#8a6d00;font-weight:800;border-top-color:#f5c400}
+.ckStepNav{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.ckStepNav .btn{width:100%;text-align:center}
 @media(min-width:900px){.drawer{width:min(440px,100vw)}.cartMini{flex-basis:124px}}
 .note{background:#fff8db;border:1px solid #f0d97a;padding:12px;border-radius:10px;font-size:15px;line-height:1.5}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:40;padding:16px}
@@ -1277,8 +1282,8 @@ img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit
 <div id="leadStep3" style="display:none">
 <p class="lp-form-sec">Etapa 3 de 4 — Crie sua senha</p>
 <p class="sub" style="text-align:left">Sua senha protege o Escritório Virtual. Guarde-a com você.</p>
-<label>Crie uma senha<input required type="password" placeholder="Ex.: Abc12@" name="senha" id="leadSenha" minlength="6" maxlength="8" autocomplete="new-password"><span style="font-size:13px;color:#666">De 6 a 8 caracteres, com pelo menos 1 letra maiúscula, 1 número e 1 caractere especial (ex.: . @).</span><span class="ferr" id="err-senha"></span></label>
-<label>Repita a senha<input required type="password" placeholder="Digite a mesma senha" name="senha2" id="leadSenha2" minlength="6" maxlength="8" autocomplete="new-password"><span class="ferr" id="err-senha2"></span></label>
+<label>Crie uma senha<input required type="password" placeholder="Ex.: Abcd1234@" name="senha" id="leadSenha" minlength="8" maxlength="12" autocomplete="new-password"><span style="font-size:13px;color:#666">De 8 a 12 caracteres, com pelo menos 1 letra maiúscula, 1 número e 1 caractere especial (ex.: . @).</span><span class="ferr" id="err-senha"></span></label>
+<label>Repita a senha<input required type="password" placeholder="Digite a mesma senha" name="senha2" id="leadSenha2" minlength="8" maxlength="12" autocomplete="new-password"><span class="ferr" id="err-senha2"></span></label>
 <button type="submit" class="lp-cta">Continuar para o pagamento</button>
 <button type="button" class="lp-back" onclick="showLeadStep2()">← Voltar ao kit</button>
 </div>
@@ -1286,7 +1291,7 @@ img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit
 <div id="newIdBox" style="display:none" class="note"></div>
 </div>
 </section>
-<div id="payStep" style="display:none" class="note"><h2>Pagamento do kit</h2><p>Kit <b id="payKitName"></b> — <b id="payKitPrice"></b>. O pagamento do kit ativa descontos e bônus.</p><p><button class="btn gold" onclick="payKitCurrent('Pix')">Pagar com Pix</button> <button class="btn gold" onclick="payKitCurrent('Cartão de crédito')">Pagar com cartão</button></p><p style="font-size:14px;color:#666">Pagamento por Pix ou cartão de crédito.</p><p id="payOk"></p></div>
+<div id="payStep" style="display:none" class="note"><h2>Pagamento do kit</h2><p>Kit <b id="payKitName"></b> — <b id="payKitPrice"></b>. O pagamento do kit ativa descontos e bônus.</p><p><button class="btn gold" onclick="payKitCurrent('Pix')">Pagar com Pix</button> <button class="btn gold" onclick="payKitCurrent('Cartão de crédito')">Pagar com cartão</button></p><p id="payOk"></p></div>
 
 
 <section>
@@ -1830,16 +1835,16 @@ img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit
 </div>
 </div>
 <div class="cookie" id="cookieBar"><span>Usamos cookies para lembrar sua sacola, seus favoritos e o consultor que indicou você. Veja nossa <a href="#/privacidade" style="text-decoration:underline">Política de Privacidade</a>.</span><button class="btn gold" onclick="acceptCookies()">Entendi</button></div>
-<div class="drawer" id="drawer"><div class="overlayHead"><button type="button" class="backBtn" onclick="overlayBack()" aria-label="Voltar">←</button><h2>Sacola</h2></div><div id="shipInfo"></div><div class="shipbar"><div id="shipBar" style="width:0%"></div></div><div id="cartItems"></div><div id="cartAlso" class="cartAlso"></div><div id="cartSummary" class="cartSummary"></div><div id="cartActions" class="cartActions"><button type="button" class="btn gold" onclick="goCheckout()">Finalizar compra</button><button type="button" class="btn" onclick="toggleCart(false)">Continuar comprando</button></div><div id="ckWrap"><p id="cartTotal" style="display:none"></p><p style="font-size:14px;color:#666">Sem pedido mínimo — frete grátis acima de R$ 149,99.</p>
-<p><label>Cupom de desconto<br><input id="ckCoupon" placeholder="Digite seu cupom" style="margin-top:4px"></label> <button class="hbtn" onclick="applyCoupon()">Aplicar</button></p><p id="couponOk" style="font-size:14px"></p>
-<div id="ckAuthBox" style="border:2px solid var(--gold);background:#fffaf0;border-radius:12px;padding:14px;margin:14px 0">
+<div class="drawer" id="drawer"><div class="overlayHead"><button type="button" class="backBtn" onclick="overlayBack()" aria-label="Voltar">←</button><h2>Sacola</h2></div><div class="ckSteps" id="ckSteps"><span data-ckstep="1" class="on">1 · Sacola</span><span data-ckstep="2">2 · Entrar ou cadastrar</span><span data-ckstep="3">3 · Pagamento</span></div><div id="ckStep1"><div id="shipInfo"></div><div class="shipbar"><div id="shipBar" style="width:0%"></div></div><div id="cartItems"></div><div id="cartAlso" class="cartAlso"></div><div id="cartSummary" class="cartSummary"></div><p><label>Cupom de desconto<br><input id="ckCoupon" placeholder="Digite seu cupom" style="margin-top:4px"></label> <button class="hbtn" onclick="applyCoupon()">Aplicar</button></p><p id="couponOk" style="font-size:14px"></p>
+<div id="cartActions" class="cartActions"><button type="button" class="btn gold" onclick="goCheckout()">Finalizar pedido</button><button type="button" class="btn" onclick="toggleCart(false)">Continuar comprando</button></div></div><div id="ckStep2" style="display:none"><h3>Entrar ou cadastrar</h3><div id="ckAuthBox" style="border:2px solid var(--gold);background:#fffaf0;border-radius:12px;padding:14px;margin:14px 0">
 <p style="margin:0 0 4px;font-weight:800">Já comprou na Vivarth?</p>
 <p style="margin:0 0 10px;font-size:14px;color:#555" id="ckAuthText">Entre com seu e-mail e senha e seus dados já vêm preenchidos — sem preencher tudo de novo. Ainda não tem cadastro? Crie o seu, é rápido.</p>
 <div id="ckAuthBtns" style="display:flex;gap:8px;flex-wrap:wrap">
 <button type="button" class="btn gold" style="flex:1;min-width:140px" onclick="showAuthModal('login')">Entrar com e-mail e senha</button>
 <button type="button" class="btn" style="flex:1;min-width:140px" onclick="showAuthModal('register')">Criar cadastro</button>
 </div></div>
-<h3>Finalizar pedido</h3><p class="note" id="cartSponsor" style="display:none"></p><p class="note">Pagamento por Pix ou cartão de crédito. <span id="ckPixNote" style="font-size:14px;color:#666">Pagamento via Pix — QR Code e código copia-e-cola após confirmar o pedido.</span></p>
+<div class="ckStepNav"><button type="button" class="btn gold" id="ckStep2Next" onclick="cartGoStep(3)">Continuar para o pagamento</button><button type="button" class="btn" onclick="cartGoStep(1)">Voltar à sacola</button></div></div><div id="ckStep3" style="display:none"><div id="ckWrap"><p id="cartTotal" style="display:none"></p><p style="font-size:14px;color:#666">Sem pedido mínimo — frete grátis acima de R$ 149,99.</p>
+<h3>Pagamento</h3><p class="note" id="cartSponsor" style="display:none"></p>
 <label>Nome<input id="ckNome" placeholder="Nome completo"></label><br><br>
 <label>Endereço<input id="ckEnd" placeholder="Endereço de entrega"></label><br><br>
 <label>CEP<input id="ckCep" placeholder="00000-000" inputmode="numeric" maxlength="9" oninput="queueCheckoutFreight()" onchange="updateCheckoutFreight()"></label> <button type="button" class="hbtn" onclick="updateCheckoutFreight()">Calcular frete</button><br><p id="ckCityOut" style="font-size:14px;color:#137333;font-weight:700;margin:4px 0 0"></p><p id="ckFreightOut" style="font-size:14px;color:#555;margin:4px 0 0"></p><br>
@@ -1853,7 +1858,7 @@ img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit
 </fieldset>
 <p class="note" id="ckPayNote">Pagamento: <b>Pix</b> — QR Code e código copia-e-cola aparecem após confirmar o pedido.</p>
 <div id="ckReview"></div><button class="btn" id="ckConfirmBtn" onclick="checkout()">Confirmar pedido</button>
-<p id="ckOk"></p><button class="hbtn" onclick="toggleCart(false)">Fechar</button></div></div>
+<p id="ckOk"></p><div class="ckStepNav"><button type="button" class="btn" onclick="cartGoStep(2)">Voltar</button></div><button class="hbtn" onclick="toggleCart(false)">Fechar</button></div></div></div>
 <div class="stickyBuy" id="stickyBuy" style="display:none"><b id="stickyPrice"></b><button type="button" id="stickyBtn" onclick="document.getElementById('mBuy').click()">COMPRAR AGORA</button></div>
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="box"><div class="overlayHead modalHead"><button type="button" class="backBtn" onclick="overlayBack()" aria-label="Voltar">←</button><span>Voltar</span></div><div><div class="modal-photo-wrap" id="mPhotoWrap"><img class="main" id="mImg" alt="" title="Toque para ampliar" onclick="openLightbox()"><span class="gal-hint" id="mGalHint" style="display:none">Toque para ampliar</span><button type="button" class="gal-arrow gal-prev" id="mGalPrev" aria-label="Foto anterior" onclick="modalGallery(-1)">‹</button><button type="button" class="gal-arrow gal-next" id="mGalNext" aria-label="Próxima foto" onclick="modalGallery(1)">›</button><span class="gal-count" id="mGalCount"></span></div><div class="thumbs" id="mThumbs"></div></div><div><p style="font-size:14px;color:#888;margin:0" id="mCrumb"></p><h2 id="mName" style="margin-top:4px"></h2><p style="font-size:14px;color:#888" id="mCode"></p><div class="modalBadges" id="mBadges"></div><p id="mDesc"></p><p><span class="old" id="mOld"></span><br><span class="price" id="mPrice" style="font-size:26px"></span></p><p id="mPv"></p><p id="mInst"></p><div class="fragranceProfile" id="mFragranceProfile" style="display:none"></div><label>Quantidade: <input type="number" id="mQty" value="1" min="1" max="20" style="width:80px"></label><br><br><button class="btn gold" id="mBuy">COMPRAR AGORA</button> <button class="hbtn" id="mAdd">Adicionar à sacola</button><div id="mShip"></div><div class="shipbar"><div id="mShipBar" style="width:0%"></div></div>
 <div class="cepRow"><input id="mCep" inputmode="numeric" placeholder="Seu CEP" maxlength="9" aria-label="CEP para estimar a entrega"><button type="button" class="hbtn" onclick="cepEstimate()">Calcular</button></div>
@@ -3077,10 +3082,10 @@ function prefillLeadFromCustomer(){
 // maiúscula e 1 número. A mesma regra vale no servidor (auth-reset).
 const PASSWORD_RULE_MSG='A senha precisa ter de 6 a 8 caracteres, com pelo menos 1 letra maiúscula e 1 número.';
 function validPassword(p){ p=String(p||''); return p.length>=6&&p.length<=8&&/[A-Z]/.test(p)&&/[0-9]/.test(p); }
-// Senha do consultor (etapa 3): maiúscula + número + caractere especial.
+// Senha do consultor (etapa 3): de 8 a 12 caracteres, maiúscula + número + caractere especial.
 // Vale para senha nova; login com senha antiga continua funcionando.
-const CONSULTANT_PASSWORD_RULE_MSG='A senha precisa ter de 6 a 8 caracteres, com pelo menos 1 letra maiúscula, 1 número e 1 caractere especial (ex.: . @).';
-function validConsultantPassword(p){ p=String(p||''); return p.length>=6&&p.length<=8&&/[A-Z]/.test(p)&&/[0-9]/.test(p)&&/[^A-Za-z0-9]/.test(p); }
+const CONSULTANT_PASSWORD_RULE_MSG='A senha precisa ter de 8 a 12 caracteres, com pelo menos 1 letra maiúscula, 1 número e 1 caractere especial (ex.: . @).';
+function validConsultantPassword(p){ p=String(p||''); return p.length>=8&&p.length<=12&&/[A-Z]/.test(p)&&/[0-9]/.test(p)&&/[^A-Za-z0-9]/.test(p); }
 async function customerRegister(e){
   e.preventDefault();
   var out=document.getElementById('authOk');
@@ -3122,7 +3127,7 @@ async function customerRegister(e){
     sbCustomer=prof.data||null;
     sendSiteMail('cadastro-confirmado',{nome:nome,email:email});
     closeAuthModal();
-    prefillCheckout();
+    prefillCheckout(); if(document.getElementById('drawer').classList.contains('on')&&cartStep===2)cartGoStep(3);
     await loadFavs();
     if(await applyFavPending()) toast('Conta criada! Produto salvo nos seus favoritos.');
     else toast('Conta criada! Seus dados já estão preenchidos — é só confirmar o pedido.');
@@ -3170,7 +3175,7 @@ async function customerLogin(e){
       }
     }
     closeAuthModal();
-    prefillCheckout();
+    prefillCheckout(); if(document.getElementById('drawer').classList.contains('on')&&cartStep===2)cartGoStep(3);
     await loadFavs();
     if(await applyFavPending()) toast('Login feito! Produto salvo nos seus favoritos.');
     else toast('Login feito! Seus dados já estão preenchidos — é só confirmar o pedido.');
@@ -4587,13 +4592,12 @@ function monthPP(myOrders,kitPv,confirmedAt){
 let selectedKit=null; // nenhum kit pré-selecionado: o clique no kit habilita "Continuar"
 function kitOf(name){ return KITS.find(function(k){ return k.name===name; })||KITS[1]; }
 function renderKits(){ const g=document.getElementById('kitGrid'); if(!g) return;
-  g.innerHTML=KITS.map(function(k){ return '<button type="button" class="kit-card'+(k.name===selectedKit?' on':'')+'" onclick="selectKit(\''+k.name+'\')" aria-pressed="'+(k.name===selectedKit)+'"><span class="kit-photo" aria-hidden="true">VIVARTH</span><h3>Kit '+k.name+' — '+k.pv+' PV</h3><p>'+k.desc+'</p><span class="kit-price">'+br(k.price)+'</span> <p style="margin:4px 0 0;color:#137333;font-weight:800">'+Math.round(k.disc*100)+'% de desconto nas suas compras</p><p style="margin:2px 0 0;color:#666">Pagamento por Pix ou cartão</p></button>'; }).join('');
+  g.innerHTML=KITS.map(function(k){ return '<button type="button" class="kit-card'+(k.name===selectedKit?' on':'')+'" onclick="selectKit(\''+k.name+'\')" aria-pressed="'+(k.name===selectedKit)+'"><span class="kit-photo" aria-hidden="true">VIVARTH</span><h3>Kit '+k.name+' — '+k.pv+' PV</h3><p>'+k.desc+'</p><span class="kit-price">'+br(k.price)+'</span> <p style="margin:4px 0 0;color:#137333;font-weight:800">'+Math.round(k.disc*100)+'% de desconto nas suas compras</p></button>'; }).join('');
  }
 function selectKit(name){ selectedKit=name; renderKits(); var nx=document.getElementById('leadKitNext'); if(nx) nx.disabled=false; if(typeof leadDone!=='undefined'&&leadDone&&leadDone.nome){ leadDone.kit=name; } }
 function showPayStep(kit){ const ps=document.getElementById('payStep'); if(!ps) return; ps.style.display='block';
   document.getElementById('payKitName').textContent=kit; document.getElementById('payKitPrice').textContent=br(kitOf(kit).price);
   var _pb=ps.querySelector('button'); if(_pb) _pb.textContent='Pagar com Pix';
-  var _pn=ps.querySelector('p[style*="font-size:14px"]'); if(_pn) _pn.textContent='Pagamento por Pix ou cartão de crédito. O QR Code do Pix aparece após confirmar o pedido.';
   if(typeof leadDone!=='undefined'&&leadDone&&leadDone.nome){ leadDone.kit=kit; }
   if(typeof setLeadStep==='function'){ setLeadStep(4); }
   if(ps.scrollIntoView) try{ps.scrollIntoView({behavior:'smooth'});}catch(e){} }
@@ -4846,7 +4850,6 @@ function render(){
  var lastEl=document.getElementById('secLast');
  if(seen.length){ lastEl.style.display='block'; document.getElementById('shelfLast').innerHTML=seen.map(id=>PRODUCTS.find(p=>p.id===id)).filter(p=>p&&(p.goldNum==null||p.goldNum===0||p.goldNum===50)).map(card).join(''); } else { lastEl.style.display='none'; }
  sanitizeCart(); updateTopFrete(); var _cn=cart.reduce((a,i)=>a+i.qty,0); var _ce=document.getElementById('cartN'); if(_ce){_ce.textContent=_cn;_ce.style.display=_cn>0?'':'none';} const fn=document.getElementById('favN'); if(fn){fn.textContent=favs.length;fn.style.display=favs.length>0?'':'none';} updateHeaderAccount(); updateSponsorBar();
- var _pn=document.getElementById('ckPixNote'); if(_pn) _pn.textContent='Pagamento via Pix — QR Code e código copia-e-cola após confirmar o pedido.';
 }
 var showAllGrid=false;
 function clearSearch(){ var q=document.getElementById('q'); if(q) q.value=''; showAllGrid=true; if(location.hash!=='#/?cat=Todos') location.hash='#/?cat=Todos'; render(); var el=document.getElementById('secProdutos'); if(el) el.style.display='block'; }
@@ -5036,7 +5039,7 @@ async function updateCheckoutFreight(){
 window.FREIGHT_TABLE=FREIGHT_TABLE; window.freightByUf=freightByUf; window.freightByCepPrefix=freightByCepPrefix; window.lookupFreight=lookupFreight; // expostos no window para os testes
 function cartPrice(i){ const p=PRODUCTS.find(x=>x.id===i.id); if(!p) return 0; if(i.consult){ var cp=consultPrice(p); return cp!=null?cp:(p.price||0); } return p.price||0; }
 function addConsult(id){ const p=PRODUCTS.find(x=>x.id===id); if(!p||!p.price||!myOfficeCode()) return; const it=cart.find(x=>x.id===id&&x.consult); if(it)it.qty=Math.min(20,it.qty+1); else cart.push({id:id,qty:1,consult:true}); lsSet('vivarth_cart',cart); render(); toggleCart(true); }
-function add(id,qty){const p=PRODUCTS.find(x=>x.id===id);if(!p||!p.price)return;if(p.stock!=null&&Number(p.stock)<=0){toast('Produto esgotado no momento.');return;}qty=Math.max(1,Math.min(20,parseInt(qty,10)||1));const cb=isConsultBuy(p);const it=cart.find(x=>x.id===id&&!!x.consult===cb);if(it)it.qty+=qty;else cart.push({id,qty:qty,consult:cb});lsSet('vivarth_cart',cart);if(!seen.includes(id)){seen.unshift(id);seen=seen.slice(0,4);lsSet('vivarth_seen',seen);}document.getElementById('lastSeen').textContent='Você viu estes produtos nesta visita.';render();toggleCart(true);}
+function add(id,qty){const p=PRODUCTS.find(x=>x.id===id);if(!p||!p.price)return;if(p.stock!=null&&Number(p.stock)<=0){toast('Produto esgotado no momento.');return;}qty=Math.max(1,Math.min(20,parseInt(qty,10)||1));const cb=isConsultBuy(p);const it=cart.find(x=>x.id===id&&!!x.consult===cb);if(it)it.qty+=qty;else cart.push({id,qty:qty,consult:cb});lsSet('vivarth_cart',cart);if(!seen.includes(id)){seen.unshift(id);seen=seen.slice(0,4);lsSet('vivarth_seen',seen);}document.getElementById('lastSeen').textContent='Você viu estes produtos nesta visita.';render();cartStep=1;toggleCart(true);}
 function changeQty(id,delta,consult){const it=cart.find(x=>x.id===id&&!!x.consult===!!consult);if(!it)return;it.qty+=delta;if(it.qty<1)cart=cart.filter(x=>x!==it);if(it.qty>20)it.qty=20;lsSet('vivarth_cart',cart);render();toggleCart(true);}
 async function applyCoupon(){
   var out=document.getElementById('couponOk');
@@ -5084,7 +5087,10 @@ function copyCoupon(){var c='PRIMEIRACOMPRA';if(navigator.clipboard)navigator.cl
 function closeCartDom(){ document.getElementById('drawer').classList.remove('on'); }
 function sanitizeCart(){var before=cart.length;cart=(Array.isArray(cart)?cart:[]).filter(function(i){var p=i&&PRODUCTS.find(function(x){return x.id===i.id});return !!p&&!!p.price&&Number(i.qty)>0}).map(function(i){i.qty=Math.max(1,Math.min(20,parseInt(i.qty,10)||1));return i});if(cart.length!==before)lsSet('vivarth_cart',cart);return cart}
 
-function goCheckout(){var el=document.getElementById('ckAuthBox')||document.getElementById('ckWrap');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
+let cartStep=1;
+function cartApplyStep(){[1,2,3].forEach(function(n){var el=document.getElementById('ckStep'+n);if(el)el.style.display=(n===cartStep)?'':'none';});document.querySelectorAll('#ckSteps span').forEach(function(sp){sp.classList.toggle('on',Number(sp.getAttribute('data-ckstep'))===cartStep);});var d=document.getElementById('drawer');if(d)d.scrollTop=0;}
+function cartGoStep(n){if(n>1&&!cart.length){cartStep=1;cartApplyStep();return;}if(n===3&&typeof sb!=='undefined'&&sb&&!sbUser){cartStep=2;cartApplyStep();updateCkAuthBox();showAuthModal('login');return;}cartStep=n;updateCkAuthBox();if(n===3)prefillCheckout();cartApplyStep();}
+function goCheckout(){cartGoStep(2);}
 function renderCartExtras(t,disc,tt,fv,totF){
   var also=document.getElementById('cartAlso'),sum=document.getElementById('cartSummary'),act=document.getElementById('cartActions');
   if(!cart.length){if(also)also.innerHTML='';if(sum)sum.innerHTML='';if(act)act.style.display='none';return;}
@@ -5100,14 +5106,14 @@ function renderCartExtras(t,disc,tt,fv,totF){
     +'<div class="csRow"><span>Frete</span><span>'+(tt>=FREIGHT_FREE_MIN?'grátis':(fv==null?'calcular pelo CEP':br(fv)))+'</span></div>'
     +'<div class="csTotal"><span>Total</span><span>'+br(totF)+'</span></div>';
 }
-function toggleCart(open){sanitizeCart();updateCkAuthBox();if(open)prefillCheckout();document.getElementById('drawer').classList.toggle('on',open);if(open)overlayOpened('sacola');else overlayClosed('sacola');if(open){document.getElementById('cartItems').innerHTML=cart.length?cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);const cf=i.consult?1:0;return '<div class="cartItem">'+((p.photos&&p.photos[0])?'<img src="'+p.photos[0]+'" alt="'+esc(p.name)+'">':'')+'<div class="ciInfo"><div class="ciName">'+esc(p.name)+(i.consult&&consultPrice(p)!=null?' <span style="color:#8a6d00;font-weight:800">(preço de consultor)</span>':'')+'</div><div class="ciPrice">'+br(cartPrice(i)*i.qty)+'</div><button class="qtybtn" aria-label="Diminuir" onclick="changeQty(\''+i.id+'\',-1,'+cf+')">−</button> '+i.qty+' <button class="qtybtn" aria-label="Aumentar" onclick="changeQty(\''+i.id+'\',1,'+cf+')">+</button> &nbsp;<button class="hbtn" onclick="changeQty(\''+i.id+'\',-999,'+cf+')">Remover</button></div></div>'}).join(''):'<div class="cartEmpty"><p>Sua sacola está vazia.</p><button type="button" class="btn gold" onclick="toggleCart(false)">Continuar comprando</button></div>'; var _cw=document.getElementById('ckWrap'); if(_cw) _cw.style.display=cart.length?'':'none'; var _sb=document.querySelector('#drawer .shipbar'); if(_sb) _sb.style.display=cart.length?'':'none'; var _si=document.getElementById('shipInfo'); if(_si&&!cart.length) _si.innerHTML='';
+function toggleCart(open){sanitizeCart();updateCkAuthBox();if(!open)cartStep=1;cartApplyStep();if(open)prefillCheckout();document.getElementById('drawer').classList.toggle('on',open);if(open)overlayOpened('sacola');else overlayClosed('sacola');if(open){document.getElementById('cartItems').innerHTML=cart.length?cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);const cf=i.consult?1:0;return '<div class="cartItem">'+((p.photos&&p.photos[0])?'<img src="'+p.photos[0]+'" alt="'+esc(p.name)+'">':'')+'<div class="ciInfo"><div class="ciName">'+esc(p.name)+(i.consult&&consultPrice(p)!=null?' <span style="color:#8a6d00;font-weight:800">(preço de consultor)</span>':'')+'</div><div class="ciPrice">'+br(cartPrice(i)*i.qty)+'</div><button class="qtybtn" aria-label="Diminuir" onclick="changeQty(\''+i.id+'\',-1,'+cf+')">−</button> '+i.qty+' <button class="qtybtn" aria-label="Aumentar" onclick="changeQty(\''+i.id+'\',1,'+cf+')">+</button> &nbsp;<button class="hbtn" onclick="changeQty(\''+i.id+'\',-999,'+cf+')">Remover</button></div></div>'}).join(''):'<div class="cartEmpty"><p>Sua sacola está vazia.</p><button type="button" class="btn gold" onclick="toggleCart(false)">Continuar comprando</button></div>'; var _cw=document.getElementById('ckWrap'); if(_cw) _cw.style.display=cart.length?'':'none'; var _sb=document.querySelector('#drawer .shipbar'); if(_sb) _sb.style.display=cart.length?'':'none'; var _si=document.getElementById('shipInfo'); if(_si&&!cart.length) _si.innerHTML='';
 const sp=session?session.code:parseIndicador();const cs=document.getElementById('cartSponsor');if(cs){cs.style.display=sp?'block':'none';cs.textContent=sp?('Compra pelo consultor '+sp+' — a venda fica registrada para ele.') :'';}const t=cart.reduce((a,i)=>a+i.qty*cartPrice(i),0);const pub=cart.filter(i=>!i.consult).reduce((a,i)=>a+i.qty*cartPrice(i),0);const disc=couponDiscountFor(pub);const tt=t-disc;var fv=cartFreightValue();var totF=fv==null?tt:tt+fv;document.getElementById('cartTotal').innerHTML=(disc?'<p>Desconto VIVARTH10: -'+br(disc)+'</p>':'')+'<p>Frete: '+(tt>=FREIGHT_FREE_MIN?'<b>grátis</b>':(fv==null?'digite seu CEP e toque em Calcular frete':'<b>'+br(fv)+'</b>'+(cartFreight&&cartFreight.days?' ('+cartFreight.days+')':'')))+'</p><b>Total: '+br(totF)+'</b>';renderCartExtras(t,disc,tt,fv,totF);renderCheckoutReview();document.getElementById('shipBar').style.width=Math.min(100,tt/FREIGHT_FREE_MIN*100)+'%';document.getElementById('shipInfo').innerHTML=!cart.length?'':(tt>=FREIGHT_FREE_MIN?'<p class="note">Você ganhou <b>frete grátis</b>!</p>':'<p style="font-size:14px">Faltam '+br(FREIGHT_FREE_MIN-tt)+' para o frete grátis.</p>');}}
 async function checkout(){
   if(!cart.length){document.getElementById('ckOk').textContent='Adicione produtos à sacola.';return;}
   // Compra com cadastro obrigatório: sem login não conclui — abre o
   // cadastro/login. No modo demonstração (sem Supabase) segue o fluxo
   // antigo, com os campos obrigatórios no formulário.
-  if(sb&&!sbUser){ showAuthModal('login'); document.getElementById('ckOk').textContent='Para concluir a compra, entre com seu login ou crie sua conta — é rápido e seus dados ficam salvos para as próximas compras.'; return; }
+  if(sb&&!sbUser){ cartStep=2; cartApplyStep(); showAuthModal('login'); document.getElementById('ckOk').textContent='Para concluir a compra, entre com seu login ou crie sua conta — é rápido e seus dados ficam salvos para as próximas compras.'; return; }
   prefillCheckout();
   const nome=document.getElementById('ckNome').value.trim();const end=document.getElementById('ckEnd').value.trim();const cep=onlyDigits(document.getElementById('ckCep').value);const email=(document.getElementById('ckEmail')?document.getElementById('ckEmail').value:'').trim();const fone=(document.getElementById('ckFone')?document.getElementById('ckFone').value:'').trim();const cpf=onlyDigits(document.getElementById('ckCpf').value);if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){document.getElementById('ckOk').textContent='Informe um e-mail válido.';return;}if(!fone||onlyDigits(fone).length<10){document.getElementById('ckOk').textContent='Informe um telefone/WhatsApp válido, com DDD.';return;}if(!validCpf(cpf)){document.getElementById('ckOk').textContent='Informe um CPF válido.';return;}if(!nome||!end||!cep||cep.length!==8||!cart.length){document.getElementById('ckOk').textContent='Informe seu nome, o endereço e o CEP de entrega (8 números) e adicione produtos à sacola.';return;}
 var ckBtn=document.getElementById('ckConfirmBtn'); if(ckBtn){ ckBtn.disabled=true; ckBtn.textContent='Enviando…'; }

@@ -637,7 +637,7 @@ async function fillCheckout(dom, pay, cpf) {
     check('mostrar senha alterna o tipo', w.document.getElementById('loginPass').type === 'text');
     w.togglePass('loginPass', w.document.querySelector('#officeLogin .passToggle'));
     check('rodapé: copyright com ano e sem valores de exemplo', /© 2026 Vivarth/.test(w.document.querySelector('footer').textContent) && !/Valores de exemplo/.test(_vis.textContent));
-    check('sacola gaveta: miniatura, aproveite e leve também, subtotal/descontos/total e ações', (function(){ w.eval("cart=[{id:'golden-bee',qty:1,consult:false}]; render();"); w.toggleCart(true); var d=w.document.getElementById('drawer'); var ok=!!d.querySelector('.cartItem img') && /Aproveite e leve também/.test(d.textContent) && d.querySelectorAll('.cartMini').length>=3 && !!d.querySelector('.cartMini img') && /Adicionar/.test(d.querySelector('.cartMini').textContent) && /Subtotal/.test(d.textContent) && /Descontos/.test(d.textContent) && /Total/.test(w.document.getElementById('cartSummary').textContent) && /Finalizar compra/.test(w.document.getElementById('cartActions').textContent) && /Continuar comprando/.test(w.document.getElementById('cartActions').textContent); w.eval('cart.length=0; render();'); w.toggleCart(true); var vazia=w.document.getElementById('cartActions').style.display==='none' && w.document.getElementById('cartAlso').innerHTML===''; w.toggleCart(false); return ok&&vazia; })());
+    check('sacola gaveta: miniatura, aproveite e leve também, subtotal/descontos/total e ações', (function(){ w.eval("cart=[{id:'golden-bee',qty:1,consult:false}]; render();"); w.toggleCart(true); var d=w.document.getElementById('drawer'); var ok=!!d.querySelector('.cartItem img') && /Aproveite e leve também/.test(d.textContent) && d.querySelectorAll('.cartMini').length>=3 && !!d.querySelector('.cartMini img') && /Adicionar/.test(d.querySelector('.cartMini').textContent) && /Subtotal/.test(d.textContent) && /Descontos/.test(d.textContent) && /Total/.test(w.document.getElementById('cartSummary').textContent) && /Finalizar pedido/.test(w.document.getElementById('cartActions').textContent) && /Continuar comprando/.test(w.document.getElementById('cartActions').textContent); w.eval('cart.length=0; render();'); w.toggleCart(true); var vazia=w.document.getElementById('cartActions').style.display==='none' && w.document.getElementById('cartAlso').innerHTML===''; w.toggleCart(false); return ok&&vazia; })());
     w.close();
   }
 
@@ -1063,7 +1063,28 @@ async function fillCheckout(dom, pay, cpf) {
     w.showLeadStep3();
     const pw = w.document.getElementById('leadSenha');
     check('duas caixinhas de senha visíveis mesmo logado', pw.closest('label').style.display !== 'none' && !!w.document.getElementById('leadSenha2') && w.document.getElementById('leadSenha2').closest('label').style.display !== 'none' && /caractere especial/.test(w.document.getElementById('leadStep3').textContent));
-    check('regra do consultor exige maiúscula, número e especial', w.validConsultantPassword('Abc12@')===true && w.validConsultantPassword('Abc123')===false && w.validConsultantPassword('abc12@')===false && w.validConsultantPassword('Abcdef@')===false);
+    check('regra do consultor: 8 a 12 caracteres, maiúscula, número e especial', w.validConsultantPassword('Abcd12@x')===true && w.validConsultantPassword('Abcd12345@x')===true && w.validConsultantPassword('Abcd123456@x')===true && w.validConsultantPassword('Abc12@x')===false && w.validConsultantPassword('Abcd1234567@x')===false && w.validConsultantPassword('Abcd1234')===false && w.validConsultantPassword('abcd1234@')===false && w.validConsultantPassword('Abcdefgh@')===false && /8 a 12 caracteres/.test(w.document.getElementById('leadStep3').textContent) && pw.minLength===8 && pw.maxLength===12 && w.document.getElementById('leadSenha2').maxLength===12);
+    w.close();
+  }
+
+  console.log('== sacola em etapas: 1 sacola+cupom, 2 entrar/cadastrar, 3 pagamento ==');
+  {
+    const { dom } = makeDom({ fakeSb: true, sbSession: null });
+    await sleep(200);
+    const w = dom.window;
+    w.eval("cart=[{id:'golden-bee',qty:1,consult:false}]; render();");
+    w.toggleCart(true); await sleep(20);
+    const vis=id=>w.document.getElementById(id).style.display!=='none';
+    check('etapa 1: sacola e cupom visíveis, entrar/pagamento escondidos', vis('ckStep1') && !vis('ckStep2') && !vis('ckStep3') && w.document.getElementById('ckStep1').contains(w.document.getElementById('ckCoupon')));
+    w.goCheckout(); await sleep(20);
+    check('etapa 2: só entrar ou cadastrar', !vis('ckStep1') && vis('ckStep2') && !vis('ckStep3') && /Entrar com e-mail e senha/.test(w.document.getElementById('ckStep2').textContent) && /Criar cadastro/.test(w.document.getElementById('ckStep2').textContent));
+    w.cartGoStep(3); await sleep(20);
+    check('sem login não avança para pagamento', vis('ckStep2') && !vis('ckStep3'));
+    w.eval('sbUser={id:"u1",email:"teste@exemplo.com"};');
+    w.cartGoStep(3); await sleep(20);
+    check('etapa 3: só pagamento/dados, sem mensagens Pix/cartão removidas', !vis('ckStep1') && !vis('ckStep2') && vis('ckStep3') && !!w.document.getElementById('ckConfirmBtn') && !/Pagamento por Pix ou cartão/.test(w.document.getElementById('drawer').textContent) && !/Pagamento via Pix — QR Code e código copia-e-cola após confirmar o pedido/.test(w.document.getElementById('drawer').textContent));
+    w.cartGoStep(1); await sleep(20);
+    check('voltar para a sacola funciona', vis('ckStep1') && !vis('ckStep3'));
     w.close();
   }
 
