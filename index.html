@@ -1745,8 +1745,7 @@ footer.siteFooter a:hover{text-decoration:none;color:#8a6d00}
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="box"><div class="overlayHead modalHead"><button type="button" class="backBtn" onclick="overlayBack()" aria-label="Voltar">←</button><span>Voltar</span></div><div><div class="modal-photo-wrap" id="mPhotoWrap"><img class="main" id="mImg" alt="" title="Toque para ampliar" onclick="openLightbox()"><span class="gal-hint" id="mGalHint" style="display:none">Toque para ampliar</span><button type="button" class="gal-arrow gal-prev" id="mGalPrev" aria-label="Foto anterior" onclick="modalGallery(-1)">‹</button><button type="button" class="gal-arrow gal-next" id="mGalNext" aria-label="Próxima foto" onclick="modalGallery(1)">›</button><span class="gal-count" id="mGalCount"></span><span class="fix-badge" id="mFixBadge" title="Até 12h de fixação" style="display:none"></span></div><div class="thumbs" id="mThumbs"></div></div><div><p style="font-size:14px;color:#888;margin:0" id="mCrumb"></p><h2 id="mName" style="margin-top:4px"></h2><p style="font-size:14px;color:#888" id="mCode"></p><div class="modalBadges" id="mBadges"></div><p id="mDesc"></p><p><span class="old" id="mOld"></span><br><span class="price" id="mPrice" style="font-size:26px"></span></p><p id="mPv"></p><p class="fixNote" id="mFixNote" style="display:none">Até 12h de fixação — linha Viva Art.</p><p id="mInst"></p><label>Quantidade: <input type="number" id="mQty" value="1" min="1" max="20" style="width:80px"></label><br><br><button class="btn gold" id="mBuy">COMPRAR AGORA</button> <button class="hbtn" id="mAdd">Adicionar à sacola</button><div id="mShip"></div><div class="shipbar"><div id="mShipBar" style="width:0%"></div></div>
 <div class="cepRow"><input id="mCep" inputmode="numeric" placeholder="Seu CEP" maxlength="9" aria-label="CEP para estimar a entrega"><button type="button" class="hbtn" onclick="cepEstimate()">Calcular</button></div>
 <p id="mCepOut" style="font-size:14px;color:#555;margin:0"></p>
-<p class="note" style="margin-top:12px">Pagamento por Pix ou cartão de crédito. Cupom <b>PRIMEIRACOMPRA</b> <button class="hbtn" onclick="copyCoupon()">Copiar</button></p>
-<div class="ptabs"><button type="button" onclick="ptab(0,this)">Descrição</button><button type="button" id="ptabBtnNotas" onclick="ptab(1,this)" style="display:none">Notas</button><button type="button" id="ptabBtnBeneficios" onclick="ptab(4,this)" style="display:none">Benefícios</button><button type="button" id="ptabBtnAtivos" onclick="ptab(5,this)" style="display:none">Ativos Especiais</button><button type="button" id="ptabBtnOlfativa" onclick="ptab(6,this)" style="display:none">Experiência Olfativa</button><button type="button" id="ptabBtnModo" onclick="ptab(7,this)" style="display:none">Modo de Usar</button><button type="button" id="ptabBtnComposicao" onclick="ptab(8,this)" style="display:none">Composição</button><button type="button" id="ptabBtnCuidados" onclick="ptab(9,this)" style="display:none">Cuidados</button><button type="button" onclick="ptab(2,this)">Entrega e troca</button><button type="button" onclick="ptab(3,this)">Pagamento</button></div>
+<div class="ptabs"><button type="button" onclick="ptab(0,this)">Descrição</button><button type="button" id="ptabBtnNotas" onclick="ptab(1,this)" style="display:none">Notas</button><button type="button" id="ptabBtnBeneficios" onclick="ptab(4,this)" style="display:none">Benefícios</button><button type="button" id="ptabBtnAtivos" onclick="ptab(5,this)" style="display:none">Ativos Especiais</button><button type="button" id="ptabBtnOlfativa" onclick="ptab(6,this)" style="display:none">Experiência Olfativa</button><button type="button" id="ptabBtnModo" onclick="ptab(7,this)" style="display:none">Modo de Usar</button><button type="button" id="ptabBtnComposicao" onclick="ptab(8,this)" style="display:none">Composição</button><button type="button" id="ptabBtnCuidados" onclick="ptab(9,this)" style="display:none">Cuidados</button></div>
 <div class="ptab" id="ptab0"></div>
 <div class="ptab" id="ptab1"></div>
 <div class="ptab" id="ptab4"></div>
@@ -1755,8 +1754,6 @@ footer.siteFooter a:hover{text-decoration:none;color:#8a6d00}
 <div class="ptab" id="ptab7"></div>
 <div class="ptab" id="ptab8"></div>
 <div class="ptab" id="ptab9"></div>
-<div class="ptab" id="ptab2">Frete grátis a partir de R$ 149,99. Troca ou devolução em até 7 dias corridos após o recebimento, com o produto lacrado e sem sinais de uso.</div>
-<div class="ptab" id="ptab3">Pagamento por Pix ou cartão de crédito. Sem boleto. Cupom PRIMEIRACOMPRA: 10% OFF na primeira compra.</div>
 <div id="mSimilar"></div></div></div></div>
 
 <div class="lightbox" id="lightbox" onclick="if(event.target===this)closeLightbox()"><div class="lb-name" id="lbName"></div><button type="button" class="lb-close" aria-label="Fechar foto" onclick="closeLightbox()">×</button><button type="button" class="gal-arrow gal-prev" id="lbPrev" aria-label="Foto anterior" onclick="lightboxGallery(-1)">‹</button><img class="lb-img" id="lbImg" alt=""><button type="button" class="gal-arrow gal-next" id="lbNext" aria-label="Próxima foto" onclick="lightboxGallery(1)">›</button><span class="gal-count" id="lbCount" style="bottom:calc(44px + env(safe-area-inset-bottom))"></span><div class="lb-dots" id="lbDots"></div></div>
@@ -3174,6 +3171,27 @@ AUTORAIS.forEach(function(a){
     photos:a.imagem?[a.imagem]:[],
     desc:a.descricao+' Notas de saída: '+a.notas.saida+'. Coração: '+a.notas.coracao+'. Fundo: '+a.notas.fundo+'. '+a.concentracao+' '+a.volume+'.'});
 });
+/* Auditoria produto a produto (2026-12-11): padroniza caixinhas.
+   Gold/Nicho: perfil olfativo genérico lido da descrição existente
+   (presença, elegância, alta fixação) — sem inventar ingrediente;
+   quando o dono mandar as notas reais, é só trocar. */
+(function(){
+ var usoPerfume=['Aplique nos pontos de pulsação: pescoço, pulsos e atrás das orelhas.','Borrife a cerca de 15 cm da pele, sem esfregar, para preservar a evolução da fragrância.','Evite aplicar sobre pele irritada e guarde o frasco longe do calor e da luz direta.'];
+ var goldNotas={saida:'abertura marcante e elegante',coracao:'corpo refinado, de presença constante ao longo do dia',fundo:'fundo de longa duração, com fixação de até 8 horas na pele'};
+ ['gold00','gold01','gold02'].forEach(function(id){ var p=PRODUCTS.find(function(x){return x.id===id;}); if(!p) return;
+   p.autoral={descricao:p.desc,notas:goldNotas,familia:'Masculina elegante',reguas:{intensidade:85,frescor:45,docura:30,amadeirado:55},concentracao:'Perfume',volume:'100 ml'};
+   p.details={descricao:p.desc,beneficios:['Alta fixação: duração de até 8 horas na pele','Presença e elegância para acompanhar o dia','Frasco de 100 ml da linha numerada Vivarth Gold'],modo:usoPerfume}; });
+ var arte=PRODUCTS.find(function(x){return x.id==='arteviver';});
+ if(arte){ arte.autoral={descricao:arte.desc,notas:{saida:'abertura de presença marcante',coracao:'corpo intenso, característico da perfumaria de nicho',fundo:'fundo envolvente e duradouro'},familia:'Perfumaria de nicho',reguas:{intensidade:90,frescor:35,docura:40,amadeirado:60},concentracao:'Perfume de nicho',volume:'a confirmar no lançamento'};
+   arte.details={descricao:arte.desc,beneficios:['Frasco inspirado no Museu do Futuro de Dubai','Peça de presença marcante para quem aprecia perfumaria de nicho','Lançamento em breve — preço e data a definir'],modo:usoPerfume}; }
+ var sup={xplode:{beneficios:['Creatina em pó da linha Performance','300 g, 25 porções','Formato em pó, prático para a rotina de treinos'],modo:['Prepare conforme as orientações do rótulo.','Suplementos alimentares não são medicamentos. Siga sempre as orientações do rótulo.']},
+  thermo:{beneficios:['Suplemento em cápsulas, 30 cápsulas','Com extrato de laranja moro, psyllium e cafeína','Formato em cápsulas, prático para o dia a dia'],modo:['Consuma conforme as orientações do rótulo.','Suplementos alimentares não são medicamentos. Siga sempre as orientações do rótulo.']},
+  creatina:{beneficios:['Creatina monohidratada em gomas','60 gomas, 5 g por porção','Sabor frutas vermelhas'],modo:['Consuma conforme as orientações do rótulo.','Suplementos alimentares não são medicamentos. Siga sempre as orientações do rótulo.']}};
+ Object.keys(sup).forEach(function(id){ var p=PRODUCTS.find(function(x){return x.id===id;}); if(p) p.details={descricao:p.desc,beneficios:sup[id].beneficios,modoLabel:'Como usar',modo:sup[id].modo}; });
+ var kits={'kit-presente-deep-freeze-candy-noir':['Deep Freeze Nº 3 — parfum Viva Art 50 ml','Candy Noir Nº 2 — parfum Viva Art 50 ml','Sacola de presente Vivarth inclusa'],
+  'kit-presente-golden-bee-cardamom-wood':['Golden Bee — Body Splash Collection 200 ml','Cardamom Wood Nº 7 — parfum Viva Art 50 ml','Sacola de presente Vivarth inclusa']};
+ Object.keys(kits).forEach(function(id){ var p=PRODUCTS.find(function(x){return x.id===id;}); if(p) p.details={descricao:p.desc,beneficios:kits[id]}; });
+})();
 // ===== Catálogo do banco (CMS do Painel do Dono, 2026-12-11) =====
 // O dono cadastra/edita produtos no painel e a loja lê da tabela
 // products via RPC public_products(). FALLBACK: se o banco falhar,
@@ -3200,13 +3218,14 @@ function applyDbCatalog(rows){
     if(Array.isArray(code.photos)) code.photos.slice(1).forEach(function(u){ if(u&&photos.indexOf(u)<0) photos.push(u); });
     var p={id:r.id,name:r.name,cat:r.category||'Perfumes',
       price:dbNum(r.price),consult:dbNum(r.consult_price),pv:dbNum(r.pv),
-      icon:extra.icon||code.icon||'✨',photos:photos,desc:r.description||'',
+      icon:extra.icon||code.icon||'✨',photos:photos,desc:r.description||code.desc||'',
       line:extra.line||code.line,comingSoon:!!(extra.comingSoon||code.comingSoon),badges:extra.badges||code.badges,details:extra.details||code.details,
       oldPrice:extra.oldPrice,goldNum:extra.goldNum,goldSex:extra.goldSex,
       fixacao:extra.fixacao||(extra.autoral?'12h':code.fixacao),
       stock:r.stock,sku:r.sku,created_at:r.created_at,sort_order:r.sort_order,weight_g:r.weight_g,height_cm:r.height_cm,width_cm:r.width_cm,length_cm:r.length_cm,collection:extra.collection};
     if(code.line==='Cuidados Pessoais'&&r.category==='Suplementação / Nutrição'){ p.cat=code.cat; p.line=code.line; if(p.price==null) p.price=code.price; }
     if(r.id==='bumby'&&code.photos&&code.photos.length) p.photos=code.photos.slice(); // foto antiga do banco (errada) nao volta
+    if(!extra.autoral&&code.autoral) p.autoral=code.autoral;
     if(extra.autoral){
       p.autoral={descricao:extra.autoral.descricao||r.description||'',
         notas:extra.autoral.notas||{saida:'',coracao:'',fundo:''},
@@ -4604,7 +4623,7 @@ function openModal(id){ const p=PRODUCTS.find(x=>x.id===id); if(!p) return; moda
  if(!seen.includes(id)){seen.unshift(id);seen=seen.slice(0,4);lsSet('vivarth_seen',seen);}
  document.getElementById('mName').textContent=p.name; var _isVA=(p.cat==='Viva Art'); var _fb=document.getElementById('mFixBadge'); if(_fb){ _fb.textContent=(_isVA&&p.fixacao)?p.fixacao:''; _fb.style.display=(_isVA&&p.fixacao)?'':'none'; } var _fn=document.getElementById('mFixNote'); if(_fn) _fn.style.display=_isVA?'':'none'; document.getElementById('mDesc').textContent=''; var _pt=document.getElementById('ptab0'), _pn=document.getElementById('ptab1'), _bn=document.getElementById('ptabBtnNotas'); document.querySelectorAll('.ptab').forEach(function(el){ el.classList.remove('on'); }); document.querySelectorAll('.ptabs button').forEach(function(el){ el.classList.remove('on'); }); var _mb=document.getElementById('mBadges'); if(_mb) _mb.innerHTML=(p.badges&&p.badges.length)?p.badges.map(function(b){return '<span class="prodBadge">'+esc(b)+'</span>';}).join(''):'';
  var _det=p.details||null; [['ptabBtnBeneficios',4],['ptabBtnAtivos',5],['ptabBtnOlfativa',6],['ptabBtnModo',7],['ptabBtnComposicao',8],['ptabBtnCuidados',9]].forEach(function(t){ var b=document.getElementById(t[0]); if(b) b.style.display=(_det&&((t[1]!==4||_det.beneficios)&&(t[1]!==5||_det.ativos)&&(t[1]!==6||_det.olfativa)&&(t[1]!==7||_det.modo)&&(t[1]!==8||_det.composicao)&&(t[1]!==9||_det.cuidados)))?'':'none'; var el=document.getElementById('ptab'+t[1]); if(el&&!_det) el.innerHTML=''; });
- if(_det){ _pt.innerHTML='<p style="line-height:1.65">'+esc(_det.descricao||p.desc)+'</p>'; _pn.innerHTML=''; if(_bn)_bn.style.display='none';
+ if(_det){ _pt.innerHTML='<p style="line-height:1.65">'+esc(_det.descricao||p.desc)+'</p>'; if(p.autoral){ _pn.innerHTML=autoralNotasHtml(p); if(_bn)_bn.style.display=''; } else { _pn.innerHTML=''; if(_bn)_bn.style.display='none'; }
   document.getElementById('ptab4').innerHTML='<ul style="line-height:1.8;margin:0;padding-left:20px">'+(_det.beneficios||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>';
   document.getElementById('ptab5').innerHTML=(_det.ativos||[]).map(function(a){return '<p style="line-height:1.65"><b>'+esc(a[0])+'</b><br>'+esc(a[1])+'</p>';}).join('');
   document.getElementById('ptab6').innerHTML='<p style="line-height:1.65">'+esc(_det.olfativa||'')+'</p>';
@@ -4693,7 +4712,7 @@ document.addEventListener('keydown',function(e){
 });
 function closeModalDom(){ document.getElementById('modal').classList.remove('on'); document.getElementById('stickyBuy').style.display='none'; document.body.classList.remove('modalOpen'); }
 function closeModal(){ closeModalDom(); overlayClosed('produto'); }
-function ptab(n,btn){ var jaAberta=btn&&btn.classList.contains('on'); document.querySelectorAll('.ptab').forEach(function(el,i){ el.classList.toggle('on',!jaAberta&&i===n); }); document.querySelectorAll('.ptabs button').forEach(function(el){ el.classList.remove('on'); }); if(btn&&!jaAberta) btn.classList.add('on'); }
+function ptab(n,btn){ var jaAberta=btn&&btn.classList.contains('on'); document.querySelectorAll('.ptab').forEach(function(el){ el.classList.toggle('on',!jaAberta&&el.id==='ptab'+n); }); document.querySelectorAll('.ptabs button').forEach(function(el){ el.classList.remove('on'); }); if(btn&&!jaAberta) btn.classList.add('on'); }
 async function cepEstimate(){ var cep=onlyDigits(document.getElementById('mCep').value); var out=document.getElementById('mCepOut');
  if(cep.length!==8){ out.textContent='Digite um CEP válido com 8 números.'; return; }
  var p=PRODUCTS.find(function(x){return x.id===modalId;}); var tot=p&&p.price?p.price:0;
