@@ -20,7 +20,7 @@ export interface Topic {
 }
 
 export const FALLBACK_ANSWER =
-  "Essa eu não sei responder com certeza, e não quero te passar informação errada. Você quer falar com um atendente no WhatsApp? Atendimento seg–sex 8h–12h e 13h30–17h30, sábado 8h–12h. Dentro do horário, respondemos em 20 a 30 minutos.";
+  "Para essa dúvida, prefiro não passar uma informação incorreta. Você quer falar com um atendente no WhatsApp? Horário de atendimento: segunda a sexta, das 8h às 12h e das 13h30 às 17h30; sábado, das 8h às 12h. Tempo de resposta: 20 a 30 minutos.";
 
 export const TOPICS: Topic[] = [
   {
@@ -33,7 +33,7 @@ export const TOPICS: Topic[] = [
       "marketing de rede", "oportunidade",
     ],
     answer:
-      "É simples: toque em “Seja um Consultor”, escolha um kit (a partir de R$ 299,99), crie sua senha e pague por Pix ou cartão. Com o kit pago, você recebe seu ID, link de indicação e acesso ao Escritório Virtual.",
+      "Para ser consultor, acesse “Seja um Consultor”, escolha o kit ideal para você, a partir de R$ 299,99, crie sua senha e conclua o pagamento. Após a confirmação, você recebe seu ID, link de indicação e acesso ao Escritório Virtual.",
   },
   {
     id: "kits",
@@ -42,7 +42,7 @@ export const TOPICS: Topic[] = [
       "investimento", "basico", "intermediario", "premium",
     ],
     answer:
-      "Básico R$ 299,99 (20% de desconto), Intermediário R$ 799,99 (30%) e Premium R$ 1.099,99 (50%). Pix ou cartão em até 3x sem juros.",
+      "Kit Básico: R$ 299,99, com 20% de desconto. Kit Intermediário: R$ 799,99, com 30%. Kit Premium: R$ 1.099,99, com 50%. Pagamento no Pix à vista ou no cartão em até 3x sem juros.",
   },
   {
     id: "como-comprar",
@@ -51,7 +51,7 @@ export const TOPICS: Topic[] = [
       "comprar produto", "sacola", "carrinho", "finalizar compra",
     ],
     answer:
-      "Escolha o produto, toque em COMPRAR e confira a sacola. Crie sua conta (nome, e-mail e senha), preencha endereço, telefone e CPF e pague por Pix ou cartão. Sem pedido mínimo.",
+      "Escolha o produto e toque em COMPRAR. Na sacola, crie sua conta ou entre com seu e-mail e senha, informe os dados de entrega e conclua o pagamento no Pix ou cartão.",
   },
   {
     id: "pagamento",
@@ -60,7 +60,7 @@ export const TOPICS: Topic[] = [
       "parcelar", "formas de pagamento", "debito", "credito",
     ],
     answer:
-      "Pix ou cartão de crédito em até 3x sem juros. No Pix, o QR Code aparece na tela. Sem boleto nem débito por enquanto.",
+      "Aceitamos Pix à vista e cartão de crédito em até 3x sem juros.",
   },
   {
     id: "frete",
@@ -69,7 +69,7 @@ export const TOPICS: Topic[] = [
       "chega em", "dias uteis",
     ],
     answer:
-      "Frete GRÁTIS nas compras a partir de R$ 149,99. Abaixo disso, o valor aparece na sacola pelo seu CEP. Prazo médio de entrega: 7 a 14 dias; regiões mais distantes, 14 a 21 dias (fabricação + entrega). É média, não data garantida.",
+      "Frete grátis nas compras a partir de R$ 149,99. Para compras abaixo desse valor, o frete é calculado pelo CEP na sacola. Prazo de entrega: de 7 a 14 dias. Para regiões mais distantes: de 14 a 21 dias.",
   },
   {
     id: "produtos",
@@ -78,7 +78,7 @@ export const TOPICS: Topic[] = [
       "quanto custa", "catalogo", "gold", "fragrancia", "fixacao",
     ],
     answer:
-      "Viva Art 50 ml — R$ 189,90. Vivarth Gold 100 ml (00 a 99) — R$ 119,99. Body Splash Collection 200 ml — R$ 129,99. Consultor tem desconto conforme o kit.",
+      "Coleção Viva Art, 50 ml: R$ 189,90. Coleção Vivarth Gold, 100 ml, números 00 a 99: R$ 119,99. Body Splash Collection, 200 ml: R$ 129,99. Consultores têm desconto conforme o kit.",
   },
   {
     id: "desconto",
@@ -86,7 +86,7 @@ export const TOPICS: Topic[] = [
       "desconto", "lucro", "margem", "ganho revendendo", "revenda",
     ],
     answer:
-      "Desconto do consultor: Básico 20%, Intermediário 30% e Premium 50%. É a diferença para o preço de venda que forma a margem. Sem promessa de ganho — depende do seu trabalho.",
+      "O desconto do consultor é de 20% no Kit Básico, 30% no Intermediário e 50% no Premium, aplicado sobre o preço de venda dos produtos.",
   },
   {
     id: "comissoes",
@@ -96,7 +96,7 @@ export const TOPICS: Topic[] = [
       "ativacao", "pontos", "pp", "pg",
     ],
     answer:
-      "Indicação de kit: R$ 50, R$ 200 ou R$ 500 conforme o kit. Rede: 5%, 3% e 2% nos 3 primeiros níveis. Cashback do link: 1%, 5% ou 10%. Precisa estar ativo com 200 pontos no mês. Sem promessa de renda.",
+      "Bônus de indicação por kit: R$ 50, R$ 200 ou R$ 500. Bônus de rede: 5%, 3% e 2% nos três primeiros níveis. Cashback do link: 1%, 5% ou 10%, conforme o kit. Para receber, é necessário estar ativo com 200 pontos no mês. Os ganhos variam conforme as vendas e a rede.",
   },
   {
     id: "escritorio",
@@ -105,7 +105,7 @@ export const TOPICS: Topic[] = [
       "acessar minha conta de consultor", "link de indicacao",
     ],
     answer:
-      "É a área do consultor: entre com seu ID ou e-mail na página Escritório Virtual. Lá estão sua rede, pedidos, ganhos e link de indicação.",
+      "O Escritório Virtual é a área exclusiva do consultor. Acesse com seu ID ou e-mail e senha para acompanhar rede, pedidos, ganhos e link de indicação.",
   },
   {
     id: "rastrear",
@@ -115,7 +115,7 @@ export const TOPICS: Topic[] = [
       "cade meu pedido", "meu produto", "nao chegou", "atrasado", "protocolo",
     ],
     answer:
-      "Me passa o número do seu pedido (formato VIV-xxxx) que eu te oriento. Você também pode acompanhar em Rastrear Pedido aqui no site (#/rastrear), digitando esse número. Prazo médio: 7 a 14 dias; regiões mais distantes, 14 a 21 dias.",
+      "Informe o número do pedido, no formato VIV-xxxx, para eu orientar você. O acompanhamento também está disponível em Rastrear Pedido, aqui no site. Prazo de entrega: de 7 a 14 dias; regiões mais distantes, de 14 a 21 dias.",
   },
   {
     id: "trocas",
@@ -124,7 +124,7 @@ export const TOPICS: Topic[] = [
       "arrependi", "produto com defeito",
     ],
     answer:
-      "Troca ou devolução em até 7 dias corridos após o recebimento, com o produto lacrado e sem uso. Para solicitar, fale com um atendente informando o número do pedido.",
+      "Você pode solicitar troca ou devolução em até 7 dias corridos após o recebimento, com o produto lacrado e sem uso. Para isso, fale com um atendente e informe o número do pedido.",
   },
   {
     id: "conta-senha",
@@ -133,7 +133,7 @@ export const TOPICS: Topic[] = [
       "login", "entrar na conta", "minha conta",
     ],
     answer:
-      "Cadastro simples: nome, e-mail e senha (6 a 8 caracteres, 1 maiúscula e 1 número). Esqueceu? Toque em “Esqueci minha senha” na tela de entrar.",
+      "O cadastro é simples: nome, e-mail e senha de 6 a 8 caracteres, com uma letra maiúscula e um número. Se esquecer a senha, toque em “Esqueci minha senha” na tela de acesso.",
   },
   {
     id: "patrocinador",
@@ -142,13 +142,13 @@ export const TOPICS: Topic[] = [
       "link de alguem",
     ],
     answer:
-      "Cadastre-se pelo link de quem te indicou, ou informe o código dela no cadastro de consultor.",
+      "Faça seu cadastro pelo link de quem indicou você ou informe o código dessa pessoa durante o cadastro de consultor.",
   },
   {
     id: "saque",
     keywords: ["saque", "sacar", "receber meu dinheiro", "saldo"],
     answer:
-      "O saldo confirmado fica no Escritório Virtual, e é por lá que você pede o saque. Cashback é para trocar por produtos.",
+      "O saldo confirmado fica disponível no Escritório Virtual, onde você solicita o saque. O cashback é utilizado na troca por produtos.",
   },
   {
     id: "contato",
@@ -157,7 +157,7 @@ export const TOPICS: Topic[] = [
       "atendente", "humano", "suporte",
     ],
     answer:
-      "Claro! Antes, me conta qual é o problema ou a dúvida que eu tento resolver por aqui. Se eu não conseguir, te passo para um atendente no WhatsApp.",
+      "Claro. Conte-me qual é a sua dúvida ou o problema que eu tento resolver por aqui. Se necessário, encaminho você para um atendente no WhatsApp.",
   },
   {
     id: "saudacao",
