@@ -90,26 +90,29 @@ nav a:hover,nav a.on{background:#111;color:#fff}
 main{max-width:1200px;margin:0 auto;padding:0 16px 40px}
 section{margin:26px 0}h2{font-size:24px;margin:0 0 4px}.sub{color:var(--mut);margin:0 0 14px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tabs button{border:1px solid var(--line);background:#fff;padding:9px 14px;border-radius:20px;font-weight:700}.tabs button.on{background:#111;color:#fff}
-.goldWrap{max-width:560px;margin:0 auto;text-align:center}
-.goldTabs{display:flex;gap:8px;margin:12px 0}.goldTabs button{flex:1;padding:12px;border:2px solid #111;border-radius:25px;background:#fff;font-weight:900;cursor:pointer}.goldTabs button.on{background:#111;color:var(--gold2)}
-.goldStage{position:relative;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,#fffdf6,#faf6ec);padding:18px 52px 16px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.goldStage img{width:150px;height:180px;object-fit:cover;border-radius:14px;display:block;margin:0 auto}
-.goldNumBig{font-size:44px;font-weight:900;letter-spacing:2px;line-height:1.1;margin-top:10px}
-.goldRef{font-size:17px;color:#444;margin:2px 0 6px}.goldRef b{color:#111}
-.goldPrice{font-size:22px;font-weight:900}.goldHint{font-size:13px;color:#888;margin-top:6px}
-.goldArrow{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px;font-weight:900;cursor:pointer;z-index:2}
-.goldArrow.prev{left:8px}.goldArrow.next{right:8px}
-.goldStrip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:12px 4px;scrollbar-width:none}
+.goldWrap{max-width:640px;margin:0 auto}
+.goldHead{text-align:center;background:#111;border-radius:18px;padding:20px 16px 16px;margin-bottom:14px}.goldHead h1{font-size:27px;margin:0 0 4px;letter-spacing:.5px;color:#fff}.goldHead h1 b{color:var(--gold2);font-weight:900}.goldHead p{color:#e8dfc8;margin:0;font-size:15px}.goldHead .goldRule{width:54px;height:3px;background:var(--gold2);border-radius:2px;margin:10px auto 0}
+.goldCard{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center;border:1px solid #e3d5a8;border-radius:18px;background:linear-gradient(180deg,#fffdf6,#fff);padding:16px;box-shadow:0 6px 22px rgba(160,130,30,.10)}
+.goldPhoto{width:150px;height:180px;object-fit:cover;border-radius:14px;display:block;background:#faf6ec}
+.goldSelNum{display:inline-block;font-size:13px;font-weight:900;letter-spacing:2.5px;color:#111;background:var(--gold2);border-radius:20px;padding:4px 12px}
+.goldSelName{font-size:24px;font-weight:900;line-height:1.15;margin:8px 0 2px;letter-spacing:.2px}
+.goldSelRef{color:#444;font-size:15px;margin:0 0 6px}.goldSelRef b{color:#111}
+.goldPrice{font-size:24px;font-weight:900}.goldPrice .old{font-size:15px;color:#999;text-decoration:line-through;font-weight:400}
+.goldMeta{color:var(--mut);font-size:13px;margin-top:2px}
+.goldTabs{display:flex;gap:8px;margin:14px 0 4px}.goldTabs button{flex:1;padding:12px;border:2px solid #111;border-radius:25px;background:#fff;font-weight:900;cursor:pointer;font-size:15px}.goldTabs button.on{background:#111;color:var(--gold2)}
+.goldPickLabel{font-weight:900;margin:12px 0 0}
+.goldStrip{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:10px 2px;scrollbar-width:none}
 .goldStrip::-webkit-scrollbar{display:none}
-.goldChip{flex:0 0 auto;scroll-snap-align:center;min-width:54px;padding:10px 0;border:2px solid var(--line);border-radius:14px;background:#fff;font-weight:900;font-size:16px;cursor:pointer}
-.goldChip.on{background:#111;color:var(--gold2);border-color:#111}
-.goldDetailBox{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff;text-align:left;margin-top:4px}
-.goldDetailBox h3{margin:0 0 6px;font-size:19px}
-.goldBuy{width:100%;padding:15px;border:none;border-radius:25px;background:var(--gold2);font-weight:900;font-size:16px;cursor:pointer;margin-top:12px}
-.goldSearch{display:flex;gap:8px;justify-content:center;align-items:center;margin:10px 0 0}
-.goldSearch input{width:150px;padding:10px;border:1px solid var(--line);border-radius:20px;font-size:15px;text-align:center}
+.goldChip{flex:0 0 auto;min-width:52px;padding:11px 0;border:2px solid var(--line);border-radius:12px;background:#fff;font-weight:900;font-size:16px;cursor:pointer}
+.goldChip.on{background:#111;color:var(--gold2);border-color:var(--gold);box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.goldInfo{border:1px solid #e3d5a8;border-radius:16px;padding:16px 18px;background:#fffdf8;text-align:left}.goldInfo h4{margin:12px 0 6px;font-size:14px;letter-spacing:1.5px;text-transform:uppercase;color:#8a6d14}
+.goldInfo h3{margin:0 0 6px;font-size:18px}.goldInfo p{margin:6px 0}
+.goldBuy{width:100%;padding:16px;border:none;border-radius:25px;background:#111;color:var(--gold2);font-weight:900;font-size:17px;letter-spacing:.5px;cursor:pointer;margin-top:14px}
+.goldSearch{display:flex;gap:8px;align-items:center;margin:12px 0 0}
+.goldSearch input{width:170px;padding:10px;border:1px solid var(--line);border-radius:20px;font-size:15px;text-align:center}
 .goldErr{color:#b00;font-weight:700;min-height:1em;margin:6px 0 0}
-@media(min-width:701px){.goldStage img{width:180px;height:215px}}
+@media(max-width:520px){.goldCard{grid-template-columns:118px 1fr;gap:12px;padding:12px}.goldPhoto{width:118px;height:150px}.goldSelName{font-size:18px}.goldPrice{font-size:21px}}
+@media(min-width:900px){.goldWrap{max-width:880px}.goldHead{padding:28px 24px 22px}.goldHead h1{font-size:34px}.goldCard{grid-template-columns:250px 1fr;gap:28px;padding:24px}.goldPhoto{width:250px;height:310px}.goldSelName{font-size:30px}.goldSelRef{font-size:17px}.goldPrice{font-size:30px}.goldChip{min-width:60px;padding:13px 0;font-size:17px}.goldInfo{padding:20px 24px;font-size:16px}.goldBuy{font-size:18px;padding:18px}}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
 /* Prateleiras horizontais da loja (estilo Hinode): passar o dedo para o lado */
 .shelf{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:8px;scrollbar-width:thin}
@@ -1110,15 +1113,27 @@ img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit
 
 <!-- LINHA GOLD -->
 <div id="view-gold" class="view"><main>
-<div class="autoral-hero"><h1>LINHA GOLD</h1><p>Perfumes numerados • 100 ml • R$ 119,99</p></div>
 <section class="goldWrap">
-<p class="sub">Passe o dedo para o lado e escolha seu número.<br>Masculinos <b>00–49</b> • Femininos <b>50–99</b></p>
-<div class="goldTabs" id="goldTabs"><button type="button" class="on" onclick="goldTab('M',this)">Masculino 00–49</button><button type="button" onclick="goldTab('F',this)">Feminino 50–99</button></div>
-<div id="goldDetail"></div>
+<div class="goldHead"><h1>Vivarth <b>Gold</b> — perfume inspirado</h1><p>Escolha sua inspiração • 100 ml • R$ 119,99</p><div class="goldRule"></div></div>
+<div class="goldCard">
+<img class="goldPhoto" id="goldPhotoM" src="img/gold-00.jpg" alt="Vivarth Gold masculino 100 ml">
+<img class="goldPhoto" id="goldPhotoF" src="img/gold-00-luxo.jpg" alt="Vivarth Gold feminino 100 ml" style="display:none">
+<div>
+<div class="goldSelNum" id="goldSelNum">Nº 00 • MASCULINO</div>
+<div class="goldSelName" id="goldSelName">Vivarth Gold Nº 00</div>
+<p class="goldSelRef">Inspirado em <b id="goldSelRef"></b></p>
+<div class="goldPrice" id="goldSelPrice"></div>
+<div class="goldMeta">100 ml • alta fixação • fixação média de 8 horas</div>
+</div>
+</div>
+<div class="goldTabs" id="goldTabs"><button type="button" class="on" onclick="goldTab('M')">Masculino 00–49</button><button type="button" onclick="goldTab('F')">Feminino 50–99</button></div>
+<p class="goldPickLabel">Escolha o número <span style="color:#888;font-weight:400">(arraste para o lado)</span></p>
 <div class="goldStrip" id="goldStrip" aria-label="Números da Linha Gold"></div>
+<div id="goldDetail"></div>
+<button type="button" class="goldBuy" id="goldBuyBtn" onclick="goldBuy()">COMPRAR</button>
 <div class="goldSearch"><input id="goldNumInput" type="number" inputmode="numeric" min="0" max="99" placeholder="Ir para o nº…" aria-label="Número do perfume Gold" oninput="goldSearch()"></div>
 <p class="goldErr" id="goldErr" role="alert"></p>
-<p class="sub" style="font-size:13px;margin-top:10px">Nomes citados são apenas referência de inspiração olfativa; a Vivarth Gold é linha própria, sem vínculo com as marcas citadas.</p>
+<p class="sub" style="font-size:13px;margin-top:10px">Nomes citados são apenas referência de inspiração olfativa; a Vivarth Gold é linha própria, sem vínculo com as marcas citadas. A foto é do frasco da linha (masculino ou feminino); o que muda é o número escolhido.</p>
 </section>
 </main></div>
 
@@ -3242,10 +3257,10 @@ AUTORAIS.forEach(function(a){
    quando o dono mandar as notas reais, é só trocar. */
 (function(){
  var usoPerfume=['Aplique nos pontos de pulsação: pescoço, pulsos e atrás das orelhas.','Borrife a cerca de 15 cm da pele, sem esfregar, para preservar a evolução da fragrância.','Evite aplicar sobre pele irritada e guarde o frasco longe do calor e da luz direta.'];
- var goldNotas={saida:'abertura marcante e elegante',coracao:'corpo refinado, de presença constante ao longo do dia',fundo:'fundo de longa duração, com fixação de até 8 horas na pele'};
+ var goldNotas={saida:'abertura marcante e elegante',coracao:'corpo refinado, de presença constante ao longo do dia',fundo:'fundo de longa duração, com fixação média de 8 horas na pele'};
  ['gold00','gold01','gold02'].forEach(function(id){ var p=PRODUCTS.find(function(x){return x.id===id;}); if(!p) return;
    p.autoral={descricao:p.desc,notas:goldNotas,familia:'Masculina elegante',reguas:{intensidade:85,frescor:45,docura:30,amadeirado:55},concentracao:'Perfume',volume:'100 ml'};
-   p.details={descricao:p.desc,beneficios:['Alta fixação: duração de até 8 horas na pele','Presença e elegância para acompanhar o dia','Frasco de 100 ml da linha numerada Vivarth Gold']}; });
+   p.details={descricao:p.desc,beneficios:['Alta fixação: fixação média de 8 horas na pele','Presença e elegância para acompanhar o dia','Frasco de 100 ml da linha numerada Vivarth Gold']}; });
  var arte=PRODUCTS.find(function(x){return x.id==='arteviver';});
  if(arte){ arte.autoral={descricao:arte.desc,notas:{saida:'abertura de presença marcante',coracao:'corpo intenso, característico da perfumaria de nicho',fundo:'fundo envolvente e duradouro'},familia:'Perfumaria de nicho',reguas:{intensidade:90,frescor:35,docura:40,amadeirado:60},concentracao:'Perfume de nicho',volume:'a confirmar no lançamento'};
    arte.details={descricao:arte.desc,beneficios:['Frasco inspirado no Museu do Futuro de Dubai','Peça de presença marcante para quem aprecia perfumaria de nicho','Lançamento em breve — preço e data a definir']}; }
@@ -3270,6 +3285,7 @@ var dbCatalogLoaded=false;
    nomes de marcas sao so referencia de inspiracao. So 2 fotos. */
 var GOLD_FOTO_MASCULINA='img/gold-00.jpg'; /* Nº 00 - trocar aqui */
 var GOLD_FOTO_FEMININA='img/gold-00-luxo.jpg'; /* Nº 50 - trocar aqui */
+var GOLD_FOTOS={}; /* futuro: foto por numero, ex.: {0:'img/gold-00.jpg',50:'img/gold-50.jpg'} - sem entrada, usa a foto fixa masculina/feminina */
 var GOLD_PERFIL=["Fresco, aromático e amadeirado, muito versátil", "Cítrico, amadeirado, elegante e sofisticado", "Abacaxi, frutas e madeira, assinatura luxuosa", "Especiado, doce e marcante", "Baunilha, mel e lavanda, sensual", "Íris, âmbar e madeira, elegante", "Aromático, fresco, moderno e versátil", "Marinho, incensado e amadeirado", "Menta, maçã e baunilha, adocicado", "Aquático, fresco, esportivo e adocicado", "Oud, sândalo e especiarias, luxuoso", "Couro, cardamomo e notas amadeiradas", "Maçã, baunilha, especiarias e madeira", "Baunilha, canela e âmbar", "Cardamomo, caramelo e madeira", "Baunilha, castanha e âmbar", "Bergamota, vetiver e madeira", "Maçã verde, notas aquáticas e madeira", "Aquático, fresco e clássico", "Maçã, baunilha, noturno e adocicado", "Pimenta, baunilha, âmbar e especiarias", "Frutado, defumado e amadeirado", "Aquático, frutado e moderno", "Aromático, floral masculino e amadeirado", "Café, canela, baunilha e especiarias", "Frutado, amadeirado e intenso", "Baunilha, canela, pralinê e madeira", "Floral branco e sândalo, elegância de nicho", "Frutas, cítricos, âmbar e doçura intensa", "Cítricos, chá preto, gengibre e ambrox", "Âmbar, açafrão, madeira e assinatura adocicada", "Coco, fava-tonca e madeira", "Baunilha, lavanda e vetiver", "Íris, whisky e madeira", "Lavanda, ambrox e mineralidade", "Laranja, vetiver, pimenta e mineralidade", "Cardamomo, âmbar, baunilha e kulfi", "Oud, açafrão, lavanda e patchouli", "Verde, fresco, íris e madeira", "Íris, fava-tonca e madeira", "Incenso, vetiver e madeira de cedro", "Canela, tabaco e notas amadeiradas", "Tabaco, baunilha e especiarias", "Cítricos, frutas, couro e madeira", "Abacaxi, toranja, musgo e madeira", "Cardamomo, lavanda, baunilha e madeira", "Canela, lavanda, especiarias e âmbar", "Chá verde, cítricos e musk", "Incenso, oud, âmbar e especiarias", "Aquático, cítrico, fresco e elegante", "Floral frutado gourmand: cítricos, pimenta-rosa, baunilha e fava-tonka, doce e envolvente", "Íris, pralinê, baunilha e patchouli, doce e marcante", "Amêndoa, café, tuberosa, jasmim, cacau e fava-tonka, sensual e intenso", "Lavanda, flor de laranjeira, baunilha e âmbar, elegante e moderno", "Laranja, rosa, jasmim, patchouli e almíscar branco, refinado e versátil", "Pera, mandarina, flor de laranjeira, âmbar e baunilha, floral adocicado e luminoso", "Ylang-ylang, rosa, jasmim e notas florais, sofisticado e clássico", "Rosa, peônia, íris e madeiras suaves, romântico e delicado", "Café, baunilha, flores brancas e patchouli, doce e noturno", "Rosa, jasmim, pera, almíscar e baunilha, floral limpo e delicado", "Baunilha, lavanda e cacau, cremoso e sofisticado", "Jasmim, rosa, orquídea, patchouli e notas doces, floral intenso", "Jasmim, madeira de cashmere e âmbar, exótico e intenso", "Cassis, rosa, baunilha, patchouli e madeiras, adocicado e envolvente", "Flor de laranjeira, tuberosa, jasmim, baunilha e cedro, floral branco e luminoso", "Toranja, marmelo, jasmim, rosa e almíscar, fresco e delicado", "Aldeídos, ylang-ylang, rosa, jasmim e sândalo, clássico e atemporal", "Limão siciliano, maçã verde, cedro e notas frescas, cítrico e leve", "Morango, violeta, jasmim, gardênia e almíscar, jovem e floral frutado", "Frutas vermelhas, groselha, jasmim, baunilha e almíscar, doce e frutado", "Lichia, ruibarbo, rosa turca, baunilha e almíscar, floral frutado luxuoso", "Pêssego, bergamota, flor de laranjeira, almíscar e madeiras, limpo e elegante", "Pera, avelã, rosa, incenso, baunilha e madeiras, cremoso e luxuoso", "Baunilha, açúcar mascavo, âmbar, fava-tonka e musk, doce e quente", "Lavanda, pera, coco, pralinê, baunilha e musk, cremoso e adocicado", "Caramelo, leite, mel, baunilha e pralinê, gourmand intenso", "Frutas tropicais, orquídea, baunilha, almíscar e sândalo, cremoso e doce", "Frutas doces, baunilha, caramelo e notas gourmand, açucarado", "Frutas, flores brancas, jasmim, baunilha e almíscar, floral elegante", "Lichia, framboesa, violeta, peônia, baunilha e almíscar, frutado e fresco", "Frutas vermelhas, cacau, baunilha, açúcar e almíscar, doce e cremoso", "Canela, noz-moscada, tâmaras, pralinê, baunilha e âmbar, especiado e gourmand", "Rosa, gerânio, açafrão, patchouli e baunilha, floral amadeirado elegante", "Rosa, pimenta-rosa, oud, âmbar e baunilha, oriental intenso", "Champanhe, morango, gardênia, baunilha e âmbar, frutado floral alegre", "Manga, coco, maracujá, baunilha e almíscar, tropical e cremoso", "Marshmallow, sorvete de framboesa e baunilha, doce e gourmand", "Lírio, notas florais, musk e madeiras, floral sofisticado", "Maçã, frutas vermelhas, flores e notas adocicadas, frutado e romântico", "Notas florais, rosa, madeiras e nuances ambaradas, elegante e intenso", "Champanhe rosé, pêssego, flor de pêssego e madeiras, festivo e moderno", "Baunilha salgada, jasmim, âmbar e sândalo, sensual e quente", "Pera, baunilha e vetiver, doce e sensual", "Mel, gardênia, caramelo e patchouli, doce e intenso", "Lichia, groselha, rosa, baunilha e vetiver, frutado floral sofisticado", "Jasmim, baunilha bourbon e madeira de cashmeran, moderno e adocicado", "Gardênia, jasmim, flor de pera e açúcar mascavo, floral doce e delicado", "Almíscar, rosa, pêssego, âmbar e madeiras, sensual e almiscarado", "Amêndoa, baunilha, jasmim e madeiras, oriental cremoso e intenso", "Flor de laranjeira, tuberosa, jasmim, patchouli e vetiver, floral branco marcante"];
 var GOLD_INSPIRADOS=["Dior Sauvage EDP (Dior)", "Bleu de Chanel EDP (Chanel)", "Aventus (Creed)", "1 Million (Rabanne)", "Le Male Elixir (Jean Paul Gaultier)", "Dior Homme Intense (Dior)", "Y Eau de Parfum (Yves Saint Laurent)", "Acqua di Giò Profumo (Giorgio Armani)", "Versace Eros (Versace)", "Invictus (Rabanne)", "Oud Wood (Tom Ford)", "Ombré Leather (Tom Ford)", "Layton (Parfums de Marly)", "Althaïr (Parfums de Marly)", "The Most Wanted Parfum (Azzaro)", "Stronger With You Intensely (Emporio Armani)", "Explorer (Montblanc)", "Voyage (Nautica)", "Cool Water (Davidoff)", "9PM (Afnan)", "Asad (Lattafa)", "Club de Nuit Intense Man (Armaf)", "Hawas for Him (Rasasi)", "Fakhar Black (Lattafa)", "Khamrah Qahwa (Lattafa)", "Supremacy Collector's Edition (Afnan)", "Liquid Brun (French Avenue)", "Reflection Man (Amouage)", "Erba Pura (Xerjoff)", "Imagination (Louis Vuitton)", "Baccarat Rouge 540 (Maison Francis Kurkdjian)", "Le Beau Le Parfum (Jean Paul Gaultier)", "Born in Roma Uomo Intense (Valentino)", "Gentleman Réserve Privée (Givenchy)", "Luna Rossa Carbon (Prada)", "Terre d'Hermès (Hermès)", "Noir Extreme (Tom Ford)", "Oud for Greatness (Initio)", "Green Irish Tweed (Creed)", "Armani Code Parfum (Giorgio Armani)", "Boss Bottled Elixir (Hugo Boss)", "Wanted by Night (Azzaro)", "Spicebomb Extreme (Viktor&Rolf)", "Cedrat Boisé (Mancera)", "Hacivat (Nishane)", "Le Male Le Parfum (Jean Paul Gaultier)", "Sauvage Elixir (Dior)", "Silver Mountain Water (Creed)", "Interlude Man (Amouage)", "Polo Blue (Ralph Lauren)", "Sabah Al Ward (Al Wataniah)", "La Vie Est Belle (Lancôme)", "Good Girl (Carolina Herrera)", "Libre (Yves Saint Laurent)", "Coco Mademoiselle (Chanel)", "Paradoxe (Prada)", "J'adore (Dior)", "Miss Dior (Dior)", "Black Opium (Yves Saint Laurent)", "Idôle (Lancôme)", "Goddess (Burberry)", "Flowerbomb (Viktor&Rolf)", "Alien (Mugler)", "Sì (Giorgio Armani)", "My Way (Giorgio Armani)", "Chance Eau Tendre (Chanel)", "Chanel Nº 5 (Chanel)", "Light Blue (Dolce & Gabbana)", "Daisy (Marc Jacobs)", "Her (Burberry)", "Delina (Parfums de Marly)", "Valaya (Parfums de Marly)", "Guidance 46 (Amouage)", "Vanilla 28 (Kayali)", "Cloud (Ariana Grande)", "Eclaire (Lattafa)", "Yara (Lattafa)", "Yara Candy (Lattafa)", "Fakhar Rose (Lattafa)", "Mayar (Lattafa)", "Nebras (Lattafa)", "Khamrah (Lattafa)", "Club de Nuit Woman (Armaf)", "Bade'e Al Oud Amethyst (Lattafa)", "Haya (Lattafa)", "Yara Tous (Lattafa)", "Egeo Dolce (O Boticário)", "Lily (O Boticário)", "Floratta Red (O Boticário)", "Essencial Exclusivo Feminino (Natura)", "212 VIP Rosé (Carolina Herrera)", "Olympéa (Rabanne)", "La Belle (Jean Paul Gaultier)", "Scandal (Jean Paul Gaultier)", "Very Good Girl (Carolina Herrera)", "Donna Born in Roma (Valentino)", "Flora Gorgeous Gardenia (Gucci)", "For Her (Narciso Rodriguez)", "Hypnotic Poison (Dior)", "L'Interdit (Givenchy)"];
 
@@ -3287,14 +3303,14 @@ function goldReguas(perfil,sex){ var t=(perfil||'').toLowerCase();
   var sex=num<50?'M':'F', pad=(num<10?'0':'')+num, id='gold'+pad, insp=GOLD_INSPIRADOS[num];
   var p=PRODUCTS.find(function(x){return x.id===id;});
   var perfil=(typeof GOLD_PERFIL!=='undefined'?GOLD_PERFIL[num]:'');
-  var desc='Vivarth Gold Nº '+pad+' — Referência: '+insp+'. Perfume inspirado de alta concentração, feito para fixar por várias horas na pele (a duração varia conforme a pele e o clima). Perfil olfativo: '+perfil+'. Frasco de 100 ml da linha numerada Vivarth Gold.';
+  var desc='Vivarth Gold Nº '+pad+' — Referência: '+insp+'. Perfume inspirado de alta concentração e alta fixação, com fixação média de 8 horas na pele (a duração varia conforme a pele e o clima). Perfil olfativo: '+perfil+'. Frasco de 100 ml da linha numerada Vivarth Gold.';
   if(!p){ p={id:id,cat:'Perfumes',line:'Vivarth Gold',price:119.99,consult:59.99,pv:60,icon:'🌟'}; PRODUCTS.push(p); }
   p.name='Vivarth Gold Nº '+pad+' — '+(sex==='M'?'Masculino':'Feminino')+' 100 ml (inspirado em '+insp+')';
   p.goldNum=num; p.goldSex=sex; p.goldInspired=insp; p.goldPerfil=perfil; p.desc=desc;
   if(p.price==null) p.price=119.99;
   p.photos=sex==='M'?[GOLD_FOTO_MASCULINA,GOLD_FOTO_FEMININA]:[GOLD_FOTO_FEMININA,GOLD_FOTO_MASCULINA];
-  p.autoral={descricao:desc,notas:{saida:'abertura marcante e elegante',coracao:'corpo refinado, de presença constante ao longo do dia',fundo:'fundo de longa duração, com fixação de até 8 horas na pele'},familia:sex==='M'?'Masculina elegante':'Feminina elegante',reguas:goldReguas(perfil,sex),concentracao:'Perfume',volume:'100 ml'};
-  p.details={descricao:desc,beneficios:['Inspirado em '+insp,'Alta fixação: duração de até 8 horas na pele','Frasco de 100 ml da linha numerada Vivarth Gold']};
+  p.autoral={descricao:desc,notas:{saida:'abertura marcante e elegante',coracao:'corpo refinado, de presença constante ao longo do dia',fundo:'fundo de longa duração, com fixação média de 8 horas na pele'},familia:sex==='M'?'Masculina elegante':'Feminina elegante',reguas:goldReguas(perfil,sex),concentracao:'Perfume',volume:'100 ml'};
+  p.details={descricao:desc,beneficios:['Inspirado em '+insp,'Alta fixação: fixação média de 8 horas na pele','Frasco de 100 ml da linha numerada Vivarth Gold']};
  })(n); }
 })();
 
@@ -4647,18 +4663,15 @@ function notifyLaunch(id){ const p=PRODUCTS.find(function(x){ return x.id===id; 
 function visibleBadges(p){return ((p&&p.badges)||[]).filter(function(b){return !/em breve/i.test(String(b));});} function card(p){var notified=p.comingSoon&&ls('vivarth_notify',[]).includes(p.id);var soldOut=p.stock!=null&&Number(p.stock)<=0;var buy=soldOut?'<button class="buy" disabled style="opacity:.55">Esgotado</button>':(p.comingSoon||!p.price)?'<span class="soon">Lançamento em breve</span>':'<button class="buy" onclick="add(\''+p.id+'\',1)">COMPRAR</button>';var ep=effPrice(p);var cb=isConsultBuy(p);return '<div class="card"><div class="ph" onclick="openModal(\''+p.id+'\')"><button class="fav'+(favs.includes(p.id)?' on':'')+'" aria-label="Favoritar" onclick="toggleFav(\''+p.id+'\',event)">'+(favs.includes(p.id)?'♥':'♡')+'</button>'+(p.price?(cb?'<span class="badge">-'+Math.round(myDisc()*100)+'% consultor</span>':''):'' )+(visibleBadges(p).length?'<span class="prodBadges">'+visibleBadges(p).map(function(b){return '<span class="prodBadge">'+esc(b)+'</span>';}).join('')+'</span>':'')+photoHtml(p)+'</div><div class="bd"><span class="line-label">'+esc(lineLabel(p))+'</span><h3 onclick="openModal(\''+p.id+'\')">'+esc(p.name)+'</h3><span class="old">'+(cb?'de '+br(p.price):'')+'</span><span class="price">'+(ep==null?'':br(ep))+'</span>'+(ep!=null&&ep>0?'<span class="inst">'+instHtml(ep)+'</span>':'')+'<span style="font-size:14px;color:#666">'+(cb?'preço de consultor':'')+'</span>'+(cb&&p.pv?'<span class="pv" title="PV = pontos de volume do consultor">'+p.pv+' PV (pontos de volume)</span>':'')+buy+'</div></div>'}
 let goldTabSex='M';
 let goldSelNum=0;
-let goldDetailOpen=false;
+let goldStripSex=null;
 function goldPad(n){ return (n<10?'0':'')+n; }
 function goldFind(sex,num){ return PRODUCTS.find(function(p){ return p.goldSex===sex && p.goldNum===num; }); }
 function goldRange(sex){ return sex==='M'?[0,49]:[50,99]; }
-function goldTab(sex,btn){ goldTabSex=sex; goldDetailOpen=false;
- var tabs=document.querySelectorAll('#goldTabs button');
- tabs.forEach(function(b,i){ b.classList.toggle('on',(sex==='M'&&i===0)||(sex==='F'&&i===1)); });
- var inp=document.getElementById('goldNumInput'); if(inp) inp.value='';
+function goldTab(sex){ var inp=document.getElementById('goldNumInput'); if(inp) inp.value='';
  var err=document.getElementById('goldErr'); if(err) err.textContent='';
  goldShow(sex==='M'?0:50);
 }
-function goldPick(v){ if(v==='') return; goldDetailOpen=false; goldShow(parseInt(v,10)); }
+function goldPick(v){ if(v==='') return; goldShow(parseInt(v,10)); }
 function goldSearch(){ var inp=document.getElementById('goldNumInput');
  var raw=inp?inp.value.replace(/\D/g,''):'';
  var err=document.getElementById('goldErr');
@@ -4668,38 +4681,52 @@ function goldSearch(){ var inp=document.getElementById('goldNumInput');
  if(isNaN(num)||num<0||num>99){ if(err) err.textContent='O número vai de 00 a 99: masculinos 00–49 e femininos 50–99.'; return; }
  goldShow(num);
 }
-function goldStep(d){ var r=goldRange(goldTabSex); var n=goldSelNum+d; if(n<r[0]) n=r[1]; if(n>r[1]) n=r[0]; goldDetailOpen=false; goldShow(n); }
-function goldToggleDetail(){ goldDetailOpen=!goldDetailOpen; goldShow(goldSelNum); }
-var goldTouchX=null;
-function goldTouchStart(e){ goldTouchX=e.changedTouches[0].clientX; }
-function goldTouchEnd(e){ if(goldTouchX==null) return; var dx=e.changedTouches[0].clientX-goldTouchX; goldTouchX=null; if(Math.abs(dx)>40) goldStep(dx<0?1:-1); }
-function goldShow(num){ goldSelNum=num;
- var sex=num<50?'M':'F';
- if(sex!==goldTabSex){ goldTabSex=sex; var tabs=document.querySelectorAll('#goldTabs button'); tabs.forEach(function(b,i){ b.classList.toggle('on',(sex==='M'&&i===0)||(sex==='F'&&i===1)); }); }
- renderGoldStrip();
- var d=document.getElementById('goldDetail'); if(!d) return;
- var p=goldFind(sex,num), label='Vivarth Gold Nº '+goldPad(num), sexLabel=sex==='M'?'Masculino':'Feminino';
- if(!p){ d.innerHTML='<div class="goldStage"><div class="goldNumBig">Nº '+goldPad(num)+'</div><p class="goldRef">Em breve</p></div>'; return; }
- var ep=effPrice(p), cb=isConsultBuy(p), photo=(p.photos&&p.photos.length)?'<img src="'+esc(safeImgSrc(p.photos[0]))+'" alt="'+esc(label)+'">':'';
- var detail=goldDetailOpen?('<div class="goldDetailBox"><h3>'+label+' — '+sexLabel+' • 100 ml</h3><p><b>Notas / perfil olfativo:</b> '+esc(p.goldPerfil||'')+'</p>'+fragranceProfileHtml(p)+'<p>'+esc(p.desc||'')+'</p></div>'):'';
- d.innerHTML='<div class="goldStage" onclick="goldToggleDetail()" ontouchstart="goldTouchStart(event)" ontouchend="goldTouchEnd(event)" role="button" aria-label="Ver detalhes do '+esc(label)+'">'
-  +'<button type="button" class="goldArrow prev" aria-label="Número anterior" onclick="event.stopPropagation();goldStep(-1)">‹</button>'
-  +photo
-  +'<div class="goldNumBig">Nº '+goldPad(num)+'</div>'
-  +'<p class="goldRef">Inspirado em <b>'+esc(p.goldInspired||'')+'</b></p>'
-  +'<div class="goldPrice">'+(cb?'<span class="old">de '+br(p.price)+'</span> ':'')+br(ep)+(cb?' <span style="font-size:13px;color:#666">preço de consultor</span>':'')+'</div>'
-  +'<p class="goldHint">'+(goldDetailOpen?'Toque para fechar os detalhes':'Toque para ver notas, intensidade e descrição')+' • passe o dedo para o lado</p>'
-  +'<button type="button" class="goldArrow next" aria-label="Próximo número" onclick="event.stopPropagation();goldStep(1)">›</button></div>'
-  +detail
-  +'<button type="button" class="goldBuy" onclick="add(\''+p.id+'\',1)">COMPRAR O Nº '+goldPad(num)+' — '+br(ep)+'</button>';
- var chip=document.querySelector('#goldStrip .goldChip.on');
- if(chip&&chip.scrollIntoView) try{chip.scrollIntoView({block:'nearest',inline:'center'});}catch(e){}
-}
+function goldStep(d){ var r=goldRange(goldTabSex); var n=goldSelNum+d; if(n<r[0]) n=r[1]; if(n>r[1]) n=r[0]; goldShow(n); }
+function goldBuy(){ var p=goldFind(goldTabSex,goldSelNum); if(p) add(p.id,1); }
 function renderGoldStrip(){
  var st=document.getElementById('goldStrip'); if(!st) return;
- var r=goldRange(goldTabSex), chips='';
- for(var n=r[0];n<=r[1];n++){ chips+='<button type="button" class="goldChip'+(n===goldSelNum?' on':'')+'" data-num="'+n+'" onclick="goldPick('+n+')" aria-label="Vivarth Gold número '+goldPad(n)+'">'+goldPad(n)+'</button>'; }
- st.innerHTML=chips;
+ if(goldStripSex!==goldTabSex){
+  goldStripSex=goldTabSex;
+  var r=goldRange(goldTabSex), chips='';
+  for(var n=r[0];n<=r[1];n++){ chips+='<button type="button" class="goldChip" data-num="'+n+'" onclick="goldPick('+n+')" aria-label="Vivarth Gold número '+goldPad(n)+'">'+goldPad(n)+'</button>'; }
+  st.innerHTML=chips;
+ }
+ var prev=st.querySelector('.goldChip.on'); if(prev) prev.classList.remove('on');
+ var chip=st.querySelector('.goldChip[data-num="'+goldSelNum+'"]');
+ if(chip){ chip.classList.add('on');
+  var left=chip.offsetLeft-(st.clientWidth-chip.offsetWidth)/2;
+  if(left<0) left=0;
+  if(Math.abs(st.scrollLeft-left)>4) st.scrollLeft=left;
+ }
+}
+function goldShow(num){ goldSelNum=num;
+ var sex=num<50?'M':'F';
+ if(sex!==goldTabSex){ goldTabSex=sex; }
+ var tabs=document.querySelectorAll('#goldTabs button');
+ tabs.forEach(function(b,i){ b.classList.toggle('on',(sex==='M'&&i===0)||(sex==='F'&&i===1)); });
+ /* Foto fixa por linha: so alterna masculino/feminino, nunca muda com o numero */
+ var pm=document.getElementById('goldPhotoM'), pf=document.getElementById('goldPhotoF');
+ if(pm) pm.style.display=sex==='M'?'block':'none';
+ if(pf) pf.style.display=sex==='F'?'block':'none';
+ var fotoEl=sex==='M'?pm:pf, fotoSrc=(typeof GOLD_FOTOS!=='undefined'&&GOLD_FOTOS[num])?GOLD_FOTOS[num]:(sex==='M'?GOLD_FOTO_MASCULINA:GOLD_FOTO_FEMININA);
+ if(fotoEl&&fotoEl.getAttribute('src')!==fotoSrc) fotoEl.setAttribute('src',fotoSrc);
+ renderGoldStrip();
+ var p=goldFind(sex,num), pad=goldPad(num), label='Vivarth Gold Nº '+pad, sexLabel=sex==='M'?'Masculino':'Feminino';
+ var elNum=document.getElementById('goldSelNum'), elName=document.getElementById('goldSelName'),
+     elRef=document.getElementById('goldSelRef'), elPrice=document.getElementById('goldSelPrice'),
+     d=document.getElementById('goldDetail'), buy=document.getElementById('goldBuyBtn');
+ if(!p){ if(elName) elName.textContent=label; if(d) d.innerHTML=''; return; }
+ var ep=effPrice(p), cb=isConsultBuy(p);
+ if(elNum) elNum.textContent='Nº '+pad+' • '+sexLabel.toUpperCase();
+ if(elName) elName.textContent=label;
+ if(elRef) elRef.textContent=p.goldInspired||'';
+ if(elPrice) elPrice.innerHTML=(cb?'<span class="old">de '+br(p.price)+'</span> ':'')+br(ep)+(cb?' <span style="font-size:13px;color:#666">preço de consultor</span>':'');
+ if(buy) buy.textContent='COMPRAR O Nº '+pad+' — '+br(ep);
+ if(d) d.innerHTML='<div class="goldInfo"><h3>'+label+' — '+sexLabel+' • 100 ml</h3>'
+  +'<p><b>Inspiração:</b> '+esc(p.goldInspired||'')+'</p>'
+  +'<p><b>Notas olfativas:</b> '+esc(p.goldPerfil||'')+'</p>'
+  +fragranceProfileHtml(p)
+  +'<p>'+esc(p.desc||'')+'</p></div>';
 }
 function renderGoldTable(){ renderGoldStrip(); }
 function renderGold(){ goldShow(goldSelNum==null?(goldTabSex==='M'?0:50):goldSelNum); }

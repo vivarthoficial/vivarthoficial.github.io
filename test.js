@@ -557,19 +557,20 @@ async function fillCheckout(dom, pay, cpf) {
     check('prateleira Lançamentos Viva Art com os 10', w.document.querySelectorAll('#shelfVivaArt .card').length === 10);
     // Linha Gold numerada 00-99 (dono, 12/12/2026)
     w.location.hash = '#/linha-gold'; w.route(); await sleep(30);
-    check('Linha Gold: carrossel masculino 00-49 sem tabela', w.document.querySelectorAll('#goldStrip .goldChip').length === 50 && !w.document.getElementById('goldTableBody') && /Nº 00/.test(w.document.getElementById('goldDetail').textContent) && /Sauvage/.test(w.document.getElementById('goldDetail').textContent));
+    check('Linha Gold: seletor masculino 00-49, foto fixa e detalhes visíveis', w.document.querySelectorAll('#goldStrip .goldChip').length === 50 && !w.document.getElementById('goldTableBody') && /Vivarth Gold — perfume inspirado/.test(w.document.getElementById('view-gold').textContent) && /Escolha sua inspiração/.test(w.document.getElementById('view-gold').textContent) && /Nº 00/.test(w.document.getElementById('goldSelName').textContent) && /Sauvage/.test(w.document.getElementById('goldSelRef').textContent) && /Notas olfativas/.test(w.document.getElementById('goldDetail').textContent) && w.document.querySelectorAll('#goldDetail .regua').length===4 && /fixação média de 8 horas/.test(w.document.getElementById('goldDetail').textContent) && !/Modo de Usar/.test(w.document.getElementById('goldDetail').textContent));
+    const goldPhotoM = w.document.getElementById('goldPhotoM'), goldSrcM = goldPhotoM.getAttribute('src');
     w.goldStep(1); await sleep(20);
-    check('Linha Gold: passar para o lado muda número e nome', /Nº 01/.test(w.document.getElementById('goldDetail').textContent) && /Bleu de Chanel/.test(w.document.getElementById('goldDetail').textContent));
+    check('Linha Gold: trocar número muda nome/referência sem trocar a foto', /Nº 01/.test(w.document.getElementById('goldSelName').textContent) && /Bleu de Chanel/.test(w.document.getElementById('goldSelRef').textContent) && w.document.getElementById('goldPhotoM')===goldPhotoM && goldPhotoM.getAttribute('src')===goldSrcM && goldPhotoM.style.display!=='none');
     w.goldTab('F'); await sleep(20);
-    check('Linha Gold: carrossel feminino 50-99', w.document.querySelectorAll('#goldStrip .goldChip').length === 50 && /Nº 50/.test(w.document.getElementById('goldDetail').textContent) && /Sabah Al Ward/.test(w.document.getElementById('goldDetail').textContent));
+    check('Linha Gold: seletor feminino 50-99 com foto feminina fixa', w.document.querySelectorAll('#goldStrip .goldChip').length === 50 && /Nº 50/.test(w.document.getElementById('goldSelName').textContent) && /Sabah Al Ward/.test(w.document.getElementById('goldSelRef').textContent) && w.document.getElementById('goldPhotoF').style.display!=='none' && w.document.getElementById('goldPhotoM').style.display==='none');
     const gi = w.document.getElementById('goldNumInput'); gi.value = '37'; w.goldSearch(); await sleep(20);
-    check('Linha Gold: digitar 37 mostra número e referência', /Nº 37/.test(w.document.getElementById('goldDetail').textContent) && /Oud for Greatness/.test(w.document.getElementById('goldDetail').textContent) && /119,99/.test(w.document.getElementById('goldDetail').textContent));
-    w.goldToggleDetail(); await sleep(20);
-    check('Linha Gold: clicar abre notas, reguinhas e descrição sem Modo de Usar', /Notas/.test(w.document.getElementById('goldDetail').textContent) && w.document.querySelectorAll('#goldDetail .regua').length===4 && !/Modo de Usar/.test(w.document.getElementById('goldDetail').textContent));
+    check('Linha Gold: digitar 37 mostra número, referência, preço e detalhes', /Nº 37/.test(w.document.getElementById('goldSelName').textContent) && /Oud for Greatness/.test(w.document.getElementById('goldSelRef').textContent) && /119,99/.test(w.document.getElementById('goldSelPrice').textContent) && /Notas olfativas/.test(w.document.getElementById('goldDetail').textContent) && w.document.querySelectorAll('#goldDetail .regua').length===4);
     check('perfume sem Modo de Usar nos detalhes', w.eval("PRODUCTS.filter(function(p){return p.goldNum!=null&&p.details&&p.details.modo}).length")===0);
-    w.eval('cart.length=0;'); w.add('gold37', 1); await sleep(20);
-    check('Linha Gold: sacola identifica o número escolhido', /Gold Nº 37/.test(w.document.getElementById('cartItems').textContent));
+    w.eval('cart.length=0;'); w.goldBuy(); await sleep(20);
+    check('Linha Gold: botão comprar coloca o número escolhido na sacola', /Gold Nº 37/.test(w.document.getElementById('cartItems').textContent));
     w.eval('cart.length=0; render();'); w.toggleCart(false);
+    check('Linha Gold: foto por número opcional com fallback p/ foto fixa', /var GOLD_FOTOS=\{\}/.test(HTML) && w.eval("GOLD_FOTOS[37]='img/gold-37-teste.jpg'; goldShow(37); document.getElementById('goldPhotoM').getAttribute('src')")==='img/gold-37-teste.jpg' && w.eval("delete GOLD_FOTOS[37]; goldShow(38); document.getElementById('goldPhotoM').getAttribute('src')")===goldSrcM);
+    check('Linha Gold: layout desktop separado e mobile compacto', /@media\(min-width:900px\)\{\.goldWrap\{max-width:880px\}/.test(HTML) && /@media\(max-width:520px\)\{\.goldCard\{grid-template-columns:118px/.test(HTML));
     check('Linha Gold: 100 números a R$ 119,99', w.eval('PRODUCTS.filter(function(p){return p.goldNum!=null}).length') === 100 && w.eval('PRODUCTS.filter(function(p){return p.goldNum!=null&&p.price===119.99}).length') === 100);
     w.location.hash = '#/'; w.route(); await sleep(20);
     check('prateleira Body Splash Collection só com os 3', w.document.querySelectorAll('#shelfBodySplash .card').length === 3 && /Golden Bee/.test(w.document.getElementById('shelfBodySplash').textContent));
