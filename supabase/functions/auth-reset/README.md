@@ -20,7 +20,7 @@ senha não tem como se autenticar.
 
 ### `reset` — POST `{ "email": "...", "code": "123456", "new_password": "..." }`
 
-1. Exige senha com **no mínimo 6 caracteres** (HTTP 400 se menor).
+1. Exige senha na regra única da Vivarth: **8 a 20 caracteres, com 1 letra maiúscula, 1 número e 1 caractere especial** (HTTP 400 fora da regra).
 2. Valida o código: hash igual ao guardado, não expirado, não usado
    e com menos de **5 tentativas**. Cada falha incrementa `attempts`.
 3. Qualquer falha de validação devolve o erro genérico

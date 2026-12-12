@@ -277,13 +277,13 @@ Deno.test("reset: código certo redefine a senha e marca o código como usado", 
   const { r, body } = await call("reset", client, {
     email: "ana@exemplo.com",
     code: "123456",
-    new_password: "Nova123",
+    new_password: "Nova1234@",
   });
   assertEquals(r.status, 200);
   assertEquals(body.ok, true);
   assertEquals(client.updated.length, 1);
   assertEquals(client.updated[0].id, "user-teste-1");
-  assertEquals(client.updated[0].password, "Nova123");
+  assertEquals(client.updated[0].password, "Nova1234@");
   assert(client.rows[0].used_at !== null);
 });
 
@@ -293,7 +293,7 @@ Deno.test("reset: código errado devolve erro genérico e incrementa tentativas"
   const { r, body } = await call("reset", client, {
     email: "ana@exemplo.com",
     code: "000000",
-    new_password: "Nova123",
+    new_password: "Nova1234@",
   });
   assertEquals(r.status, 400);
   assertEquals(body.error, "código inválido ou expirado");
@@ -308,7 +308,7 @@ Deno.test("reset: código expirado devolve erro genérico e incrementa tentativa
   const { r, body } = await call("reset", client, {
     email: "ana@exemplo.com",
     code: "123456",
-    new_password: "Nova123",
+    new_password: "Nova1234@",
   });
   assertEquals(r.status, 400);
   assertEquals(body.error, "código inválido ou expirado");
@@ -322,7 +322,7 @@ Deno.test("reset: 5 tentativas esgotadas bloqueiam o código", async () => {
   const { r, body } = await call("reset", client, {
     email: "ana@exemplo.com",
     code: "123456",
-    new_password: "Nova123",
+    new_password: "Nova1234@",
   });
   assertEquals(r.status, 400);
   assertEquals(body.error, "código inválido ou expirado");
@@ -335,27 +335,28 @@ Deno.test("reset: código já usado não vale de novo", async () => {
   const { r, body } = await call("reset", client, {
     email: "ana@exemplo.com",
     code: "123456",
-    new_password: "Nova123",
+    new_password: "Nova1234@",
   });
   assertEquals(r.status, 400);
   assertEquals(body.error, "código inválido ou expirado");
   assertEquals(client.updated.length, 0);
 });
 
-Deno.test("isValidPassword: 6 a 8 caracteres, 1 maiúscula e 1 número", () => {
-  assert(isValidPassword("Abc123"));
-  assert(isValidPassword("Nova123"));
-  assert(isValidPassword("A1bcdefg")); // 8 caracteres, vale
-  assert(!isValidPassword("12345")); // curta demais
-  assert(!isValidPassword("abc123")); // sem maiúscula
-  assert(!isValidPassword("ABCDEF")); // sem número
-  assert(!isValidPassword("Abc123456")); // 9 caracteres, longa demais
-  assert(!isValidPassword("Ab1")); // curta demais
+Deno.test("isValidPassword: 8 a 20 caracteres, maiúscula, número e especial", () => {
+  assert(isValidPassword("Abcd123@")); // 8 caracteres, vale
+  assert(isValidPassword("Nova1234@"));
+  assert(isValidPassword("SenhaLonga123@x")); // 15 caracteres, vale
+  assert(isValidPassword("Abcd1234@efgh56789@x")); // 20 caracteres, vale
+  assert(!isValidPassword("Abc123@")); // 7 caracteres, curta demais
+  assert(!isValidPassword("Abcd1234@efgh56789@xy")); // 21, longa demais
+  assert(!isValidPassword("abcd1234@")); // sem maiúscula
+  assert(!isValidPassword("Abcdefgh@")); // sem número
+  assert(!isValidPassword("Abcd1234")); // sem caractere especial
   assert(!isValidPassword(""));
 });
 
 Deno.test("reset: senha fora da regra é recusada com a mensagem padrão", async () => {
-  const fracas = ["12345", "abc123", "ABCDEF", "Abc123456", "abcdef"];
+  const fracas = ["Abc123@", "abcd1234@", "Abcdefgh@", "Abcd1234", "Abcd1234@efgh56789@xy"];
   for (const fraca of fracas) {
     const client = fakeClient();
     await seedValidCode(client);
@@ -367,24 +368,24 @@ Deno.test("reset: senha fora da regra é recusada com a mensagem padrão", async
     assertEquals(r.status, 400, fraca);
     assertEquals(
       body.error,
-      "A senha precisa ter de 6 a 8 caracteres, com pelo menos 1 letra maiúscula e 1 número.",
+      "A senha precisa ter de 8 a 20 caracteres, com pelo menos 1 letra maiúscula, 1 número e 1 caractere especial (ex.: . @).",
     );
     assertEquals(client.updated.length, 0, fraca);
   }
 });
 
-Deno.test("reset: senha válida (Abc123) redefine com código certo", async () => {
+Deno.test("reset: senha válida (Abcd1234@) redefine com código certo", async () => {
   const client = fakeClient();
   await seedValidCode(client);
   const { r, body } = await call("reset", client, {
     email: "ana@exemplo.com",
     code: "123456",
-    new_password: "Abc123",
+    new_password: "Abcd1234@",
   });
   assertEquals(r.status, 200);
   assertEquals(body.ok, true);
   assertEquals(client.updated.length, 1);
-  assertEquals(client.updated[0].password, "Abc123");
+  assertEquals(client.updated[0].password, "Abcd1234@");
   assert(client.rows[0].used_at !== null);
 });
 
@@ -393,7 +394,7 @@ Deno.test("reset: e-mail desconhecido devolve o erro genérico", async () => {
   const { r, body } = await call("reset", client, {
     email: "ninguem@exemplo.com",
     code: "123456",
-    new_password: "Nova123",
+    new_password: "Nova1234@",
   });
   assertEquals(r.status, 400);
   assertEquals(body.error, "código inválido ou expirado");

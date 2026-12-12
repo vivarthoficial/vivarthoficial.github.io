@@ -24,14 +24,16 @@ export const CODE_TTL_MINUTES = 15;
 export const MAX_CODES_PER_HOUR = 5;
 export const MAX_ATTEMPTS_PER_CODE = 5;
 
-// Regra de senha da Vivarth (igual no site): de 6 a 8 caracteres,
-// com pelo menos 1 letra maiúscula e 1 número. Vale para o cadastro
-// de compra, o cadastro de consultor e a redefinição de senha.
+// Regra única de senha da Vivarth (igual no site): de 8 a 20
+// caracteres, com pelo menos 1 letra maiúscula, 1 número e 1
+// caractere especial. Vale para o cadastro de compra, o cadastro de
+// consultor e a redefinição de senha. Login com senha antiga não
+// passa por esta validação e continua funcionando.
 export const PASSWORD_RULE_MSG =
-  "A senha precisa ter de 6 a 8 caracteres, com pelo menos 1 letra maiúscula e 1 número.";
+  "A senha precisa ter de 8 a 20 caracteres, com pelo menos 1 letra maiúscula, 1 número e 1 caractere especial (ex.: . @).";
 export function isValidPassword(p: string): boolean {
-  return p.length >= 6 && p.length <= 8 && /[A-Z]/.test(p) &&
-    /[0-9]/.test(p);
+  return p.length >= 8 && p.length <= 20 && /[A-Z]/.test(p) &&
+    /[0-9]/.test(p) && /[^A-Za-z0-9]/.test(p);
 }
 
 const GENERIC_CODE_ERROR = "código inválido ou expirado";
