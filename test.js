@@ -557,11 +557,16 @@ async function fillCheckout(dom, pay, cpf) {
     check('prateleira Lançamentos Viva Art com os 10', w.document.querySelectorAll('#shelfVivaArt .card').length === 10);
     // Linha Gold numerada 00-99 (dono, 12/12/2026)
     w.location.hash = '#/linha-gold'; w.route(); await sleep(30);
-    check('Linha Gold: tabela masculina 00-49 com inspirado', w.document.querySelectorAll('#goldTableBody tr').length === 50 && /Nº 00/.test(w.document.getElementById('goldTableBody').textContent) && /Sauvage/.test(w.document.getElementById('goldTableBody').textContent));
+    check('Linha Gold: carrossel masculino 00-49 sem tabela', w.document.querySelectorAll('#goldStrip .goldChip').length === 50 && !w.document.getElementById('goldTableBody') && /Nº 00/.test(w.document.getElementById('goldDetail').textContent) && /Sauvage/.test(w.document.getElementById('goldDetail').textContent));
+    w.goldStep(1); await sleep(20);
+    check('Linha Gold: passar para o lado muda número e nome', /Nº 01/.test(w.document.getElementById('goldDetail').textContent) && /Bleu de Chanel/.test(w.document.getElementById('goldDetail').textContent));
     w.goldTab('F'); await sleep(20);
-    check('Linha Gold: tabela feminina 50-99', w.document.querySelectorAll('#goldTableBody tr').length === 50 && /Nº 50/.test(w.document.getElementById('goldTableBody').textContent) && /Sabah Al Ward/.test(w.document.getElementById('goldTableBody').textContent) && /La Vie Est Belle/.test(w.document.getElementById('goldTableBody').textContent));
+    check('Linha Gold: carrossel feminino 50-99', w.document.querySelectorAll('#goldStrip .goldChip').length === 50 && /Nº 50/.test(w.document.getElementById('goldDetail').textContent) && /Sabah Al Ward/.test(w.document.getElementById('goldDetail').textContent));
     const gi = w.document.getElementById('goldNumInput'); gi.value = '37'; w.goldSearch(); await sleep(20);
-    check('Linha Gold: digitar 37 mostra referência, notas e reguinhas', /Nº 37/.test(w.document.getElementById('goldDetail').textContent) && /Oud for Greatness/.test(w.document.getElementById('goldDetail').textContent) && /119,99/.test(w.document.getElementById('goldDetail').textContent) && /Referência:/.test(w.document.getElementById('goldDetail').textContent) && w.document.querySelectorAll('#goldDetail .regua').length===4);
+    check('Linha Gold: digitar 37 mostra número e referência', /Nº 37/.test(w.document.getElementById('goldDetail').textContent) && /Oud for Greatness/.test(w.document.getElementById('goldDetail').textContent) && /119,99/.test(w.document.getElementById('goldDetail').textContent));
+    w.goldToggleDetail(); await sleep(20);
+    check('Linha Gold: clicar abre notas, reguinhas e descrição sem Modo de Usar', /Notas/.test(w.document.getElementById('goldDetail').textContent) && w.document.querySelectorAll('#goldDetail .regua').length===4 && !/Modo de Usar/.test(w.document.getElementById('goldDetail').textContent));
+    check('perfume sem Modo de Usar nos detalhes', w.eval("PRODUCTS.filter(function(p){return p.goldNum!=null&&p.details&&p.details.modo}).length")===0);
     w.eval('cart.length=0;'); w.add('gold37', 1); await sleep(20);
     check('Linha Gold: sacola identifica o número escolhido', /Gold Nº 37/.test(w.document.getElementById('cartItems').textContent));
     w.eval('cart.length=0; render();'); w.toggleCart(false);
@@ -1828,7 +1833,7 @@ async function fillCheckout(dom, pay, cpf) {
     check('todos os produtos com descrição leve padronizada', w.eval("PRODUCTS.every(function(p){return p.desc&&p.desc.length>=80})"));
     w.openModal('gold00'); await sleep(30);
     check('modal produto comum: caixinha de descrição no padrão', /linha numerada Vivarth Gold/.test(w.document.getElementById('ptab0').textContent) && !w.document.getElementById('ptab0').classList.contains('on'));
-    check('auditoria: Gold com Notas, reguinhas, Benefícios e Como Usar', w.document.getElementById('ptabBtnNotas').style.display!=='none' && /Pirâmide olfativa/.test(w.document.getElementById('ptab1').textContent) && w.document.querySelectorAll('#mFragranceProfile .regua').length===4 && /Alta fixação/.test(w.document.getElementById('ptab4').textContent) && /pontos de pulsação/.test(w.document.getElementById('ptab7').textContent));
+    check('auditoria: Gold com Notas, reguinhas e Benefícios, sem Modo de Usar', w.document.getElementById('ptabBtnNotas').style.display!=='none' && /Pirâmide olfativa/.test(w.document.getElementById('ptab1').textContent) && w.document.querySelectorAll('#mFragranceProfile .regua').length===4 && /Alta fixação/.test(w.document.getElementById('ptab4').textContent) && w.document.getElementById('ptabBtnModo').style.display==='none');
     check('auditoria: todo perfume/body splash com pirâmide e reguinhas', w.eval("PRODUCTS.filter(function(p){return ['Viva Art','Body Splash Collection','Vivarth Gold','Perfume de Nicho'].indexOf(p.line)>=0}).every(function(p){return p.autoral&&p.autoral.notas&&p.autoral.reguas})"));
     check('toda fragrância abre com as 4 reguinhas visíveis', w.eval("(function(){var ids=PRODUCTS.filter(function(p){return ['Viva Art','Body Splash Collection','Vivarth Gold','Perfume de Nicho'].indexOf(p.line)>=0}).map(function(p){return p.id});return ids.length===114&&ids.every(function(id){openModal(id);var el=document.getElementById('mFragranceProfile');return el.style.display!=='none'&&el.querySelectorAll('.regua').length===4})})()"));
     w.openModal('sugar-daddy'); await sleep(30);
