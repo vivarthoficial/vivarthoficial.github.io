@@ -472,8 +472,6 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode #sponsorB
 .lp-progress li.on{color:#8a6d00;border-top-color:var(--gold2)}
 .lp-progress li.done{color:#137333;border-top-color:#137333}
 /* Resumo do cadastro, sempre visível */
-.lp-summary{background:#faf6ec;border:1px solid #f0d97a;border-radius:14px;padding:12px 14px;margin:0 0 16px;font-size:14px;line-height:1.65}
-.lp-summary>div{margin-top:4px}
 .lp-back{background:none;border:none;color:#8a6d00;font-weight:800;font-size:14px;cursor:pointer;padding:10px 4px;display:block;margin:2px auto 0;text-decoration:underline}
 /* Botão de cadastro sempre ao alcance (só na página de consultor) */
 #view-consultor .lp-sticky-cta{display:none}
@@ -1207,7 +1205,6 @@ img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit
 <li data-step="3">3 · Senha</li>
 <li data-step="4">4 · Pagamento</li>
 </ol>
-<div class="lp-summary" id="leadSummary"><b>Seu cadastro até aqui</b><div id="leadSummaryBody">Nada preenchido ainda — comece pelos seus dados.</div></div>
 <h2 id="lead">Comece o seu cadastro</h2>
 <p class="sub" style="text-align:left">Preencha os dados para continuar a validação.</p>
 <form id="leadForm" onsubmit="return registerConsultant(event)" novalidate>
@@ -1305,8 +1302,6 @@ img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit
 <select id="simDirectKit" onchange="simPotential()"><option>Básico</option><option>Intermediário</option><option selected>Premium</option></select></label>
 </div>
 <div class="sim-result"><small>Bônus de indicação (exemplo)</small><b id="simBonusTotal">R$ 5.000,00</b><span id="simBonusOut">10 pessoas com o kit Premium — 10 × R$ 500,00 de bônus de indicação.</span></div>
-<div style="max-width:560px;margin:12px auto 0;font-size:14px;color:#444" id="simPotentialLines"></div>
-<p style="font-size:14px;color:#666;text-align:center">Exemplo a partir do plano da Vivarth. Os valores variam conforme suas vendas e sua rede — não é garantia de renda.</p>
 </section></details>
 
 <details class="lp-more"><summary>Formas de ganho — 20 formas de ganhar</summary>
@@ -4542,13 +4537,13 @@ let selectedKit=null; // nenhum kit pré-selecionado: o clique no kit habilita "
 function kitOf(name){ return KITS.find(function(k){ return k.name===name; })||KITS[1]; }
 function renderKits(){ const g=document.getElementById('kitGrid'); if(!g) return;
   g.innerHTML=KITS.map(function(k){ return '<button type="button" class="kit-card'+(k.name===selectedKit?' on':'')+'" onclick="selectKit(\''+k.name+'\')" aria-pressed="'+(k.name===selectedKit)+'">'+(k.tag?'<span class="kit-tag">'+k.tag+'</span>':'')+'<h3>Kit '+k.name+' — '+k.pv+' PV</h3><p>'+k.desc+'</p><span class="kit-price">'+br(k.price)+'</span> <p style="margin:4px 0 0;color:#137333;font-weight:800">'+Math.round(k.disc*100)+'% de desconto nas suas compras</p><p style="margin:2px 0 0;color:#666">Seu patrocinador ganha '+br(k.bonus)+' por este kit • Pagamento por Pix ou cartão</p></button>'; }).join(''); }
-function selectKit(name){ selectedKit=name; renderKits(); var nx=document.getElementById('leadKitNext'); if(nx) nx.disabled=false; if(typeof leadDone!=='undefined'&&leadDone&&leadDone.nome){ leadDone.kit=name; updateLeadSummary(); } }
+function selectKit(name){ selectedKit=name; renderKits(); var nx=document.getElementById('leadKitNext'); if(nx) nx.disabled=false; if(typeof leadDone!=='undefined'&&leadDone&&leadDone.nome){ leadDone.kit=name; } }
 function showPayStep(kit){ const ps=document.getElementById('payStep'); if(!ps) return; ps.style.display='block';
   document.getElementById('payKitName').textContent=kit; document.getElementById('payKitPrice').textContent=br(kitOf(kit).price);
   var _pb=ps.querySelector('button'); if(_pb) _pb.textContent='Pagar com Pix';
   var _pn=ps.querySelector('p[style*="font-size:14px"]'); if(_pn) _pn.textContent='Pagamento por Pix ou cartão de crédito. O QR Code do Pix aparece após confirmar o pedido.';
   if(typeof leadDone!=='undefined'&&leadDone&&leadDone.nome){ leadDone.kit=kit; }
-  if(typeof setLeadStep==='function'){ setLeadStep(4); updateLeadSummary(); }
+  if(typeof setLeadStep==='function'){ setLeadStep(4); }
   if(ps.scrollIntoView) try{ps.scrollIntoView({behavior:'smooth'});}catch(e){} }
 const CATS=['Todos','Perfumes','Viva Art','Perfumes de Nicho','Perfumes Exclusivos','Body Splash','Suplementação / Nutrição','Cuidados Pessoais / Capilar','Maquiagem','Vivarth Store','Perfumes Premium','Kits','Linhas','Lançamentos'];
 let cart=ls('vivarth_cart',[]);
@@ -5294,31 +5289,23 @@ function readFileDataURL(file){ return new Promise(function(res){ if(!file){ res
 function fieldError(id,msg){ const el=document.getElementById('err-'+id); if(el){ el.textContent=msg||''; el.classList.toggle('on',!!msg); } }
 function clearFieldErrors(){ ['cpf','nome','nascimento','celular','email','senha','indicador','privacidade'].forEach(function(id){ fieldError(id,''); }); }
 let pendingLead=null;
-/* Cadastro em etapas (Seja Consultor): progresso 1-4 + resumo sempre visível. */
+/* Cadastro em etapas (Seja Consultor): progresso 1-4. */
 var leadDone={};
 function setLeadStep(n,done){ var items=document.querySelectorAll('#leadProgress li');
   items.forEach(function(li){ var s=+li.getAttribute('data-step');
     li.classList.toggle('done',!!done||s<n); li.classList.toggle('on',!done&&s===n); }); }
-function updateLeadSummary(){ var b=document.getElementById('leadSummaryBody'); if(!b) return;
-  if(!leadDone.nome){ b.textContent='Nada preenchido ainda — comece pelos seus dados.'; return; }
-  var h='<b>Nome:</b> '+esc(leadDone.nome)+'<br><b>E-mail:</b> '+esc(leadDone.email)+'<br><b>Celular:</b> '+esc(leadDone.celular);
-  if(leadDone.indicador) h+='<br><b>Indicado por:</b> '+esc(leadDone.indicador);
-  if(leadDone.kit) h+='<br><b>Kit:</b> '+esc(leadDone.kit)+' — '+br(kitOf(leadDone.kit).price);
-  h+='<br><b>Senha:</b> '+(leadDone.senha?'definida ✓':'a definir na etapa 3');
-  if(leadDone.pago) h+='<br><b>Pagamento:</b> confirmado ✓'+(leadDone.code?' — seu ID: <b>'+esc(leadDone.code)+'</b>':'');
-  b.innerHTML=h; }
 function showLeadStep1(){ var s1=document.getElementById('leadStep1'),s2=document.getElementById('leadStep2'),s3=document.getElementById('leadStep3');
   pendingLead=null;
   if(s1) s1.style.display='block'; if(s2) s2.style.display='none'; if(s3) s3.style.display='none';
-  setLeadStep(1); updateLeadSummary();
+  setLeadStep(1);
   var c=document.getElementById('cadastroCard'); if(c&&c.scrollIntoView) try{c.scrollIntoView({behavior:'smooth'});}catch(e){} }
 function showLeadStep2(){ const s1=document.getElementById('leadStep1'), s2=document.getElementById('leadStep2'), s3=document.getElementById('leadStep3'); if(s1) s1.style.display='none'; if(s2) s2.style.display='block'; if(s3) s3.style.display='none';
   if(pendingLead){ leadDone={nome:pendingLead.nome,email:pendingLead.email,celular:pendingLead.celular,indicador:pendingLead.indicador,kit:selectedKit,senha:false,pago:false,code:null}; }
-  renderKits(); var nx=document.getElementById('leadKitNext'); if(nx) nx.disabled=!selectedKit; setLeadStep(2); updateLeadSummary();
+  renderKits(); var nx=document.getElementById('leadKitNext'); if(nx) nx.disabled=!selectedKit; setLeadStep(2);
   const c=document.getElementById('cadastroCard'); if(c&&c.scrollIntoView) try{c.scrollIntoView({behavior:'smooth'});}catch(e){} }
 function showLeadStep3(){ if(!selectedKit){ var _lo=document.getElementById('leadOk'); if(_lo) _lo.textContent='Escolha um kit para continuar.'; return; } const s1=document.getElementById('leadStep1'), s2=document.getElementById('leadStep2'), s3=document.getElementById('leadStep3'); if(s1) s1.style.display='none'; if(s2) s2.style.display='none'; if(s3) s3.style.display='block';
   if(leadDone&&leadDone.nome) leadDone.kit=selectedKit;
-  setLeadStep(3); updateLeadSummary();
+  setLeadStep(3);
   // Quem já tem login não cria outra senha: usa a conta que já tem.
   var pwInput=document.getElementById('leadSenha');
   if(pwInput){ var pwLab=pwInput.closest?pwInput.closest('label'):null; if(pwLab) pwLab.style.display=sbUser?'none':''; pwInput.required=!sbUser; }
@@ -5365,7 +5352,7 @@ async function registerConsultant(e){e.preventDefault();const d={};new FormData(
  if(onlyDigits(d.celular).length<10) return fail('celular','Informe um celular/WhatsApp válido, com DDD.');
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email||'')) return fail('email','Informe um e-mail válido.');
  if(!sbUser&&!validPassword(d.senha)) return fail('senha',PASSWORD_RULE_MSG);
- if(leadDone&&leadDone.nome){ leadDone.senha=true; leadDone.kit=selectedKit; updateLeadSummary(); }
+ if(leadDone&&leadDone.nome){ leadDone.senha=true; leadDone.kit=selectedKit; }
  let ind=(d.indicador||'').toUpperCase().trim(); d.indicador=ind;
  if(ind&&isSelfReferral(ind,d)){ ind=''; d.indicador=''; }
  if(ind){ await lookupSponsor(ind); }
@@ -5421,7 +5408,7 @@ function kitPaidUI(profile){
   const po=document.getElementById('payOk'); if(po) po.textContent=msg;
   const lo2=document.getElementById('leadOk'); if(lo2) lo2.textContent=msg;
   clearLeadDraft();
-  leadDone.pago=true; leadDone.code=profile.code; showLeadStep1(); setLeadStep(4,true); updateLeadSummary();
+  leadDone.pago=true; leadDone.code=profile.code; showLeadStep1(); setLeadStep(4,true);
   if(profile.code) session={code:profile.code,nome:profile.nome};
   showStatus(profile); showCongratsCard(profile);
 }
@@ -7106,7 +7093,6 @@ function sim(){ renderSim(); let total=0,items=0; simProducts().forEach(function
  simPotential(); }
 // Calculadora de indicação (Seja Consultor): bônus fixo por kit —
 // 10 diretos com kit Premium = 10 × R$ 500,00 = R$ 5.000,00.
-// Unilevel e cashback no exemplo usam 1 Vivarth Gold (R$ 119,99).
 let simDirects=10;
 function simDirectsChange(d){ simDirects=Math.max(0,Math.min(99,simDirects+d)); const el=document.getElementById('simDirectsN'); if(el) el.textContent=simDirects; simPotential(); }
 function simPotential(){
@@ -7116,16 +7102,6 @@ function simPotential(){
   var t=document.getElementById('simBonusTotal'); if(t) t.textContent=br(bonus);
   var o=document.getElementById('simBonusOut');
   if(o) o.textContent=simDirects+(simDirects===1?' pessoa com o kit ':' pessoas com o kit ')+kit+' — '+simDirects+' × '+br(kitBonus(kit))+' de bônus de indicação.';
-  var lines=document.getElementById('simPotentialLines'); if(!lines) return;
-  var uni=simDirects*119.99*0.05;
-  var cb=cashbackOf(simKit,119.99);
-  lines.innerHTML='<p style="margin:6px 0">• <b>Unilevel:</b> se cada direto comprar 1 Vivarth Gold por mês (R$ 119,99), você ganha 5% no nível 1 — '+br(uni)+' por mês com '+simDirects+' direto(s). Nos níveis 2 e 3, 3% e 2%.</p>'
-   +'<p style="margin:6px 0">• <b>Cashback por link:</b> com o kit '+simKit+' ('+Math.round(cashbackRate(simKit)*100)+'%), cada Gold vendido pelo seu link (R$ 119,99) rende '+br(cb)+' em produtos para você.</p>'
-   +'<p style="margin:6px 0">• <b>Liderança:</b> a partir de Líder, 1% das vendas da sua rede inteira, todo mês.</p>'
-   +'<p style="margin:6px 0">• <b>Primeiro pedido:</b> quando cada direto fizer o primeiro pedido depois do kit, você ganha um bônus extra — R$ 10,00 (Básico), R$ 50,00 (Intermediário) ou R$ 100,00 (Premium), conforme o kit dele (regra inicial, a confirmar).</p>'
-   +'<p style="margin:6px 0">• <b>Ativação:</b> ativando o mês com 200 pontos, 5% volta em produtos ('+br(activationBonus(200))+'). E a recompra pelo seu link dobra o cashback naquele mês.</p>'
-   +'<p style="margin:6px 0">• <b>Território (Pioneiro da Cidade):</b> o primeiro a cadastrar alguém numa cidade onde ninguém foi cadastrado ainda ganha 1% de todas as vendas da cidade por 12 meses — R$ 10.000,00 em vendas no mês rendem R$ 100,00; R$ 50.000,00 rendem R$ 500,00; R$ 1.000.000,00 rendem R$ 10.000,00. Se o primeiro consultor da cidade entrar com o kit Premium, bônus único de R$ 500,00 e o selo Pioneiro da Cidade (regra inicial, a confirmar).</p>'
-   +'<p style="margin:6px 0">• <b>Revenda:</b> sua margem nos produtos acima é de até 50% com o kit Premium.</p>';
 }
 document.addEventListener('click',function(e){ const sum=e.target.closest?e.target.closest('details.faqItem > summary'):null; if(!sum) return;
  const det=sum.parentElement; const willOpen=!det.open;
