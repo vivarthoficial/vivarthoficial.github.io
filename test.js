@@ -599,11 +599,11 @@ async function fillCheckout(dom, pay, cpf) {
     w.eval('cart.length=0; render();'); w.toggleCart(true); await sleep(20);
     check('sacola vazia sem checkout e sem linha de frete', /sacola está vazia/.test(w.document.getElementById('cartItems').textContent) && /Continuar comprando/.test(w.document.getElementById('cartItems').textContent) && w.document.getElementById('ckWrap').style.display === 'none' && w.document.getElementById('shipInfo').innerHTML === '' && w.document.querySelector('#drawer .shipbar').style.display === 'none');
     check('topo sem barrinha cinza com a sacola vazia', (()=>{ w.eval('cart.length=0; updateTopFrete();'); return !w.document.querySelector('#topbarText .topFreteBar') && /\.topFreteBar\{background:transparent\}/.test(HTML); })());
-    check('Vivi: Escolha uma opção, sem vão vazio e WhatsApp na paleta', (()=>{ w.openViviChat(); return /Escolha uma opção abaixo/.test(w.document.getElementById('viviMsgs').textContent); })() && !/Toque numa opção/.test(HTML) && /\.viviPanel\{height:auto\}/.test(HTML) && /\.viviMsgs\{flex:0 1 auto;max-height:min\(380px,45dvh\)\}/.test(HTML) && /\.viviWhats\{background:#111;color:var\(--gold2\);border:1\.5px solid var\(--gold\)\}/.test(HTML));
+    check('Vivi: saudação curta, sem vão vazio e sem botão grande de WhatsApp', (()=>{ w.openViviChat(); return w.document.getElementById('viviMsgs').textContent.includes('Olá! Eu sou a Vivi, assistente virtual da Vivarth. Como posso te ajudar hoje?'); })() && !w.document.getElementById('viviWhats') && !/Falar com atendente no WhatsApp/.test(HTML) && /\.viviPanel\{height:auto\}/.test(HTML) && /\.viviMsgs\{flex:0 1 auto;max-height:min\(380px,45dvh\)\}/.test(HTML));
     check('lightbox sem cortar a foto (contain + respiro)', /\.lightbox\{padding:56px 16px 28px;box-sizing:border-box\}/.test(HTML) && /\.lightbox img\.lb-img\{max-width:min\(94vw,1100px\);max-height:calc\(100dvh - 96px\);object-fit:contain\}/.test(HTML));
     check('benefícios em letreiro correndo contínuo, sem clique', (()=>{ const strip=w.document.querySelector('.benefitsStrip'); const track=strip.querySelector('.benefitsTrack'); const items=[...strip.querySelectorAll('.benefitItem')]; const naoClicavel=items.every(e=>e.tagName==='SPAN' && !e.getAttribute('onclick') && !e.closest('a,button')); const seq=['3x sem juros','Frete grátis nas compras a partir de R$ 149,99','Envio rápido para todo o Brasil','Pague no Pix ou cartão de crédito','Seja um consultor','Descontos de até 50% para consultores']; const ordemOk=seq.every((x,i)=>items[i].textContent.includes(x.replace('Pague no Pix','Pix'))); const repetido=items.length===24 && ordemOk && seq.every(x=>items.filter(e=>e.textContent.includes(x.replace('Pague no Pix','Pix'))).length>=4) && strip.querySelectorAll('.benefitDup[aria-hidden="true"]').length===18; return !!track && naoClicavel && repetido && /@keyframes benefitsMarquee\{from\{transform:translateX\(0\)\}to\{transform:translateX\(-50%\)\}\}/.test(HTML) && /\.benefitsTrack\{[^}]*animation:benefitsMarquee 60s linear infinite!important/.test(HTML) && /@media\(max-width:700px\)\{\.benefitsTrack\{animation-duration:50s\}/.test(HTML) && !/benefitsStrip:hover|benefitsStrip:active|animation-play-state:paused/.test(HTML) && /@media\(min-width:701px\)\{\.benefitsTrack\{animation:benefitsMarquee 60s linear infinite!important;animation-play-state:running!important\}\}/.test(HTML) && /@media\(prefers-reduced-motion:reduce\)\{\.benefitsTrack\{animation:benefitsMarquee 90s linear infinite!important/.test(HTML) && !w.document.getElementById('benefitDots'); })());
     check('Vivi foto do dono no botao e no chat', !!w.document.querySelector('#viviBtn .viviFace') && !!w.document.querySelector('.viviAvatar .viviFace') && /\.viviFace\{[^}]*background-image:url\("data:image\/webp;base64,/.test(HTML) && !/viviGirl/.test(HTML));
-    check('Vivi atalhos organizados', (()=>{ w.openViviChat(); const ls=[...w.document.querySelectorAll('#viviQuick button')].map(b=>b.textContent); return ['Como começar como consultor','Kits e valores','Como comprar','Formas de pagamento','Frete e prazo'].every(x=>ls.includes(x)); })());
+    check('Vivi atalhos organizados', (()=>{ w.openViviChat(); const ls=[...w.document.querySelectorAll('#viviQuick button')].map(b=>b.textContent); return JSON.stringify(ls)===JSON.stringify(['Como ser consultor','Como comprar','Formas de pagamento','Fretes e prazos','Coleção Gold','Falar com atendente']); })());
     check('reveal suave armado sem esconder conteudo', /IntersectionObserver/.test(w.document.documentElement.innerHTML) && /prefers-reduced-motion/.test(w.document.documentElement.innerHTML));
     check('sacola saneia item antigo inexistente', (()=>{ w.eval("cart=[{id:'produto-que-nao-existe',qty:2},{id:'golden-bee',qty:1}]; sanitizeCart();"); const c=w.eval('cart'); return c.length===1 && c[0].id==='golden-bee'; })());
     check('Bumby fora da Suplementacao', (()=>{ const b=w.eval("PRODUCTS.find(function(p){return p.id==='bumby'})"); return b && !w.eval("isSuplemento(PRODUCTS.find(function(p){return p.id==='bumby'}))"); })());
@@ -1119,8 +1119,8 @@ async function fillCheckout(dom, pay, cpf) {
       [...w.document.querySelectorAll('[data-whatsapp-link]')].every(a => a.href === 'https://wa.me/5551920012441'));
     btn.click(); await sleep(50);
     check('bolinha abre o chat da Vivi', w.document.getElementById('viviPanel').classList.contains('on'));
-    check('botão Falar no WhatsApp dentro do chat continua',
-      w.document.getElementById('viviWhats').href === 'https://wa.me/5551920012441?text=' + encodeURIComponent('Olá! Vim pelo site da Vivarth e quero atendimento.'));
+    check('sem botão grande de WhatsApp no chat (só em último caso)',
+      !w.document.getElementById('viviWhats') && !w.document.querySelector('#viviPanel .viviWhats'));
     w.closeViviChat();
     w.location.hash = '#/consultor'; w.route(); await sleep(50);
     check('bolinha visível também no Seja Consultor (lp-mode não esconde)',
@@ -1141,13 +1141,13 @@ async function fillCheckout(dom, pay, cpf) {
     check('painel abre', w.document.getElementById('viviPanel').classList.contains('on'));
     check('saudação apresenta a Vivi', /Eu sou a Vivi, assistente virtual da Vivarth/.test(w.document.getElementById('viviMsgs').textContent));
     const quick = [...w.document.querySelectorAll('#viviQuick button')].map(b => b.textContent);
-    check('respostas prontas aparecem', quick.includes('Como começar como consultor') && quick.includes('Frete e prazo') && quick.includes('Falar com atendente'), quick.join('|'));
-    check('botão Falar no WhatsApp sempre visível no chat',
-      w.document.getElementById('viviWhats').href === 'https://wa.me/5551920012441?text=' + encodeURIComponent('Olá! Vim pelo site da Vivarth e quero atendimento.'));
-    // Resposta pronta: kits (instantânea, base local).
-    [...w.document.querySelectorAll('#viviQuick button')].find(b => b.textContent === 'Kits e valores').click();
+    check('respostas prontas aparecem', JSON.stringify(quick)===JSON.stringify(['Como ser consultor','Como comprar','Formas de pagamento','Fretes e prazos','Coleção Gold','Falar com atendente']), quick.join('|'));
+    check('sem botão de WhatsApp ao abrir o chat',
+      !w.document.querySelector('#viviPanel .viviWhats'));
+    // Resposta pronta: como ser consultor (instantânea, base local, curta).
+    [...w.document.querySelectorAll('#viviQuick button')].find(b => b.textContent === 'Como ser consultor').click();
     await sleep(50);
-    check('resposta pronta de kits com preços reais', /R\$ 299,99/.test(w.document.getElementById('viviMsgs').textContent) && /R\$ 1\.099,99/.test(w.document.getElementById('viviMsgs').textContent));
+    check('resposta pronta curta de consultor com preço real', /R\$ 299,99/.test(w.document.getElementById('viviMsgs').textContent) && !w.document.querySelector('#viviPanel .viviWhats'));
     // Pergunta livre: função responde 404 no mock -> fallback local da base.
     setVal(dom, 'viviInput', 'como funciona o frete?');
     await w.sendViviChat({ preventDefault() {} });
@@ -1158,9 +1158,9 @@ async function fillCheckout(dom, pay, cpf) {
     setVal(dom, 'viviInput', 'qual a previsão do tempo amanhã?');
     await w.sendViviChat({ preventDefault() {} });
     await sleep(100);
-    check('fora da base: não inventa e oferece o WhatsApp', /não consigo responder com certeza/.test(w.document.getElementById('viviMsgs').textContent));
+    check('fora da base: não inventa e oferece o WhatsApp na mensagem', /não sei responder com certeza/.test(w.document.getElementById('viviMsgs').textContent) && !!w.document.querySelector('#viviMsgs .viviWhats') && w.document.querySelector('#viviMsgs .viviWhats').href === 'https://wa.me/5551920012441?text=' + encodeURIComponent('Olá! Vim pelo site da Vivarth e quero atendimento.'));
     w.closeViviChat();
-    check('Vivi: atendente visível e Gold por número/referência', /Falar com atendente/.test(w.document.getElementById('viviWhats').textContent) && /Sauvage/.test(w.viviLocalAnswer('qual o gold numero 0?')||'') && /Nº 51/.test(w.viviLocalAnswer('tem La Vie Est Belle?')||'') && /20 a 30 minutos/.test(w.viviLocalAnswer('quero falar com atendente')||'') && /R\$ 189,90/.test(w.viviLocalAnswer('quanto custa a Viva Art?')||''));
+    check('Vivi: atendente nas caixinhas e Gold por número/referência', [...w.document.querySelectorAll('#viviQuick button')].some(b=>b.textContent==='Falar com atendente') && /Sauvage/.test(w.viviLocalAnswer('qual o gold numero 0?')||'') && /Nº 51/.test(w.viviLocalAnswer('tem La Vie Est Belle?')||'') && /qual é o problema/.test(w.viviLocalAnswer('quero falar com atendente')||'') && /7 a 14 dias/.test(w.viviLocalAnswer('qual o prazo de entrega?')||'') && /14 a 21 dias/.test(w.viviLocalAnswer('cade meu produto?')||'') && /VIV-1234/.test(w.viviLocalAnswer('meu pedido é VIV-1234')||'') && /R\$ 189,90/.test(w.viviLocalAnswer('quanto custa a Viva Art?')||''));
     check('painel fecha', !w.document.getElementById('viviPanel').classList.contains('on'));
     w.close();
   }

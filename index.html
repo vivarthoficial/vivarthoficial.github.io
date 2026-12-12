@@ -202,7 +202,7 @@ body:has(.cookie.on) .viviPanel{bottom:calc(180px + env(safe-area-inset-bottom))
 .viviQuick button{min-height:44px;padding:8px 14px;border:1px solid var(--gold);border-radius:999px;background:#fff;color:#111;font-size:14px;font-weight:700}
 .viviQuick button:hover{background:var(--beige)}
 .viviFoot{padding:10px 12px 12px;background:#fff;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
-.viviWhats{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:999px;background:var(--green);color:#fff;font-weight:800;font-size:15px;text-decoration:none}
+.viviWhats{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;margin-top:8px;padding:6px 16px;border-radius:999px;background:#111;color:var(--gold2);border:1.5px solid var(--gold);font-weight:800;font-size:14px;text-decoration:none}
 .viviRow{display:flex;gap:8px}
 .viviRow input{flex:1;min-width:0;min-height:44px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;font-size:15px;font-family:inherit}
 .viviSend{width:48px;height:48px;flex:none;border:none;border-radius:50%;background:var(--gold2);color:#111;font-size:19px;font-weight:900}
@@ -938,7 +938,6 @@ body.viviTyping .viviFace{animation:viviBob .7s ease-in-out infinite}
    os atalhos) e botão do WhatsApp na paleta preto/dourado da marca. */
 .viviPanel{height:auto}
 .viviMsgs{flex:0 1 auto;max-height:min(380px,45dvh)}
-.viviWhats{background:#111;color:var(--gold2);border:1.5px solid var(--gold)}
 .viviWhats:hover{background:var(--gold2);color:#111}
 /* Lightbox: foto inteira, sem cortar a base do frasco. */
 .lightbox{padding:56px 16px 28px;box-sizing:border-box}
@@ -1784,7 +1783,6 @@ img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit
 <div class="viviMsgs" id="viviMsgs" aria-live="polite"></div>
 <div class="viviQuick" id="viviQuick"></div>
 <div class="viviFoot">
-<a class="viviWhats" id="viviWhats" href="https://wa.me/5551920012441" target="_blank" rel="noopener">Falar com atendente no WhatsApp</a>
 <form class="viviRow" onsubmit="return sendViviChat(event)"><input id="viviInput" type="text" maxlength="500" placeholder="Escreva sua dúvida…" aria-label="Escreva sua dúvida para a Vivi" autocomplete="off"><button type="submit" class="viviSend" id="viviSend" aria-label="Enviar pergunta">➤</button></form>
 </div>
 </div>
@@ -1895,28 +1893,30 @@ document.querySelectorAll("[data-whatsapp-link]").forEach(function(a){ a.href=wh
 // configurada no Supabase; senão a própria função responde pela base).
 // Se a função falhar, responde a base local; se não souber, WhatsApp.
 const SUPPORT_CHAT_URL = SUPABASE_URL + '/functions/v1/support-chat';
-const VIVI_FALLBACK = "Essa eu não consigo responder com certeza por aqui. Para não te passar informação errada, toque em \"Falar com atendente no WhatsApp\" aqui do chat e deixe sua mensagem — atendimento seg–sex 8h–12h e 13h30–17h30 e sábado 8h–12h (domingo sem atendimento); dentro do horário, respondemos em 20 a 30 minutos, na ordem de chegada. 💬";
-const VIVI_TOPICS = [{"id":"como-comecar","keywords":["como comecar","como comeco","ser consultor","virar consultor","tornar consultor","cadastro consultor","cadastrar consultor","quero revender","revender","trabalhar com a vivarth","entrar na vivarth","como funciona a vivarth","multinivel","marketing de rede","oportunidade"],"answer":"Para começar como consultor(a) Vivarth é assim:\n1. Toque em \"Seja um Consultor\" aqui no site e preencha seus dados.\n2. Escolha um kit de entrada (a partir de R$ 299,99) — o cadastro em si não tem taxa, você paga o kit.\n3. Crie sua senha e pague o kit por Pix ou cartão.\nCom o kit pago, você recebe seu ID Vivarth, seu link de indicação e acesso ao Escritório Virtual, onde acompanha sua rede, seus pedidos e seus ganhos. Quer que eu te conte os kits?"},{"id":"kits","keywords":["kit","kits","quanto custa para entrar","valor para comecar","investimento","basico","intermediario","premium"],"answer":"São 3 kits de entrada:\n• Básico — R$ 299,99: 3 perfumes Vivarth Gold + 1 Body Splash (R$ 419,96 em produtos) e 20% de desconto nas suas compras.\n• Intermediário — R$ 799,99: 8 Vivarth Gold + 3 Body Splash (R$ 1.139,89 em produtos) e 30% de desconto.\n• Premium — R$ 1.099,99: 15 Vivarth Gold + 6 Body Splash (R$ 2.159,79 em produtos) e 50% de desconto.\nO kit pode ser pago por Pix ou cartão de crédito em até 3x sem juros."},{"id":"como-comprar","keywords":["como comprar","como compro","quero comprar","fazer pedido","comprar produto","sacola","carrinho","finalizar compra"],"answer":"Comprar é rapidinho:\n1. Escolha o produto e toque em COMPRAR.\n2. Confira sua sacola (o frete aparece ao informar seu CEP).\n3. Crie sua conta ou entre — cadastro simples, só nome, e-mail e senha.\n4. Preencha endereço, telefone e CPF e pague por Pix ou cartão de crédito.\nNão tem pedido mínimo. Nas próximas compras, seus dados já vêm preenchidos."},{"id":"pagamento","keywords":["pagamento","pagar","pix","cartao","boleto","parcela","parcelar","formas de pagamento","debito","credito"],"answer":"Aceitamos Pix e cartão de crédito:\n• Pix: ao confirmar o pedido, aparecem o QR Code e o código copia-e-cola na tela.\n• Cartão de crédito: à vista ou em até 3x sem juros.\nNão trabalhamos com boleto nem cartão de débito por enquanto."},{"id":"frete","keywords":["frete","entrega","prazo","quanto tempo","envio","cep","chega em","dias uteis"],"answer":"O frete é calculado pelo seu CEP na sacola, saindo de Porto União/SC:\n• Frete GRÁTIS nas compras a partir de R$ 149,99, para todo o Brasil.\n• Abaixo disso, o valor estimado por região vai de R$ 14,90 (SC) a R$ 39,90 (Norte), e o prazo estimado aparece junto na sacola antes de você confirmar.\nÉ só digitar seu CEP na sacola para ver o valor e o prazo certinhos para o seu endereço."},{"id":"produtos","keywords":["produto","produtos","perfume","body splash","preco","quanto custa","catalogo","gold","fragrancia","fixacao"],"answer":"Produtos à venda hoje no site:\n• Coleção Viva Art — perfumes autorais 50 ml, R$ 189,90 (Nº 1 a 10).\n• Coleção Vivarth Gold — 100 ml numerados 00 a 99, R$ 119,99, fixação média de 8 horas.\n• Body Splash Collection — 200 ml, R$ 129,99 (Golden Bee, Ruby Glow e Purple Dream).\nConsultor compra com desconto do kit (20%, 30% ou 50%). Itens marcados \"Lançamento em breve\" ainda não têm preço. Quer ajuda para escolher?"},{"id":"desconto","keywords":["desconto","lucro","margem","ganho revendendo","revenda"],"answer":"O desconto do consultor depende do kit: Básico 20%, Intermediário 30% e Premium 50% nas compras de produtos. É essa diferença entre o preço de consultor e o preço de venda que forma sua margem de revenda. Os valores de exemplo do plano não são promessa de ganho — o resultado depende do seu trabalho."},{"id":"comissoes","keywords":["comissao","comissoes","bonus","ganhar dinheiro","quanto ganho","vou ganhar","renda","indicacao","unilevel","cashback","rede","equipe","ativacao","pontos","pp","pg"],"answer":"As principais formas de ganho do consultor:\n• Indicação de kit: bônus fixo de R$ 50,00 (Básico), R$ 200,00 (Intermediário) ou R$ 500,00 (Premium) por consultor que você indica direto e paga o kit.\n• Comissão de rede (unilevel): 5%, 3% e 2% sobre as compras avulsas da sua rede, nos 3 primeiros níveis.\n• Cashback do seu link: 1%, 5% ou 10% (conforme o kit) nas compras de clientes pelo seu link, em saldo para produtos.\nPara receber os bônus do mês, o consultor precisa estar ativo com 200 pontos no mês. Tudo fica registrado e visível no Escritório Virtual. Importante: não é promessa de renda — ganhos dependem de vendas e do seu trabalho."},{"id":"escritorio","keywords":["escritorio","escritorio virtual","meu id","codigo vivarth","acessar minha conta de consultor","link de indicacao"],"answer":"O Escritório Virtual é a área do consultor: você entra com seu ID Vivarth ou seu e-mail, na página \"Escritório Virtual\" aqui do site. Lá você vê sua rede, seus pedidos, seus ganhos e seu link de indicação para compartilhar."},{"id":"rastrear","keywords":["rastrear","rastreio","meu pedido","status do pedido","onde esta","acompanhar pedido"],"answer":"Para acompanhar seu pedido, use a página \"Rastrear Pedido\" aqui do site e digite o número do pedido (ex.: VIV-XXXXXX). Mostramos o status registrado do pedido. Se precisar de mais ajuda com uma entrega, fala com a gente no WhatsApp informando o número do pedido."},{"id":"trocas","keywords":["troca","trocar","devolucao","devolver","reembolso","arrependi","produto com defeito"],"answer":"Você pode solicitar troca ou devolução em até 7 dias corridos após o recebimento, desde que o produto esteja lacrado e sem sinais de uso. Para solicitar, fala com a Vivarth pelo WhatsApp informando o número do pedido — o botão está aqui no chat."},{"id":"conta-senha","keywords":["senha","esqueci","criar conta","cadastro de compra","login","entrar na conta","minha conta"],"answer":"Para comprar, o cadastro é simples: nome, e-mail e senha (de 6 a 8 caracteres, com pelo menos 1 letra maiúscula e 1 número). Endereço, telefone e CPF você preenche só na hora da compra. Esqueceu a senha? Na tela de entrar, toque em \"Esqueci minha senha\" que enviamos um código para o seu e-mail."},{"id":"patrocinador","keywords":["patrocinador","quem me indicou","indicador","fui indicado","link de alguem"],"answer":"Se alguém te indicou, cadastre-se pelo link de indicação dessa pessoa — assim ela fica registrada como seu patrocinador. Se você já tem o código dela, também pode informar no campo de patrocinador durante o cadastro de consultor."},{"id":"saque","keywords":["saque","sacar","receber meu dinheiro","saldo"],"answer":"O saldo de bônus confirmado fica visível no Escritório Virtual, e é por lá que o consultor pede o saque. Saldos em produtos (como cashback) são para trocar por produtos e não vão para saque. Se tiver dúvida sobre um valor específico da sua conta, fala com a equipe no WhatsApp."},{"id":"contato","keywords":["contato","telefone","whatsapp","email","falar com alguem","atendente","humano","suporte"],"answer":"Claro! Toque em \"Falar com atendente no WhatsApp\" aqui embaixo do chat — a mensagem já vai pronta. Deixe sua dúvida que atendimento seg–sex 8h–12h e 13h30–17h30 e sábado 8h–12h (domingo sem atendimento); dentro do horário, respondemos em 20 a 30 minutos, na ordem de chegada. Se preferir, o número é (51) 92001-2441 e o e-mail vivarthoficial@gmail.com."},{"id":"viva-art","keywords":["viva art","perfume autoral","bourbon","candy noir","deep freeze","honey noir","red inferno","blush","cardamom","madeleine","saffron amber","libre eclat"],"answer":"A Coleção Viva Art são os perfumes autorais da Vivarth, 50 ml, R$ 189,90 cada: Nº 1 Bourbon, 2 Candy Noir, 3 Deep Freeze, 4 Honey Noir, 5 Red Inferno, 6 Blush, 7 Cardamom Wood, 8 Madeleine, 9 Saffron Amber e 10 Libre Éclat. Na página Viva Art você vê notas e perfil de cada um."},{"id":"body-splash","keywords":["body splash collection","golden bee","ruby glow","purple dream","pos banho"],"answer":"A Body Splash Collection tem 200 ml e custa R$ 129,99: Golden Bee (mel, flores e baunilha), Ruby Glow (frutas vermelhas e flores) e Purple Dream (floral suave e musk branco)."},{"id":"saudacao","keywords":["oi","ola","bom dia","boa tarde","boa noite","eae"],"answer":"Olá! 👋 Eu sou a Vivi, assistente virtual da Vivarth. Posso te ajudar a comprar, explicar como começar como consultor(a), falar de kits, pagamento e frete. O que você quer saber?"}];
+const VIVI_FALLBACK = "Essa eu não sei responder com certeza, e não quero te passar informação errada. Você quer falar com um atendente no WhatsApp? Atendimento seg–sex 8h–12h e 13h30–17h30, sábado 8h–12h. Dentro do horário, respondemos em 20 a 30 minutos.";
+const VIVI_TOPICS = [{"id":"como-comecar","keywords":["como comecar","como comeco","ser consultor","virar consultor","tornar consultor","cadastro consultor","cadastrar consultor","quero revender","revender","trabalhar com a vivarth","entrar na vivarth","como funciona a vivarth","multinivel","marketing de rede","oportunidade"],"answer":"É simples: toque em “Seja um Consultor”, escolha um kit (a partir de R$ 299,99), crie sua senha e pague por Pix ou cartão. Com o kit pago, você recebe seu ID, link de indicação e acesso ao Escritório Virtual."},{"id":"kits","keywords":["kit","kits","quanto custa para entrar","valor para comecar","investimento","basico","intermediario","premium"],"answer":"Básico R$ 299,99 (20% de desconto), Intermediário R$ 799,99 (30%) e Premium R$ 1.099,99 (50%). Pix ou cartão em até 3x sem juros."},{"id":"como-comprar","keywords":["como comprar","como compro","quero comprar","fazer pedido","comprar produto","sacola","carrinho","finalizar compra"],"answer":"Escolha o produto, toque em COMPRAR e confira a sacola. Crie sua conta (nome, e-mail e senha), preencha endereço, telefone e CPF e pague por Pix ou cartão. Sem pedido mínimo."},{"id":"pagamento","keywords":["pagamento","pagar","pix","cartao","boleto","parcela","parcelar","formas de pagamento","debito","credito"],"answer":"Pix ou cartão de crédito em até 3x sem juros. No Pix, o QR Code aparece na tela. Sem boleto nem débito por enquanto."},{"id":"frete","keywords":["frete","entrega","prazo","quanto tempo","envio","cep","chega em","dias uteis"],"answer":"Frete GRÁTIS nas compras a partir de R$ 149,99. Abaixo disso, o valor aparece na sacola pelo seu CEP. Prazo médio de entrega: 7 a 14 dias; regiões mais distantes, 14 a 21 dias (fabricação + entrega). É média, não data garantida."},{"id":"produtos","keywords":["produto","produtos","perfume","body splash","preco","quanto custa","catalogo","gold","fragrancia","fixacao"],"answer":"Viva Art 50 ml — R$ 189,90. Vivarth Gold 100 ml (00 a 99) — R$ 119,99. Body Splash Collection 200 ml — R$ 129,99. Consultor tem desconto conforme o kit."},{"id":"desconto","keywords":["desconto","lucro","margem","ganho revendendo","revenda"],"answer":"Desconto do consultor: Básico 20%, Intermediário 30% e Premium 50%. É a diferença para o preço de venda que forma a margem. Sem promessa de ganho — depende do seu trabalho."},{"id":"comissoes","keywords":["comissao","comissoes","bonus","ganhar dinheiro","quanto ganho","vou ganhar","renda","indicacao","unilevel","cashback","rede","equipe","ativacao","pontos","pp","pg"],"answer":"Indicação de kit: R$ 50, R$ 200 ou R$ 500 conforme o kit. Rede: 5%, 3% e 2% nos 3 primeiros níveis. Cashback do link: 1%, 5% ou 10%. Precisa estar ativo com 200 pontos no mês. Sem promessa de renda."},{"id":"escritorio","keywords":["escritorio","escritorio virtual","meu id","codigo vivarth","acessar minha conta de consultor","link de indicacao"],"answer":"É a área do consultor: entre com seu ID ou e-mail na página Escritório Virtual. Lá estão sua rede, pedidos, ganhos e link de indicação."},{"id":"rastrear","keywords":["rastrear","rastreio","meu pedido","status do pedido","onde esta","acompanhar pedido","cade meu produto","cade meu pedido","meu produto","nao chegou","atrasado","atraso","protocolo","numero do pedido"],"answer":"Me passa o número do seu pedido (formato VIV-xxxx) que eu te oriento. Você também pode acompanhar em Rastrear Pedido aqui no site (#/rastrear), digitando esse número. Prazo médio: 7 a 14 dias; regiões mais distantes, 14 a 21 dias."},{"id":"trocas","keywords":["troca","trocar","devolucao","devolver","reembolso","arrependi","produto com defeito"],"answer":"Troca ou devolução em até 7 dias corridos após o recebimento, com o produto lacrado e sem uso. Para solicitar, fale com um atendente informando o número do pedido."},{"id":"conta-senha","keywords":["senha","esqueci","criar conta","cadastro de compra","login","entrar na conta","minha conta"],"answer":"Cadastro simples: nome, e-mail e senha (6 a 8 caracteres, 1 maiúscula e 1 número). Esqueceu? Toque em “Esqueci minha senha” na tela de entrar."},{"id":"patrocinador","keywords":["patrocinador","quem me indicou","indicador","fui indicado","link de alguem"],"answer":"Cadastre-se pelo link de quem te indicou, ou informe o código dela no cadastro de consultor."},{"id":"saque","keywords":["saque","sacar","receber meu dinheiro","saldo"],"answer":"O saldo confirmado fica no Escritório Virtual, e é por lá que você pede o saque. Cashback é para trocar por produtos."},{"id":"contato","keywords":["contato","telefone","whatsapp","email","falar com alguem","atendente","humano","suporte"],"answer":"Claro! Antes, me conta qual é o problema ou a dúvida que eu tento resolver por aqui. Se eu não conseguir, te passo para um atendente no WhatsApp."},{"id":"viva-art","keywords":["viva art","perfume autoral","bourbon","candy noir","deep freeze","honey noir","red inferno","blush","cardamom","madeleine","saffron amber","libre eclat"],"answer":"Viva Art: perfumes autorais 50 ml, R$ 189,90 — Nº 1 Bourbon, 2 Candy Noir, 3 Deep Freeze, 4 Honey Noir, 5 Red Inferno, 6 Blush, 7 Cardamom Wood, 8 Madeleine, 9 Saffron Amber e 10 Libre Éclat."},{"id":"body-splash","keywords":["body splash collection","golden bee","ruby glow","purple dream","pos banho"],"answer":"Body Splash Collection 200 ml, R$ 129,99: Golden Bee, Ruby Glow e Purple Dream."},{"id":"saudacao","keywords":["oi","ola","bom dia","boa tarde","boa noite","eae"],"answer":"Olá! Eu sou a Vivi, assistente virtual da Vivarth. Como posso te ajudar hoje?"}];
 const VIVI_QUICK = [
-  {label:'Como começar como consultor', topic:'como-comecar'},
-  {label:'Kits e valores', topic:'kits'},
+  {label:'Como ser consultor', topic:'como-comecar'},
   {label:'Como comprar', topic:'como-comprar'},
   {label:'Formas de pagamento', topic:'pagamento'},
-  {label:'Frete e prazo', topic:'frete'},
-  {label:'Coleção Gold: qual número?', topic:null},
+  {label:'Fretes e prazos', topic:'frete'},
+  {label:'Coleção Gold', topic:null},
   {label:'Falar com atendente', topic:'contato'}
 ];
-var viviOpened=false, viviBusy=false, viviHistory=[];
+var viviOpened=false, viviBusy=false, viviHistory=[], viviAttendantAsked=false;
+const VIVI_WHATS_OFFER = "Você quer falar com um atendente no WhatsApp? Atendimento seg–sex 8h–12h e 13h30–17h30, sábado 8h–12h. Dentro do horário, respondemos em 20 a 30 minutos.";
 function viviNormalize(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim(); }
 function viviGoldAnswer(q){
   var s=viviNormalize(q);
   if(typeof GOLD_INSPIRADOS==='undefined') return null;
   var m=s.match(/(?:gold|numero|n)\s*(\d{1,2})\b/);
-  if(m){ var n=parseInt(m[1],10); if(n>=0&&n<=99) return 'Vivarth Gold Nº '+(n<10?'0':'')+n+' ('+(n<50?'masculino':'feminino')+', 100 ml) — referência: '+GOLD_INSPIRADOS[n]+'. Preço: R$ 119,99. Na página Coleção Vivarth Gold você escolhe o número e compra.'; }
-  if(s.length>=4){ for(var i=0;i<GOLD_INSPIRADOS.length;i++){ var nome=viviNormalize(GOLD_INSPIRADOS[i].replace(/\([^)]*\)/g,'')); if(nome.length>=4&&s.indexOf(nome)>=0) return 'Esse é o Vivarth Gold Nº '+(i<10?'0':'')+i+' ('+(i<50?'masculino':'feminino')+', 100 ml) — referência: '+GOLD_INSPIRADOS[i]+'. Preço: R$ 119,99.'; } }
+  if(m){ var n=parseInt(m[1],10); if(n>=0&&n<=99) return 'Vivarth Gold Nº '+(n<10?'0':'')+n+' ('+(n<50?'masculino':'feminino')+', 100 ml) — referência: '+GOLD_INSPIRADOS[n]+'. R$ 119,99.'; }
+  if(s.length>=4){ for(var i=0;i<GOLD_INSPIRADOS.length;i++){ var nome=viviNormalize(GOLD_INSPIRADOS[i].replace(/\([^)]*\)/g,'')); if(nome.length>=4&&s.indexOf(nome)>=0) return 'Esse é o Vivarth Gold Nº '+(i<10?'0':'')+i+' ('+(i<50?'masculino':'feminino')+', 100 ml) — referência: '+GOLD_INSPIRADOS[i]+'. R$ 119,99.'; } }
   return null;
 }
 function viviLocalAnswer(q){
+  var ord=String(q||'').match(/VIV[-\s]?(\d{3,})/i);
+  if(ord) return 'Para acompanhar o pedido VIV-'+ord[1]+', toque em Rastrear Pedido aqui no site (#/rastrear) e digite esse número. Prazo médio: 7 a 14 dias; regiões mais distantes, 14 a 21 dias (média, sem data garantida).';
   var gold=viviGoldAnswer(q); if(gold) return gold;
   var s=' '+viviNormalize(q)+' '; if(s.trim().length<2) return null;
   var best=null,bestScore=0;
@@ -1932,12 +1932,25 @@ function viviLocalAnswer(q){
   return (best&&bestScore>=2)?best.answer:null;
 }
 function viviTopicAnswer(id){ var t=VIVI_TOPICS.find(function(x){return x.id===id;}); return t?t.answer:VIVI_FALLBACK; }
-function viviAddMsg(text,who){
+function viviAddMsg(text,who,withWhats){
   var box=document.getElementById('viviMsgs'); if(!box) return null;
   var d=document.createElement('div');
   d.className='viviMsg '+who; d.textContent=text;
+  if(withWhats){
+    d.appendChild(document.createElement('br'));
+    var a=document.createElement('a');
+    a.className='viviWhats'; a.href=whatsappUrl(true);
+    a.target='_blank'; a.rel='noopener'; a.textContent='Falar no WhatsApp';
+    d.appendChild(a);
+  }
   box.appendChild(d); box.scrollTop=box.scrollHeight;
   return d;
+}
+function viviNeedsWhats(answer){ return answer===VIVI_FALLBACK||answer===VIVI_WHATS_OFFER; }
+function viviAttendantAnswer(){
+  if(viviAttendantAsked) return VIVI_WHATS_OFFER;
+  viviAttendantAsked=true;
+  return viviTopicAnswer('contato');
 }
 function viviRenderQuick(){
   var box=document.getElementById('viviQuick'); if(!box||box.children.length) return;
@@ -1949,10 +1962,17 @@ function viviRenderQuick(){
 }
 function viviQuick(q){
   if(viviBusy) return;
-  if(!q.topic){ var i=document.getElementById('viviInput'); if(i) i.focus(); return; }
   viviAddMsg(q.label,'user');
-  var answer=viviTopicAnswer(q.topic);
-  viviAddMsg(answer,'bot');
+  if(!q.topic){
+    var goldMsg='Me diz o número (00 a 99) ou o nome da referência que eu te digo qual é. Gold 100 ml, R$ 119,99.';
+    viviAddMsg(goldMsg,'bot');
+    viviHistory.push({role:'user',text:q.label},{role:'assistant',text:goldMsg});
+    viviHistory=viviHistory.slice(-6);
+    var i=document.getElementById('viviInput'); if(i) i.focus();
+    return;
+  }
+  var answer=(q.topic==='contato')?viviAttendantAnswer():viviTopicAnswer(q.topic);
+  viviAddMsg(answer,'bot',viviNeedsWhats(answer));
   viviHistory.push({role:'user',text:q.label},{role:'assistant',text:answer});
   viviHistory=viviHistory.slice(-6);
 }
@@ -1964,11 +1984,10 @@ function openViviChat(){
   var p=document.getElementById('viviPanel'); if(!p) return;
   p.classList.add('on');
   var btn=document.getElementById('viviBtn'); if(btn) btn.setAttribute('aria-expanded','true');
-  var wa=document.getElementById('viviWhats'); if(wa) wa.href=whatsappUrl(true);
   viviRenderQuick();
   if(!viviOpened){
     viviOpened=true;
-    viviAddMsg('Olá! 👋 Eu sou a Vivi, assistente virtual da Vivarth. Posso te ajudar a comprar, explicar como começar como consultor(a), falar de kits, pagamento e frete. Escolha uma opção abaixo ou escreva sua dúvida.','bot');
+    viviAddMsg('Olá! Eu sou a Vivi, assistente virtual da Vivarth. Como posso te ajudar hoje?','bot');
   }
   var i=document.getElementById('viviInput'); if(i) i.focus();
 }
@@ -1988,6 +2007,7 @@ async function sendViviChat(ev){
   var send=document.getElementById('viviSend'); if(send) send.disabled=true;
   var typing=viviAddMsg('Vivi está digitando…','bot typing');
   var answer=viviLocalAnswer(q);
+  if(answer===viviTopicAnswer('contato')) answer=viviAttendantAnswer();
   if(!answer) try{
     var ctrl=(typeof AbortController!=='undefined')?new AbortController():null;
     var timer=ctrl?setTimeout(function(){ctrl.abort();},12000):null;
@@ -2001,7 +2021,7 @@ async function sendViviChat(ev){
   }catch(e){}
   if(!answer) answer=viviLocalAnswer(q)||VIVI_FALLBACK;
   if(typing) typing.remove();
-  viviAddMsg(answer,'bot');
+  viviAddMsg(answer,'bot',viviNeedsWhats(answer));
   viviHistory.push({role:'user',text:q},{role:'assistant',text:answer});
   viviHistory=viviHistory.slice(-6);
   viviBusy=false;document.body.classList.remove('viviTyping');
@@ -5932,7 +5952,6 @@ function applySiteSettings(cfg){
       a.href=a.href.replace(/wa\.me\/\d+/,'wa.me/'+whats);
       if(/WhatsApp:/.test(a.textContent)) a.textContent='WhatsApp: '+formatWhatsDisplay(whats);
     });
-    var vw=document.getElementById('viviWhats'); if(vw) vw.href=whatsappUrl(false);
   }
   if(typeof render==='function') render();
 }
