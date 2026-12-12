@@ -1229,26 +1229,26 @@ async function fillCheckout(dom, pay, cpf) {
     check('COMPRAR Saffron Amber coloca na sacola', w.document.getElementById('cartN').textContent === '9');
     w.openModal('madeleine-n8'); await sleep(50);
     check('modal Madeleine com pirâmide e família', /Madeleine/.test(w.document.getElementById('mName').textContent) && /framboesa/i.test(w.document.getElementById('ptab1').textContent) && /Floral Oriental Gourmand/.test(w.document.getElementById('ptab1').textContent));
-    check('reguinhas da Madeleine no modal', w.document.querySelectorAll('#ptab1 .regua').length === 4);
+    check('reguinhas da Madeleine no modal', w.document.querySelectorAll('#mFragranceProfile .regua').length === 4);
     w.closeModal(); await sleep(50);
     w.openModal('saffron-amber-n9'); await sleep(50);
     check('modal Saffron Amber com pirâmide e família', /Saffron Amber/.test(w.document.getElementById('mName').textContent) && /açafrão/i.test(w.document.getElementById('ptab1').textContent) && /Oriental Especiada/.test(w.document.getElementById('ptab1').textContent));
-    check('reguinhas do Saffron Amber no modal', w.document.querySelectorAll('#ptab1 .regua').length === 4);
+    check('reguinhas do Saffron Amber no modal', w.document.querySelectorAll('#mFragranceProfile .regua').length === 4);
     w.closeModal(); await sleep(50);
     w.openModal('cardamom-wood-n7'); await sleep(50);
     check('modal Cardamom Wood com pirâmide e família', /Cardamom Wood/.test(w.document.getElementById('mName').textContent) && /cardamomo da Guatemala/i.test(w.document.getElementById('ptab1').textContent) && /Amadeirada Especiada/.test(w.document.getElementById('ptab1').textContent));
-    check('reguinhas do Cardamom Wood no modal', w.document.querySelectorAll('#ptab1 .regua').length === 4);
+    check('reguinhas do Cardamom Wood no modal', w.document.querySelectorAll('#mFragranceProfile .regua').length === 4);
     w.closeModal(); await sleep(50);
     w.openModal('blush-n6'); await sleep(50);
     check('modal Blush com pirâmide e família', /Blush/.test(w.document.getElementById('mName').textContent) && /pera fresca/i.test(w.document.getElementById('ptab1').textContent) && /Floral Frutada/.test(w.document.getElementById('ptab1').textContent));
-    check('reguinhas do Blush no modal', w.document.querySelectorAll('#ptab1 .regua').length === 4);
+    check('reguinhas do Blush no modal', w.document.querySelectorAll('#mFragranceProfile .regua').length === 4);
     w.closeModal(); await sleep(50);
     // Modal do produto
     w.openModal('bourbon-n1'); await sleep(50);
     check('modal com nome e preço', /Bourbon/.test(w.document.getElementById('mName').textContent) && /189,90/.test(w.document.getElementById('mPrice').textContent));
     check('modal com pirâmide olfativa', /Pirâmide olfativa/.test(w.document.getElementById('ptab1').textContent) && /Notas de saída:/.test(w.document.getElementById('ptab1').textContent) && /bourbon envelhecido/i.test(w.document.getElementById('ptab1').textContent));
     check('modal com família olfativa', /Família olfativa:/.test(w.document.getElementById('ptab1').textContent));
-    check('reguinhas no modal', w.document.querySelectorAll('#ptab1 .regua').length === 4 && /Intensidade/.test(w.document.getElementById('ptab1').textContent) && /Amadeirado/.test(w.document.getElementById('ptab1').textContent));
+    check('reguinhas visíveis de cara no modal, fora das abas', w.document.querySelectorAll('#mFragranceProfile .regua').length === 4 && w.document.getElementById('mFragranceProfile').style.display !== 'none' && /Perfil da fragrância/.test(w.document.getElementById('mFragranceProfile').textContent) && /Intensidade/.test(w.document.getElementById('mFragranceProfile').textContent) && /Amadeirado/.test(w.document.getElementById('mFragranceProfile').textContent) && !w.document.getElementById('ptab1').contains(w.document.getElementById('mFragranceProfile')));
     check('bolinha 12h no modal', w.document.getElementById('mFixBadge').textContent === '12h' && w.document.getElementById('mFixBadge').style.display !== 'none');
     w.closeModal();
     // Catálogo da loja também lista
@@ -1640,6 +1640,7 @@ async function fillCheckout(dom, pay, cpf) {
     // Descrição em abinha fechada; Notas em aba própria; preço/COMPRAR visíveis.
     check('descrição vem fechada ao abrir o produto', !w.document.getElementById('ptab0').classList.contains('on') && !w.document.getElementById('ptab1').classList.contains('on'));
     check('preço e COMPRAR visíveis sem abrir aba', /129,99/.test(w.document.getElementById('mPrice').textContent) && !!w.document.getElementById('mBuy'));
+    check('body splash: 4 reguinhas visíveis de cara, sem abrir aba', w.document.getElementById('mFragranceProfile').style.display !== 'none' && w.document.querySelectorAll('#mFragranceProfile .regua').length === 4 && ['Intensidade','Frescor','Doçura','Amadeirado'].every(function(t){return w.document.getElementById('mFragranceProfile').textContent.indexOf(t)>=0;}) && w.document.getElementById('mFragranceProfile').compareDocumentPosition(w.document.querySelector('.ptabs')) & 4);
     check('modal sem caixinhas Entrega e troca/Pagamento', !w.document.getElementById('ptab2') && !w.document.getElementById('ptab3') && !Array.from(w.document.querySelectorAll('.ptabs button')).some(b => /Entrega e troca|Pagamento/.test(b.textContent)));
     const btnDesc = Array.from(w.document.querySelectorAll('.ptabs button')).find(b => b.textContent === 'Descrição');
     btnDesc.click(); await sleep(30);
@@ -1649,7 +1650,7 @@ async function fillCheckout(dom, pay, cpf) {
     const btnNotas = w.document.getElementById('ptabBtnNotas');
     check('aba Notas visível no Purple Dream', btnNotas.style.display !== 'none');
     btnNotas.click(); await sleep(30);
-    check('aba Notas mostra pirâmide e reguinhas', w.document.getElementById('ptab1').classList.contains('on') && /Pirâmide olfativa/.test(w.document.getElementById('ptab1').textContent) && /Perfil da fragrância/.test(w.document.getElementById('ptab1').textContent));
+    check('aba Notas mostra a pirâmide olfativa', w.document.getElementById('ptab1').classList.contains('on') && /Pirâmide olfativa/.test(w.document.getElementById('ptab1').textContent));
     // Lightbox: clicar na foto abre em tela cheia; fecha no ×, fora, Esc e voltar.
     w.document.getElementById('mImg').click(); await sleep(50);
     check('clicar na foto abre tela cheia', w.document.getElementById('lightbox').classList.contains('on') && !!w.document.getElementById('lbImg').src);
@@ -1818,8 +1819,11 @@ async function fillCheckout(dom, pay, cpf) {
     check('todos os produtos com descrição leve padronizada', w.eval("PRODUCTS.every(function(p){return p.desc&&p.desc.length>=80})"));
     w.openModal('gold00'); await sleep(30);
     check('modal produto comum: caixinha de descrição no padrão', /linha numerada Vivarth Gold/.test(w.document.getElementById('ptab0').textContent) && !w.document.getElementById('ptab0').classList.contains('on'));
-    check('auditoria: Gold com Notas, reguinhas, Benefícios e Como Usar', w.document.getElementById('ptabBtnNotas').style.display!=='none' && /Pirâmide olfativa/.test(w.document.getElementById('ptab1').textContent) && w.document.querySelectorAll('#ptab1 .regua').length===4 && /Alta fixação/.test(w.document.getElementById('ptab4').textContent) && /pontos de pulsação/.test(w.document.getElementById('ptab7').textContent));
+    check('auditoria: Gold com Notas, reguinhas, Benefícios e Como Usar', w.document.getElementById('ptabBtnNotas').style.display!=='none' && /Pirâmide olfativa/.test(w.document.getElementById('ptab1').textContent) && w.document.querySelectorAll('#mFragranceProfile .regua').length===4 && /Alta fixação/.test(w.document.getElementById('ptab4').textContent) && /pontos de pulsação/.test(w.document.getElementById('ptab7').textContent));
     check('auditoria: todo perfume/body splash com pirâmide e reguinhas', w.eval("PRODUCTS.filter(function(p){return ['Viva Art','Body Splash Collection','Vivarth Gold','Perfume de Nicho'].indexOf(p.line)>=0}).every(function(p){return p.autoral&&p.autoral.notas&&p.autoral.reguas})"));
+    check('toda fragrância abre com as 4 reguinhas visíveis', w.eval("(function(){var ids=PRODUCTS.filter(function(p){return ['Viva Art','Body Splash Collection','Vivarth Gold','Perfume de Nicho'].indexOf(p.line)>=0}).map(function(p){return p.id});return ids.length===17&&ids.every(function(id){openModal(id);var el=document.getElementById('mFragranceProfile');return el.style.display!=='none'&&el.querySelectorAll('.regua').length===4})})()"));
+    w.openModal('sugar-daddy'); await sleep(30);
+    check('produto sem fragrância não mostra reguinhas', w.document.getElementById('mFragranceProfile').style.display === 'none' && w.document.querySelectorAll('#mFragranceProfile .regua').length === 0);
     check('auditoria: cuidados/suplementos/kits com Benefícios e modo onde cabe', w.eval("PRODUCTS.filter(function(p){return p.line==='Cuidados Pessoais'||isSuplemento(p)||p.line==='Kits e Presentes'}).every(function(p){return p.details&&p.details.beneficios&&p.details.beneficios.length})") && w.eval("PRODUCTS.filter(function(p){return p.line==='Cuidados Pessoais'||isSuplemento(p)}).every(function(p){return p.details&&p.details.modo&&p.details.modo.length})"));
     // Sugar Daddy — Cuidados Pessoais (2026-12-11)
     check('menu, rodapé e card da linha Cuidados Pessoais', !!w.document.querySelector('nav a[href="#/cuidados-pessoais"]') && !!w.document.querySelector('footer a[href="#/cuidados-pessoais"]') && !!w.document.querySelector('.catShortcuts a[href="#/cuidados-pessoais"]'));
