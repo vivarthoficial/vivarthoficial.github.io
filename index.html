@@ -209,7 +209,27 @@ body:has(.cookie.on) .viviPanel{bottom:calc(180px + env(safe-area-inset-bottom))
 .viviSend:disabled{background:#ddd;color:#888}
 @media(max-width:700px){body.modalOpen .viviBtn{bottom:calc(88px + env(safe-area-inset-bottom))}body.modalOpen .viviPanel{bottom:calc(156px + env(safe-area-inset-bottom))}}
 .drawer{position:fixed;right:0;top:0;bottom:0;width:360px;max-width:94vw;background:#fff;box-shadow:-4px 0 20px rgba(0,0,0,.2);padding:18px 18px 96px;display:none;z-index:30;overflow:auto}
-.drawer.on{display:block}.note{background:#fff8db;border:1px solid #f0d97a;padding:12px;border-radius:10px;font-size:15px;line-height:1.5}
+.drawer.on{display:block}
+.cartItem{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line,#eee);align-items:flex-start}
+.cartItem img{width:72px;height:72px;object-fit:cover;border-radius:10px;flex:0 0 72px;background:#faf6ec}
+.cartItem .ciInfo{flex:1;min-width:0}
+.cartItem .ciName{font-weight:700;font-size:14px;line-height:1.35}
+.cartItem .ciPrice{font-weight:800;margin:4px 0}
+.cartAlso{margin:16px 0 4px}
+.cartAlso h3{font-size:15px;margin:0 0 10px}
+.cartAlsoRow{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+.cartMini{flex:0 0 112px;border:1px solid var(--line,#eee);border-radius:12px;padding:8px;text-align:center;background:#fff}
+.cartMini img{width:72px;height:72px;object-fit:cover;border-radius:8px;background:#faf6ec}
+.cartMini .cmName{font-size:11px;font-weight:700;line-height:1.3;height:28px;overflow:hidden;margin:6px 0 2px}
+.cartMini .cmPrice{font-size:12px;font-weight:800;margin:2px 0 6px}
+.cartMini button{width:100%;padding:7px 4px;font-size:11px;font-weight:800;border-radius:999px;border:0;background:var(--gold,#f5c518);cursor:pointer}
+.cartSummary{margin:14px 0;border-top:1px solid var(--line,#eee);padding-top:10px}
+.cartSummary .csRow{display:flex;justify-content:space-between;font-size:14px;padding:3px 0}
+.cartSummary .csTotal{display:flex;justify-content:space-between;font-size:17px;font-weight:800;padding-top:8px}
+.cartActions{display:flex;flex-direction:column;gap:10px;margin:12px 0 4px}
+.cartActions .btn{width:100%;text-align:center}
+@media(min-width:900px){.drawer{width:min(440px,100vw)}.cartMini{flex-basis:124px}}
+.note{background:#fff8db;border:1px solid #f0d97a;padding:12px;border-radius:10px;font-size:15px;line-height:1.5}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:40;padding:16px}
 .modal.on{display:flex}.modal .box{background:#fff;border-radius:14px;max-width:860px;width:100%;max-height:92vh;overflow:auto;padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .modal .box img.main{width:100%;border-radius:10px;max-height:420px;object-fit:cover}
@@ -1810,7 +1830,7 @@ img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit
 </div>
 </div>
 <div class="cookie" id="cookieBar"><span>Usamos cookies para lembrar sua sacola, seus favoritos e o consultor que indicou você. Veja nossa <a href="#/privacidade" style="text-decoration:underline">Política de Privacidade</a>.</span><button class="btn gold" onclick="acceptCookies()">Entendi</button></div>
-<div class="drawer" id="drawer"><div class="overlayHead"><button type="button" class="backBtn" onclick="overlayBack()" aria-label="Voltar">←</button><h2>Sacola</h2></div><div id="shipInfo"></div><div class="shipbar"><div id="shipBar" style="width:0%"></div></div><div id="cartItems"></div><div id="ckWrap"><p id="cartTotal"></p><p style="font-size:14px;color:#666">Sem pedido mínimo — frete grátis acima de R$ 149,99.</p>
+<div class="drawer" id="drawer"><div class="overlayHead"><button type="button" class="backBtn" onclick="overlayBack()" aria-label="Voltar">←</button><h2>Sacola</h2></div><div id="shipInfo"></div><div class="shipbar"><div id="shipBar" style="width:0%"></div></div><div id="cartItems"></div><div id="cartAlso" class="cartAlso"></div><div id="cartSummary" class="cartSummary"></div><div id="cartActions" class="cartActions"><button type="button" class="btn gold" onclick="goCheckout()">Finalizar compra</button><button type="button" class="btn" onclick="toggleCart(false)">Continuar comprando</button></div><div id="ckWrap"><p id="cartTotal" style="display:none"></p><p style="font-size:14px;color:#666">Sem pedido mínimo — frete grátis acima de R$ 149,99.</p>
 <p><label>Cupom de desconto<br><input id="ckCoupon" placeholder="Digite seu cupom" style="margin-top:4px"></label> <button class="hbtn" onclick="applyCoupon()">Aplicar</button></p><p id="couponOk" style="font-size:14px"></p>
 <div id="ckAuthBox" style="border:2px solid var(--gold);background:#fffaf0;border-radius:12px;padding:14px;margin:14px 0">
 <p style="margin:0 0 4px;font-weight:800">Já comprou na Vivarth?</p>
@@ -5063,8 +5083,25 @@ async function applyCoupon(){
 function copyCoupon(){var c='PRIMEIRACOMPRA';if(navigator.clipboard)navigator.clipboard.writeText(c);toast('Cupom copiado: '+c);}
 function closeCartDom(){ document.getElementById('drawer').classList.remove('on'); }
 function sanitizeCart(){var before=cart.length;cart=(Array.isArray(cart)?cart:[]).filter(function(i){var p=i&&PRODUCTS.find(function(x){return x.id===i.id});return !!p&&!!p.price&&Number(i.qty)>0}).map(function(i){i.qty=Math.max(1,Math.min(20,parseInt(i.qty,10)||1));return i});if(cart.length!==before)lsSet('vivarth_cart',cart);return cart}
-function toggleCart(open){sanitizeCart();updateCkAuthBox();if(open)prefillCheckout();document.getElementById('drawer').classList.toggle('on',open);if(open)overlayOpened('sacola');else overlayClosed('sacola');if(open){document.getElementById('cartItems').innerHTML=cart.length?cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);const cf=i.consult?1:0;return '<p><b>'+p.name+'</b>'+(i.consult&&consultPrice(p)!=null?' <span style="color:#8a6d00;font-weight:800">(preço de consultor)</span>':'')+'<br>'+br(cartPrice(i))+' &nbsp;<button class="qtybtn" aria-label="Diminuir" onclick="changeQty(\''+i.id+'\',-1,'+cf+')">−</button> '+i.qty+' <button class="qtybtn" aria-label="Aumentar" onclick="changeQty(\''+i.id+'\',1,'+cf+')">+</button> &nbsp;<button class="hbtn" onclick="changeQty(\''+i.id+'\',-999,'+cf+')">Remover</button></p>'}).join(''):'<div class="cartEmpty"><p>Sua sacola está vazia.</p><button type="button" class="btn gold" onclick="toggleCart(false)">Continuar comprando</button></div>'; var _cw=document.getElementById('ckWrap'); if(_cw) _cw.style.display=cart.length?'':'none'; var _sb=document.querySelector('#drawer .shipbar'); if(_sb) _sb.style.display=cart.length?'':'none'; var _si=document.getElementById('shipInfo'); if(_si&&!cart.length) _si.innerHTML='';
-const sp=session?session.code:parseIndicador();const cs=document.getElementById('cartSponsor');if(cs){cs.style.display=sp?'block':'none';cs.textContent=sp?('Compra pelo consultor '+sp+' — a venda fica registrada para ele.') :'';}const t=cart.reduce((a,i)=>a+i.qty*cartPrice(i),0);const pub=cart.filter(i=>!i.consult).reduce((a,i)=>a+i.qty*cartPrice(i),0);const disc=couponDiscountFor(pub);const tt=t-disc;var fv=cartFreightValue();var totF=fv==null?tt:tt+fv;document.getElementById('cartTotal').innerHTML=(disc?'<p>Desconto VIVARTH10: -'+br(disc)+'</p>':'')+'<p>Frete: '+(tt>=FREIGHT_FREE_MIN?'<b>grátis</b>':(fv==null?'digite seu CEP e toque em Calcular frete':'<b>'+br(fv)+'</b>'+(cartFreight&&cartFreight.days?' ('+cartFreight.days+')':'')))+'</p><b>Total: '+br(totF)+'</b>';renderCheckoutReview();document.getElementById('shipBar').style.width=Math.min(100,tt/FREIGHT_FREE_MIN*100)+'%';document.getElementById('shipInfo').innerHTML=!cart.length?'':(tt>=FREIGHT_FREE_MIN?'<p class="note">Você ganhou <b>frete grátis</b>!</p>':'<p style="font-size:14px">Faltam '+br(FREIGHT_FREE_MIN-tt)+' para o frete grátis.</p>');}}
+
+function goCheckout(){var el=document.getElementById('ckAuthBox')||document.getElementById('ckWrap');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
+function renderCartExtras(t,disc,tt,fv,totF){
+  var also=document.getElementById('cartAlso'),sum=document.getElementById('cartSummary'),act=document.getElementById('cartActions');
+  if(!cart.length){if(also)also.innerHTML='';if(sum)sum.innerHTML='';if(act)act.style.display='none';return;}
+  if(act)act.style.display='';
+  var inCart={};cart.forEach(function(i){inCart[i.id]=1;});
+  var cats={};cart.forEach(function(i){var p=PRODUCTS.find(function(x){return x.id===i.id});if(p)cats[p.cat]=1;});
+  var sug=PRODUCTS.filter(function(p){return p.price&&p.photos&&p.photos[0]&&!inCart[p.id]&&!(/^gold\d\d$/.test(p.id)&&p.id!=='gold00'&&p.id!=='gold50')&&(!p.stock||Number(p.stock)>0);});
+  sug.sort(function(a,b){return ((cats[b.cat]?1:0)-(cats[a.cat]?1:0));});
+  sug=sug.slice(0,8);
+  if(also)also.innerHTML=sug.length?'<h3>Aproveite e leve também</h3><div class="cartAlsoRow">'+sug.map(function(p){return '<div class="cartMini"><img loading="lazy" src="'+p.photos[0]+'" alt="'+esc(p.name)+'"><div class="cmName">'+esc(p.name)+'</div><div class="cmPrice">'+br(p.price)+'</div><button type="button" onclick="add(\''+p.id+'\')">Adicionar</button></div>';}).join('')+'</div>':'';
+  if(sum)sum.innerHTML='<div class="csRow"><span>Subtotal</span><span>'+br(t)+'</span></div>'
+    +'<div class="csRow"><span>Descontos</span><span>'+(disc?'-'+br(disc):br(0))+'</span></div>'
+    +'<div class="csRow"><span>Frete</span><span>'+(tt>=FREIGHT_FREE_MIN?'grátis':(fv==null?'calcular pelo CEP':br(fv)))+'</span></div>'
+    +'<div class="csTotal"><span>Total</span><span>'+br(totF)+'</span></div>';
+}
+function toggleCart(open){sanitizeCart();updateCkAuthBox();if(open)prefillCheckout();document.getElementById('drawer').classList.toggle('on',open);if(open)overlayOpened('sacola');else overlayClosed('sacola');if(open){document.getElementById('cartItems').innerHTML=cart.length?cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);const cf=i.consult?1:0;return '<div class="cartItem">'+((p.photos&&p.photos[0])?'<img src="'+p.photos[0]+'" alt="'+esc(p.name)+'">':'')+'<div class="ciInfo"><div class="ciName">'+esc(p.name)+(i.consult&&consultPrice(p)!=null?' <span style="color:#8a6d00;font-weight:800">(preço de consultor)</span>':'')+'</div><div class="ciPrice">'+br(cartPrice(i)*i.qty)+'</div><button class="qtybtn" aria-label="Diminuir" onclick="changeQty(\''+i.id+'\',-1,'+cf+')">−</button> '+i.qty+' <button class="qtybtn" aria-label="Aumentar" onclick="changeQty(\''+i.id+'\',1,'+cf+')">+</button> &nbsp;<button class="hbtn" onclick="changeQty(\''+i.id+'\',-999,'+cf+')">Remover</button></div></div>'}).join(''):'<div class="cartEmpty"><p>Sua sacola está vazia.</p><button type="button" class="btn gold" onclick="toggleCart(false)">Continuar comprando</button></div>'; var _cw=document.getElementById('ckWrap'); if(_cw) _cw.style.display=cart.length?'':'none'; var _sb=document.querySelector('#drawer .shipbar'); if(_sb) _sb.style.display=cart.length?'':'none'; var _si=document.getElementById('shipInfo'); if(_si&&!cart.length) _si.innerHTML='';
+const sp=session?session.code:parseIndicador();const cs=document.getElementById('cartSponsor');if(cs){cs.style.display=sp?'block':'none';cs.textContent=sp?('Compra pelo consultor '+sp+' — a venda fica registrada para ele.') :'';}const t=cart.reduce((a,i)=>a+i.qty*cartPrice(i),0);const pub=cart.filter(i=>!i.consult).reduce((a,i)=>a+i.qty*cartPrice(i),0);const disc=couponDiscountFor(pub);const tt=t-disc;var fv=cartFreightValue();var totF=fv==null?tt:tt+fv;document.getElementById('cartTotal').innerHTML=(disc?'<p>Desconto VIVARTH10: -'+br(disc)+'</p>':'')+'<p>Frete: '+(tt>=FREIGHT_FREE_MIN?'<b>grátis</b>':(fv==null?'digite seu CEP e toque em Calcular frete':'<b>'+br(fv)+'</b>'+(cartFreight&&cartFreight.days?' ('+cartFreight.days+')':'')))+'</p><b>Total: '+br(totF)+'</b>';renderCartExtras(t,disc,tt,fv,totF);renderCheckoutReview();document.getElementById('shipBar').style.width=Math.min(100,tt/FREIGHT_FREE_MIN*100)+'%';document.getElementById('shipInfo').innerHTML=!cart.length?'':(tt>=FREIGHT_FREE_MIN?'<p class="note">Você ganhou <b>frete grátis</b>!</p>':'<p style="font-size:14px">Faltam '+br(FREIGHT_FREE_MIN-tt)+' para o frete grátis.</p>');}}
 async function checkout(){
   if(!cart.length){document.getElementById('ckOk').textContent='Adicione produtos à sacola.';return;}
   // Compra com cadastro obrigatório: sem login não conclui — abre o

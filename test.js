@@ -637,6 +637,7 @@ async function fillCheckout(dom, pay, cpf) {
     check('mostrar senha alterna o tipo', w.document.getElementById('loginPass').type === 'text');
     w.togglePass('loginPass', w.document.querySelector('#officeLogin .passToggle'));
     check('rodapé: copyright com ano e sem valores de exemplo', /© 2026 Vivarth/.test(w.document.querySelector('footer').textContent) && !/Valores de exemplo/.test(_vis.textContent));
+    check('sacola gaveta: miniatura, aproveite e leve também, subtotal/descontos/total e ações', (function(){ w.eval("cart=[{id:'golden-bee',qty:1,consult:false}]; render();"); w.toggleCart(true); var d=w.document.getElementById('drawer'); var ok=!!d.querySelector('.cartItem img') && /Aproveite e leve também/.test(d.textContent) && d.querySelectorAll('.cartMini').length>=3 && !!d.querySelector('.cartMini img') && /Adicionar/.test(d.querySelector('.cartMini').textContent) && /Subtotal/.test(d.textContent) && /Descontos/.test(d.textContent) && /Total/.test(w.document.getElementById('cartSummary').textContent) && /Finalizar compra/.test(w.document.getElementById('cartActions').textContent) && /Continuar comprando/.test(w.document.getElementById('cartActions').textContent); w.eval('cart.length=0; render();'); w.toggleCart(true); var vazia=w.document.getElementById('cartActions').style.display==='none' && w.document.getElementById('cartAlso').innerHTML===''; w.toggleCart(false); return ok&&vazia; })());
     w.close();
   }
 
