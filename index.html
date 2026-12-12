@@ -482,14 +482,22 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode #sponsorB
 .lp-dream{background:#fff;color:#111;border-radius:22px;padding:34px 26px;text-align:center}
 .lp-dream h2{color:#111}
 #view-consultor .lp-dream .sub{color:#555}
-.lp-dream-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0 8px;text-align:left}
-.lp-dream-step{background:#fff;border:1px solid #eee3c8;border-radius:16px;padding:16px;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+.lp-dream-carousel{position:relative;max-width:640px;margin:22px auto 4px}
+.lp-dream-steps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:0;margin:0;text-align:left;border-radius:16px}
+.lp-dream-steps::-webkit-scrollbar{display:none}
+.lp-dream-step{flex:0 0 100%;scroll-snap-align:start;box-sizing:border-box;background:#fff;border:1px solid #eee3c8;border-radius:16px;padding:28px 60px;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+.lp-dream-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid #e5d9a8;background:#fff;color:#8a6d00;font-size:26px;line-height:1;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;padding:0}
+.lp-dream-arrow.prev{left:8px}
+.lp-dream-arrow.next{right:8px}
+.lp-dream-dots{display:flex;justify-content:center;gap:8px;margin:14px 0 4px}
+.lp-dream-dots button{width:10px;height:10px;border-radius:50%;border:none;background:#ddd2ae;padding:0;cursor:pointer;transition:width .25s ease,background .25s ease}
+.lp-dream-dots button.on{background:var(--gold2);width:26px;border-radius:6px}
 .lp-dream-step b{display:block;color:var(--gold2);font-size:26px;margin-bottom:4px}
 .lp-dream-step h3{margin:0 0 6px;font-size:15px;color:#111}
 .lp-dream-step p{margin:0;color:#555;font-size:14px;line-height:1.55}
 .lp-dream .lp-cta{max-width:340px;margin-left:auto;margin-right:auto}
 .lp-dream .lp-dream-note{font-size:14px;color:#9c937a;margin:10px 0 0;line-height:1.5}
-@media(max-width:700px){.lp-dream{padding:26px 18px}.lp-dream-steps{grid-template-columns:1fr 1fr;gap:10px}.lp-dream-step b{font-size:22px}}
+@media(max-width:700px){.lp-dream{padding:26px 18px}.lp-dream-step{padding:24px 50px}.lp-dream-step b{font-size:22px}.lp-dream-arrow{width:36px;height:36px}}
 .cta-strip{max-width:1200px;margin:18px auto;padding:16px;border:1px solid #e5d9a8;background:#fffbe8;border-radius:12px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .cta-strip b{font-size:17px}
 .cta-strip p{margin:2px 0 0;color:#555;font-size:14px}
@@ -1210,7 +1218,7 @@ img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit
 <form id="leadForm" onsubmit="return registerConsultant(event)" novalidate>
 <div id="leadStep1">
 <p class="lp-form-sec">Etapa 1 de 4 — Seus dados</p>
-<label>CPF<input required placeholder="000.000.000-00" name="cpf" id="leadCpf" inputmode="numeric" autocomplete="off"><span class="ferr" id="err-cpf"></span></label>
+<label>CPF<input required placeholder="000.000.000-00" name="cpf" id="leadCpf" inputmode="numeric" maxlength="14" autocomplete="off"><span class="ferr" id="err-cpf"></span></label>
 <label>Nome completo<input required placeholder="Seu nome completo" name="nome" id="leadNome" autocomplete="name"><span class="ferr" id="err-nome"></span></label>
 <label>Data de nascimento<input required type="text" name="nascimento" id="leadNascimento" placeholder="DD/MM/AAAA" inputmode="numeric" maxlength="10" autocomplete="bday"><span class="ferr" id="err-nascimento"></span></label>
 <label>Celular / WhatsApp<input required placeholder="(00) 00000-0000" name="celular" id="leadCelular" type="tel" autocomplete="tel"><span class="ferr" id="err-celular"></span></label>
@@ -1276,11 +1284,16 @@ img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit
 
 <section class="lp-dream">
 <h2>Mudar de vida começa com um passo.</h2>
-<div class="lp-dream-steps">
+<div class="lp-dream-carousel" aria-roledescription="carrossel" aria-label="Mudar de vida começa com um passo">
+<button type="button" class="lp-dream-arrow prev" aria-label="Anterior" onclick="dreamGo(-1)">‹</button>
+<div class="lp-dream-steps" id="dreamTrack" onscroll="dreamDots()">
 <div class="lp-dream-step"><b>1</b><h3>Comece com o kit</h3><p>Kits a partir de R$ 299,99 e até 50% de desconto nas compras, conforme o kit.</p></div>
 <div class="lp-dream-step"><b>2</b><h3>Venda e indique</h3><p>Mais de 20 formas de ganho: revenda, bônus de indicação de até R$ 500 por direto e unilevel.</p></div>
 <div class="lp-dream-step"><b>3</b><h3>Suba de nível</h3><p>De iniciante a Lenda Suprema, com prêmios por nível: premiações em dinheiro, viagens, iPhone, cruzeiro, viagens internacionais e carro zero quilômetro.</p></div>
 <div class="lp-dream-step"><b>4</b><h3>Seja pioneiro na sua cidade</h3><p>O primeiro consultor ganha 1% de todas as vendas da cidade por 12 meses.</p></div>
+</div>
+<button type="button" class="lp-dream-arrow next" aria-label="Próximo" onclick="dreamGo(1)">›</button>
+<div class="lp-dream-dots" id="dreamDots"><button type="button" class="on" aria-label="Ir para o passo 1" onclick="dreamTo(0)"></button><button type="button" aria-label="Ir para o passo 2" onclick="dreamTo(1)"></button><button type="button" aria-label="Ir para o passo 3" onclick="dreamTo(2)"></button><button type="button" aria-label="Ir para o passo 4" onclick="dreamTo(3)"></button></div>
 </div>
 </section>
 
@@ -1592,7 +1605,7 @@ img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit
 <p class="sub">Cadastre alguém na hora: a pessoa já fica vinculada a você como patrocinador e recebe o seu link para terminar o cadastro no celular ou no computador (escolha do kit, senha e pagamento). Nada trava a venda — documentos continuam como pendência depois.</p>
 <form onsubmit="return submitQuickRegister(event)">
 <input required placeholder="Nome completo" id="qrNome" autocomplete="off">
-<input required placeholder="CPF" id="qrCpf" inputmode="numeric" autocomplete="off">
+<input required placeholder="000.000.000-00" id="qrCpf" inputmode="numeric" maxlength="14" autocomplete="off">
 <input required type="email" placeholder="E-mail" id="qrEmail" autocomplete="off">
 <input required placeholder="Telefone / WhatsApp" id="qrFone" autocomplete="off">
 <label style="display:block;font-size:14px;color:#666;margin:6px 0">Em qual linha colocar essa pessoa? <select id="qrLinha" style="margin-left:4px"></select></label>
@@ -5456,12 +5469,12 @@ function saveLeadDraft(){ const g=function(id){ const el=document.getElementById
   lsSet('vivarth_lead_draft',{cpf:g('leadCpf'),nome:g('leadNome'),nascimento:g('leadNascimento'),celular:g('leadCelular'),email:g('leadEmail'),cidade:g('leadCidade'),indicador:g('leadIndicador')}); }
 function restorePrivacy(){ const pc=document.getElementById('leadPrivacidade'); if(pc&&ls('vivarth_priv_ok',false)) pc.checked=true; }
 function restoreLeadDraft(){ const d=ls('vivarth_lead_draft',null); if(d){ const s=function(id,v){ const el=document.getElementById(id); if(el&&!el.value&&v) el.value=v; };
-    s('leadCpf',d.cpf); s('leadNome',d.nome); s('leadNascimento',d.nascimento); s('leadCelular',d.celular); s('leadEmail',d.email); s('leadCidade',d.cidade); s('leadIndicador',d.indicador); }
+    s('leadCpf',d.cpf); var _lc=document.getElementById('leadCpf'); if(_lc&&_lc.value) maskCpfInput(_lc); s('leadNome',d.nome); s('leadNascimento',d.nascimento); s('leadCelular',d.celular); s('leadEmail',d.email); s('leadCidade',d.cidade); s('leadIndicador',d.indicador); }
   restorePrivacy(); }
 function clearLeadDraft(){ lsSet('vivarth_lead_draft',null); lsSet('vivarth_priv_ok',false); }
 document.addEventListener('input',function(e){ const t=e.target; if(!t||!t.id) return;
   if(t.id==='leadNascimento'||t.id==='statusNasc') maskBirthDate(t);
-  if(t.id==='ckCpf') maskCpfInput(t);
+  if(t.id==='leadCpf'||t.id==='ckCpf'||t.id==='qrCpf'||t.id==='cardCpf') maskCpfInput(t);
   if(/^lead/.test(t.id)) saveLeadDraft(); });
 document.addEventListener('change',function(e){ const t=e.target; if(!t||!t.id) return;
   if(t.id==='leadPrivacidade'&&t.checked) lsSet('vivarth_priv_ok',true); });
@@ -7112,6 +7125,11 @@ var heroIdx=0,heroTimer=null,heroPaused=false,heroTouchX=null,heroSwiped=false;
 function heroSlides(){return Array.prototype.slice.call(document.querySelectorAll('#heroCarousel .slide'));}
 function slide(n){var slides=heroSlides();if(!slides.length)return;heroIdx=((n%slides.length)+slides.length)%slides.length;slides.forEach(function(s,i){s.classList.toggle('on',i===heroIdx);s.setAttribute('aria-hidden',i===heroIdx?'false':'true');if(s.tagName==='A')s.tabIndex=i===heroIdx?0:-1;});document.querySelectorAll('#heroCarousel .dots button').forEach(function(b,i){b.classList.toggle('on',i===heroIdx);});}
 function slideGo(d){slide(heroIdx+d);heroRestart();}
+/* Carrossel "Mudar de vida": um card por vez, swipe, setinhas e bolinhas. */
+function dreamPaint(cur){document.querySelectorAll('#dreamDots button').forEach(function(b,i){b.classList.toggle('on',i===cur);if(i===cur)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});}
+function dreamTo(i){var t=document.getElementById('dreamTrack');if(!t||!t.children.length)return;var n=t.children.length;i=((i%n)+n)%n;try{t.scrollTo({left:i*t.clientWidth,behavior:'smooth'});}catch(e){t.scrollLeft=i*t.clientWidth;}dreamPaint(i);}
+function dreamGo(d){var t=document.getElementById('dreamTrack');if(!t)return;var cur=Math.round(t.scrollLeft/Math.max(1,t.clientWidth));dreamTo(cur+d);}
+function dreamDots(){var t=document.getElementById('dreamTrack');if(!t||!t.children.length)return;var cur=Math.min(t.children.length-1,Math.max(0,Math.round(t.scrollLeft/Math.max(1,t.clientWidth))));dreamPaint(cur);}
 function heroRestart(){if(heroTimer)clearInterval(heroTimer);heroTimer=setInterval(function(){if(!heroPaused&&!document.hidden)slide(heroIdx+1);},5000);}
 function refreshHeroBg(){document.querySelectorAll('#heroCarousel .slide.natal').forEach(function(s){var art=s.querySelector('img.art'),bg=s.querySelector('.bgBlur');if(art&&bg&&art.src)bg.style.backgroundImage='url("'+art.src+'")';});}
 function updateTopFrete(){var el=document.getElementById('topbarText');if(!el)return;if(typeof SITE_SETTINGS!=='undefined'&&SITE_SETTINGS&&SITE_SETTINGS.topbar_text)return;var t=cart.reduce(function(a,i){return a+i.qty*cartPrice(i);},0);var pub=cart.filter(function(i){return !i.consult;}).reduce(function(a,i){return a+i.qty*cartPrice(i);},0);var total=Math.max(0,t-couponDiscountFor(pub));var pct=FREIGHT_FREE_MIN>0?Math.min(100,total/FREIGHT_FREE_MIN*100):0;var bar=total>0?'<span class="topFreteBar" aria-hidden="true"><i id="topFreteFill" style="width:'+pct+'%"></i></span>':'';if(total>=FREIGHT_FREE_MIN)el.innerHTML='Você ganhou <b>frete grátis</b>!'+bar;else if(total>0)el.innerHTML='Faltam <b>'+br(FREIGHT_FREE_MIN-total)+'</b> para frete grátis'+bar;else el.innerHTML='Frete grátis a partir de <b>'+br(FREIGHT_FREE_MIN)+'</b>'+bar;}
