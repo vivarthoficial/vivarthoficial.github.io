@@ -940,7 +940,7 @@ async function fillCheckout(dom, pay, cpf) {
     check('sem campo CEP no cadastro', !doc.getElementById('authRegCep'));
     check('sem campo telefone no cadastro', !doc.getElementById('authRegFone'));
     check('sem campo CPF no cadastro', !doc.getElementById('authRegCpf'));
-    check('dica da regra de senha aparece no cadastro', /6 a 8 caracteres, com pelo menos 1 letra maiúscula e 1 número/.test(doc.getElementById('authRegisterForm').textContent || ''));
+    check('dica da regra de senha aparece no cadastro', /8 a 20 caracteres, com pelo menos 1 letra maiúscula, 1 número e 1 caractere especial/.test(doc.getElementById('authRegisterForm').textContent || ''));
     w.close();
   }
 
@@ -949,20 +949,26 @@ async function fillCheckout(dom, pay, cpf) {
     const { dom, authCalls } = makeDom({ fakeSb: true, sbSession: null });
     await sleep(200);
     const w = dom.window;
-    check('regra aceita Abc123', w.validPassword('Abc123') === true);
-    check('regra rejeita sem maiúscula', w.validPassword('abc123') === false);
-    check('regra rejeita sem número', w.validPassword('Abcdef') === false);
-    check('regra rejeita curta', w.validPassword('Ab1') === false);
-    check('regra rejeita longa (9 caracteres)', w.validPassword('Abc123456') === false);
+    check('regra única aceita 8, 15 e 20 caracteres', w.validPassword('Abcd123@') === true && w.validPassword('SenhaLonga123@x') === true && w.validPassword('Abcd1234@efgh56789@x') === true);
+    check('regra rejeita sem maiúscula', w.validPassword('abcd1234@') === false);
+    check('regra rejeita sem número', w.validPassword('Abcdefgh@') === false);
+    check('regra rejeita sem caractere especial', w.validPassword('Abcd1234') === false);
+    check('regra rejeita curta (7 caracteres)', w.validPassword('Abc123@') === false);
+    check('regra rejeita longa (21 caracteres)', w.validPassword('Abcd1234@efgh56789@xy') === false);
+    check('olhinho em todos os campos de senha', [...w.document.querySelectorAll('input[type="password"]')].length === 9 && [...w.document.querySelectorAll('input[type="password"]')].every(i => { const b = i.closest('.passWrap') && i.closest('.passWrap').querySelector('.passToggle svg'); return !!b; }));
+    w.togglePass('authRegSenha', w.document.querySelector('#authRegisterForm .passToggle'));
+    check('olhinho mostra a senha', w.document.getElementById('authRegSenha').type === 'text');
+    w.togglePass('authRegSenha', w.document.querySelector('#authRegisterForm .passToggle'));
+    check('olhinho volta a ocultar', w.document.getElementById('authRegSenha').type === 'password');
     w.showAuthModal('register');
     setVal(dom, 'authRegNome', 'Teste Comprador');
     setVal(dom, 'authRegEmail', 'novo@exemplo.com');
     setVal(dom, 'authRegSenha', 'senha123');
     await w.customerRegister({ preventDefault() {} });
     await sleep(100);
-    check('senha fraca mostra a regra', /6 a 8 caracteres, com pelo menos 1 letra maiúscula e 1 número/.test((w.document.getElementById('authOk') || {}).textContent || ''));
+    check('senha fraca mostra a regra', /8 a 20 caracteres, com pelo menos 1 letra maiúscula, 1 número e 1 caractere especial/.test((w.document.getElementById('authOk') || {}).textContent || ''));
     check('não chamou signUp com senha fraca', !authCalls.some(c => c.method === 'signUp'));
-    setVal(dom, 'authRegSenha', 'Abc123');
+    setVal(dom, 'authRegSenha', 'Abcd1234@');
     await w.customerRegister({ preventDefault() {} });
     await sleep(200);
     check('senha válida chamou signUp', authCalls.some(c => c.method === 'signUp' && c.email === 'novo@exemplo.com'));
@@ -978,7 +984,7 @@ async function fillCheckout(dom, pay, cpf) {
     w.showAuthModal('register');
     setVal(dom, 'authRegNome', 'Novo Comprador');
     setVal(dom, 'authRegEmail', 'novo@exemplo.com');
-    setVal(dom, 'authRegSenha', 'Abc123');
+    setVal(dom, 'authRegSenha', 'Abcd1234@');
     await w.customerRegister({ preventDefault() {} });
     await sleep(200);
     check('chamou signUp', authCalls.some(c => c.method === 'signUp' && c.email === 'novo@exemplo.com'));
@@ -1021,11 +1027,11 @@ async function fillCheckout(dom, pay, cpf) {
     check('pediu o código para o e-mail', !!req && JSON.parse(req.body).email === 'teste@exemplo.com', req ? req.body : 'sem request-code');
     check('tela do código apareceu', w.document.getElementById('authResetCodeForm').style.display === 'block');
     setVal(dom, 'authResetCode', '123456');
-    setVal(dom, 'authResetPass', 'Nova123');
+    setVal(dom, 'authResetPass', 'Nova1234@');
     await w.resetPasswordWithCode({ preventDefault() {} });
     await sleep(200);
     const rst = fetchCalls.find(c => c.url.includes('auth-reset') && c.url.includes('action=reset'));
-    check('redefiniu com o código', !!rst && JSON.parse(rst.body).code === '123456' && JSON.parse(rst.body).new_password === 'Nova123', rst ? rst.body : 'sem reset');
+    check('redefiniu com o código', !!rst && JSON.parse(rst.body).code === '123456' && JSON.parse(rst.body).new_password === 'Nova1234@', rst ? rst.body : 'sem reset');
     check('voltou para o login', w.document.getElementById('authLoginForm').style.display === 'block');
     w.close();
   }
@@ -1040,7 +1046,7 @@ async function fillCheckout(dom, pay, cpf) {
     await w.requestResetCode({ preventDefault() {} });
     await sleep(100);
     setVal(dom, 'authResetCode', '000000');
-    setVal(dom, 'authResetPass', 'Nova123');
+    setVal(dom, 'authResetPass', 'Nova1234@');
     await w.resetPasswordWithCode({ preventDefault() {} });
     await sleep(100);
     check('código errado mostra erro', /código inválido ou expirado/i.test((w.document.getElementById('authOk') || {}).textContent || ''));
@@ -1063,7 +1069,7 @@ async function fillCheckout(dom, pay, cpf) {
     w.showLeadStep3();
     const pw = w.document.getElementById('leadSenha');
     check('duas caixinhas de senha visíveis mesmo logado', pw.closest('label').style.display !== 'none' && !!w.document.getElementById('leadSenha2') && w.document.getElementById('leadSenha2').closest('label').style.display !== 'none' && /caractere especial/.test(w.document.getElementById('leadStep3').textContent));
-    check('regra do consultor: 8 a 12 caracteres, maiúscula, número e especial', w.validConsultantPassword('Abcd12@x')===true && w.validConsultantPassword('Abcd12345@x')===true && w.validConsultantPassword('Abcd123456@x')===true && w.validConsultantPassword('Abc12@x')===false && w.validConsultantPassword('Abcd1234567@x')===false && w.validConsultantPassword('Abcd1234')===false && w.validConsultantPassword('abcd1234@')===false && w.validConsultantPassword('Abcdefgh@')===false && /8 a 12 caracteres/.test(w.document.getElementById('leadStep3').textContent) && pw.minLength===8 && pw.maxLength===12 && w.document.getElementById('leadSenha2').maxLength===12);
+    check('regra do consultor: mesma regra única de 8 a 20 caracteres', w.validConsultantPassword('Abcd12@x')===true && w.validConsultantPassword('SenhaLonga123@x')===true && w.validConsultantPassword('Abcd1234@efgh56789@x')===true && w.validConsultantPassword('Abc12@x')===false && w.validConsultantPassword('Abcd1234@efgh56789@xy')===false && w.validConsultantPassword('Abcd1234')===false && w.validConsultantPassword('abcd1234@')===false && w.validConsultantPassword('Abcdefgh@')===false && /8 a 20 caracteres/.test(w.document.getElementById('leadStep3').textContent) && pw.minLength===8 && pw.maxLength===20 && w.document.getElementById('leadSenha2').maxLength===20);
     w.close();
   }
 
@@ -1427,17 +1433,17 @@ async function fillCheckout(dom, pay, cpf) {
 
   {
     // Link de recuperação do Supabase (#access_token=...&type=recovery):
-    // abre a tela de definir nova senha, aceita senha longa do cofre
-    // (6+ caracteres, sem o teto de 8) e mostra o botão do painel.
+    // abre a tela de definir nova senha, aceita senha longa na regra
+    // única (8 a 20) e mostra o botão do painel.
     const { dom, authCalls } = makeDom({ fakeSb: true, url: 'https://vivarthoficial.github.io/#access_token=tok-recuperacao&refresh_token=tok-r&expires_in=3600&type=recovery' });
     const w = dom.window; await sleep(250);
     check('link de recuperação abre a tela de nova senha', w.document.getElementById('view-nova-senha').classList.contains('on'));
     check('formulário de nova senha visível', w.document.getElementById('npForm').style.display !== 'none');
-    w.document.getElementById('npPass').value = 'senha-longa-do-cofre-123';
-    w.document.getElementById('npPass2').value = 'senha-longa-do-cofre-123';
+    w.document.getElementById('npPass').value = 'SenhaLonga123@x';
+    w.document.getElementById('npPass2').value = 'SenhaLonga123@x';
     await w.submitNewPassword({ preventDefault() {} }); await sleep(50);
     const upd = authCalls.find(c => c.method === 'updateUser');
-    check('salvar chama updateUser com a senha longa', !!upd && upd.password === 'senha-longa-do-cofre-123');
+    check('salvar chama updateUser com a senha longa', !!upd && upd.password === 'SenhaLonga123@x');
     check('sucesso mostra botão Entrar no Painel do Dono (#/admin)', w.document.getElementById('npDone').style.display === 'block' && /Entrar no Painel do Dono/.test(w.document.getElementById('npDone').textContent) && /#\/admin/.test(w.document.getElementById('npDone').innerHTML));
     w.close();
   }
@@ -1448,9 +1454,9 @@ async function fillCheckout(dom, pay, cpf) {
     w.document.getElementById('npPass').value = 'abc';
     w.document.getElementById('npPass2').value = 'abc';
     await w.submitNewPassword({ preventDefault() {} }); await sleep(50);
-    check('senha curta é recusada na tela de recuperação', /pelo menos 6 caracteres/.test(w.document.getElementById('npOk').textContent) && !authCalls.find(c => c.method === 'updateUser'));
-    w.document.getElementById('npPass').value = 'SenhaBoa1';
-    w.document.getElementById('npPass2').value = 'OutraSenha1';
+    check('senha fora da regra é recusada na tela de recuperação', /8 a 20 caracteres/.test(w.document.getElementById('npOk').textContent) && !authCalls.find(c => c.method === 'updateUser'));
+    w.document.getElementById('npPass').value = 'SenhaBoa1@';
+    w.document.getElementById('npPass2').value = 'OutraSenha1@';
     await w.submitNewPassword({ preventDefault() {} }); await sleep(50);
     check('senhas diferentes são recusadas', /não são iguais/.test(w.document.getElementById('npOk').textContent) && !authCalls.find(c => c.method === 'updateUser'));
     w.close();

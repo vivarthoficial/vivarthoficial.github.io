@@ -133,7 +133,7 @@ export const TOPICS: Topic[] = [
       "login", "entrar na conta", "minha conta",
     ],
     answer:
-      "O cadastro é simples: nome, e-mail e senha de 6 a 8 caracteres, com uma letra maiúscula e um número. Se esquecer a senha, toque em “Esqueci minha senha” na tela de acesso.",
+      "O cadastro é simples: nome, e-mail e senha de 8 a 20 caracteres, com uma letra maiúscula, um número e um caractere especial. Se esquecer a senha, toque em “Esqueci minha senha” na tela de acesso.",
   },
   {
     id: "patrocinador",
