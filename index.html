@@ -3084,6 +3084,22 @@ const PASSWORD_RULE_MSG='A senha precisa ter de 8 a 20 caracteres, com pelo meno
 function validPassword(p){ p=String(p||''); return p.length>=8&&p.length<=20&&/[A-Z]/.test(p)&&/[0-9]/.test(p)&&/[^A-Za-z0-9]/.test(p); }
 const CONSULTANT_PASSWORD_RULE_MSG=PASSWORD_RULE_MSG;
 function validConsultantPassword(p){ return validPassword(p); }
+// Depois de criar conta ou entrar: fecha o modal e, se há sacola com
+// itens, avança direto para a etapa 3 (pagamento) — sem depender de
+// a sacola estar aberta nem de estar na etapa 2.
+async function finishAuthToPayment(msg){
+  closeAuthModal();
+  prefillCheckout();
+  var drawer=document.getElementById('drawer');
+  var temItens=(typeof cart!=='undefined'&&cart&&cart.length);
+  if(temItens){
+    if(drawer&&!drawer.classList.contains('on')) toggleCart(true);
+    cartGoStep(3);
+  }
+  await loadFavs();
+  if(await applyFavPending()) toast('Produto salvo nos seus favoritos.');
+  else if(msg) toast(msg);
+}
 async function customerRegister(e){
   e.preventDefault();
   var out=document.getElementById('authOk');
@@ -3098,37 +3114,43 @@ async function customerRegister(e){
   try{
     const r=await sb.auth.signUp({email:email,password:senha});
     if(r.error){ out.textContent=sbMsg(r.error); return false; }
-    if(r.data&&r.data.user&&Array.isArray(r.data.user.identities)&&r.data.user.identities.length===0){
-      out.textContent='Este e-mail já está cadastrado. Entre com ele na aba Entrar.';
-      var le=document.getElementById('authLoginEmail'); if(le) le.value=email;
-      setAuthTab('login'); return false;
-    }
+    var jaCadastrado=!!(r.data&&r.data.user&&Array.isArray(r.data.user.identities)&&r.data.user.identities.length===0);
     if(!r.data||!r.data.session){
-      out.textContent='Conta criada! Confirme seu e-mail pelo link que enviamos e depois entre com ele.';
-      return false;
+      // Sem sessão de volta: ou o e-mail já era cadastrado, ou a
+      // confirmação de e-mail está ligada. Em vez de travar aqui
+      // (botão parecia não fazer nada), tenta entrar com a senha
+      // que a pessoa acabou de digitar e segue para o pagamento.
+      out.textContent=jaCadastrado?'Este e-mail já está cadastrado. Entrando com a sua senha...':'Conta criada! Entrando para continuar a compra...';
+      const li=await sb.auth.signInWithPassword({email:email,password:senha});
+      if(li.error||!li.data||!li.data.user){
+        var le=document.getElementById('authLoginEmail'); if(le) le.value=email;
+        setAuthTab('login');
+        out.textContent=jaCadastrado
+          ?'Este e-mail já está cadastrado. Entre com a sua senha ou toque em "Esqueci minha senha".'
+          :'Conta criada! Confirme seu e-mail pelo link que enviamos e depois entre com ele.';
+        return false;
+      }
+      sbUser=li.data.user;
+      var custExistente=await sbRefreshCustomer();
+      if(custExistente){ await finishAuthToPayment('Login feito! Agora é só confirmar o pedido.'); return false; }
+    }else{
+      sbUser=r.data.session.user;
     }
-    sbUser=r.data.session.user;
     // Cadastro de compra simples: o perfil nasce só com nome e
     // e-mail; endereço, CEP, telefone e CPF são completados no
     // checkout (o create_customer_profile aceita nulos e não apaga
     // o que já existe quando o campo vem nulo).
     var prof=await sb.rpc('create_customer_profile',{p_nome:nome,p_endereco:null,p_cep:null,p_telefone:null,p_email:email,p_cpf:null,p_cidade:null});
     if(prof.error){
-      if(rpcFunctionMissing(prof.error)){
-        out.textContent='Conta criada, mas o cadastro ainda não está liberado no servidor. Entre com seu login e tente de novo em instantes.';
-      }else{
-        out.textContent=sbMsg(prof.error,'Não foi possível salvar seus dados. Tente de novo.');
-      }
-      var le2=document.getElementById('authLoginEmail'); if(le2) le2.value=email;
-      setAuthTab('login'); return false;
+      // A conta já existe e a pessoa está logada: não trava a compra
+      // por causa do perfil — os dados são completados no checkout.
+      console.warn('create_customer_profile',prof.error);
+      sbCustomer=sbCustomer||{nome:nome,email:email};
+    }else{
+      sbCustomer=prof.data||null;
     }
-    sbCustomer=prof.data||null;
-    sendSiteMail('cadastro-confirmado',{nome:nome,email:email});
-    closeAuthModal();
-    prefillCheckout(); if(document.getElementById('drawer').classList.contains('on')&&cartStep===2)cartGoStep(3);
-    await loadFavs();
-    if(await applyFavPending()) toast('Conta criada! Produto salvo nos seus favoritos.');
-    else toast('Conta criada! Seus dados já estão preenchidos — é só confirmar o pedido.');
+    if(!jaCadastrado) sendSiteMail('cadastro-confirmado',{nome:nome,email:email});
+    await finishAuthToPayment('Conta criada! Seus dados já estão preenchidos — é só confirmar o pedido.');
     return false;
   }catch(err){ out.textContent=sbMsg(err,'Não foi possível criar sua conta. Tente de novo.'); return false; }
 }
@@ -3159,24 +3181,18 @@ async function customerLogin(e){
           if(!cr.error) sbCustomer=cr.data||null;
         }
         if(!sbCustomer){
-          // O cadastro de compra agora é simples (só nome, e-mail e
-          // senha): endereço e CEP ficam para o checkout.
-          var rn=document.getElementById('authRegNome'); if(rn&&prof.nome) rn.value=prof.nome;
-          var re=document.getElementById('authRegEmail'); if(re&&prof.email) re.value=String(prof.email).toLowerCase();
-          out.textContent='Crie sua conta para continuar a compra — é rápido, só nome, e-mail e senha.';
-          setAuthTab('register'); return false;
+          // Já está logado: não manda criar conta de novo (isso
+          // prendia a pessoa num vai-e-volta). Cria o perfil simples
+          // e segue; endereço e CEP são completados no checkout.
+          var cr2=await sb.rpc('create_customer_profile',{p_nome:prof.nome||email,p_endereco:null,p_cep:null,p_telefone:null,p_email:email,p_cpf:null,p_cidade:null});
+          sbCustomer=(!cr2.error&&cr2.data)||{nome:prof.nome||'',email:email};
         }
       }else{
-        var re2=document.getElementById('authRegEmail'); if(re2) re2.value=email;
-        out.textContent='Crie sua conta para continuar a compra — é rápido, só nome, e-mail e senha.';
-        setAuthTab('register'); return false;
+        var cr3=await sb.rpc('create_customer_profile',{p_nome:email,p_endereco:null,p_cep:null,p_telefone:null,p_email:email,p_cpf:null,p_cidade:null});
+        sbCustomer=(!cr3.error&&cr3.data)||{nome:'',email:email};
       }
     }
-    closeAuthModal();
-    prefillCheckout(); if(document.getElementById('drawer').classList.contains('on')&&cartStep===2)cartGoStep(3);
-    await loadFavs();
-    if(await applyFavPending()) toast('Login feito! Produto salvo nos seus favoritos.');
-    else toast('Login feito! Seus dados já estão preenchidos — é só confirmar o pedido.');
+    await finishAuthToPayment('Login feito! Seus dados já estão preenchidos — é só confirmar o pedido.');
     return false;
   }catch(err){ out.textContent=sbMsg(err,'Não foi possível entrar. Tente de novo.'); return false; }
 }

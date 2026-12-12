@@ -76,6 +76,8 @@ function makeDom(opts) {
             signUp: async (args) => {
               authCalls.push({ method: 'signUp', email: args.email });
               if (opts.signUpError) return { data: null, error: opts.signUpError };
+              if (opts.signUpExisting) return { data: { session: null, user: { id: 'user-2', email: args.email, identities: [] } }, error: null };
+              if (opts.signUpNoSession) return { data: { session: null, user: { id: 'user-2', email: args.email, identities: [{ id: 'id-1' }] } }, error: null };
               return { data: { session: { access_token: 'tok-novo', user: { id: 'user-2', email: args.email } }, user: { id: 'user-2', email: args.email } }, error: null };
             },
             signInWithPassword: async (args) => {
@@ -1091,6 +1093,57 @@ async function fillCheckout(dom, pay, cpf) {
     check('etapa 3: só pagamento/dados, sem mensagens Pix/cartão removidas', !vis('ckStep1') && !vis('ckStep2') && vis('ckStep3') && !!w.document.getElementById('ckConfirmBtn') && !/Pagamento por Pix ou cartão/.test(w.document.getElementById('drawer').textContent) && !/Pagamento via Pix — QR Code e código copia-e-cola após confirmar o pedido/.test(w.document.getElementById('drawer').textContent));
     w.cartGoStep(1); await sleep(20);
     check('voltar para a sacola funciona', vis('ckStep1') && !vis('ckStep3'));
+    w.close();
+  }
+
+  console.log('== bug: criar conta com e-mail já cadastrado entra e avança ao pagamento ==');
+  {
+    const { dom, authCalls } = makeDom({ fakeSb: true, sbSession: null, signUpExisting: true, sbCustomer: { id: 'cust-1', nome: 'Já Cadastrado', email: 'ja@exemplo.com' } });
+    await sleep(200);
+    const w = dom.window;
+    w.eval("cart=[{id:'golden-bee',qty:1,consult:false}]; render();");
+    w.toggleCart(true); w.goCheckout(); await sleep(20);
+    w.showAuthModal('register');
+    setVal(dom, 'authRegNome', 'Já Cadastrado');
+    setVal(dom, 'authRegEmail', 'ja@exemplo.com');
+    setVal(dom, 'authRegSenha', 'Abcd1234@');
+    await w.customerRegister({ preventDefault() {} });
+    await sleep(200);
+    check('e-mail existente tentou entrar com a senha digitada', authCalls.some(c => c.method === 'signInWithPassword' && c.email === 'ja@exemplo.com'));
+    check('modal fechou e avançou à etapa 3 pagamento', w.document.getElementById('authModal').style.display === 'none' && w.document.getElementById('ckStep3').style.display !== 'none' && w.document.getElementById('ckStep2').style.display === 'none');
+    w.close();
+  }
+
+  console.log('== bug: criar conta sem sessão (confirmação de e-mail) entra e avança ==');
+  {
+    const { dom, authCalls } = makeDom({ fakeSb: true, sbSession: null, signUpNoSession: true });
+    await sleep(200);
+    const w = dom.window;
+    w.eval("cart=[{id:'golden-bee',qty:1,consult:false}]; render();");
+    w.toggleCart(true); w.goCheckout(); await sleep(20);
+    w.showAuthModal('register');
+    setVal(dom, 'authRegNome', 'Novo Comprador');
+    setVal(dom, 'authRegEmail', 'novo2@exemplo.com');
+    setVal(dom, 'authRegSenha', 'Abcd1234@');
+    await w.customerRegister({ preventDefault() {} });
+    await sleep(200);
+    check('sem sessão tentou entrar direto', authCalls.some(c => c.method === 'signInWithPassword'));
+    check('avançou à etapa 3 pagamento', w.document.getElementById('ckStep3').style.display !== 'none');
+    w.close();
+  }
+
+  console.log('== bug: e-mail existente com senha errada mostra aviso (não some) ==');
+  {
+    const { dom } = makeDom({ fakeSb: true, sbSession: null, signUpExisting: true, signInError: { message: 'Invalid login credentials' } });
+    await sleep(200);
+    const w = dom.window;
+    w.showAuthModal('register');
+    setVal(dom, 'authRegNome', 'Já Cadastrado');
+    setVal(dom, 'authRegEmail', 'ja@exemplo.com');
+    setVal(dom, 'authRegSenha', 'Abcd1234@');
+    await w.customerRegister({ preventDefault() {} });
+    await sleep(200);
+    check('aviso de e-mail já cadastrado visível na aba Entrar', w.document.getElementById('authLoginForm').style.display === 'block' && /já está cadastrado/i.test(w.document.getElementById('authOk').textContent || ''), w.document.getElementById('authOk').textContent);
     w.close();
   }
 
