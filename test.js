@@ -1147,6 +1147,24 @@ async function fillCheckout(dom, pay, cpf) {
     w.close();
   }
 
+  console.log('== bug: signUp devolve ERRO já cadastrado (confirmação desligada) entra e avança ==');
+  {
+    const { dom, authCalls } = makeDom({ fakeSb: true, sbSession: null, signUpError: { message: 'User already registered' }, sbCustomer: { id: 'cust-1', nome: 'Já Cadastrado', email: 'ja@exemplo.com' } });
+    await sleep(200);
+    const w = dom.window;
+    w.eval("cart=[{id:'golden-bee',qty:1,consult:false}]; render();");
+    w.toggleCart(true); w.goCheckout(); await sleep(20);
+    w.showAuthModal('register');
+    setVal(dom, 'authRegNome', 'Já Cadastrado');
+    setVal(dom, 'authRegEmail', 'ja@exemplo.com');
+    setVal(dom, 'authRegSenha', 'Abcd1234@');
+    await w.customerRegister({ preventDefault() {} });
+    await sleep(200);
+    check('erro já cadastrado tentou entrar com a senha digitada', authCalls.some(c => c.method === 'signInWithPassword' && c.email === 'ja@exemplo.com'));
+    check('modal fechou e avançou à etapa 3 pagamento', w.document.getElementById('authModal').style.display === 'none' && w.document.getElementById('ckStep3').style.display !== 'none');
+    w.close();
+  }
+
   console.log('== favoritos — coração sem login abre o modal e não salva ==');
   {
     const { dom, favCalls } = makeDom({ fakeSb: true, sbSession: null });

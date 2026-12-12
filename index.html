@@ -3087,6 +3087,7 @@ function validConsultantPassword(p){ return validPassword(p); }
 // Depois de criar conta ou entrar: fecha o modal e, se há sacola com
 // itens, avança direto para a etapa 3 (pagamento) — sem depender de
 // a sacola estar aberta nem de estar na etapa 2.
+function authMsg(t){ var out=document.getElementById('authOk'); if(!out) return; out.textContent=t; out.style.color='#b00020'; out.style.fontWeight='700'; try{ out.scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){} }
 async function finishAuthToPayment(msg){
   closeAuthModal();
   prefillCheckout();
@@ -3106,28 +3107,32 @@ async function customerRegister(e){
   var nome=(document.getElementById('authRegNome').value||'').trim();
   var email=(document.getElementById('authRegEmail').value||'').trim().toLowerCase();
   var senha=document.getElementById('authRegSenha').value||'';
-  if(!nome||nome.split(/\s+/).length<2){ out.textContent='Informe seu nome completo.'; return false; }
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ out.textContent='Informe um e-mail válido.'; return false; }
-  if(!validPassword(senha)){ out.textContent=PASSWORD_RULE_MSG; return false; }
-  if(!sb){ out.textContent='O cadastro precisa da conexão com a Vivarth. Confira sua internet e tente de novo.'; return false; }
-  out.textContent='Criando sua conta, aguarde...';
+  if(!nome||nome.split(/\s+/).length<2){ authMsg('Informe seu nome completo.'); return false; }
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ authMsg('Informe um e-mail válido.'); return false; }
+  if(!validPassword(senha)){ authMsg(PASSWORD_RULE_MSG); return false; }
+  if(!sb){ authMsg('O cadastro precisa da conexão com a Vivarth. Confira sua internet e tente de novo.'); return false; }
+  authMsg('Criando sua conta, aguarde...');
   try{
-    const r=await sb.auth.signUp({email:email,password:senha});
-    if(r.error){ out.textContent=sbMsg(r.error); return false; }
+    let r=await sb.auth.signUp({email:email,password:senha});
     var jaCadastrado=!!(r.data&&r.data.user&&Array.isArray(r.data.user.identities)&&r.data.user.identities.length===0);
+    if(r.error){
+      // Com a confirmação de e-mail desligada, e-mail existente volta
+      // como ERRO (não identities vazias): trata igual e tenta entrar
+      // com a senha digitada, em vez de parar aqui.
+      if(/already registered|already exists|User already/i.test(r.error.message||'')){ jaCadastrado=true; r={data:{user:null,session:null}}; }
+      else { authMsg(sbMsg(r.error)); return false; }
+    }
     if(!r.data||!r.data.session){
       // Sem sessão de volta: ou o e-mail já era cadastrado, ou a
       // confirmação de e-mail está ligada. Em vez de travar aqui
       // (botão parecia não fazer nada), tenta entrar com a senha
       // que a pessoa acabou de digitar e segue para o pagamento.
-      out.textContent=jaCadastrado?'Este e-mail já está cadastrado. Entrando com a sua senha...':'Conta criada! Entrando para continuar a compra...';
+      authMsg(jaCadastrado?'Este e-mail já está cadastrado. Entrando com a sua senha...':'Conta criada! Entrando para continuar a compra...');
       const li=await sb.auth.signInWithPassword({email:email,password:senha});
       if(li.error||!li.data||!li.data.user){
         var le=document.getElementById('authLoginEmail'); if(le) le.value=email;
         setAuthTab('login');
-        out.textContent=jaCadastrado
-          ?'Este e-mail já está cadastrado. Entre com a sua senha ou toque em "Esqueci minha senha".'
-          :'Conta criada! Confirme seu e-mail pelo link que enviamos e depois entre com ele.';
+        authMsg(jaCadastrado?'Este e-mail já está cadastrado. Entre com a sua senha ou toque em "Esqueci minha senha".':'Conta criada! Confirme seu e-mail pelo link que enviamos e depois entre com ele.');
         return false;
       }
       sbUser=li.data.user;
@@ -3152,20 +3157,20 @@ async function customerRegister(e){
     if(!jaCadastrado) sendSiteMail('cadastro-confirmado',{nome:nome,email:email});
     await finishAuthToPayment('Conta criada! Seus dados já estão preenchidos — é só confirmar o pedido.');
     return false;
-  }catch(err){ out.textContent=sbMsg(err,'Não foi possível criar sua conta. Tente de novo.'); return false; }
+  }catch(err){ authMsg(sbMsg(err,'Não foi possível criar sua conta. Tente de novo.')); return false; }
 }
 async function customerLogin(e){
   e.preventDefault();
   var out=document.getElementById('authOk');
   var email=(document.getElementById('authLoginEmail').value||'').trim().toLowerCase();
   var pass=document.getElementById('authLoginPass').value||'';
-  if(!sb){ out.textContent='O login precisa da conexão com a Vivarth. Confira sua internet e tente de novo.'; return false; }
+  if(!sb){ authMsg('O login precisa da conexão com a Vivarth. Confira sua internet e tente de novo.'); return false; }
   var _blk=loginBlockedFor('cliente');
-  if(_blk){ out.textContent='Muitas tentativas de login. Aguarde '+_blk+' segundos e tente de novo.'; return false; }
-  out.textContent='Entrando, aguarde...';
+  if(_blk){ authMsg('Muitas tentativas de login. Aguarde '+_blk+' segundos e tente de novo.'); return false; }
+  authMsg('Entrando, aguarde...');
   try{
     const r=await sb.auth.signInWithPassword({email:email,password:pass});
-    if(r.error){ loginRegisterFail('cliente'); out.textContent=sbMsg(r.error); return false; }
+    if(r.error){ loginRegisterFail('cliente'); authMsg(sbMsg(r.error)); return false; }
     loginRegisterOk('cliente');
     sbUser=r.data.user;
     var cust=await sbRefreshCustomer();
@@ -3194,7 +3199,7 @@ async function customerLogin(e){
     }
     await finishAuthToPayment('Login feito! Seus dados já estão preenchidos — é só confirmar o pedido.');
     return false;
-  }catch(err){ out.textContent=sbMsg(err,'Não foi possível entrar. Tente de novo.'); return false; }
+  }catch(err){ authMsg(sbMsg(err,'Não foi possível entrar. Tente de novo.')); return false; }
 }
 async function requestResetCode(e){
   e.preventDefault();
