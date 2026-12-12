@@ -350,28 +350,17 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode #sponsorB
 .file-name{display:block;font-size:14px;font-weight:700;color:#137333;margin-top:4px;word-break:break-all}
 .file-name:empty{display:none}
 .kit-carousel{position:relative;margin:14px 0}
-.kit-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:12px;padding:4px 2px 10px;margin:0}
-.kit-grid::-webkit-scrollbar{display:none}
+.kit-grid{display:flex;flex-direction:column;gap:14px;padding:4px 0 10px;margin:0}
 .kit-photo{aspect-ratio:4/3;border-radius:12px;background:linear-gradient(135deg,#fff8db,#f3e5b8);display:flex;align-items:center;justify-content:center;margin-bottom:12px;color:#8a6d00;letter-spacing:.35em;font-weight:800;font-size:13px;overflow:hidden}
 .kit-photo img{width:100%;height:100%;object-fit:cover;display:block}
-.kit-arrow{position:absolute;top:42%;transform:translateY(-50%);z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid #e5d9a8;background:#fff;color:#8a6d00;font-size:26px;line-height:1;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.14);display:flex;align-items:center;justify-content:center;padding:0}
-.kit-arrow.prev{left:-6px}
-.kit-arrow.next{right:-6px}
-.kit-arrow[disabled]{opacity:.3;cursor:default}
-.kit-arrow.hint{animation:kitHint 1.15s ease-in-out infinite}
-@keyframes kitHint{0%,100%{transform:translate(0,-50%);opacity:1}50%{transform:translate(7px,-50%);opacity:.45}}
-.kit-dots{display:flex;justify-content:center;gap:8px;margin:2px 0 4px}
-.kit-dots button{width:10px;height:10px;border-radius:50%;border:none;background:#ddd2ae;padding:0;cursor:pointer;transition:width .25s ease,background .25s ease}
-.kit-dots button.on{background:var(--gold2);width:26px;border-radius:6px}
-@media(prefers-reduced-motion:reduce){.kit-arrow.hint{animation:none}}
-@media(min-width:900px){.kit-grid{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;padding:4px 0 10px}.kit-card{flex:none!important}.kit-arrow,.kit-dots{display:none}}
+@media(min-width:900px){.kit-grid{display:grid;grid-template-columns:repeat(3,1fr);align-items:stretch}}
 /* Fluxo de cadastro em páginas limpas: kit, senha e pagamento sem os textos de marketing */
 #view-consultor.lead-clean .lp-hero{display:none}
 #view-consultor.lead-clean main>section:not(.lp-hero-form){display:none}
 #view-consultor.lead-clean .lp-footer,#view-consultor.lead-clean .lp-sticky-cta{display:none}
 #view-consultor.lead-clean #cadastroCard>h2,#view-consultor.lead-clean #cadastroCard>p.sub{display:none}
 #view-consultor.lead-clean #payStep{max-width:640px;margin:18px auto}
-.kit-card{flex:0 0 84%;scroll-snap-align:start;box-sizing:border-box;border:2px solid #e8e2d4;border-radius:16px;padding:16px;background:#fff;text-align:left;cursor:pointer}
+.kit-card{width:100%;box-sizing:border-box;border:2px solid #e8e2d4;border-radius:16px;padding:16px;background:#fff;text-align:left;cursor:pointer}
 .kit-card.on{border-color:var(--gold2);background:#fff8db;box-shadow:0 4px 16px rgba(0,0,0,.08)}
 .kit-card h3{margin:0 0 6px}.kit-card .kit-price{font-size:24px;font-weight:900}
 .pend-item{display:flex;justify-content:space-between;gap:12px;border:1px solid #e8e2d4;border-radius:12px;padding:12px;margin:8px 0;background:#fff}
@@ -1259,11 +1248,8 @@ img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit
 </div>
 <div id="leadStep2" style="display:none">
 <p class="lp-form-sec">Etapa 2 de 4 — Escolha seu kit</p>
-<div class="kit-carousel" aria-roledescription="carrossel" aria-label="Kits de consultor">
-<button type="button" class="kit-arrow prev" id="kitPrev" aria-label="Kit anterior" onclick="kitGo(-1)" disabled>‹</button>
-<div class="kit-grid" id="kitGrid" onscroll="kitDots()"></div>
-<button type="button" class="kit-arrow next hint" id="kitNext" aria-label="Próximo kit" onclick="kitGo(1)">›</button>
-<div class="kit-dots" id="kitDots"><button type="button" class="on" aria-label="Ir para o kit 1" onclick="kitTo(0)"></button><button type="button" aria-label="Ir para o kit 2" onclick="kitTo(1)"></button><button type="button" aria-label="Ir para o kit 3" onclick="kitTo(2)"></button></div>
+<div class="kit-carousel" aria-label="Kits de consultor">
+<div class="kit-grid" id="kitGrid"></div>
 </div>
 <button type="button" class="lp-cta" id="leadKitNext" onclick="showLeadStep3()" disabled>Continuar</button>
 <button type="button" class="lp-back" onclick="showLeadStep1()">← Voltar aos meus dados</button>
@@ -4580,15 +4566,9 @@ function monthPP(myOrders,kitPv,confirmedAt){
 }
 let selectedKit=null; // nenhum kit pré-selecionado: o clique no kit habilita "Continuar"
 function kitOf(name){ return KITS.find(function(k){ return k.name===name; })||KITS[1]; }
-let kitIdx=0;
-function kitStepW(){ const g=document.getElementById('kitGrid'); const c=g&&g.children[0]; return c?c.offsetWidth+12:0; }
-function kitTo(i){ const g=document.getElementById('kitGrid'); if(!g) return; kitIdx=Math.max(0,Math.min(KITS.length-1,i)); const w=kitStepW(); if(w) g.scrollTo({left:kitIdx*w,behavior:'smooth'}); kitSync(); }
-function kitGo(d){ kitTo(kitIdx+d); }
-function kitSync(){ const prev=document.getElementById('kitPrev'), next=document.getElementById('kitNext'); if(prev) prev.disabled=kitIdx<=0; if(next){ next.disabled=kitIdx>=KITS.length-1; if(kitIdx>0) next.classList.remove('hint'); } document.querySelectorAll('#kitDots button').forEach(function(b,i){ b.classList.toggle('on',i===kitIdx); }); }
-function kitDots(){ const g=document.getElementById('kitGrid'); if(!g) return; const w=kitStepW(); if(!w) return; kitIdx=Math.max(0,Math.min(KITS.length-1,Math.round(g.scrollLeft/w))); kitSync(); }
-function renderKits(){ const g=document.getElementById('kitGrid'); if(!g) return; const sl=g.scrollLeft;
+function renderKits(){ const g=document.getElementById('kitGrid'); if(!g) return;
   g.innerHTML=KITS.map(function(k){ return '<button type="button" class="kit-card'+(k.name===selectedKit?' on':'')+'" onclick="selectKit(\''+k.name+'\')" aria-pressed="'+(k.name===selectedKit)+'"><span class="kit-photo" aria-hidden="true">VIVARTH</span><h3>Kit '+k.name+' — '+k.pv+' PV</h3><p>'+k.desc+'</p><span class="kit-price">'+br(k.price)+'</span> <p style="margin:4px 0 0;color:#137333;font-weight:800">'+Math.round(k.disc*100)+'% de desconto nas suas compras</p><p style="margin:2px 0 0;color:#666">Pagamento por Pix ou cartão</p></button>'; }).join('');
-  g.scrollLeft=sl; kitSync(); }
+ }
 function selectKit(name){ selectedKit=name; renderKits(); var nx=document.getElementById('leadKitNext'); if(nx) nx.disabled=false; if(typeof leadDone!=='undefined'&&leadDone&&leadDone.nome){ leadDone.kit=name; } }
 function showPayStep(kit){ const ps=document.getElementById('payStep'); if(!ps) return; ps.style.display='block';
   document.getElementById('payKitName').textContent=kit; document.getElementById('payKitPrice').textContent=br(kitOf(kit).price);
