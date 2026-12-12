@@ -3088,6 +3088,19 @@ function validConsultantPassword(p){ return validPassword(p); }
 // itens, avança direto para a etapa 3 (pagamento) — sem depender de
 // a sacola estar aberta nem de estar na etapa 2.
 function authMsg(t){ var out=document.getElementById('authOk'); if(!out) return; out.textContent=t; out.style.color='#b00020'; out.style.fontWeight='700'; try{ out.scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){} }
+// Compra por impulso não pode travar esperando: se o servidor limitar
+// as tentativas deste e-mail, a saída é seguir por outro caminho na
+// hora (senha nova pelo código ou conta com outro e-mail), sem
+// mandar a pessoa aguardar segundos com a sacola aberta.
+function isAuthRateLimit(error){ return /rate limit|too many requests|over_request_rate_limit/i.test(String((error&&error.message)||''))||String((error&&error.status)||'')==='429'; }
+const AUTH_RATE_MSG='Não conseguimos concluir agora com este e-mail. Para seguir com sua compra sem esperar: toque em "Esqueci a senha" para criar uma nova ou crie uma conta com outro e-mail. Sua sacola continua guardada.';
+function carryAuthEmail(email){ var re=document.getElementById('authResetEmail'); if(re&&email) re.value=email; var rg=document.getElementById('authRegEmail'); if(rg&&email) rg.value=email; }
+// Uma tentativa por vez: clique duplo/repetido no botão amarelo não
+// dispara vários logins em paralelo (era isso que acumulava falhas
+// e fazia aparecer o bloqueio de "muitas tentativas").
+var authBusy=false;
+async function customerRegister(e){ e.preventDefault(); if(authBusy) return false; authBusy=true; try{ return await customerRegisterInner(e); } finally{ authBusy=false; } }
+async function customerLogin(e){ e.preventDefault(); if(authBusy) return false; authBusy=true; try{ return await customerLoginInner(e); } finally{ authBusy=false; } }
 async function finishAuthToPayment(msg){
   closeAuthModal();
   prefillCheckout();
@@ -3101,8 +3114,7 @@ async function finishAuthToPayment(msg){
   if(await applyFavPending()) toast('Produto salvo nos seus favoritos.');
   else if(msg) toast(msg);
 }
-async function customerRegister(e){
-  e.preventDefault();
+async function customerRegisterInner(e){
   var out=document.getElementById('authOk');
   var nome=(document.getElementById('authRegNome').value||'').trim();
   var email=(document.getElementById('authRegEmail').value||'').trim().toLowerCase();
@@ -3120,6 +3132,7 @@ async function customerRegister(e){
       // como ERRO (não identities vazias): trata igual e tenta entrar
       // com a senha digitada, em vez de parar aqui.
       if(/already registered|already exists|User already/i.test(r.error.message||'')){ jaCadastrado=true; r={data:{user:null,session:null}}; }
+      else if(isAuthRateLimit(r.error)){ carryAuthEmail(email); authMsg(AUTH_RATE_MSG); return false; }
       else { authMsg(sbMsg(r.error)); return false; }
     }
     if(!r.data||!r.data.session){
@@ -3128,11 +3141,15 @@ async function customerRegister(e){
       // (botão parecia não fazer nada), tenta entrar com a senha
       // que a pessoa acabou de digitar e segue para o pagamento.
       authMsg(jaCadastrado?'Este e-mail já está cadastrado. Entrando com a sua senha...':'Conta criada! Entrando para continuar a compra...');
+      // No máximo UMA tentativa automática de login — sem repetir em
+      // loop, para não disparar o limite de tentativas do servidor.
       const li=await sb.auth.signInWithPassword({email:email,password:senha});
       if(li.error||!li.data||!li.data.user){
         var le=document.getElementById('authLoginEmail'); if(le) le.value=email;
+        carryAuthEmail(email);
         setAuthTab('login');
-        authMsg(jaCadastrado?'Este e-mail já está cadastrado. Entre com a sua senha ou toque em "Esqueci minha senha".':'Conta criada! Confirme seu e-mail pelo link que enviamos e depois entre com ele.');
+        if(isAuthRateLimit(li.error)) authMsg(AUTH_RATE_MSG);
+        else authMsg(jaCadastrado?'Este e-mail já está cadastrado, mas a senha não confere. Confira a senha e tente de novo, toque em "Esqueci a senha" para criar uma nova ou crie uma conta com outro e-mail.':'Conta criada! Confirme seu e-mail pelo link que enviamos e depois entre com ele — ou crie uma conta com outro e-mail para seguir agora.');
         return false;
       }
       sbUser=li.data.user;
@@ -3159,18 +3176,25 @@ async function customerRegister(e){
     return false;
   }catch(err){ authMsg(sbMsg(err,'Não foi possível criar sua conta. Tente de novo.')); return false; }
 }
-async function customerLogin(e){
-  e.preventDefault();
+async function customerLoginInner(e){
   var out=document.getElementById('authOk');
   var email=(document.getElementById('authLoginEmail').value||'').trim().toLowerCase();
   var pass=document.getElementById('authLoginPass').value||'';
   if(!sb){ authMsg('O login precisa da conexão com a Vivarth. Confira sua internet e tente de novo.'); return false; }
-  var _blk=loginBlockedFor('cliente');
-  if(_blk){ authMsg('Muitas tentativas de login. Aguarde '+_blk+' segundos e tente de novo.'); return false; }
+  // Sem bloqueio local na compra: nada de "aguarde X segundos"
+  // segurando quem quer pagar. O servidor já limita abuso; aqui,
+  // senha certa entra na hora e senha errada mostra a saída
+  // (senha nova pelo código ou conta com outro e-mail).
   authMsg('Entrando, aguarde...');
   try{
     const r=await sb.auth.signInWithPassword({email:email,password:pass});
-    if(r.error){ loginRegisterFail('cliente'); authMsg(sbMsg(r.error)); return false; }
+    if(r.error){
+      carryAuthEmail(email);
+      if(isAuthRateLimit(r.error)) authMsg(AUTH_RATE_MSG);
+      else if(/Invalid login credentials/i.test(r.error.message||'')) authMsg('E-mail ou senha incorretos. Confira a senha e tente de novo — ou toque em "Esqueci a senha" para criar uma nova, ou crie uma conta com outro e-mail.');
+      else authMsg(sbMsg(r.error));
+      return false;
+    }
     loginRegisterOk('cliente');
     sbUser=r.data.user;
     var cust=await sbRefreshCustomer();

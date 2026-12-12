@@ -82,6 +82,7 @@ function makeDom(opts) {
             },
             signInWithPassword: async (args) => {
               authCalls.push({ method: 'signInWithPassword', email: args.email });
+              if (opts.signInFailTimes > 0) { opts.signInFailTimes--; return { data: null, error: { message: 'Invalid login credentials' } }; }
               if (opts.signInError) return { data: null, error: opts.signInError };
               return { data: { session: { access_token: 'tok-login', user: { id: 'user-1', email: args.email } }, user: { id: 'user-1', email: args.email } }, error: null };
             },
@@ -1162,6 +1163,84 @@ async function fillCheckout(dom, pay, cpf) {
     await sleep(200);
     check('erro já cadastrado tentou entrar com a senha digitada', authCalls.some(c => c.method === 'signInWithPassword' && c.email === 'ja@exemplo.com'));
     check('modal fechou e avançou à etapa 3 pagamento', w.document.getElementById('authModal').style.display === 'none' && w.document.getElementById('ckStep3').style.display !== 'none');
+    w.close();
+  }
+
+  console.log('== bug: compra não trava com "aguarde segundos" (bloqueio antigo no aparelho é ignorado) ==');
+  {
+    const { dom, authCalls } = makeDom({ fakeSb: true, sbSession: null, sbCustomer: { id: 'cust-1', nome: 'Cliente Logado', email: 'teste@exemplo.com' } });
+    await sleep(200);
+    const w = dom.window;
+    // Aparelho do dono: bloqueio local de 52s gravado de tentativas anteriores.
+    w.localStorage.setItem('vivarth_login_guard_cliente', JSON.stringify({ fails: [], blockedUntil: Date.now() + 52000 }));
+    w.eval("cart=[{id:'golden-bee',qty:1,consult:false}]; render();");
+    w.toggleCart(true); w.goCheckout(); await sleep(20);
+    w.showAuthModal('login');
+    setVal(dom, 'authLoginEmail', 'teste@exemplo.com');
+    setVal(dom, 'authLoginPass', 'Abcd1234@');
+    await w.customerLogin({ preventDefault() {} });
+    await sleep(200);
+    check('login certo entra na hora mesmo com bloqueio antigo gravado', authCalls.filter(c => c.method === 'signInWithPassword').length === 1);
+    check('avançou à etapa 3 pagamento sem esperar', w.document.getElementById('authModal').style.display === 'none' && w.document.getElementById('ckStep3').style.display !== 'none');
+    check('nenhuma mensagem de aguardar segundos', !/Aguarde \d+ segundos|Muitas tentativas/.test(w.document.getElementById('authOk').textContent || ''));
+    w.close();
+  }
+
+  console.log('== bug: senha errada várias vezes não bloqueia e mostra a saída ==');
+  {
+    const { dom, authCalls } = makeDom({ fakeSb: true, sbSession: null, signInFailTimes: 6, sbCustomer: { id: 'cust-1', nome: 'Cliente Logado', email: 'teste@exemplo.com' } });
+    await sleep(200);
+    const w = dom.window;
+    w.eval("cart=[{id:'golden-bee',qty:1,consult:false}]; render();");
+    w.toggleCart(true); w.goCheckout(); await sleep(20);
+    w.showAuthModal('login');
+    setVal(dom, 'authLoginEmail', 'teste@exemplo.com');
+    setVal(dom, 'authLoginPass', 'Errada123@');
+    for (let i = 0; i < 6; i++) { await w.customerLogin({ preventDefault() {} }); await sleep(20); }
+    const msg = w.document.getElementById('authOk').textContent || '';
+    check('6 senhas erradas: sem "aguarde segundos"', !/Aguarde \d+ segundos|Muitas tentativas/.test(msg), msg);
+    check('mensagem oferece esqueci a senha ou outro e-mail', /Esqueci a senha/.test(msg) && /outro e-mail/.test(msg), msg);
+    check('e-mail já vai preenchido para recuperar a senha', w.document.getElementById('authResetEmail').value === 'teste@exemplo.com');
+    check('uma tentativa por clique, sem repetir sozinho', authCalls.filter(c => c.method === 'signInWithPassword').length === 6);
+    setVal(dom, 'authLoginPass', 'Abcd1234@');
+    await w.customerLogin({ preventDefault() {} });
+    await sleep(200);
+    check('senha certa depois dos erros avança ao pagamento', w.document.getElementById('ckStep3').style.display !== 'none' && w.document.getElementById('authModal').style.display === 'none');
+    w.close();
+  }
+
+  console.log('== bug: clique duplo no botão amarelo é uma tentativa só ==');
+  {
+    const { dom, authCalls } = makeDom({ fakeSb: true, sbSession: null, signUpExisting: true, sbCustomer: { id: 'cust-1', nome: 'Já Cadastrado', email: 'ja@exemplo.com' } });
+    await sleep(200);
+    const w = dom.window;
+    w.eval("cart=[{id:'golden-bee',qty:1,consult:false}]; render();");
+    w.toggleCart(true); w.goCheckout(); await sleep(20);
+    w.showAuthModal('register');
+    setVal(dom, 'authRegNome', 'Já Cadastrado');
+    setVal(dom, 'authRegEmail', 'ja@exemplo.com');
+    setVal(dom, 'authRegSenha', 'Abcd1234@');
+    await Promise.all([w.customerRegister({ preventDefault() {} }), w.customerRegister({ preventDefault() {} }), w.customerRegister({ preventDefault() {} })]);
+    await sleep(200);
+    check('clique triplo no cadastro = 1 signUp', authCalls.filter(c => c.method === 'signUp').length === 1);
+    check('login automático = no máximo 1 tentativa', authCalls.filter(c => c.method === 'signInWithPassword').length === 1);
+    check('avançou à etapa 3 pagamento', w.document.getElementById('ckStep3').style.display !== 'none');
+    w.close();
+  }
+
+  console.log('== bug: limite do servidor não manda esperar, oferece seguir ==');
+  {
+    const { dom } = makeDom({ fakeSb: true, sbSession: null, signInError: { message: 'Request rate limit reached', status: 429 } });
+    await sleep(200);
+    const w = dom.window;
+    w.showAuthModal('login');
+    setVal(dom, 'authLoginEmail', 'teste@exemplo.com');
+    setVal(dom, 'authLoginPass', 'Abcd1234@');
+    await w.customerLogin({ preventDefault() {} });
+    await sleep(100);
+    const msg = w.document.getElementById('authOk').textContent || '';
+    check('limite do servidor sem "aguarde segundos"', !/Aguarde \d+ segundos/.test(msg), msg);
+    check('limite do servidor oferece esqueci a senha ou outro e-mail', /Esqueci a senha/.test(msg) && /outro e-mail/.test(msg) && /sacola continua guardada/.test(msg), msg);
     w.close();
   }
 
