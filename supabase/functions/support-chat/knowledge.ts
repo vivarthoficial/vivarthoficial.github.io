@@ -20,7 +20,7 @@ export interface Topic {
 }
 
 export const FALLBACK_ANSWER =
-  "Essa eu não consigo responder com certeza por aqui. Para não te passar informação errada, fala com a nossa equipe no botão \"Falar no WhatsApp\" aqui do chat — eles te ajudam rapidinho. 💬";
+  "Essa eu não consigo responder com certeza por aqui. Para não te passar informação errada, toque em \"Falar com atendente no WhatsApp\" aqui do chat e deixe sua mensagem — atendimento seg–sex 8h–12h e 13h30–17h30 e sábado 8h–12h (domingo sem atendimento); dentro do horário, respondemos em 20 a 30 minutos, na ordem de chegada. 💬";
 
 export const TOPICS: Topic[] = [
   {
@@ -73,7 +73,7 @@ export const TOPICS: Topic[] = [
       "parcelar", "formas de pagamento", "debito", "credito",
     ],
     answer:
-      "Aceitamos Pix e cartão de crédito, pela Cielo:\n" +
+      "Aceitamos Pix e cartão de crédito:\n" +
       "• Pix: ao confirmar o pedido, aparecem o QR Code e o código copia-e-cola na tela.\n" +
       "• Cartão de crédito: à vista ou em até 3x sem juros.\n" +
       "Não trabalhamos com boleto nem cartão de débito por enquanto.",
@@ -99,7 +99,8 @@ export const TOPICS: Topic[] = [
     answer:
       "Os produtos à venda hoje no site:\n" +
       "• Perfumes Vivarth Gold (100 ml, numerados) — R$ 119,99. Alta fixação, duração de até 8 horas na pele.\n" +
-      "• Body Splash Vivarth (200 ml) — R$ 59,99.\n" +
+      "• Coleção Viva Art — perfumes autorais 50 ml, R$ 189,90 (Nº 1 a 10).\n" +
+      "• Body Splash Collection — 200 ml, R$ 129,99 (Golden Bee, Ruby Glow e Purple Dream).\n" +
       "Consultor compra com o desconto do kit (20%, 30% ou 50%). Outros itens do catálogo estão marcados como \"em breve\", ainda sem preço definido. Quer ajuda para escolher?",
   },
   {
@@ -182,7 +183,7 @@ export const TOPICS: Topic[] = [
       "atendente", "humano", "suporte",
     ],
     answer:
-      "Você pode falar com a nossa equipe pelo WhatsApp (51) 92001-2441 — o botão \"Falar no WhatsApp\" está aqui no chat — ou pelo e-mail vivarthoficial@gmail.com.",
+      "Claro! Toque em \"Falar com atendente no WhatsApp\" aqui embaixo do chat — a mensagem já vai pronta. Deixe sua dúvida que atendimento seg–sex 8h–12h e 13h30–17h30 e sábado 8h–12h (domingo sem atendimento); dentro do horário, respondemos em 20 a 30 minutos, na ordem de chegada. Se preferir, o número é (51) 92001-2441 e o e-mail vivarthoficial@gmail.com.",
   },
   {
     id: "saudacao",
