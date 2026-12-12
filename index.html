@@ -349,10 +349,31 @@ body.lp-mode .topbar,body.lp-mode header,body.lp-mode nav,body.lp-mode #sponsorB
 .docs-warn{font-size:16px}
 .file-name{display:block;font-size:14px;font-weight:700;color:#137333;margin-top:4px;word-break:break-all}
 .file-name:empty{display:none}
-.kit-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0}
-.kit-card{border:2px solid #e8e2d4;border-radius:16px;padding:16px;background:#fff;text-align:left;cursor:pointer;width:100%}
+.kit-carousel{position:relative;margin:14px 0}
+.kit-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:12px;padding:4px 2px 10px;margin:0}
+.kit-grid::-webkit-scrollbar{display:none}
+.kit-photo{aspect-ratio:4/3;border-radius:12px;background:linear-gradient(135deg,#fff8db,#f3e5b8);display:flex;align-items:center;justify-content:center;margin-bottom:12px;color:#8a6d00;letter-spacing:.35em;font-weight:800;font-size:13px;overflow:hidden}
+.kit-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.kit-arrow{position:absolute;top:42%;transform:translateY(-50%);z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid #e5d9a8;background:#fff;color:#8a6d00;font-size:26px;line-height:1;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.14);display:flex;align-items:center;justify-content:center;padding:0}
+.kit-arrow.prev{left:-6px}
+.kit-arrow.next{right:-6px}
+.kit-arrow[disabled]{opacity:.3;cursor:default}
+.kit-arrow.hint{animation:kitHint 1.15s ease-in-out infinite}
+@keyframes kitHint{0%,100%{transform:translate(0,-50%);opacity:1}50%{transform:translate(7px,-50%);opacity:.45}}
+.kit-dots{display:flex;justify-content:center;gap:8px;margin:2px 0 4px}
+.kit-dots button{width:10px;height:10px;border-radius:50%;border:none;background:#ddd2ae;padding:0;cursor:pointer;transition:width .25s ease,background .25s ease}
+.kit-dots button.on{background:var(--gold2);width:26px;border-radius:6px}
+@media(prefers-reduced-motion:reduce){.kit-arrow.hint{animation:none}}
+@media(min-width:900px){.kit-grid{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;padding:4px 0 10px}.kit-card{flex:none!important}.kit-arrow,.kit-dots{display:none}}
+/* Fluxo de cadastro em páginas limpas: kit, senha e pagamento sem os textos de marketing */
+#view-consultor.lead-clean .lp-hero{display:none}
+#view-consultor.lead-clean main>section:not(.lp-hero-form){display:none}
+#view-consultor.lead-clean .lp-footer,#view-consultor.lead-clean .lp-sticky-cta{display:none}
+#view-consultor.lead-clean #cadastroCard>h2,#view-consultor.lead-clean #cadastroCard>p.sub{display:none}
+#view-consultor.lead-clean #payStep{max-width:640px;margin:18px auto}
+.kit-card{flex:0 0 84%;scroll-snap-align:start;box-sizing:border-box;border:2px solid #e8e2d4;border-radius:16px;padding:16px;background:#fff;text-align:left;cursor:pointer}
 .kit-card.on{border-color:var(--gold2);background:#fff8db;box-shadow:0 4px 16px rgba(0,0,0,.08)}
-.kit-card h3{margin:0 0 6px}.kit-card .kit-price{font-size:24px;font-weight:900}.kit-tag{display:inline-block;background:#111;color:var(--gold2);border-radius:999px;padding:3px 10px;font-size:14px;font-weight:800}
+.kit-card h3{margin:0 0 6px}.kit-card .kit-price{font-size:24px;font-weight:900}
 .pend-item{display:flex;justify-content:space-between;gap:12px;border:1px solid #e8e2d4;border-radius:12px;padding:12px;margin:8px 0;background:#fff}
 .pend-item b.ok{color:#137333}.pend-item b.wait{color:#8a6d00}
 
@@ -1238,14 +1259,20 @@ img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit
 </div>
 <div id="leadStep2" style="display:none">
 <p class="lp-form-sec">Etapa 2 de 4 — Escolha seu kit</p>
-<div class="kit-grid" id="kitGrid"></div>
+<div class="kit-carousel" aria-roledescription="carrossel" aria-label="Kits de consultor">
+<button type="button" class="kit-arrow prev" id="kitPrev" aria-label="Kit anterior" onclick="kitGo(-1)" disabled>‹</button>
+<div class="kit-grid" id="kitGrid" onscroll="kitDots()"></div>
+<button type="button" class="kit-arrow next hint" id="kitNext" aria-label="Próximo kit" onclick="kitGo(1)">›</button>
+<div class="kit-dots" id="kitDots"><button type="button" class="on" aria-label="Ir para o kit 1" onclick="kitTo(0)"></button><button type="button" aria-label="Ir para o kit 2" onclick="kitTo(1)"></button><button type="button" aria-label="Ir para o kit 3" onclick="kitTo(2)"></button></div>
+</div>
 <button type="button" class="lp-cta" id="leadKitNext" onclick="showLeadStep3()" disabled>Continuar</button>
 <button type="button" class="lp-back" onclick="showLeadStep1()">← Voltar aos meus dados</button>
 </div>
 <div id="leadStep3" style="display:none">
 <p class="lp-form-sec">Etapa 3 de 4 — Crie sua senha</p>
 <p class="sub" style="text-align:left">Sua senha protege o Escritório Virtual. Guarde-a com você.</p>
-<label>Crie uma senha<input required type="password" placeholder="Ex.: Abc123" name="senha" id="leadSenha" minlength="6" maxlength="8" autocomplete="new-password"><span style="font-size:13px;color:#666">De 6 a 8 caracteres, com pelo menos 1 letra maiúscula e 1 número.</span><span class="ferr" id="err-senha"></span></label>
+<label>Crie uma senha<input required type="password" placeholder="Ex.: Abc12@" name="senha" id="leadSenha" minlength="6" maxlength="8" autocomplete="new-password"><span style="font-size:13px;color:#666">De 6 a 8 caracteres, com pelo menos 1 letra maiúscula, 1 número e 1 caractere especial (ex.: . @).</span><span class="ferr" id="err-senha"></span></label>
+<label>Repita a senha<input required type="password" placeholder="Digite a mesma senha" name="senha2" id="leadSenha2" minlength="6" maxlength="8" autocomplete="new-password"><span class="ferr" id="err-senha2"></span></label>
 <button type="submit" class="lp-cta">Continuar para o pagamento</button>
 <button type="button" class="lp-back" onclick="showLeadStep2()">← Voltar ao kit</button>
 </div>
@@ -2927,6 +2954,8 @@ async function sbRegister(d){
         out.textContent='Cadastro criado! Confirme seu e-mail pelo link que enviamos, depois entre e conclua aqui com o mesmo e-mail.'; return false;
       }
       sbUser=r.data.session.user;
+    } else if(d.senha&&sb.auth.updateUser){
+      try{ await sb.auth.updateUser({password:d.senha}); }catch(e){}
     }
     let profile=await sbRefreshProfile();
     if(!profile){
@@ -3042,6 +3071,10 @@ function prefillLeadFromCustomer(){
 // maiúscula e 1 número. A mesma regra vale no servidor (auth-reset).
 const PASSWORD_RULE_MSG='A senha precisa ter de 6 a 8 caracteres, com pelo menos 1 letra maiúscula e 1 número.';
 function validPassword(p){ p=String(p||''); return p.length>=6&&p.length<=8&&/[A-Z]/.test(p)&&/[0-9]/.test(p); }
+// Senha do consultor (etapa 3): maiúscula + número + caractere especial.
+// Vale para senha nova; login com senha antiga continua funcionando.
+const CONSULTANT_PASSWORD_RULE_MSG='A senha precisa ter de 6 a 8 caracteres, com pelo menos 1 letra maiúscula, 1 número e 1 caractere especial (ex.: . @).';
+function validConsultantPassword(p){ p=String(p||''); return p.length>=6&&p.length<=8&&/[A-Z]/.test(p)&&/[0-9]/.test(p)&&/[^A-Za-z0-9]/.test(p); }
 async function customerRegister(e){
   e.preventDefault();
   var out=document.getElementById('authOk');
@@ -3510,7 +3543,7 @@ function fragranceProfileHtml(p){ if(!p.autoral) return ''; var reg=p.autoral.re
 // Básico 20%, Intermediário 30%, Premium 50% (definido pelo Maicon em 2026-12-09).
 const KITS=[
  {name:'Básico',pv:299,price:299.99,disc:0.20,bonus:50,desc:'3× Vivarth Gold + 1× Body Splash · R$ 419,96 em produtos (economia de R$ 119,97)'},
- {name:'Intermediário',pv:799,price:799.99,disc:0.30,bonus:200,desc:'8× Vivarth Gold + 3× Body Splash · R$ 1.139,89 em produtos (economia de R$ 339,90)',tag:'Mais escolhido'},
+ {name:'Intermediário',pv:799,price:799.99,disc:0.30,bonus:200,desc:'8× Vivarth Gold + 3× Body Splash · R$ 1.139,89 em produtos (economia de R$ 339,90)'},
  {name:'Premium',pv:1099,price:1099.99,disc:0.50,bonus:500,desc:'15× Vivarth Gold + 6× Body Splash · R$ 2.159,79 em produtos (economia de R$ 1.059,80)'}
 ];
 function kitBonus(name){ var k=kitOf(name); return k?k.bonus:0; }
@@ -4547,8 +4580,15 @@ function monthPP(myOrders,kitPv,confirmedAt){
 }
 let selectedKit=null; // nenhum kit pré-selecionado: o clique no kit habilita "Continuar"
 function kitOf(name){ return KITS.find(function(k){ return k.name===name; })||KITS[1]; }
-function renderKits(){ const g=document.getElementById('kitGrid'); if(!g) return;
-  g.innerHTML=KITS.map(function(k){ return '<button type="button" class="kit-card'+(k.name===selectedKit?' on':'')+'" onclick="selectKit(\''+k.name+'\')" aria-pressed="'+(k.name===selectedKit)+'">'+(k.tag?'<span class="kit-tag">'+k.tag+'</span>':'')+'<h3>Kit '+k.name+' — '+k.pv+' PV</h3><p>'+k.desc+'</p><span class="kit-price">'+br(k.price)+'</span> <p style="margin:4px 0 0;color:#137333;font-weight:800">'+Math.round(k.disc*100)+'% de desconto nas suas compras</p><p style="margin:2px 0 0;color:#666">Seu patrocinador ganha '+br(k.bonus)+' por este kit • Pagamento por Pix ou cartão</p></button>'; }).join(''); }
+let kitIdx=0;
+function kitStepW(){ const g=document.getElementById('kitGrid'); const c=g&&g.children[0]; return c?c.offsetWidth+12:0; }
+function kitTo(i){ const g=document.getElementById('kitGrid'); if(!g) return; kitIdx=Math.max(0,Math.min(KITS.length-1,i)); const w=kitStepW(); if(w) g.scrollTo({left:kitIdx*w,behavior:'smooth'}); kitSync(); }
+function kitGo(d){ kitTo(kitIdx+d); }
+function kitSync(){ const prev=document.getElementById('kitPrev'), next=document.getElementById('kitNext'); if(prev) prev.disabled=kitIdx<=0; if(next){ next.disabled=kitIdx>=KITS.length-1; if(kitIdx>0) next.classList.remove('hint'); } document.querySelectorAll('#kitDots button').forEach(function(b,i){ b.classList.toggle('on',i===kitIdx); }); }
+function kitDots(){ const g=document.getElementById('kitGrid'); if(!g) return; const w=kitStepW(); if(!w) return; kitIdx=Math.max(0,Math.min(KITS.length-1,Math.round(g.scrollLeft/w))); kitSync(); }
+function renderKits(){ const g=document.getElementById('kitGrid'); if(!g) return; const sl=g.scrollLeft;
+  g.innerHTML=KITS.map(function(k){ return '<button type="button" class="kit-card'+(k.name===selectedKit?' on':'')+'" onclick="selectKit(\''+k.name+'\')" aria-pressed="'+(k.name===selectedKit)+'"><span class="kit-photo" aria-hidden="true">VIVARTH</span><h3>Kit '+k.name+' — '+k.pv+' PV</h3><p>'+k.desc+'</p><span class="kit-price">'+br(k.price)+'</span> <p style="margin:4px 0 0;color:#137333;font-weight:800">'+Math.round(k.disc*100)+'% de desconto nas suas compras</p><p style="margin:2px 0 0;color:#666">Pagamento por Pix ou cartão</p></button>'; }).join('');
+  g.scrollLeft=sl; kitSync(); }
 function selectKit(name){ selectedKit=name; renderKits(); var nx=document.getElementById('leadKitNext'); if(nx) nx.disabled=false; if(typeof leadDone!=='undefined'&&leadDone&&leadDone.nome){ leadDone.kit=name; } }
 function showPayStep(kit){ const ps=document.getElementById('payStep'); if(!ps) return; ps.style.display='block';
   document.getElementById('payKitName').textContent=kit; document.getElementById('payKitPrice').textContent=br(kitOf(kit).price);
@@ -5299,13 +5339,17 @@ function readFileDataURL(file){ return new Promise(function(res){ if(!file){ res
     img.src=r.result; };
   r.readAsDataURL(file); }); }
 function fieldError(id,msg){ const el=document.getElementById('err-'+id); if(el){ el.textContent=msg||''; el.classList.toggle('on',!!msg); } }
-function clearFieldErrors(){ ['cpf','nome','nascimento','celular','email','senha','indicador','privacidade'].forEach(function(id){ fieldError(id,''); }); }
+function clearFieldErrors(){ ['cpf','nome','nascimento','celular','email','senha','senha2','indicador','privacidade'].forEach(function(id){ fieldError(id,''); }); }
 let pendingLead=null;
 /* Cadastro em etapas (Seja Consultor): progresso 1-4. */
 var leadDone={};
 function setLeadStep(n,done){ var items=document.querySelectorAll('#leadProgress li');
   items.forEach(function(li){ var s=+li.getAttribute('data-step');
-    li.classList.toggle('done',!!done||s<n); li.classList.toggle('on',!done&&s===n); }); }
+    li.classList.toggle('done',!!done||s<n); li.classList.toggle('on',!done&&s===n); });
+  var vc=document.getElementById('view-consultor');
+  if(vc) vc.classList.toggle('lead-clean',n>=2&&!done);
+  var lf=document.getElementById('leadForm');
+  if(lf) lf.style.display=(n===4&&!done)?'none':''; }
 function showLeadStep1(){ var s1=document.getElementById('leadStep1'),s2=document.getElementById('leadStep2'),s3=document.getElementById('leadStep3');
   pendingLead=null;
   if(s1) s1.style.display='block'; if(s2) s2.style.display='none'; if(s3) s3.style.display='none';
@@ -5318,9 +5362,8 @@ function showLeadStep2(){ const s1=document.getElementById('leadStep1'), s2=docu
 function showLeadStep3(){ if(!selectedKit){ var _lo=document.getElementById('leadOk'); if(_lo) _lo.textContent='Escolha um kit para continuar.'; return; } const s1=document.getElementById('leadStep1'), s2=document.getElementById('leadStep2'), s3=document.getElementById('leadStep3'); if(s1) s1.style.display='none'; if(s2) s2.style.display='none'; if(s3) s3.style.display='block';
   if(leadDone&&leadDone.nome) leadDone.kit=selectedKit;
   setLeadStep(3);
-  // Quem já tem login não cria outra senha: usa a conta que já tem.
-  var pwInput=document.getElementById('leadSenha');
-  if(pwInput){ var pwLab=pwInput.closest?pwInput.closest('label'):null; if(pwLab) pwLab.style.display=sbUser?'none':''; pwInput.required=!sbUser; }
+  // As duas caixinhas de senha aparecem sempre, mesmo para quem já tem login.
+  ['leadSenha','leadSenha2'].forEach(function(id){ var el=document.getElementById(id); if(el){ el.required=true; var lab=el.closest?el.closest('label'):null; if(lab) lab.style.display=''; } });
   const c=document.getElementById('cadastroCard'); if(c&&c.scrollIntoView) try{c.scrollIntoView({behavior:'smooth'});}catch(e){} const p=document.getElementById('leadSenha'); if(p) setTimeout(function(){ try{p.focus({preventScroll:true});}catch(e){} },450); }
 async function registerConsultant(e){e.preventDefault();const d={};new FormData(e.target).forEach(function(v,k){ d[k]=v; });
  clearFieldErrors();
@@ -5363,7 +5406,8 @@ async function registerConsultant(e){e.preventDefault();const d={};new FormData(
  if(!(idade>=18)) return fail('nascimento','É preciso ser maior de 18 anos para ser consultor.');
  if(onlyDigits(d.celular).length<10) return fail('celular','Informe um celular/WhatsApp válido, com DDD.');
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email||'')) return fail('email','Informe um e-mail válido.');
- if(!sbUser&&!validPassword(d.senha)) return fail('senha',PASSWORD_RULE_MSG);
+ if(!validConsultantPassword(d.senha)) return fail('senha',CONSULTANT_PASSWORD_RULE_MSG);
+ if(d.senha!==d.senha2) return fail('senha2','As senhas não conferem. Digite a mesma senha nas duas caixinhas.');
  if(leadDone&&leadDone.nome){ leadDone.senha=true; leadDone.kit=selectedKit; }
  let ind=(d.indicador||'').toUpperCase().trim(); d.indicador=ind;
  if(ind&&isSelfReferral(ind,d)){ ind=''; d.indicador=''; }
@@ -6955,7 +6999,7 @@ async function savePhoto(e){
 }
 function comboBullets(k){
   if(k.name==='Básico') return ['3× Vivarth Gold + 1× Body Splash — R$ 419,96 em produtos (economia de R$ 119,97).','Com 20% de desconto, você já entra preparado para vender.','299 PV e link de indicação liberado para começar.','Seu patrocinador ganha R$ 50,00 por este kit.'];
-  if(k.name==='Intermediário') return ['8× Vivarth Gold + 3× Body Splash — R$ 1.139,89 em produtos (economia de R$ 339,90).','Com 30% de desconto, você já entra no jogo dos R$ 1.000.','799 PV — o combo mais escolhido pelos consultores.','Seu patrocinador ganha R$ 200,00 por este kit.'];
+  if(k.name==='Intermediário') return ['8× Vivarth Gold + 3× Body Splash — R$ 1.139,89 em produtos (economia de R$ 339,90).','Com 30% de desconto, você já entra no jogo dos R$ 1.000.','799 PV para começar a construir sua rede.','Seu patrocinador ganha R$ 200,00 por este kit.'];
   return ['15× Vivarth Gold + 6× Body Splash — R$ 2.159,79 em produtos (economia de R$ 1.059,80).','Com 50% de desconto, você garante o maior potencial de lucro.','1.099 PV e o melhor custo por produto da Vivarth.','Seu patrocinador ganha R$ 500,00 por este kit.'];
 }
 function renderOfficeActivation(me){

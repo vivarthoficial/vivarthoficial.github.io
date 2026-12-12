@@ -1061,7 +1061,8 @@ async function fillCheckout(dom, pay, cpf) {
     w.selectKit('Básico');
     w.showLeadStep3();
     const pw = w.document.getElementById('leadSenha');
-    check('senha escondida para quem já tem login', pw.closest('label').style.display === 'none');
+    check('duas caixinhas de senha visíveis mesmo logado', pw.closest('label').style.display !== 'none' && !!w.document.getElementById('leadSenha2') && w.document.getElementById('leadSenha2').closest('label').style.display !== 'none' && /caractere especial/.test(w.document.getElementById('leadStep3').textContent));
+    check('regra do consultor exige maiúscula, número e especial', w.validConsultantPassword('Abc12@')===true && w.validConsultantPassword('Abc123')===false && w.validConsultantPassword('abc12@')===false && w.validConsultantPassword('Abcdef@')===false);
     w.close();
   }
 
@@ -1921,7 +1922,10 @@ async function fillCheckout(dom, pay, cpf) {
     check('fotos protegidas: sem menu de contexto/arrastar, clique normal mantido', /contextmenu/.test(HTML) && /dragstart/.test(HTML) && /-webkit-touch-callout:none/.test(HTML) && w.eval("(function(){var i=document.querySelector('img');var ev=new MouseEvent('contextmenu',{bubbles:true,cancelable:true});i.dispatchEvent(ev);return ev.defaultPrevented})()"));
     check('sacola mostra Entrar e Criar cadastro antes do formulário', (function(){var b=w.document.getElementById('ckAuthBox');var nome=w.document.getElementById('ckNome');return !!b&&/Entrar com e-mail e senha/.test(b.textContent)&&/Criar cadastro/.test(b.textContent)&&(b.compareDocumentPosition(nome)&4)!==0;})());
     check('botões da sacola abrem login e cadastro', w.eval("(function(){showAuthModal('login');var a=document.getElementById('authModal').style.display==='flex'&&document.getElementById('authLoginForm').style.display!=='none';showAuthModal('register');var b=document.getElementById('authRegisterForm').style.display!=='none';closeAuthModal();return a&&b})()"));
+    check('etapas kit/senha/pagamento limpas, sem marketing embaixo', (function(){ w.showLeadStep2(); var vc=w.document.getElementById('view-consultor'); var limpo=vc.classList.contains('lead-clean') && /#view-consultor\.lead-clean main>section:not\(\.lp-hero-form\)\{display:none\}/.test(HTML) && /#view-consultor\.lead-clean \.lp-hero\{display:none\}/.test(HTML); w.setLeadStep(4); var pag=w.document.getElementById('leadForm').style.display==='none' && vc.classList.contains('lead-clean'); w.showLeadStep1(); var volta=!vc.classList.contains('lead-clean') && w.document.getElementById('leadForm').style.display!=='none'; return limpo&&pag&&volta; })());
     check('miniaturas da galeria com alt do produto', /mThumbs[\s\S]{0,200}alt=/.test(HTML));
+    check('kits sem selo mais escolhido/mais vendido', !/Mais escolhido|mais escolhido|kit-tag/.test(HTML));
+    check('kits em carrossel com espiada, setinha piscando, foto reservada e sem patrocinador no card', (function(){ w.renderKits(); var g=w.document.getElementById('kitGrid'); return g.querySelectorAll('.kit-card').length===3 && g.querySelectorAll('.kit-photo').length===3 && !/patrocinador/i.test(g.textContent) && !!w.document.getElementById('kitNext') && w.document.getElementById('kitNext').classList.contains('hint') && w.document.querySelectorAll('#kitDots button').length===3 && /\.kit-card\{flex:0 0 84%/.test(HTML) && /scroll-snap-type:x mandatory/.test(HTML) && /@keyframes kitHint/.test(HTML) && /@media\(min-width:900px\)\{\.kit-grid\{display:grid;grid-template-columns:repeat\(3,1fr\)/.test(HTML) && typeof w.kitGo==='function' && typeof w.kitTo==='function'; })());
     w.close();
   }
 
