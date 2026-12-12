@@ -4675,7 +4675,7 @@ function showModalPhoto(){ const p=PRODUCTS.find(x=>x.id===modalId); const img=d
  var cnt=document.getElementById('mGalCount'); if(cnt){ cnt.classList.toggle('on',multi); cnt.textContent=multi?((modalPhoto+1)+' / '+fotos.length):''; }
  var hint=document.getElementById('mGalHint'); if(hint){ hint.style.display=fotos.length?'':'none'; hint.textContent=window.innerWidth>700?'Clique para ampliar':'Toque para ampliar'; } img.title=window.innerWidth>700?'Clique para ampliar':'Toque para ampliar';
  if(fotos.length){ img.src=safeImgSrc(fotos[modalPhoto]); img.alt=p.name; img.style.display='block';
-   document.getElementById('mThumbs').innerHTML=multi?fotos.map((s,i)=>'<img src="'+esc(safeImgSrc(s))+'" class="'+(i===modalPhoto?'on':'')+'" onclick="modalPhoto='+i+';showModalPhoto()">').join(''):'';
+   document.getElementById('mThumbs').innerHTML=multi?fotos.map((s,i)=>'<img src="'+esc(safeImgSrc(s))+'" alt="'+esc(p.name)+' — foto '+(i+1)+'" class="'+(i===modalPhoto?'on':'')+'" onclick="modalPhoto='+i+';showModalPhoto()">').join(''):'';
  } else { img.style.display='none'; document.getElementById('mThumbs').innerHTML='<span class="phold">VIVARTH</span><p style="font-size:14px;color:#666">Foto em breve.</p>'; }
 }
 function modalGallery(dir){ var p=PRODUCTS.find(x=>x.id===modalId); var fotos=productPhotos(p); if(fotos.length<2) return;

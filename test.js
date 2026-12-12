@@ -1887,6 +1887,7 @@ async function fillCheckout(dom, pay, cpf) {
     check('fotos protegidas: sem menu de contexto/arrastar, clique normal mantido', /contextmenu/.test(HTML) && /dragstart/.test(HTML) && /-webkit-touch-callout:none/.test(HTML) && w.eval("(function(){var i=document.querySelector('img');var ev=new MouseEvent('contextmenu',{bubbles:true,cancelable:true});i.dispatchEvent(ev);return ev.defaultPrevented})()"));
     check('sacola mostra Entrar e Criar cadastro antes do formulário', (function(){var b=w.document.getElementById('ckAuthBox');var nome=w.document.getElementById('ckNome');return !!b&&/Entrar com e-mail e senha/.test(b.textContent)&&/Criar cadastro/.test(b.textContent)&&(b.compareDocumentPosition(nome)&4)!==0;})());
     check('botões da sacola abrem login e cadastro', w.eval("(function(){showAuthModal('login');var a=document.getElementById('authModal').style.display==='flex'&&document.getElementById('authLoginForm').style.display!=='none';showAuthModal('register');var b=document.getElementById('authRegisterForm').style.display!=='none';closeAuthModal();return a&&b})()"));
+    check('miniaturas da galeria com alt do produto', /mThumbs[\s\S]{0,200}alt=/.test(HTML));
     w.close();
   }
 
