@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Vivarth — Beleza que transforma. Oportunidade que realiza.</title>
 <meta name="description" content="Vivarth: perfumes Vivarth Gold, Body Splash, cuidados com a pele e saúde. Feito no Brasil, com fragrâncias importadas, em sua maioria de Dubai. Cadastre-se e compre ou seja um consultor.">
@@ -96,7 +97,7 @@ section{margin:26px 0}h2{font-size:24px;margin:0 0 4px}.sub{color:var(--mut);mar
 .goldPhoto{width:150px;height:180px;object-fit:cover;border-radius:14px;display:block;background:#faf6ec}
 .goldSelNum{display:inline-block;font-size:13px;font-weight:900;letter-spacing:2.5px;color:#111;background:var(--gold2);border-radius:20px;padding:4px 12px}
 .goldSelName{font-size:24px;font-weight:900;line-height:1.15;margin:8px 0 2px;letter-spacing:.2px}
-.goldSelRef{color:#444;font-size:15px;margin:0 0 6px}.goldSelRef b{color:#111}
+.goldInsp strong{font-size:1.15em;font-weight:800;color:#111}.goldSelRef{color:#444;font-size:16px;margin:0 0 6px}.goldSelRef b{color:#111;font-size:19px;font-weight:800;letter-spacing:.2px}
 .goldPrice{font-size:24px;font-weight:900}.goldPrice .old{font-size:15px;color:#999;text-decoration:line-through;font-weight:400}
 .goldMeta{color:var(--mut);font-size:13px;margin-top:2px}
 .goldTabs{display:flex;gap:8px;margin:14px 0 4px}.goldTabs button{flex:1;padding:12px;border:2px solid #111;border-radius:25px;background:#fff;font-weight:900;cursor:pointer;font-size:15px}.goldTabs button.on{background:#111;color:var(--gold2)}
@@ -112,7 +113,7 @@ section{margin:26px 0}h2{font-size:24px;margin:0 0 4px}.sub{color:var(--mut);mar
 .goldSearch input{width:170px;padding:10px;border:1px solid var(--line);border-radius:20px;font-size:15px;text-align:center}
 .goldErr{color:#b00;font-weight:700;min-height:1em;margin:6px 0 0}
 @media(max-width:520px){.goldCard{grid-template-columns:118px 1fr;gap:12px;padding:12px}.goldPhoto{width:118px;height:150px}.goldSelName{font-size:18px}.goldPrice{font-size:21px}}
-@media(min-width:900px){.goldWrap{max-width:880px}.goldHead{padding:28px 24px 22px}.goldHead h1{font-size:34px}.goldCard{grid-template-columns:250px 1fr;gap:28px;padding:24px}.goldPhoto{width:250px;height:310px}.goldSelName{font-size:30px}.goldSelRef{font-size:17px}.goldPrice{font-size:30px}.goldChip{min-width:60px;padding:13px 0;font-size:17px}.goldInfo{padding:20px 24px;font-size:16px}.goldBuy{font-size:18px;padding:18px}}
+@media(min-width:900px){.goldWrap{max-width:880px}.goldHead{padding:28px 24px 22px}.goldHead h1{font-size:34px}.goldCard{grid-template-columns:250px 1fr;gap:28px;padding:24px}.goldPhoto{width:250px;height:310px}.goldSelName{font-size:30px}.goldSelRef{font-size:18px}.goldSelRef b{font-size:22px}.goldPrice{font-size:30px}.goldChip{min-width:60px;padding:13px 0;font-size:17px}.goldInfo{padding:20px 24px;font-size:16px}.goldBuy{font-size:18px;padding:18px}}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
 /* Prateleiras horizontais da loja (estilo Hinode): passar o dedo para o lado */
 .shelf{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:8px;scrollbar-width:thin}
@@ -4664,7 +4665,7 @@ function toast(msg){
   toastTimer=setTimeout(function(){ t.classList.remove('on'); },3000);
 }
 function notifyLaunch(id){ const p=PRODUCTS.find(function(x){ return x.id===id; }); if(!p) return; const list=ls('vivarth_notify',[]); if(!list.includes(id)){ list.push(id); lsSet('vivarth_notify',list); } toast('Pronto! Você será avisado quando “'+p.name+'” lançar.'); render(); }
-function visibleBadges(p){return ((p&&p.badges)||[]).filter(function(b){return !/em breve/i.test(String(b));});} function card(p){var notified=p.comingSoon&&ls('vivarth_notify',[]).includes(p.id);var soldOut=p.stock!=null&&Number(p.stock)<=0;var buy=soldOut?'<button class="buy" disabled style="opacity:.55">Esgotado</button>':(p.comingSoon||!p.price)?'<span class="soon">Lançamento em breve</span>':'<button class="buy" onclick="add(\''+p.id+'\',1)">COMPRAR</button>';var ep=effPrice(p);var cb=isConsultBuy(p);return '<div class="card"><div class="ph" onclick="openModal(\''+p.id+'\')"><button class="fav'+(favs.includes(p.id)?' on':'')+'" aria-label="Favoritar" onclick="toggleFav(\''+p.id+'\',event)">'+(favs.includes(p.id)?'♥':'♡')+'</button>'+(p.price?(cb?'<span class="badge">-'+Math.round(myDisc()*100)+'% consultor</span>':''):'' )+(visibleBadges(p).length?'<span class="prodBadges">'+visibleBadges(p).map(function(b){return '<span class="prodBadge">'+esc(b)+'</span>';}).join('')+'</span>':'')+photoHtml(p)+'</div><div class="bd"><span class="line-label">'+esc(lineLabel(p))+'</span><h3 onclick="openModal(\''+p.id+'\')">'+esc(p.name)+'</h3><span class="old">'+(cb?'de '+br(p.price):'')+'</span><span class="price">'+(ep==null?'':br(ep))+'</span>'+(ep!=null&&ep>0?'<span class="inst">'+instHtml(ep)+'</span>':'')+'<span style="font-size:14px;color:#666">'+(cb?'preço de consultor':'')+'</span>'+(cb&&p.pv?'<span class="pv" title="PV = pontos de volume do consultor">'+p.pv+' PV (pontos de volume)</span>':'')+buy+'</div></div>'}
+function visibleBadges(p){return ((p&&p.badges)||[]).filter(function(b){return !/em breve/i.test(String(b));});} function card(p){var isGold=p.goldNum!=null;var openAct=isGold?'openGold('+p.goldNum+')':'openModal(\''+p.id+'\')';var notified=p.comingSoon&&ls('vivarth_notify',[]).includes(p.id);var soldOut=p.stock!=null&&Number(p.stock)<=0;var buy=soldOut?'<button class="buy" disabled style="opacity:.55">Esgotado</button>':(p.comingSoon||!p.price)?'<span class="soon">Lançamento em breve</span>':(isGold?'<button class="buy" onclick="openGold('+p.goldNum+')">ESCOLHER NÚMERO</button>':'<button class="buy" onclick="add(\''+p.id+'\',1)">COMPRAR</button>');var ep=effPrice(p);var cb=isConsultBuy(p);return '<div class="card"><div class="ph" onclick="'+openAct+'"><button class="fav'+(favs.includes(p.id)?' on':'')+'" aria-label="Favoritar" onclick="toggleFav(\''+p.id+'\',event)">'+(favs.includes(p.id)?'♥':'♡')+'</button>'+(p.price?(cb?'<span class="badge">-'+Math.round(myDisc()*100)+'% consultor</span>':''):'' )+(visibleBadges(p).length?'<span class="prodBadges">'+visibleBadges(p).map(function(b){return '<span class="prodBadge">'+esc(b)+'</span>';}).join('')+'</span>':'')+photoHtml(p)+'</div><div class="bd"><span class="line-label">'+esc(lineLabel(p))+'</span><h3 onclick="'+openAct+'">'+esc(p.name)+'</h3><span class="old">'+(cb?'de '+br(p.price):'')+'</span><span class="price">'+(ep==null?'':br(ep))+'</span>'+(ep!=null&&ep>0?'<span class="inst">'+instHtml(ep)+'</span>':'')+'<span style="font-size:14px;color:#666">'+(cb?'preço de consultor':'')+'</span>'+(cb&&p.pv?'<span class="pv" title="PV = pontos de volume do consultor">'+p.pv+' PV (pontos de volume)</span>':'')+buy+'</div></div>'}
 let goldTabSex='M';
 let goldSelNum=0;
 let goldStripSex=null;
@@ -4687,6 +4688,7 @@ function goldSearch(){ var inp=document.getElementById('goldNumInput');
 }
 function goldStep(d){ var r=goldRange(goldTabSex); var n=goldSelNum+d; if(n<r[0]) n=r[1]; if(n>r[1]) n=r[0]; goldShow(n); }
 function goldBuy(){ var p=goldFind(goldTabSex,goldSelNum); if(p) add(p.id,1); }
+function openGold(num){ goldSelNum=num; goldTabSex=num>=50?'F':'M'; goldStripSex=null; if(location.hash.indexOf('#/linha-gold')===0){ renderGold(); } else { location.hash='#/linha-gold'; } try{ window.scrollTo(0,0); }catch(e){} }
 function renderGoldStrip(){
  var st=document.getElementById('goldStrip'); if(!st) return;
  if(goldStripSex!==goldTabSex){
@@ -4727,7 +4729,7 @@ function goldShow(num){ goldSelNum=num;
  if(elPrice) elPrice.innerHTML=(cb?'<span class="old">de '+br(p.price)+'</span> ':'')+br(ep)+(cb?' <span style="font-size:13px;color:#666">preço de consultor</span>':'');
  if(buy) buy.textContent='COMPRAR O Nº '+pad+' — '+br(ep);
  if(d) d.innerHTML='<div class="goldInfo"><h3>'+label+' — '+sexLabel+' • 100 ml</h3>'
-  +'<p><b>Inspiração:</b> '+esc(p.goldInspired||'')+'</p>'
+  +'<p class="goldInsp"><b>Inspiração:</b> <strong>'+esc(p.goldInspired||'')+'</strong></p>'
   +'<p><b>Notas olfativas:</b> '+esc(p.goldPerfil||'')+'</p>'
   +fragranceProfileHtml(p)
   +'<p>'+esc(p.desc||'')+'</p></div>';
@@ -7222,10 +7224,10 @@ function route(){const h=location.hash||'#/';const prodMatch=h.match(/^#\/produt
  // do site, mesmo para quem chegou direto no produto.
  var _prod=prodMatch?PRODUCTS.find(x=>x.id===prodMatch[1].toLowerCase()):null;
  if(prodMatch&&!overlayStack.length&&!(history.state&&history.state.vivarthOverlay)){
-   overlayBaseHash=(_prod&&isBodySplashCollection(_prod))?'#/body-splash':(_prod&&isSuplemento(_prod))?'#/suplementacao':(_prod&&isCuidado(_prod))?'#/cuidados-pessoais':(_prod&&_prod.autoral)?'#/perfumes-autorais':'#/';
+   overlayBaseHash=(_prod&&_prod.goldNum!=null)?'#/linha-gold':(_prod&&isBodySplashCollection(_prod))?'#/body-splash':(_prod&&isSuplemento(_prod))?'#/suplementacao':(_prod&&isCuidado(_prod))?'#/cuidados-pessoais':(_prod&&_prod.autoral)?'#/perfumes-autorais':'#/';
    try{ history.replaceState(null,'',overlayBaseHash); }catch(e){}
  }
- let view=prodMatch?((_prod&&isBodySplashCollection(_prod))?'bodysplash':(_prod&&isSuplemento(_prod))?'suplementacao':(_prod&&isCuidado(_prod))?'cuidados':(_prod&&_prod.autoral)?'autorais':'loja'):h.startsWith('#/nova-senha')?'nova-senha':h.startsWith('#/perfumes-autorais')?'autorais':h.startsWith('#/linha-gold')?'gold':h.startsWith('#/body-splash')?'bodysplash':h.startsWith('#/suplementacao')?'suplementacao':h.startsWith('#/cuidados-pessoais')?'cuidados':h.startsWith('#/lancamentos')?'lancamentos':h.startsWith('#/consultor')?'consultor':(h.startsWith('#/area-do-dono')||h.startsWith('#/admin'))?'dono':h.startsWith('#/escritorio')?'escritorio':h.startsWith('#/divulgador')?'divulgador':h.startsWith('#/trabalhe')?'trabalho':h.startsWith('#/faq')?'faq':h.startsWith('#/privacidade')?'privacidade':h.startsWith('#/termos')?'termos':h.startsWith('#/trocas')?'trocas':h.startsWith('#/rastrear')?'rastrear':'loja';document.body.classList.toggle('lp-mode',view==='consultor');document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));document.getElementById('view-'+view).classList.add('on');
+ let view=prodMatch?((_prod&&_prod.goldNum!=null)?'gold':(_prod&&isBodySplashCollection(_prod))?'bodysplash':(_prod&&isSuplemento(_prod))?'suplementacao':(_prod&&isCuidado(_prod))?'cuidados':(_prod&&_prod.autoral)?'autorais':'loja'):h.startsWith('#/nova-senha')?'nova-senha':h.startsWith('#/perfumes-autorais')?'autorais':h.startsWith('#/linha-gold')?'gold':h.startsWith('#/body-splash')?'bodysplash':h.startsWith('#/suplementacao')?'suplementacao':h.startsWith('#/cuidados-pessoais')?'cuidados':h.startsWith('#/lancamentos')?'lancamentos':h.startsWith('#/consultor')?'consultor':(h.startsWith('#/area-do-dono')||h.startsWith('#/admin'))?'dono':h.startsWith('#/escritorio')?'escritorio':h.startsWith('#/divulgador')?'divulgador':h.startsWith('#/trabalhe')?'trabalho':h.startsWith('#/faq')?'faq':h.startsWith('#/privacidade')?'privacidade':h.startsWith('#/termos')?'termos':h.startsWith('#/trocas')?'trocas':h.startsWith('#/rastrear')?'rastrear':'loja';document.body.classList.toggle('lp-mode',view==='consultor');document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));document.getElementById('view-'+view).classList.add('on');
  const ind=parseIndicador();
  if(ind){ const banner=document.getElementById('sponsorBanner'); const avBar=document.getElementById('sponsorAvatarBar'); if(avBar) avBar.textContent='V'; document.getElementById('sponsorText').innerHTML='Consultor(a): <b>'+esc(ind)+'</b>'; updateSponsorBar();
   // A faixa só aparece depois que o nome do patrocinador resolve — o
@@ -7241,7 +7243,7 @@ function route(){const h=location.hash||'#/';const prodMatch=h.match(/^#\/produt
  if(anchorMatch){ var aEl=document.getElementById(anchorMatch[1]); if(aEl&&aEl.scrollIntoView) aEl.scrollIntoView(); }
  else if(overlaySkipScroll){ overlaySkipScroll=false; }
  else window.scrollTo(0,0);
- if(prodMatch) openModal(prodMatch[1].toLowerCase());}
+ if(prodMatch){ if(_prod&&_prod.goldNum!=null) openGold(_prod.goldNum); else openModal(prodMatch[1].toLowerCase()); }}
 const _li=document.getElementById('leadIndicador'); if(_li) _li.addEventListener('input',queueSponsorLookup);
 window.addEventListener('hashchange',route);var _nav=document.querySelector('nav'); if(_nav) _nav.addEventListener('click',function(e){ if(e.target&&e.target.tagName==='A') _nav.classList.remove('open'); });route(); sbInit(); if(!ls('vivarth_cookies_ok',false)) document.getElementById('cookieBar').classList.add('on');heroInit(); shelfInit(); benefitsInit(); updateTopFrete();
 

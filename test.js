@@ -573,6 +573,10 @@ async function fillCheckout(dom, pay, cpf) {
     check('Linha Gold: layout desktop separado e mobile compacto', /@media\(min-width:900px\)\{\.goldWrap\{max-width:880px\}/.test(HTML) && /@media\(max-width:520px\)\{\.goldCard\{grid-template-columns:118px/.test(HTML));
     check('Linha Gold: 100 números a R$ 119,99', w.eval('PRODUCTS.filter(function(p){return p.goldNum!=null}).length') === 100 && w.eval('PRODUCTS.filter(function(p){return p.goldNum!=null&&p.price===119.99}).length') === 100);
     w.location.hash = '#/'; w.route(); await sleep(20);
+    check('cards Gold da home/busca levam à Linha Gold nova (sem modal antigo)', /openGold\(0\)/.test(w.document.getElementById('shelfPara').innerHTML) && /ESCOLHER NÚMERO/.test(w.document.getElementById('shelfPara').innerHTML) && !/openModal\('gold0/.test(w.document.getElementById('shelfPara').innerHTML) && !!w.document.querySelector('nav a[href="#/linha-gold"]') && !!w.document.querySelector('footer a[href="#/linha-gold"]'));
+    w.openGold(52); await sleep(30);
+    check('openGold(52) abre Linha Gold no feminino Nº 52', w.location.hash === '#/linha-gold' && w.document.getElementById('view-gold').classList.contains('on') && /Nº 52/.test(w.document.getElementById('goldSelName').textContent));
+    w.location.hash = '#/'; w.route(); await sleep(20);
     check('prateleira Body Splash Collection só com os 3', w.document.querySelectorAll('#shelfBodySplash .card').length === 3 && /Golden Bee/.test(w.document.getElementById('shelfBodySplash').textContent));
     check('prateleira Kits e Presentes', w.document.querySelectorAll('#shelfKits .card').length >= 1);
 
