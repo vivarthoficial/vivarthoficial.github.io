@@ -1175,7 +1175,7 @@ img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit
 <div class="hActions"><button type="button" class="accountBtn" onclick="headerAccount()" aria-label="Entre ou cadastre-se"><small id="accountSmall">Olá, entre ou</small><b id="accountBig">cadastre-se</b></button><button type="button" class="hIconBtn favBtn" onclick="showFavs()" aria-label="Favoritos">♡ <span class="hlab">Favoritos</span> <span class="badge" id="favN" style="display:none">0</span></button><button type="button" class="hIconBtn cart" onclick="toggleCart(true)" aria-label="Sacola"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg> <span class="badge" id="cartN" style="display:none">0</span></button></div>
 </header>
 <nav><div>
-<a class="menuOnly" href="#" onclick="document.querySelector('nav').classList.remove('open');return false;" aria-label="Fechar menu">✕ Fechar</a><a class="menuOnly" href="#" onclick="document.querySelector('nav').classList.remove('open');headerAccount();return false;">Entre ou Cadastre-se</a><a class="menuOnly" href="#/consultor">Quero ser consultor</a><a class="menuOnly" href="#/escritorio">Escritório Virtual</a><a href="#/lancamentos">Lançamentos</a><span class="navGroup" id="navPerfumes"><button type="button" class="navGroupBtn" aria-expanded="false" onclick="toggleNavGroup(this)">Perfumes <span aria-hidden="true">▾</span></button><span class="navSub"><a href="#/perfumes-autorais">Viva Art — Autorais</a><a href="#/linha-gold">Linha Gold 00–99</a><a href="#/body-splash">Body Splash Collection</a><a href="#/?cat=Perfumes">Ver todos os perfumes</a></span></span>
+<a class="menuOnly" href="#" onclick="document.querySelector('nav').classList.remove('open');return false;" aria-label="Fechar menu">✕ Fechar</a><a class="menuOnly" href="#" onclick="document.querySelector('nav').classList.remove('open');headerAccount();return false;">Entre ou Cadastre-se</a><a class="menuOnly" href="#/consultor">Quero ser consultor</a><a class="menuOnly" href="#/escritorio">Escritório Virtual</a><a href="#/lancamentos">Lançamentos</a><span class="navGroup" id="navPerfumes"><button type="button" class="navGroupBtn" aria-expanded="false" onclick="toggleNavGroup(this)">Perfumes <span aria-hidden="true">▾</span></button><span class="navSub"><a href="#/perfumes-autorais">Viva Art — Autorais</a><a href="#/linha-gold">Linha Gold 00–99</a><a href="#/body-splash">Body Splash Collection</a><a href="#/todos-os-produtos">Ver todos os produtos</a></span></span>
 </div></nav>
 <div id="sponsorBanner" style="display:none"><div class="sp-bar"><span class="sp-avatar" id="sponsorAvatarBar">V</span><div class="sp-main"><span id="sponsorText"></span><div class="sp-ship"><div class="sp-shipbar"><div id="sponsorShipBar" style="width:0%"></div></div><span id="sponsorShipText"></span></div></div><a class="sp-cta" href="#/consultor">SEJA UM CONSULTOR</a><button class="sp-close" onclick="clearSponsor()" aria-label="Fechar faixa do consultor">✕</button></div></div>
 
@@ -1247,6 +1247,12 @@ img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit
 <div id="view-bodysplash" class="view"><main>
 <div class="autoral-hero"><h1>BODY SPLASH COLLECTION</h1><p>Linha premium • 200 ml — fragrâncias exclusivas da coleção, diferentes da linha Body Splash comum.</p></div>
 <section><div class="grid" id="bsGrid"></div><div id="bsEmpty"></div></section>
+</main></div>
+
+<!-- TODOS OS PRODUTOS (organizados por linha, só o que está à venda) -->
+<div id="view-todos" class="view"><main>
+<div class="autoral-hero"><h1>TODOS OS PRODUTOS</h1><p>Tudo o que está à venda na Vivarth, organizado por linha.</p></div>
+<div id="todosSections"></div>
 </main></div>
 
 <!-- SUPLEMENTAÇÃO -->
@@ -3660,6 +3666,27 @@ async function loadDbProducts(){
 }
 function isBodySplash(p){ return !!p&&(p.cat==='Body Splash'||p.cat==='Body Splash Collection'||p.collection==='body-splash'); }
 function isBodySplashCollection(p){ return !!p&&(p.cat==='Body Splash Collection'||p.line==='Body Splash Collection'); }
+function renderTodos(){
+  var box=document.getElementById('todosSections'); if(!box) return;
+  function buyable(p){ return !!p.price && !p.comingSoon; }
+  var goldM=PRODUCTS.find(function(p){return p.goldNum===0;});
+  var goldF=PRODUCTS.find(function(p){return p.goldNum===50;});
+  var viva=PRODUCTS.filter(function(p){return p.autoral&&buyable(p);});
+  var bs=PRODUCTS.filter(function(p){return isBodySplashCollection(p)&&buyable(p);});
+  var outros=PRODUCTS.filter(function(p){return buyable(p)&&p.goldNum==null&&!p.autoral&&!isBodySplashCollection(p);});
+  function section(title,sub,list,extra){
+    if(!list.length&&!extra) return '';
+    return '<section><h2 class="homeHeading" style="margin:34px 0 4px">'+title+'</h2><p class="sub" style="margin:0 0 14px">'+sub+'</p>'
+      +(list.length?'<div class="grid">'+list.map(card).join('')+'</div>':'')+(extra||'')+'</section>';
+  }
+  var goldCards=[goldM,goldF].filter(Boolean);
+  box.innerHTML=
+    section('Linha Gold','100 fragrâncias numeradas de 00 a 99 • 100 ml — escolha o seu número.',goldCards,
+      '<p style="text-align:center;margin:16px 0 6px"><a class="btn gold" href="#/linha-gold">ESCOLHER MEU NÚMERO GOLD</a></p>')
+    +section('Viva Art — Autorais','Perfumes autorais Vivarth • 50 ml.',viva)
+    +section('Body Splash Collection','200 ml — fragrâncias exclusivas da coleção.',bs)
+    +section('Mais produtos','Outros produtos à venda na Vivarth.',outros);
+}
 function renderBodySplash(){
   var grid=document.getElementById('bsGrid'), empty=document.getElementById('bsEmpty');
   if(!grid||!empty) return;
@@ -7557,7 +7584,7 @@ function route(){const h=location.hash||'#/';const prodMatch=h.match(/^#\/produt
    overlayBaseHash=(_prod&&_prod.goldNum!=null)?'#/linha-gold':(_prod&&isBodySplashCollection(_prod))?'#/body-splash':(_prod&&isSuplemento(_prod))?'#/suplementacao':(_prod&&isCuidado(_prod))?'#/cuidados-pessoais':(_prod&&_prod.autoral)?'#/perfumes-autorais':'#/';
    try{ history.replaceState(null,'',overlayBaseHash); }catch(e){}
  }
- let view=prodMatch?((_prod&&_prod.goldNum!=null)?'gold':(_prod&&isBodySplashCollection(_prod))?'bodysplash':(_prod&&isSuplemento(_prod))?'suplementacao':(_prod&&isCuidado(_prod))?'cuidados':(_prod&&_prod.autoral)?'autorais':'loja'):h.startsWith('#/nova-senha')?'nova-senha':h.startsWith('#/perfumes-autorais')?'autorais':h.startsWith('#/linha-gold')?'gold':h.startsWith('#/body-splash')?'bodysplash':h.startsWith('#/suplementacao')?'suplementacao':h.startsWith('#/cuidados-pessoais')?'cuidados':h.startsWith('#/lancamentos')?'lancamentos':h.startsWith('#/consultor')?'consultor':(h.startsWith('#/area-do-dono')||h.startsWith('#/admin'))?'dono':h.startsWith('#/escritorio')?'escritorio':h.startsWith('#/divulgador')?'divulgador':h.startsWith('#/trabalhe')?'trabalho':h.startsWith('#/faq')?'faq':h.startsWith('#/privacidade')?'privacidade':h.startsWith('#/termos')?'termos':h.startsWith('#/trocas')?'trocas':h.startsWith('#/rastrear')?'rastrear':'loja';document.body.classList.toggle('lp-mode',view==='consultor');document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));document.getElementById('view-'+view).classList.add('on');
+ let view=prodMatch?((_prod&&_prod.goldNum!=null)?'gold':(_prod&&isBodySplashCollection(_prod))?'bodysplash':(_prod&&isSuplemento(_prod))?'suplementacao':(_prod&&isCuidado(_prod))?'cuidados':(_prod&&_prod.autoral)?'autorais':'loja'):h.startsWith('#/nova-senha')?'nova-senha':h.startsWith('#/perfumes-autorais')?'autorais':h.startsWith('#/linha-gold')?'gold':h.startsWith('#/body-splash')?'bodysplash':h.startsWith('#/suplementacao')?'suplementacao':h.startsWith('#/cuidados-pessoais')?'cuidados':h.startsWith('#/todos-os-produtos')?'todos':h.startsWith('#/lancamentos')?'lancamentos':h.startsWith('#/consultor')?'consultor':(h.startsWith('#/area-do-dono')||h.startsWith('#/admin'))?'dono':h.startsWith('#/escritorio')?'escritorio':h.startsWith('#/divulgador')?'divulgador':h.startsWith('#/trabalhe')?'trabalho':h.startsWith('#/faq')?'faq':h.startsWith('#/privacidade')?'privacidade':h.startsWith('#/termos')?'termos':h.startsWith('#/trocas')?'trocas':h.startsWith('#/rastrear')?'rastrear':'loja';document.body.classList.toggle('lp-mode',view==='consultor');document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));document.getElementById('view-'+view).classList.add('on');
  const ind=parseIndicador();
  if(ind){ const banner=document.getElementById('sponsorBanner'); const avBar=document.getElementById('sponsorAvatarBar'); if(avBar) avBar.textContent='V'; document.getElementById('sponsorText').innerHTML='Consultor(a): <b>'+esc(ind)+'</b>'; updateSponsorBar();
   // A faixa só aparece depois que o nome do patrocinador resolve — o
@@ -7570,8 +7597,8 @@ function route(){const h=location.hash||'#/';const prodMatch=h.match(/^#\/produt
   const li=document.getElementById('leadIndicador'); if(li) li.value=ind; }
  if(h.indexOf('cat=')>=0){ var _qEl=document.getElementById('q'); if(_qEl) _qEl.value=''; }
  document.querySelectorAll('nav a').forEach(function(a){ var href=a.getAttribute('href')||''; a.classList.toggle('on', href===h || (view==='gold'&&href==='#/linha-gold') || (view==='bodysplash'&&href==='#/body-splash') || (view==='autorais'&&href==='#/perfumes-autorais') || (view==='suplementacao'&&href==='#/suplementacao') || (view==='cuidados'&&href==='#/cuidados-pessoais') || (view==='lancamentos'&&href==='#/lancamentos') || (view==='consultor'&&href==='#/consultor') || (view==='escritorio'&&href==='#/escritorio')); });
- var _titles={loja:'Vivarth — Sua fragrância, sua marca, seu negócio.',autorais:'Viva Art — Perfumes Autorais | Vivarth',gold:'Coleção Vivarth Gold | Vivarth',bodysplash:'Body Splash Collection | Vivarth',suplementacao:'Suplementação | Vivarth',cuidados:'Cuidados Pessoais | Vivarth',lancamentos:'Lançamentos | Vivarth',consultor:'Seja um Consultor Vivarth',escritorio:'Escritório Virtual | Vivarth',rastrear:'Rastrear Pedido | Vivarth',faq:'Perguntas Frequentes | Vivarth',termos:'Termos de Uso | Vivarth',privacidade:'Política de Privacidade | Vivarth',trocas:'Trocas e Devoluções | Vivarth'}; if(_titles[view]) document.title=_titles[view];
- render(); if(view==='autorais') renderAutorais(); if(view==='gold') renderGold(); if(view==='bodysplash') renderBodySplash(); if(view==='suplementacao') renderSuplementacao(); if(view==='cuidados') renderCuidados(); if(view==='lancamentos') renderLancamentos(); if(view==='escritorio') renderOffice(); if(view==='dono') renderOwner(); if(view==='consultor'){ renderKits(); renderSim(); sim(); restoreLeadDraft(); prefillLeadFromCustomer(); if(ind) lookupSponsor(ind); }
+ var _titles={loja:'Vivarth — Sua fragrância, sua marca, seu negócio.',autorais:'Viva Art — Perfumes Autorais | Vivarth',gold:'Coleção Vivarth Gold | Vivarth',bodysplash:'Body Splash Collection | Vivarth',suplementacao:'Suplementação | Vivarth',cuidados:'Cuidados Pessoais | Vivarth',todos:'Todos os Produtos | Vivarth',lancamentos:'Lançamentos | Vivarth',consultor:'Seja um Consultor Vivarth',escritorio:'Escritório Virtual | Vivarth',rastrear:'Rastrear Pedido | Vivarth',faq:'Perguntas Frequentes | Vivarth',termos:'Termos de Uso | Vivarth',privacidade:'Política de Privacidade | Vivarth',trocas:'Trocas e Devoluções | Vivarth'}; if(_titles[view]) document.title=_titles[view];
+ render(); if(view==='autorais') renderAutorais(); if(view==='gold') renderGold(); if(view==='bodysplash') renderBodySplash(); if(view==='suplementacao') renderSuplementacao(); if(view==='cuidados') renderCuidados(); if(view==='todos') renderTodos(); if(view==='lancamentos') renderLancamentos(); if(view==='escritorio') renderOffice(); if(view==='dono') renderOwner(); if(view==='consultor'){ renderKits(); renderSim(); sim(); restoreLeadDraft(); prefillLeadFromCustomer(); if(ind) lookupSponsor(ind); }
  var anchorMatch=h.match(/^#(sec[A-Za-z0-9_-]+)$/);
  if(anchorMatch){ var aEl=document.getElementById(anchorMatch[1]); if(aEl&&aEl.scrollIntoView) aEl.scrollIntoView(); }
  else if(overlaySkipScroll){ overlaySkipScroll=false; }
