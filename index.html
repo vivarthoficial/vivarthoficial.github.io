@@ -1097,10 +1097,10 @@ footer.siteFooter a:hover{text-decoration:none;color:#8a6d00}
    mesmo padrão das outras + 4 imagens lado a lado, passar o dedo e
    carrossel automático, sem clique/link. */
 .sigiloStrip{margin:34px 0 12px;border-radius:10px}
-.sigiloShowcase{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:8px;scrollbar-width:none}
+.sigiloShowcase{display:flex;gap:12px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:8px;scrollbar-width:none;overscroll-behavior-x:contain}
 .sigiloShowcase::-webkit-scrollbar{display:none}
-.sigiloShowcase img{flex:0 0 min(72%,320px);scroll-snap-align:start;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;pointer-events:none;user-select:none;-webkit-user-drag:none}
-@media(min-width:900px){.sigiloShowcase img{flex-basis:calc(25% - 9px)}}
+.sigiloShowcase img{flex:0 0 min(56%,250px);width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;pointer-events:none;user-select:none;-webkit-user-drag:none}
+@media(min-width:900px){.sigiloShowcase img{flex-basis:min(19%,250px)}}
 /* Letreiro LANÇAMENTOS + cupom ticket (pedido do dono 11/12/2026):
    mesmo letreiro de cima (caixinha, letra, velocidade), não clicável. */
 .launchStrip{margin:34px 0 0;border-radius:10px}
@@ -7392,19 +7392,30 @@ function sigiloShowcaseInit(){
   var el=document.getElementById('sigiloShowcase');
   if(!el||el.dataset.sigiloInit) return;
   el.dataset.sigiloInit='1';
-  var paused=false, resume=null;
-  function pause(){ paused=true; if(resume) clearTimeout(resume); resume=setTimeout(function(){paused=false;},4000); }
-  el.addEventListener('touchstart',pause,{passive:true});
-  el.addEventListener('pointerdown',pause);
-  el.addEventListener('mouseenter',function(){paused=true;});
-  el.addEventListener('mouseleave',function(){paused=false;});
-  setInterval(function(){
-    if(paused||document.hidden||!el.isConnected) return;
-    var img=el.querySelector('img'); if(!img) return;
-    var step=img.getBoundingClientRect().width+12;
-    if(el.scrollLeft+el.clientWidth>=el.scrollWidth-10){ if(el.scrollTo) el.scrollTo({left:0,behavior:'smooth'}); else el.scrollLeft=0; }
-    else if(el.scrollBy) { el.scrollBy({left:step,behavior:'smooth'}); } else { el.scrollLeft+=step; }
-  },3000);
+  var originals=Array.prototype.slice.call(el.querySelectorAll('img'));
+  if(!originals.length) return;
+  originals.forEach(function(img){ var c=img.cloneNode(true); c.alt=''; c.setAttribute('aria-hidden','true'); el.appendChild(c); });
+  el.scrollLeft=0;
+  var touching=false,last=null;
+  el.addEventListener('touchstart',function(){touching=true;},{passive:true});
+  el.addEventListener('touchend',function(){touching=false;},{passive:true});
+  el.addEventListener('touchcancel',function(){touching=false;},{passive:true});
+  el.addEventListener('pointerdown',function(){touching=true;});
+  window.addEventListener('pointerup',function(){touching=false;});
+  function loopWidth(){ var imgs=el.querySelectorAll('img'); if(imgs.length<5) return 0; return imgs[4].offsetLeft-imgs[0].offsetLeft; }
+  function tick(ts){
+    if(!el.isConnected) return;
+    if(last===null) last=ts;
+    var dt=Math.min(50,ts-last); last=ts;
+    var loop=loopWidth();
+    if(loop>0){
+      if(!touching && !document.hidden) el.scrollLeft+=dt*0.06;
+      if(el.scrollLeft>=loop) el.scrollLeft-=loop;
+      else if(el.scrollLeft<0) el.scrollLeft+=loop;
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
 }
 function benefitsInit(){/* letreiro contínuo em CSS (benefitsMarquee); sem intervalo nem clique */}
 function shelfInit(){document.querySelectorAll('.shelf').forEach(function(sh){if(sh.dataset.shelfInit)return;sh.dataset.shelfInit='1';var wrap=document.createElement('div');wrap.className='shelfWrap';sh.parentNode.insertBefore(wrap,sh);wrap.appendChild(sh);var prev=document.createElement('button');prev.type='button';prev.className='shelfArrow prev';prev.setAttribute('aria-label','Produtos anteriores');prev.textContent='‹';prev.onclick=function(){sh.scrollBy({left:-Math.max(240,sh.clientWidth*0.8),behavior:'smooth'});};var next=document.createElement('button');next.type='button';next.className='shelfArrow next';next.setAttribute('aria-label','Próximos produtos');next.textContent='›';next.onclick=function(){sh.scrollBy({left:Math.max(240,sh.clientWidth*0.8),behavior:'smooth'});};wrap.appendChild(prev);wrap.appendChild(next);var dots=document.createElement('div');dots.className='shelfDots';dots.setAttribute('aria-hidden','true');wrap.appendChild(dots);var paint=function(){var n=Math.max(1,Math.ceil(sh.scrollWidth/Math.max(1,sh.clientWidth)));var cur=Math.min(n-1,Math.round(sh.scrollLeft/Math.max(1,sh.clientWidth)));var h='';for(var i=0;i<n;i++)h+='<i class="'+(i===cur?'on':'')+'"></i>';dots.innerHTML=h;};sh.addEventListener('scroll',paint,{passive:true});paint();});
