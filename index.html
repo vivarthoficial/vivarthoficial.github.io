@@ -1150,6 +1150,21 @@ footer .foot b{font-weight:800;letter-spacing:1.5px}
 
 /* Protecao de fotos (dono 11/12/2026): sem baixar pelo clique/toque longo/arrastar */
 img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+
+/* Menu resumido (13/12/2026): poucos itens principais; as linhas de
+   perfume ficam dentro de "Perfumes", como pediu o dono. */
+.navGroup{position:relative;display:inline-flex}
+.navGroupBtn{background:none;border:none;cursor:pointer;font:inherit;font-weight:800;font-size:14px;text-transform:uppercase;padding:13px 16px;color:inherit;display:inline-flex;align-items:center;gap:6px;min-height:48px}
+.navSub{display:none;position:absolute;top:100%;left:0;z-index:90;background:#111;min-width:240px;flex-direction:column;box-shadow:0 14px 30px rgba(0,0,0,.28);border-radius:0 0 12px 12px;overflow:hidden}
+.navGroup.open .navSub{display:flex}
+.navSub a{color:#fff!important;padding:13px 18px;text-transform:none;font-size:15px;white-space:nowrap}
+.navSub a:hover{background:var(--gold2);color:#111!important}
+@media(max-width:900px){
+ .navGroup{display:block;width:100%}
+ .navGroupBtn{width:100%;justify-content:space-between;padding:15px 22px;color:#111;text-align:left}
+ .navSub{position:static;box-shadow:none;border-radius:0;background:#fff3d6;min-width:0}
+ .navSub a{color:#111!important;padding:13px 22px 13px 40px;border-bottom:1px solid #e8dfc9}
+}
 </style>
 </head>
 <body>
@@ -1160,7 +1175,7 @@ img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit
 <div class="hActions"><button type="button" class="accountBtn" onclick="headerAccount()" aria-label="Entre ou cadastre-se"><small id="accountSmall">Olá, entre ou</small><b id="accountBig">cadastre-se</b></button><button type="button" class="hIconBtn favBtn" onclick="showFavs()" aria-label="Favoritos">♡ <span class="hlab">Favoritos</span> <span class="badge" id="favN" style="display:none">0</span></button><button type="button" class="hIconBtn cart" onclick="toggleCart(true)" aria-label="Sacola"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg> <span class="badge" id="cartN" style="display:none">0</span></button></div>
 </header>
 <nav><div>
-<a class="menuOnly" href="#" onclick="document.querySelector('nav').classList.remove('open');return false;" aria-label="Fechar menu">✕ Fechar</a><a class="menuOnly" href="#" onclick="document.querySelector('nav').classList.remove('open');headerAccount();return false;">Entre ou Cadastre-se</a><a class="menuOnly" href="#/consultor" onclick="document.querySelector('nav').classList.remove('open')">Quero ser consultor</a><a class="menuOnly" href="#/escritorio" onclick="document.querySelector('nav').classList.remove('open')">Escritório Virtual</a><a class="menuOnly" href="#" onclick="document.querySelector('nav').classList.remove('open');showFavs();return false;">Favoritos</a><a href="#/lancamentos">Lançamentos</a><a href="#/perfumes-autorais">Viva Art</a><a href="#/linha-gold">Linha Gold</a><a href="#/body-splash">Body Splash Collection</a><a href="#/?cat=Perfumes">Perfumes</a><a href="#/?cat=Perfumes de Nicho">Perfumes de Nicho</a><a href="#/?cat=Perfumes Exclusivos">Perfumes Exclusivos</a><a href="#/?cat=Body Splash">Body Splash</a><a href="#/suplementacao">Suplementação</a><a href="#/cuidados-pessoais">Cuidados Pessoais</a><a href="#/?cat=Maquiagem">Maquiagem</a><a href="#/?cat=Vivarth Store">Vivarth Store</a><a href="#/?cat=Kits">Kits e Presentes</a><a href="#/?cat=Linhas">Linhas</a>
+<a class="menuOnly" href="#" onclick="document.querySelector('nav').classList.remove('open');return false;" aria-label="Fechar menu">✕ Fechar</a><a class="menuOnly" href="#" onclick="document.querySelector('nav').classList.remove('open');headerAccount();return false;">Entre ou Cadastre-se</a><a class="menuOnly" href="#/consultor">Quero ser consultor</a><a class="menuOnly" href="#/escritorio">Escritório Virtual</a><a href="#/lancamentos">Lançamentos</a><span class="navGroup" id="navPerfumes"><button type="button" class="navGroupBtn" aria-expanded="false" onclick="toggleNavGroup(this)">Perfumes <span aria-hidden="true">▾</span></button><span class="navSub"><a href="#/perfumes-autorais">Viva Art — Autorais</a><a href="#/linha-gold">Linha Gold 00–99</a><a href="#/?cat=Perfumes">Ver todos os perfumes</a></span></span><a href="#/body-splash">Body Splash</a><a href="#/cuidados-pessoais">Cuidados Pessoais</a><a href="#/suplementacao">Suplementação</a><a href="#/?cat=Kits">Kits e Presentes</a>
 </div></nav>
 <div id="sponsorBanner" style="display:none"><div class="sp-bar"><span class="sp-avatar" id="sponsorAvatarBar">V</span><div class="sp-main"><span id="sponsorText"></span><div class="sp-ship"><div class="sp-shipbar"><div id="sponsorShipBar" style="width:0%"></div></div><span id="sponsorShipText"></span></div></div><a class="sp-cta" href="#/consultor">SEJA UM CONSULTOR</a><button class="sp-close" onclick="clearSponsor()" aria-label="Fechar faixa do consultor">✕</button></div></div>
 
@@ -7522,6 +7537,7 @@ window.addEventListener('popstate',function(e){
   } else overlayEntryActive=false;
 });
 function go(h){location.hash=h;}
+function toggleNavGroup(btn){ var g=btn.parentElement; var open=g.classList.toggle('open'); btn.setAttribute('aria-expanded',open?'true':'false'); }
 function submitSearch(){ render(); var el=document.getElementById('secProdutos'); if(el){ el.style.display='block'; try{ el.scrollIntoView({behavior:'smooth'}); }catch(e){} } }
 function headerAccount(){ if(typeof sbUser!=='undefined'&&sbUser){ go('#/escritorio'); } else { showAuthModal('login'); } }
 function updateHeaderAccount(){ var sm=document.getElementById('accountSmall'), bg=document.getElementById('accountBig'); if(!sm||!bg) return; if(typeof sbUser!=='undefined'&&sbUser){ sm.textContent='Minha conta'; bg.textContent='Escritório Virtual'; } else { sm.textContent='Olá, entre ou'; bg.textContent='cadastre-se'; } }
@@ -7561,7 +7577,7 @@ function route(){const h=location.hash||'#/';const prodMatch=h.match(/^#\/produt
  else window.scrollTo(0,0);
  if(prodMatch){ if(_prod&&_prod.goldNum!=null) openGold(_prod.goldNum); else openModal(prodMatch[1].toLowerCase()); }}
 const _li=document.getElementById('leadIndicador'); if(_li) _li.addEventListener('input',queueSponsorLookup);
-window.addEventListener('hashchange',route);var _nav=document.querySelector('nav'); if(_nav) _nav.addEventListener('click',function(e){ if(e.target&&e.target.tagName==='A') _nav.classList.remove('open'); });route(); sbInit(); if(!ls('vivarth_cookies_ok',false)) document.getElementById('cookieBar').classList.add('on');heroInit(); shelfInit(); benefitsInit(); updateTopFrete();
+window.addEventListener('hashchange',route);var _nav=document.querySelector('nav'); if(_nav) _nav.addEventListener('click',function(e){ if(e.target&&e.target.tagName==='A'){ _nav.classList.remove('open'); var _g=document.getElementById('navPerfumes'); if(_g) _g.classList.remove('open'); } });route(); sbInit(); if(!ls('vivarth_cookies_ok',false)) document.getElementById('cookieBar').classList.add('on');heroInit(); shelfInit(); benefitsInit(); updateTopFrete();
 
 /* Scroll reveal (Seja Consultor): o conteúdo nasce VISÍVEL no CSS. Só aqui o
    JS esconde temporariamente e revela ao entrar na tela — sem JS, nada some.
