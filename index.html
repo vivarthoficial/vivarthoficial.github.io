@@ -2211,6 +2211,23 @@ function ckCpfCheck(){ var el=document.getElementById('ckCpf'),ok=document.getEl
   ok.style.display=validCpf(onlyDigits(el.value))?'block':'none'; }
 function ckSemNumeroToggle(){ var c=document.getElementById('ckSemNumero'),n=document.getElementById('ckNumero'); if(!c||!n) return;
   n.disabled=c.checked; if(c.checked) n.value='S/N'; else if(n.value==='S/N') n.value=''; }
+function ckAddressMissing(){
+  var g=function(id){ var el=document.getElementById(id); return el?el.value.trim():''; };
+  if(onlyDigits(g('ckCep')).length!==8) return {id:'ckCep',msg:'Informe o CEP de entrega (8 números) para continuar.'};
+  if(!g('ckEnd')) return {id:'ckEnd',msg:'Informe a rua/avenida de entrega para continuar.'};
+  var sem=document.getElementById('ckSemNumero');
+  if(!(sem&&sem.checked)&&!g('ckNumero')) return {id:'ckNumero',msg:'Informe o número do endereço (ou marque Sem número) para continuar.'};
+  if(!g('ckBairro')) return {id:'ckBairro',msg:'Informe o bairro de entrega para continuar.'};
+  if(!g('ckCidade')) return {id:'ckCidade',msg:'Informe a cidade de entrega para continuar.'};
+  if(!/^[A-Za-z]{2}$/.test(g('ckUf'))) return {id:'ckUf',msg:'Informe a UF de entrega (2 letras) para continuar.'};
+  return null;
+}
+function ckShowSub(n){ ckSub=n;
+  [1,2,3].forEach(function(i){ var el=document.getElementById('ckSub'+i); if(el) el.style.display=i===n?'block':'none'; });
+  var fill=document.getElementById('ckProgFill'),txt=document.getElementById('ckProgTxt');
+  if(fill) fill.style.width=(n*33.33)+'%';
+  if(txt) txt.textContent='Etapa '+n+' de 3 \u00b7 '+['','Dados pessoais','Entrega','Pagamento'][n];
+}
 function ckGoSub(n){
   var err1=document.getElementById('ckSub1Err'),err2=document.getElementById('ckSub2Err');
   if(n===2){ var email=(document.getElementById('ckEmail')||{}).value||'',nome=(document.getElementById('ckNome')||{}).value||'',
@@ -2218,8 +2235,8 @@ function ckGoSub(n){
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())||!nome.trim()||onlyDigits(fone).length<10||!validCpf(cpf)){
       if(err1) err1.textContent='Confira e-mail, nome, celular com DDD e CPF válido para continuar.'; return; }
     if(err1) err1.textContent=''; }
-  if(n===3){ var cep=onlyDigits((document.getElementById('ckCep')||{}).value||''),rua=(document.getElementById('ckEnd')||{}).value||'';
-    if(cep.length!==8||!rua.trim()){ if(err2) err2.textContent='Digite o CEP e confira a rua para continuar.'; return; }
+  if(n===3){ var falta=ckAddressMissing();
+    if(falta){ ckShowSub(2); if(err2) err2.textContent=falta.msg; var fe=document.getElementById(falta.id); if(fe){ if(fe.scrollIntoView)fe.scrollIntoView({block:'center'}); fe.focus(); } return; }
     if(err2) err2.textContent=''; ckFillResume(); }
   ckSub=n;
   [1,2,3].forEach(function(i){ var el=document.getElementById('ckSub'+i); if(el) el.style.display=i===n?'block':'none'; });
@@ -5245,7 +5262,7 @@ function sanitizeCart(){var before=cart.length;cart=(Array.isArray(cart)?cart:[]
 
 let cartStep=1;
 function cartApplyStep(){[1,2,3].forEach(function(n){var el=document.getElementById('ckStep'+n);if(el)el.style.display=(n===cartStep)?'':'none';});document.querySelectorAll('#ckSteps span').forEach(function(sp){sp.classList.toggle('on',Number(sp.getAttribute('data-ckstep'))===cartStep);});var d=document.getElementById('drawer');if(d)d.scrollTop=0;}
-function cartGoStep(n){if(n>1&&!cart.length){cartStep=1;cartApplyStep();return;}if(n===3&&typeof sb!=='undefined'&&sb&&!sbUser){cartStep=2;cartApplyStep();updateCkAuthBox();showAuthModal('login');return;}cartStep=n;updateCkAuthBox();if(n===3)prefillCheckout();cartApplyStep();}
+function cartGoStep(n){if(n>1&&!cart.length){cartStep=1;cartApplyStep();return;}if(n===3&&typeof sb!=='undefined'&&sb&&!sbUser){cartStep=2;cartApplyStep();updateCkAuthBox();showAuthModal('login');return;}cartStep=n;updateCkAuthBox();if(n===3){prefillCheckout();if(typeof ckSub!=='undefined'&&ckSub===3&&ckAddressMissing())ckGoSub(3);}cartApplyStep();}
 function goCheckout(){cartGoStep(2);}
 function renderCartExtras(t,disc,tt,fv,totF){
   var also=document.getElementById('cartAlso'),sum=document.getElementById('cartSummary'),act=document.getElementById('cartActions');
@@ -5272,6 +5289,7 @@ async function checkout(){
   if(sb&&!sbUser){ cartStep=2; cartApplyStep(); showAuthModal('login'); document.getElementById('ckOk').textContent='Para concluir a compra, entre com seu login ou crie sua conta — é rápido e seus dados ficam salvos para as próximas compras.'; return; }
   prefillCheckout();
   const nome=document.getElementById('ckNome').value.trim();const end=document.getElementById('ckEnd').value.trim();const cep=onlyDigits(document.getElementById('ckCep').value);const email=(document.getElementById('ckEmail')?document.getElementById('ckEmail').value:'').trim();const fone=(document.getElementById('ckFone')?document.getElementById('ckFone').value:'').trim();const cpf=onlyDigits(document.getElementById('ckCpf').value);if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){document.getElementById('ckOk').textContent='Informe um e-mail válido.';return;}if(!fone||onlyDigits(fone).length<10){document.getElementById('ckOk').textContent='Informe um telefone/WhatsApp válido, com DDD.';return;}if(!validCpf(cpf)){document.getElementById('ckOk').textContent='Informe um CPF válido.';return;}if(!nome||!end||!cep||cep.length!==8||!cart.length){document.getElementById('ckOk').textContent='Informe seu nome, o endereço e o CEP de entrega (8 números) e adicione produtos à sacola.';return;}
+var _faltaEnd=ckAddressMissing();if(_faltaEnd){ckGoSub(3);return;}
 var ckBtn=document.getElementById('ckConfirmBtn'); if(ckBtn){ ckBtn.disabled=true; ckBtn.textContent='Enviando…'; }
 var ckDone=function(){ if(ckBtn){ ckBtn.disabled=false; ckBtn.textContent='Confirmar pedido'; } };
 // Frete: ViaCEP (cidade/UF) com fallback offline por faixa de CEP.

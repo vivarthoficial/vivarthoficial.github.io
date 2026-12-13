@@ -219,7 +219,11 @@ async function addProduct(dom, id) {
 
 async function fillCheckout(dom, pay, cpf) {
   setVal(dom, 'ckNome', 'Teste Comprador');
-  setVal(dom, 'ckEnd', 'Rua Teste, 123');
+  setVal(dom, 'ckEnd', 'Rua Teste');
+  setVal(dom, 'ckNumero', '123');
+  setVal(dom, 'ckBairro', 'Centro');
+  setVal(dom, 'ckCidade', 'Porto Alegre');
+  setVal(dom, 'ckUf', 'RS');
   setVal(dom, 'ckCep', '90010000');
   setVal(dom, 'ckEmail', 'teste@exemplo.com');
   setVal(dom, 'ckFone', '(11) 99999-9999');
@@ -650,6 +654,7 @@ async function fillCheckout(dom, pay, cpf) {
     check('etapa3 pagamento: resumo Trocar, cards Pix/Cartao, cupom e botao com valor', /Trocar/.test(w.document.getElementById('ckSub3').textContent) && !!w.document.getElementById('ckPayPix') && !!w.document.getElementById('ckPayCardBtn') && !!w.document.getElementById('ckCoupon2') && /\.ckPayCard\.on\{border-color:#f5c400/.test(HTML) && /Finalizar pedido/.test(HTML));
     check('sem 10% OFF Pix nem Google Pay no checkout', !/10% OFF no Pix|Google Pay/.test(w.document.getElementById('ckStep3').textContent));
     check('navegacao etapas valida dados antes de avancar', w.eval("(function(){document.getElementById('ckEmail').value='';ckGoSub(2);var travou=document.getElementById('ckSub2').style.display==='none';document.getElementById('ckEmail').value='a@b.com';document.getElementById('ckNome').value='Teste';document.getElementById('ckFone').value='11999999999';ckGoSub(2);var avancou=document.getElementById('ckSub2').style.display==='block';ckGoSub(1);return travou&&avancou})()"));
+    check('entrega incompleta nao pula para pagamento', w.eval("(function(){var ids=['ckCep','ckEnd','ckNumero','ckBairro','ckCidade','ckUf'];ids.forEach(function(i){document.getElementById(i).value=''});document.getElementById('ckSemNumero').checked=false;ckGoSub(2);ckGoSub(3);var travou=document.getElementById('ckSub3').style.display!=='block'&&document.getElementById('ckSub2').style.display==='block'&&/CEP/.test(document.getElementById('ckSub2Err').textContent);document.getElementById('ckCep').value='89400-000';document.getElementById('ckEnd').value='Rua Teste';ckGoSub(3);var semNumero=document.getElementById('ckSub3').style.display!=='block'&&/número/.test(document.getElementById('ckSub2Err').textContent);document.getElementById('ckSemNumero').checked=true;ckGoSub(3);var semBairro=document.getElementById('ckSub3').style.display!=='block'&&/bairro/.test(document.getElementById('ckSub2Err').textContent);document.getElementById('ckBairro').value='Centro';document.getElementById('ckCidade').value='Porto União';document.getElementById('ckUf').value='SC';ckGoSub(3);var avancou=document.getElementById('ckSub3').style.display==='block';document.getElementById('ckCidade').value='';ckGoSub(3);var voltou=document.getElementById('ckSub2').style.display==='block'&&/cidade/.test(document.getElementById('ckSub2Err').textContent);return travou&&semNumero&&semBairro&&avancou&&voltou})()"));
     w.close();
   }
 
