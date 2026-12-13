@@ -1094,13 +1094,17 @@ footer.siteFooter a:hover{text-decoration:none;color:#8a6d00}
 @media(max-width:700px){.launchBanner{padding:24px 10px 20px;border-radius:16px}.launchBanner b{-webkit-text-stroke-width:1.8px}}
 
 /* Vitrine SIGILO na home (dono, 13/12/2026): faixinha correndo no
-   mesmo padrão das outras + 4 imagens lado a lado, passar o dedo e
-   carrossel automático, sem clique/link. */
+   mesmo padrão/velocidade (px/s) das outras duas + 4 imagens menores
+   andando continuamente, sem pausar no toque/clique e sem clique/link.
+   A duração é menor porque a frase é mais curta: assim a velocidade
+   visual fica igual à dos letreiros de benefícios e lançamentos. */
 .sigiloStrip{margin:34px 0 12px;border-radius:10px}
-.sigiloShowcase{display:flex;gap:12px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:8px;scrollbar-width:none;overscroll-behavior-x:contain}
-.sigiloShowcase::-webkit-scrollbar{display:none}
-.sigiloShowcase img{flex:0 0 min(56%,250px);width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;pointer-events:none;user-select:none;-webkit-user-drag:none}
-@media(min-width:900px){.sigiloShowcase img{flex-basis:min(19%,250px)}}
+.sigiloStrip .benefitsTrack{animation-duration:38s!important}
+@media(max-width:700px){.sigiloStrip .benefitsTrack{animation-duration:32s!important}}
+@media(prefers-reduced-motion:reduce){.sigiloStrip .benefitsTrack{animation-duration:58s!important}}
+.sigiloShowcase{display:flex;gap:10px;overflow:hidden;padding-bottom:8px;pointer-events:none;touch-action:pan-y}
+.sigiloShowcase img{flex:0 0 min(42%,190px);width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;pointer-events:none;user-select:none;-webkit-user-drag:none}
+@media(min-width:900px){.sigiloShowcase img{flex-basis:min(15%,190px)}}
 /* Letreiro LANÇAMENTOS + cupom ticket (pedido do dono 11/12/2026):
    mesmo letreiro de cima (caixinha, letra, velocidade), não clicável. */
 .launchStrip{margin:34px 0 0;border-radius:10px}
@@ -7396,12 +7400,7 @@ function sigiloShowcaseInit(){
   if(!originals.length) return;
   originals.forEach(function(img){ var c=img.cloneNode(true); c.alt=''; c.setAttribute('aria-hidden','true'); el.appendChild(c); });
   el.scrollLeft=0;
-  var touching=false,last=null;
-  el.addEventListener('touchstart',function(){touching=true;},{passive:true});
-  el.addEventListener('touchend',function(){touching=false;},{passive:true});
-  el.addEventListener('touchcancel',function(){touching=false;},{passive:true});
-  el.addEventListener('pointerdown',function(){touching=true;});
-  window.addEventListener('pointerup',function(){touching=false;});
+  var last=null;
   function loopWidth(){ var imgs=el.querySelectorAll('img'); if(imgs.length<5) return 0; return imgs[4].offsetLeft-imgs[0].offsetLeft; }
   function tick(ts){
     if(!el.isConnected) return;
@@ -7409,7 +7408,7 @@ function sigiloShowcaseInit(){
     var dt=Math.min(50,ts-last); last=ts;
     var loop=loopWidth();
     if(loop>0){
-      if(!touching && !document.hidden) el.scrollLeft+=dt*0.06;
+      if(!document.hidden) el.scrollLeft+=dt*0.06;
       if(el.scrollLeft>=loop) el.scrollLeft-=loop;
       else if(el.scrollLeft<0) el.scrollLeft+=loop;
     }
