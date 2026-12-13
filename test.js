@@ -2119,6 +2119,9 @@ async function fillCheckout(dom, pay, cpf) {
     check('miniaturas da galeria com alt do produto', /mThumbs[\s\S]{0,200}alt=/.test(HTML));
     check('kits sem selo mais escolhido/mais vendido', !/Mais escolhido|mais escolhido|kit-tag/.test(HTML));
     check('kits um em cima do outro no celular, foto reservada e sem patrocinador no card', (function(){ w.renderKits(); var g=w.document.getElementById('kitGrid'); return g.querySelectorAll('.kit-card').length===3 && g.querySelectorAll('.kit-photo').length===3 && !/patrocinador/i.test(g.textContent) && !w.document.getElementById('kitNext') && !w.document.getElementById('kitDots') && /\.kit-grid\{display:flex;flex-direction:column/.test(HTML) && /\.kit-card\{width:100%/.test(HTML) && !/kit-arrow|kitGo/.test(HTML) && /@media\(min-width:900px\)\{\.kit-grid\{display:grid;grid-template-columns:repeat\(3,1fr\)/.test(HTML); })());
+    // SIGILO (2026-12-13): só vitrine na home, sem aba/produto/venda
+    check('SIGILO sem aba, sem produto e sem link', !w.document.querySelector('a[href="#/sigilo"]') && !w.document.getElementById('view-sigilo') && w.eval("!PRODUCTS.some(function(p){return /sigilo/i.test(p.id+' '+p.name)})"));
+    check('vitrine SIGILO na home antes de Para presentear: faixinha + 4 imagens sem clique', (function(){var secs=[...w.document.querySelectorAll('#view-loja main > section')];var iSig=secs.findIndex(x=>x.classList.contains('sigiloHome'));var iPres=secs.findIndex(x=>x.classList.contains('presentear'));var box=w.document.getElementById('sigiloShowcase');return iSig>=0&&iPres===iSig+1&&box.querySelectorAll('img').length===4&&[...box.querySelectorAll('img')].every(i=>i.src.indexOf('data:image/webp')===0)&&!box.querySelector('a,button')&&/benefitsTrack/.test(secs[iSig].innerHTML)&&/Só você conhece o segredo — Sigilo, a nova coleção da Vivarth\./.test(secs[iSig].textContent)&&/sigiloShowcaseInit/.test(HTML)&&/setInterval/.test(HTML);})());
     w.close();
   }
 
