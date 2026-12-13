@@ -1949,15 +1949,15 @@ async function fillCheckout(dom, pay, cpf) {
     // Carrossel de Natal da capa (2026-12-11)
     const hero = w.document.getElementById('heroCarousel');
     const natalSlides = hero ? hero.querySelectorAll('.slide.natal') : [];
-    check('carrossel de Natal com 3 artes embutidas', natalSlides.length === 3 && Array.prototype.every.call(natalSlides, s => { const a = s.querySelector('img.art'); return a && a.src.indexOf('data:image/webp;base64,') === 0; }));
-    check('carrossel: cliques levam a loja, Viva Art e presentes', natalSlides[0].getAttribute('href') === '#/?cat=Perfumes' && natalSlides[1].getAttribute('href') === '#/perfumes-autorais' && natalSlides[2].getAttribute('href') === '#/?cat=Kits');
+    check('carrossel de Natal com 4 artes embutidas', natalSlides.length === 4 && Array.prototype.every.call(natalSlides, s => { const a = s.querySelector('img.art'); return a && a.src.indexOf('data:image/webp;base64,') === 0; }));
+    check('carrossel: cliques levam a loja, Viva Art e presentes', natalSlides[0].getAttribute('href') === '#/?cat=Perfumes' && natalSlides[1].getAttribute('href') === '#/perfumes-autorais' && natalSlides[2].getAttribute('href') === '#/?cat=Kits' && natalSlides[3].getAttribute('href') === '#/?cat=Kits');
     check('fotos em alta qualidade (WebP embutida otimizada)', (()=>{ const p=w.eval("PRODUCTS.find(function(x){return x.id==='golden-bee'})"); const a=w.eval("AUTORAIS[0]"); return p.photos[0].indexOf('data:image/webp;base64,')===0 && p.photos[0].length>40000 && a.imagem.indexOf('data:image/webp;base64,')===0 && a.imagem.length>30000; })());
     check('carrossel: fundo desfocado da própria arte', Array.prototype.every.call(natalSlides, s => /data:image/.test(s.querySelector('.bgBlur').style.backgroundImage)));
-    check('carrossel: setinhas e bolinhas presentes', !!hero.querySelector('.heroArrow.prev') && !!hero.querySelector('.heroArrow.next') && hero.querySelectorAll('.dots button').length === 3);
+    check('carrossel: setinhas e bolinhas presentes', !!hero.querySelector('.heroArrow.prev') && !!hero.querySelector('.heroArrow.next') && hero.querySelectorAll('.dots button').length === 4);
     w.slide(0); hero.dispatchEvent(new w.MouseEvent('mouseenter',{bubbles:true})); w.slideGo(1); await sleep(20);
     check('carrossel: setinha avança para o banner 2', natalSlides[1].classList.contains('on') && hero.querySelectorAll('.dots button')[1].classList.contains('on'));
     w.slideGo(-1); w.slideGo(-1); await sleep(20);
-    check('carrossel: setinha volta e gira para o banner 3', natalSlides[2].classList.contains('on'));
+    check('carrossel: setinha volta e gira para o banner 4', natalSlides[3].classList.contains('on'));
     hero.querySelectorAll('.dots button')[0].click(); await sleep(20);
     check('carrossel: bolinha volta ao banner 1', natalSlides[0].classList.contains('on'));
     hero.dispatchEvent(new w.MouseEvent('mouseenter')); await sleep(10);
