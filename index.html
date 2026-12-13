@@ -228,6 +228,16 @@ body:has(.cookie.on) .viviPanel{bottom:calc(180px + env(safe-area-inset-bottom))
 .cartSummary .csTotal{display:flex;justify-content:space-between;font-size:17px;font-weight:800;padding-top:8px}
 .cartActions{display:flex;flex-direction:column;gap:10px;margin:12px 0 4px}
 .cartActions .btn{width:100%;text-align:center}
+.ckProg{margin:6px 0 14px}.ckProgBar{height:8px;background:#eee;border-radius:99px;overflow:hidden}.ckProgBar div{height:100%;background:#f5c400;border-radius:99px;transition:width .3s}.ckProg p{font-size:13px;font-weight:800;color:#8a6d00;margin:6px 0 0}
+.ckFieldWrap{position:relative;display:block}.ckCheck{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:#137333;font-weight:900;font-size:18px}
+.ckErr{color:#b3261e;font-weight:700;font-size:14px;min-height:18px}
+.ckShipOpt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line,#e5e0d0);border-radius:12px;padding:12px;cursor:pointer}.ckShipOpt input{width:auto;margin-top:3px}
+.ckResume{display:flex;justify-content:space-between;gap:12px;border:1px solid var(--line,#e5e0d0);border-radius:12px;padding:12px;margin-bottom:14px}.ckResume p{margin:3px 0;font-size:14px;color:#444}
+.ckPayCards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.ckPayCard{background:#fff;border:2px solid #e5e0d0;border-radius:14px;padding:16px 12px;text-align:left;cursor:pointer;font:inherit}
+.ckPayCard b{display:block;font-size:16px;margin-bottom:4px}.ckPayCard small{color:#666;line-height:1.35;display:block}
+.ckPayCard.on{border-color:#f5c400;background:#fffaf0;box-shadow:0 0 0 1px #f5c400 inset}
+.ckBigBtn{width:100%;font-size:18px;padding:16px;text-align:center}
 .ckSteps{display:flex;gap:6px;margin:10px 0 14px;font-size:12px;color:#888}
 .ckSteps span{flex:1;text-align:center;padding:7px 2px;border-top:3px solid #e5e0d0}
 .ckSteps span.on{color:#8a6d00;font-weight:800;border-top-color:#f5c400}
@@ -1689,7 +1699,7 @@ img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit
 <label>Estado civil<select id="exEstadoCivil"><option value="">Selecione</option><option>Solteiro(a)</option><option>Casado(a)</option><option>União estável</option><option>Divorciado(a)</option><option>Viúvo(a)</option></select></label>
 <label>Profissão<input id="exProfissao" placeholder="Sua profissão" autocomplete="off"></label>
 <h3 style="margin:8px 0 0">Endereço</h3>
-<label>CEP<input id="exCep" placeholder="00000-000" inputmode="numeric" autocomplete="off"></label>
+<label>CEP<input id="exCep" placeholder="00000-000" inputmode="numeric" maxlength="9" autocomplete="postal-code" oninput="onCepInput('ex')" onchange="fillAddressFromCep('ex')"></label>
 <label>Rua / Avenida<input id="exRua" placeholder="Rua, avenida..." autocomplete="off"></label>
 <label>Número<input id="exNumero" placeholder="Número" inputmode="numeric" autocomplete="off"></label>
 <label style="flex-direction:row;align-items:center;gap:8px;display:flex"><input type="checkbox" id="exSemNumero" style="width:auto"> Sem número</label>
@@ -1844,22 +1854,56 @@ img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit
 <button type="button" class="btn gold" style="flex:1;min-width:140px" onclick="showAuthModal('login')">Entrar com e-mail e senha</button>
 <button type="button" class="btn" style="flex:1;min-width:140px" onclick="showAuthModal('register')">Criar cadastro</button>
 </div></div>
-<div class="ckStepNav"><button type="button" class="btn gold" id="ckStep2Next" onclick="cartGoStep(3)">Continuar para o pagamento</button><button type="button" class="btn" onclick="cartGoStep(1)">Voltar à sacola</button></div></div><div id="ckStep3" style="display:none"><div id="ckWrap"><p id="cartTotal" style="display:none"></p><p style="font-size:14px;color:#666">Sem pedido mínimo — frete grátis acima de R$ 149,99.</p>
-<h3>Pagamento</h3><p class="note" id="cartSponsor" style="display:none"></p>
-<label>Nome<input id="ckNome" placeholder="Nome completo"></label><br><br>
-<label>Endereço<input id="ckEnd" placeholder="Endereço de entrega"></label><br><br>
-<label>CEP<input id="ckCep" placeholder="00000-000" inputmode="numeric" maxlength="9" oninput="queueCheckoutFreight()" onchange="updateCheckoutFreight()"></label> <button type="button" class="hbtn" onclick="updateCheckoutFreight()">Calcular frete</button><br><p id="ckCityOut" style="font-size:14px;color:#137333;font-weight:700;margin:4px 0 0"></p><p id="ckFreightOut" style="font-size:14px;color:#555;margin:4px 0 0"></p><br>
+<div class="ckStepNav"><button type="button" class="btn gold" id="ckStep2Next" onclick="cartGoStep(3)">Continuar para o pagamento</button><button type="button" class="btn" onclick="cartGoStep(1)">Voltar à sacola</button></div></div><div id="ckStep3" style="display:none"><div id="ckWrap"><p id="cartTotal" style="display:none"></p>
+<div class="ckProg"><div class="ckProgBar"><div id="ckProgFill" style="width:33%"></div></div><p id="ckProgTxt">Etapa 1 de 3 · Dados pessoais</p></div>
+<p class="note" id="cartSponsor" style="display:none"></p>
+<div id="ckSub1">
+<h3>Dados pessoais</h3>
 <label>E-mail<input id="ckEmail" type="email" placeholder="Seu e-mail — para acompanhar o pedido e a nota fiscal" autocomplete="email"></label><br><br>
-<label>WhatsApp / telefone<input id="ckFone" placeholder="(00) 00000-0000" inputmode="tel" autocomplete="tel"></label><br><br>
-<label id="ckCpfWrap">CPF<input id="ckCpf" placeholder="000.000.000-00" inputmode="numeric" maxlength="14" autocomplete="off"></label><br><br>
+<label>Nome completo<input id="ckNome" placeholder="Nome completo" autocomplete="name"></label><br><br>
+<label>Celular / WhatsApp<input id="ckFone" placeholder="(00) 00000-0000" inputmode="tel" autocomplete="tel"></label><br><br>
+<label id="ckCpfWrap">CPF<span class="ckFieldWrap"><input id="ckCpf" placeholder="000.000.000-00" inputmode="numeric" maxlength="14" autocomplete="off" oninput="ckCpfCheck()"><span id="ckCpfOk" class="ckCheck" style="display:none">✓</span></span></label>
+<p id="ckSub1Err" class="ckErr"></p>
+<div class="ckStepNav"><button type="button" class="btn gold" onclick="ckGoSub(2)">Continuar para a entrega</button><button type="button" class="btn" onclick="cartGoStep(2)">Voltar</button></div>
+</div>
+<div id="ckSub2" style="display:none">
+<h3>Entrega</h3>
+<label>CEP<input id="ckCep" placeholder="00000-000" inputmode="numeric" maxlength="9" autocomplete="postal-code" oninput="onCepInput('ck')" onchange="fillAddressFromCep('ck')"></label> <button type="button" class="hbtn" onclick="updateCheckoutFreight()">Calcular frete</button><br><p id="ckCityOut" style="font-size:14px;color:#137333;font-weight:700;margin:4px 0 0"></p><p id="ckFreightOut" style="font-size:14px;color:#555;margin:4px 0 0"></p><br>
+<label>Rua / Avenida<input id="ckEnd" placeholder="Digite o CEP que a gente preenche" autocomplete="street-address"></label><br><br>
+<label>Número<input id="ckNumero" placeholder="Número" inputmode="numeric" autocomplete="off"></label>
+<label style="display:flex;flex-direction:row;align-items:center;gap:8px;margin:6px 0"><input type="checkbox" id="ckSemNumero" style="width:auto" onchange="ckSemNumeroToggle()"> Sem número</label>
+<label>Complemento<input id="ckCompl" placeholder="Casa, apartamento... (opcional)" autocomplete="off"></label><br><br>
+<label>Bairro<input id="ckBairro" placeholder="Bairro" autocomplete="off"></label><br><br>
+<label>Cidade<input id="ckCidade" placeholder="Cidade" autocomplete="off"></label><br><br>
+<label>UF<input id="ckUf" placeholder="UF" maxlength="2" autocomplete="off"></label><br><br>
+<h4 style="margin:10px 0 6px">Como deseja receber?</h4>
+<label class="ckShipOpt"><input type="radio" name="ckShip" value="entrega" checked> <span><b>Entrega no endereço</b><br><small id="ckShipTxt">Prazo de entrega: de 7 a 14 dias. Frete grátis acima de R$ 149,99.</small></span></label>
+<p id="ckSub2Err" class="ckErr"></p>
+<div class="ckStepNav"><button type="button" class="btn gold" onclick="ckGoSub(3)">Continuar para o pagamento</button><button type="button" class="btn" onclick="ckGoSub(1)">Voltar</button></div>
+</div>
+<div id="ckSub3" style="display:none">
+<h3>Pagamento</h3>
+<div class="ckResume"><div><b>Entregar em</b><p id="ckResumeAddr"></p><p id="ckResumeShip"></p></div><button type="button" class="hbtn" onclick="ckGoSub(2)">Trocar</button></div>
 <input type="hidden" id="ckPay" value="Pix">
-<fieldset style="border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 8px"><legend style="font-weight:800;padding:0 4px">Pagamento</legend>
-<label style="display:block;padding:6px 0"><input type="radio" name="ckPayRadio" value="Pix" checked onchange="setPayMethod('Pix')"> <b>Pix</b> — QR Code e código copia-e-cola aparecem após confirmar o pedido.</label>
-<label style="display:block;padding:6px 0"><input type="radio" name="ckPayRadio" value="Cartão de crédito" onchange="setPayMethod('Cartão de crédito')"> <b>Cartão de crédito</b> — à vista ou em até 3x sem juros. O número do cartão vai direto para a operadora de pagamento, sem passar pelo site.</label>
-</fieldset>
+<div class="ckPayCards">
+<button type="button" class="ckPayCard on" id="ckPayPix" onclick="setPayMethod('Pix')"><b>Pix</b><small>QR Code e código copia-e-cola após confirmar</small></button>
+<button type="button" class="ckPayCard" id="ckPayCardBtn" onclick="setPayMethod('Cartão de crédito')"><b>Cartão de crédito</b><small>Até 3x sem juros</small></button>
+</div>
+<input type="radio" name="ckPayRadio" value="Pix" checked style="display:none" onchange="setPayMethod('Pix')">
+<input type="radio" name="ckPayRadio" value="Cartão de crédito" style="display:none" onchange="setPayMethod('Cartão de crédito')">
+<div id="ckCardPreview" style="display:none">
+<label>Parcelas<select id="ckInstPreview"></select></label>
+<p style="font-size:14px;color:#555">Os dados do cartão (número, validade e CVV) são preenchidos na tela segura seguinte, direto com a operadora de pagamento, sem passar pelo site da Vivarth.</p>
+</div>
 <p class="note" id="ckPayNote">Pagamento: <b>Pix</b> — QR Code e código copia-e-cola aparecem após confirmar o pedido.</p>
-<div id="ckReview"></div><button class="btn" id="ckConfirmBtn" onclick="checkout()">Confirmar pedido</button>
-<p id="ckOk"></p><div class="ckStepNav"><button type="button" class="btn" onclick="cartGoStep(2)">Voltar</button></div><button class="hbtn" onclick="toggleCart(false)">Fechar</button></div></div></div>
+<p><label>Cupom de desconto<br><input id="ckCoupon2" placeholder="Digite seu cupom" style="margin-top:4px"></label> <button type="button" class="hbtn" onclick="applyCoupon2()">Aplicar</button></p>
+<div id="ckReview"></div>
+<button class="btn gold ckBigBtn" id="ckConfirmBtn" onclick="checkout()">Confirmar pedido</button>
+<p id="ckOk"></p>
+<div class="ckStepNav"><button type="button" class="btn" onclick="ckGoSub(2)">Voltar</button></div>
+<button type="button" class="hbtn" onclick="toggleCart(false)">Fechar</button>
+</div>
+</div></div></div>
 <div class="stickyBuy" id="stickyBuy" style="display:none"><b id="stickyPrice"></b><button type="button" id="stickyBtn" onclick="document.getElementById('mBuy').click()">COMPRAR AGORA</button></div>
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="box"><div class="overlayHead modalHead"><button type="button" class="backBtn" onclick="overlayBack()" aria-label="Voltar">←</button><span>Voltar</span></div><div><div class="modal-photo-wrap" id="mPhotoWrap"><img class="main" id="mImg" alt="" title="Toque para ampliar" onclick="openLightbox()"><span class="gal-hint" id="mGalHint" style="display:none">Toque para ampliar</span><button type="button" class="gal-arrow gal-prev" id="mGalPrev" aria-label="Foto anterior" onclick="modalGallery(-1)">‹</button><button type="button" class="gal-arrow gal-next" id="mGalNext" aria-label="Próxima foto" onclick="modalGallery(1)">›</button><span class="gal-count" id="mGalCount"></span></div><div class="thumbs" id="mThumbs"></div></div><div><p style="font-size:14px;color:#888;margin:0" id="mCrumb"></p><h2 id="mName" style="margin-top:4px"></h2><p style="font-size:14px;color:#888" id="mCode"></p><div class="modalBadges" id="mBadges"></div><p id="mDesc"></p><p><span class="old" id="mOld"></span><br><span class="price" id="mPrice" style="font-size:26px"></span></p><p id="mPv"></p><p id="mInst"></p><div class="fragranceProfile" id="mFragranceProfile" style="display:none"></div><label>Quantidade: <input type="number" id="mQty" value="1" min="1" max="20" style="width:80px"></label><br><br><button class="btn gold" id="mBuy">COMPRAR AGORA</button> <button class="hbtn" id="mAdd">Adicionar à sacola</button><div id="mShip"></div><div class="shipbar"><div id="mShipBar" style="width:0%"></div></div>
 <div class="cepRow"><input id="mCep" inputmode="numeric" placeholder="Seu CEP" maxlength="9" aria-label="CEP para estimar a entrega"><button type="button" class="hbtn" onclick="cepEstimate()">Calcular</button></div>
@@ -2160,8 +2204,46 @@ async function pixCheckKitPaid(){
 // a implementar depois). O Pix também passa pela Cielo (ver pixCreateCharge).
 const CARD_FUNCTION_URL = SUPABASE_URL + '/functions/v1/card-charge';
 var cardSopScriptLoaded=false;
+var ckSub=1;
+function ckCpfCheck(){ var el=document.getElementById('ckCpf'),ok=document.getElementById('ckCpfOk'); if(!el||!ok) return;
+  if(typeof maskCpfInput==='function') maskCpfInput(el);
+  ok.style.display=validCpf(onlyDigits(el.value))?'block':'none'; }
+function ckSemNumeroToggle(){ var c=document.getElementById('ckSemNumero'),n=document.getElementById('ckNumero'); if(!c||!n) return;
+  n.disabled=c.checked; if(c.checked) n.value='S/N'; else if(n.value==='S/N') n.value=''; }
+function ckGoSub(n){
+  var err1=document.getElementById('ckSub1Err'),err2=document.getElementById('ckSub2Err');
+  if(n===2){ var email=(document.getElementById('ckEmail')||{}).value||'',nome=(document.getElementById('ckNome')||{}).value||'',
+      fone=(document.getElementById('ckFone')||{}).value||'',cpf=onlyDigits((document.getElementById('ckCpf')||{}).value||'');
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())||!nome.trim()||onlyDigits(fone).length<10||!validCpf(cpf)){
+      if(err1) err1.textContent='Confira e-mail, nome, celular com DDD e CPF válido para continuar.'; return; }
+    if(err1) err1.textContent=''; }
+  if(n===3){ var cep=onlyDigits((document.getElementById('ckCep')||{}).value||''),rua=(document.getElementById('ckEnd')||{}).value||'';
+    if(cep.length!==8||!rua.trim()){ if(err2) err2.textContent='Digite o CEP e confira a rua para continuar.'; return; }
+    if(err2) err2.textContent=''; ckFillResume(); }
+  ckSub=n;
+  [1,2,3].forEach(function(i){ var el=document.getElementById('ckSub'+i); if(el) el.style.display=i===n?'block':'none'; });
+  var fill=document.getElementById('ckProgFill'),txt=document.getElementById('ckProgTxt');
+  if(fill) fill.style.width=(n*33.33)+'%';
+  if(txt) txt.textContent='Etapa '+n+' de 3 · '+['','Dados pessoais','Entrega','Pagamento'][n];
+  if(n===3&&typeof renderCheckoutReview==='function') renderCheckoutReview();
+  var d=document.getElementById('drawer'); if(d) d.scrollTop=0;
+}
+function ckFillResume(){
+  var g=function(id){ var el=document.getElementById(id); return el?el.value.trim():''; };
+  var addr=g('ckEnd')+(g('ckNumero')?', '+g('ckNumero'):'')+(g('ckCompl')?' - '+g('ckCompl'):'')+(g('ckBairro')?', '+g('ckBairro'):'')+(g('ckCidade')?', '+g('ckCidade'):'')+(g('ckUf')?'/'+g('ckUf').toUpperCase():'');
+  var cep=onlyDigits(g('ckCep')); if(cep.length===8) addr+=' — CEP '+cep.slice(0,5)+'-'+cep.slice(5);
+  var a=document.getElementById('ckResumeAddr'); if(a) a.textContent=addr;
+  var sh=document.getElementById('ckResumeShip');
+  if(sh) sh.textContent='Entrega no endereço · '+(cartFreight&&cartFreight.days?cartFreight.days:'prazo de 7 a 14 dias');
+}
+function applyCoupon2(){ var c2=document.getElementById('ckCoupon2'),c1=document.getElementById('ckCoupon');
+  if(c2&&c1) c1.value=c2.value; applyCoupon(); }
 function setPayMethod(m){
   var h=document.getElementById('ckPay'); if(h) h.value=m;
+  var bp=document.getElementById('ckPayPix'),bc=document.getElementById('ckPayCardBtn'),pv=document.getElementById('ckCardPreview');
+  if(bp) bp.classList.toggle('on',m==='Pix'); if(bc) bc.classList.toggle('on',m!=='Pix');
+  if(pv) pv.style.display=m==='Pix'?'none':'block';
+  document.querySelectorAll('input[name=ckPayRadio]').forEach(function(r){ r.checked=r.value===m; });
   var n=document.getElementById('ckPayNote');
   if(n) n.innerHTML = m==='Pix'
     ? 'Pagamento: <b>Pix</b> — QR Code e código copia-e-cola aparecem após confirmar o pedido.'
@@ -5065,9 +5147,37 @@ function renderCheckoutReview(){
   var fv=cartFreightValue();
   var frLine=tt>=FREIGHT_FREE_MIN?'<p>Frete: <b>grátis</b></p>':(fv==null?'<p>Frete: <b>a calcular</b> — digite seu CEP acima e toque em Calcular frete</p>':'<p>Frete estimado: <b>'+br(fv)+'</b>'+(cartFreight&&cartFreight.days?' ('+cartFreight.days+')':'')+'</p>');
   var total=fv==null?tt:tt+fv;
+  var btn=document.getElementById('ckConfirmBtn'); if(btn&&!btn.disabled) btn.textContent='Finalizar pedido · '+br(total);
+  var inst=document.getElementById('ckInstPreview'); if(inst&&typeof cardInstOptions==='function') inst.innerHTML=cardInstOptions(total);
+  if(typeof ckFillResume==='function') ckFillResume();
   el.innerHTML='<div class="ck-review"><h4>Revise seu pedido</h4>'+cart.map(function(i){ var p=PRODUCTS.find(function(x){ return x.id===i.id; }); return '<p>'+esc(p?p.name:i.id)+' × '+i.qty+' — '+br(i.qty*cartPrice(i))+'</p>'; }).join('')+'<p>Subtotal: '+br(sub)+'</p>'+(disc?'<p>Desconto '+(couponState?esc(couponState.code):'')+': -'+br(disc)+'</p>':'')+frLine+'<p><b>Total: '+br(total)+'</b></p></div>';
 }
 var ckFreightTimer=null;
+// CEP -> endereco automatico (ViaCEP, gratuito): preenche rua/bairro/cidade/UF,
+// numero e complemento ficam para a pessoa. Falha nao apaga nada digitado;
+// campo editado pela pessoa nao e sobrescrito (so o que o proprio CEP preencheu).
+var cepTimers={};
+function maskCepInput(el){ var d=onlyDigits(el.value).slice(0,8); el.value=d.length>5?d.slice(0,5)+'-'+d.slice(5):d; }
+function onCepInput(prefix){ var el=document.getElementById(prefix+'Cep'); if(!el) return; maskCepInput(el);
+  if(prefix==='ck') queueCheckoutFreight();
+  clearTimeout(cepTimers[prefix]); cepTimers[prefix]=setTimeout(function(){ fillAddressFromCep(prefix); },350); }
+async function fillAddressFromCep(prefix){
+  var cepEl=document.getElementById(prefix+'Cep'); if(!cepEl) return;
+  var cep=onlyDigits(cepEl.value); if(cep.length!==8) return;
+  var map=prefix==='ck'?{rua:'ckEnd',bairro:'ckBairro',cidade:'ckCidade',uf:'ckUf',numero:'ckNumero'}
+                       :{rua:'exRua',bairro:'exBairro',cidade:'exCidade',uf:'exUf',numero:'exNumero'};
+  try{
+    var r=await fetch('https://viacep.com.br/ws/'+cep+'/json/');
+    var j=await r.json();
+    if(!j||j.erro) return; // CEP nao encontrado: mantem tudo como esta
+    var vals={rua:j.logradouro||'',bairro:j.bairro||'',cidade:j.localidade||'',uf:j.uf||''};
+    Object.keys(vals).forEach(function(k){ if(!vals[k]) return; var el=document.getElementById(map[k]); if(!el) return;
+      if(!el.value.trim()||el.dataset.cepAuto==='1'){ el.value=vals[k]; el.dataset.cepAuto='1';
+        el.addEventListener('input',function(){ delete el.dataset.cepAuto; },{once:true}); } });
+    var num=document.getElementById(map.numero);
+    if(num&&!num.value.trim()&&document.activeElement===cepEl) num.focus();
+  }catch(e){ /* sem internet/ViaCEP fora: nao apaga nada */ }
+}
 function queueCheckoutFreight(){ clearTimeout(ckFreightTimer); ckFreightTimer=setTimeout(updateCheckoutFreight,400); }
 async function updateCheckoutFreight(){
   var cepEl=document.getElementById('ckCep'); var cep=onlyDigits(cepEl?cepEl.value:'');
@@ -5167,7 +5277,8 @@ var ckDone=function(){ if(ckBtn){ ckBtn.disabled=false; ckBtn.textContent='Confi
 // Nunca trava a venda: sem resposta, vale a faixa do CEP.
 var fr=await lookupFreight(cep); cartFreight=fr;
 var frRow=fr||freightByCepPrefix(cep);
-let addr=end+' — CEP '+cep.slice(0,5)+'-'+cep.slice(5);const t=cart.reduce((a,i)=>a+i.qty*cartPrice(i),0);const pub=cart.filter(i=>!i.consult).reduce((a,i)=>a+i.qty*cartPrice(i),0);const disc=couponDiscountFor(pub);const total=t-disc;const freightVal=total>=FREIGHT_FREE_MIN?0:(frRow&&frRow.value!=null?frRow.value:0);const totalFreight=total+freightVal;addr=addr+' | Frete '+(freightVal>0?br(freightVal):'grátis')+' (origem 89400-000 Porto União/SC → destino CEP '+cep.slice(0,5)+'-'+cep.slice(5)+(fr&&fr.uf?'/'+fr.uf:'')+')';const items=cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);return {id:i.id,qty:i.qty,price:cartPrice(i),pv:p.pv||0,consult:!!i.consult};});const sponsorRaw=session?session.code:(parseIndicador()||null);
+var _num=(document.getElementById('ckNumero')||{}).value||'',_compl=(document.getElementById('ckCompl')||{}).value||'',_bairro=(document.getElementById('ckBairro')||{}).value||'',_cid=(document.getElementById('ckCidade')||{}).value||'',_uf=(document.getElementById('ckUf')||{}).value||'';
+let addr=end+(_num.trim()?', '+_num.trim():'')+(_compl.trim()?' - '+_compl.trim():'')+(_bairro.trim()?', '+_bairro.trim():'')+(_cid.trim()?', '+_cid.trim():'')+(_uf.trim()?'/'+_uf.trim().toUpperCase():'')+' — CEP '+cep.slice(0,5)+'-'+cep.slice(5);const t=cart.reduce((a,i)=>a+i.qty*cartPrice(i),0);const pub=cart.filter(i=>!i.consult).reduce((a,i)=>a+i.qty*cartPrice(i),0);const disc=couponDiscountFor(pub);const total=t-disc;const freightVal=total>=FREIGHT_FREE_MIN?0:(frRow&&frRow.value!=null?frRow.value:0);const totalFreight=total+freightVal;addr=addr+' | Frete '+(freightVal>0?br(freightVal):'grátis')+' (origem 89400-000 Porto União/SC → destino CEP '+cep.slice(0,5)+'-'+cep.slice(5)+(fr&&fr.uf?'/'+fr.uf:'')+')';const items=cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);return {id:i.id,qty:i.qty,price:cartPrice(i),pv:p.pv||0,consult:!!i.consult};});const sponsorRaw=session?session.code:(parseIndicador()||null);
 // Anti-fraude: compra do próprio consultor logado não é venda da rede —
 // o patrocinador do pedido fica vazio e o pedido é marcado como próprio.
 const sponsor=(session&&sponsorRaw===session.code)?null:sponsorRaw;
