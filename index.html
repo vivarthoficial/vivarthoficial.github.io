@@ -13,6 +13,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#111111">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- Pré-lançamento (13/12/2026): site ainda não liberado para o público
+     (domínio e pagamento real pendentes). noindex evita que buscadores
+     indexem a loja antes da hora. REMOVER esta linha no lançamento. -->
+<meta name="robots" content="noindex, nofollow">
 <!-- Blindagem (2026-12-11): CSP via meta (GitHub Pages não aceita headers).
      'unsafe-inline' continua necessário porque o site é um arquivo só com
      scripts/handlers inline; mesmo assim a CSP bloqueia script de origem
@@ -20,7 +24,7 @@
      (exceto o Silent Order Post da Cielo/pagador). Origens liberadas:
      Supabase (dados/auth/funções), jsDelivr (supabase-js), ViaCEP (frete),
      pagador.com.br (script do cartão Cielo, sandbox e produção). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.pagador.com.br https://transactionsandbox.pagador.com.br; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://ayjhtartapdlsuynfqwm.supabase.co; connect-src 'self' https://ayjhtartapdlsuynfqwm.supabase.co wss://ayjhtartapdlsuynfqwm.supabase.co https://viacep.com.br https://www.pagador.com.br https://transactionsandbox.pagador.com.br; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self' https://www.pagador.com.br https://transactionsandbox.pagador.com.br; frame-src https://www.pagador.com.br https://transactionsandbox.pagador.com.br">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.pagador.com.br https://transactionsandbox.pagador.com.br; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://ayjhtartapdlsuynfqwm.supabase.co; media-src 'self' blob:; connect-src 'self' https://ayjhtartapdlsuynfqwm.supabase.co wss://ayjhtartapdlsuynfqwm.supabase.co https://viacep.com.br https://www.pagador.com.br https://transactionsandbox.pagador.com.br; object-src 'none'; worker-src 'none'; manifest-src 'self'; base-uri 'self'; form-action 'self' https://www.pagador.com.br https://transactionsandbox.pagador.com.br; frame-src https://www.pagador.com.br https://transactionsandbox.pagador.com.br; upgrade-insecure-requests">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vivarth">
 <meta property="og:locale" content="pt_BR">
@@ -1218,7 +1222,7 @@ img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit
 <div class="goldStrip" id="goldStrip" aria-label="Números da Linha Gold"></div>
 <div id="goldDetail"></div>
 <button type="button" class="goldBuy" id="goldBuyBtn" onclick="goldBuy()">COMPRAR</button>
-<div class="goldSearch"><input id="goldNumInput" type="number" inputmode="numeric" min="0" max="99" placeholder="Ir para o nº…" aria-label="Número do perfume Gold" oninput="goldSearch()"></div>
+<div class="goldSearch"><label for="goldNumInput" style="font-weight:700">Ir para o nº</label><input id="goldNumInput" type="number" inputmode="numeric" min="0" max="99" placeholder="00 a 99" aria-label="Número do perfume Gold" onkeydown="if(event.key==='Enter'){event.preventDefault();goldSearch();}"><button type="button" class="hbtn" onclick="goldSearch()">Ir</button></div>
 <p class="goldErr" id="goldErr" role="alert"></p>
 <p class="sub" style="font-size:13px;margin-top:10px">Nomes citados são apenas referência de inspiração olfativa; a Vivarth Gold é linha própria, sem vínculo com as marcas citadas. A foto é do frasco da linha (masculino ou feminino); o que muda é o número escolhido.</p>
 </section>
@@ -1423,7 +1427,7 @@ img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit
 <h2>Abra as portas para um novo começo</h2>
 <p class="sub">O que você ganha sendo consultor Vivarth.</p>
 <div class="lp-benefits">
-<div class="lp-benefit"><span class="ic">%</span><div><h3>Até 50% de margem</h3><p>Desconto de 20% a 50% nas compras, conforme o kit: Básico 20%, Intermediário 30%, Premium 50%.</p></div></div>
+<div class="lp-benefit"><span class="ic">%</span><div><h3>Até 50% de desconto</h3><p>Desconto de 20% a 50% nas compras, conforme o kit: Básico 20%, Intermediário 30%, Premium 50%.</p></div></div>
 <div class="lp-benefit"><span class="ic">▦</span><div><h3>Produtos de alta procura</h3><p>Perfumes, cuidados, saúde e bem-estar.</p></div></div>
 <div class="lp-benefit"><span class="ic">ID</span><div><h3>ID e link próprios</h3><p>Suas indicações ficam registradas para você.</p></div></div>
 <div class="lp-benefit"><span class="ic">↗</span><div><h3>No seu ritmo</h3><p>Presencial ou online, nos seus horários.</p></div></div>
@@ -1977,7 +1981,9 @@ vale para virar consultor em Seja Consultor. -->
 <p style="margin:12px 0 0"><button class="btn" onclick="closeAuthModal()">Fechar</button></p>
 </div></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- Versão fixada + integridade (SRI): se o CDN entregar arquivo
+     diferente do conferido em 13/12/2026, o navegador recusa o script. -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
 <script>
 // Configuração do Supabase (deixe vazio para rodar em modo demonstração,
 // com tudo salvo só neste navegador). Para ligar de verdade, preencha com a
@@ -2000,7 +2006,7 @@ document.querySelectorAll("[data-whatsapp-link]").forEach(function(a){ a.href=wh
 // Se a função falhar, responde a base local; se não souber, WhatsApp.
 const SUPPORT_CHAT_URL = SUPABASE_URL + '/functions/v1/support-chat';
 const VIVI_FALLBACK = "Para essa dúvida, prefiro não passar uma informação incorreta. Você quer falar com um atendente no WhatsApp? Horário de atendimento: segunda a sexta, das 8h às 12h e das 13h30 às 17h30; sábado, das 8h às 12h. Tempo de resposta: 20 a 30 minutos.";
-const VIVI_TOPICS = [{"id":"como-comecar","keywords":["como comecar","como comeco","ser consultor","virar consultor","tornar consultor","cadastro consultor","cadastrar consultor","quero revender","revender","trabalhar com a vivarth","entrar na vivarth","como funciona a vivarth","multinivel","marketing de rede","oportunidade"],"answer":"Para ser consultor, acesse “Seja um Consultor”, escolha o kit ideal para você, a partir de R$ 299,99, crie sua senha e conclua o pagamento. Após a confirmação, você recebe seu ID, link de indicação e acesso ao Escritório Virtual."},{"id":"kits","keywords":["kit","kits","quanto custa para entrar","valor para comecar","investimento","basico","intermediario","premium"],"answer":"Kit Básico: R$ 299,99, com 20% de desconto. Kit Intermediário: R$ 799,99, com 30%. Kit Premium: R$ 1.099,99, com 50%. Pagamento no Pix à vista ou no cartão em até 3x sem juros."},{"id":"como-comprar","keywords":["como comprar","como compro","quero comprar","fazer pedido","comprar produto","sacola","carrinho","finalizar compra"],"answer":"Escolha o produto e toque em COMPRAR. Na sacola, crie sua conta ou entre com seu e-mail e senha, informe os dados de entrega e conclua o pagamento no Pix ou cartão."},{"id":"pagamento","keywords":["pagamento","pagar","pix","cartao","boleto","parcela","parcelar","formas de pagamento","debito","credito"],"answer":"Aceitamos Pix à vista e cartão de crédito em até 3x sem juros."},{"id":"frete","keywords":["frete","entrega","prazo","quanto tempo","envio","cep","chega em","dias uteis"],"answer":"Frete grátis nas compras a partir de R$ 149,99. Para compras abaixo desse valor, o frete é calculado pelo CEP na sacola. Prazo de entrega: de 7 a 14 dias. Para regiões mais distantes: de 14 a 21 dias."},{"id":"produtos","keywords":["produto","produtos","perfume","body splash","preco","quanto custa","catalogo","gold","fragrancia","fixacao"],"answer":"Coleção Viva Art, 50 ml: R$ 189,90. Coleção Vivarth Gold, 100 ml, números 00 a 99: R$ 119,99. Body Splash Collection, 200 ml: R$ 129,99. Consultores têm desconto conforme o kit."},{"id":"desconto","keywords":["desconto","lucro","margem","ganho revendendo","revenda"],"answer":"O desconto do consultor é de 20% no Kit Básico, 30% no Intermediário e 50% no Premium, aplicado sobre o preço de venda dos produtos."},{"id":"comissoes","keywords":["comissao","comissoes","bonus","ganhar dinheiro","quanto ganho","vou ganhar","renda","indicacao","unilevel","cashback","rede","equipe","ativacao","pontos","pp","pg"],"answer":"Bônus de indicação por kit: R$ 50, R$ 200 ou R$ 500. Bônus de rede: 5%, 3% e 2% nos três primeiros níveis. Cashback do link: 1%, 5% ou 10%, conforme o kit. Para receber, é necessário estar ativo com 200 pontos no mês. Os ganhos variam conforme as vendas e a rede."},{"id":"escritorio","keywords":["escritorio","escritorio virtual","meu id","codigo vivarth","acessar minha conta de consultor","link de indicacao"],"answer":"O Escritório Virtual é a área exclusiva do consultor. Acesse com seu ID ou e-mail e senha para acompanhar rede, pedidos, ganhos e link de indicação."},{"id":"rastrear","keywords":["rastrear","rastreio","meu pedido","status do pedido","onde esta","acompanhar pedido","cade meu produto","cade meu pedido","meu produto","nao chegou","atrasado","atraso","protocolo","numero do pedido"],"answer":"Informe o número do pedido, no formato VIV-xxxx, para eu orientar você. O acompanhamento também está disponível em Rastrear Pedido, aqui no site. Prazo de entrega: de 7 a 14 dias; regiões mais distantes, de 14 a 21 dias."},{"id":"trocas","keywords":["troca","trocar","devolucao","devolver","reembolso","arrependi","produto com defeito"],"answer":"Você pode solicitar troca ou devolução em até 7 dias corridos após o recebimento, com o produto lacrado e sem uso. Para isso, fale com um atendente e informe o número do pedido."},{"id":"conta-senha","keywords":["senha","esqueci","criar conta","cadastro de compra","login","entrar na conta","minha conta"],"answer":"O cadastro é simples: nome, e-mail e senha de 8 a 20 caracteres, com uma letra maiúscula, um número e um caractere especial. Se esquecer a senha, toque em “Esqueci minha senha” na tela de acesso."},{"id":"patrocinador","keywords":["patrocinador","quem me indicou","indicador","fui indicado","link de alguem"],"answer":"Faça seu cadastro pelo link de quem indicou você ou informe o código dessa pessoa durante o cadastro de consultor."},{"id":"saque","keywords":["saque","sacar","receber meu dinheiro","saldo"],"answer":"O saldo confirmado fica disponível no Escritório Virtual, onde você solicita o saque. O cashback é utilizado na troca por produtos."},{"id":"contato","keywords":["contato","telefone","whatsapp","email","falar com alguem","atendente","humano","suporte"],"answer":"Claro. Conte-me qual é a sua dúvida ou o problema que eu tento resolver por aqui. Se necessário, encaminho você para um atendente no WhatsApp."},{"id":"viva-art","keywords":["viva art","perfume autoral","bourbon","candy noir","deep freeze","honey noir","red inferno","blush","cardamom","madeleine","saffron amber","libre eclat"],"answer":"Viva Art: perfumes autorais 50 ml, R$ 189,90 — Nº 1 Bourbon, 2 Candy Noir, 3 Deep Freeze, 4 Honey Noir, 5 Red Inferno, 6 Blush, 7 Cardamom Wood, 8 Madeleine, 9 Saffron Amber e 10 Libre Éclat."},{"id":"body-splash","keywords":["body splash collection","golden bee","ruby glow","purple dream","pos banho"],"answer":"Body Splash Collection 200 ml, R$ 129,99: Golden Bee, Ruby Glow e Purple Dream."},{"id":"saudacao","keywords":["oi","ola","bom dia","boa tarde","boa noite","eae"],"answer":"Olá! Eu sou a Vivi, assistente virtual da Vivarth. Como posso te ajudar hoje?"}];
+const VIVI_TOPICS = [{"id":"como-comecar","keywords":["como comecar","como comeco","ser consultor","virar consultor","tornar consultor","cadastro consultor","cadastrar consultor","quero revender","revender","trabalhar com a vivarth","entrar na vivarth","como funciona a vivarth","multinivel","marketing de rede","oportunidade"],"answer":"Para ser consultor, acesse “Seja um Consultor”, escolha o kit ideal para você, a partir de R$ 299,99, crie sua senha e conclua o pagamento. Após a confirmação, você recebe seu ID, link de indicação e acesso ao Escritório Virtual."},{"id":"kits","keywords":["kit","kits","quanto custa para entrar","valor para comecar","investimento","basico","intermediario","premium"],"answer":"Kit Básico: R$ 299,99, com 20% de desconto. Kit Intermediário: R$ 799,99, com 30%. Kit Premium: R$ 1.099,99, com 50%. Pagamento no Pix à vista ou no cartão em até 3x sem juros."},{"id":"como-comprar","keywords":["como comprar","como compro","quero comprar","fazer pedido","comprar produto","sacola","carrinho","finalizar compra"],"answer":"Escolha o produto e toque em COMPRAR. Na sacola, crie sua conta ou entre com seu e-mail e senha, informe os dados de entrega e conclua o pagamento no Pix ou cartão."},{"id":"pagamento","keywords":["pagamento","pagar","pix","cartao","boleto","parcela","parcelar","formas de pagamento","debito","credito"],"answer":"Aceitamos Pix à vista e cartão de crédito em até 3x sem juros."},{"id":"frete","keywords":["frete","entrega","prazo","quanto tempo","envio","cep","chega em","dias uteis"],"answer":"Frete grátis nas compras a partir de R$ 149,99. Para compras abaixo desse valor, o frete é calculado pelo CEP na sacola. Prazo de entrega: de 7 a 14 dias. Para regiões mais distantes: de 14 a 21 dias."},{"id":"produtos","keywords":["produto","produtos","perfume","body splash","preco","quanto custa","catalogo","gold","fragrancia","fixacao"],"answer":"Coleção Viva Art, 50 ml: R$ 189,90. Coleção Vivarth Gold, 100 ml, números 00 a 99: R$ 119,99. Body Splash Collection, 200 ml: R$ 129,99. Consultores têm desconto conforme o kit."},{"id":"desconto","keywords":["desconto","lucro","margem","ganho revendendo","revenda"],"answer":"O desconto do consultor é de 20% no Kit Básico, 30% no Intermediário e 50% no Premium, sobre o preço do site. No Premium, você compra pela metade do preço e, vendendo pelo preço do site, a margem é de até 100% sobre o seu custo. Os ganhos dependem das suas vendas."},{"id":"comissoes","keywords":["comissao","comissoes","bonus","ganhar dinheiro","quanto ganho","vou ganhar","renda","indicacao","unilevel","cashback","rede","equipe","ativacao","pontos","pp","pg"],"answer":"Bônus de indicação por kit: R$ 50, R$ 200 ou R$ 500. Bônus de rede: 5%, 3% e 2% nos três primeiros níveis. Cashback do link: 1%, 5% ou 10%, conforme o kit. Para receber, é necessário estar ativo com 200 pontos no mês. Os ganhos variam conforme as vendas e a rede."},{"id":"escritorio","keywords":["escritorio","escritorio virtual","meu id","codigo vivarth","acessar minha conta de consultor","link de indicacao"],"answer":"O Escritório Virtual é a área exclusiva do consultor. Acesse com seu ID ou e-mail e senha para acompanhar rede, pedidos, ganhos e link de indicação."},{"id":"rastrear","keywords":["rastrear","rastreio","meu pedido","status do pedido","onde esta","acompanhar pedido","cade meu produto","cade meu pedido","meu produto","nao chegou","atrasado","atraso","protocolo","numero do pedido"],"answer":"Informe o número do pedido, no formato VIV-xxxx, para eu orientar você. O acompanhamento também está disponível em Rastrear Pedido, aqui no site. Prazo de entrega: de 7 a 14 dias; regiões mais distantes, de 14 a 21 dias."},{"id":"trocas","keywords":["troca","trocar","devolucao","devolver","reembolso","arrependi","produto com defeito"],"answer":"Você pode solicitar troca ou devolução em até 7 dias corridos após o recebimento, com o produto lacrado e sem uso. Para isso, fale com um atendente e informe o número do pedido."},{"id":"conta-senha","keywords":["senha","esqueci","criar conta","cadastro de compra","login","entrar na conta","minha conta"],"answer":"O cadastro é simples: nome, e-mail e senha de 8 a 20 caracteres, com uma letra maiúscula, um número e um caractere especial. Se esquecer a senha, toque em “Esqueci minha senha” na tela de acesso."},{"id":"patrocinador","keywords":["patrocinador","quem me indicou","indicador","fui indicado","link de alguem"],"answer":"Faça seu cadastro pelo link de quem indicou você ou informe o código dessa pessoa durante o cadastro de consultor."},{"id":"saque","keywords":["saque","sacar","receber meu dinheiro","saldo"],"answer":"O saldo confirmado fica disponível no Escritório Virtual, onde você solicita o saque. O cashback é utilizado na troca por produtos."},{"id":"contato","keywords":["contato","telefone","whatsapp","email","falar com alguem","atendente","humano","suporte"],"answer":"Claro. Conte-me qual é a sua dúvida ou o problema que eu tento resolver por aqui. Se necessário, encaminho você para um atendente no WhatsApp."},{"id":"viva-art","keywords":["viva art","perfume autoral","bourbon","candy noir","deep freeze","honey noir","red inferno","blush","cardamom","madeleine","saffron amber","libre eclat"],"answer":"Viva Art: perfumes autorais 50 ml, R$ 189,90 — Nº 1 Bourbon, 2 Candy Noir, 3 Deep Freeze, 4 Honey Noir, 5 Red Inferno, 6 Blush, 7 Cardamom Wood, 8 Madeleine, 9 Saffron Amber e 10 Libre Éclat."},{"id":"body-splash","keywords":["body splash collection","golden bee","ruby glow","purple dream","pos banho"],"answer":"Body Splash Collection 200 ml, R$ 129,99: Golden Bee, Ruby Glow e Purple Dream."},{"id":"saudacao","keywords":["oi","ola","bom dia","boa tarde","boa noite","eae"],"answer":"Olá! Eu sou a Vivi, assistente virtual da Vivarth. Como posso te ajudar hoje?"}];
 const VIVI_QUICK = [
   {label:'Como ser consultor', topic:'como-comecar'},
   {label:'Como comprar', topic:'como-comprar'},
@@ -2024,6 +2030,7 @@ function viviLocalAnswer(q){
   var ord=String(q||'').match(/VIV[-\s]?(\d{3,})/i);
   if(ord) return 'Para acompanhar o pedido VIV-'+ord[1]+', acesse Rastrear Pedido aqui no site e informe esse número. Prazo de entrega: de 7 a 14 dias; regiões mais distantes, de 14 a 21 dias.';
   var gold=viviGoldAnswer(q); if(gold) return gold;
+  var _s0=viviNormalize(q); if(/(margem|lucro|desconto)/.test(_s0) && /(kit|consultor|custa|entrar|comecar)/.test(_s0)) return viviTopicAnswer('kits')+' '+viviTopicAnswer('desconto');
   var s=' '+viviNormalize(q)+' '; if(s.trim().length<2) return null;
   var best=null,bestScore=0;
   VIVI_TOPICS.forEach(function(t){
@@ -3023,9 +3030,9 @@ function forgotPasswordLink(){
   if(loginTab!=='email'){
     setLoginTab('email');
     var f=document.getElementById('loginId');
-    if(f) setTimeout(function(){ try{ f.focus(); }catch(e){} },50);
+    if(f){ if(f.value && f.value.indexOf('@')<0) f.value=''; setTimeout(function(){ try{ f.focus(); }catch(e){} },50); }
     var out=document.getElementById('loginOk');
-    if(out) out.textContent='Digite seu e-mail acima e toque em "Esqueci minha senha" de novo para receber o link.';
+    if(out) out.textContent='A recuperação é por e-mail: digite seu e-mail acima e toque em "Esqueci minha senha" de novo para receber o link.';
     return;
   }
   forgotPassword();
@@ -3034,7 +3041,8 @@ async function forgotPassword(){
   if(!sb){ const out=document.getElementById('loginOk'); if(out) out.textContent='Você está no modo demonstração: a senha é a criada no cadastro. Se esqueceu, fale com o dono da Vivarth.'; return; }
   const email=(document.getElementById('loginId').value||'').trim();
   const out=document.getElementById('loginOk');
-  if(!email||email.indexOf('@')<0){ out.textContent='Digite seu e-mail no campo acima e toque em "Esqueci minha senha" de novo.'; return; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ out.textContent='Digite um e-mail válido no campo acima (ex.: voce@email.com) e toque em "Esqueci minha senha" de novo.'; return; }
+  out.textContent='Enviando o link de recuperação…';
   // Redireciona para a raiz (sem hash de rota): o link volta com os
   // tokens no fragmento e a tela #/nova-senha assume a partir daí.
   const r=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
@@ -3154,12 +3162,15 @@ async function sbRefreshCustomer(){
 function updateCkAuthBox(){
   var box=document.getElementById('ckAuthBox'); if(!box) return;
   var txt=document.getElementById('ckAuthText'), btns=document.getElementById('ckAuthBtns');
+  var nextBtn=document.getElementById('ckStep2Next');
   if(sbUser){
     var nome=(sbCustomer&&sbCustomer.nome)||(sbProfile&&sbProfile.nome)||sbUser.email||'';
     if(txt) txt.textContent='Você está conectado'+(nome?(' como '+nome):'')+' — seus dados salvos já vêm preenchidos abaixo.';
     if(btns) btns.style.display='none';
+    if(nextBtn) nextBtn.style.display='';
   }else{
-    if(txt) txt.textContent='Entre com seu e-mail e senha e seus dados já vêm preenchidos — sem preencher tudo de novo. Ainda não tem cadastro? Crie o seu, é rápido.';
+    if(nextBtn) nextBtn.style.display='none';
+    if(txt) txt.textContent='Para finalizar a compra é preciso entrar ou criar seu cadastro (é rápido e seus dados ficam salvos). Depois disso você segue para a entrega e o pagamento.';
     if(btns) btns.style.display='flex';
   }
 }
@@ -4884,7 +4895,7 @@ let session=ls('vivarth_session',null);
 const br=v=>v==null?'Preço a atualizar':'R$ '+(Math.floor((v+1e-9)*100)/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 // Parcelamento no cartão: até 3x sem juros (Cielo). Pix é à vista.
 function instParts(p){ var cents=Math.round(p*100), base=Math.floor(cents/3), rem=cents-base*3; return {low:base/100,high:(base+1)/100,rem:rem}; }
-function instText(p){ if(!p) return ''; var x=instParts(p); if(x.rem===0) return 'em até 3x de '+br(x.low)+' sem juros'; return 'em até 3x sem juros: '+x.rem+'x de '+br(x.high)+' + '+(3-x.rem)+'x de '+br(x.low); }
+function instText(p){ if(!p) return ''; var x=instParts(p); return 'em até 3x de '+br(x.high)+' sem juros'; }
 const inst=function(p){ if(!p) return ''; return 'ou '+instText(p)+' no cartão'; };
 function instHtml(p){ return instText(p).replace(/(\d+x|R\$ [\d.,]+)/g,'<b>$1</b>'); }
 function myConsultant(){ if(sbProfile) return sbProfile; var c=myOfficeCode(); if(!c) return null;
@@ -4903,7 +4914,7 @@ var toastTimer=null;
 function toast(msg){
   var t=document.getElementById('toast');
   if(!t){ t=document.createElement('div'); t.id='toast'; t.setAttribute('role','status'); document.body.appendChild(t); }
-  t.textContent=msg; t.classList.add('on');
+  t.textContent=msg; t.classList.add('on'); t.onclick=function(){ t.classList.remove('on'); };
   if(toastTimer) clearTimeout(toastTimer);
   toastTimer=setTimeout(function(){ t.classList.remove('on'); },3000);
 }
@@ -5027,7 +5038,8 @@ function openModal(id){ const p=PRODUCTS.find(x=>x.id===id); if(!p) return; moda
  document.getElementById('mOld').textContent=cb?('de '+br(p.price)):'';
  var _mp=document.getElementById('mPrice'); _mp.textContent=ep==null?'Lançamento em breve':br(ep); _mp.style.color=ep==null?'#888':''; _mp.style.fontSize=ep==null?'18px':'26px';
  document.getElementById('mPv').textContent=(cb&&p.pv)?(p.pv+' PV (pontos de volume do consultor)'):'';
- document.getElementById('mInst').innerHTML=(cb?'Preço de consultor':'ou '+instHtml(ep)+' no cartão');
+ var _mq=document.getElementById('mQty'); if(_mq) _mq.value=1; var _mc=document.getElementById('mCep'); if(_mc) _mc.value='';
+ document.getElementById('mInst').innerHTML=ep==null?'':(cb?'Preço de consultor':'ou '+instHtml(ep)+' no cartão');
  if(p.comingSoon||!p.price){ document.getElementById('mBuy').style.display='none'; document.getElementById('mAdd').style.display='none'; }
  else if(p.stock!=null&&Number(p.stock)<=0){ document.getElementById('mBuy').style.display=''; document.getElementById('mAdd').style.display=''; document.getElementById('mBuy').disabled=true; document.getElementById('mBuy').textContent='ESGOTADO'; document.getElementById('mAdd').disabled=true; }
  else { document.getElementById('mBuy').style.display=''; document.getElementById('mAdd').style.display=''; document.getElementById('mBuy').disabled=false; document.getElementById('mBuy').textContent='COMPRAR AGORA';
@@ -5408,27 +5420,21 @@ async function trackOrder(e){ e.preventDefault();
   const code=(document.getElementById('trcInput').value||'').trim().toUpperCase();
   const out=document.getElementById('trcOk');
   if(!code){ out.textContent='Digite o número do pedido.'; return false; }
+  out.textContent='Consultando o pedido '+code+'…';
   const show=function(o){ var ship=orderShipLabel(o); out.innerHTML='Pedido <b>'+esc(o.order_no)+'</b> encontrado.<br>Status: <b>'+esc(orderStatusLabel(o.status))+'</b>'+(ship?'<br>Envio: <b>'+esc(ship)+'</b>':'')+'<br>Total '+br(Number(o.total)||0)+' — pagamento: '+esc(o.payment||'—')+'.<br>Data: '+String(o.created_at||'').slice(0,10)+'.'; };
   if(sb){
     try{
-      // Blindagem: rastreamento pela RPC track_order (devolve só
-      // número/total/status/envio, sem dados pessoais). Se o SQL de
-      // segurança ainda não foi rodado, volta à leitura antiga.
+      // Blindagem: rastreamento SOMENTE pela RPC track_order (devolve
+      // só número/total/status/envio, sem dados pessoais). Sem leitura
+      // direta da tabela orders: com a chave pública ninguém lista
+      // pedidos de outras pessoas pela API (ver
+      // supabase/seguranca-lancamento.sql).
       var tr=await sb.rpc('track_order',{p_order_no:code});
       if(!tr.error&&tr.data){
         var orders0=ls('vivarth_orders',[]);
         var local0=orders0.find(function(o){ return String(o.order_no||'').toUpperCase()===code; });
         if(local0){ local0.status=tr.data.status||local0.status; local0.total=tr.data.total||local0.total; lsSet('vivarth_orders',orders0); }
         show(tr.data); return false;
-      }
-      let r=await sb.from('orders').select('order_no,total,status,created_at,payment,fulfillment_status,tracking_code').eq('order_no',code).maybeSingle();
-      if(r.error) r=await sb.from('orders').select('order_no,total,status,created_at,payment').eq('order_no',code).maybeSingle();
-      if(!r.error&&r.data){
-        // Sincroniza a cópia local com o status do banco.
-        var orders=ls('vivarth_orders',[]);
-        var local=orders.find(function(o){ return String(o.order_no||'').toUpperCase()===code; });
-        if(local){ local.status=r.data.status||local.status; local.total=r.data.total||local.total; lsSet('vivarth_orders',orders); }
-        show(r.data); return false;
       }
     }catch(err){}
   }
@@ -7545,6 +7551,9 @@ function route(){const h=location.hash||'#/';const prodMatch=h.match(/^#\/produt
   lookupSponsor(ind).then(function(f){ if(f){ document.getElementById('sponsorText').innerHTML='Consultor(a): <b>'+esc(f.nome)+'</b> ('+esc(f.code)+')'; if(avBar) avBar.textContent=(f.nome||'V').trim().charAt(0).toUpperCase(); var iw2=document.getElementById('indicadorWrap'); if(iw2) iw2.style.display='none'; } _spShow(); });
   setTimeout(_spShow,2500);
   const li=document.getElementById('leadIndicador'); if(li) li.value=ind; }
+ if(h.indexOf('cat=')>=0){ var _qEl=document.getElementById('q'); if(_qEl) _qEl.value=''; }
+ document.querySelectorAll('nav a').forEach(function(a){ var href=a.getAttribute('href')||''; a.classList.toggle('on', href===h || (view==='gold'&&href==='#/linha-gold') || (view==='bodysplash'&&href==='#/body-splash') || (view==='autorais'&&href==='#/perfumes-autorais') || (view==='suplementacao'&&href==='#/suplementacao') || (view==='cuidados'&&href==='#/cuidados-pessoais') || (view==='lancamentos'&&href==='#/lancamentos') || (view==='consultor'&&href==='#/consultor') || (view==='escritorio'&&href==='#/escritorio')); });
+ var _titles={loja:'Vivarth — Sua fragrância, sua marca, seu negócio.',autorais:'Viva Art — Perfumes Autorais | Vivarth',gold:'Coleção Vivarth Gold | Vivarth',bodysplash:'Body Splash Collection | Vivarth',suplementacao:'Suplementação | Vivarth',cuidados:'Cuidados Pessoais | Vivarth',lancamentos:'Lançamentos | Vivarth',consultor:'Seja um Consultor Vivarth',escritorio:'Escritório Virtual | Vivarth',rastrear:'Rastrear Pedido | Vivarth',faq:'Perguntas Frequentes | Vivarth',termos:'Termos de Uso | Vivarth',privacidade:'Política de Privacidade | Vivarth',trocas:'Trocas e Devoluções | Vivarth'}; if(_titles[view]) document.title=_titles[view];
  render(); if(view==='autorais') renderAutorais(); if(view==='gold') renderGold(); if(view==='bodysplash') renderBodySplash(); if(view==='suplementacao') renderSuplementacao(); if(view==='cuidados') renderCuidados(); if(view==='lancamentos') renderLancamentos(); if(view==='escritorio') renderOffice(); if(view==='dono') renderOwner(); if(view==='consultor'){ renderKits(); renderSim(); sim(); restoreLeadDraft(); prefillLeadFromCustomer(); if(ind) lookupSponsor(ind); }
  var anchorMatch=h.match(/^#(sec[A-Za-z0-9_-]+)$/);
  if(anchorMatch){ var aEl=document.getElementById(anchorMatch[1]); if(aEl&&aEl.scrollIntoView) aEl.scrollIntoView(); }

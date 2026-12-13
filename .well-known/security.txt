@@ -1,0 +1,3 @@
+Contact: mailto:vivarthoficial@gmail.com
+Preferred-Languages: pt-BR
+Canonical: https://vivarthoficial.github.io/.well-known/security.txt
