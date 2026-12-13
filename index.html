@@ -1154,7 +1154,7 @@ img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit
 /* Menu resumido (13/12/2026): poucos itens principais; as linhas de
    perfume ficam dentro de "Perfumes", como pediu o dono. */
 .navGroup{position:relative;display:inline-flex}
-.navGroupBtn{background:none;border:none;cursor:pointer;font:inherit;font-weight:800;font-size:14px;text-transform:uppercase;padding:13px 16px;color:inherit;display:inline-flex;align-items:center;gap:6px;min-height:48px}
+.navGroupBtn{background:none;border:none;cursor:pointer;font:inherit;font-weight:800;font-size:14px;text-transform:uppercase;padding:13px 16px;color:#fff;display:inline-flex;align-items:center;gap:6px;min-height:48px}
 .navSub{display:none;position:absolute;top:100%;left:0;z-index:90;background:#111;min-width:240px;flex-direction:column;box-shadow:0 14px 30px rgba(0,0,0,.28);border-radius:0 0 12px 12px;overflow:hidden}
 .navGroup.open .navSub{display:flex}
 .navSub a{color:#fff!important;padding:13px 18px;text-transform:none;font-size:15px;white-space:nowrap}
@@ -3520,7 +3520,7 @@ const AUTORAIS = [
   preco:189.90}
 ];
 AUTORAIS.forEach(function(a){
-  PRODUCTS.push({id:a.id, name:a.nome+' — '+a.volume,
+  PRODUCTS.push({id:a.id, name:a.nome+' — '+a.volume, genero:a.genero,
     cat:'Viva Art', line:'Viva Art', price:a.preco, fixacao:(a.fixacao||'12h'),
     autoral:{descricao:a.descricao, notas:a.notas, familia:a.familia, reguas:a.reguas, concentracao:a.concentracao, volume:a.volume},
     consult:a.preco==null?null:Math.round(a.preco*50)/100,
@@ -3614,6 +3614,7 @@ function applyDbCatalog(rows){
     var p={id:r.id,name:r.name,cat:r.category||'Perfumes',
       price:dbNum(r.price),consult:dbNum(r.consult_price),pv:dbNum(r.pv),
       icon:extra.icon||code.icon||'✨',photos:photos,desc:r.description||code.desc||'',
+      genero:(extra.autoral&&extra.autoral.genero)||code.genero||(autorById[r.id]&&autorById[r.id].genero),
       line:extra.line||code.line,comingSoon:!!(extra.comingSoon||code.comingSoon),badges:extra.badges||code.badges,details:extra.details||code.details,
       oldPrice:extra.oldPrice,goldNum:extra.goldNum!=null?extra.goldNum:code.goldNum,goldSex:extra.goldSex||code.goldSex,goldInspired:code.goldInspired,
       fixacao:extra.fixacao||(extra.autoral?'12h':code.fixacao),
@@ -3660,7 +3661,7 @@ async function loadDbProducts(){
   try{
     var r=await sb.rpc('public_products');
     if(r.error||!applyDbCatalog(r.data)) return false;
-    render(); renderAutorais(); renderBodySplash(); renderSuplementacao(); renderCuidados(); renderLancamentos();
+    render(); renderAutorais(); renderBodySplash(); renderSuplementacao(); renderCuidados(); renderLancamentos(); renderTodos();
     return true;
   }catch(e){ return false; }
 }
@@ -3671,9 +3672,10 @@ function renderTodos(){
   function buyable(p){ return !!p.price && !p.comingSoon; }
   var goldM=PRODUCTS.find(function(p){return p.goldNum===0;});
   var goldF=PRODUCTS.find(function(p){return p.goldNum===50;});
-  var viva=PRODUCTS.filter(function(p){return p.autoral&&buyable(p);});
+  function isVivaArt(p){ return p.goldNum==null&&!isBodySplashCollection(p)&&(p.cat==='Viva Art'||p.line==='Viva Art'); }
+  var viva=PRODUCTS.filter(function(p){return isVivaArt(p)&&buyable(p);});
   var bs=PRODUCTS.filter(function(p){return isBodySplashCollection(p)&&buyable(p);});
-  var outros=PRODUCTS.filter(function(p){return buyable(p)&&p.goldNum==null&&!p.autoral&&!isBodySplashCollection(p);});
+  var outros=PRODUCTS.filter(function(p){return buyable(p)&&p.goldNum==null&&!isVivaArt(p)&&!isBodySplashCollection(p);});
   function section(title,sub,list,extra){
     if(!list.length&&!extra) return '';
     return '<section><h2 class="homeHeading" style="margin:34px 0 4px">'+title+'</h2><p class="sub" style="margin:0 0 14px">'+sub+'</p>'
@@ -5053,10 +5055,10 @@ function searchProducts(raw){
   function sexOf(p){ if(p.goldNum!=null) return p.goldNum<50?'masculino':'feminino'; return p.genero||null; }
   var scored=[];
   PRODUCTS.forEach(function(p){
-    if(sex && sexOf(p) && sexOf(p)!==sex) return;
+    if(sex && sexOf(p)!==sex) return;
     if(wantsGold && p.goldNum==null) return;
     if(wantsSplash && !isBodySplashCollection(p)) return;
-    if(wantsViva && !p.autoral) return;
+    if(wantsViva && !(p.cat==='Viva Art'||p.line==='Viva Art')) return;
     var h=hay(p), score=0, ok=true;
     tokens.forEach(function(t){
       if(h.indexOf(t)>=0) score+=h.indexOf(t)===0?3:2;
@@ -7616,8 +7618,8 @@ window.addEventListener('popstate',function(e){
   } else overlayEntryActive=false;
 });
 function go(h){location.hash=h;}
-function toggleNavGroup(btn){ var g=btn.parentElement; var open=g.classList.toggle('open'); btn.setAttribute('aria-expanded',open?'true':'false'); }
-function searchTyping(){ var q=document.getElementById('q'); var v=q?q.value.trim():''; if(v.length>=3 && location.hash && location.hash!=='#/' && location.hash.indexOf('#/?')!==0){ try{ history.replaceState(null,'','#/'); }catch(e){ location.hash='#/'; } } render(); }
+function toggleNavGroup(btn){ var _q=document.getElementById('q'); if(_q&&_q.value){ _q.value=''; render(); } var g=btn.parentElement; var open=g.classList.toggle('open'); btn.setAttribute('aria-expanded',open?'true':'false'); }
+function searchTyping(){ var q=document.getElementById('q'); var v=q?q.value.trim():''; if(v.length>=3 && location.hash && location.hash!=='#/' && location.hash.indexOf('#/?')!==0){ try{ history.replaceState(null,'','#/'); route(); }catch(e){ location.hash='#/'; } } render(); }
 function submitSearch(){ if(location.hash && location.hash.indexOf('#/')===0 && location.hash!=='#/' && location.hash.indexOf('#/?')!==0){ location.hash='#/'; } render(); setTimeout(function(){ var el=document.getElementById('secProdutos'); if(el){ el.style.display='block'; try{ el.scrollIntoView({behavior:'smooth'}); }catch(e){} } },60); }
 function headerAccount(){ if(typeof sbUser!=='undefined'&&sbUser){ go('#/escritorio'); } else { showAuthModal('login'); } }
 function updateHeaderAccount(){ var sm=document.getElementById('accountSmall'), bg=document.getElementById('accountBig'); if(!sm||!bg) return; if(typeof sbUser!=='undefined'&&sbUser){ sm.textContent='Minha conta'; bg.textContent='Escritório Virtual'; } else { sm.textContent='Olá, entre ou'; bg.textContent='cadastre-se'; } }
@@ -7647,7 +7649,7 @@ function route(){const h=location.hash||'#/';const prodMatch=h.match(/^#\/produt
   lookupSponsor(ind).then(function(f){ if(f){ document.getElementById('sponsorText').innerHTML='Consultor(a): <b>'+esc(f.nome)+'</b> ('+esc(f.code)+')'; if(avBar) avBar.textContent=(f.nome||'V').trim().charAt(0).toUpperCase(); var iw2=document.getElementById('indicadorWrap'); if(iw2) iw2.style.display='none'; } _spShow(); });
   setTimeout(_spShow,2500);
   const li=document.getElementById('leadIndicador'); if(li) li.value=ind; }
- if(h.indexOf('cat=')>=0){ var _qEl=document.getElementById('q'); if(_qEl) _qEl.value=''; }
+ if(!prodMatch&&h.indexOf('#/')===0&&h!=='#/'&&h.indexOf('#/?')!==0){ var _qEl=document.getElementById('q'); if(_qEl) _qEl.value=''; }
  document.querySelectorAll('nav a').forEach(function(a){ var href=a.getAttribute('href')||''; a.classList.toggle('on', href===h || (view==='gold'&&href==='#/linha-gold') || (view==='bodysplash'&&href==='#/body-splash') || (view==='autorais'&&href==='#/perfumes-autorais') || (view==='suplementacao'&&href==='#/suplementacao') || (view==='cuidados'&&href==='#/cuidados-pessoais') || (view==='lancamentos'&&href==='#/lancamentos') || (view==='consultor'&&href==='#/consultor') || (view==='escritorio'&&href==='#/escritorio')); });
  var _titles={loja:'Vivarth — Sua fragrância, sua marca, seu negócio.',autorais:'Viva Art — Perfumes Autorais | Vivarth',gold:'Coleção Vivarth Gold | Vivarth',bodysplash:'Body Splash Collection | Vivarth',suplementacao:'Suplementação | Vivarth',cuidados:'Cuidados Pessoais | Vivarth',todos:'Todos os Produtos | Vivarth',lancamentos:'Lançamentos | Vivarth',consultor:'Seja um Consultor Vivarth',escritorio:'Escritório Virtual | Vivarth',rastrear:'Rastrear Pedido | Vivarth',faq:'Perguntas Frequentes | Vivarth',termos:'Termos de Uso | Vivarth',privacidade:'Política de Privacidade | Vivarth',trocas:'Trocas e Devoluções | Vivarth'}; if(_titles[view]) document.title=_titles[view];
  render(); if(view==='autorais') renderAutorais(); if(view==='gold') renderGold(); if(view==='bodysplash') renderBodySplash(); if(view==='suplementacao') renderSuplementacao(); if(view==='cuidados') renderCuidados(); if(view==='todos') renderTodos(); if(view==='lancamentos') renderLancamentos(); if(view==='escritorio') renderOffice(); if(view==='dono') renderOwner(); if(view==='consultor'){ renderKits(); renderSim(); sim(); restoreLeadDraft(); prefillLeadFromCustomer(); if(ind) lookupSponsor(ind); }
@@ -7683,7 +7685,7 @@ window.addEventListener('hashchange',route);var _nav=document.querySelector('nav
     var sel='main section, .benefitsStrip, .launchBanner, .coupon, .lp-steps-grid, .lp-testi';
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{threshold:.08,rootMargin:'0px 0px -4% 0px'});
     var seen=new WeakSet();
-    function arm(){document.querySelectorAll(sel).forEach(function(el){if(seen.has(el))return;seen.add(el);var r=el.getBoundingClientRect();if(r.top<window.innerHeight&&r.bottom>0)return;el.classList.add('rv');io.observe(el);});}
+    function arm(){document.querySelectorAll(sel).forEach(function(el){if(seen.has(el))return;seen.add(el);var r=el.getBoundingClientRect();if(r.height>window.innerHeight*1.2)return;if(r.top<window.innerHeight&&r.bottom>0)return;el.classList.add('rv');io.observe(el);});}
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arm);else arm();
     window.addEventListener('hashchange',function(){setTimeout(arm,80);});
   }catch(e){}
