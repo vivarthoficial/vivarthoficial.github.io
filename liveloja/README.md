@@ -1,19 +1,45 @@
 # LiveLoja — versão de teste (MVP)
 
 Aplicativo brasileiro de vendas só por live, em teste. Abre no celular igual aplicativo.
+Endereço: https://vivarthoficial.github.io/liveloja/
 
-Estrutura: tela de entrada (Google/Facebook/e-mail, sem login real nesta versão),
-país e interesses, início com busca, categorias e grade de lives ao vivo com
-espectadores, lives agendadas, sala da live com chat, seguir loja, produto
+## Live de verdade (novo)
+
+A live agora funciona entre aparelhos de verdade, sem conta paga:
+
+- **Vendedor:** aba **Vender** → preencher loja/produto (ou **Fazer live da
+  Vivarth**) → **Abrir minha live DE VERDADE (câmera)** → permitir câmera e
+  microfone. Aparece um código de 6 letras e botões para copiar/enviar o link,
+  virar a câmera, mutar e encerrar. Trocar o produto fixado atualiza na tela
+  de quem assiste.
+- **Comprador:** abre o link `?live=CODIGO`, digita o código na tela inicial
+  ou toca na live em **Lives de verdade agora**. Vê o vídeo ao vivo, conversa
+  no chat real, manda coração e compra em um toque sem sair da live (teste,
+  nenhum valor é cobrado; a loja recebe o aviso do pedido na hora).
+- **Como funciona sem custo:** vídeo por WebRTC direto entre os aparelhos
+  (criptografado), com STUN gratuito e TURN público de teste para redes
+  diferentes. Sinalização, lista de lives, chat e avisos por broker MQTT
+  público gratuito (EMQX/HiveMQ), sem cadastro.
+- **Limites do teste:** canal público — quem tiver link/código pode assistir
+  e falar no chat; não mostrar documentos/dados pessoais. Cada espectador é
+  uma conexão separada com o celular da loja, então o teste vai melhor com
+  poucas pessoas e, se possível, os dois aparelhos no mesmo Wi-Fi. Produção
+  pede servidor próprio (sinalização + TURN), login e moderação.
+
+## Estrutura
+
+Tela de entrada (Google/Facebook/e-mail, sem login real nesta versão), país e
+interesses, início com busca, categorias, lives de verdade e grade de lives de
+demonstração, lives agendadas, sala da live com chat, seguir loja, produto
 fixado, comprar agora em um toque voltando para a live, leilão ao vivo de
-teste com lances e cronômetro, loja dentro da live, vender (abrir live de
-teste), atividade com pedidos e avisos, e conta com endereço pré-cadastrado.
-Menu de baixo: Início, Categorias, Vender, Atividade e Conta.
+demonstração com lances e cronômetro, loja dentro da live, vender (abrir live
+de verdade), atividade com pedidos e avisos, e conta com endereço
+pré-cadastrado. Menu de baixo: Início, Categorias, Vender, Atividade e Conta.
 
 - Primeira loja: **Vivarth** (Viva Art R$ 189,90 · Body Splash R$ 129,99 · Linha Gold R$ 119,99).
 - Demais lojas são de demonstração, marcadas "EXEMPLO".
 - Pagamento ainda **sem gateway real**: a tela de Pix/cartão e o leilão são de
   teste e nenhum valor é cobrado.
-- Próximos passos: live de verdade (vídeo), gateway com retenção/liberação
+- Próximos passos: servidor próprio de live, gateway com retenção/liberação
   após envio, cadastro de lojas com CNPJ, etiqueta de envio, brindes ao vivo
   e publicação na Play Store.
