@@ -208,8 +208,7 @@ body.inlive nav{display:none!important}
       <button class="iconbtn gold" onclick="toast('Brindes ao vivo chegam na próxima versão 🎁')" aria-label="Brindes">🎁</button>
     </div>
     <div class="tiles" id="tiles"></div>
-    <div class="sec"><h2>📹 Lives de verdade agora</h2><span class="realbadge">CÂMERA REAL</span></div>
-    <div class="codebox"><input id="codigoLive" maxlength="8" placeholder="CÓDIGO DA LIVE" autocomplete="off"><button onclick="entrarCodigo()">Entrar</button></div>
+    <div class="sec"><h2>🔴 Ao vivo agora</h2><span class="realbadge">DE VERDADE</span></div>
     <div class="grid" id="gridReal"></div>
     <div id="semReal"></div>
     <div class="sec"><h2>🔴 Lives de demonstração</h2><span class="teste">TESTE</span></div>
@@ -226,7 +225,7 @@ body.inlive nav{display:none!important}
 
   <section class="view" id="v-vender"><div class="page">
     <h1>Vender ao vivo</h1>
-    <p class="sub">Monte sua loja, cadastre o produto e abra a live <b>de verdade, com a câmera</b>. Outra pessoa entra pelo link ou pelo código e assiste ao vivo. Nesta versão de teste, nada é cobrado de verdade.</p>
+    <p class="sub">Monte sua loja, cadastre o produto e abra a live <b>de verdade, com a câmera</b>. Assim que você abrir, sua live aparece sozinha na tela inicial de todo mundo que entrar na LiveLoja — é só a pessoa tocar e assistir. Nesta versão de teste, nada é cobrado de verdade.</p>
     <div class="card">
       <label>Nome da loja</label><input id="sName" placeholder="Ex.: Minha Loja">
       <label>Categoria</label><select id="sCat"></select>
@@ -237,7 +236,7 @@ body.inlive nav{display:none!important}
       <select id="sFmt"><option value="Comprar agora">Comprar agora (preço fixo)</option><option value="Leilão ao vivo">Leilão ao vivo (lances)</option></select>
       <button class="cta" onclick="createLive()">🔴 Abrir minha live DE VERDADE (câmera)</button>
       <button class="cta gold" onclick="liveVivarth()">✨ Fazer live da Vivarth (3 produtos)</button>
-      <p class="note">📹 <b>Teste em 2 aparelhos:</b> abra a live aqui, toque em <b>Copiar link</b> e mande para o outro celular/computador (ou passe o código de 6 letras). A pessoa entra, vê você ao vivo, conversa no chat e compra sem sair da live.<br><br>⚠️ Live de teste é <b>pública</b>: quem tiver o link/código pode assistir e falar no chat. Não mostre documentos, endereço ou dados pessoais. Na versão final: cadastro da loja com CNPJ, pagamento recebido pela LiveLoja e liberado ao vendedor depois do envio do produto.</p>
+      <p class="note">📹 <b>Teste em 2 aparelhos:</b> abra a live aqui e, no outro celular/computador, abra a LiveLoja — sua live já vai estar na tela inicial, em <b>Ao vivo agora</b>. É só tocar nela para assistir, conversar no chat e comprar sem sair da live.<br><br>⚠️ Live de teste é <b>pública</b>: qualquer pessoa que entrar na LiveLoja pode assistir e falar no chat. Não mostre documentos, endereço ou dados pessoais. Na versão final: cadastro da loja com CNPJ, pagamento recebido pela LiveLoja e liberado ao vendedor depois do envio do produto.</p>
     </div>
   </div></section>
 
@@ -511,7 +510,7 @@ function pushChat(n,m){
 }
 function startChat(){
  clearInterval(chatTimer);$('chat').innerHTML='';
- if(curLive&&curLive.real){pushChat('LiveLoja',curLive.host?'🔴 Você está ao vivo! Mande o link/código para quem vai assistir.':'💬 Chat ao vivo conectado. Seja bem-vindo!');return;}
+ if(curLive&&curLive.real){pushChat('LiveLoja',curLive.host?'🔴 Você está ao vivo! Sua live já aparece na tela inicial para quem entrar na LiveLoja.':'💬 Chat ao vivo conectado. Seja bem-vindo!');return;}
  let k=0;
  const push=()=>{const[n,m]=chats[k++%chats.length];pushChat(n,m);};
  push();chatTimer=setInterval(push,3400);
@@ -669,12 +668,16 @@ function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');
 const TOPIC='liveloja-br-teste-7f3a/v1';
 const myId='u'+Math.random().toString(36).slice(2,10);
 const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
-let mq=null,mqOk=false,mqEver=false,mqBroker=0,mqTimer=null;
-const mqSubs=new Set(),realLives=new Map();
+/* Conecta nos DOIS brokers públicos ao mesmo tempo e publica nos dois:
+   assim a live aparece na grade de quem entrar, mesmo se um broker
+   falhar ou estiver lento num dos aparelhos. Mensagens levam _mid e
+   duplicatas (mesma mensagem vinda dos dois brokers) são descartadas. */
+let mqClients=[],mqStarted=false;
+const mqSubs=new Set([TOPIC+'/directory/+']),realLives=new Map(),mqSeen=new Set();
 let host=null,viewer=null,icePromise=null;
 
 function mqConnect(){
- if(mq)return;
+ if(mqStarted)return;
  if(typeof mqtt==='undefined'){
   if(!window._mqLoading){window._mqLoading=true;
    const sc=document.createElement('script');
@@ -682,34 +685,43 @@ function mqConnect(){
    sc.onload=()=>mqConnect();document.head.appendChild(sc);}
   return;
  }
- const url=BROKERS[mqBroker%BROKERS.length];
- try{mq=mqtt.connect(url,{clientId:'liveloja_'+myId+'_'+Math.random().toString(36).slice(2,7),
-  clean:true,connectTimeout:9000,reconnectPeriod:3000,keepalive:30});}catch(e){mq=null;return;}
- clearTimeout(mqTimer);
- mqTimer=setTimeout(()=>{ if(!mqEver&&mq){try{mq.end(true)}catch(e){} mq=null;mqBroker++;mqConnect();} },10000);
- mq.on('connect',()=>{
-  mqOk=true;mqEver=true;clearTimeout(mqTimer);
-  mqSubs.add(TOPIC+'/directory/+');
-  mqSubs.forEach(t=>mq.subscribe(t,{qos:0}));
-  if(host){announceLive();}
-  if(viewer){viewerJoin(true);}
-  if(curLive&&curLive.real)setLiveStatus(curLive.host?hostStatusText():'Conectado. Chamando a live…');
- });
- mq.on('close',()=>{mqOk=false;});
- mq.on('error',()=>{});
- mq.on('message',(topic,payload)=>{
-  let m;try{m=JSON.parse(payload.toString())}catch(e){return}
-  mqRoute(topic,m);
- });
+ mqStarted=true;
+ for(const url of BROKERS){
+  let c=null;
+  try{c=mqtt.connect(url,{clientId:'liveloja_'+myId+'_'+Math.random().toString(36).slice(2,7),
+   clean:true,connectTimeout:9000,reconnectPeriod:3000,keepalive:30});}catch(e){continue;}
+  mqClients.push(c);
+  c.on('connect',()=>{
+   mqSubs.forEach(t=>c.subscribe(t,{qos:0}));
+   if(host){announceLive();}
+   if(viewer){viewerJoin();}
+   if(curLive&&curLive.real&&!curLive.host&&viewer&&!viewer.connected)
+    setLiveStatus('Conectado. Chamando a live…');
+  });
+  c.on('error',()=>{});
+  c.on('message',(topic,payload)=>{
+   let m;try{m=JSON.parse(payload.toString())}catch(e){return}
+   if(m._mid){if(mqSeen.has(m._mid))return;mqSeen.add(m._mid);
+    if(mqSeen.size>600){const it=mqSeen.values();for(let i=0;i<300;i++)mqSeen.delete(it.next().value);}}
+   mqRoute(topic,m);
+  });
+ }
 }
-function mqSub(t){mqSubs.add(t);if(mq&&mqOk)mq.subscribe(t,{qos:0});}
-function mqUnsub(t){mqSubs.delete(t);if(mq&&mqOk)mq.unsubscribe(t);}
-function mqPub(t,obj){if(mq&&mqOk){try{mq.publish(t,JSON.stringify(obj),{qos:0})}catch(e){}}}
+function mqSub(t){mqSubs.add(t);mqClients.forEach(c=>{if(c.connected)c.subscribe(t,{qos:0});});}
+function mqUnsub(t){mqSubs.delete(t);mqClients.forEach(c=>{if(c.connected)c.unsubscribe(t);});}
+function mqPub(t,obj,retain){
+ const payload=JSON.stringify({...obj,_mid:myId+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)});
+ mqClients.forEach(c=>{if(c.connected){try{c.publish(t,payload,{qos:0,retain:!!retain})}catch(e){}}});
+}
+function mqClearRetained(t){
+ mqClients.forEach(c=>{if(c.connected){try{c.publish(t,'',{qos:0,retain:true})}catch(e){}}});
+}
 function mqRoute(topic,m){
  const parts=topic.split('/'); // TOPIC tem 2 partes
  const kind=parts[2],code=parts[3];
  if(kind==='directory'){
   if(m.ended){realLives.delete(code);}
+  else if(m.ts&&Date.now()-m.ts>30000){realLives.delete(code);}
   else{const info=cleanInfo(m,code);if(info)realLives.set(code,{...info,seen:Date.now()});}
   pruneReal();if($('v-inicio').classList.contains('on'))renderReal();
   if(viewer&&viewer.code===code&&!m.ended)applyRemoteInfo(m);
@@ -762,17 +774,12 @@ function renderReal(){
    <span class="thumbLive" style="background:radial-gradient(120% 95% at 50% 18%,${p.bg},#000 78%)">
      <span class="glow" style="background:${s.color}"></span><span class="big">📹</span>
      <span class="viewers">📶 ${info.viewers.toLocaleString('pt-BR')}</span>
-     <span class="fmt">🔴 Câmera ao vivo · ${info.code}</span>
+     <span class="fmt">🔴 Câmera ao vivo</span>
    </span>
    <h3>${esc(info.title)}</h3>
    <p><b>${esc(catName(s.cat))}</b> · ${esc(p.name)} · ${BRL(p.price)}</p>
   </button>`}).join('');
- $('semReal').innerHTML=list.length?'':'<div class="empty" style="padding:22px 16px"><span class="big">📹</span>Nenhuma live de verdade agora.<br>Abra uma na aba <b>Vender</b> e mande o link/código para o outro aparelho.</div>';
-}
-function entrarCodigo(){
- const code=($('codigoLive').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
- if(code.length<4){toast('Digite o código da live (6 letras) 🙂');return;}
- abrirLiveReal(code);
+ $('semReal').innerHTML=list.length?'':'<div class="empty" style="padding:22px 16px"><span class="big">📹</span>Nenhuma live agora.<br>Quando uma loja abrir uma live, ela aparece aqui sozinha — sem código, é só tocar e assistir.</div>';
 }
 function liveLink(code){return location.origin+location.pathname+'?live='+code;}
 function genCode(){const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let c='';for(let i=0;i<6;i++)c+=A[Math.random()*A.length|0];return realLives.has(c)?genCode():c;}
@@ -820,17 +827,17 @@ async function startHostLive(store,title){
  host.timer=setInterval(()=>{announceLive();updateHostViewers();},4000);
  try{host.wake=await navigator.wakeLock?.request('screen');}catch(e){}
  setLiveStatus(hostStatusText());
- toast('🔴 Você está AO VIVO! Código: '+code);
+ toast('🔴 Você está AO VIVO! Sua live já aparece na tela inicial de quem entrar.');
 }
 function hostInfo(){
  const s=storeOf(curLive);
- return{code:host.code,title:host.title,prod:curLive.prod,viewers:curLive.viewers,likes:host.likes,
+ return{code:host.code,ts:Date.now(),title:host.title,prod:curLive.prod,viewers:curLive.viewers,likes:host.likes,
   store:{id:s.id,name:s.name,cat:s.cat,emoji:s.emoji,color:s.color,
    products:s.products.map(p=>({name:p.name,price:p.price,emoji:p.emoji,bg:p.bg}))}};
 }
 function announceLive(){if(!host)return;const info=hostInfo();
- mqPub(TOPIC+'/directory/'+host.code,info);mqPub(TOPIC+'/state/'+host.code,info);}
-function hostStatusText(){return host?('🔴 AO VIVO · código '+host.code+' · '+curLive.viewers+' assistindo'):'';}
+ mqPub(TOPIC+'/directory/'+host.code,info,true);mqPub(TOPIC+'/state/'+host.code,info);}
+function hostStatusText(){return host?('🔴 AO VIVO · '+curLive.viewers+' assistindo · visível na tela inicial'):'';}
 function updateHostViewers(){
  if(!host)return;const now=Date.now();
  for(const[k,t]of host.presence)if(now-t>12000)host.presence.delete(k);
@@ -850,7 +857,7 @@ function renderHostbar(){
 function copiarLink(){const t=liveLink(host.code);
  if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('Link copiado 📩 Mande para o outro aparelho')).catch(()=>toast(t));
  else toast(t);}
-function enviarLink(){const t='Assista à minha live na LiveLoja (código '+host.code+'): '+liveLink(host.code);
+function enviarLink(){const t='Assista à minha live na LiveLoja: '+liveLink(host.code);
  if(navigator.share)navigator.share({title:'LiveLoja',text:t}).catch(()=>{});
  else copiarLink();}
 async function virarCamera(){
@@ -899,7 +906,7 @@ async function hostSignal(m){
 }
 function endHost(){
  if(!host)return;const code=host.code;
- mqPub(TOPIC+'/directory/'+code,{code,ended:true});
+ mqPub(TOPIC+'/directory/'+code,{code,ended:true});mqClearRetained(TOPIC+'/directory/'+code);
  mqPub(TOPIC+'/state/'+code,{code,ended:true});
  mqPub(TOPIC+'/sig/'+code+'/all',{type:'ended'});
  clearInterval(host.timer);
@@ -932,8 +939,8 @@ function abrirLiveReal(code){
  viewer={code,pc:null,stream:null,pending:[],connected:false,timer:null,presenceTimer:null,retries:0};
  document.body.classList.add('inlive');go('live');renderLiveRoom();startChat();
  $('likes').textContent=info?info.likes:0;
- stageMsg('📹 Conectando na live '+code+'…<br><small>Se demorar, confira se a loja já abriu a live.</small>');
- setLiveStatus('Conectando na live '+code+'…');
+ stageMsg('📹 Conectando na live…<br><small>Se demorar, confira se a loja já abriu a live.</small>');
+ setLiveStatus('Conectando na live…');
  renderViewerbar();
  mqConnect();
  [TOPIC+'/sig/'+code+'/'+myId,TOPIC+'/sig/'+code+'/all',TOPIC+'/chat/'+code,TOPIC+'/state/'+code].forEach(mqSub);
@@ -951,13 +958,15 @@ function copiarLinkViewer(){const t=liveLink(curLive.code);
  if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('Link copiado 📩')).catch(()=>toast(t));else toast(t);}
 function viewerJoin(force){
  if(!viewer)return;
+ if(!force&&viewer.lastJoin&&Date.now()-viewer.lastJoin<3000)return;
+ viewer.lastJoin=Date.now();
  mqPub(TOPIC+'/sig/'+viewer.code+'/host',{type:'join',from:myId});
  mqPub(TOPIC+'/presence/'+viewer.code+'/'+myId,{from:myId,ts:Date.now()});
 }
 async function retryViewer(){
  if(!viewer)return;viewer.connected=false;viewer.retries++;
  if(viewer.pc){try{viewer.pc.close()}catch(e){}viewer.pc=null;}
- viewer.stream=null;stageMsg('📹 Reconectando…');setLiveStatus('Reconectando na live '+viewer.code+'…');
+ viewer.stream=null;stageMsg('📹 Reconectando…');setLiveStatus('Reconectando na live…');
  viewerJoin(true);
 }
 async function viewerSignal(m){
@@ -975,7 +984,7 @@ async function viewerSignal(m){
   };
   pc.onicecandidate=e=>{if(e.candidate)mqPub(TOPIC+'/sig/'+viewer.code+'/host',{type:'ice',from:myId,candidate:e.candidate});};
   pc.onconnectionstatechange=()=>{
-   if(pc.connectionState==='connected'){viewer.connected=true;setLiveStatus('🔴 Ao vivo · código '+viewer.code);}
+   if(pc.connectionState==='connected'){viewer.connected=true;setLiveStatus('🔴 Ao vivo');}
    if(pc.connectionState==='failed'){viewer.connected=false;
     setLiveStatus('A conexão falhou. Toque em Reconectar (mesmo Wi-Fi ajuda).');
     stageMsg('⚠️ Não consegui conectar o vídeo<br><small>Toque em 🔄 Reconectar. Se continuar, teste os dois aparelhos no mesmo Wi-Fi.</small>');}
@@ -1019,6 +1028,7 @@ function leaveViewer(){
 }
 
 renderInteresses();
+mqConnect();
 const _liveParam=(new URLSearchParams(location.search).get('live')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);
 if(_liveParam){save('liveloja-entrou',true);entrarApp();setTimeout(()=>abrirLiveReal(_liveParam),350);}
 else if(store('liveloja-entrou',false))entrarApp();

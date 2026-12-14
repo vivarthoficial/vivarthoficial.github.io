@@ -9,18 +9,20 @@ A live agora funciona entre aparelhos de verdade, sem conta paga:
 
 - **Vendedor:** aba **Vender** → preencher loja/produto (ou **Fazer live da
   Vivarth**) → **Abrir minha live DE VERDADE (câmera)** → permitir câmera e
-  microfone. Aparece um código de 6 letras e botões para copiar/enviar o link,
-  virar a câmera, mutar e encerrar. Trocar o produto fixado atualiza na tela
-  de quem assiste.
-- **Comprador:** abre o link `?live=CODIGO`, digita o código na tela inicial
-  ou toca na live em **Lives de verdade agora**. Vê o vídeo ao vivo, conversa
+  microfone. A live aparece **sozinha na tela inicial** de quem entrar na
+  LiveLoja, em **Ao vivo agora** — sem código. Botões para virar a câmera,
+  mutar e encerrar (copiar/enviar link continua como reserva escondida).
+  Trocar o produto fixado atualiza na tela de quem assiste. Ao encerrar, a
+  live some da grade automaticamente.
+- **Comprador:** entra na LiveLoja e toca na live em **Ao vivo agora** na
+  tela inicial. Vê o vídeo ao vivo, conversa
   no chat real, manda coração e compra em um toque sem sair da live (teste,
   nenhum valor é cobrado; a loja recebe o aviso do pedido na hora).
 - **Como funciona sem custo:** vídeo por WebRTC direto entre os aparelhos
   (criptografado), com STUN gratuito e TURN público de teste para redes
   diferentes. Sinalização, lista de lives, chat e avisos por broker MQTT
   público gratuito (EMQX/HiveMQ), sem cadastro.
-- **Limites do teste:** canal público — quem tiver link/código pode assistir
+- **Limites do teste:** canal público — qualquer pessoa que entrar pode assistir
   e falar no chat; não mostrar documentos/dados pessoais. Cada espectador é
   uma conexão separada com o celular da loja, então o teste vai melhor com
   poucas pessoas e, se possível, os dois aparelhos no mesmo Wi-Fi. Produção
@@ -29,7 +31,7 @@ A live agora funciona entre aparelhos de verdade, sem conta paga:
 ## Estrutura
 
 Tela de entrada (Google/Facebook/e-mail, sem login real nesta versão), país e
-interesses, início com busca, categorias, lives de verdade e grade de lives de
+interesses, início com busca, categorias, lives de verdade em **Ao vivo agora** (aparecem e somem sozinhas, sem código) e grade de lives de
 demonstração, lives agendadas, sala da live com chat, seguir loja, produto
 fixado, comprar agora em um toque voltando para a live, leilão ao vivo de
 demonstração com lances e cronômetro, loja dentro da live, vender (abrir live
