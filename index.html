@@ -1915,7 +1915,7 @@ img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit
 <label>Cidade<input id="ckCidade" placeholder="Cidade" autocomplete="off"></label><br><br>
 <label>UF<input id="ckUf" placeholder="UF" maxlength="2" autocomplete="off"></label><br><br>
 <h4 style="margin:10px 0 6px">Como deseja receber?</h4>
-<label class="ckShipOpt"><input type="radio" name="ckShip" value="entrega" checked> <span><b>Entrega no endereço</b><br><small id="ckShipTxt">Prazo de entrega: de 7 a 14 dias. Frete grátis acima de R$ 149,99.</small></span></label>
+<label class="ckShipOpt"><input type="radio" name="ckShip" value="entrega" checked> <span><b>Entrega no endereço</b><br><small id="ckShipTxt">Prazo de entrega: de 7 a 14 dias. Frete grátis a partir de R$ 149,99.</small></span></label>
 <p id="ckSub2Err" class="ckErr"></p>
 <div class="ckStepNav"><button type="button" class="btn gold" onclick="ckGoSub(3)">Continuar para o pagamento</button><button type="button" class="btn" onclick="ckGoSub(1)">Voltar</button></div>
 </div>
@@ -7305,7 +7305,7 @@ async function savePhoto(e){
 function comboBullets(k){
   if(k.name==='Básico') return ['3× Vivarth Gold + 1× Body Splash — R$ 419,96 em produtos (economia de R$ 119,97).','Com 20% de desconto, você já entra preparado para vender.','299 PV e link de indicação liberado para começar.','Seu patrocinador ganha R$ 50,00 por este kit.'];
   if(k.name==='Intermediário') return ['8× Vivarth Gold + 3× Body Splash — R$ 1.139,89 em produtos (economia de R$ 339,90).','Com 30% de desconto, você já entra no jogo dos R$ 1.000.','799 PV para começar a construir sua rede.','Seu patrocinador ganha R$ 200,00 por este kit.'];
-  return ['15× Vivarth Gold + 6× Body Splash — R$ 2.159,79 em produtos (economia de R$ 1.059,80).','Com 50% de desconto, você garante o maior potencial de lucro.','1.099 PV e o melhor custo por produto da Vivarth.','Seu patrocinador ganha R$ 500,00 por este kit.'];
+  return ['15× Vivarth Gold + 6× Body Splash — R$ 2.159,79 em produtos (economia de R$ 1.059,80).','Com 50% de desconto, você tem o maior potencial de margem.','1.099 PV e o melhor custo por produto da Vivarth.','Seu patrocinador ganha R$ 500,00 por este kit.'];
 }
 function renderOfficeActivation(me){
   const stepsEl=document.getElementById('offActSteps');
@@ -7391,7 +7391,7 @@ function fsToggle(i,on){ try{ var s=JSON.parse(localStorage.getItem('vivarth_fir
 function fsRender(){ try{ var s=JSON.parse(localStorage.getItem('vivarth_first_steps')||'[]'); var boxes=document.querySelectorAll('#fsList .fs-step input'); var done=0; boxes.forEach(function(b,idx){ b.checked=!!s[idx]; if(b.closest) b.closest('.fs-step').classList.toggle('done',!!s[idx]); if(s[idx]) done++; }); var el=document.getElementById('fsDone'); if(el) el.textContent=done?('Você concluiu '+done+' de '+boxes.length+' passos. Continue — o próximo passo é o mais importante.'):'Marque cada passo quando concluir.'; }catch(e){} }
 var FS_MSGS={msgInvite:'Oi! Comecei um negócio com perfumes e cosméticos e estou montando minha equipe. Quer que eu te mostre como funciona? São só 5 minutinhos.',msgProduct:'Chegou o Vivarth Gold Nº 00 — perfume marcante, com fixação de até 8 horas na pele. R$ 119,99. Me chama que eu te mostro!',msgOpp:'Quer uma renda extra vendendo perfumes? Na Vivarth você começa com um kit, compra com até 50% de desconto e tem 20 formas de ganho. Me chama no WhatsApp que eu te explico.'};
 function copyMsg(k){ var t=FS_MSGS[k]||''; if(navigator.clipboard) navigator.clipboard.writeText(t); toast('Mensagem copiada. Cole no WhatsApp e ajuste com o seu nome.'); }
-function shareWhats(){ const t=document.getElementById('offLink').textContent; window.open('https://wa.me/?text='+encodeURIComponent('Conheça a Vivarth e ganhe até 50% revendendo: '+t),'_blank'); }
+function shareWhats(){ const t=document.getElementById('offLink').textContent; window.open('https://wa.me/?text='+encodeURIComponent('Conheça a Vivarth — consultor compra com até 50% de desconto: '+t),'_blank'); }
 async function savePayment(e){ e.preventDefault();
  if(sb){ if(!sbUser) return false;
    const r=await sb.rpc('save_payment_details',{p_bank:document.getElementById('payBank').value,p_agency:document.getElementById('payAg').value,p_account:document.getElementById('payAcc').value,p_pix:document.getElementById('payPix').value});
