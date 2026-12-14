@@ -1824,6 +1824,7 @@ input,select,textarea{letter-spacing:.2px}
 <nav class="admin-tabs" id="adminTabs" aria-label="Abas do Painel do Dono">
 <button type="button" data-tab-btn="resumo" class="on" onclick="adminShowTab('resumo')">Resumo</button>
 <button type="button" data-tab-btn="pedidos" onclick="adminShowTab('pedidos')">Pedidos</button>
+<button type="button" data-tab-btn="recuperacao" onclick="adminShowTab('recuperacao')">Recuperar vendas</button>
 <button type="button" data-tab-btn="produtos" onclick="adminShowTab('produtos')">Produtos</button>
 <button type="button" data-tab-btn="cupons" onclick="adminShowTab('cupons')">Cupons</button>
 <button type="button" data-tab-btn="pessoas" onclick="adminShowTab('pessoas')">Pessoas</button>
@@ -1832,6 +1833,7 @@ input,select,textarea{letter-spacing:.2px}
 <button type="button" data-tab-btn="configuracoes" onclick="adminShowTab('configuracoes')">Configurações</button>
 </nav>
 <div id="adminPanel"><p>Carregando vendas e pedidos...</p></div>
+<div id="adminRecovery" style="display:none"></div>
 <div id="adminProducts" style="display:none"></div>
 <div id="adminCoupons" style="display:none"></div>
 <div id="adminSiteSettings" style="display:none"></div>
@@ -1936,6 +1938,7 @@ input,select,textarea{letter-spacing:.2px}
 <label>Nome completo<input id="ckNome" placeholder="Nome completo" autocomplete="name"></label><br><br>
 <label>Celular / WhatsApp<input id="ckFone" placeholder="(00) 00000-0000" inputmode="tel" autocomplete="tel"></label><br><br>
 <label id="ckCpfWrap">CPF<span class="ckFieldWrap"><input id="ckCpf" placeholder="000.000.000-00" inputmode="numeric" maxlength="14" autocomplete="off" oninput="ckCpfCheck()"><span id="ckCpfOk" class="ckCheck" style="display:none">✓</span></span></label>
+<p class="note" style="font-size:13px;color:#666">Se você não concluir a compra, podemos guardar seu nome, e-mail, WhatsApp e os itens da sacola para te ajudar a finalizar depois, com um lembrete — na primeira compra, você pode usar o cupom <b>PRIMEIRACOMPRA</b>, com 10% OFF em produtos não promocionados. Você pode pedir a exclusão dos seus dados a qualquer momento pelo e-mail vivarthoficial@gmail.com. Veja a <a href="#/privacidade">Política de Privacidade</a>.</p>
 <p id="ckSub1Err" class="ckErr"></p>
 <div class="ckStepNav"><button type="button" class="btn gold" onclick="ckGoSub(2)">Continuar para a entrega</button><button type="button" class="btn" onclick="cartGoStep(2)">Voltar</button></div>
 </div>
@@ -5430,6 +5433,73 @@ function renderCartExtras(t,disc,tt,fv,totF){
 }
 function toggleCart(open){sanitizeCart();updateCkAuthBox();if(!open)cartStep=1;cartApplyStep();if(open)prefillCheckout();document.getElementById('drawer').classList.toggle('on',open);if(open)overlayOpened('sacola');else overlayClosed('sacola');if(open){document.getElementById('cartItems').innerHTML=cart.length?cart.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);const cf=i.consult?1:0;return '<div class="cartItem">'+((p.photos&&p.photos[0])?'<img src="'+p.photos[0]+'" alt="'+esc(p.name)+'">':'')+'<div class="ciInfo"><div class="ciName">'+esc(p.name)+(i.consult&&consultPrice(p)!=null?' <span style="color:#8a6d00;font-weight:800">(preço de consultor)</span>':'')+'</div><div class="ciPrice">'+br(cartPrice(i)*i.qty)+'</div><button class="qtybtn" aria-label="Diminuir" onclick="changeQty(\''+i.id+'\',-1,'+cf+')">−</button> '+i.qty+' <button class="qtybtn" aria-label="Aumentar" onclick="changeQty(\''+i.id+'\',1,'+cf+')">+</button> &nbsp;<button class="hbtn" onclick="changeQty(\''+i.id+'\',-999,'+cf+')">Remover</button></div></div>'}).join(''):'<div class="cartEmpty"><p>Sua sacola está vazia.</p><button type="button" class="btn gold" onclick="toggleCart(false)">Continuar comprando</button></div>'; var _cw=document.getElementById('ckWrap'); if(_cw) _cw.style.display=cart.length?'':'none'; var _sb=document.querySelector('#drawer .shipbar'); if(_sb) _sb.style.display=cart.length?'':'none'; var _si=document.getElementById('shipInfo'); if(_si&&!cart.length) _si.innerHTML='';
 const sp=session?session.code:parseIndicador();const cs=document.getElementById('cartSponsor');if(cs){cs.style.display=sp?'block':'none';cs.textContent=sp?('Compra pelo consultor '+sp+' — a venda fica registrada para ele.') :'';}const t=cart.reduce((a,i)=>a+i.qty*cartPrice(i),0);const pub=cart.filter(i=>!i.consult).reduce((a,i)=>a+i.qty*cartPrice(i),0);const disc=couponDiscountFor(pub);const tt=t-disc;var fv=cartFreightValue();var totF=fv==null?tt:tt+fv;document.getElementById('cartTotal').innerHTML=(disc?'<p>Desconto VIVARTH10: -'+br(disc)+'</p>':'')+'<p>Frete: '+(tt>=FREIGHT_FREE_MIN?'<b>grátis</b>':(fv==null?'digite seu CEP e toque em Calcular frete':'<b>'+br(fv)+'</b>'+(cartFreight&&cartFreight.days?' ('+cartFreight.days+')':'')))+'</p><b>Total: '+br(totF)+'</b>';renderCartExtras(t,disc,tt,fv,totF);renderCheckoutReview();document.getElementById('shipBar').style.width=Math.min(100,tt/FREIGHT_FREE_MIN*100)+'%';document.getElementById('shipInfo').innerHTML=!cart.length?'':(tt>=FREIGHT_FREE_MIN?'<p class="note">Você ganhou <b>frete grátis</b>!</p>':'<p style="font-size:14px">Faltam '+br(FREIGHT_FREE_MIN-tt)+' para o frete grátis.</p>');}}
+// ===== Recuperação de checkout abandonado =====
+// Se a pessoa digitar nome/e-mail/WhatsApp no checkout ou no
+// cadastro e não concluir a compra, os dados + itens da sacola
+// ficam salvos no banco (RPC save_abandoned_checkout, ver
+// supabase/recuperacao-carrinho.sql) para o dono recuperar a venda
+// pelo Painel (aba "Recuperar vendas"). A tela avisa a pessoa
+// (texto de privacidade nos dados pessoais). Sem Supabase ou sem
+// o SQL rodado, nada é salvo e nada trava. Ao concluir o pedido,
+// marca "convertido" e a pessoa sai da lista.
+function checkoutRecoveryKey(){
+  var k=ls('vivarth_checkout_key','');
+  if(!k||k.length<16){
+    try{ k=(crypto.randomUUID?crypto.randomUUID():'ck-'+Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)); }
+    catch(e){ k='ck-'+Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2); }
+    lsSet('vivarth_checkout_key',k);
+  }
+  return k;
+}
+var abandonedSaveTimer=null;
+function scheduleAbandonedSave(){
+  if(abandonedSaveTimer) clearTimeout(abandonedSaveTimer);
+  abandonedSaveTimer=setTimeout(saveAbandonedCheckout,2500);
+}
+function fieldVal(id){ var el=document.getElementById(id); return el?String(el.value||'').trim():''; }
+async function saveAbandonedCheckout(){
+  try{
+    if(typeof sb==='undefined'||!sb||!cart||!cart.length) return;
+    var nome=fieldVal('ckNome')||fieldVal('authRegNome');
+    var email=fieldVal('ckEmail')||fieldVal('authRegEmail')||fieldVal('authLoginEmail');
+    var fone=fieldVal('ckFone');
+    var emailOk=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
+    var foneOk=onlyDigits(fone).length>=10;
+    if(!emailOk&&!foneOk) return;
+    var items=cart.map(function(i){
+      var p=PRODUCTS.find(function(x){ return x.id===i.id; });
+      return {id:i.id,name:p?p.name:i.id,qty:i.qty,price:cartPrice(i)};
+    });
+    var total=cart.reduce(function(a,i){ return a+i.qty*cartPrice(i); },0);
+    var sponsor=(typeof session!=='undefined'&&session)?session.code:(parseIndicador()||null);
+    await sb.rpc('save_abandoned_checkout',{
+      p_session_key:checkoutRecoveryKey(),
+      p_name:nome||null,
+      p_email:emailOk?email:null,
+      p_phone:foneOk?fone:null,
+      p_items:items,
+      p_total:total,
+      p_sponsor_code:sponsor
+    });
+  }catch(e){ /* recuperação nunca trava a compra */ }
+}
+async function markCheckoutConverted(){
+  try{
+    if(typeof sb!=='undefined'&&sb){
+      await sb.rpc('mark_checkout_converted',{p_session_key:checkoutRecoveryKey()});
+    }
+  }catch(e){}
+  lsSet('vivarth_checkout_key',''); // próxima compra, chave nova
+}
+document.addEventListener('input',function(ev){
+  var id=ev&&ev.target&&ev.target.id;
+  if(id==='ckNome'||id==='ckEmail'||id==='ckFone'||id==='authRegNome'||id==='authRegEmail'||id==='authLoginEmail'){
+    scheduleAbandonedSave();
+  }
+});
+document.addEventListener('visibilitychange',function(){
+  if(document.visibilityState==='hidden') saveAbandonedCheckout();
+});
 async function checkout(){
   if(!cart.length){document.getElementById('ckOk').textContent='Adicione produtos à sacola.';return;}
   // Compra com cadastro obrigatório: sem login não conclui — abre o
@@ -5485,6 +5555,7 @@ if(sb){
   // venda se o SQL ainda não foi rodado no banco).
   try{ var sp=await sb.rpc('create_customer_profile',{p_nome:nome,p_endereco:end,p_cep:cep,p_telefone:fone,p_email:email,p_cpf:cpf,p_cidade:null}); if(!sp.error) sbCustomer=sp.data||sbCustomer; }catch(e){}
   if(sponsor) markClickConverted(sponsor,'compra',{order_no:r.data.order_no,total:totalFreight,nome:nome});
+  markCheckoutConverted();
   sendSiteMail('pedido-registrado',orderMailData(r.data.order_no,nome,email,addr,totalFreight,items,disc,document.getElementById('ckPay').value,freightVal));
   if(couponState&&couponState.code==='VIVARTH10')lsSet('vivarth_coupon_used',true);cart=[];lsSet('vivarth_cart',[]);couponState=null;render();if(session)renderOffice();
   // Pix: cria a cobrança na função card-charge e mostra o QR
@@ -6063,6 +6134,69 @@ async function adminDecideWithdrawal(id,status){
   toast(status==='pago'?'Saque marcado como pago.':'Saque recusado.');
   renderAdminPanel();
 }
+// ===== Recuperar vendas: checkout abandonado (só o dono) =====
+// Lista quem digitou nome/e-mail/WhatsApp e não concluiu a compra
+// (RPC admin_abandoned_checkouts, ver supabase/recuperacao-carrinho.sql).
+// Botões chamam no WhatsApp/e-mail com mensagem pronta e o cupom
+// PRIMEIRACOMPRA (10% OFF na primeira compra, produtos não
+// promocionados — cupom que já existe no site).
+function recoveryItemsText(items){
+  if(!Array.isArray(items)||!items.length) return 'Itens não registrados.';
+  return items.map(function(i){
+    return esc(i.name||i.id||'Produto')+' × '+(Number(i.qty)||1);
+  }).join('<br>');
+}
+function recoveryMessage(c){
+  var first=String(c.name||'').trim().split(/\s+/)[0]||'';
+  return 'Olá'+(first?', '+first:'')+'! Aqui é a Vivarth. Vi que você começou uma compra no nosso site e não concluiu. Posso te ajudar a finalizar? '
+    +'Na primeira compra, você pode usar o cupom PRIMEIRACOMPRA, com 10% OFF em produtos não promocionados: https://vivarthoficial.github.io/ '
+    +'Se não quiser receber mensagens, é só me avisar por aqui.';
+}
+async function renderAdminRecovery(){
+  var el=document.getElementById('adminRecovery'); if(!el) return;
+  if(!sb||!ownerAuthed){ el.innerHTML='<h2>Recuperar vendas</h2><p class="note">Entre com o login do dono para ver quem abandonou a compra.</p>'; return; }
+  el.innerHTML='<h2>Recuperar vendas</h2><p>Carregando quem abandonou a compra...</p>';
+  try{
+    var r=await sb.rpc('admin_abandoned_checkouts');
+    if(r.error){
+      el.innerHTML='<h2>Recuperar vendas</h2><p class="note">'
+        +(rpcFunctionMissing(r.error)
+          ? 'A recuperação ainda não foi ligada no banco: falta rodar o arquivo supabase/recuperacao-carrinho.sql no SQL Editor do Supabase. Depois disso, quem digitar nome, e-mail ou WhatsApp no checkout e não concluir aparece aqui.'
+          : 'Não foi possível carregar a lista: '+esc(sbMsg(r.error)))
+        +'</p>';
+      return;
+    }
+    var list=Array.isArray(r.data)?r.data:[];
+    var h='<h2>Recuperar vendas</h2>'
+      +'<p class="note">Quem digitou nome, e-mail ou WhatsApp no checkout e não concluiu a compra. Chame no WhatsApp ou por e-mail com a mensagem pronta (cupom PRIMEIRACOMPRA, 10% OFF na primeira compra). Quem concluir a compra sai da lista sozinho.</p>';
+    if(!list.length) h+='<p>Ninguém abandonou a compra por enquanto.</p>';
+    list.forEach(function(c){
+      var when=String(c.updated_at||'').slice(0,16).replace('T',' às ');
+      h+='<div class="admin-order"><div class="ao-head"><span><b>'+esc(c.name||'—')+'</b> · '+adminDate(c.updated_at)+(when.length>10?' '+esc(when.slice(11)):'')+'</span>'
+        +'<span>'+(c.status==='contatado'?'<span class="admin-tag">contatado</span>':'<span class="admin-tag wait">abandonou</span>')
+        +' <b>'+br(Number(c.cart_total)||0)+'</b></span></div>'
+        +'<div class="ao-detail" style="display:block"><p><b>Sacola:</b><br>'+recoveryItemsText(c.items)+'</p>'
+        +'<p>WhatsApp: '+esc(c.phone||'—')+'<br>E-mail: '+esc(c.email||'—')
+        +(c.sponsor_code?'<br>Consultor do link: '+esc(c.sponsor_code):'')+'</p>'
+        +'<p style="display:flex;gap:8px;flex-wrap:wrap">'
+        +(c.phone?'<a class="btn gold" target="_blank" rel="noopener" href="https://wa.me/'+adminWaPhone(c.phone)+'?text='+encodeURIComponent(recoveryMessage(c))+'">Chamar no WhatsApp</a>':'')
+        +(c.email?'<a class="btn" href="mailto:'+esc(c.email)+'?subject='+encodeURIComponent('Sua compra na Vivarth ficou quase pronta')+'&body='+encodeURIComponent(recoveryMessage(c))+'">Enviar e-mail</a>':'')
+        +'<button type="button" class="hbtn" onclick="adminSetRecoveryStatus(\''+esc(c.id)+'\',\'contatado\')">Marcar contatado</button>'
+        +'<button type="button" class="hbtn" onclick="adminSetRecoveryStatus(\''+esc(c.id)+'\',\'descartado\')">Descartar</button>'
+        +'</p></div></div>';
+    });
+    el.innerHTML=h;
+  }catch(e){
+    el.innerHTML='<h2>Recuperar vendas</h2><p class="note">Não foi possível carregar a lista: '+esc(sbMsg(e))+'</p>';
+  }
+}
+async function adminSetRecoveryStatus(id,status){
+  if(!sb||!ownerAuthed){ toast('Entre com o login do dono.'); return; }
+  var r=await sb.rpc('admin_set_abandoned_status',{p_id:id,p_status:status});
+  if(r.error){ toast(sbMsg(r.error,'Não foi possível atualizar.')); return; }
+  toast(status==='descartado'?'Removido da lista de recuperação.':'Marcado como contatado.');
+  renderAdminRecovery();
+}
 // ===== Abas do Painel do Dono + Produtos (CMS) =====
 var adminTab='resumo';
 function adminShowTab(tab){
@@ -6077,7 +6211,10 @@ function adminShowTab(tab){
     el.style.display=el.getAttribute('data-legacy-tab')===tab?'':'none';
   });
   var ap=document.getElementById('adminPanel');
-  if(ap) ap.style.display=(tab==='produtos'||tab==='cupons'||tab==='meusite'||tab==='configuracoes')?'none':'';
+  if(ap) ap.style.display=(tab==='produtos'||tab==='cupons'||tab==='meusite'||tab==='configuracoes'||tab==='recuperacao')?'none':'';
+  var rc=document.getElementById('adminRecovery');
+  if(rc) rc.style.display=tab==='recuperacao'?'':'none';
+  if(tab==='recuperacao') renderAdminRecovery();
   var pr=document.getElementById('adminProducts');
   if(pr) pr.style.display=tab==='produtos'?'':'none';
   var cp=document.getElementById('adminCoupons');
