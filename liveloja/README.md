@@ -45,3 +45,16 @@ pré-cadastrado. Menu de baixo: Início, Categorias, Vender, Atividade e Conta.
 - Próximos passos: servidor próprio de live, gateway com retenção/liberação
   após envio, cadastro de lojas com CNPJ, etiqueta de envio, brindes ao vivo
   e publicação na Play Store.
+
+## Correções de câmera e rolagem (14/12/2026)
+
+- **Câmera:** o pedido de permissão sai direto no toque e vai simplificando
+  (vídeo+áudio → vídeo menor → só vídeo → só voz). Se não abrir, aparece uma
+  tela explicando o motivo real (permissão bloqueada, nenhuma câmera,
+  câmera ocupada por outro app) com o passo a passo para liberar no cadeado
+  da barra de endereço e botão **Tentar de novo**. Enquanto abre, os botões
+  ficam desabilitados e aparece o aviso "Abrindo a câmera… toque em Permitir".
+- **Rolagem:** a página interna agora rola de verdade no computador e no
+  celular (correção do layout flexível) e a **barra de rolagem fica visível**
+  no computador. No desktop o aplicativo fica numa coluna central um pouco
+  mais larga; no celular, tela cheia igual aplicativo.
