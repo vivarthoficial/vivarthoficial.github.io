@@ -220,9 +220,9 @@ export function renderTemplate(
       html: layout(`Pedido ${o.order_no} registrado`, `<p>Olá, <b>${esc(o.nome)}</b>!</p>` +
         `<p>Recebemos seu pedido <b>${esc(o.order_no)}</b> no valor de <b>${brl(o.total)}</b>.</p>` +
         `<p>Pagamento escolhido: <b>${esc(o.payment ?? "Pix")}</b>. Assim que o pagamento for confirmado, você recebe outro e-mail e o pedido segue para entrega.</p>` +
-        `<p>Acompanhe seu pedido em <a href="${SITE_URL}">Rastrear Pedido</a> com o número ${esc(o.order_no)}.</p>` +
+        `<p>Acompanhe seu pedido em <a href="${SITE_URL}/#/rastrear">Rastrear Pedido</a> com o número ${esc(o.order_no)}.</p>` +
         nf.html),
-      text: `Olá, ${o.nome}!\n\nRecebemos seu pedido ${o.order_no} no valor de ${brl(o.total)}.\n\nPagamento escolhido: ${o.payment ?? "Pix"}. Assim que o pagamento for confirmado, você recebe outro e-mail e o pedido segue para entrega.\n\nAcompanhe seu pedido em ${SITE_URL} (Rastrear Pedido) com o número ${o.order_no}.\n${nf.text}`,
+      text: `Olá, ${o.nome}!\n\nRecebemos seu pedido ${o.order_no} no valor de ${brl(o.total)}.\n\nPagamento escolhido: ${o.payment ?? "Pix"}. Assim que o pagamento for confirmado, você recebe outro e-mail e o pedido segue para entrega.\n\nAcompanhe seu pedido em ${SITE_URL}/#/rastrear com o número ${o.order_no}.\n${nf.text}`,
     };
   }
 
@@ -231,9 +231,9 @@ export function renderTemplate(
       subject: `Pagamento aprovado — pedido ${o.order_no} (Vivarth)`,
       html: layout("Pagamento aprovado!", `<p>Olá, <b>${esc(o.nome)}</b>!</p>` +
         `<p>O pagamento do pedido <b>${esc(o.order_no)}</b> (${brl(o.total)}) foi <b>aprovado</b>${o.simulado ? " (simulação — nenhum valor foi cobrado)" : ""} e o pedido segue para entrega.</p>` +
-        `<p>Acompanhe seu pedido em <a href="${SITE_URL}">Rastrear Pedido</a>.</p>` +
+        `<p>Acompanhe seu pedido em <a href="${SITE_URL}/#/rastrear">Rastrear Pedido</a> com o número ${esc(o.order_no)}.</p>` +
         nf.html),
-      text: `Olá, ${o.nome}!\n\nO pagamento do pedido ${o.order_no} (${brl(o.total)}) foi aprovado${o.simulado ? " (simulação — nenhum valor foi cobrado)" : ""} e o pedido segue para entrega.\n\nAcompanhe seu pedido em ${SITE_URL} (Rastrear Pedido).\n${nf.text}`,
+      text: `Olá, ${o.nome}!\n\nO pagamento do pedido ${o.order_no} (${brl(o.total)}) foi aprovado${o.simulado ? " (simulação — nenhum valor foi cobrado)" : ""} e o pedido segue para entrega.\n\nAcompanhe seu pedido em ${SITE_URL}/#/rastrear com o número ${o.order_no}.\n${nf.text}`,
     };
   }
 

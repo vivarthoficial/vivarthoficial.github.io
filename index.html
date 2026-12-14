@@ -1209,7 +1209,7 @@ input,select,textarea{letter-spacing:.2px}
 <div class="hActions"><button type="button" class="accountBtn" onclick="headerAccount()" aria-label="Entre ou cadastre-se"><small id="accountSmall">Olá, entre ou</small><b id="accountBig">cadastre-se</b></button><button type="button" class="hIconBtn favBtn" onclick="showFavs()" aria-label="Favoritos">♡ <span class="hlab">Favoritos</span> <span class="badge" id="favN" style="display:none">0</span></button><button type="button" class="hIconBtn cart" onclick="toggleCart(true)" aria-label="Sacola"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg> <span class="badge" id="cartN" style="display:none">0</span></button></div>
 </header>
 <nav><div>
-<a class="menuOnly" href="#" onclick="closeMenu();return false;" aria-label="Fechar menu">✕ Fechar</a><a class="menuOnly" href="#" onclick="overlayForget('menu');document.querySelector('nav').classList.remove('open');headerAccount();return false;">Entre ou Cadastre-se</a><a class="menuOnly" href="#/consultor">Quero ser consultor</a><a class="menuOnly" href="#/escritorio">Escritório Virtual</a><a href="#/lancamentos">Lançamentos</a><span class="navGroup" id="navPerfumes"><button type="button" class="navGroupBtn" aria-expanded="false" onclick="toggleNavGroup(this)">Perfumes <span aria-hidden="true">▾</span></button><span class="navSub"><a href="#/perfumes-autorais">Viva Art — Autorais</a><a href="#/linha-gold">Linha Gold 00–99</a><a href="#/body-splash">Body Splash Collection</a><a href="#/todos-os-produtos">Ver todos os produtos</a></span></span>
+<a class="menuOnly" href="#" onclick="closeMenu();return false;" aria-label="Fechar menu">✕ Fechar</a><a class="menuOnly" href="#" onclick="overlayForget('menu');document.querySelector('nav').classList.remove('open');headerAccount();return false;">Entre ou Cadastre-se</a><a class="menuOnly" href="#/consultor">Quero ser consultor</a><a class="menuOnly" href="#/escritorio">Escritório Virtual</a><a href="#/lancamentos">Lançamentos</a><span class="navGroup" id="navPerfumes"><button type="button" class="navGroupBtn" aria-expanded="false" onclick="toggleNavGroup(this)">Perfumes <span aria-hidden="true">▾</span></button><span class="navSub"><a href="#/perfumes-autorais">Viva Art — Autorais</a><a href="#/linha-gold">Linha Gold 00–99</a><a href="#/body-splash">Body Splash Collection</a><a href="#/todos-os-produtos">Ver todos os produtos</a></span></span><a href="#/rastrear">Rastrear Pedido</a>
 </div></nav>
 <div id="sponsorBanner" style="display:none"><div class="sp-bar"><span class="sp-avatar" id="sponsorAvatarBar">V</span><div class="sp-main"><span id="sponsorText"></span><div class="sp-ship"><div class="sp-shipbar"><div id="sponsorShipBar" style="width:0%"></div></div><span id="sponsorShipText"></span></div></div><a class="sp-cta" href="#/consultor">SEJA UM CONSULTOR</a><button class="sp-close" onclick="clearSponsor()" aria-label="Fechar faixa do consultor">✕</button></div></div>
 
@@ -2481,7 +2481,7 @@ async function payOrderWithCard(orderNo,ctx){
       var res=await cardCreateCharge(orderNo,tok.paymentToken,tok.brand,tok.installments,{name:tok.holderName,identity:tok.cpf});
       if(res.paid){
         markLocalOrderPaid(orderNo);
-        if(el) el.innerHTML='<p style="font-size:18px"><b>Pagamento confirmado!</b></p><p>Pedido <b>'+esc(orderNo)+'</b> pago no cartão'+(res.installments>1?' em '+res.installments+'x de '+br(ctx.totalFreight/res.installments):'')+'. Acompanhe em <b>Rastrear Pedido</b>.</p>';
+        if(el) el.innerHTML='<p style="font-size:18px"><b>Pagamento confirmado!</b></p><p>Pedido <b>'+esc(orderNo)+'</b> pago no cartão'+(res.installments>1?' em '+res.installments+'x de '+br(ctx.totalFreight/res.installments):'')+'. Acompanhe em <a href="#/rastrear"><b>Rastrear Pedido</b></a>.</p>';
         if(session)renderOffice();
       }else if(res.status===3){
         cardFailMail(orderNo,ctx,'Cartão não autorizado'+(res.return_message?(': '+res.return_message):''));
@@ -2507,7 +2507,7 @@ async function payOrderWithPix(orderNo,ctx){
     if(charge.paid){
       markLocalOrderPaid(orderNo);
       sendSiteMail('pagamento-aprovado',orderMailData(orderNo,ctx.nome,ctx.email,ctx.addr,ctx.totalFreight,ctx.items,ctx.disc,'Pix',ctx.freightVal));
-      if(el) el.innerHTML='<p style="font-size:18px"><b>Pagamento confirmado!</b></p><p>Pedido <b>'+esc(orderNo)+'</b> pago no Pix. Acompanhe em <b>Rastrear Pedido</b>.</p>';
+      if(el) el.innerHTML='<p style="font-size:18px"><b>Pagamento confirmado!</b></p><p>Pedido <b>'+esc(orderNo)+'</b> pago no Pix. Acompanhe em <a href="#/rastrear"><b>Rastrear Pedido</b></a>.</p>';
       if(session)renderOffice();
       return;
     }
@@ -2516,7 +2516,7 @@ async function payOrderWithPix(orderNo,ctx){
     showPixQr(charge,function(){
       markLocalOrderPaid(orderNo);
       sendSiteMail('pagamento-aprovado',orderMailData(orderNo,ctx.nome,ctx.email,ctx.addr,ctx.totalFreight,ctx.items,ctx.disc,'Pix',ctx.freightVal));
-      if(el) el.innerHTML='<p style="font-size:18px"><b>Pagamento confirmado!</b></p><p>Pedido <b>'+esc(orderNo)+'</b> pago no Pix. Acompanhe em <b>Rastrear Pedido</b>.</p>';
+      if(el) el.innerHTML='<p style="font-size:18px"><b>Pagamento confirmado!</b></p><p>Pedido <b>'+esc(orderNo)+'</b> pago no Pix. Acompanhe em <a href="#/rastrear"><b>Rastrear Pedido</b></a>.</p>';
       if(session)renderOffice();
     },onPixClose,orderMailData(orderNo,ctx.nome,ctx.email,ctx.addr,ctx.totalFreight,ctx.items,ctx.disc,'Pix',ctx.freightVal));
   }catch(e){
@@ -2537,7 +2537,7 @@ function pollCardOrder(orderNo,ctx,el){
       if(s.paid){
         clearInterval(timer);
         markLocalOrderPaid(orderNo);
-        if(el) el.innerHTML='<p style="font-size:18px"><b>Pagamento confirmado!</b></p><p>Pedido <b>'+esc(orderNo)+'</b> pago no cartão. Acompanhe em <b>Rastrear Pedido</b>.</p>';
+        if(el) el.innerHTML='<p style="font-size:18px"><b>Pagamento confirmado!</b></p><p>Pedido <b>'+esc(orderNo)+'</b> pago no cartão. Acompanhe em <a href="#/rastrear"><b>Rastrear Pedido</b></a>.</p>';
         if(session)renderOffice();
         return;
       }
@@ -2548,7 +2548,7 @@ function pollCardOrder(orderNo,ctx,el){
         return;
       }
     }catch(e){}
-    if(tries>=24){ clearInterval(timer); if(el) el.innerHTML='<p style="font-size:18px"><b>Pagamento aguardando confirmação.</b></p><p>Pedido <b>'+esc(orderNo)+'</b> — o cartão ainda não confirmou. Acompanhe em <b>Rastrear Pedido</b> ou fale com a Vivarth pelo WhatsApp.</p>'; }
+    if(tries>=24){ clearInterval(timer); if(el) el.innerHTML='<p style="font-size:18px"><b>Pagamento aguardando confirmação.</b></p><p>Pedido <b>'+esc(orderNo)+'</b> — o cartão ainda não confirmou. Acompanhe em <a href="#/rastrear"><b>Rastrear Pedido</b></a> ou fale com a Vivarth pelo WhatsApp.</p>'; }
   },5000);
 }
 // Paga o kit com cartão (cadastro de consultor). Confirmado: o ID é
@@ -5451,7 +5451,7 @@ let addr=end+(_num.trim()?', '+_num.trim():'')+(_compl.trim()?' - '+_compl.trim(
 // o patrocinador do pedido fica vazio e o pedido é marcado como próprio.
 const sponsor=(session&&sponsorRaw===session.code)?null:sponsorRaw;
 const selfPurchase=!!(session&&sponsorRaw===session.code);
-const confirmHtml=function(orderNo,pay,tot){ return '<p style="font-size:18px"><b>Pedido registrado!</b></p><p style="font-size:22px">Número do pedido: <b>'+esc(orderNo)+'</b></p><p>Total '+br(tot)+' (inclui frete '+(freightVal>0?br(freightVal):'grátis')+') — pagamento escolhido: '+esc(pay)+(pay==='Pix'?' — pague pelo QR Code ou código copia-e-cola; a confirmação é automática.':pay==='Cartão de crédito'?' — pagamento com cartão aguardando confirmação do pagamento.':'')+'</p><p><b>Próximo passo:</b> guarde o número do pedido. Você também pode acompanhar o pedido em <b>Rastrear Pedido</b> com este número.</p>'; };
+const confirmHtml=function(orderNo,pay,tot){ return '<p style="font-size:18px"><b>Pedido registrado!</b></p><p style="font-size:22px">Número do pedido: <b>'+esc(orderNo)+'</b></p><p>Total '+br(tot)+' (inclui frete '+(freightVal>0?br(freightVal):'grátis')+') — pagamento escolhido: '+esc(pay)+(pay==='Pix'?' — pague pelo QR Code ou código copia-e-cola; a confirmação é automática.':pay==='Cartão de crédito'?' — pagamento com cartão aguardando confirmação do pagamento.':'')+'</p><p><b>Próximo passo:</b> guarde o número do pedido. Você também pode acompanhar o pedido em <a href="#/rastrear"><b>Rastrear Pedido</b></a> com este número.</p>'; };
 if(sb){
   // Frete no total do pedido: o create_order com frete (sobrecarga em
   // supabase/order-freight.sql) soma o frete no orders.total, para o
@@ -5542,7 +5542,7 @@ function orderShipLabel(o){
 // cópia local, salva como 'aguardando pagamento' na criação do pedido
 // e nunca atualizada, escondia o pagamento confirmado — VIV-1014.)
 async function trackOrder(e){ e.preventDefault();
-  const code=(document.getElementById('trcInput').value||'').trim().toUpperCase();
+  let code=(document.getElementById('trcInput').value||'').trim().toUpperCase().replace(/\s+/g,''); if(/^\d+$/.test(code)) code='VIV-'+code; else if(/^VIV\d+$/.test(code)) code='VIV-'+code.slice(3);
   const out=document.getElementById('trcOk');
   if(!code){ out.textContent='Digite o número do pedido.'; return false; }
   out.textContent='Consultando o pedido '+code+'…';
@@ -5948,6 +5948,8 @@ function adminOrderTag(o){
   if(o.fulfillment_status==='embalado') return '<span class="admin-tag">embalado</span>';
   return '<span class="admin-tag ok">pago — aguardando envio</span>';
 }
+function adminWaPhone(f){ var d=String(f||'').replace(/\D/g,''); if(d.length===10||d.length===11) d='55'+d; return d; }
+function adminOrderStatusText(o){ if(o.fulfillment_status==='enviado') return 'enviado'+(o.tracking_code?' (código de rastreio '+o.tracking_code+')':''); if(o.fulfillment_status==='embalado') return 'embalado, preparando para envio'; if(o.status==='pago') return 'com pagamento confirmado, preparando seu pedido'; return 'aguardando pagamento'; }
 function adminPanelHtml(d){
   var sm=d.summary||{};
   var card=function(label,value,sub){ return '<div class="admin-card"><span>'+label+'</span><b>'+value+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</div>'; };
@@ -5977,7 +5979,8 @@ function adminPanelHtml(d){
       +'<br>Telefone/WhatsApp: '+esc(o.customer_phone||'—')+'<br>E-mail: '+esc(o.customer_email||'—')
       +(o.consultant_code?'<br>Consultor do pedido: '+esc(o.consultant_code):'')
       +(o.freight!=null?'<br>Frete: '+br(Number(o.freight)||0):'')
-      +(o.tracking_code?'<br>Código de rastreio: <b>'+esc(o.tracking_code)+'</b>':'')+'</p>';
+      +(o.tracking_code?'<br>Código de rastreio: <b>'+esc(o.tracking_code)+'</b>':'')+'</p>'
+      +(o.customer_phone?'<p><a class="btn gold" target="_blank" rel="noopener" href="https://wa.me/'+adminWaPhone(o.customer_phone)+'?text='+encodeURIComponent('Olá, '+(o.customer_name||'')+'! Aqui é a Vivarth. Seu pedido '+no+' está '+adminOrderStatusText(o)+'. Acompanhe em https://vivarthoficial.github.io/#/rastrear com o número '+no+'.')+'">Avisar no WhatsApp</a></p>':'');
     if(o.status==='pago'){
       h+='<div class="admin-ship"><input id="track-'+esc(no)+'" placeholder="Código de rastreio (opcional)" value="'+esc(o.tracking_code||'')+'">'
         +'<button type="button" class="btn" onclick="adminSetShipping(\''+esc(no)+'\',\'embalado\')">Marcar embalado</button>'
