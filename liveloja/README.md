@@ -58,3 +58,23 @@ pré-cadastrado. Menu de baixo: Início, Categorias, Vender, Atividade e Conta.
   celular (correção do layout flexível) e a **barra de rolagem fica visível**
   no computador. No desktop o aplicativo fica numa coluna central um pouco
   mais larga; no celular, tela cheia igual aplicativo.
+
+## Qualidade e enquadramento da câmera (14/12/2026, noite)
+
+- **Sem zoom:** a causa do rosto gigante/borrado era o vídeo deitado
+  (ex.: 1920×1080 ou 640×480) sendo ampliado com `object-fit:cover` para
+  preencher a tela em pé, cortando a maior parte da imagem. Agora, se
+  preencher cortaria mais de ~26%, a live mostra a **pessoa inteira**
+  (`contain`) com o fundo desfocado atrás; vídeo em pé 9:16 continua em
+  tela cheia. Botão **🖼️ Ver inteiro / ⛶ Tela cheia** na live troca na mão.
+- **Captura:** pede 1080×1920 (depois 720×1280) a 30fps com
+  `resizeMode:'none'` para o navegador não recortar o sensor (recorte =
+  zoom digital); se o aparelho só entrega vídeo largo em HD, aceita esse.
+  Compara o que cada tentativa entregou e fica com a melhor. Liga foco,
+  exposição e balanço de branco contínuos e volta o **zoom para o mínimo**
+  quando o aparelho permite. A resolução real aparece no aviso da live
+  (ex.: "📹 1920×1080 · 30fps").
+- **Transmissão:** bitrate de vídeo até **4 Mbps** a 30fps, sem reduzir a
+  resolução (`maintain-resolution`), prioridade alta e codec moderno
+  (H264/VP9) quando disponível — antes o WebRTC começava com bitrate
+  baixo e a imagem chegava borrada para quem assiste.

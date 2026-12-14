@@ -165,8 +165,11 @@ body.inlive nav{display:none!important}
 .menurow{width:100%;display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px;margin-bottom:10px;color:#fff;font-weight:700;font-size:15px;text-align:left}
 .menurow span{color:var(--mut);font-weight:400;font-size:13px;display:block;margin-top:2px}
 
-.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:transparent;z-index:1}
+.stage video#liveVideoBg{object-fit:cover;filter:blur(30px) brightness(.5) saturate(1.15);transform:scale(1.18);z-index:0}
+.stage video#liveVideoBg.mirror{transform:scale(1.18) scaleX(-1)}
 .stage video.mirror{transform:scaleX(-1)}
+.stage video.fill{object-fit:cover}
 .stageMsg{position:absolute;z-index:3;left:18px;right:18px;top:42%;text-align:center;color:#fff;font-weight:700;font-size:17px;line-height:1.5;text-shadow:0 2px 12px #000;pointer-events:none}
 .liveStatus{position:absolute;z-index:8;top:calc(118px + env(safe-area-inset-top));left:14px;max-width:78%;background:#000c;border:1px solid #d4af3788;color:#ffe9a8;font-size:12.5px;font-weight:700;border-radius:10px;padding:7px 10px;display:none;line-height:1.4}
 .hostbar{position:absolute;z-index:8;top:calc(162px + env(safe-area-inset-top));left:14px;display:none;gap:7px;flex-wrap:wrap;max-width:82%}
@@ -449,10 +452,9 @@ function renderLiveRoom(){
  const l=curLive,s=storeOf(l),p=s.products[l.prod];
  $('stage').style.background=`radial-gradient(120% 90% at 50% 20%,${p.bg},#000 78%)`;
  if(l.real){
-  if(!$('liveVideo'))$('stage').innerHTML=`<video id="liveVideo" autoplay playsinline webkit-playsinline></video><div class="stageMsg" id="stageMsg"></div>`;
-  const v=$('liveVideo');v.classList.toggle('mirror',!!l.host);v.muted=!!l.host;
   const stream=l.host?(host&&host.stream):(viewer&&viewer.stream);
-  if(stream&&v.srcObject!==stream){v.srcObject=stream;v.play().catch(()=>{});}
+  const v=setLiveStream(stream,!!l.host);
+  v.muted=!!l.host;
  }else{
   $('stage').innerHTML=`<div class="glow" style="background:${s.color}"></div><div class="ring"></div><div class="big">${p.emoji}</div>`;
  }
@@ -795,6 +797,49 @@ function renderReal(){
 function liveLink(code){return location.origin+location.pathname+'?live='+code;}
 function genCode(){const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let c='';for(let i=0;i<6;i++)c+=A[Math.random()*A.length|0];return realLives.has(c)?genCode():c;}
 function setLiveStatus(t){const el=$('liveStatus');if(!el)return;el.textContent=t||'';el.style.display=t?'block':'none';}
+/* Enquadramento sem zoom: se preencher a tela (cover) cortaria mais de
+   ~26% da imagem (video deitado numa tela em pe = rosto gigante e borrado),
+   mostra a pessoa INTEIRA (contain) com o fundo desfocado atras.
+   Botao "Tela cheia / Ver inteiro" deixa trocar na mao. */
+let fitMode='auto';
+function ensureLiveVideos(){
+ if(!$('liveVideo'))$('stage').innerHTML='<video id="liveVideoBg" autoplay muted playsinline webkit-playsinline></video><video id="liveVideo" autoplay playsinline webkit-playsinline></video><div class="stageMsg" id="stageMsg"></div>';
+ const v=$('liveVideo');
+ if(!v.dataset.fitHook){v.dataset.fitHook='1';
+  v.addEventListener('loadedmetadata',applyVideoFit);
+  v.addEventListener('resize',applyVideoFit);}
+ return v;
+}
+function setLiveStream(stream,mirror){
+ const v=ensureLiveVideos(),bg=$('liveVideoBg');
+ v.classList.toggle('mirror',!!mirror);
+ if(bg)bg.classList.toggle('mirror',!!mirror);
+ if(stream){
+  if(v.srcObject!==stream)v.srcObject=stream;
+  if(bg&&bg.srcObject!==stream)bg.srcObject=stream;
+  v.play().catch(()=>{});if(bg)bg.play().catch(()=>{});
+  applyVideoFit();
+ }
+ return v;
+}
+function applyVideoFit(){
+ const v=$('liveVideo'),bg=$('liveVideoBg'),stage=$('stage');
+ if(!v||!stage||!v.videoWidth||!v.videoHeight)return;
+ const va=v.videoWidth/v.videoHeight;
+ const sa=(stage.clientWidth||360)/(stage.clientHeight||640);
+ const visivel=va>sa?sa/va:va/sa; /* fracao da imagem que sobraria no cover */
+ const fill=fitMode==='fill'||(fitMode==='auto'&&visivel>=0.74);
+ v.classList.toggle('fill',fill);
+ if(bg)bg.style.display=fill?'none':'block';
+ document.querySelectorAll('[data-fitbtn]').forEach(b=>b.textContent=fill?'🖼️ Ver inteiro':'⛶ Tela cheia');
+}
+function toggleFit(){
+ const v=$('liveVideo');
+ fitMode=(v&&v.classList.contains('fill'))?'inteiro':'fill';
+ applyVideoFit();
+ toast(fitMode==='fill'?'Tela cheia (pode cortar as bordas)':'Mostrando a pessoa inteira, sem zoom');
+}
+window.addEventListener('resize',applyVideoFit);
 function stageMsg(html){const el=$('stageMsg');if(el)el.innerHTML=html||'';}
 function iceServers(){
  if(icePromise)return icePromise;
@@ -820,26 +865,112 @@ function setCamStatus(msg){
  el.textContent=msg||'';el.style.display=msg?'block':'none';
  ['btnLivePropria','btnLiveVivarth'].forEach(id=>{const b=$(id);if(b)b.disabled=!!msg;});
 }
-/* Pede camera+microfone direto no toque (para o aviso de permissao
-   aparecer) e vai simplificando se o aparelho nao aceitar:
-   video+audio -> video menor+audio -> video+audio simples ->
-   so video -> so audio. Guarda o erro real de cada tentativa. */
-async function pedirStream(){
- const tries=[
-  {video:{facingMode:{ideal:'user'},width:{ideal:720},height:{ideal:1280},frameRate:{ideal:30}},
-   audio:{echoCancellation:true,noiseSuppression:true}},
-  {video:{facingMode:{ideal:'user'},width:{ideal:640},height:{ideal:480}},audio:true},
-  {video:true,audio:true},
-  {video:true,audio:false},
-  {audio:true,video:false}];
- const erros=[];
- for(const c of tries){
-  try{const st=await navigator.mediaDevices.getUserMedia(c);return{stream:st,erros};}
+/* Camera com qualidade e sem zoom:
+   - Pede resolucao alta no formato da tela (celular em pe: 1080x1920,
+     depois 720x1280) com resizeMode 'none', para o navegador NAO recortar
+     o sensor (recorte = zoom digital = rosto gigante e borrado).
+   - Se o aparelho so entrega video deitado (1920x1080/1280x720), aceita
+     esse video largo e a tela mostra a pessoa inteira (ver applyVideoFit).
+   - Compara o que cada tentativa realmente entregou (settings) e fica
+     com a melhor; para na hora quando ja veio boa.
+   - Depois liga foco/exposicao continuos e volta o zoom para o minimo. */
+const AUDIO_LIVE={echoCancellation:true,noiseSuppression:true,autoGainControl:true,
+ channelCount:{ideal:1},sampleRate:{ideal:48000}};
+function videoTries(facing,exactFacing){
+ const emPe=(window.innerHeight||0)>=(window.innerWidth||0);
+ const fm=exactFacing?{exact:facing}:{ideal:facing};
+ const base={facingMode:fm,frameRate:{ideal:30,max:30},resizeMode:{ideal:'none'}};
+ const retrato=[
+  {...base,width:{ideal:1080},height:{ideal:1920},aspectRatio:{ideal:0.5625}},
+  {...base,width:{ideal:720},height:{ideal:1280},aspectRatio:{ideal:0.5625}},
+  {...base,width:{ideal:1920},height:{ideal:1080}},
+  {facingMode:{ideal:facing},width:{ideal:1280},height:{ideal:720},frameRate:{ideal:30}}];
+ const deitado=[
+  {...base,width:{ideal:1920},height:{ideal:1080},aspectRatio:{ideal:1.7778}},
+  {...base,width:{ideal:1280},height:{ideal:720},aspectRatio:{ideal:1.7778}},
+  {facingMode:{ideal:facing},width:{ideal:1280},height:{ideal:720},frameRate:{ideal:30}}];
+ return emPe?retrato:deitado;
+}
+function notaStream(st){
+ const t=st&&st.getVideoTracks()[0];if(!t)return-1;
+ const c=t.getSettings?t.getSettings():{};
+ const w=c.width||0,h=c.height||0;if(!w||!h)return 1;
+ const emPe=(window.innerHeight||0)>=(window.innerWidth||0);
+ const alvo=emPe?0.5625:1.7778,asp=w/h;
+ const forma=Math.exp(-Math.abs(Math.log(asp/alvo)));
+ const pixels=Math.min(w*h,1920*1080)/10000;
+ const fps=c.frameRate?Math.min(c.frameRate,30)/30:0.85;
+ return pixels*forma*fps;
+}
+function streamBom(st){
+ const t=st&&st.getVideoTracks()[0];if(!t)return false;
+ const c=t.getSettings?t.getSettings():{},w=c.width||0,h=c.height||0;
+ if(!w||!h)return false;
+ const emPe=(window.innerHeight||0)>=(window.innerWidth||0),asp=w/h;
+ if(emPe)return asp>=0.45&&asp<=0.8&&Math.min(w,h)>=700&&Math.max(w,h)>=1200;
+ return asp>=1.3&&asp<=1.95&&w>=1280;
+}
+async function melhorarCamera(st){
+ const t=st&&st.getVideoTracks()[0];if(!t)return st;
+ try{t.contentHint='motion';}catch(e){}
+ let caps={};try{caps=t.getCapabilities?t.getCapabilities():{};}catch(e){}
+ const ajustes=[];
+ if(caps.zoom&&typeof caps.zoom.min==='number')ajustes.push({zoom:caps.zoom.min});
+ if(caps.focusMode&&caps.focusMode.includes('continuous'))ajustes.push({focusMode:'continuous'});
+ if(caps.exposureMode&&caps.exposureMode.includes('continuous'))ajustes.push({exposureMode:'continuous'});
+ if(caps.whiteBalanceMode&&caps.whiteBalanceMode.includes('continuous'))ajustes.push({whiteBalanceMode:'continuous'});
+ for(const a of ajustes){try{await t.applyConstraints({advanced:[a]});}catch(e){}}
+ return st;
+}
+function infoCamera(st){
+ const t=st&&st.getVideoTracks()[0];if(!t)return'';
+ const c=t.getSettings?t.getSettings():{};
+ if(!c.width||!c.height)return'';
+ return c.width+'×'+c.height+(c.frameRate?' · '+Math.round(c.frameRate)+'fps':'');
+}
+async function pedirStream(facing,comAudio,exactFacing){
+ facing=facing||'user';comAudio=comAudio!==false;
+ const tentativas=videoTries(facing,exactFacing).map(v=>({video:v,audio:comAudio?AUDIO_LIVE:false}));
+ if(comAudio)tentativas.push({video:videoTries(facing,false)[1]||true,audio:false});
+ tentativas.push({video:true,audio:false});
+ if(comAudio)tentativas.push({audio:AUDIO_LIVE,video:false});
+ const erros=[];let melhor=null;const vistos=new Set();
+ for(let i=0;i<tentativas.length;i++){
+  const c=tentativas[i];let st=null;
+  try{st=await navigator.mediaDevices.getUserMedia(c);}
   catch(e){
    erros.push(e&&e.name?e.name:'Erro');
-   if((e&&(e.name==='NotAllowedError'||e.name==='SecurityError'))&&!c.video)break;
-   if((e&&(e.name==='NotAllowedError'||e.name==='SecurityError'))&&erros.filter(x=>x===e.name).length>=2)break;
+   /* Permissao negada nao mostra aviso de novo: pula direto para so-video
+      (as vezes so o microfone foi negado) e depois desiste. */
+   if(e&&(e.name==='NotAllowedError'||e.name==='SecurityError')){
+    if(c.video&&!c.audio)break; /* camera negada: nao adianta insistir */
+    const prox=tentativas.findIndex((x,j)=>j>i&&x.video&&!x.audio);
+    if(prox>i){i=prox-1;continue;}
+    break;
+   }
+   continue;
   }
+  if(!st.getVideoTracks().length)return{stream:await melhorarCamera(st),erros};
+  const nota=notaStream(st);
+  const cfg=st.getVideoTracks()[0].getSettings?st.getVideoTracks()[0].getSettings():{};
+  const assinatura=(cfg.width||0)+'x'+(cfg.height||0);
+  if(streamBom(st)||vistos.has(assinatura)){
+   if(melhor)melhor.constraints=null;
+   return{stream:await melhorarCamera(st),erros};
+  }
+  vistos.add(assinatura);
+  /* Ja temos um video largo de alta resolucao: nao vale ficar
+     reiniciando a camera atras de um formato que o aparelho nao da.
+     A tela mostra a pessoa inteira, sem zoom. */
+  if(nota>=55)return{stream:await melhorarCamera(st),erros};
+  if(!melhor||nota>melhor.nota)melhor={constraints:c,nota};
+  st.getTracks().forEach(t=>t.stop());
+ }
+ if(melhor&&melhor.constraints){
+  try{
+   const st=await navigator.mediaDevices.getUserMedia(melhor.constraints);
+   return{stream:await melhorarCamera(st),erros};
+  }catch(e){erros.push(e&&e.name?e.name:'Erro');}
  }
  return{stream:null,erros};
 }
@@ -908,7 +1039,7 @@ async function startHostLive(store,title){
  if(!stores.some(x=>x.id===store.id))stores.unshift(store);
  const code=genCode();
  curLive={id:'real-'+code,store:store.id,title,viewers:0,prod:0,fmt:'Comprar agora',real:true,code,host:true};
- host={code,store,title,stream,peers:new Map(),presence:new Map(),likes:0,muted:false,facing:'user',timer:null};
+ host={code,store,title,stream,peers:new Map(),presence:new Map(),likes:0,muted:false,facing:'user',timer:null,camInfo:infoCamera(stream)};
  document.body.classList.add('inlive');go('live');renderLiveRoom();startChat();
  $('likes').textContent='0';
  mqConnect();
@@ -928,7 +1059,7 @@ function hostInfo(){
 }
 function announceLive(){if(!host)return;const info=hostInfo();
  mqPub(TOPIC+'/directory/'+host.code,info,true);mqPub(TOPIC+'/state/'+host.code,info);}
-function hostStatusText(){return host?('🔴 AO VIVO · '+curLive.viewers+' assistindo · visível na tela inicial'):'';}
+function hostStatusText(){return host?('🔴 AO VIVO · '+curLive.viewers+' assistindo'+(host.camInfo?' · 📹 '+host.camInfo:'')+' · visível na tela inicial'):'';}
 function updateHostViewers(){
  if(!host)return;const now=Date.now();
  for(const[k,t]of host.presence)if(now-t>12000)host.presence.delete(k);
@@ -942,6 +1073,7 @@ function renderHostbar(){
  b.innerHTML=`<button onclick="copiarLink()">🔗 Copiar link</button>
   <button onclick="enviarLink()">📩 Enviar</button>
   <button onclick="virarCamera()">🔄 Câmera</button>
+  <button data-fitbtn onclick="toggleFit()">🖼️ Ver inteiro</button>
   <button onclick="mutarMic()">${host.muted?'🎙️ Ligar mic':'🔇 Mutar'}</button>
   <button class="end" onclick="fecharLive()">⏹ Encerrar</button>`;
 }
@@ -954,29 +1086,67 @@ function enviarLink(){const t='Assista à minha live na LiveLoja: '+liveLink(hos
 async function virarCamera(){
  if(!host)return;const next=host.facing==='user'?'environment':'user';
  try{
-  let ns=null,ultimoErro=null;
-  for(const c of [{video:{facingMode:{exact:next},width:{ideal:720},height:{ideal:1280}},audio:false},
-                  {video:{facingMode:{ideal:next}},audio:false},{video:true,audio:false}]){
-   try{ns=await navigator.mediaDevices.getUserMedia(c);break;}catch(e){ultimoErro=e;}}
-  if(!ns)throw ultimoErro||new Error('sem camera');
+  const r=await pedirStream(next,false,true);
+  const ns=r.stream;
+  if(!ns||!ns.getVideoTracks().length)throw new Error((r.erros||[]).join(',')||'sem camera');
   const track=ns.getVideoTracks()[0];
   const old=host.stream.getVideoTracks()[0];
-  host.stream.removeTrack(old);host.stream.addTrack(track);old.stop();host.facing=next;
+  if(old){host.stream.removeTrack(old);old.stop();}
+  host.stream.addTrack(track);host.facing=next;host.camInfo=infoCamera(host.stream);
   for(const{pc}of host.peers.values()){
    const sender=pc.getSenders().find(x=>x.track&&x.track.kind==='video');
-   if(sender)await sender.replaceTrack(track);
+   if(sender){await sender.replaceTrack(track);tuneSender(pc);}
   }
-  const v=$('liveVideo');if(v){v.srcObject=host.stream;v.classList.toggle('mirror',next==='user');v.play().catch(()=>{});}
- }catch(e){toast('Não consegui virar a câmera neste aparelho ('+(e&&e.name?e.name:'erro')+').');}
+  const v=setLiveStream(host.stream,next==='user');v.muted=true;
+  setLiveStatus(hostStatusText());
+ }catch(e){toast('Não consegui virar a câmera neste aparelho ('+(e&&e.message?e.message:'erro')+').');}
 }
 function mutarMic(){if(!host)return;host.muted=!host.muted;
  host.stream.getAudioTracks().forEach(t=>t.enabled=!host.muted);renderHostbar();}
+/* Qualidade da transmissao: sem isto o WebRTC comeca com bitrate baixo
+   e a imagem chega borrada para quem assiste. 4 Mbps + manter resolucao
+   + codec moderno (H264/VP9 quando o aparelho tem). */
+function preferCodecs(pc){
+ try{
+  if(!window.RTCRtpSender||!RTCRtpSender.getCapabilities)return;
+  const caps=RTCRtpSender.getCapabilities('video');
+  if(!caps||!caps.codecs)return;
+  const rank=c=>{const m=(c.mimeType||'').toLowerCase();
+   if(m.includes('h264'))return 0;if(m.includes('vp9'))return 1;
+   if(m.includes('av1'))return 2;if(m.includes('vp8'))return 3;return 4;};
+  const ordenados=[...caps.codecs].sort((a,b)=>rank(a)-rank(b));
+  pc.getTransceivers().forEach(t=>{
+   if(t.setCodecPreferences&&(!t.sender.track||t.sender.track.kind==='video'))
+    try{t.setCodecPreferences(ordenados);}catch(e){}
+  });
+ }catch(e){}
+}
+function tuneSender(pc){
+ pc.getSenders().forEach(async sender=>{
+  try{
+   const kind=sender.track&&sender.track.kind;
+   const params=sender.getParameters();
+   if(!params.encodings||!params.encodings.length)params.encodings=[{}];
+   params.encodings.forEach(enc=>{
+    if(kind==='video'){
+     enc.maxBitrate=4000000;enc.maxFramerate=30;
+     enc.scaleResolutionDownBy=1;enc.priority='high';enc.networkPriority='high';
+    }else if(kind==='audio'){
+     enc.maxBitrate=64000;enc.priority='high';enc.networkPriority='high';
+    }
+   });
+   if(kind==='video')params.degradationPreference='maintain-resolution';
+   await sender.setParameters(params);
+  }catch(e){}
+ });
+}
 async function hostSignal(m){
  if(!host)return;const vid=String(m.from||'').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,30);if(!vid)return;
  if(m.type==='join'){
   const old=host.peers.get(vid);if(old){try{old.pc.close()}catch(e){}}
   const pc=await newPC();const peer={pc,pending:[]};host.peers.set(vid,peer);
   host.stream.getTracks().forEach(t=>pc.addTrack(t,host.stream));
+  preferCodecs(pc);tuneSender(pc);
   pc.onicecandidate=e=>{if(e.candidate)mqPub(TOPIC+'/sig/'+host.code+'/'+vid,{type:'ice',candidate:e.candidate});};
   pc.onconnectionstatechange=()=>{
    if(['failed','closed','disconnected'].includes(pc.connectionState)){
@@ -1047,7 +1217,9 @@ function abrirLiveReal(code){
 function renderViewerbar(){
  const b=$('hostbar');b.style.display='flex';
  b.innerHTML=`<button onclick="retryViewer()">🔄 Reconectar</button>
+  <button data-fitbtn onclick="toggleFit()">🖼️ Ver inteiro</button>
   <button onclick="copiarLinkViewer()">🔗 Copiar link</button>`;
+ applyVideoFit();
 }
 function copiarLinkViewer(){const t=liveLink(curLive.code);
  if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('Link copiado 📩')).catch(()=>toast(t));else toast(t);}
@@ -1071,8 +1243,8 @@ async function viewerSignal(m){
   const pc=await newPC();viewer.pc=pc;viewer.pending=[];
   pc.ontrack=e=>{
    viewer.stream=e.streams[0]||new MediaStream([e.track]);
-   const v=$('liveVideo');if(!v)return;
-   v.srcObject=viewer.stream;stageMsg('');
+   try{if(e.receiver){e.receiver.jitterBufferTarget=200;e.receiver.playoutDelayHint=0.2;}}catch(err){}
+   const v=setLiveStream(viewer.stream,false);stageMsg('');
    v.muted=false;
    v.play().then(()=>{$('soundBtn').style.display='none';})
     .catch(()=>{v.muted=true;v.play().catch(()=>{});$('soundBtn').style.display='block';});
@@ -1089,6 +1261,7 @@ async function viewerSignal(m){
    await pc.setRemoteDescription(m.sdp);
    for(const c of viewer.pending)await pc.addIceCandidate(c).catch(()=>{});
    viewer.pending=[];
+   preferCodecs(pc);
    const answer=await pc.createAnswer();await pc.setLocalDescription(answer);
    mqPub(TOPIC+'/sig/'+viewer.code+'/host',{type:'answer',from:myId,sdp:pc.localDescription});
   }catch(e){setLiveStatus('Erro ao conectar. Toque em Reconectar.');}
