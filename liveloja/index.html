@@ -2159,7 +2159,7 @@ function dpCard(e,imgs){
  const foto=(src,rotulo)=>src||sfFotoTeste(rotulo+' ');
  const nascimento=String(e.nascimento||'').includes('-')?String(e.nascimento).split('-').reverse().join('/'):String(e.nascimento||'não informado');
  return `<div class="dpcard">
-  <b>${esc(e.nome||'Nome ')}</b> <span class="dpstatus ${st}">${st==='pendente'?'⏳ Aguardando conferência':st==='aprovado'?'✓ Aprovado':'✕ Recusado'}</span>${e.teste?' <span class="dpstatus">Teste</span>':''}
+  <b>${esc(e.nome||'Nome ')}</b> <span class="dpstatus ${st}">${st==='pendente'?'⏳ Aguardando conferência':st==='aprovado'?'✓ Aprovado':'✕ Recusado'}</span>
   <div class="meta">
    ${e.tipo==='empresa'?`Empresa: <b style="color:#fff">${esc(e.razao||'Empresa ')}</b> · CNPJ ${esc(fmtCnpj(e.cnpj)||'não informado')}<br>Dono: `:'Pessoa física · '}
    CPF ${esc(fmtCpf(e.cpf)||'não informado')} · Nascimento ${esc(nascimento)}<br>
