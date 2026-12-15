@@ -57,7 +57,10 @@ h1{font-size:26px;margin:8px 0 4px}.sub{color:var(--mut);font-size:14px;margin-b
 .interesses button.sel{background:#fff;color:#000;border-color:#fff}
 /* Tela inicial compacta: topo e categorias pequenos, lives em destaque */
 .page.home{padding:calc(8px + env(safe-area-inset-top)) 14px 92px}
-.topbar{display:flex;gap:6px;align-items:center;margin-bottom:10px}
+.topbar{display:flex;gap:6px;align-items:center;margin:-6px 0 4px;padding:6px 0 8px;position:sticky;top:0;z-index:20;background:#000}
+.brandbtn{flex:none;width:48px;height:42px;border-radius:12px;overflow:hidden;background:#000;border:1px solid #2e2e2e;padding:0}
+.brandbtn img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.65)}
+.brandbtn:active{transform:scale(.95)}
 .search{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:#141414;border:1px solid #333;border-radius:99px;padding:0 14px;min-height:42px;color:#bdbdbd}
 .search svg{width:18px;height:18px;flex:none}
 .search input{border:0;background:none;margin:0;padding:10px 0;font-size:15px;color:#fff;min-width:0}
@@ -347,6 +350,7 @@ body.paying .chat p:nth-last-child(n+3){display:none}
 
   <section class="view" id="v-inicio"><div class="page home">
     <div class="topbar">
+      <button class="brandbtn" onclick="logoRecarregar()" aria-label="LiveLoja — voltar ao início e atualizar as lives"><img class="logoimg" alt="LiveLoja"></button>
       <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="busca" placeholder="Pesquisar na LiveLoja" oninput="renderHome()"></div>
       <button class="iconbtn" onclick="go('atividade')" aria-label="Mensagens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg></button>
       <button class="iconbtn" onclick="go('atividade')" aria-label="Avisos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg><span class="dot"></span></button>
@@ -2312,7 +2316,7 @@ function ptrPullDistance(startX,startY,curX,curY,scrollTop){
  return dy;
 }
 function ptrExcluded(target){
- return !!(target&&target.closest&&target.closest('#sheet,.pin,.chatbar,.chat,.tray,.prodpick,.tiles,.soon,input,select,textarea'));
+ return !!(target&&target.closest&&target.closest('#sheet,.pin,.chatbar,.chat,.tray,.prodpick,.tiles,.soon,.topbar,input,select,textarea'));
 }
 function ptrShow(dist){
  const el=$('pullInd');if(!el)return;
@@ -2386,6 +2390,14 @@ function initPullRefresh(){document.querySelectorAll('.page').forEach(wirePullRe
 
 renderInteresses();
 initPullRefresh();
+/* Toque na logo (fixa ao lado da busca): volta ao início e atualiza as lives */
+function logoRecarregar(){
+ if(ptrBusy)return;
+ const b=$('busca');if(b)b.value='';
+ go('inicio');
+ const page=document.querySelector('#v-inicio .page');
+ if(page)ptrDoRefresh(page,'v-inicio');
+}
 (function(){let x0=null;const pin=$('pin');
  pin.addEventListener('touchstart',e=>{x0=e.changedTouches[0].clientX;},{passive:true});
  pin.addEventListener('touchend',e=>{if(x0===null||!curLive||!curLive.host)return;

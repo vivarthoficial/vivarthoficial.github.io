@@ -179,3 +179,7 @@ pré-cadastrado. Menu de baixo: Início, Categorias, Vender, Atividade e Conta.
   no canto superior direito.
 - Logo LiveLoja e cores **preto/amarelo** mantidos; nenhuma marca, texto
   ou imagem do aplicativo de referência foi copiada.
+- **Logo fixa na tela principal:** a logo nova (amarela no preto) fica
+  pequenininha e fixa ao lado do campo de pesquisar, sempre visível
+  (a barra do topo acompanha a rolagem). **Tocar na logo** volta ao
+  início, limpa a busca e atualiza as lives, igual puxar para recarregar.
