@@ -625,3 +625,28 @@ dias" simulam os prazos e há um pedido **EXEMPLO** para testar tudo.
 - Honesto: notificação com o aplicativo totalmente fechado (push)
   depende do backend e do aplicativo nas lojas; nesta versão web,
   o aviso chega com a LiveLoja aberta no navegador/aparelho.
+
+## Corações por toque duplo e ranking das lives (15/12/2026)
+
+- Quem assiste toca **duas vezes em qualquer lugar da tela da
+  live** e envia corações subindo; pode tocar várias vezes
+  seguidas, cada toque duplo conta 1 curtida e o botão de coração
+  continua valendo. Corações de quem assiste aparecem também para
+  o apresentador e para os outros espectadores. O apresentador não
+  infla a própria live. Dica na tela na primeira entrada.
+- **Ranking das lives** no feed, na busca e na categoria, feito
+  para escalar com 10, 100 ou 1.000 lives ao mesmo tempo:
+  1. **Patrocinadas primeiro**, sempre com o selo "Patrocinado";
+     entre elas, quem investiu mais em publicidade fica no topo
+     (R$ 10.000 na frente de R$ 1.000, que fica na frente de
+     R$ 100; sem valor definido, vale o plano Topo > Destaque).
+  2. Depois, as de **maior engajamento**: espectadores x10 +
+     comentários x6 + corações x1.
+  3. Desempate: **mais seguidores**; depois, live mais recente.
+  As três primeiras ganham selo "1º/2º/3º no ranking" no cartão,
+  e passar o dedo para pular de live segue a mesma ordem.
+- A live anuncia comentários, seguidores e patrocinado junto do
+  anúncio, para o ranking valer igual na tela de todo mundo.
+  Honesto: no lançamento, o placar deve ser calculado no servidor
+  (banco), com limite anti-spam de corações por pessoa; aqui ele
+  já roda igual no aparelho, com os números anunciados pela live.

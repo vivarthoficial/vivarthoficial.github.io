@@ -166,8 +166,14 @@ h1{font-size:26px;margin:8px 0 4px}.sub{color:var(--mut);font-size:14px;margin-b
 .chatbar{position:absolute;left:12px;right:84px;bottom:calc(var(--pinH,104px) + 20px);z-index:7;display:flex;gap:8px}
 .chatbar input{flex:1;margin:0;border-radius:99px;background:#00000059;border:1.5px solid #ffffff8c;padding:13px 17px;color:#fff}
 .chatbar button{background:var(--gold);color:#000;font-weight:900;border-radius:50%;width:48px;height:48px;flex:none;font-size:19px;display:grid;place-items:center}
-.heart{position:absolute;z-index:8;font-size:26px;pointer-events:none;animation:rise 1.6s ease-out forwards}
-@keyframes rise{to{transform:translateY(-240px) rotate(14deg);opacity:0}}
+.heart{position:absolute;z-index:8;font-size:26px;pointer-events:none;will-change:transform,opacity;filter:drop-shadow(0 3px 8px #0009);animation:llHeartRise var(--dur,1.8s) ease-out forwards}
+@keyframes llHeartRise{0%{transform:translate(0,0) scale(.55) rotate(0deg);opacity:0}12%{opacity:1;transform:translate(calc(var(--dx,0px)*.25),-36px) scale(1.18) rotate(calc(var(--rot,10deg)*.4))}100%{transform:translate(var(--dx,0px),-310px) scale(1) rotate(var(--rot,10deg));opacity:0}}
+.heartPop{position:absolute;z-index:9;pointer-events:none;font-size:86px;line-height:1;transform:translate(-50%,-50%);filter:drop-shadow(0 6px 18px #000a);animation:llHeartPop .65s ease-out forwards}
+@keyframes llHeartPop{0%{transform:translate(-50%,-50%) scale(.35);opacity:0}35%{transform:translate(-50%,-50%) scale(1.15);opacity:1}100%{transform:translate(-50%,-72%) scale(1);opacity:0}}
+.heartHint{position:absolute;z-index:9;left:50%;bottom:calc(var(--pinH,104px) + 86px);transform:translateX(-50%);background:#000b;color:#fff;font-size:13px;font-weight:700;border:1px solid #ffffff55;border-radius:99px;padding:8px 14px;pointer-events:none;white-space:nowrap;opacity:0;transition:opacity .35s}
+.heartHint.on{opacity:1}
+.rankbadge{position:absolute;top:9px;left:9px;z-index:3;background:#000c;color:#ffd60a;font-size:11px;font-weight:900;border:1px solid #ffd60a88;border-radius:7px;padding:4px 7px;line-height:1.2}
+@media (prefers-reduced-motion:reduce){.heart,.heartPop{animation-duration:.01s}}
 #nav{position:absolute;left:0;right:0;bottom:0;z-index:30;display:flex;background:#000;border-top:1px solid #222;padding-bottom:env(safe-area-inset-bottom)}
 #nav button{flex:1;color:#9a9a9a;padding:8px 0 7px;font-size:10.5px;font-weight:600;line-height:1.15;display:flex;flex-direction:column;align-items:center;gap:4px}
 #nav button i{font-style:normal;line-height:1;display:grid;place-items:center;height:25px}
@@ -6281,6 +6287,299 @@ go=function(v){
  }
 };
 atualizarDotAvisos();renderAvisos();
+
+/* ===== Corações por toque duplo + ranking das lives (15/12/2026) =====
+   Quem assiste toca duas vezes em qualquer lugar da tela da live e
+   envia corações subindo; pode tocar várias vezes seguidas e cada
+   toque duplo conta 1 curtida (o botão de coração continua valendo).
+   Curtidas, comentários e espectadores viram engajamento.
+
+   Ranking do feed/busca/categoria (vale para 10, 100 ou 1.000
+   lives ao mesmo tempo — a ordenação é só comparar números):
+   1) Patrocinadas primeiro, sempre com o selo "Patrocinado";
+      entre elas, quem investiu mais em publicidade fica no topo
+      (R$ 10.000 na frente de R$ 1.000, que fica na frente de
+      R$ 100; sem valor definido, vale o plano: Topo > Destaque).
+   2) Depois, as de maior engajamento:
+      espectadores x10 + comentários x6 + corações x1.
+   3) Desempate: mais seguidores; depois, live mais recente.
+   No lançamento, esse placar deve ser calculado no servidor
+   (banco), com limite anti-spam de corações por pessoa — aqui ele
+   já roda igual no aparelho, com os números anunciados pela live. */
+function llNum(v){const n=+v;return isFinite(n)&&n>0?n:0;}
+function llPlanoPeso(planoId){return planoId==='topo'?3:planoId==='destaque'?2:planoId==='essencial'?1:0;}
+function llPatroDaLive(l,s){
+ /* Campanha anunciada pela própria live (vale para todo mundo)
+    ou campanha ativa neste aparelho (loja do dono). */
+ if(l&&l.patrocinio)return l.patrocinio;
+ try{const c=s&&patrocinioAtivo(s.id,'live');if(c)return{investimento:c.preco,planoId:c.planoId,planoNome:c.planoNome};}catch(e){}
+ return null;
+}
+function llSeguidoresLive(l,s){
+ let n=llNum(s&&s.seguidores)+llNum(l&&l.afiliado&&l.afiliado.seguidores);
+ try{if(s&&seguindo.includes(s.id))n+=1;}catch(e){}
+ return n;
+}
+function llEngajamento(l){
+ return llNum(l&&l.viewers)*10+llNum(l&&l.comments)*6+llNum(l&&l.likes);
+}
+function llChaveRanking(l,s){
+ const patro=llPatroDaLive(l,s);
+ return[patro?1:0,
+  patro?llNum(patro.investimento):0,
+  patro?llPlanoPeso(patro.planoId):0,
+  llEngajamento(l),
+  llSeguidoresLive(l,s),
+  llNum(l&&l.seen)];
+}
+function llCompararChaves(a,b){
+ for(let i=0;i<a.length;i++){if(a[i]!==b[i])return b[i]-a[i];}
+ return 0;
+}
+function llLiveDoCard(el){
+ const oc=el.getAttribute('onclick')||'';
+ let m=oc.match(/abrirLiveReal\('([^']+)'\)/);
+ if(m){try{const info=realLives.get(m[1]);if(info)return{l:info,s:info.store};}catch(e){}return null;}
+ m=oc.match(/abrirLive\((\d+)\)/);
+ if(m){const l=lives.find(x=>x.id===+m[1]);if(l)return{l,s:storeOf(l)};}
+ return null;
+}
+function llOrdenarCards(container){
+ if(!container||!container.children||container.children.length<2)return;
+ const itens=[...container.children].map((el,i)=>{
+  const achado=llLiveDoCard(el);
+  return{el,i,chave:achado?llChaveRanking(achado.l,achado.s):[-1,0,0,0,0,0]};
+ });
+ itens.sort((a,b)=>llCompararChaves(a.chave,b.chave)||a.i-b.i);
+ itens.forEach((item,pos)=>{
+  container.appendChild(item.el);
+  item.el.setAttribute('data-ranking',String(pos+1));
+  const thumb=item.el.querySelector('.thumbLive');
+  if(thumb){
+   const velho=thumb.querySelector('.rankbadge');if(velho)velho.remove();
+   if(pos<3&&item.chave[0]>=0)thumb.insertAdjacentHTML('beforeend','<span class="rankbadge">'+(pos+1)+'º no ranking</span>');
+   /* Patrocinada anunciada pela live também ganha o selo claro. */
+   if(item.chave[0]===1){
+    item.el.classList.add('patrocinado');
+    if(!thumb.querySelector('.patrobadge'))thumb.insertAdjacentHTML('beforeend',patroSeloHTML(false));
+   }
+  }
+ });
+}
+function llOrdenarLojas(container){
+ if(!container||!container.children||container.children.length<2)return;
+ const aoVivo=lojasAoVivoIds();
+ const itens=[...container.children].map((el,i)=>{
+  const btn=el.querySelector('.lojacardmain');
+  const m=((btn&&btn.getAttribute('onclick'))||'').match(/abrirLojaForaLive\('([^']+)'\)/);
+  const s=m?stores.find(x=>x.id===m[1]):null;
+  let patro=null;try{patro=s&&patrocinioAtivo(s.id,'loja');}catch(e){}
+  return{el,i,chave:[patro?1:0,patro?llNum(patro.preco):0,patro?llPlanoPeso(patro.planoId):0,
+   s&&aoVivo.has(s.id)?1:0,s?llSeguidoresLive(null,s):0]};
+ });
+ itens.sort((a,b)=>llCompararChaves(a.chave,b.chave)||a.i-b.i);
+ itens.forEach(item=>container.appendChild(item.el));
+}
+const _renderHomeRanking=renderHome;
+renderHome=function(){
+ _renderHomeRanking();
+ llOrdenarCards($('gridReal'));llOrdenarCards($('grid'));llOrdenarLojas($('lojasGrid'));
+};
+const _renderRealRanking=renderReal;
+renderReal=function(){
+ _renderRealRanking();
+ llOrdenarCards($('gridReal'));
+};
+/* Passar o dedo pula seguindo o mesmo ranking do feed. */
+pularLive=function(dir){
+ if(!curLive||curLive.host)return;
+ const itens=[];
+ try{realLives.forEach(info=>itens.push({real:true,code:info.code,chave:llChaveRanking(info,info.store)}));}catch(e){}
+ lives.forEach(l=>itens.push({real:false,id:l.id,chave:llChaveRanking(l,storeOf(l))}));
+ itens.sort((a,b)=>llCompararChaves(a.chave,b.chave));
+ if(itens.length<2)return;
+ const atual=curLive.real?itens.findIndex(x=>x.real&&x.code===curLive.code)
+  :itens.findIndex(x=>!x.real&&x.id===curLive.id);
+ const prox=itens[(((atual<0?0:atual)+dir)%itens.length+itens.length)%itens.length];
+ pararShowcase();closeSheet();
+ if(viewer)leaveViewer();
+ clearInterval(chatTimer);clearInterval(auctionTimer);auction=null;
+ if(prox.real)abrirLiveReal(prox.code);else abrirLive(prox.id);
+ toast(dir>0?'Próxima live':'Live anterior');
+};
+/* Comentários contam para o engajamento (sem contar aviso do app,
+   comentário bloqueado ou filtrado). */
+const _pushChatRanking=pushChat;
+pushChat=function(n,m){
+ const nome=String(n||'Visitante');
+ let conta=!!curLive&&nome!=='LiveLoja';
+ if(conta){try{
+  if(isBlockedName(blockedList(),nome))conta=false;
+  else if(filtroOn()&&isProfane(m))conta=false;
+ }catch(e){}}
+ if(conta){
+  curLive.comments=llNum(curLive.comments)+1;
+  if(host&&curLive.host)host.comments=llNum(host.comments)+1;
+ }
+ _pushChatRanking(n,m);
+};
+/* A live anuncia comentários, seguidores e patrocinado para o
+   ranking valer igual na tela de todo mundo. */
+const _hostInfoRanking=hostInfo;
+hostInfo=function(){
+ const info=_hostInfoRanking();
+ info.comments=llNum(host&&host.comments);
+ if(info.store)info.store.seguidores=llNum(info.store.seguidores);
+ try{
+  const c=patrocinioAtivo(info.store.id,'live');
+  info.patrocinio=c?{investimento:c.preco,planoId:c.planoId,planoNome:c.planoNome}:null;
+ }catch(e){info.patrocinio=null;}
+ return info;
+};
+const _cleanInfoRanking=cleanInfo;
+cleanInfo=function(m,code){
+ const info=_cleanInfoRanking(m,code);
+ if(!info)return info;
+ info.comments=llNum(m&&m.comments);
+ if(info.store)info.store.seguidores=llNum(m&&m.store&&m.store.seguidores);
+ const p=m&&m.patrocinio;
+ info.patrocinio=(p&&typeof p==='object')
+  ?{investimento:(p.investimento==null||!isFinite(+p.investimento))?null:Math.max(0,+p.investimento),
+    planoId:String(p.planoId||'').slice(0,20),planoNome:String(p.planoNome||'').slice(0,40)}
+  :null;
+ return info;
+};
+const _applyRemoteRanking=applyRemoteInfo;
+applyRemoteInfo=function(m){
+ _applyRemoteRanking(m);
+ if(curLive&&!curLive.host){
+  curLive.comments=llNum(m&&m.comments);
+  curLive.likes=llNum(m&&m.likes);
+  curLive.patrocinio=(m&&m.patrocinio)||null;
+ }
+};
+/* ---------- Corações: botão, toque duplo e corações dos outros ---------- */
+function llLikesAtual(){
+ if(curLive&&curLive.likes!=null)return llNum(curLive.likes);
+ const el=$('likes');
+ return el?llNum(String(el.textContent).replace(/\D/g,'')):0;
+}
+function llMostrarLikes(n){
+ if(curLive)curLive.likes=n;
+ const el=$('likes');if(el)el.textContent=n.toLocaleString('pt-BR');
+}
+function llSpawnHeart(x,y,atraso){
+ const tela=$('v-live');if(!tela)return;
+ const antigos=tela.querySelectorAll('.heart');
+ if(antigos.length>42)antigos[0].remove();
+ const h=document.createElement('div');
+ h.className='heart';h.textContent='❤️';h.setAttribute('aria-hidden','true');
+ const r=tela.getBoundingClientRect();
+ const px=(x==null?r.width-52:x-r.left)+(Math.random()*36-18);
+ const py=(y==null?r.height-300:y-r.top)+(Math.random()*20-10);
+ h.style.left=Math.max(6,Math.min(r.width-36,px))+'px';
+ h.style.top=Math.max(6,py)+'px';
+ h.style.fontSize=(22+Math.random()*20)+'px';
+ h.style.setProperty('--dx',(Math.random()*90-45)+'px');
+ h.style.setProperty('--rot',(Math.random()*36-18)+'deg');
+ h.style.setProperty('--dur',(1.5+Math.random()*.8)+'s');
+ if(atraso)h.style.animationDelay=atraso+'ms';
+ tela.appendChild(h);
+ setTimeout(()=>h.remove(),2600+(atraso||0));
+}
+function llHeartPop(x,y){
+ const tela=$('v-live');if(!tela||x==null)return;
+ const r=tela.getBoundingClientRect();
+ const h=document.createElement('div');
+ h.className='heartPop';h.textContent='❤️';h.setAttribute('aria-hidden','true');
+ h.style.left=(x-r.left)+'px';h.style.top=(y-r.top)+'px';
+ tela.appendChild(h);setTimeout(()=>h.remove(),700);
+}
+heart=function(x,y){
+ if(!curLive)return;
+ /* Apresentador não infla a própria live: só o coração visual. */
+ if(!curLive.host){
+  llMostrarLikes(llLikesAtual()+1);
+  if(curLive.real)mqPub(TOPIC+'/likes/'+curLive.code,{from:myId});
+ }
+ if(x!=null)llHeartPop(x,y);
+ const qtd=x!=null?4:3;
+ for(let i=0;i<qtd;i++)llSpawnHeart(x,y,i*90);
+};
+/* Toque duplo em qualquer lugar da tela da live (fora de botões,
+   produto, chat e painéis). Toque simples não faz nada, arrastar
+   para pular de live continua funcionando. */
+(function llDoubleTapHearts(){
+ const el=$('v-live');if(!el)return;
+ let ultimo={t:0,x:0,y:0},inicio=null;
+ const interativo=t=>!!(t&&t.closest&&t.closest('button,input,textarea,select,a,.pin,.chatbar,.side,.hostbar,.sellerPanel,.couponBanner,.countdownBox button'));
+ el.addEventListener('touchstart',e=>{
+  const t=e.changedTouches[0];
+  inicio={t:Date.now(),x:t.clientX,y:t.clientY,ok:!interativo(e.target)};
+ },{passive:true});
+ el.addEventListener('touchend',e=>{
+  if(!inicio||!inicio.ok||!curLive||$('sheetWrap').classList.contains('on')){inicio=null;return;}
+  const t=e.changedTouches[0];
+  const moveu=Math.hypot(t.clientX-inicio.x,t.clientY-inicio.y);
+  const duracao=Date.now()-inicio.t;
+  inicio=null;
+  if(moveu>14||duracao>380)return; /* foi arrasto (pular de live) */
+  const agora=Date.now();
+  const perto=Math.hypot(t.clientX-ultimo.x,t.clientY-ultimo.y)<90;
+  if(agora-ultimo.t<420&&perto){
+   ultimo={t:0,x:0,y:0};
+   heart(t.clientX,t.clientY);
+   llEsconderDicaCoracao();
+  }else ultimo={t:agora,x:t.clientX,y:t.clientY};
+ },{passive:true});
+ el.addEventListener('dblclick',e=>{
+  if(!curLive||interativo(e.target)||$('sheetWrap').classList.contains('on'))return;
+  heart(e.clientX,e.clientY);
+  llEsconderDicaCoracao();
+ });
+})();
+function llEsconderDicaCoracao(){
+ const d=$('heartHint');if(d)d.classList.remove('on');
+ try{sessionStorage.setItem('ll-dica-coracao','1');}catch(e){}
+}
+const _renderLiveRoomCoracao=renderLiveRoom;
+renderLiveRoom=function(){
+ _renderLiveRoomCoracao();
+ if(!curLive||curLive.host)return;
+ let jaViu=false;try{jaViu=!!sessionStorage.getItem('ll-dica-coracao');}catch(e){}
+ if(jaViu)return;
+ let d=$('heartHint');
+ if(!d){
+  d=document.createElement('div');d.id='heartHint';d.className='heartHint';
+  d.textContent='❤️ Toque duas vezes para enviar corações';
+  $('v-live').appendChild(d);
+ }
+ d.classList.add('on');
+ setTimeout(()=>d.classList.remove('on'),5200);
+};
+/* Corações de quem assiste aparecem também para o apresentador e
+   para os outros espectadores, e somam no contador. */
+const _abrirLiveRealCoracao=abrirLiveReal;
+abrirLiveReal=function(code){
+ _abrirLiveRealCoracao(code);
+ try{mqSub(TOPIC+'/likes/'+String(code||'').toUpperCase());}catch(e){}
+};
+const _leaveViewerCoracao=leaveViewer;
+leaveViewer=function(){
+ const code=viewer&&viewer.code;
+ if(code){try{mqUnsub(TOPIC+'/likes/'+code);}catch(e){}}
+ _leaveViewerCoracao();
+};
+const _mqRouteCoracao=mqRoute;
+mqRoute=function(topic,m){
+ const parts=String(topic||'').split('/');
+ if(parts[2]==='likes'&&curLive&&curLive.real&&curLive.code===parts[3]&&m&&m.from!==myId){
+  llSpawnHeart(null,null,0);llSpawnHeart(null,null,120);
+  if(!curLive.host)llMostrarLikes(llLikesAtual()+1);
+ }
+ _mqRouteCoracao(topic,m);
+ if(parts[2]==='likes'&&host&&curLive&&curLive.host)llMostrarLikes(llNum(host.likes));
+};
 
 </script>
 </body>
