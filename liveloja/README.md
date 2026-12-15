@@ -9,7 +9,7 @@ Endereço: https://vivarthoficial.github.io/liveloja/
 
 - **Página de vender (14/12/2026):** tocar em **Vender** abre a folha
   "Você quer vender?" (vantagens honestas, **Perguntas frequentes** e
-  **Começar**). O cadastro de vendedor tem 7 passos com barra de progresso:
+  **Começar**). O cadastro de vendedor tem 8 passos com barra de progresso:
   regras com aceite (comissão **a definir**, comprador paga o frete e a
   etiqueta sai pronta, honrar vendas, integridade, maior de idade/CNPJ),
   categoria em grade de cartões amarelos, subcategoria em pílulas, pessoa
@@ -22,6 +22,22 @@ Endereço: https://vivarthoficial.github.io/liveloja/
   da loja pré-preenchido (nome e categoria). Quem já concluiu vai
   direto para Vender; dá para refazer pelo botão **Cadastro de vendedor**.
   Tudo salvo só neste aparelho nesta versão de teste.
+
+- **Verificação de vendedores (14/12/2026):** o cadastro de vendedor
+  ganhou o passo de **documentos** (8 passos): pessoa física informa
+  nome, CPF (com dígito conferido) e nascimento (maior de idade) e envia
+  foto da frente e do verso do RG/CNH e foto do rosto; empresa informa
+  CNPJ (dígito conferido) e razão social, mais documento e rosto do
+  dono. Consentimento LGPD explícito (uso só para verificar identidade,
+  nada público). **Painel do dono** (aba Conta): vê documento e rosto de
+  cada vendedor e aprova/recusa manualmente. Banco forte e gratuito
+  preparado: Supabase Free com bucket privado + RLS
+  (`supabase/verificacao-vendedores.sql`, passo a passo em
+  `verificacao-passo-a-passo.md`) — falta o dono criar o projeto grátis
+  e passar a URL + chave anon (pública) para ligar; nunca service_role
+  nem senha no chat. Enquanto não liga, o envio fica só no aparelho
+  (IndexedDB) para testar a conferência. Depois, com volume, entra a
+  verificação automática (prova de vida + comparação facial).
 
 ## Live de verdade (novo)
 

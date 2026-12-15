@@ -341,6 +341,31 @@ body.paying .chat p:nth-last-child(n+3){display:none}
 .sffootrow .sfstep{color:var(--mut);font-size:13px;font-weight:700}
 .sfnext{background:var(--gold);color:#000;font-weight:900;font-size:16px;border-radius:99px;padding:15px 34px}
 .sfnext:disabled{background:#4a420f;color:#8f8548;cursor:not-allowed}
+.sfdoc{border:1.5px dashed #444;border-radius:16px;padding:16px;margin-bottom:12px;background:#141414}
+.sfdoc b{display:block;font-size:15.5px;margin-bottom:3px}
+.sfdoc p{color:var(--mut);font-size:13px;line-height:1.45;margin-bottom:10px}
+.sfdoc img{width:100%;max-height:220px;object-fit:contain;border-radius:12px;background:#000;margin-bottom:10px}
+.sfdoc label.btn{display:block;text-align:center;background:var(--gold);color:#000;font-weight:900;border-radius:99px;padding:13px;font-size:15px;cursor:pointer}
+.sfdoc input[type=file]{display:none}
+.sfdoc .ok{color:#37d67a;font-weight:800;font-size:13px;margin-top:8px;text-align:center}
+#donoPanel{position:absolute;inset:0;z-index:80;background:#0a0a0a;display:none;flex-direction:column}
+#donoPanel.on{display:flex}
+.dpbody{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 20px 28px}
+.dpbody h2{font-size:25px;margin:10px 0 8px}
+.dpcard{background:#161616;border:1px solid #2c2c2c;border-radius:16px;padding:16px;margin-bottom:14px}
+.dpcard b{font-size:16px}
+.dpcard .meta{color:var(--mut);font-size:13px;line-height:1.55;margin:6px 0 10px}
+.dpcard .imgs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dpcard .imgs figure{margin:0}
+.dpcard .imgs img{width:100%;height:110px;object-fit:cover;border-radius:10px;background:#000;cursor:pointer}
+.dpcard .imgs figcaption{color:var(--mut);font-size:11.5px;text-align:center;margin-top:4px}
+.dpstatus{display:inline-block;border-radius:99px;padding:4px 11px;font-size:12px;font-weight:900;background:#3a3205;color:#ffe45c}
+.dpstatus.aprovado{background:#0d3a1e;color:#37d67a}
+.dpstatus.recusado{background:#3d0d14;color:#ff6b7d}
+.dpbtns{display:flex;gap:9px;margin-top:12px}
+.dpbtns button{flex:1;border-radius:99px;padding:13px;font-weight:900;font-size:15px}
+.dpbtns .ap{background:#37d67a;color:#04150a}
+.dpbtns .re{background:#2a2a2a;color:#ff6b7d;border:1.5px solid #4a2028}
 /* Parabéns ao concluir o cadastro de vendedor: confetes + próximos passos */
 #parabens{position:absolute;inset:0;z-index:75;background:#0a0a0a;display:none;flex-direction:column;overflow:hidden}
 #parabens.on{display:flex}
@@ -536,6 +561,7 @@ body.paying .chat p:nth-last-child(n+3){display:none}
     <button class="menurow" onclick="go('atividade')"><div>🧾 Meus pedidos<span>Compras feitas nas lives</span></div>›</button>
     <button class="menurow" onclick="verSeguindo()"><div>❤️ Lojas que sigo<span id="seguindoQtd">Nenhuma ainda</span></div>›</button>
     <button class="menurow" onclick="abrirVender()"><div>🔴 Vender ao vivo<span>Abra a live da sua loja</span></div>›</button>
+    <button class="menurow" onclick="abrirPainelDono()"><div>🛡️ Painel do dono<span>Verificar vendedores: documento e foto do rosto</span></div>›</button>
     <div class="sec"><h2>💰 Saldo LiveLoja</h2></div>
     <div class="card">
       <div class="row"><span>Saldo reservado na conta</span><b id="saldoValor">R$ 0,00</b></div>
@@ -620,6 +646,14 @@ body.paying .chat p:nth-last-child(n+3){display:none}
     <div id="confetti" aria-hidden="true"></div>
     <button class="pbclose" onclick="fecharParabens()" aria-label="Fechar">✕</button>
     <div class="pbbody" id="pbBody"></div>
+  </div>
+  <div id="donoPanel" role="dialog" aria-label="Painel do dono — verificar vendedores">
+    <div class="sfhead">
+      <button onclick="fecharPainelDono()" aria-label="Voltar">‹</button>
+      <img class="logoimg-t" alt="LiveLoja">
+      <button onclick="fecharPainelDono()" aria-label="Fechar">✕</button>
+    </div>
+    <div class="dpbody" id="dpBody"></div>
   </div>
   <div id="sheetWrap">
     <div class="back" onclick="closeSheet()"></div>
@@ -1626,13 +1660,14 @@ const SF_FAT=['Estou começando agora','Até R$ 1.000 por mês','R$ 1.000 a R$ 5
 const SF_HORAS=['1 a 2 horas','3 a 10 horas','11 a 20 horas','21 a 40 horas','Mais de 40 horas'];
 const SF_UFS=['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'];
 let sfStep=0,sfDraft=null;
-const SF_TOTAL=7;
+const SF_TOTAL=8;
 function sfNovoDraft(){
  const salvo=store('liveloja-vendedor',null)||{};
  return {aceitou:!!salvo.aceitou,cat:salvo.cat||'',sub:salvo.sub||'',tipo:salvo.tipo||'',
   faturamento:salvo.faturamento||'',horas:salvo.horas||'',
   nome:salvo.nome||'',cep:salvo.cep||'',endereco:salvo.endereco||'',
-  complemento:salvo.complemento||'',cidade:salvo.cidade||'',uf:salvo.uf||''};
+  complemento:salvo.complemento||'',cidade:salvo.cidade||'',uf:salvo.uf||'',
+  docNome:'',cpf:'',nascimento:'',cnpj:'',razao:'',consentiuDocs:false};
 }
 function abrirVender(){
  if(store('liveloja-vendedor',null)&&store('liveloja-vendedor',null).concluido){go('vender');return;}
@@ -1664,7 +1699,8 @@ function abrirFaqVender(){
   ['Como recebo o dinheiro das vendas?','Na versão final, o pagamento cai na LiveLoja e é liberado para você depois do envio do produto, já descontada a comissão. Nesta versão de teste, nenhum valor de verdade entra ou sai.'],
   ['Quem paga o frete?','O comprador paga o frete junto na compra. A etiqueta é gerada pronta: você embala, cola e posta no correio ou ponto de coleta, sem pagar nada no balcão.'],
   ['Preciso ter CNPJ?','Para vender de verdade, a loja precisa estar regularizada: empresa com CNPJ ou pessoa física maior de idade, conforme as regras que serão anunciadas no lançamento.'],
-  ['O que não posso vender?','Produto falsificado, proibido por lei ou diferente do que foi mostrado na live. Venda cancelada sem motivo e promessa enganosa também não são aceitas.']];
+  ['Por que pedem documento e foto do rosto?','Para proteger compradores e vendedores contra fraude: conferimos se a loja é de uma pessoa de verdade, maior de idade. A foto do rosto precisa bater com a foto do RG ou da CNH. Os documentos não aparecem para o público e só são usados para essa verificação.'],
+   ['O que não posso vender?','Produto falsificado, proibido por lei ou diferente do que foi mostrado na live. Venda cancelada sem motivo e promessa enganosa também não são aceitas.']];
  $('sheetBody').innerHTML=`<div class="sifaq">
   <img class="silogo logoimg-t" alt="LiveLoja" style="height:48px;display:block;margin:0 auto 4px">
   <h3>Perguntas frequentes</h3>
@@ -1678,7 +1714,7 @@ function abrirFaqVender(){
 }
 function abrirFluxoVender(){
  closeSheet();
- sfDraft=sfNovoDraft();sfStep=0;
+ sfDraft=sfNovoDraft();sfStep=0;sfDocs={frente:'',verso:'',selfie:''};
  $('sellFlow').classList.add('on');
  document.querySelectorAll('#sellFlow .logoimg-t').forEach(i=>i.src=LOGO_T);
  sfRender();
@@ -1694,11 +1730,16 @@ function sfValido(){
  if(sfStep===4)return !!sfDraft.faturamento;
  if(sfStep===5)return !!sfDraft.horas;
  if(sfStep===6)return !!(sfDraft.nome.trim()&&sfDraft.endereco.trim()&&sfDraft.cidade.trim()&&sfDraft.uf);
+ if(sfStep===7){
+  const base=sfDraft.docNome.trim().includes(' ')&&cpfValido(sfDraft.cpf)&&maiorDeIdade(sfDraft.nascimento)
+   &&sfDraft.consentiuDocs&&sfDocs.frente&&sfDocs.verso&&sfDocs.selfie;
+  return sfDraft.tipo==='empresa'?!!(base&&cnpjValido(sfDraft.cnpj)&&sfDraft.razao.trim()):!!base;
+ }
  return false;
 }
 function sfAtualizaBotao(){
  $('sfNext').disabled=!sfValido();
- $('sfNext').textContent=sfStep===SF_TOTAL-1?'Concluir cadastro':'Próximo';
+ $('sfNext').textContent=sfStep===SF_TOTAL-1?'Enviar para verificação':'Próximo';
  $('sfStepLabel').textContent='Passo '+(sfStep+1)+' de '+SF_TOTAL;
  $('sfBarFill').style.width=Math.round(((sfStep+1)/SF_TOTAL)*100)+'%';
  $('sfBack').style.visibility='visible';
@@ -1743,14 +1784,37 @@ function sfRender(){
    <label>Complemento (opcional)</label><input value="${esc(sfDraft.complemento)}" placeholder="Ex.: Sala 2" oninput="sfCampo('complemento',this.value)">
    <div class="sfgrid2"><div><label>Cidade</label><input value="${esc(sfDraft.cidade)}" placeholder="Ex.: Porto Alegre" oninput="sfCampo('cidade',this.value)"></div>
    <div><label>Estado (UF)</label><select onchange="sfCampo('uf',this.value)"><option value="">Escolha</option>${SF_UFS.map(u=>`<option ${sfDraft.uf===u?'selected':''}>${u}</option>`).join('')}</select></div></div>
-   <p class="note">Nesta versão de teste, o endereço fica salvo só neste aparelho. Não mostre documentos nem dados pessoais na live.</p>`;
+   <p class="note">Não mostre documentos nem dados pessoais na live.</p>`;
+ }else if(sfStep===7){
+  const emp=sfDraft.tipo==='empresa';
+  const foto=(chave,titulo,desc,cam)=>`<div class="sfdoc"><b>${titulo}</b><p>${desc}</p>
+   ${sfDocs[chave]?`<img src="${sfDocs[chave]}" alt="${titulo}">`:''}
+   <label class="btn">${sfDocs[chave]?'Trocar foto':'📷 Tirar ou escolher foto'}<input type="file" accept="image/*" capture="${cam}" onchange="sfFoto('${chave}',this)"></label>
+   ${sfDocs[chave]?'<div class="ok">✓ Foto recebida</div>':''}</div>`;
+  h=`<h2>Verificação de identidade</h2><p class="sfsub">Para vender na LiveLoja, a gente confere se você é uma pessoa de verdade e maior de idade. A foto do rosto precisa <b style="color:#fff">bater com a foto do documento</b> — assim ninguém abre loja com documento de outra pessoa.</p>
+   ${emp?`<label>CNPJ da empresa</label><input value="${esc(sfDraft.cnpj)}" placeholder="Ex.: 00.000.000/0001-00" inputmode="numeric" oninput="sfCampo('cnpj',this.value)">
+   <label>Razão social (nome da empresa no CNPJ)</label><input value="${esc(sfDraft.razao)}" placeholder="Ex.: Minha Empresa LTDA" oninput="sfCampo('razao',this.value)">`:''}
+   <label>${emp?'Nome completo do dono da empresa':'Seu nome completo (igual ao documento)'}</label><input value="${esc(sfDraft.docNome)}" placeholder="Ex.: Maria da Silva" autocomplete="name" oninput="sfCampo('docNome',this.value)">
+   <label>${emp?'CPF do dono':'Seu CPF'}</label><input value="${esc(sfDraft.cpf)}" placeholder="Ex.: 000.000.000-00" inputmode="numeric" oninput="sfCampo('cpf',this.value)">
+   <label>Data de nascimento${emp?' do dono':''}</label><input type="date" value="${esc(sfDraft.nascimento)}" onchange="sfCampo('nascimento',this.value)">
+   ${foto('frente','Foto da frente do RG ou da CNH',emp?'Documento do dono da empresa, frente legível, sem reflexo.':'Frente do documento, legível, sem reflexo e sem cortar as bordas.','environment')}
+   ${foto('verso','Foto do verso do RG ou da CNH','Verso do mesmo documento, legível e sem cortar as bordas.','environment')}
+   ${foto('selfie','Foto do seu rosto (selfie)','Rosto de frente, sem óculos escuros nem boné, em lugar claro. É essa foto que bate com a do documento.','user')}
+   <label class="sfaccept"><input type="checkbox" ${sfDraft.consentiuDocs?'checked':''} onchange="sfDraft.consentiuDocs=this.checked;sfAtualizaBotao()">
+   <span>Autorizo a LiveLoja a usar meu documento e a foto do meu rosto <b>somente para verificar minha identidade</b> como vendedor. Eles não aparecem para o público e o acesso é restrito à verificação (LGPD).</span></label>
+   <p class="note">${LL_BACKEND.url?'Ao enviar, os documentos vão para o banco seguro da LiveLoja e ficam aguardando a conferência manual.':'Nesta fase, o envio fica guardado com segurança neste aparelho para a conferência manual. O banco de dados da LiveLoja será ligado antes de abrir o cadastro para todo mundo.'} Você pode montar sua loja enquanto aguarda; vender e sacar só depois da aprovação.</p>`;
  }
  b.innerHTML=h;b.scrollTop=0;sfAtualizaBotao();
 }
-function sfAvancar(){
+async function sfAvancar(){
  if(!sfValido())return;
  if(sfStep<SF_TOTAL-1){sfStep++;sfRender();return;}
- const perfil={...sfDraft,concluido:true,concluidoEm:new Date().toISOString()};
+ const btn=$('sfNext');btn.disabled=true;btn.textContent='Enviando…';
+ let verificacao;
+ try{verificacao=await enviarVerificacaoVendedor();}
+ catch(e){btn.disabled=false;sfAtualizaBotao();toast('Não consegui enviar. Confira a internet e tente de novo.');return;}
+ const {docNome,cpf,nascimento,cnpj,razao,consentiuDocs,...publico}=sfDraft;
+ const perfil={...publico,concluido:true,concluidoEm:new Date().toISOString(),verificacao};
  save('liveloja-vendedor',perfil);
  fecharFluxoVender();
  go('vender');
@@ -1760,6 +1824,229 @@ function sfAvancar(){
  if(!$('myStoreName').value.trim())$('myStoreName').value=perfil.nome;
  $('myStoreCat').value=perfil.cat;
  mostrarParabensVendedor(perfil);
+}
+/* ===== Verificação de vendedores (manual no começo, grátis) =====
+   Documento (RG/CNH frente e verso) + foto do rosto, conferidos à mão
+   pelo dono no Painel do dono. Banco forte e gratuito: Supabase (plano
+   gratuito) com bucket PRIVADO e RLS — documento/foto nunca ficam
+   públicos. Para ligar: criar o projeto gratuito, rodar
+   supabase/verificacao-vendedores.sql e preencher LL_BACKEND abaixo com
+   a URL do projeto e a chave "anon" (pública, protegida pelas regras).
+   NUNCA colocar aqui a chave service_role nem senha. Enquanto o banco
+   não é ligado, o envio fica guardado só neste aparelho (IndexedDB),
+   para teste da conferência manual — não é o cadastro público final. */
+const LL_BACKEND={url:'',anonKey:''};
+let sfDocs={frente:'',verso:'',selfie:''};
+const soDigitos=v=>String(v||'').replace(/\D/g,'');
+function cpfValido(v){
+ const c=soDigitos(v);if(c.length!==11||/^(\d)\1+$/.test(c))return false;
+ for(const t of [9,10]){let soma=0;for(let i=0;i<t;i++)soma+=+c[i]*(t+1-i);
+  if(((soma*10)%11)%10!==+c[t])return false;}
+ return true;
+}
+function cnpjValido(v){
+ const c=soDigitos(v);if(c.length!==14||/^(\d)\1+$/.test(c))return false;
+ for(const t of [12,13]){let soma=0,peso=t-7;
+  for(let i=0;i<t;i++){soma+=+c[i]*peso--;if(peso<2)peso=9;}
+  if(((soma%11)<2?0:11-(soma%11))!==+c[t])return false;}
+ return true;
+}
+function maiorDeIdade(data){
+ if(!data)return false;
+ const n=new Date(data+'T12:00:00');if(isNaN(n))return false;
+ const hoje=new Date();let idade=hoje.getFullYear()-n.getFullYear();
+ const m=hoje.getMonth()-n.getMonth();
+ if(m<0||(m===0&&hoje.getDate()<n.getDate()))idade--;
+ return idade>=18;
+}
+function comprimirFoto(file){
+ return new Promise((resolve,reject)=>{
+  const img=new Image();const url=URL.createObjectURL(file);
+  img.onload=()=>{
+   const max=1280,escala=Math.min(1,max/Math.max(img.width,img.height));
+   const cv=document.createElement('canvas');
+   cv.width=Math.round(img.width*escala);cv.height=Math.round(img.height*escala);
+   cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+   URL.revokeObjectURL(url);
+   resolve(cv.toDataURL('image/jpeg',0.82));
+  };
+  img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('foto'))};
+  img.src=url;
+ });
+}
+async function sfFoto(chave,input){
+ const file=input.files&&input.files[0];if(!file)return;
+ try{sfDocs[chave]=await comprimirFoto(file);sfRender();}
+ catch(e){toast('Não consegui ler essa foto. Tente outra.');}
+}
+/* Banco local de teste (IndexedDB): só neste aparelho */
+function idbVerif(){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open('liveloja-verificacoes',1);
+  req.onupgradeneeded=()=>req.result.createObjectStore('envios',{keyPath:'id'});
+  req.onsuccess=()=>resolve(req.result);
+  req.onerror=()=>reject(req.error);
+ });
+}
+async function idbSalvar(envio){
+ const db=await idbVerif();
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction('envios','readwrite');
+  tx.objectStore('envios').put(envio);
+  tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);
+ });
+}
+async function idbListar(){
+ const db=await idbVerif();
+ return new Promise((resolve,reject)=>{
+  const req=db.transaction('envios').objectStore('envios').getAll();
+  req.onsuccess=()=>resolve((req.result||[]).sort((a,b)=>b.criadoEm.localeCompare(a.criadoEm)));
+  req.onerror=()=>reject(req.error);
+ });
+}
+function dataUrlParaBlob(d){
+ const [cab,base]=d.split(',');const tipo=(cab.match(/:(.*?);/)||[])[1]||'image/jpeg';
+ const bin=atob(base);const arr=new Uint8Array(bin.length);
+ for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+ return new Blob([arr],{type:tipo});
+}
+async function enviarVerificacaoVendedor(){
+ const id='ver-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
+ const envio={id,criadoEm:new Date().toISOString(),status:'pendente',
+  tipo:sfDraft.tipo,nome:sfDraft.docNome.trim(),cpf:soDigitos(sfDraft.cpf),
+  nascimento:sfDraft.nascimento,cnpj:soDigitos(sfDraft.cnpj),razao:sfDraft.razao.trim(),
+  loja:sfDraft.nome,categoria:sfDraft.cat,subcategoria:sfDraft.sub,
+  endereco:[sfDraft.endereco,sfDraft.complemento,sfDraft.cidade,sfDraft.uf,sfDraft.cep].filter(Boolean).join(', '),
+  fotos:{...sfDocs}};
+ if(LL_BACKEND.url&&LL_BACKEND.anonKey){
+  const caminhos={};
+  for(const chave of ['frente','verso','selfie']){
+   const caminho=id+'/'+chave+'.jpg';caminhos[chave]=caminho;
+   const r=await fetch(LL_BACKEND.url+'/storage/v1/object/documentos-vendedores/'+caminho,{
+    method:'POST',headers:{apikey:LL_BACKEND.anonKey,Authorization:'Bearer '+LL_BACKEND.anonKey,
+     'Content-Type':'image/jpeg','x-upsert':'false'},body:dataUrlParaBlob(sfDocs[chave])});
+   if(!r.ok)throw new Error('upload '+chave);
+  }
+  const r=await fetch(LL_BACKEND.url+'/rest/v1/seller_verifications',{
+   method:'POST',headers:{apikey:LL_BACKEND.anonKey,Authorization:'Bearer '+LL_BACKEND.anonKey,
+    'Content-Type':'application/json',Prefer:'return=minimal'},
+   body:JSON.stringify({id,tipo:envio.tipo,nome:envio.nome,cpf:envio.cpf,nascimento:envio.nascimento,
+    cnpj:envio.cnpj||null,razao:envio.razao||null,loja:envio.loja,categoria:envio.categoria,
+    subcategoria:envio.subcategoria,endereco:envio.endereco,
+    foto_frente:caminhos.frente,foto_verso:caminhos.verso,foto_rosto:caminhos.selfie})});
+  if(!r.ok)throw new Error('cadastro');
+  return {status:'pendente',envioId:id,destino:'banco',enviadoEm:envio.criadoEm};
+ }
+ await idbSalvar(envio);
+ return {status:'pendente',envioId:id,destino:'aparelho',enviadoEm:envio.criadoEm};
+}
+/* ===== Painel do dono: conferir documento e rosto, aprovar/recusar ===== */
+let dpToken=sessionStorage.getItem('liveloja-dono-token')||'';
+function abrirPainelDono(){
+ closeSheet();
+ $('donoPanel').classList.add('on');
+ document.querySelectorAll('#donoPanel .logoimg-t').forEach(i=>i.src=LOGO_T);
+ renderPainelDono();
+}
+function fecharPainelDono(){$('donoPanel').classList.remove('on');}
+const fmtCpf=c=>c&&c.length===11?c.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/,'$1.$2.$3-$4'):c||'';
+const fmtCnpj=c=>c&&c.length===14?c.replace(/(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})/,'$1.$2.$3/$4-$5'):c||'';
+function dpCard(e,imgs){
+ const st=e.status||'pendente';
+ return `<div class="dpcard">
+  <b>${esc(e.nome)}</b> <span class="dpstatus ${st}">${st==='pendente'?'⏳ Aguardando conferência':st==='aprovado'?'✓ Aprovado':'✕ Recusado'}</span>
+  <div class="meta">
+   ${e.tipo==='empresa'?`Empresa: <b style="color:#fff">${esc(e.razao||'')}</b> · CNPJ ${esc(fmtCnpj(e.cnpj))}<br>Dono: `:'Pessoa física · '}
+   CPF ${esc(fmtCpf(e.cpf))} · Nascimento ${esc((e.nascimento||'').split('-').reverse().join('/'))}<br>
+   Loja: ${esc(e.loja||'')} · ${esc(catName(e.categoria)||e.categoria||'')} / ${esc(e.subcategoria||'')}<br>
+   ${esc(e.endereco||'')}<br>Enviado em ${esc(new Date(e.criadoEm).toLocaleString('pt-BR'))}
+  </div>
+  <div class="imgs">
+   <figure><img src="${imgs.frente}" alt="Frente do documento" onclick="window.open(this.src)"><figcaption>Documento — frente</figcaption></figure>
+   <figure><img src="${imgs.verso}" alt="Verso do documento" onclick="window.open(this.src)"><figcaption>Documento — verso</figcaption></figure>
+   <figure><img src="${imgs.selfie}" alt="Foto do rosto" onclick="window.open(this.src)"><figcaption>Foto do rosto</figcaption></figure>
+  </div>
+  <p class="note">Confira: a foto do rosto bate com a foto do documento? Nome, CPF e nascimento batem? Documento legível e sem sinais de montagem?</p>
+  ${st==='pendente'?`<div class="dpbtns">
+   <button class="re" onclick="decidirVerificacao('${e.id}','recusado')">✕ Recusar</button>
+   <button class="ap" onclick="decidirVerificacao('${e.id}','aprovado')">✓ Aprovar vendedor</button>
+  </div>`:''}
+ </div>`;
+}
+async function renderPainelDono(){
+ const b=$('dpBody');
+ if(LL_BACKEND.url&&LL_BACKEND.anonKey){
+  if(!dpToken){
+   b.innerHTML=`<h2>Painel do dono</h2><p class="sfsub">Entre com o e-mail e a senha do dono para ver os documentos dos vendedores. A senha é digitada só aqui, nunca no chat.</p>
+    <label>E-mail do dono</label><input id="dpEmail" type="email" autocomplete="username" placeholder="voce@email.com">
+    <label>Senha</label><input id="dpSenha" type="password" autocomplete="current-password" placeholder="Sua senha">
+    <button class="cta gold" onclick="dpEntrar()">Entrar</button>`;
+   return;
+  }
+  b.innerHTML='<h2>Verificar vendedores</h2><p class="sfsub">Carregando cadastros…</p>';
+  try{
+   const r=await fetch(LL_BACKEND.url+'/rest/v1/seller_verifications?select=*&order=created_at.desc',
+    {headers:{apikey:LL_BACKEND.anonKey,Authorization:'Bearer '+dpToken}});
+   if(!r.ok)throw new Error('lista');
+   const linhas=await r.json();
+   if(!linhas.length){b.innerHTML='<h2>Verificar vendedores</h2><p class="sfsub">Nenhum cadastro aguardando ainda.</p>';return;}
+   let h='<h2>Verificar vendedores</h2><p class="sfsub">'+linhas.filter(x=>x.status==='pendente').length+' aguardando conferência.</p>';
+   for(const linha of linhas){
+    const imgs={};
+    for(const [chave,col] of [['frente','foto_frente'],['verso','foto_verso'],['selfie','foto_rosto']]){
+     const s=await fetch(LL_BACKEND.url+'/storage/v1/object/sign/documentos-vendedores/'+linha[col],
+      {method:'POST',headers:{apikey:LL_BACKEND.anonKey,Authorization:'Bearer '+dpToken,'Content-Type':'application/json'},
+       body:JSON.stringify({expiresIn:600})});
+     const j=s.ok?await s.json():{};
+     imgs[chave]=j.signedURL?LL_BACKEND.url+'/storage/v1'+j.signedURL:'';
+    }
+    h+=dpCard({...linha,criadoEm:linha.created_at},imgs);
+   }
+   h+='<button class="ghost" onclick="dpSair()">Sair do painel</button>';
+   b.innerHTML=h;
+  }catch(e){
+   b.innerHTML='<h2>Verificar vendedores</h2><p class="sfsub">Não consegui carregar. Confira a internet e se o seu e-mail está liberado como dono no banco.</p><button class="ghost" onclick="dpSair()">Sair e entrar de novo</button>';
+  }
+  return;
+ }
+ /* Banco ainda não ligado: mostra os envios guardados neste aparelho */
+ let envios=[];
+ try{envios=await idbListar();}catch(e){}
+ b.innerHTML=`<h2>Verificar vendedores</h2>
+  <p class="sfsub">⚠️ O banco de dados da LiveLoja ainda não foi ligado, então aqui aparecem só os cadastros feitos <b style="color:#fff">neste aparelho</b>, para testar a conferência. Antes de abrir o cadastro para todo mundo, ligamos o banco gratuito e os documentos passam a chegar aqui de qualquer celular.</p>
+  ${envios.length?envios.map(e=>dpCard(e,e.fotos)).join(''):'<p class="sfsub">Nenhum cadastro neste aparelho ainda. Faça um cadastro de vendedor de teste para ver como fica.</p>'}`;
+}
+async function dpEntrar(){
+ const email=$('dpEmail').value.trim(),senha=$('dpSenha').value;
+ try{
+  const r=await fetch(LL_BACKEND.url+'/auth/v1/token?grant_type=password',{
+   method:'POST',headers:{apikey:LL_BACKEND.anonKey,'Content-Type':'application/json'},
+   body:JSON.stringify({email,password:senha})});
+  const j=await r.json();
+  if(!r.ok||!j.access_token)throw new Error('login');
+  dpToken=j.access_token;sessionStorage.setItem('liveloja-dono-token',dpToken);
+  renderPainelDono();
+ }catch(e){toast('E-mail ou senha não conferem.');}
+}
+function dpSair(){dpToken='';sessionStorage.removeItem('liveloja-dono-token');renderPainelDono();}
+async function decidirVerificacao(id,decisao){
+ if(LL_BACKEND.url&&LL_BACKEND.anonKey&&dpToken){
+  try{
+   const r=await fetch(LL_BACKEND.url+'/rest/v1/seller_verifications?id=eq.'+encodeURIComponent(id),{
+    method:'PATCH',headers:{apikey:LL_BACKEND.anonKey,Authorization:'Bearer '+dpToken,
+     'Content-Type':'application/json',Prefer:'return=minimal'},
+    body:JSON.stringify({status:decisao,decidido_em:new Date().toISOString()})});
+   if(!r.ok)throw new Error('decisao');
+  }catch(e){toast('Não consegui salvar a decisão. Tente de novo.');return;}
+ }else{
+  const envios=await idbListar();const e=envios.find(x=>x.id===id);
+  if(e){e.status=decisao;e.decididoEm=new Date().toISOString();await idbSalvar(e);}
+  const perfil=store('liveloja-vendedor',null);
+  if(perfil&&perfil.verificacao&&perfil.verificacao.envioId===id){
+   perfil.verificacao.status=decisao;save('liveloja-vendedor',perfil);}
+ }
+ toast(decisao==='aprovado'?'Vendedor aprovado ✓':'Cadastro recusado');
+ renderPainelDono();
 }
 /* Tela de parabéns com confetes ao concluir o cadastro de vendedor.
    Sem bônus/prêmio inventado: só a sensação de conquista e os próximos
@@ -1797,7 +2084,7 @@ function mostrarParabensVendedor(perfil){
  $('pbBody').innerHTML=`
   <div class="pbavatar" aria-hidden="true">${esc(inicial)}<span class="pblive">▶</span></div>
   <h2>Prepare-se para entrar ao vivo</h2>
-  <p class="pbsub">Parabéns! 🎉 O cadastro de vendedor de <b style="color:#fff">${esc(nomeLoja)}</b> está pronto. Você pode editar sua loja e seus produtos quando quiser.</p>
+  <p class="pbsub">Parabéns! 🎉 O cadastro de vendedor de <b style="color:#fff">${esc(nomeLoja)}</b> foi enviado. Seus documentos estão <b style="color:#ffe45c">aguardando a conferência</b> — você pode montar a loja e os produtos enquanto isso; vender e sacar só depois da aprovação.</p>
   <p class="pbstepstitle">Seus próximos passos</p>
   <div class="pbsteps">${passos.map(p=>`
    <button class="pbstep ${p.done?'done':''}" onclick="${p.acao}">
