@@ -313,3 +313,50 @@ Visão fechada pelo Maicon, tudo em modo de teste sem travas:
   verificações do modelo de afiliado passaram (divisão, rosto+PiP,
   vídeo, seguir apresentador/loja, perfis, registro). Câmera real e
   conexão entre aparelhos só se confirmam no aparelho do Maicon.
+
+## Três cadastros: comprador, loja e afiliado (15/12/2026)
+
+Em **Conta → "Meus três cadastros"** ficam os três, lado a lado, com o
+status de cada um. Modo de teste: qualquer dado/foto passa — ou nenhum.
+
+1. **Comprador:** cadastro normal com nome, e-mail, WhatsApp, endereço
+   de entrega, **foto do documento RG/CNH ou PDF do documento digital**
+   (para quem só tem o digital) e **foto do rosto**. Aprovado, já pode
+   comprar e ganha o selo "comprador verificado". Nesta fase o arquivo
+   **não fica guardado no aparelho** — só o registro do envio; na versão
+   final vai para o banco privado com conferência documento × rosto.
+2. **Loja:** escolhe **pessoa física (CPF) ou empresa (CNPJ)**,
+   informa o documento, **o que a loja vende**, logo/foto, descrição,
+   categoria e cadastra **todos os produtos** uma vez.
+3. **Afiliado:** cadastro **separado**, com feed/perfil próprio (foto,
+   seguidores, redes, lojas que representa). Para vender um produto,
+   ele **pede autorização à loja**; quem **aprova ou recusa é a loja**
+   (em Vender → "Afiliados da minha loja" → Pedidos de afiliados), não
+   a plataforma. A LiveLoja só mostra à loja o **selo de documentos
+   conferidos** do afiliado. Produto pendente/recusado **não entra na
+   live nem no feed**; aprovado, entra. Nesta versão de teste o pedido
+   feito neste aparelho aparece na tela da loja para testar
+   aprovar/recusar; no lançamento isso roda no banco, entre aparelhos.
+
+### Pesquisa: existe aplicativo no mundo abrangendo tudo isso?
+
+Pesquisado em 15/12/2026 (TikTok Shop, Shopee Live, Mercado Livre
+Live, Kwai Shop, Amazon Live, YouTube Shopping, Whatnot, eBay
+Live/Poshmark e Douyin/Taobao): **a combinação completa, exatamente
+assim, não foi encontrada em nenhuma plataforma.** As peças existem
+separadas — TikTok Shop tem afiliado sem estoque em live com controle
+do lojista (colaborações abertas com aprovação e direcionadas), mas no
+Brasil loja é só CNPJ e o comprador não verifica documento + selfie;
+Shopee/Mercado Livre têm loja CPF/CNPJ e afiliado em live, mas sem
+autorização por produto nem comprador verificado; Whatnot é app só de
+live, mas vende estoque próprio, sem afiliado apresentador. O mais
+próximo no mundo é Douyin/Taobao (China), dentro de ecossistemas
+gigantes com identidade real regulada. **Conclusão:** a brecha é a
+combinação — todos os lados verificados (inclusive o comprador), loja
+PF e CNPJ, afiliado sem estoque como apresentador independente com
+**autorização prévia da loja por produto**, selo visível de documentos
+conferidos e app brasileiro pensado só para live. É brecha de
+recombinação/confiança, copiável pelos grandes — o diferencial tem de
+ser confiança verificada + autorização da loja + simplicidade, cuidando
+para o cadastro do comprador não ficar pesado a ponto de travar a
+compra (LGPD/biometria entram no desenho final).

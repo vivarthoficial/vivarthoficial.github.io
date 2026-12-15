@@ -565,13 +565,17 @@ body.paying .chat p:nth-last-child(n+3){display:none}
       </div>
       <div id="cadastroLoja" style="display:none">
         <label>Nome da minha loja</label><input id="myStoreName" placeholder="Ex.: Minha Loja">
+        <label>Você é pessoa física ou empresa?</label>
+        <select id="myStoreTipo"><option value="pf">👤 Pessoa física (CPF)</option><option value="cnpj">🏢 Empresa (CNPJ)</option></select>
+        <label>CPF ou CNPJ da loja</label><input id="myStoreDoc" inputmode="numeric" placeholder="Ex.: 000.000.000-00 ou 00.000.000/0001-00">
+        <label>O que a sua loja vende?</label><input id="myStoreVende" placeholder="Ex.: Perfumes, cosméticos e body splash">
         <label>Categoria</label><select id="myStoreCat"></select>
         <label>Logo da loja (foto, opcional)</label><input id="myStoreLogo" type="file" accept="image/*" onchange="lerLogoLoja(this)">
         <label>Sobre a loja (aparece no perfil/feed da loja)</label><input id="myStoreBio" placeholder="Ex.: Perfumes autorais, envio para todo o Brasil">
         <label>Instagram da loja (opcional)</label><input id="myStoreInsta" placeholder="@minhaloja">
         <label>Ou escolha um símbolo para a loja</label><select id="myStoreEmoji"><option>🛍️</option><option>✨</option><option>🌸</option><option>👕</option><option>🏠</option><option>🎧</option><option>🏆</option><option>💄</option></select>
         <button class="cta gold" onclick="salvarMinhaLoja()">Salvar minha loja</button>
-        <p class="note">Fica salvo neste aparelho nesta versão de teste. Na versão final: cadastro com CNPJ, pagamento recebido pela LiveLoja e liberado ao vendedor depois do envio.</p>
+        <p class="note">🧪 Modo de teste: qualquer dado passa. Fica salvo neste aparelho. Na versão final, documento e rosto são conferidos antes de vender/sacar, e o pagamento é liberado à loja depois do envio.</p>
       </div>
       <div id="gerenciar" style="display:none">
         <label>Nome do produto novo</label><input id="newProdName" placeholder="Ex.: Perfume 50 ml">
@@ -642,6 +646,8 @@ body.paying .chat p:nth-last-child(n+3){display:none}
       <span class="av" style="background:#3a2c07">👤</span>
       <div><b id="perfilNome" style="font-size:18px">Minha conta</b><br><span style="color:var(--mut);font-size:13px" id="perfilEmail">Complete seus dados abaixo</span></div>
     </div>
+    <div class="sec"><h2>🧾 Meus três cadastros</h2></div>
+    <div class="card" id="tresCadastros"></div>
     <button class="menurow" onclick="abrirAfiliado()"><div>🤝 Ser afiliado<span>Vender em live sem estoque e sem seguidores</span></div>›</button>
     <button class="menurow" onclick="abrirPerfilAfiliado('meu-perfil')"><div>🎙️ Meu perfil de afiliado<span>Foto, seguidores, redes e lojas que você representa</span></div>›</button>
     <button class="menurow" onclick="go('atividade')"><div>🧾 Registro rastreado<span>Quem vendeu, afiliado, comissão e pedido de cada venda</span></div>›</button>
@@ -1645,11 +1651,13 @@ function toggleCadastro(){const el=$('cadastroLoja');el.style.display=el.style.d
 function toggleGerenciar(){gerenciando=!gerenciando;$('gerenciar').style.display=gerenciando?'block':'none';
  $('btnGerenciar').textContent=gerenciando?'✏️ Gerenciar produtos (ligado)':'✏️ Gerenciar produtos';renderPick();}
 function salvarMinhaLoja(){
- const name=$('myStoreName').value.trim();
- if(!name){toast('Escreva o nome da sua loja 🏪');return;}
+ const name=$('myStoreName').value.trim()||'Minha loja (teste)';$('myStoreName').value=name;
  if(!minhaLoja)minhaLoja={id:'minha-loja',name,cat:$('myStoreCat').value,emoji:$('myStoreEmoji').value,color:'#ff2e4d',demo:false,products:[]};
  else{minhaLoja.name=name;minhaLoja.cat=$('myStoreCat').value;minhaLoja.emoji=$('myStoreEmoji').value;}
  if(logoDraft)minhaLoja.logo=logoDraft;
+  minhaLoja.tipoPessoa=($('myStoreTipo')||{}).value||minhaLoja.tipoPessoa||'pf';
+  minhaLoja.documentoLoja=($('myStoreDoc')||{}).value?$('myStoreDoc').value.trim().slice(0,30):(minhaLoja.documentoLoja||'');
+  minhaLoja.oQueVende=($('myStoreVende')||{}).value?$('myStoreVende').value.trim().slice(0,140):(minhaLoja.oQueVende||'');
   minhaLoja.bio=($('myStoreBio')||{}).value?$('myStoreBio').value.trim().slice(0,180):(minhaLoja.bio||'');
   minhaLoja.social={...(minhaLoja.social||{}),instagram:($('myStoreInsta')||{}).value?$('myStoreInsta').value.trim().slice(0,60):((minhaLoja.social||{}).instagram||'')};
  const i=stores.findIndex(x=>x.id===minhaLoja.id);
@@ -3452,6 +3460,9 @@ function abrirAfiliado(lojaFoco){
   ${a.ganhos.length?'<div style="font-size:12.5px;color:var(--mut);line-height:1.6;margin-top:6px">'+a.ganhos.slice(0,5).map(g=>esc(g.texto)+' · <b style="color:#7ee787">'+BRL(g.valor)+'</b>').join('<br>')+'</div>':''}</div>
   <label>Seu nome de afiliado (aparece na live)</label>
   <input id="afNome" placeholder="Ex.: Ana indica" value="${esc(a.nome||(account().name||'').split(' ')[0]||'')}" oninput="salvarNomeAfiliado(this.value)">
+  <div class="card"><b>🎙️ Seu cadastro de afiliado é separado</b>
+   <p style="color:var(--mut);font-size:13.5px;line-height:1.55;margin:6px 0">${seloVerificadoHTML()}<br>Para vender um produto, você <b style="color:#fff">pede autorização à loja</b> — quem aprova ou recusa é <b style="color:#fff">a loja</b>, não a LiveLoja. A gente só mostra à loja que seus documentos foram conferidos.</p>
+   <button class="mini" onclick="editarPerfilAfiliado()">✏️ Criar / editar meu perfil de afiliado</button></div>
   <p style="font-size:13px;color:var(--mut);line-height:1.5;margin:4px 0 10px">Para cada produto, diga se você <b style="color:#fff">tem o produto na mão</b> (amostra) ou <b style="color:#fff">não tem</b>: sem o produto, as imagens dele passam na tela enquanto você fala, com o selo <b style="color:#fff">“Apresentação pela loja”</b> — sem fingir que testou.</p>
   ${catalogo.map(({s,p})=>{
    const e=escolhaAfiliado(s.id,p.id),on=!!e;
@@ -3459,11 +3470,12 @@ function abrirAfiliado(lojaFoco){
     <div class="thumb" style="background:${p.img?'#fff':p.bg}">${thumbHTML(p)}</div>
     <div><b>${esc(p.name)}</b><span>${esc(s.name)} · ${esc(p.tipo||catName(s.cat))}${p.variacoes?' · '+esc(p.variacoes):''}</span>
     <span style="color:#ffe9a8">🤝 Você ganha <b>${BRL(p.price*s.comissaoAfiliado/100)}</b> por venda (${s.comissaoAfiliado}%)</span>
+    ${on?`<span>${statusAfiliadoHTML(e)}</span>`:''}
     ${on?`<div class="segmini">
       <button class="${e.temProduto?'sel':''}" onclick="setTemProduto('${s.id}','${p.id}',true)">✅ Tenho o produto</button>
       <button class="${!e.temProduto?'sel':''}" onclick="setTemProduto('${s.id}','${p.id}',false)">🖼️ Não tenho</button></div>`:''}
     </div>
-    <div class="pr"><b>${BRL(p.price)}</b><br><button class="mini" onclick="toggleAfiliadoProd('${s.id}','${p.id}')">${on?'Tirar':'Quero vender'}</button></div></div>`;}).join('')}
+    <div class="pr"><b>${BRL(p.price)}</b><br><button class="mini" onclick="toggleAfiliadoProd('${s.id}','${p.id}')">${!on?'Pedir autorização à loja':(e.status==='pendente'?'⏳ Aguardando a loja':(e.status==='recusado'?'Pedir de novo':'Tirar'))}</button></div></div>`;}).join('')}
   <button class="cta gold" onclick="abrirLiveAfiliado(false)">🔴 Abrir minha live de afiliado (teste)</button>
   <button class="ghost" onclick="abrirLiveAfiliado(true)">🎥 Abrir live de afiliado com câmera</button>
   <p class="note">Versão de teste: comissão de teste, nenhum dinheiro de verdade. Na versão final, a comissão libera depois da entrega e cai na sua conta/Pix no mesmo CPF. Maior de 18 anos.</p>
@@ -3472,10 +3484,32 @@ function abrirAfiliado(lojaFoco){
 }
 function salvarNomeAfiliado(v){const a=afiliadoState();a.nome=String(v||'').slice(0,40);salvarAfiliado(a);}
 function toggleAfiliadoProd(sid,pid){
- const a=afiliadoState();
- if(escolhaAfiliado(sid,pid))a.escolhas=a.escolhas.filter(e=>!(e.storeId===sid&&String(e.prodId)===String(pid)));
- else a.escolhas.push({storeId:sid,prodId:pid,temProduto:false});
+ const a=afiliadoState();const e=a.escolhas.find(x=>x.storeId===sid&&String(x.prodId)===String(pid));
+ if(e&&e.status==='recusado'){e.status='pendente';e.solicitadoEm=new Date().toISOString();toast('📩 Pedido enviado de novo para a loja aprovar.');}
+ else if(e){a.escolhas=a.escolhas.filter(x=>x!==e);toast('Produto retirado da sua lista de afiliado.');}
+ else{a.escolhas.push({storeId:sid,prodId:pid,temProduto:false,status:'pendente',solicitadoEm:new Date().toISOString()});
+  toast('📩 Pedido enviado! A loja decide se autoriza você a vender este produto.');}
  salvarAfiliado(a);abrirAfiliado(sid);
+}
+function statusAfiliadoHTML(e){
+ if(!e||!e.status||e.status==='aprovado')return '✅ <b style="color:#7ee787">Autorizado pela loja</b> — pode vender na live';
+ if(e.status==='recusado')return '🚫 <b style="color:#ff8fa3">A loja não autorizou</b> este produto';
+ return '⏳ <b style="color:#ffe9a8">Aguardando a loja aprovar</b> — ainda não pode vender';
+}
+function documentosConferidos(){
+ const c=store('liveloja-comprador',null),v=store('liveloja-vendedor',null);
+ return !!((c&&c.status)||(v&&v.concluido));
+}
+function seloVerificadoHTML(){
+ return documentosConferidos()
+  ?'🛡️ <b style="color:#7ee787">Documentos conferidos · selo verificado</b> (teste)'
+  :'🛡️ Documentos ainda não conferidos — complete o cadastro de comprador ou de vendedor para ganhar o selo verificado.';
+}
+function decidirAfiliado(sid,pid,decisao){
+ const a=afiliadoState();const e=a.escolhas.find(x=>x.storeId===sid&&String(x.prodId)===String(pid));
+ if(!e)return;e.status=decisao;e.decididoEm=new Date().toISOString();salvarAfiliado(a);
+ toast(decisao==='aprovado'?'✅ Loja aprovou! O afiliado já pode vender este produto na live.':'🚫 Loja recusou este afiliado neste produto.');
+ renderAfiliadosLoja();
 }
 function setTemProduto(sid,pid,v){
  const a=afiliadoState();const e=a.escolhas.find(x=>x.storeId===sid&&String(x.prodId)===String(pid));
@@ -3484,7 +3518,7 @@ function setTemProduto(sid,pid,v){
 }
 function produtosAfiliado(){
  const a=afiliadoState();const out=[];
- a.escolhas.forEach(e=>{
+ a.escolhas.filter(e=>!e.status||e.status==='aprovado').forEach(e=>{
   const s=stores.find(x=>x.id===e.storeId);const p=s&&s.products.find(x=>String(x.id)===String(e.prodId));
   if(s&&p)out.push({...p,id:'af-'+s.id+'-'+p.id,lojaOrigem:s.name,lojaOrigemId:s.id,comissao:s.comissaoAfiliado,temProduto:!!e.temProduto});
  });
@@ -3492,7 +3526,7 @@ function produtosAfiliado(){
 }
 async function abrirLiveAfiliado(comCamera){
  const produtos=produtosAfiliado();
- if(!produtos.length){toast('Escolha pelo menos 1 produto para vender como afiliado 🤝');return;}
+ if(!produtos.length){toast(afiliadoState().escolhas.some(e=>e.status==='pendente')?'⏳ Aguardando a loja aprovar seu pedido — assim que aprovar, você abre a live.':'Peça autorização de pelo menos 1 produto para vender como afiliado 🤝');return;}
  const a=afiliadoState();const nome=(a.nome||'Afiliado').trim()||'Afiliado';
  closeSheet();
  if(comCamera){
@@ -3522,7 +3556,8 @@ function renderAfiliadosLoja(){
   <label>Comissão do afiliado por venda</label>
   <select id="afTaxa">${TAXAS_AFILIADO.map(t=>`<option value="${t}" ${s.comissaoAfiliado===t?'selected':''}>${t}% por venda</option>`).join('')}</select>
   <button class="cta gold" onclick="salvarAfiliadosLoja()">Salvar afiliados da loja</button>
-  <p class="note">O afiliado faz a live de casa, sem estoque e sem seguidores, e ganha essa comissão. Você continua dono da loja: embala e envia. A maior parte da venda fica com a loja.</p>`;
+  <p class="note">O afiliado faz a live de casa, sem estoque e sem seguidores, e ganha essa comissão. Você continua dono da loja: embala e envia. A maior parte da venda fica com a loja.</p>
+  ${pedidosAfiliadoHTML(s)}`;
 }
 function salvarAfiliadosLoja(){
  const s=lojaAtual();
@@ -3873,7 +3908,7 @@ function perfilAfiliadoPorId(id){
 }
 function produtosDoPerfil(perfil){
  const out=[];
- (perfil.escolhas||[]).forEach(e=>{
+ (perfil.escolhas||[]).filter(e=>!e.status||e.status==='aprovado').forEach(e=>{
   const s=stores.find(x=>x.id===e.storeId&&!x.afiliado);
   const p=s&&s.products.find(x=>String(x.id)===String(e.prodId));
   if(s&&p)out.push({s,p,temProduto:!!e.temProduto});
@@ -3881,7 +3916,7 @@ function produtosDoPerfil(perfil){
  return out;
 }
 function lojasDoPerfil(perfil){
- const ids=[...new Set((perfil.escolhas||[]).map(e=>e.storeId))];
+ const ids=[...new Set((perfil.escolhas||[]).filter(e=>!e.status||e.status==='aprovado').map(e=>e.storeId))];
  return ids.map(id=>stores.find(x=>x.id===id&&!x.afiliado)).filter(Boolean);
 }
 function seguindoApresentadores(){const l=store('liveloja-seguindo-apresentadores',[]);return Array.isArray(l)?l:[];}
@@ -4001,7 +4036,7 @@ function seguirLoja(sid){
 function afiliadosDaLoja(sid){
  const out=PERFIS_AFILIADOS_DEMO.filter(p=>(p.escolhas||[]).some(e=>e.storeId===sid));
  const meu=perfilAfiliadoPorId('meu-perfil');
- if((meu.escolhas||[]).some(e=>e.storeId===sid))out.unshift(meu);
+ if((meu.escolhas||[]).some(e=>e.storeId===sid&&(!e.status||e.status==='aprovado')))out.unshift(meu);
  return out;
 }
 function liveDaLoja(sid){
@@ -4305,6 +4340,104 @@ renderVender=function(){
  }
  renderRegistro();
 })();
+
+/* ===== Três cadastros (15/12/2026): comprador, loja e afiliado =====
+   Comprador: nome, endereço, documento RG/CNH (foto ou PDF do digital)
+   + foto do rosto. Loja: pessoa física ou CNPJ, logo, descrição, o que
+   vende e produtos. Afiliado: cadastro separado com feed/perfil; pede
+   autorização à loja por produto e a LOJA aprova/recusa — a plataforma
+   só mostra o selo de documentos conferidos. Modo de teste: qualquer
+   dado/foto passa (ou nenhum); documento não fica guardado no aparelho,
+   só o registro de que foi enviado (nome do arquivo). */
+let compDocInfo=null,compSelfieInfo=null;
+function compradorState(){const c=store('liveloja-comprador',null);return c&&typeof c==='object'?c:null;}
+function pedidosAfiliadoHTML(s){
+ const a=afiliadoState();
+ const pedidos=a.escolhas.filter(e=>e.storeId===s.id);
+ if(!pedidos.length)return '<p class="note">Nenhum afiliado pediu autorização nesta loja ainda. Quando alguém pedir, aparece aqui para <b>você aprovar ou recusar</b>.</p>';
+ return '<div class="sec"><h2>📩 Pedidos de afiliados</h2></div>'+
+  '<p class="note">Quem decide é <b>você, a loja</b>. A LiveLoja só mostra se os documentos da pessoa foram conferidos. 🧪 Nesta versão de teste, o pedido feito neste aparelho aparece aqui para você testar aprovar/recusar.</p>'+
+  pedidos.map(e=>{
+   const p=s.products.find(x=>String(x.id)===String(e.prodId));
+   return `<div class="card prod"><div class="thumb" style="background:${p&&p.img?'#fff':(p?p.bg:'#222')}">${p?thumbHTML(p):'🛍️'}</div>
+    <div><b>${esc(a.nome||'Afiliado')}</b><span>quer vender: ${esc(p?p.name:'produto')}</span>
+    <span>${seloVerificadoHTML()}</span><span>${statusAfiliadoHTML(e)}</span></div>
+    <div class="pr">${e.status==='pendente'
+      ?`<button class="mini" onclick="decidirAfiliado('${s.id}','${e.prodId}','aprovado')">✅ Aprovar</button><br><button class="mini" style="margin-top:6px" onclick="decidirAfiliado('${s.id}','${e.prodId}','recusado')">🚫 Recusar</button>`
+      :`<button class="mini" onclick="decidirAfiliado('${s.id}','${e.prodId}','${e.status==='aprovado'?'recusado':'aprovado'}')">${e.status==='aprovado'?'Revogar':'Aprovar'}</button>`}</div></div>`;
+  }).join('');
+}
+function renderTresCadastros(){
+ const box=$('tresCadastros');if(!box)return;
+ const c=compradorState(),v=store('liveloja-vendedor',null),a=afiliadoState();
+ const aprovados=a.escolhas.filter(e=>!e.status||e.status==='aprovado').length;
+ const pendentes=a.escolhas.filter(e=>e.status==='pendente').length;
+ const linha=(emoji,titulo,status,acao,rotulo)=>`<div class="row"><span>${emoji} <b style="color:#fff">${titulo}</b><br><span style="color:var(--mut);font-size:12.5px">${status}</span></span><button class="mini" onclick="${acao}">${rotulo}</button></div>`;
+ box.innerHTML=
+  linha('🛒','Comprador',c?'✅ Cadastro aprovado'+(c.docTipo?' · '+esc(c.docTipo):'')+' — já pode comprar':'Nome, endereço, documento e foto do rosto','abrirCadastroComprador()',c?'Editar':'Cadastrar')+
+  linha('🏪','Loja',minhaLoja?'✅ '+esc(minhaLoja.name)+' · '+(minhaLoja.tipoPessoa==='cnpj'?'CNPJ':'pessoa física')+' · '+minhaLoja.products.length+' produto(s)':'Pessoa física ou CNPJ, logo e produtos',"go('vender');toggleCadastro()",minhaLoja?'Editar':'Cadastrar')+
+  linha('🤝','Afiliado',(a.nome?'✅ '+esc(a.nome)+' · ':'')+aprovados+' produto(s) autorizado(s)'+(pendentes?' · ⏳ '+pendentes+' aguardando a loja':''),'abrirAfiliado()','Abrir')+
+  '<p class="note">🧪 Modo de teste: qualquer dado e qualquer foto passam — ou nenhum. A conferência de verdade (documento + rosto) entra antes do lançamento.</p>';
+}
+function compArquivo(input,qual){
+ const f=input.files&&input.files[0];if(!f)return;
+ const info={nome:f.name,tipo:f.type||'',tamanho:f.size||0};
+ if(qual==='doc')compDocInfo=info;else compSelfieInfo=info;
+ const el=$(qual==='doc'?'compDocOk':'compSelfieOk');
+ if(el)el.innerHTML='✅ Recebido: <b style="color:#fff">'+esc(f.name)+'</b>'+(/pdf/i.test(f.type||f.name)?' (PDF do documento digital)':'');
+ toast('✅ Arquivo recebido (teste).');
+}
+function abrirCadastroComprador(){
+ const a=account(),c=compradorState()||{};compDocInfo=null;compSelfieInfo=null;
+ $('sheetBody').innerHTML=`<h3>🛒 Cadastro de comprador</h3>
+  <p style="color:var(--mut);font-size:14px;line-height:1.55;margin-bottom:10px">Cadastro normal para comprar: <b style="color:#fff">nome, endereço, foto do documento e foto do rosto</b>. Assim ninguém compra usando nome e documento de outra pessoa. Aprovado o cadastro, você já pode comprar.</p>
+  <div class="sftest">🧪 <b>Modo de teste:</b> pode escrever qualquer dado e mandar qualquer foto/PDF — ou deixar em branco. Nada trava nesta fase.</div>
+  <label>Nome completo</label><input id="compNome" placeholder="Seu nome" value="${esc(a.name||'')}">
+  <label>E-mail</label><input id="compEmail" type="email" placeholder="voce@email.com" value="${esc(a.email||'')}">
+  <label>WhatsApp</label><input id="compFone" inputmode="tel" placeholder="(00) 90000-0000" value="${esc(a.phone||'')}">
+  <label>Endereço de entrega</label><input id="compEnd" placeholder="Rua, número, bairro" value="${esc(a.addr||'')}">
+  <label>Cidade / UF</label><input id="compCidade" placeholder="Cidade - UF" value="${esc(a.city||'')}">
+  <label>CEP</label><input id="compCep" inputmode="numeric" placeholder="00000-000" value="${esc(a.cep||'')}">
+  <label>Documento</label>
+  <select id="compDocTipo"><option ${c.docTipo==='RG'?'selected':''}>RG</option><option ${c.docTipo==='CNH'?'selected':''}>CNH</option></select>
+  <label>Foto do documento — ou PDF do documento digital</label>
+  <input type="file" accept="image/*,application/pdf,.pdf" onchange="compArquivo(this,'doc')">
+  <p class="note" id="compDocOk">${c.docArquivo?'✅ Já enviado: <b style="color:#fff">'+esc(c.docArquivo)+'</b>':'Quem só tem documento digital pode enviar o <b>PDF</b>.'}</p>
+  <label>Foto do seu rosto (selfie)</label>
+  <input type="file" accept="image/*" capture="user" onchange="compArquivo(this,'selfie')">
+  <p class="note" id="compSelfieOk">${c.selfieArquivo?'✅ Já enviada: <b style="color:#fff">'+esc(c.selfieArquivo)+'</b>':'Rosto de frente, em lugar claro — é essa foto que bate com a do documento.'}</p>
+  <p class="note">🔒 Documento e rosto são usados <b>só para verificar sua identidade</b> (LGPD), nunca aparecem para o público. Nesta fase de teste, o arquivo <b>não fica guardado</b> neste aparelho — só o registro do envio.</p>
+  <button class="cta gold" onclick="salvarCadastroComprador()">✅ Concluir cadastro de comprador</button>
+  <button class="ghost" onclick="closeSheet()">Voltar</button>`;
+ $('sheetWrap').classList.add('on');
+}
+function salvarCadastroComprador(){
+ const c=compradorState()||{};
+ const conta={...account(),name:$('compNome').value.trim(),email:$('compEmail').value.trim(),
+  phone:$('compFone').value.trim(),addr:$('compEnd').value.trim(),city:$('compCidade').value.trim(),cep:$('compCep').value.trim()};
+ save('liveloja-conta',conta);
+ save('liveloja-comprador',{status:'aprovado-teste',docTipo:$('compDocTipo').value,
+  docArquivo:compDocInfo?compDocInfo.nome:(c.docArquivo||''),
+  selfieArquivo:compSelfieInfo?compSelfieInfo.nome:(c.selfieArquivo||''),
+  aprovadoEm:new Date().toISOString()});
+ loadAccount();renderTresCadastros();closeSheet();
+ toast('🎉 Cadastro de comprador aprovado (teste)! Você já pode comprar.');
+}
+const _loadAccountTres=loadAccount;
+loadAccount=function(){_loadAccountTres();renderTresCadastros();
+ const c=compradorState();
+ if(c&&$('perfilEmail'))$('perfilEmail').innerHTML=esc(account().email||'Comprador LiveLoja')+' · 🛡️ comprador verificado (teste)';
+};
+const _renderVenderTres=renderVender;
+renderVender=function(){_renderVenderTres();
+ if(minhaLoja){
+  if($('myStoreTipo'))$('myStoreTipo').value=minhaLoja.tipoPessoa||'pf';
+  if($('myStoreDoc'))$('myStoreDoc').value=minhaLoja.documentoLoja||'';
+  if($('myStoreVende'))$('myStoreVende').value=minhaLoja.oQueVende||'';
+ }
+ renderTresCadastros();
+};
+renderTresCadastros();
 
 renderInteresses();
 initPullRefresh();
