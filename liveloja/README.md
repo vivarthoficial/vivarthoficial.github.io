@@ -433,3 +433,19 @@ dias" simulam os prazos e há um pedido **EXEMPLO** para testar tudo.
      Play Store e depois Apple.
   5. Percentuais finais (afiliado, plataforma, indicação) e termos
      jurídicos antes de abrir para o público.
+
+## Abertura animada e categorias com imagens próprias (15/12/2026)
+
+- Ao abrir, animação rápida: fundo amarelo, produtos voando/aparecendo
+  ao redor e a logo LiveLoja surgindo no centro; depois entra no
+  aplicativo. Toque pula a animação e ela não repete ao recarregar na
+  mesma sessão, para não travar quem volta.
+- Categorias em português (30), em grade de cartões claros com imagem
+  do produto, nome da categoria e espectadores somente quando houver
+  live de verdade naquela categoria (sem número inventado; sem live,
+  mostra "Sem live agora").
+- As imagens das categorias são ilustrações próprias da LiveLoja,
+  desenhadas em SVG num padrão único (produto central, sombra suave,
+  cores vivas) — sem emoji e sem copiar imagens de outro aplicativo.
+  O mesmo padrão aparece na grade de categorias, no carrossel da folha
+  "Você quer vender?", no cadastro de vendedor e nos interesses.

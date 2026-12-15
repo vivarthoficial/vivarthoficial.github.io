@@ -521,10 +521,40 @@ body.paying .chat p:nth-last-child(n+3){display:none}
 .truststars button{background:none;border:0;color:#555;font-size:38px;line-height:1;padding:2px}
 .truststars button.sel{color:#ffd60a}
 .truststars span{color:var(--mut);font-weight:800;margin-left:8px}
+
+/* Abertura animada + categorias com imagens próprias (15/12/2026) */
+#splash{position:absolute;inset:0;z-index:200;background:#ffd60a;overflow:hidden;display:flex;align-items:center;justify-content:center;transition:opacity .38s ease,transform .38s ease}
+#splash.sai{opacity:0;transform:translateY(-26px);pointer-events:none}
+#splash .sprod{position:absolute;opacity:0;animation:spop .55s cubic-bezier(.2,1.6,.4,1) forwards,sfloat 2.6s ease-in-out infinite}
+#splash .sprod svg{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 14px rgba(0,0,0,.22))}
+@keyframes spop{0%{opacity:0;transform:translateY(46px) scale(.4) rotate(var(--r,0deg))}100%{opacity:1;transform:translateY(0) scale(1) rotate(var(--r,0deg))}}
+@keyframes sfloat{0%,100%{margin-top:0}50%{margin-top:-9px}}
+#splash .slogo{position:relative;z-index:2;text-align:center;opacity:0;animation:spop .6s cubic-bezier(.2,1.6,.4,1) .38s forwards}
+#splash .slogo .box{background:#000;border-radius:34px;padding:26px 30px;box-shadow:0 24px 44px rgba(0,0,0,.28)}
+#splash .slogo img{width:168px;height:auto;display:block}
+#splash .slogo p{margin-top:16px;color:#000;font-weight:800;font-size:15px;letter-spacing:.2px}
+@media (prefers-reduced-motion:reduce){#splash .sprod,#splash .slogo{animation:none;opacity:1}}
+.catimg{display:block}
+#v-categorias .page{background:#fff;color:#111}
+#v-categorias h1{color:#111}
+#v-categorias .sub{color:#666}
+.catgrid{grid-template-columns:repeat(3,1fr);gap:10px}
+.catcard{background:#f3f3f3;border:0;border-radius:14px;padding:10px 10px 9px;min-height:136px;display:flex;flex-direction:column;text-align:left;color:#111}
+.catcard:active{background:#e9e9e9}
+.catcard b{font-size:11.5px;font-weight:700;line-height:1.25;color:#111;min-height:2.5em}
+.catcard .catimg{width:70px;height:70px;margin:auto}
+.catcard .catview{font-size:10.5px;color:#777;display:flex;align-items:center;gap:5px;font-weight:600}
+.catcard .catview .dot{width:7px;height:7px;border-radius:50%;background:#e8112d;flex:none}
+.catcard .catview.on{color:#111}
+.sellintro .sirow span svg{width:42px;height:42px}
+.sfcat .catimg{width:66px;height:66px}
+.interesses button{display:inline-flex;align-items:center;gap:7px}
+.interesses button svg{width:23px;height:23px}
 </style>
 </head>
 <body>
 <div id="app">
+  <div id="splash" role="img" aria-label="LiveLoja"></div>
   <section class="view on" id="v-entrada"><div class="entrada">
     <div class="logobox"><img class="logoimg" alt="LiveLoja"></div>
     <h1>Criar conta na LiveLoja</h1>
@@ -841,18 +871,85 @@ function estoqueRestante(p,vendidos){if(!p||!Number.isFinite(+p.stock)||p.stock=
 /*PURE-END*/
 
 const CATS=[
- {id:'beleza',name:'Beleza e perfumes',emoji:'✨'},
- {id:'moda',name:'Moda',emoji:'👕'},
- {id:'casa',name:'Casa e cozinha',emoji:'🏠'},
- {id:'eletronicos',name:'Eletrônicos',emoji:'🎧'},
- {id:'colecionaveis',name:'Colecionáveis',emoji:'🃏'},
- {id:'esporte',name:'Esporte',emoji:'⚽'},
- {id:'brinquedos',name:'Brinquedos e hobbies',emoji:'🧸'},
- {id:'bebe',name:'Bebê e crianças',emoji:'👶'},
- {id:'alimentos',name:'Alimentos e bebidas',emoji:'🍫'},
- {id:'pet',name:'Pet',emoji:'🐾'},
- {id:'livros',name:'Livros e filmes',emoji:'📚'},
- {id:'artesanato',name:'Artesanato',emoji:'🧶'}];
+ {id:'moda-masculina',name:'Moda masculina',curto:'Moda masc.'},
+ {id:'moda',name:'Moda feminina',curto:'Moda fem.'},
+ {id:'eletronicos',name:'Eletrônicos',curto:'Eletrônicos'},
+ {id:'casa',name:'Casa e jardim',curto:'Casa'},
+ {id:'beleza',name:'Beleza e perfumes',curto:'Beleza'},
+ {id:'anime',name:'Anime e mangá',curto:'Anime'},
+ {id:'bebe',name:'Bebê e crianças',curto:'Bebê e kids'},
+ {id:'vintage',name:'Vintage',curto:'Vintage'},
+ {id:'bolsas',name:'Bolsas e acessórios',curto:'Bolsas'},
+ {id:'tenis',name:'Tênis e calçados',curto:'Tênis'},
+ {id:'presentes',name:'Presentes e festas',curto:'Presentes'},
+ {id:'colecionaveis',name:'Cartas colecionáveis',curto:'Cartas'},
+ {id:'esporte',name:'Esporte',curto:'Esporte'},
+ {id:'atacado',name:'Atacado e ofertas',curto:'Atacado'},
+ {id:'games',name:'Videogames',curto:'Games'},
+ {id:'ferramentas',name:'Ferramentas',curto:'Ferramentas'},
+ {id:'pet',name:'Pet',curto:'Pet'},
+ {id:'cristais',name:'Cristais e pedras',curto:'Cristais'},
+ {id:'quadrinhos',name:'Quadrinhos',curto:'Quadrinhos'},
+ {id:'memorabilia',name:'Memorabília esportiva',curto:'Memorabília'},
+ {id:'joias',name:'Joias',curto:'Joias'},
+ {id:'arlivre',name:'Ar livre',curto:'Ar livre'},
+ {id:'antiguidades',name:'Antiguidades e decoração',curto:'Antiguidades'},
+ {id:'artesanato',name:'Artes e artesanato',curto:'Artesanato'},
+ {id:'livros',name:'Livros e filmes',curto:'Livros'},
+ {id:'moedas',name:'Moedas e dinheiro',curto:'Moedas'},
+ {id:'musica',name:'Música',curto:'Música'},
+ {id:'relogios',name:'Relógios',curto:'Relógios'},
+ {id:'alimentos',name:'Alimentos e bebidas',curto:'Alimentos'},
+ {id:'brinquedos',name:'Brinquedos e hobbies',curto:'Brinquedos'}];
+/* Imagens das categorias: ilustrações próprias da LiveLoja, um padrão só
+   (produto central, sombra suave, cores vivas), desenhadas em SVG. */
+const CATIMG={
+'moda-masculina':'<path d="M42 26 L24 38 L32 56 L38 52 L38 96 L82 96 L82 52 L88 56 L96 38 L78 26 Q60 36 42 26Z" fill="#2f6fb2"/><path d="M42 26 Q60 36 78 26 L72 40 Q60 47 48 40Z" fill="#245a91"/><path d="M60 44 L60 96" stroke="#1d4a78" stroke-width="3"/><circle cx="60" cy="56" r="2.6" fill="#dbeafe"/><circle cx="60" cy="70" r="2.6" fill="#dbeafe"/><circle cx="60" cy="84" r="2.6" fill="#dbeafe"/><path d="M40 78 h14 v12 H40zM66 78 h14 v12 H66z" fill="#245a91"/>',
+'moda':'<path d="M48 22 q12 8 24 0 l6 20 -8 8 12 46 q-22 8-44 0 l12-46 -8-8Z" fill="#e5487c"/><path d="M48 22 q12 8 24 0 l3 10 q-15 7-30 0Z" fill="#c23363"/><path d="M50 52 q10 5 20 0 l2 8 q-12 5-24 0Z" fill="#ffd60a"/><path d="M44 92 q16 6 32 0" stroke="#c23363" stroke-width="3" fill="none" stroke-linecap="round"/>',
+'eletronicos':'<path d="M28 78 V58 a32 32 0 0 1 64 0 v20" fill="none" stroke="#222" stroke-width="9" stroke-linecap="round"/><rect x="18" y="66" width="20" height="34" rx="9" fill="#333"/><rect x="82" y="66" width="20" height="34" rx="9" fill="#333"/><rect x="23" y="73" width="10" height="20" rx="5" fill="#ffd60a"/><rect x="87" y="73" width="10" height="20" rx="5" fill="#ffd60a"/>',
+'casa':'<path d="M60 58 q-4-24-24-30 q2 22 24 30Z" fill="#2e9b57"/><path d="M60 58 q0-28 18-38 q4 24-18 38Z" fill="#37b868"/><path d="M60 58 q-14-18-30-16 q8 18 30 16Z" fill="#57cc7d"/><path d="M38 62 h44 l-5 36 a6 6 0 0 1-6 5 H49 a6 6 0 0 1-6-5Z" fill="#2f6fb2"/><path d="M38 62 h44 l-1.5 11 h-41Z" fill="#245a91"/>',
+'beleza':'<path d="M50 56 V36 q0-9 9-14 l9 7 v27Z" fill="#e8112d"/><path d="M50 56 V36 q0-9 9-14 l3 2.4 V56Z" fill="#ff5c73"/><rect x="46" y="56" width="26" height="12" rx="2" fill="#d4af37"/><rect x="44" y="68" width="30" height="32" rx="4" fill="#1b1b1b"/><rect x="44" y="68" width="30" height="7" fill="#333"/><path d="M88 30 l2.6 7 7 2.6-7 2.6L88 49l-2.6-6.8-7-2.6 7-2.6Z" fill="#ffd60a"/>',
+'anime':'<rect x="34" y="34" width="52" height="64" rx="4" fill="#fff" stroke="#ddd"/><rect x="34" y="34" width="52" height="64" rx="4" fill="none" stroke="#e5e5e5"/><path d="M34 38 a4 4 0 0 1 4-4 h44 a4 4 0 0 1 4 4 v18 H34Z" fill="#7c4dff"/><circle cx="60" cy="72" r="13" fill="#ffd9a0"/><path d="M47 70 q13-16 26 0 q-4-14-13-14 q-9 0-13 14Z" fill="#333"/><circle cx="55" cy="72" r="2" fill="#222"/><circle cx="65" cy="72" r="2" fill="#222"/><path d="M55 79 q5 4 10 0" stroke="#222" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect x="42" y="90" width="36" height="4" rx="2" fill="#ddd"/>',
+'bebe':'<path d="M44 26 q16 10 32 0 l14 16 -12 8 v34 q0 14-18 14 q-18 0-18-14 V50 l-12-8Z" fill="#bfe3f2"/><path d="M44 26 q16 10 32 0 l4 5 q-20 11-40 0Z" fill="#8fcbe8"/><circle cx="60" cy="66" r="11" fill="#fff"/><circle cx="56" cy="64" r="1.8" fill="#333"/><circle cx="64" cy="64" r="1.8" fill="#333"/><path d="M55 70 q5 4 10 0" stroke="#333" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="60" cy="90" r="2.4" fill="#8fcbe8"/>',
+'vintage':'<rect x="26" y="44" width="68" height="52" rx="9" fill="#8a5a33"/><rect x="26" y="44" width="68" height="16" rx="8" fill="#a06a3d"/><path d="M46 44 v-6 a14 10 0 0 1 28 0 v6" fill="none" stroke="#6e4525" stroke-width="6"/><rect x="40" y="44" width="9" height="52" fill="#6e4525"/><rect x="71" y="44" width="9" height="52" fill="#6e4525"/><rect x="53" y="64" width="14" height="11" rx="2" fill="#d4af37"/>',
+'bolsas':'<path d="M44 48 v-6 a16 14 0 0 1 32 0 v6" fill="none" stroke="#1d4a78" stroke-width="7"/><path d="M30 48 h60 l5 44 a8 8 0 0 1-8 9 H33 a8 8 0 0 1-8-9Z" fill="#2f7fd0"/><path d="M30 48 h60 l1.6 14 H28.4Z" fill="#2568ad"/><rect x="52" y="58" width="16" height="12" rx="3" fill="#ffd60a"/>',
+'tenis':'<path d="M20 78 q26 0 40-12 l16-16 q5-5 11 0 l13 13 q7 7 1 12 q-4 3-11 3 H28 q-11 0-11-9 q0-5 3 9Z" fill="#e8112d"/><path d="M17 80 h86 q5 9-7 11 H26 q-11-1-9-11Z" fill="#fff"/><path d="M50 62 l11-11 M59 69 l11-11 M68 76 l10-10" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/><path d="M76 58 q14 9 27 13 l-5 9 q-16-7-27-15Z" fill="#2f6fb2"/>',
+'presentes':'<rect x="30" y="52" width="44" height="46" rx="4" fill="#e8112d"/><rect x="26" y="42" width="52" height="13" rx="4" fill="#c20e26"/><rect x="47" y="42" width="10" height="56" fill="#ffd60a"/><path d="M52 42 q-16 2-15-10 q1-9 11-5 q6 3 4 15Z" fill="#ffd60a"/><path d="M52 42 q16 2 15-10 q-1-9-11-5 q-6 3-4 15Z" fill="#f5c400"/><rect x="76" y="66" width="26" height="32" rx="3" fill="#2e9b57"/><rect x="86" y="66" width="7" height="32" fill="#ffd60a"/>',
+'colecionaveis':'<g transform="rotate(-8 60 62)"><rect x="36" y="26" width="48" height="70" rx="6" fill="#fff" stroke="#ddd"/><rect x="42" y="32" width="36" height="34" rx="4" fill="#ffd60a"/><path d="M60 40 l4.5 9 10 1.4-7.2 7 1.7 9.9-9-4.7-9 4.7 1.7-9.9-7.2-7 10-1.4Z" fill="#e8112d"/><rect x="42" y="72" width="36" height="5" rx="2.5" fill="#ddd"/><rect x="42" y="81" width="26" height="5" rx="2.5" fill="#e8e8e8"/></g>',
+'esporte':'<circle cx="60" cy="62" r="36" fill="#e8710a"/><path d="M24 62 h72 M60 26 v72 M34 38 q26 24 0 48 M86 38 q-26 24 0 48" stroke="#8a3d00" stroke-width="3.4" fill="none"/>',
+'atacado':'<path d="M34 20 v66 l34 12" fill="none" stroke="#2f6fb2" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="42" y="34" width="34" height="28" rx="3" fill="#c98d4b"/><path d="M42 48 h34 M59 34 v28" stroke="#a06a3d" stroke-width="3.4"/><rect x="48" y="62" width="34" height="28" rx="3" fill="#dda55e"/><path d="M48 76 h34 M65 62 v28" stroke="#b57f3d" stroke-width="3.4"/><circle cx="36" cy="98" r="8" fill="#222"/><circle cx="36" cy="98" r="3" fill="#999"/>',
+'games':'<path d="M36 46 h48 q16 0 20 22 l3 16 q2 12-9 12 q-7 0-12-7 l-6-8 H40 l-6 8 q-5 7-12 7 q-11 0-9-12 l3-16 q4-22 20-22Z" fill="#37b868"/><path d="M34 62 v16 M26 70 h16" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="80" cy="62" r="5" fill="#ffd60a"/><circle cx="92" cy="72" r="5" fill="#e8112d"/><circle cx="68" cy="72" r="5" fill="#2f7fd0"/><circle cx="80" cy="82" r="5" fill="#fff"/>',
+'ferramentas':'<path d="M24 44 h44 l6 10 H40 l4 12 H30Z" fill="#e8112d"/><rect x="74" y="47" width="14" height="9" rx="2" fill="#555"/><path d="M88 49 l14 2.5-14 2.5Z" fill="#999"/><path d="M36 66 h18 l6 32 a5 5 0 0 1-5 6 h-8 a5 5 0 0 1-5-4Z" fill="#222"/><rect x="30" y="38" width="30" height="10" rx="4" fill="#c20e26"/>',
+'pet':'<path d="M26 62 h68 l-8 26 a10 10 0 0 1-10 7 H44 a10 10 0 0 1-10-7Z" fill="#7c4dff"/><ellipse cx="60" cy="62" rx="34" ry="9" fill="#5e35c9"/><circle cx="44" cy="56" r="7" fill="#c98d4b"/><circle cx="60" cy="52" r="8" fill="#dda55e"/><circle cx="76" cy="56" r="7" fill="#c98d4b"/><ellipse cx="60" cy="82" rx="8" ry="6.4" fill="#fff" opacity=".85"/><circle cx="49" cy="76" r="3.4" fill="#fff" opacity=".85"/><circle cx="71" cy="76" r="3.4" fill="#fff" opacity=".85"/>',
+'cristais':'<path d="M60 18 L76 52 L66 98 H50 L42 52Z" fill="#9b5de5"/><path d="M60 18 L76 52 H42Z" fill="#c39bf0"/><path d="M60 18 L66 98 H50 L54 52Z" fill="#7c3fd1" opacity=".55"/><path d="M34 56 L44 44 L50 72 L42 98 H30Z" fill="#b983ec"/><path d="M86 58 L94 48 L98 74 L92 98 H80Z" fill="#8a4fe0"/>',
+'quadrinhos':'<g transform="rotate(6 60 62)"><rect x="34" y="28" width="52" height="68" rx="4" fill="#ffd60a"/><rect x="40" y="34" width="40" height="30" rx="3" fill="#2f7fd0"/><path d="M60 40 l3.4 7 7.6 1-5.5 5.3 1.3 7.5-6.8-3.6-6.8 3.6 1.3-7.5L49 48l7.6-1Z" fill="#fff"/><rect x="40" y="70" width="40" height="6" rx="3" fill="#e8112d"/><rect x="40" y="80" width="30" height="5" rx="2.5" fill="#d9a900"/></g>',
+'memorabilia':'<path d="M28 66 a34 34 0 0 1 68 0 v14 H62 q-8 0-12-7 l-4-9 H34 q-6 0-6 2Z" fill="#5b3a9e"/><path d="M62 34 a34 34 0 0 1 20 10 l-8 8 a26 26 0 0 0-14-8Z" fill="#ffd60a"/><path d="M46 64 h34 M66 64 v18 M80 64 v18" stroke="#ddd" stroke-width="5" stroke-linecap="round"/><path d="M28 66 h18" stroke="#43297a" stroke-width="5"/>',
+'joias':'<path d="M34 62 h52 l-4 34 a6 6 0 0 1-6 5 H44 a6 6 0 0 1-6-5Z" fill="#5b3a9e"/><path d="M34 62 q26-12 52 0 l-2 10 q-24-10-48 0Z" fill="#43297a"/><circle cx="60" cy="46" r="15" fill="none" stroke="#d4af37" stroke-width="6"/><path d="M60 22 l8 10-8 8-8-8Z" fill="#bfe3f2"/><path d="M52 32 h16 M60 22 v18" stroke="#8fcbe8" stroke-width="2.4"/>',
+'arlivre':'<path d="M40 40 a20 16 0 0 1 40 0 v48 a10 10 0 0 1-10 10 H50 a10 10 0 0 1-10-10Z" fill="#2e7d4f"/><path d="M48 40 a12 10 0 0 1 24 0" fill="none" stroke="#1f5c39" stroke-width="6"/><rect x="48" y="64" width="24" height="24" rx="6" fill="#37b868"/><path d="M40 56 h40" stroke="#1f5c39" stroke-width="5"/><rect x="55" y="70" width="10" height="8" rx="2" fill="#ffd60a"/>',
+'antiguidades':'<path d="M50 26 h20 l-3 12 q14 8 14 26 q0 24-21 34 q-21-10-21-34 q0-18 14-26Z" fill="#7fb3d9"/><path d="M50 26 h20 l-1.4 6 H51.4Z" fill="#2f6fb2"/><path d="M42 62 q18-10 36 0 q-2 10-8 16 q-10-7-20 0 q-6-6-8-16Z" fill="#2f6fb2" opacity=".75"/><circle cx="60" cy="52" r="4" fill="#fff" opacity=".8"/>',
+'artesanato':'<circle cx="56" cy="68" r="30" fill="#e8710a"/><path d="M30 56 q26 14 52 0 M28 72 q28 14 56 0 M40 44 q16 26 32 48 M72 44 q-16 26-32 48" stroke="#c25508" stroke-width="3.4" fill="none"/><path d="M82 30 L58 66 M96 38 L66 70" stroke="#999" stroke-width="4" stroke-linecap="round"/><circle cx="82" cy="30" r="5" fill="#e8112d"/><circle cx="96" cy="38" r="5" fill="#2f7fd0"/>',
+'livros':'<path d="M60 38 q-16-10-34-6 v58 q18-4 34 6 q16-10 34-6 V32 q-18-4-34 6Z" fill="#fff" stroke="#ddd"/><path d="M60 38 v58" stroke="#ddd" stroke-width="3"/><path d="M34 44 q12-3 20 2 M34 56 q12-3 20 2 M34 68 q12-3 20 2 M66 46 q8-5 20-2 M66 58 q8-5 20-2 M66 70 q8-5 20-2" stroke="#bbb" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M26 32 q18-4 34 6 q16-10 34-6 l4 6 q-20-4-38 6 q-18-10-38-6Z" fill="#e8112d"/>',
+'moedas':'<circle cx="60" cy="62" r="36" fill="#f5c400"/><circle cx="60" cy="62" r="36" fill="none" stroke="#d9a900" stroke-width="4"/><circle cx="60" cy="62" r="27" fill="none" stroke="#d9a900" stroke-width="3"/><path d="M60 42 v40 M70 50 q-4-6-12-4 q-8 2-7 9 q1 6 10 8 q10 2 10 9 q0 8-10 8 q-8 0-12-6" stroke="#a87b00" stroke-width="5" fill="none" stroke-linecap="round"/>',
+'musica':'<path d="M34 52 L84 22" stroke="#999" stroke-width="5" stroke-linecap="round"/><circle cx="88" cy="20" r="5" fill="#e8112d"/><rect x="26" y="48" width="68" height="48" rx="9" fill="#8a5a33"/><rect x="26" y="48" width="68" height="14" rx="7" fill="#a06a3d"/><circle cx="46" cy="79" r="12" fill="#5e3c1e"/><circle cx="46" cy="79" r="6" fill="#c98d4b"/><rect x="64" y="70" width="22" height="6" rx="3" fill="#ffd60a"/><circle cx="70" cy="86" r="4" fill="#333"/><circle cx="82" cy="86" r="4" fill="#333"/>',
+'relogios':'<rect x="50" y="14" width="20" height="92" rx="8" fill="#6e4525"/><circle cx="60" cy="60" r="27" fill="#d4af37"/><circle cx="60" cy="60" r="21" fill="#fff"/><path d="M60 46 v14 l10 6" stroke="#222" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="60" cy="60" r="3" fill="#e8112d"/><path d="M60 42 v4 M60 74 v4 M42 60 h4 M74 60 h4" stroke="#999" stroke-width="3" stroke-linecap="round"/>',
+'alimentos':'<rect x="38" y="40" width="44" height="58" rx="9" fill="#ffe9f2"/><rect x="34" y="30" width="52" height="13" rx="6" fill="#e5487c"/><circle cx="50" cy="58" r="8" fill="#e8112d"/><circle cx="68" cy="54" r="8" fill="#ffd60a"/><circle cx="58" cy="72" r="8" fill="#37b868"/><circle cx="72" cy="76" r="7" fill="#7c4dff"/><circle cx="46" cy="80" r="7" fill="#2f7fd0"/><rect x="38" y="40" width="12" height="58" fill="#fff" opacity=".45"/>',
+'brinquedos':'<circle cx="38" cy="36" r="12" fill="#a06a3d"/><circle cx="82" cy="36" r="12" fill="#a06a3d"/><circle cx="38" cy="36" r="6" fill="#e8c39a"/><circle cx="82" cy="36" r="6" fill="#e8c39a"/><circle cx="60" cy="48" r="22" fill="#b57f3d"/><ellipse cx="60" cy="56" rx="10" ry="7.5" fill="#e8c39a"/><circle cx="52" cy="44" r="2.6" fill="#222"/><circle cx="68" cy="44" r="2.6" fill="#222"/><ellipse cx="60" cy="53" rx="4" ry="3" fill="#222"/><ellipse cx="60" cy="86" rx="19" ry="17" fill="#b57f3d"/><ellipse cx="60" cy="88" rx="11" ry="10" fill="#e8c39a"/><path d="M50 68 q10 6 20 0 l-3 9 h-14Z" fill="#e8112d"/>'};
+const catImg=(id,cls)=>'<svg class="'+(cls||'catimg')+'" viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="104" rx="30" ry="6" fill="#000" opacity=".14"/>'+(CATIMG[id]||CATIMG.beleza)+'</svg>';
+const siTrackHTML=()=>{const one=CATS.map(c=>'<span>'+catImg(c.id)+'<small>'+esc(c.curto||c.name)+'</small></span>').join('');return one+one;};
+/* Abertura: fundo amarelo, produtos voando e logo surgindo no centro.
+   Rápida, toque pula, e não repete ao recarregar na mesma sessão. */
+(function splash(){
+ const el=document.getElementById('splash');if(!el)return;
+ let ja=false;try{ja=sessionStorage.getItem('ll-splash')==='1';sessionStorage.setItem('ll-splash','1');}catch(e){}
+ if(ja){el.remove();return;}
+ const prods=[['eletronicos','4%','3%','104px','-10deg'],['moda','72%','2%','96px','9deg'],['bolsas','-4%','26%','92px','-8deg'],['beleza','80%','24%','86px','11deg'],['relogios','6%','52%','78px','8deg'],['presentes','82%','50%','88px','-9deg'],['games','-2%','74%','104px','7deg'],['tenis','70%','76%','118px','-7deg'],['joias','30%','86%','72px','10deg'],['brinquedos','52%','-2%','76px','-6deg']];
+ el.innerHTML=prods.map((p,i)=>'<div class="sprod" style="left:'+p[1]+';top:'+p[2]+';width:'+p[3]+';--r:'+p[4]+';animation-delay:'+(i*0.055)+'s,'+(0.55+i*0.055)+'s">'+catImg(p[0])+'</div>').join('')
+  +'<div class="slogo"><div class="box"><img alt="LiveLoja"></div><p>lojas vendendo ao vivo</p></div>';
+ el.querySelector('.slogo img').src=LOGO_T;
+ let fim=false;const sair=()=>{if(fim)return;fim=true;el.classList.add('sai');setTimeout(()=>el.remove(),420);};
+ el.addEventListener('click',sair);
+ setTimeout(sair,1650);
+})();
 const catName=id=>(CATS.find(c=>c.id===id)||{}).name||id;
 const thumbHTML=p=>p&&p.img?`<img src="${p.img}" alt="">`:esc((p&&p.emoji)||'🛍️');
 const avatarHTML=s=>s&&s.logo?`<img src="${s.logo}" alt="">`:esc((s&&s.emoji)||'🛍️');
@@ -907,7 +1004,7 @@ function entrarApp(){
 function sair(){save('liveloja-entrou',false);$('nav').style.display='none';go('entrada');}
 function renderInteresses(){
  $('interesses').innerHTML=CATS.map(c=>
-  `<button class="${interessesSel.includes(c.id)?'sel':''}" onclick="toggleInteresse('${c.id}')">${c.emoji} ${c.name}</button>`).join('');
+  `<button class="${interessesSel.includes(c.id)?'sel':''}" onclick="toggleInteresse('${c.id}')">${catImg(c.id)}${c.name}</button>`).join('');
 }
 function toggleInteresse(id){
  interessesSel=interessesSel.includes(id)?interessesSel.filter(x=>x!==id):[...interessesSel,id];
@@ -917,7 +1014,7 @@ function renderTiles(){
  const tiles=[{id:'para-voce',name:'Para você'},
   {id:'seguindo',name:'Seguindo'},
   {id:'favoritos',name:'❤️ Favoritos'},
-  ...CATS.slice(0,4).map(c=>({id:c.id,name:c.name.split(' ')[0]})),
+  ...['beleza','moda','eletronicos','casa'].map(id=>CATS.find(c=>c.id===id)).map(c=>({id:c.id,name:c.curto})),
   {id:'todas',name:'Ver todas ›',light:true}];
  $('tiles').innerHTML=tiles.map(t=>
   `<button class="tile ${filtro===t.id?'sel':''} ${t.light?'light':''}" onclick="setFiltro('${t.id}')" aria-pressed="${filtro===t.id}">${t.name}</button>`).join('');
@@ -954,11 +1051,12 @@ function renderHome(){
 }
 function renderCats(){
  $('catgrid').innerHTML=CATS.map(c=>{
-  const n=lives.filter(l=>storeOf(l).cat===c.id).length;
+  let esp=0,tem=false;
+  try{realLives.forEach(info=>{if(info.store&&info.store.cat===c.id){tem=true;esp+=Math.max(0,+info.viewers||0);}});}catch(e){}
   return `<button class="catcard" onclick="filtro='${c.id}';renderTiles();renderHome();go('inicio')">
-   <span class="em">${c.emoji}</span><b>${c.name}</b>
-   <span>${n?n+' live(s) agora':'Nenhuma live agora'}</span></button>`}).join('');
- const sc=$('sCat');if(sc)sc.innerHTML=CATS.map(c=>`<option value="${c.id}">${c.emoji} ${c.name}</option>`).join('');
+   <b>${c.name}</b>${catImg(c.id)}
+   <span class="catview ${tem?'on':''}">${tem?'<span class="dot"></span>'+esp.toLocaleString('pt-BR')+' espectador'+(esp===1?'':'es'):'Sem live agora'}</span></button>`}).join('');
+ const sc=$('sCat');if(sc)sc.innerHTML=CATS.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
 }
 function abrirLive(id){
  setLiveStatus('');$('hostbar').style.display='none';$('soundBtn').style.display='none';
@@ -1648,7 +1746,7 @@ function renderVender(){
   `<option value="${x.id}" ${x.id===lojaSelId?'selected':''}>${x.emoji} ${esc(x.name)} (${x.products.length} produto${x.products.length===1?'':'s'})</option>`).join('');
  const s=lojaAtual();
  $('storeInfo').innerHTML=`<p class="note" style="margin-top:2px">${s.emoji} <b>${esc(s.name)}</b> · ${esc(catName(s.cat))} · <b>${s.products.length} produto(s) cadastrado(s)</b>${s.id==='loja-teste-100'?' · loja  para você ver como fica com muitos produtos':''}${minhaLoja&&s.id===minhaLoja.id?' · sua loja, salva neste aparelho':''}</p>`;
- $('myStoreCat').innerHTML=CATS.map(c=>`<option value="${c.id}">${c.emoji} ${c.name}</option>`).join('');
+ $('myStoreCat').innerHTML=CATS.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
  if(minhaLoja){$('myStoreName').value=minhaLoja.name;$('myStoreCat').value=minhaLoja.cat;if($('myStoreEmoji'))$('myStoreEmoji').value=minhaLoja.emoji||'🛍️';}
  setCamFacing(camFacing,true);
  renderPick();renderCupons();
@@ -1831,7 +1929,7 @@ function abrirVender(){
 function abrirFolhaVender(){
  $('sheetBody').innerHTML=`<div class="sellintro">
   <img class="silogo logoimg-t" alt="LiveLoja">
-  <div class="sirow" aria-hidden="true"><div class="sitrack"><span>💄<small>Beleza</small></span><span>👟<small>Tênis</small></span><span>🎧<small>Eletrônicos</small></span><span>🧸<small>Brinquedos</small></span><span>🃏<small>Cartas</small></span><span>🎮<small>Games</small></span><span>⌚<small>Relógios</small></span><span>💍<small>Joias</small></span><span>👗<small>Moda fem.</small></span><span>🧥<small>Moda masc.</small></span><span>👜<small>Bolsas</small></span><span>🍬<small>Alimentos</small></span><span>🎒<small>Ar livre</small></span><span>🏀<small>Esporte</small></span><span>👶<small>Bebê e kids</small></span><span>📚<small>Livros</small></span><span>🪴<small>Casa</small></span><span>🎸<small>Música</small></span><span>💎<small>Cristais</small></span><span>🪙<small>Colecionáveis</small></span><span>🏺<small>Antiguidades</small></span><span>📦<small>Atacado</small></span><span>⚾<small>Cards esporte</small></span><span>🏈<small>Memorabília</small></span><span>💄<small>Beleza</small></span><span>👟<small>Tênis</small></span><span>🎧<small>Eletrônicos</small></span><span>🧸<small>Brinquedos</small></span><span>🃏<small>Cartas</small></span><span>🎮<small>Games</small></span><span>⌚<small>Relógios</small></span><span>💍<small>Joias</small></span><span>👗<small>Moda fem.</small></span><span>🧥<small>Moda masc.</small></span><span>👜<small>Bolsas</small></span><span>🍬<small>Alimentos</small></span><span>🎒<small>Ar livre</small></span><span>🏀<small>Esporte</small></span><span>👶<small>Bebê e kids</small></span><span>📚<small>Livros</small></span><span>🪴<small>Casa</small></span><span>🎸<small>Música</small></span><span>💎<small>Cristais</small></span><span>🪙<small>Colecionáveis</small></span><span>🏺<small>Antiguidades</small></span><span>📦<small>Atacado</small></span><span>⚾<small>Cards esporte</small></span><span>🏈<small>Memorabília</small></span></div></div>
+  <div class="sirow" aria-hidden="true"><div class="sitrack">${siTrackHTML()}</div></div>
   <h3>Você quer vender?</h3>
   <div class="sibenefit"><div class="ic">⏱️</div><div><b>Venda ao vivo, sem esperar dias</b>
    <p>Você cadastra sua loja e seus produtos uma vez. Na hora da live, escolhe o que vai vender e abre a câmera: quem entra no aplicativo já vê sua live.</p></div></div>
@@ -1917,7 +2015,7 @@ function sfRender(){
    <span>Li e concordo com as regras de venda da LiveLoja e confirmo que sou maior de idade.</span></label>`;
  }else if(sfStep===1){
   h=`<h2>Em qual categoria você vai vender mais?</h2><p class="sfsub">Você pode adicionar outras depois.</p>
-   <div class="sfcatgrid">${CATS.map(c=>`<button class="sfcat ${sfDraft.cat===c.id?'sel':''}" onclick="sfEscolher('cat','${c.id}')"><span class="em">${c.emoji}</span><b>${esc(c.name)}</b></button>`).join('')}</div>`;
+   <div class="sfcatgrid">${CATS.map(c=>`<button class="sfcat ${sfDraft.cat===c.id?'sel':''}" onclick="sfEscolher('cat','${c.id}')">${catImg(c.id)}<b>${esc(c.name)}</b></button>`).join('')}</div>`;
  }else if(sfStep===2){
   const subs=SF_SUBS[sfDraft.cat]||['Outros'];
   h=`<h2>E dentro de ${esc(catName(sfDraft.cat))}, o que você vende mais?</h2><p class="sfsub">Você pode adicionar outras depois.</p>
