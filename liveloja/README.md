@@ -272,3 +272,44 @@ Visão fechada pelo Maicon, tudo em modo de teste sem travas:
 - Testes automatizados com o código real da página (jsdom): 33/33
   verificações passaram. Câmera, gesto no celular e conexão entre
   aparelhos reais só se confirmam no aparelho do Maicon.
+
+## Modelo de afiliado detalhado (15/12/2026)
+
+- **Live do afiliado igual à live de loja, mostrando o rosto:** com
+  câmera, o rosto aparece na tela toda; sem o produto na mão, a
+  **foto do produto passa numa janelinha visível** (sem ser grande) no
+  canto da tela, com nome, preço e "vendido e enviado por: loja". Se a
+  loja cadastrar **vídeo do produto** (link .mp4 no cadastro do
+  produto), o vídeo passa na janelinha. Junto vão as **notas/pontos de
+  fala** cadastrados pela loja (ex.: notas olfativas) para a pessoa
+  falar do produto. Selo de afiliado/comissão (publicidade) visível.
+  Live de exemplo "Ana apresenta" mostra o modelo pronto na grade.
+- **Comissão baixa definida:** a loja escolhe 5/8/10/12/15%
+  (pré-programada), a **maior parte fica com a loja** e a plataforma
+  tira **5% de teste** para sobreviver. A divisão de cada venda aparece
+  no catálogo do afiliado, na configuração da loja e na tela de
+  compra. **Sem limite de horas de live** — fonte de renda por venda,
+  sem promessa de ganho garantido. Percentuais são de teste, a fechar
+  antes do lançamento.
+- **Perfil/feed do afiliado:** foto, bio, seguidores (botão Seguir
+  apresentador na live e no perfil), links de redes sociais
+  (Instagram, TikTok, YouTube, WhatsApp), lojas e produtos que
+  representa — pode ser afiliado de muitas lojas. Clicar numa loja
+  abre o perfil da loja. Editar em Conta → "Meu perfil de afiliado".
+- **Perfil/feed de cada loja:** logo, bio, seguidores, redes sociais,
+  status em live/fora de live, afiliados que representam a loja
+  (clicáveis), feed de produtos com comprar/favoritar e chamada para
+  vender como afiliado.
+- **Tudo rastreado:** cada compra gera registro visível em
+  Atividade → "Registro rastreado de vendas": pedido, loja, afiliado,
+  código de indicação, forma de pagamento e a divisão do dinheiro
+  (loja/afiliado/plataforma/indicação), com status aguardando
+  envio/entrega. Nesta fase fica **neste aparelho (teste)**; a
+  estrutura pronta para o banco está em
+  `supabase/rastreio-vendas.sql` (perfis de afiliado, seguidores,
+  configurações e `sales_ledger` com RLS — escrita só pelo backend
+  depois do pagamento confirmado, nunca pela página pública).
+- Testes automatizados com o código real da página (jsdom): 31/31
+  verificações do modelo de afiliado passaram (divisão, rosto+PiP,
+  vídeo, seguir apresentador/loja, perfis, registro). Câmera real e
+  conexão entre aparelhos só se confirmam no aparelho do Maicon.
