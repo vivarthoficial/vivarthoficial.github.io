@@ -528,3 +528,31 @@ dias" simulam os prazos e há um pedido **EXEMPLO** para testar tudo.
   quantas empresas pediu, quantas aprovaram, quantos aguardam e
   quantos foram recusados, empresa por empresa, além de comissões
   de 30 dias, produto que mais vende e melhores horários.
+
+## Correções da conferência visual (15/12/2026)
+
+- **Aba Conta refeita no layout**: a lista "Conta" e a seção "Ajuda e
+  informações legais" tinham virado faixa horizontal fixa no rodapé,
+  porque o CSS genérico do menu inferior (`nav`) pegava também as
+  listas da Conta. O menu inferior foi escopado para `#nav` e as
+  listas voltaram a ser verticais, na ordem dos prints, rolando com a
+  página, com setinhas visíveis e botão Sair alcançável no fim.
+- **Abertura animada em toda abertura**: antes ela só aparecia uma
+  vez por sessão; agora aparece sempre que o aplicativo abre (fundo
+  amarelo, produtos 3D voando, logo no centro), rápida e com toque
+  para pular, sem travar quem volta.
+- **Folha "Você quer vender?"** abre no topo, mostrando o carrossel
+  de categorias inteiro (a rolagem da folha é zerada ao abrir).
+- **Ícones desenhados** no lugar de emoji nos títulos de seção,
+  linhas de menu (Favoritos, pedidos, afiliado etc.), botões
+  laterais da live, benefícios da folha de vender e entrada por
+  e-mail.
+- **Live**: selo AO VIVO desceu para baixo do cabeçalho, sem cobrir
+  a legenda/título (que agora mostra até duas linhas); título do
+  cartão no feed também ganhou uma terceira linha.
+- **Carteira**: texto "junto com o pagamento oficial" com espaço
+  garantido; aviso temporário (toast) foi para o topo, longe do
+  preço do produto em destaque.
+- **Colar ponto de luz** ganhou imagem 3D própria de colar (antes
+  usava a imagem do anel da categoria Joias), em `catimg.js`
+  (chave `colar`, fonte em `catimg/colar.webp`).
