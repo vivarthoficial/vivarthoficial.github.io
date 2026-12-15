@@ -1,6 +1,6 @@
-# LiveLoja — versão de teste (MVP)
+# LiveLoja
 
-Aplicativo brasileiro de vendas só por live, em teste. Abre no celular igual aplicativo.
+Aplicativo brasileiro de vendas só por live. Abre no celular igual aplicativo, em padrão de verdade: sem lojas, lives, seguidores ou cobranças inventadas.
 Endereço: https://vivarthoficial.github.io/liveloja/
 
 - **Logo nova (14/12/2026):** "LIVE LOJA" amarelo no preto, com play no i,
@@ -395,3 +395,41 @@ dias" simulam os prazos e há um pedido **EXEMPLO** para testar tudo.
    prazos, bucket **privado** `provas-envio`, avaliações, conta de
    recebimento do mesmo titular e punições, tudo com RLS e escrita só
    pelo backend depois do pagamento confirmado pelo gateway).
+
+
+## Padrão de verdade e o que falta ligar (15/12/2026)
+
+- Interface sem selos ou textos de "teste/exemplo/demonstração".
+  Só aparecem a Vivarth (produtos e preços reais), a loja cadastrada
+  pelo usuário, lives reais abertas no aparelho e lives agendadas
+  pelo usuário. Nada de loja, live, seguidor ou venda inventada.
+- **Botão voltar do celular:** fecha folha/cadastro, sai da live,
+  volta ao início e só sai do aplicativo na tela inicial. Quem está
+  ao vivo recebe aviso antes de encerrar sem querer.
+- **Agenda, lembretes e roteiro:** em Vender, agendar a próxima live
+  (aparece em "Começando em breve", com lembrete salvo em Atividade)
+  e roteiro em blocos — abertura, mostrar o produto, perguntas,
+  oferta verdadeira e fechamento com próximo horário.
+- **Cadastro com validação:** comprador precisa nome, e-mail, WhatsApp,
+  endereço, CEP, documento (foto ou PDF) e foto do rosto; fica
+  "em conferência". Vendedor com validação de CPF/CNPJ, maioridade,
+  fotos e consentimento. Selo verificado só depois de aprovação.
+- **Checkout honesto:** sem Pix, QR, cartão ou saldo fictício. O pedido
+  é registrado como "aguardando ativação do pagamento" e nenhum valor
+  é cobrado até o gateway oficial entrar.
+- **Falta ligar para virar verdade completa:**
+  1. Banco central (Supabase): contas, lojas, produtos, pedidos,
+     documentos/fotos em bucket privado, aprovações, agenda,
+     lembretes, seguidores, registro de vendas e provas de envio
+     entre aparelhos. SQLs prontos em `supabase/`.
+  2. Gateway com split/escrow: Pix e cartão, retenção, liberação
+     7 dias após a entrega confirmada, reembolso, chargeback,
+     comissão de afiliado/indicação e pagamento só no mesmo titular.
+  3. Login real (e-mail/Google/Facebook) e verificação automática
+     de identidade (prova de vida + comparação facial) quando houver
+     volume; até lá, conferência manual no Painel do dono.
+  4. Servidor próprio de live (sinalização/TURN), moderação e
+     notificações; etiqueta de envio com parceiro; domínio próprio;
+     Play Store e depois Apple.
+  5. Percentuais finais (afiliado, plataforma, indicação) e termos
+     jurídicos antes de abrir para o público.

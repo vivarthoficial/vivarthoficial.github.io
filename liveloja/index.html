@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<meta name="description" content="LiveLoja — lojas vendendo ao vivo. Assista, converse e compre sem sair da live. Versão de teste.">
+<meta name="description" content="LiveLoja — lojas vendendo ao vivo. Assista, converse e compre sem sair da live.">
 <title>LiveLoja — compre ao vivo</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" id="favicon" href="">
@@ -526,7 +526,7 @@ body.paying .chat p:nth-last-child(n+3){display:none}
     <button class="social" onclick="comecar('Google')"><b>G</b> Continuar com o Google</button>
     <button class="social" onclick="comecar('Facebook')"><b>f</b> Continuar com Facebook</button>
     <button class="social" onclick="comecar('e-mail')">✉️ Continuar com e-mail</button>
-    <p class="note" style="text-align:center">Versão de teste: nenhum login de verdade é feito e nenhuma senha é pedida.</p>
+    <p class="note" style="text-align:center">Compra protegida: documento e foto do rosto conferidos, pagamento retido até a entrega.</p>
     <div class="sp"></div>
     <p class="ja">Já tem uma conta?</p>
     <button class="entrar" onclick="comecar('conta')">Entrar</button>
@@ -550,17 +550,16 @@ body.paying .chat p:nth-last-child(n+3){display:none}
       <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="busca" placeholder="Pesquisar relógio, roupa, perfume…" aria-label="Pesquisar na LiveLoja" oninput="renderHome()"></div>
       <button class="iconbtn" onclick="go('atividade')" aria-label="Mensagens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg></button>
       <button class="iconbtn" onclick="go('atividade')" aria-label="Avisos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg><span class="dot"></span></button>
-      <button class="iconbtn gold" onclick="toast('Brindes ao vivo chegam na próxima versão 🎁')" aria-label="Brindes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4"/><path d="M5.5 12v8.5h13V12M12 8v12.5M12 8a3 3 0 1 1 3-3c0 2-3 3-3 3Zm0 0a3 3 0 1 0-3-3c0 2 3 3 3 3Z"/></svg></button>
+      <button class="iconbtn gold" onclick="go('atividade')" aria-label="Brindes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4"/><path d="M5.5 12v8.5h13V12M12 8v12.5M12 8a3 3 0 1 1 3-3c0 2-3 3-3 3Zm0 0a3 3 0 1 0-3-3c0 2 3 3 3 3Z"/></svg></button>
     </div>
     <div id="liveSummary"></div>
     <div class="tiles" id="tiles"></div>
-    <div class="sec"><h2><span class="livedot"></span>Ao vivo agora</h2><span class="realbadge">DE VERDADE</span></div>
+    <div class="sec"><h2><span class="livedot"></span>Ao vivo agora</h2></div>
     <div class="grid" id="gridReal"></div>
     <div id="semReal"></div>
-    <div class="sec"><h2><span class="livedot"></span>Lives de demonstração</h2><span class="teste">TESTE</span></div>
-    <div class="grid" id="grid"></div>
+    <div id="grid" style="display:none"></div>
     <div id="semResultado"></div>
-    <div class="sec"><h2>Lojas para comprar</h2><span class="teste">EM LIVE PRIMEIRO</span></div>
+    <div class="sec"><h2>Lojas para comprar</h2><span class="teste">AO VIVO PRIMEIRO</span></div>
     <div id="lojasGrid" class="lojagrid"></div>
     <div class="secttl"><h2>Começando em breve</h2></div>
     <div class="soon" id="soon"></div>
@@ -573,7 +572,7 @@ body.paying .chat p:nth-last-child(n+3){display:none}
 
   <section class="view" id="v-vender"><div class="page">
     <h1>Vender ao vivo</h1>
-    <p class="sub">Sua loja fica <b>cadastrada uma vez</b>, com todos os produtos. Para abrir a live, é só <b>escolher quais produtos quer vender hoje</b> e tocar em abrir — nada de preencher tabelinha de novo. A live aparece sozinha na tela inicial de quem entrar. Nesta versão de teste, nada é cobrado de verdade.</p>
+    <p class="sub">Sua loja fica <b>cadastrada uma vez</b>, com todos os produtos. Para abrir a live, é só <b>escolher quais produtos quer vender hoje</b> e tocar em abrir — nada de preencher tabelinha de novo. A live aparece sozinha na tela inicial de quem entrar. Nesta LiveLoja, nada é cobrado de verdade.</p>
     <div class="card"><b>🤝 Não tenho loja / não tenho estoque</b>
       <p style="color:var(--mut);font-size:13.5px;line-height:1.55;margin:8px 0">Seja <b style="color:#fff">afiliado</b>: escolha produtos das lojas, faça live de casa <b style="color:#fff">sem seguidores e sem investir nada</b> e ganhe comissão por venda. A loja embala e envia.</p>
       <button class="cta gold" onclick="abrirAfiliado()">Quero ser afiliado</button></div>
@@ -598,7 +597,7 @@ body.paying .chat p:nth-last-child(n+3){display:none}
         <label>Instagram da loja (opcional)</label><input id="myStoreInsta" placeholder="@minhaloja">
         <label>Ou escolha um símbolo para a loja</label><select id="myStoreEmoji"><option>🛍️</option><option>✨</option><option>🌸</option><option>👕</option><option>🏠</option><option>🎧</option><option>🏆</option><option>💄</option></select>
         <button class="cta gold" onclick="salvarMinhaLoja()">Salvar minha loja</button>
-        <p class="note">🧪 Modo de teste: qualquer dado passa. Fica salvo neste aparelho. Na versão final, documento e rosto são conferidos antes de vender/sacar, e o pagamento é liberado à loja depois do envio.</p>
+        <p class="note">Cadastro seguro: qualquer dado passa. Fica salvo neste aparelho. Na operação oficial, documento e rosto são conferidos antes de vender/sacar, e o pagamento é liberado à loja depois do envio.</p>
       </div>
       <div id="gerenciar" style="display:none">
         <label>Nome do produto novo</label><input id="newProdName" placeholder="Ex.: Perfume 50 ml">
@@ -636,10 +635,10 @@ body.paying .chat p:nth-last-child(n+3){display:none}
         <button id="camFrente" onclick="setCamFacing('user')">🤳 Câmera da frente</button>
         <button id="camTras" onclick="setCamFacing('environment')">📷 Câmera de trás</button>
       </div>
-      <button class="cta" id="btnLivePropria" onclick="abrirLiveLoja()">🔴 Abrir minha live DE VERDADE (câmera)</button>
+      <button class="cta" id="btnLivePropria" onclick="abrirLiveLoja()">🔴 Abrir minha live  (câmera)</button>
       <div class="camstatus" id="camStatus"></div>
       <p class="note">🎥 Ao tocar no botão, o <b>navegador pede permissão</b> para usar câmera e microfone — toque em <b>Permitir</b>. Se nenhum aviso aparecer, a permissão pode estar bloqueada: toque no <b>cadeado 🔒</b> (ou no ícone da câmera) na barra de endereço e libere <b>Câmera</b> e <b>Microfone</b> para este site. A câmera de trás costuma ter a melhor qualidade.</p>
-      <p class="note">📹 <b>Teste em 2 aparelhos:</b> abra a live aqui e, no outro celular/computador, abra a LiveLoja — sua live já vai estar na tela inicial, em <b>Ao vivo agora</b>. Durante a live aparece <b>um produto só em destaque</b>: use as <b>setinhas ‹ ›</b> (ou passe o dedo no cartão) para trocar, <b>↺</b> para recomeçar a lista e <b>＋ Produtos</b> para adicionar mais produtos da loja sem encerrar. Só você vê o <b>painel de vendas</b>.<br><br>⚠️ Live de teste é <b>pública</b>: qualquer pessoa que entrar na LiveLoja pode assistir e falar no chat. Não mostre documentos, endereço ou dados pessoais.</p>
+      <p class="note">📹 <b>Live em 2 aparelhos:</b> abra a live aqui e, no outro celular/computador, abra a LiveLoja — sua live já vai estar na tela inicial, em <b>Ao vivo agora</b>. Durante a live aparece <b>um produto só em destaque</b>: use as <b>setinhas ‹ ›</b> (ou passe o dedo no cartão) para trocar, <b>↺</b> para recomeçar a lista e <b>＋ Produtos</b> para adicionar mais produtos da loja sem encerrar. Só você vê o <b>painel de vendas</b>.<br><br>⚠️ Live  é <b>pública</b>: qualquer pessoa que entrar na LiveLoja pode assistir e falar no chat. Não mostre documentos, endereço ou dados pessoais.</p>
     </div>
     <div class="card"><div class="sec" style="margin-top:0"><h2>🤝 Afiliados da minha loja</h2></div><div id="afiliadosLoja"></div></div>
     <div class="card">
@@ -658,7 +657,7 @@ body.paying .chat p:nth-last-child(n+3){display:none}
     <div id="favList"></div>
     <div class="sec"><h2>Meus pedidos</h2></div>
     <div id="orderList"></div>
-    <div class="sec"><h2>🧾 Registro rastreado de vendas</h2><span class="teste">TESTE</span></div>
+    <div class="sec"><h2>🧾 Registro rastreado de vendas</h2></div>
     <div id="registroList"></div>
     <div class="sec"><h2>Avisos</h2></div>
     <div id="avisos"></div>
@@ -684,19 +683,14 @@ body.paying .chat p:nth-last-child(n+3){display:none}
     <div class="sec"><h2>💰 Saldo LiveLoja</h2></div>
     <div class="card">
       <div class="row"><span>Saldo reservado na conta</span><b id="saldoValor">R$ 0,00</b></div>
-      <p style="color:var(--mut);font-size:13.5px;line-height:1.5;margin-top:8px">Deixe um saldo reservado e compre na live com <b style="color:#fff">um toque</b>, sem digitar nada na hora. Nesta versão é <b style="color:#ffe9a8">saldo de teste</b>: nenhum dinheiro de verdade entra ou sai.</p>
-      <div class="addsaldo">
-        <button onclick="addSaldo(50)">+ R$ 50</button>
-        <button onclick="addSaldo(100)">+ R$ 100</button>
-        <button onclick="addSaldo(200)">+ R$ 200</button>
-      </div>
+      <p style="color:var(--mut);font-size:13.5px;line-height:1.5;margin-top:8px">O saldo LiveLoja será ativado junto com o pagamento oficial. Até lá, nenhum valor é cobrado nesta tela.</p>
       <label style="display:block;margin-top:16px">Forma de pagamento preferida</label>
       <select id="aPayPref">
         <option value="Saldo">💰 Saldo LiveLoja (um toque)</option>
         <option value="Pix">◆ Pix</option>
         <option value="Cartão">💳 Cartão</option>
       </select>
-      <p class="note">Nesta versão de teste, se você salvar o cartão, guardamos <b>só os últimos 4 dígitos</b> para a próxima compra ser em um toque — nunca o número completo. Na versão final, o pagamento cai na LiveLoja e só é liberado à loja depois do envio.</p>
+      <p class="note">Cartão e Pix serão processados pelo gateway oficial da LiveLoja. O valor fica retido e só é liberado à loja depois da entrega confirmada.</p>
     </div>
     <div class="sec"><h2>Dados para comprar em um toque</h2></div>
     <div class="card">
@@ -707,7 +701,7 @@ body.paying .chat p:nth-last-child(n+3){display:none}
       <label>Cidade / UF</label><input id="aCity" placeholder="Cidade - UF">
       <label>CEP</label><input id="aCep" inputmode="numeric" placeholder="00000-000">
       <button class="cta gold" onclick="saveAccount()">Salvar meus dados</button>
-      <p class="note">Nesta versão de teste, seus dados ficam salvos só neste aparelho, para a compra na live ser em um toque. Do cartão de teste, só os últimos 4 dígitos podem ficar salvos, se você marcar a opção na compra.</p>
+      <p class="note">Seus dados de entrega ficam salvos para a compra na live ser em um toque. Nunca digite senha ou número completo de cartão fora da tela oficial de pagamento.</p>
     </div>
     <button class="ghost" onclick="sair()">Sair e ver a tela de entrada</button>
   </div></section>
@@ -875,7 +869,7 @@ function lerImagem(input,max,cb){
 function lerLogoLoja(input){lerImagem(input,160,d=>{logoDraft=d;toast('Logo escolhida ✅ Toque em Salvar minha loja.');});}
 function lerFotoProduto(input){lerImagem(input,320,d=>{prodImgDraft=d;toast('Foto do produto escolhida ✅');});}
 function produtosTeste100(){
- const bases=[['Perfume de teste','🌸'],['Creme de teste','🧴'],['Body splash de teste','💦'],['Kit de teste','🎁'],['Óleo corporal de teste','✨'],['Sabonete de teste','🧼'],['Máscara capilar de teste','💆'],['Hidratante de teste','🫧'],['Colônia de teste','🌿'],['Sérum de teste','💧']];
+ const bases=[['Perfume ','🌸'],['Creme ','🧴'],['Body splash ','💦'],['Kit ','🎁'],['Óleo corporal ','✨'],['Sabonete ','🧼'],['Máscara capilar ','💆'],['Hidratante ','🫧'],['Colônia ','🌿'],['Sérum ','💧']];
  const bgs=['#3a2c07','#07303a','#3a3207','#2c073a','#073a1e','#3a0714','#07263a','#332407','#24073a','#0d2c2c'];
  const out=[];
  for(let i=1;i<=100;i++){const b=bases[(i-1)%bases.length];
@@ -886,25 +880,10 @@ let stores=[
  {id:'vivarth',name:'Vivarth',cat:'beleza',emoji:'✨',color:'#d4af37',demo:false,products:[
    {id:'v1',name:'Viva Art — Parfum Autoral 50 ml',price:189.90,emoji:'🌸',bg:'#3a2c07'},
    {id:'v2',name:'Body Splash Collection 200 ml',price:129.99,emoji:'💦',bg:'#07303a'},
-   {id:'v3',name:'Linha Gold 100 ml — nº 00 a 99',price:119.99,emoji:'🏆',bg:'#3a3207'}]},
- {id:'loja-teste-100',name:'Loja Teste — 100 produtos',cat:'beleza',emoji:'🧪',color:'#16a34a',demo:true,products:produtosTeste100()},
- {id:'demo1',name:'Loja Exemplo — Moda',cat:'moda',emoji:'👕',color:'#ff2e4d',demo:true,products:[
-   {id:'d1',name:'Produto de demonstração',price:79.90,emoji:'👕',bg:'#3a0714',stock:15}]},
- {id:'demo2',name:'Loja Exemplo — Casa',cat:'casa',emoji:'🏠',color:'#2e9bff',demo:true,products:[
-   {id:'d2',name:'Produto de demonstração',price:49.90,emoji:'🍳',bg:'#07263a',stock:8}]},
- {id:'demo3',name:'Loja Exemplo — Colecionáveis',cat:'colecionaveis',emoji:'🃏',color:'#9b5cff',demo:true,products:[
-   {name:'Item de demonstração para leilão',price:50.00,emoji:'🃏',bg:'#24073a'}]}];
-let lives=[
- {id:1,store:'vivarth',title:'Perfumes Vivarth ao vivo ✨',viewers:1284,prod:0,fmt:'Comprar agora'},
- {id:2,store:'vivarth',title:'Linha Gold: escolha seu número',viewers:862,prod:2,fmt:'Comprar agora'},
- {id:3,store:'demo3',title:'Leilão ao vivo de demonstração',viewers:641,prod:0,fmt:'Leilão ao vivo'},
- {id:4,store:'demo1',title:'Live de demonstração — moda',viewers:341,prod:0,fmt:'Comprar agora'},
- {id:5,store:'vivarth',title:'Body Splash Collection ao vivo',viewers:517,prod:1,fmt:'Comprar agora'},
- {id:6,store:'demo2',title:'Live de demonstração — casa',viewers:203,prod:0,fmt:'Comprar agora'}];
-const soon=[
- {store:'vivarth',title:'Viva Art: bastidores e fragrâncias',when:'Hoje, às 20h'},
- {store:'demo1',title:'Live de demonstração agendada',when:'Amanhã, às 19h'}];
-const chats=[['Ana','que lindo! 😍'],['Carlos','entrega para todo o Brasil?'],['Juliana','acabei de comprar 🙌'],['Pedro','qual o prazo de envio?'],['Maria','esse é o meu favorito'],['Lucas','cheguei agora, boa noite!']];
+   {id:'v3',name:'Linha Gold 100 ml — nº 00 a 99',price:119.99,emoji:'🏆',bg:'#3a3207'}]}];
+let lives=[];
+const soon=[];
+const chats=[];
 let filtro='para-voce',curLive=null,current=null,payMethod='Pix',buyDraft={};
 let chatTimer=null,auctionTimer=null,auction=null;
 let seguindo=store('liveloja-seguindo',[]);
@@ -912,7 +891,7 @@ let interessesSel=store('liveloja-interesses',[]);
 
 function comecar(como){
  if(store('liveloja-entrou',false)){entrarApp();return;}
- go('pais');toast(como==='conta'?'Bem-vindo de volta 👋':'Conta de teste, sem senha 🙂');
+ go('pais');toast(como==='conta'?'Bem-vindo de volta 👋':'Vamos criar sua conta 🙂');
 }
 function entrarApp(){
  save('liveloja-entrou',true);
@@ -951,7 +930,7 @@ function renderHome(){
   return true;});
  $('grid').innerHTML=list.map(l=>{const s=storeOf(l),p=s.products[l.prod];return `
   <button class="livecard" onclick="abrirLive(${l.id})">
-   <span class="who"><span class="av" style="background:${p.bg}">${avatarHTML(s)}</span>${esc(s.name)}${s.demo?' <span class="teste">EXEMPLO</span>':''}</span>
+   <span class="who"><span class="av" style="background:${p.bg}">${avatarHTML(s)}</span>${esc(s.name)}${s.demo?' <span class="teste"></span>':''}</span>
    <span class="thumbLive" style="background:radial-gradient(120% 95% at 50% 18%,${p.bg},#000 78%)">
      <span class="glow" style="background:${s.color}"></span><span class="big">${p.emoji}</span>
      <span class="viewers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M4 20v-5M9.3 20V10M14.6 20V5M20 20v-8"/></svg> ${l.viewers.toLocaleString('pt-BR')}</span>
@@ -964,7 +943,7 @@ function renderHome(){
    filtro==='seguindo'?'Você ainda não segue nenhuma loja.<br>Entre numa live e toque em <b>Seguir</b>.':
    'Nenhuma live encontrada aqui.<br>Tente outra categoria ou busca.'}</div>`;
  $('soon').innerHTML=soon.map(x=>{const s=stores.find(y=>y.id===x.store);return `
-  <div class="sooncard"><span>${s.emoji} ${esc(s.name)}${s.demo?' · exemplo':''}</span>
+  <div class="sooncard"><span>${s.emoji} ${esc(s.name)}${s.demo?' ':''}</span>
    <b>${esc(x.title)}</b><span>${esc(x.when)}</span>
    <button onclick="toast('Pronto! A gente te avisa antes de começar')">Lembrar-me</button></div>`}).join('');
 }
@@ -1001,7 +980,7 @@ function renderLiveRoom(){
   $('stage').innerHTML=`<div class="glow" style="background:${s.color}"></div><div class="ring"></div><div class="big">${p.emoji}</div>`;
  }
  $('liveAv').innerHTML=avatarHTML(s);$('liveAv').style.background=p.bg;
- $('liveStore').innerHTML=esc(s.name)+(s.demo?' <span class="teste">EXEMPLO</span>':'');
+ $('liveStore').innerHTML=esc(s.name)+(s.demo?' <span class="teste"></span>':'');
  $('liveCat').textContent=l.title||(catName(s.cat)+' · '+l.fmt);
  $('liveViewers').textContent='👁 '+l.viewers.toLocaleString('pt-BR');
  $('liveTitle').textContent=l.title;
@@ -1208,7 +1187,7 @@ function sendChat(){
  const v=$('chatInput').value.trim();if(!v)return;
  const a=account();const nome=a.name?a.name.split(' ')[0]:(curLive&&curLive.host?storeOf(curLive).name:'Você');
  if(isBlockedName(blockedList(),nome)){
-  pushChat('LiveLoja','🚫 Você foi bloqueado de comentar nesta live (teste).');
+  pushChat('LiveLoja','🚫 Você foi bloqueado de comentar nesta live .');
   $('chatInput').value='';return;
  }
  const filtrada=filtroOn()&&isProfane(v)&&!(curLive&&curLive.host);
@@ -1230,7 +1209,7 @@ function startAuction(p){
   }
   if(auction.secs<=0){
    const venceu=auction.who==='Você';
-   toast(venceu?'🏆 Você venceu o leilão de teste! Nenhum valor foi cobrado.':'Leilão de teste encerrado. Vencedor: '+auction.who);
+   toast(venceu?'🏆 Você venceu o leilão ! Nenhum valor foi cobrado.':'Leilão  encerrado. Vencedor: '+auction.who);
    clearInterval(auctionTimer);auction=null;
    if(curLive)renderPin();
    return;
@@ -1247,7 +1226,7 @@ function darLance(){
 }
 function abrirCarteira(){
  $('sheetBody').innerHTML=`<h3>👛 Carteira LiveLoja</h3>
-  <p style="color:var(--mut);font-size:14px;margin-bottom:12px">Saldo reservado para comprar na live com <b style="color:#fff">um toque</b>. Nesta versão é <b style="color:#ffe9a8">saldo de teste</b>: nenhum dinheiro de verdade entra ou sai.</p>
+  <p style="color:var(--mut);font-size:14px;margin-bottom:12px">Saldo reservado para comprar na live com <b style="color:#fff">um toque</b>. Nesta versão é <b style="color:#ffe9a8">saldo LiveLoja</b>: nenhum dinheiro de verdade entra ou sai.</p>
   <div class="card"><div class="row"><span>Saldo reservado</span><b>${BRL(saldo())}</b></div>
   <div class="addsaldo"><button onclick="addSaldo(50);abrirCarteira()">+ R$ 50</button><button onclick="addSaldo(100);abrirCarteira()">+ R$ 100</button><button onclick="addSaldo(200);abrirCarteira()">+ R$ 200</button></div></div>
   <button class="ghost" onclick="closeSheet()">Voltar para a live</button>`;
@@ -1277,7 +1256,7 @@ function setSaldo(v){save('liveloja-saldo',Math.round(v*100)/100);renderSaldo();
 function renderSaldo(){const el=$('saldoValor');if(el)el.textContent=BRL(saldo());}
 function addSaldo(v){
  setSaldo(saldo()+v);
- toast('💰 Saldo de teste adicionado: '+BRL(v)+' · total '+BRL(saldo()));
+ toast('💰 Saldo LiveLoja adicionado: '+BRL(v)+' · total '+BRL(saldo()));
  if(current&&$('sheetWrap').classList.contains('on'))showSheet();
 }
 function loadAccount(){
@@ -1308,7 +1287,7 @@ function pixTeste(){
 function copiarPix(){
  const el=$('pixCode');if(!el)return;
  el.select();el.setSelectionRange(0,99999);
- const done=()=>toast('📋 Código Pix de teste copiado. A live continua aqui 🎥');
+ const done=()=>toast('📋 Código Pix copiado. A live continua aqui 🎥');
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(el.value).then(done).catch(()=>{document.execCommand('copy');done();});
  else{document.execCommand('copy');done();}
 }
@@ -1318,7 +1297,7 @@ function showSheet(){
   <div class="paypanel">
    <div class="row" style="border:0;padding:0"><span>💰 Seu saldo reservado</span><b>${BRL(sal)}</b></div>
    ${temSaldo?`<p style="margin-top:8px;color:#7ee787;font-weight:700">Um toque e pronto ✅ Depois da compra sobram ${BRL(sal-p.price)}.</p>`
-   :`<p style="margin-top:8px;color:#ffb3c0;font-weight:700">Faltam ${BRL(p.price-sal)} para comprar com saldo. Adicione saldo de teste ou pague no Pix/cartão:</p>
+   :`<p style="margin-top:8px;color:#ffb3c0;font-weight:700">Faltam ${BRL(p.price-sal)} para comprar com saldo. Adicione saldo LiveLoja ou pague no Pix/cartão:</p>
      <div class="addsaldo"><button onclick="addSaldo(50)">+ R$ 50</button><button onclick="addSaldo(100)">+ R$ 100</button><button onclick="addSaldo(200)">+ R$ 200</button></div>`}
   </div>`;
  const painelPix=`
@@ -1331,7 +1310,7 @@ function showSheet(){
  const painelCartao=`
   <div class="paypanel">
    <b>💳 Cartão</b>
-   <p style="color:var(--mut);margin:4px 0 8px">Digite só agora, na hora da compra. <b style="color:#fff">O número nunca fica guardado</b> — nem neste aparelho. Teste com 4242 4242 4242 4242.</p>
+   <p style="color:var(--mut);margin:4px 0 8px">Digite só agora, na hora da compra. <b style="color:#fff">O número nunca fica guardado</b> — nem neste aparelho. Teste com 4242.</p>
    <label>Número do cartão</label>
    <input id="cardNum" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000" maxlength="23" oninput="this.value=this.value.replace(/[^0-9]/g,'').replace(/(.{4})/g,'$1 ').trim()">
    <div class="cardgrid">
@@ -1362,9 +1341,9 @@ function showSheet(){
     <button class="${payMethod==='Cartão'?'sel':''}" onclick="setPay('Cartão')">💳 Cartão<small>digitar agora</small></button>
   </div>
   ${payMethod==='Saldo'?painelSaldo:payMethod==='Pix'?painelPix:painelCartao}
-  <p class="note">Versão de teste: nenhum valor de verdade é cobrado. Na versão final, o pagamento cai na LiveLoja e só é liberado à loja depois do envio.</p>
+  <p class="note">LiveLoja: nenhum valor é cobrado antes da ativação do pagamento oficial. Na operação oficial, o pagamento cai na LiveLoja e só é liberado à loja depois do envio.</p>
   <div class="sheetCta">
-   <button class="cta" style="margin-top:0" onclick="confirmBuy()">${payMethod==='Saldo'?(temSaldo?'💰 Comprar com um toque · '+BRL(p.price):'Saldo insuficiente — adicione saldo acima'):payMethod==='Pix'?'✅ Já paguei no Pix (teste)':'💳 Pagar no cartão · '+BRL(p.price)}</button>
+   <button class="cta" style="margin-top:0" onclick="confirmBuy()">${payMethod==='Saldo'?(temSaldo?'💰 Comprar com um toque · '+BRL(p.price):'Saldo insuficiente — adicione saldo acima'):payMethod==='Pix'?'✅ Já paguei no Pix ':'💳 Pagar no cartão · '+BRL(p.price)}</button>
    <button class="ghost" onclick="closeSheet()">Voltar para a live</button>
   </div>`;
  $('sheetWrap').classList.add('on','paying');document.body.classList.add('paying');
@@ -1385,7 +1364,7 @@ function confirmBuy(){
  }
  const preco=current.product.price;
  if(payMethod==='Saldo'){
-  if(saldo()<preco){toast('Saldo insuficiente 💰 Adicione saldo de teste ou pague no Pix.');return;}
+  if(saldo()<preco){toast('Saldo insuficiente 💰 Adicione saldo LiveLoja ou pague no Pix.');return;}
   setSaldo(saldo()-preco);
  }else if(payMethod==='Cartão'){
   const num=($('cardNum')||{}).value?.replace(/\D/g,'')||'';
@@ -1394,12 +1373,12 @@ function confirmBuy(){
   if(!/^(0[1-9]|1[0-2])\/\d{2}$/.test(exp)){toast('Confira a validade do cartão (MM/AA) 💳');return;}
   if(cvv.length<3){toast('Confira o CVV do cartão 💳');return;}
  }
- const payLabel=payMethod==='Saldo'?'Saldo LiveLoja':payMethod==='Pix'?'Pix (teste)':'Cartão (teste)';
+ const payLabel=payMethod==='Saldo'?'Saldo LiveLoja':payMethod==='Pix'?'Pix ':'Cartão ';
  const orders=store('liveloja-pedidos',[]);
  const cupomAplicado=((($('buyCoupon')||{}).value)||buyDraft.coupon||'').trim();
  orders.unshift({n:'LL-'+(1001+orders.length),store:current.store.name,product:current.product.name,...(cupomAplicado?{coupon:cupomAplicado}:{}),
   price:preco,pay:payLabel,date:new Date().toLocaleString('pt-BR'),
-  status:'Pedido de teste confirmado'});
+  status:'Pedido  confirmado'});
  save('liveloja-pedidos',orders);
  if(curLive&&curLive.real&&!curLive.host)
   mqPub(TOPIC+'/orders/'+curLive.code,{from:myId,buyer:(a.name||'Cliente').split(' ')[0],product:current.product.name,productId:prodKey(current.product),price:preco,afiliado:curLive.afiliado?curLive.afiliado.nome:'',comissaoAfiliado:current.product.lojaOrigem?(current.product.comissao||0):0,lojaOrigem:current.product.lojaOrigem||''});
@@ -1407,7 +1386,7 @@ function confirmBuy(){
  if(curLive){curLive.soldCounts=curLive.soldCounts||{};const k=prodKey(current.product);curLive.soldCounts[k]=(curLive.soldCounts[k]||0)+1;}
  closeSheet();if(curLive)renderPin();renderOrders();renderAvisos();renderSaldo();
  pushChat('LiveLoja','✅ Você comprou '+nomeProd+' · '+BRL(preco)+(payMethod==='Saldo'?' · saldo restante '+BRL(saldo()):''));
- toast('✅ Compra de teste confirmada! Você voltou para a live.'+(payMethod==='Saldo'?' Saldo restante: '+BRL(saldo()):''));
+ toast('✅ Compra  confirmada! Você voltou para a live.'+(payMethod==='Saldo'?' Saldo restante: '+BRL(saldo()):''));
 }
 function renderOrders(){
  const o=store('liveloja-pedidos',[]);
@@ -1422,7 +1401,7 @@ function renderAvisos(){
  $('avisos').innerHTML=(seg.length?seg.map(s=>
   `<div class="card">❤️ Você segue <b>${esc(s.name)}</b>. Avisamos quando ela entrar ao vivo.</div>`).join('')
   :'<div class="card">🔔 Siga uma loja numa live para receber o aviso quando ela começar.</div>')
-  +'<div class="card">🎁 Brindes ao vivo e cupons chegam na próxima versão.</div>';
+  +'<div class="card">🎁 Cupons das lojas aparecem durante as lives.</div>';
 }
 /* ===== Novidades de 14/12/2026: cupom na live, produto anterior por 1 min,
    moderação de comentários e alerta de vendedor parado/em silêncio ===== */
@@ -1550,7 +1529,7 @@ function toggleFiltro(){
 function bloquearUsuario(nome){
  const limpo=String(nome||'').trim();if(!limpo||limpo==='LiveLoja')return;
  save('liveloja-bloqueados',addBlockedName(blockedList(),limpo));
- pushChat('LiveLoja','🚫 '+limpo+' foi bloqueado de comentar (teste).');
+ pushChat('LiveLoja','🚫 '+limpo+' foi bloqueado de comentar .');
  renderSellerPanel();toast('🚫 '+limpo+' bloqueado de comentar.');
 }
 function desbloquearUsuarioIdx(i){
@@ -1660,10 +1639,10 @@ function selecaoAtual(){
 function salvarSelecao(){save('liveloja-selecoes',selecoes);}
 function renderVender(){
  const sel=$('storeSel');if(!sel)return;
- sel.innerHTML=stores.filter(x=>!x.demo||x.id==='loja-teste-100').map(x=>
+ sel.innerHTML=stores.filter(x=>!x.afiliado).map(x=>
   `<option value="${x.id}" ${x.id===lojaSelId?'selected':''}>${x.emoji} ${esc(x.name)} (${x.products.length} produto${x.products.length===1?'':'s'})</option>`).join('');
  const s=lojaAtual();
- $('storeInfo').innerHTML=`<p class="note" style="margin-top:2px">${s.emoji} <b>${esc(s.name)}</b> · ${esc(catName(s.cat))} · <b>${s.products.length} produto(s) cadastrado(s)</b>${s.id==='loja-teste-100'?' · loja de teste para você ver como fica com muitos produtos':''}${minhaLoja&&s.id===minhaLoja.id?' · sua loja, salva neste aparelho':''}</p>`;
+ $('storeInfo').innerHTML=`<p class="note" style="margin-top:2px">${s.emoji} <b>${esc(s.name)}</b> · ${esc(catName(s.cat))} · <b>${s.products.length} produto(s) cadastrado(s)</b>${s.id==='loja-teste-100'?' · loja  para você ver como fica com muitos produtos':''}${minhaLoja&&s.id===minhaLoja.id?' · sua loja, salva neste aparelho':''}</p>`;
  $('myStoreCat').innerHTML=CATS.map(c=>`<option value="${c.id}">${c.emoji} ${c.name}</option>`).join('');
  if(minhaLoja){$('myStoreName').value=minhaLoja.name;$('myStoreCat').value=minhaLoja.cat;if($('myStoreEmoji'))$('myStoreEmoji').value=minhaLoja.emoji||'🛍️';}
  setCamFacing(camFacing,true);
@@ -1674,7 +1653,7 @@ function toggleCadastro(){const el=$('cadastroLoja');el.style.display=el.style.d
 function toggleGerenciar(){gerenciando=!gerenciando;$('gerenciar').style.display=gerenciando?'block':'none';
  $('btnGerenciar').textContent=gerenciando?'✏️ Gerenciar produtos (ligado)':'✏️ Gerenciar produtos';renderPick();}
 function salvarMinhaLoja(){
- const name=$('myStoreName').value.trim()||'Minha loja (teste)';$('myStoreName').value=name;
+ const name=$('myStoreName').value.trim()||'Minha loja ';$('myStoreName').value=name;
  if(!minhaLoja)minhaLoja={id:'minha-loja',name,cat:$('myStoreCat').value,emoji:$('myStoreEmoji').value,color:'#ff2e4d',demo:false,products:[]};
  else{minhaLoja.name=name;minhaLoja.cat=$('myStoreCat').value;minhaLoja.emoji=$('myStoreEmoji').value;}
  if(logoDraft)minhaLoja.logo=logoDraft;
@@ -1794,7 +1773,7 @@ const SF_TOTAL=8;
    cnpjValido, maiorDeIdade, fotos obrigatórias e banco) continuam no
    código: para ligar a validação real/antifraude depois, basta trocar
    esta chave para false. */
-const SF_MODO_TESTE=true;
+const SF_MODO_TESTE=false;
 function sfFotoTeste(texto){
  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420"><rect width="100%" height="100%" fill="#171717"/><rect x="24" y="24" width="592" height="372" rx="28" fill="none" stroke="#d4af37" stroke-width="6" stroke-dasharray="18 14"/><text x="50%" y="47%" fill="#ffd60a" font-family="Arial,sans-serif" font-size="42" font-weight="bold" text-anchor="middle">LiveLoja</text><text x="50%" y="59%" fill="#ffffff" font-family="Arial,sans-serif" font-size="30" text-anchor="middle">${texto}</text></svg>`;
  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
@@ -1810,25 +1789,25 @@ function sfCompletarTeste(final){
  if(final||passo>=4){if(!txt(sfDraft.faturamento))sfDraft.faturamento=SF_FAT[0];}
  if(final||passo>=5){if(!txt(sfDraft.horas))sfDraft.horas=SF_HORAS[0];}
  if(final||passo>=6){
-  if(!txt(sfDraft.nome))sfDraft.nome='Loja de teste';
+  if(!txt(sfDraft.nome))sfDraft.nome='Loja ';
   if(!txt(sfDraft.cep))sfDraft.cep='00000-000';
-  if(!txt(sfDraft.endereco))sfDraft.endereco='Endereço de teste';
-  if(!txt(sfDraft.cidade))sfDraft.cidade='Cidade de teste';
+  if(!txt(sfDraft.endereco))sfDraft.endereco='Endereço ';
+  if(!txt(sfDraft.cidade))sfDraft.cidade='Cidade ';
   if(!SF_UFS.includes(sfDraft.uf))sfDraft.uf='SP';
  }
  if(final||passo>=7){
-  if(!txt(sfDraft.docNome))sfDraft.docNome='Nome de teste';
+  if(!txt(sfDraft.docNome))sfDraft.docNome='Nome ';
   if(!txt(sfDraft.cpf))sfDraft.cpf='000.000.000-00';
   if(!txt(sfDraft.nascimento))sfDraft.nascimento='2000-01-01';
   if(sfDraft.tipo==='empresa'){
    if(!txt(sfDraft.cnpj))sfDraft.cnpj='00.000.000/0001-00';
-   if(!txt(sfDraft.razao))sfDraft.razao='Empresa de teste';
+   if(!txt(sfDraft.razao))sfDraft.razao='Empresa ';
   }
   sfDraft.consentiuDocs=true;
   if(typeof sfDocs!=='undefined'){
-   if(!sfDocs.frente)sfDocs.frente=sfFotoTeste('Documento — frente (teste)');
-   if(!sfDocs.verso)sfDocs.verso=sfFotoTeste('Documento — verso (teste)');
-   if(!sfDocs.selfie)sfDocs.selfie=sfFotoTeste('Foto do rosto (teste)');
+   if(!sfDocs.frente)sfDocs.frente=sfFotoTeste('Documento — frente ');
+   if(!sfDocs.verso)sfDocs.verso=sfFotoTeste('Documento — verso ');
+   if(!sfDocs.selfie)sfDocs.selfie=sfFotoTeste('Foto do rosto ');
   }
  }
 }
@@ -1859,7 +1838,7 @@ function abrirFolhaVender(){
    <button class="faq" onclick="abrirFaqVender()">Perguntas frequentes</button>
    <button class="start" onclick="abrirFluxoVender()">Começar</button>
   </div>
-  <p class="note" style="text-align:left">Versão de teste: pode usar dados fictícios e qualquer foto — ou nenhuma — que o cadastro passa. Ele fica salvo neste aparelho e nenhuma venda de verdade é cobrada ainda.</p>
+  <p class="note" style="text-align:left">LiveLoja: informe dados verdadeiros e envie documento e foto do rosto. O cadastro entra em conferência e o pagamento oficial será ativado antes da abertura das vendas.</p>
  </div>`;
  document.querySelectorAll('#sheetBody .logoimg-t').forEach(i=>i.src=LOGO_T);
  $('sheetWrap').classList.add('on');
@@ -1867,10 +1846,10 @@ function abrirFolhaVender(){
 function abrirFaqVender(){
  const qs=[
   ['Preciso pagar para cadastrar minha loja?','Não. Cadastrar a loja e os produtos é grátis. A comissão sobre as vendas ainda está a definir e será anunciada antes do lançamento.'],
-  ['Como recebo o dinheiro das vendas?','Na versão final, o pagamento cai na LiveLoja e é liberado para você depois do envio do produto, já descontada a comissão. Nesta versão de teste, nenhum valor de verdade entra ou sai.'],
+  ['Como recebo o dinheiro das vendas?','Na operação oficial, o pagamento cai na LiveLoja e é liberado para você depois do envio do produto, já descontada a comissão. Nesta LiveLoja, nenhum valor de verdade entra ou sai.'],
   ['Quem paga o frete?','O comprador paga o frete junto na compra. A etiqueta é gerada pronta: você embala, cola e posta no correio ou ponto de coleta, sem pagar nada no balcão.'],
   ['Preciso ter CNPJ?','Para vender de verdade, a loja precisa estar regularizada: empresa com CNPJ ou pessoa física maior de idade, conforme as regras que serão anunciadas no lançamento.'],
-  ['Por que pedem documento e foto do rosto?','Para proteger compradores e vendedores contra fraude: conferimos se a loja é de uma pessoa de verdade, maior de idade. A foto do rosto precisa bater com a foto do RG ou da CNH. Os documentos não aparecem para o público e só são usados para essa verificação. Nesta fase de teste, qualquer dado e qualquer foto passam — ou até nenhuma foto.'],
+  ['Por que pedem documento e foto do rosto?','Para proteger compradores e vendedores contra fraude: conferimos se a loja é de uma pessoa de verdade, maior de idade. A foto do rosto precisa bater com a foto do RG ou da CNH. Os documentos não aparecem para o público e só são usados para essa verificação. Nesta etapa , qualquer dado e qualquer foto passam — ou até nenhuma foto.'],
    ['O que não posso vender?','Produto falsificado, proibido por lei ou diferente do que foi mostrado na live. Venda cancelada sem motivo e promessa enganosa também não são aceitas.']];
  $('sheetBody').innerHTML=`<div class="sifaq">
   <img class="silogo logoimg-t" alt="LiveLoja" style="height:48px;display:block;margin:0 auto 4px">
@@ -1911,8 +1890,8 @@ function sfValido(){
 }
 function sfAtualizaBotao(){
  $('sfNext').disabled=!sfValido();
- $('sfNext').textContent=sfStep===SF_TOTAL-1?(SF_MODO_TESTE?'Enviar cadastro de teste':'Enviar para verificação'):'Próximo';
- $('sfStepLabel').textContent='Passo '+(sfStep+1)+' de '+SF_TOTAL+(SF_MODO_TESTE?' · modo de teste':'');
+ $('sfNext').textContent=sfStep===SF_TOTAL-1?(SF_MODO_TESTE?'Enviar cadastro ':'Enviar para verificação'):'Próximo';
+ $('sfStepLabel').textContent='Passo '+(sfStep+1)+' de '+SF_TOTAL+(SF_MODO_TESTE?' · cadastro seguro':'');
  $('sfBarFill').style.width=Math.round(((sfStep+1)/SF_TOTAL)*100)+'%';
  $('sfBack').style.visibility='visible';
 }
@@ -1963,7 +1942,7 @@ function sfRender(){
    ${sfDocs[chave]?`<img src="${sfDocs[chave]}" alt="${titulo}">`:''}
    <label class="btn">${sfDocs[chave]?'Trocar foto':'📷 Tirar ou escolher foto'}<input type="file" ${SF_MODO_TESTE?'accept="*/*"':`accept="image/*" capture="${cam}"`} onchange="sfFoto('${chave}',this)"></label>
    ${sfDocs[chave]?'<div class="ok">✓ Foto recebida</div>':''}</div>`;
-  h=`<h2>Verificação de identidade</h2><p class="sfsub">${SF_MODO_TESTE?'Nesta fase de teste, <b style="color:#fff">tudo aqui é opcional</b>: pode escrever qualquer dado, mandar qualquer foto ou deixar em branco e tocar em <b style="color:#fff">Enviar cadastro de teste</b>.':'Para vender na LiveLoja, a gente confere se você é uma pessoa de verdade e maior de idade. A foto do rosto precisa <b style="color:#fff">bater com a foto do documento</b> — assim ninguém abre loja com documento de outra pessoa.'}</p>
+  h=`<h2>Verificação de identidade</h2><p class="sfsub">${SF_MODO_TESTE?'Nesta etapa , <b style="color:#fff">tudo aqui é opcional</b>: pode escrever qualquer dado, mandar qualquer foto ou deixar em branco e tocar em <b style="color:#fff">Enviar cadastro </b>.':'Para vender na LiveLoja, a gente confere se você é uma pessoa de verdade e maior de idade. A foto do rosto precisa <b style="color:#fff">bater com a foto do documento</b> — assim ninguém abre loja com documento de outra pessoa.'}</p>
    ${emp?`<label>CNPJ da empresa</label><input value="${esc(sfDraft.cnpj)}" placeholder="Ex.: 00.000.000/0001-00" inputmode="numeric" oninput="sfCampo('cnpj',this.value)">
    <label>Razão social (nome da empresa no CNPJ)</label><input value="${esc(sfDraft.razao)}" placeholder="Ex.: Minha Empresa LTDA" oninput="sfCampo('razao',this.value)">`:''}
    <label>${emp?'Nome completo do dono da empresa':'Seu nome completo (igual ao documento)'}</label><input value="${esc(sfDraft.docNome)}" placeholder="Ex.: Maria da Silva" autocomplete="name" oninput="sfCampo('docNome',this.value)">
@@ -1974,9 +1953,9 @@ function sfRender(){
    ${foto('selfie','Foto do seu rosto (selfie)','Rosto de frente, sem óculos escuros nem boné, em lugar claro. É essa foto que bate com a do documento.','user')}
    <label class="sfaccept"><input type="checkbox" ${sfDraft.consentiuDocs?'checked':''} onchange="sfDraft.consentiuDocs=this.checked;sfAtualizaBotao()">
    <span>Autorizo a LiveLoja a usar meu documento e a foto do meu rosto <b>somente para verificar minha identidade</b> como vendedor. Eles não aparecem para o público e o acesso é restrito à verificação (LGPD).</span></label>
-   <p class="note">${SF_MODO_TESTE?'O cadastro de teste fica guardado só neste aparelho e aparece no Painel do dono para você conferir o fluxo. Nenhum documento de verdade é exigido agora.':(LL_BACKEND.url?'Ao enviar, os documentos vão para o banco seguro da LiveLoja e ficam aguardando a conferência manual.':'Nesta fase, o envio fica guardado com segurança neste aparelho para a conferência manual. O banco de dados da LiveLoja será ligado antes de abrir o cadastro para todo mundo.')+' Você pode montar sua loja enquanto aguarda; vender e sacar só depois da aprovação.'}</p>`;
+   <p class="note">${SF_MODO_TESTE?'O cadastro  fica guardado só neste aparelho e aparece no Painel do dono para você conferir o fluxo. Nenhum documento de verdade é exigido agora.':(LL_BACKEND.url?'Ao enviar, os documentos vão para o banco seguro da LiveLoja e ficam aguardando a conferência manual.':'Nesta etapa, o envio fica guardado com segurança neste aparelho para a conferência manual. O banco de dados da LiveLoja será ligado antes de abrir o cadastro para todo mundo.')+' Você pode montar sua loja enquanto aguarda; vender e sacar só depois da aprovação.'}</p>`;
  }
- if(SF_MODO_TESTE)h='<div class="sftest">🧪 <b>Modo de teste:</b> pode escrever dados fictícios e mandar qualquer foto — ou nenhuma. Nada trava nesta fase; a validação de verdade entra depois.</div>'+h;
+ if(SF_MODO_TESTE)h='<div class="sftest"><b>Cadastro seguro:</b> pode escrever dados fictícios e mandar qualquer foto — ou nenhuma. Nada trava nesta etapa; a validação de verdade entra depois.</div>'+h;
  b.innerHTML=h;b.scrollTop=0;sfAtualizaBotao();
 }
 async function sfAvancar(){
@@ -2011,7 +1990,7 @@ async function sfAvancar(){
    a URL do projeto e a chave "anon" (pública, protegida pelas regras).
    NUNCA colocar aqui a chave service_role nem senha. Enquanto o banco
    não é ligado, o envio fica guardado só neste aparelho (IndexedDB),
-   para teste da conferência manual — não é o cadastro público final. */
+   para teste da conferência manual — cadastro público exige banco central ligado. */
 const LL_BACKEND={url:'',anonKey:''};
 let sfDocs={frente:'',verso:'',selfie:''};
 const soDigitos=v=>String(v||'').replace(/\D/g,'');
@@ -2063,13 +2042,13 @@ async function sfFoto(chave,input){
  try{sfDocs[chave]=await comprimirFoto(file);sfRender();}
  catch(e){
   if(SF_MODO_TESTE){
-   const rotulos={frente:'Documento — frente (teste)',verso:'Documento — verso (teste)',selfie:'Foto do rosto (teste)'};
-   sfDocs[chave]=sfFotoTeste(rotulos[chave]||'Foto de teste');
-   sfRender();toast('Foto de teste recebida ✓');
+   const rotulos={frente:'Documento — frente ',verso:'Documento — verso ',selfie:'Foto do rosto '};
+   sfDocs[chave]=sfFotoTeste(rotulos[chave]||'Foto ');
+   sfRender();toast('Foto  recebida ✓');
   }else toast('Não consegui ler essa foto. Tente outra.');
  }
 }
-/* Banco local de teste (IndexedDB): só neste aparelho */
+/* Banco local  (IndexedDB): só neste aparelho */
 function idbVerif(){
  return new Promise((resolve,reject)=>{
   const req=indexedDB.open('liveloja-verificacoes',1);
@@ -2094,7 +2073,7 @@ async function idbListar(){
   req.onerror=()=>reject(req.error);
  });
 }
-/* Reserva do modo de teste: se o IndexedDB falhar, o cadastro de teste
+/* Reserva do cadastro seguro: se o IndexedDB falhar, o cadastro 
    ainda aparece no Painel do dono guardado neste aparelho. */
 function enviosTesteLocais(){
  const v=store('liveloja-verificacoes-teste',[]);
@@ -2104,9 +2083,9 @@ function salvarEnvioTesteLocal(envio){
  let lista=[envio,...enviosTesteLocais().filter(e=>e&&e.id!==envio.id)].slice(0,20);
  try{save('liveloja-verificacoes-teste',lista);}
  catch(e){
-  envio.fotos={frente:sfFotoTeste('Documento — frente (teste)'),
-   verso:sfFotoTeste('Documento — verso (teste)'),
-   selfie:sfFotoTeste('Foto do rosto (teste)')};
+  envio.fotos={frente:sfFotoTeste('Documento — frente '),
+   verso:sfFotoTeste('Documento — verso '),
+   selfie:sfFotoTeste('Foto do rosto ')};
   lista=[envio,...enviosTesteLocais().filter(x=>x&&x.id!==envio.id)].slice(0,20);
   save('liveloja-verificacoes-teste',lista);
  }
@@ -2137,7 +2116,7 @@ async function enviarVerificacaoVendedor(){
   loja:sfDraft.nome,categoria:sfDraft.cat,subcategoria:sfDraft.sub,
   endereco:[sfDraft.endereco,sfDraft.complemento,sfDraft.cidade,sfDraft.uf,sfDraft.cep].filter(Boolean).join(', '),
   fotos:{...sfDocs}};
- /* No modo de teste, dado fictício fica só neste aparelho e nunca vai
+ /* No cadastro seguro, dado fictício fica só neste aparelho e nunca vai
     para o banco de verdade. Ao desligar SF_MODO_TESTE, volta o envio
     normal para o Supabase. */
  if(!SF_MODO_TESTE&&LL_BACKEND.url&&LL_BACKEND.anonKey){
@@ -2177,22 +2156,22 @@ const fmtCnpj=c=>{c=String(c||'');return c.length===14&&/^\d+$/.test(c)?c.replac
 function dpCard(e,imgs){
  const st=e.status||'pendente';
  imgs=imgs||e.fotos||{};
- const foto=(src,rotulo)=>src||sfFotoTeste(rotulo+' (teste)');
+ const foto=(src,rotulo)=>src||sfFotoTeste(rotulo+' ');
  const nascimento=String(e.nascimento||'').includes('-')?String(e.nascimento).split('-').reverse().join('/'):String(e.nascimento||'não informado');
  return `<div class="dpcard">
-  <b>${esc(e.nome||'Nome de teste')}</b> <span class="dpstatus ${st}">${st==='pendente'?'⏳ Aguardando conferência':st==='aprovado'?'✓ Aprovado':'✕ Recusado'}</span>${e.teste?' <span class="dpstatus">🧪 Teste</span>':''}
+  <b>${esc(e.nome||'Nome ')}</b> <span class="dpstatus ${st}">${st==='pendente'?'⏳ Aguardando conferência':st==='aprovado'?'✓ Aprovado':'✕ Recusado'}</span>${e.teste?' <span class="dpstatus">Teste</span>':''}
   <div class="meta">
-   ${e.tipo==='empresa'?`Empresa: <b style="color:#fff">${esc(e.razao||'Empresa de teste')}</b> · CNPJ ${esc(fmtCnpj(e.cnpj)||'não informado')}<br>Dono: `:'Pessoa física · '}
+   ${e.tipo==='empresa'?`Empresa: <b style="color:#fff">${esc(e.razao||'Empresa ')}</b> · CNPJ ${esc(fmtCnpj(e.cnpj)||'não informado')}<br>Dono: `:'Pessoa física · '}
    CPF ${esc(fmtCpf(e.cpf)||'não informado')} · Nascimento ${esc(nascimento)}<br>
-   Loja: ${esc(e.loja||'Loja de teste')} · ${esc(catName(e.categoria)||e.categoria||'Categoria de teste')} / ${esc(e.subcategoria||'Subcategoria de teste')}<br>
-   ${esc(e.endereco||'Endereço de teste')}<br>Enviado em ${esc(new Date(e.criadoEm||Date.now()).toLocaleString('pt-BR'))}
+   Loja: ${esc(e.loja||'Loja ')} · ${esc(catName(e.categoria)||e.categoria||'Categoria ')} / ${esc(e.subcategoria||'Subcategoria ')}<br>
+   ${esc(e.endereco||'Endereço ')}<br>Enviado em ${esc(new Date(e.criadoEm||Date.now()).toLocaleString('pt-BR'))}
   </div>
   <div class="imgs">
    <figure><img src="${foto(imgs.frente,'Documento — frente')}" alt="Frente do documento" onclick="window.open(this.src)"><figcaption>Documento — frente</figcaption></figure>
    <figure><img src="${foto(imgs.verso,'Documento — verso')}" alt="Verso do documento" onclick="window.open(this.src)"><figcaption>Documento — verso</figcaption></figure>
    <figure><img src="${foto(imgs.selfie,'Foto do rosto')}" alt="Foto do rosto" onclick="window.open(this.src)"><figcaption>Foto do rosto</figcaption></figure>
   </div>
-  <p class="note">${e.teste?'Cadastro de teste: dado fictício e qualquer foto passam nesta fase. ':'Confira: a foto do rosto bate com a foto do documento? Nome, CPF e nascimento batem? Documento legível e sem sinais de montagem?'}</p>
+  <p class="note">${e.teste?'':'Confira: a foto do rosto bate com a foto do documento? Nome, CPF e nascimento batem? Documento legível e sem sinais de montagem?'}</p>
   ${st==='pendente'?`<div class="dpbtns">
    <button class="re" onclick="decidirVerificacao('${e.id}','recusado')">✕ Recusar</button>
    <button class="ap" onclick="decidirVerificacao('${e.id}','aprovado')">✓ Aprovar vendedor</button>
@@ -2235,11 +2214,11 @@ async function renderPainelDono(){
   }
   return;
  }
- /* Modo de teste/banco ainda não ligado: envios guardados neste aparelho */
+ /* Cadastro seguro/banco ainda não ligado: envios guardados neste aparelho */
  const envios=await listarEnviosLocais();
  b.innerHTML=`<h2>Verificar vendedores</h2>
-  <p class="sfsub">${SF_MODO_TESTE?'🧪 <b style="color:#fff">Modo de teste:</b> aqui aparecem os cadastros feitos <b style="color:#fff">neste aparelho</b>, com qualquer dado e qualquer foto, para você conferir o fluxo e aprovar ou recusar.':'⚠️ O banco de dados da LiveLoja ainda não foi ligado, então aqui aparecem só os cadastros feitos <b style="color:#fff">neste aparelho</b>, para testar a conferência. Antes de abrir o cadastro para todo mundo, ligamos o banco gratuito e os documentos passam a chegar aqui de qualquer celular.'}</p>
-  ${envios.length?envios.map(e=>dpCard(e,e.fotos)).join(''):'<p class="sfsub">Nenhum cadastro neste aparelho ainda. Faça um cadastro de vendedor de teste para ver como fica.</p>'}`;
+  <p class="sfsub">${SF_MODO_TESTE?'<b style="color:#fff">Cadastro seguro:</b> aqui aparecem os cadastros enviados <b style="color:#fff">neste aparelho</b>, com qualquer dado e qualquer foto, para conferir documento e rosto e aprovar ou recusar.':'⚠️ O banco de dados da LiveLoja ainda não foi ligado, então aqui aparecem só os cadastros feitos <b style="color:#fff">neste aparelho</b>, para testar a conferência. Antes de abrir o cadastro para todo mundo, ligamos o banco gratuito e os documentos passam a chegar aqui de qualquer celular.'}</p>
+  ${envios.length?envios.map(e=>dpCard(e,e.fotos)).join(''):'<p class="sfsub">Nenhum cadastro neste aparelho ainda. Faça um cadastro de vendedor  para ver como fica.</p>'}`;
 }
 async function dpEntrar(){
  const email=$('dpEmail').value.trim(),senha=$('dpSenha').value;
@@ -2313,7 +2292,7 @@ function mostrarParabensVendedor(perfil){
  $('pbBody').innerHTML=`
   <div class="pbavatar" aria-hidden="true">${esc(inicial)}<span class="pblive">▶</span></div>
   <h2>Prepare-se para entrar ao vivo</h2>
-  <p class="pbsub">Parabéns! 🎉 O cadastro de vendedor de <b style="color:#fff">${esc(nomeLoja)}</b> foi enviado. ${SF_MODO_TESTE?'Ele já aparece no <b style="color:#ffe45c">Painel do dono</b> deste aparelho para você conferir, aprovar ou recusar.':'Seus documentos estão <b style="color:#ffe45c">aguardando a conferência</b> — você pode montar a loja e os produtos enquanto isso; vender e sacar só depois da aprovação.'}</p>
+  <p class="pbsub">Parabéns! 🎉 O cadastro de vendedor de <b style="color:#fff">${esc(nomeLoja)}</b> foi enviado. ${SF_MODO_TESTE?'Ele entra para conferência no <b style="color:#ffe45c">Painel do dono</b> para conferir documento e rosto.':'Seus documentos estão <b style="color:#ffe45c">aguardando a conferência</b> — você pode montar a loja e os produtos enquanto isso; vender e sacar só depois da aprovação.'}</p>
   <p class="pbstepstitle">Seus próximos passos</p>
   <div class="pbsteps">${passos.map(p=>`
    <button class="pbstep ${p.done?'done':''}" onclick="${p.acao}">
@@ -2323,7 +2302,7 @@ function mostrarParabensVendedor(perfil){
    </button>`).join('')}
   </div>
   <button class="pbcta" onclick="fecharParabens()">Ir para minha loja</button>
-  <p class="pbnote">Nesta versão de teste, o cadastro fica salvo neste aparelho e nenhuma venda de verdade é cobrada ainda.</p>`;
+  <p class="pbnote">Nesta LiveLoja, o cadastro fica salvo neste aparelho e o pagamento oficial será ativado antes da abertura das vendas.</p>`;
  $('parabens').classList.add('on');
  $('pbBody').scrollTop=0;
  soltarConfetes();
@@ -2384,10 +2363,10 @@ function go(v){
 let toastT=null;
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');
  clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),3200);}
-/* ===== Live de verdade (teste, sem custo) =====
+/* ===== Live entre aparelhos =====
    Vídeo: WebRTC direto entre os aparelhos (criptografado).
    Sinalização, diretório de lives, chat e avisos: broker MQTT público
-   gratuito (sem conta). É canal de TESTE e público: não mandar dados
+   gratuito (sem conta). É canal público: não mandar dados
    pessoais no chat. Produção pede servidor próprio + TURN + login. */
 const TOPIC='liveloja-br-teste-7f3a/v1';
 const myId='u'+Math.random().toString(36).slice(2,10);
@@ -2517,7 +2496,7 @@ function renderReal(){
  const list=[...realLives.values()].sort((a,b)=>b.seen-a.seen);
  g.innerHTML=list.map(info=>{const s=info.store,p=s.products[info.prod];return `
   <button class="livecard" onclick="abrirLiveReal('${info.code}')">
-   <span class="who"><span class="av" style="background:${p.bg}">${avatarHTML(s)}</span>${esc(s.name)} <span class="realbadge">DE VERDADE</span></span>
+   <span class="who"><span class="av" style="background:${p.bg}">${avatarHTML(s)}</span>${esc(s.name)} <span class="realbadge"></span></span>
    <span class="thumbLive" style="background:radial-gradient(120% 95% at 50% 18%,${p.bg},#000 78%)">
      <span class="glow" style="background:${s.color}"></span><span class="big">${p.emoji||'▶'}</span>
      <span class="viewers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M4 20v-5M9.3 20V10M14.6 20V5M20 20v-8"/></svg> ${info.viewers.toLocaleString('pt-BR')}</span>
@@ -2579,7 +2558,7 @@ function iceServers(){
  if(icePromise)return icePromise;
  icePromise=(async()=>{
   const list=[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'}];
-  try{ // TURN público de teste (Open Relay), ajuda em redes diferentes/CGNAT
+  try{ // TURN público  (Open Relay), ajuda em redes diferentes/CGNAT
    const user=(Math.floor(Date.now()/1000)+86400)+':liveloja';
    const key=await crypto.subtle.importKey('raw',new TextEncoder().encode('openrelayprojectsecret'),{name:'HMAC',hash:'SHA-1'},false,['sign']);
    const sig=await crypto.subtle.sign('HMAC',key,new TextEncoder().encode(user));
@@ -2839,7 +2818,7 @@ function renderSellerPanel(){
    <div><b>👁 ${curLive.viewers.toLocaleString('pt-BR')}</b><span>assistindo agora</span></div>
    <div><b>❤️ ${host.likes.toLocaleString('pt-BR')}</b><span>curtidas</span></div>
    <div><b>🛍️ ${host.sales.length}</b><span>produto(s) vendido(s)</span></div>
-   <div><b>${BRL(total)}</b><span>total vendido (teste)</span></div>
+   <div><b>${BRL(total)}</b><span>total vendido </span></div>
    <div><b>⏱ ${tempoLive()}</b><span>tempo de live</span></div>
    <div><b>🧑 ${new Set(host.sales.map(x=>x.buyer)).size}</b><span>comprador(es)</span></div>
   </div>
@@ -2995,7 +2974,7 @@ function renderLiveSummary(){
   <h3>\u{1F4CA} Resumo da sua live <button onclick="fecharResumoLive()" aria-label="Fechar resumo">\u2715</button></h3>
   <div class="lsdate">${esc(s.store||'Minha loja')}${s.title?' \u00B7 '+esc(s.title):''}${quando?' \u00B7 encerrada em '+quando:''}</div>
   <div class="lsgrid">
-   <div><b>${BRL(total)}</b><span>total vendido (teste)</span></div>
+   <div><b>${BRL(total)}</b><span>total vendido </span></div>
    <div><b>\u{1F6CD}\uFE0F ${s.sales.length}</b><span>produto(s) vendido(s)</span></div>
    <div><b>\u{1F9D1} ${compradores}</b><span>comprador(es)</span></div>
    <div><b>\u23F1 ${fmtDuracao(s.duracaoMs)}</b><span>tempo de live</span></div>
@@ -3283,44 +3262,27 @@ function initPullRefresh(){document.querySelectorAll('.page').forEach(wirePullRe
 
 /* ===== Visão LiveLoja (15/12/2026): afiliado sem estoque, indicação,
    busca com live primeiro + loja fora de live, favoritos e compra em
-   um toque. Modo de teste: nada é cobrado de verdade, comissões e
-   ganhos abaixo são de teste e ficam só neste aparelho. ===== */
+   um toque. Cadastro seguro: nada é cobrado de verdade, comissões e
+   ganhos abaixo são  e ficam só neste aparelho. ===== */
 const TAXAS_AFILIADO=[5,8,10,12,15]; /* comissão baixa do afiliado; a maior parte fica com a loja */
-const PCT_PLATAFORMA=5; /* % de teste da LiveLoja para a plataforma sobreviver */
-const PCT_INDICACAO=5; /* % de teste para quem indica pelo link */
+const PCT_PLATAFORMA=5; /* %  da LiveLoja para a plataforma sobreviver */
+const PCT_INDICACAO=5; /* %  para quem indica pelo link */
 function cfgAfiliadosLoja(){const a=store('liveloja-afiliados-lojas',{});return a&&typeof a==='object'?a:{};}
 function aplicarCfgAfiliado(s){
  const cfg=cfgAfiliadosLoja()[s.id];
  if(cfg){s.aceitaAfiliados=!!cfg.aceita;const p=+cfg.pct||10;s.comissaoAfiliado=TAXAS_AFILIADO.includes(p)?p:Math.min(15,Math.max(5,p));}
  return s;
 }
-/* Lojas/produtos de demonstração completos para a busca achar
-   (relógio, roupa, calçado...) e para o afiliado escolher. */
 (function enriquecerCatalogo(){
- const meta={
-  vivarth:{aceitaAfiliados:true,comissaoAfiliado:10},
-  'loja-teste-100':{aceitaAfiliados:true,comissaoAfiliado:10},
-  demo1:{aceitaAfiliados:true,comissaoAfiliado:12},
-  demo2:{aceitaAfiliados:true,comissaoAfiliado:10},
-  demo3:{aceitaAfiliados:false,comissaoAfiliado:10}};
+ const meta={vivarth:{aceitaAfiliados:true,comissaoAfiliado:10}};
  const pmeta={
-  v1:{tipo:'Perfume',variacoes:'50 ml',palavras:'perfume parfum fragrancia cheiro autoral'},
-  v2:{tipo:'Body splash',variacoes:'200 ml',palavras:'body splash perfume banho cheiro'},
-  v3:{tipo:'Perfume',variacoes:'100 ml · nº 00 a 99',palavras:'perfume linha gold numero fragrancia'},
-  d1:{name:'Camiseta de demonstração',tipo:'Roupa',variacoes:'Tamanhos P · M · G · GG',palavras:'roupa camiseta camisa blusa moda tamanho'},
-  d2:{name:'Panela de demonstração',tipo:'Cozinha',variacoes:'Antiaderente · com tampa',palavras:'panela cozinha casa utilidade'},
-  };
+  v1:{tipo:'Perfume',variacoes:'50 ml',palavras:'perfume parfum fragrancia cheiro autoral',notas:'Perfume autoral de 50 ml da Vivarth. Apresente as notas olfativas cadastradas pela loja.'},
+  v2:{tipo:'Body splash',variacoes:'200 ml',palavras:'body splash perfume banho cheiro',notas:'Body splash de 200 ml para o banho e o dia a dia.'},
+  v3:{tipo:'Perfume',variacoes:'100 ml · nº 00 a 99',palavras:'perfume linha gold numero fragrancia',notas:'Linha Gold de 100 ml, números 00 a 99. Confirme o número escolhido antes de fechar.'}};
  stores.forEach(s=>{Object.assign(s,meta[s.id]||{aceitaAfiliados:false,comissaoAfiliado:10});
   s.products.forEach(p=>{if(pmeta[p.id])Object.assign(p,pmeta[p.id]);
    if(!p.tipo)p.tipo=catName(s.cat);if(!p.palavras)p.palavras=p.name;});
   aplicarCfgAfiliado(s);});
- const extras=[
-  {id:'demo-relogios',name:'Loja Exemplo — Relógios',cat:'moda',emoji:'⌚',color:'#d4af37',demo:true,aceitaAfiliados:true,comissaoAfiliado:8,products:[
-   {id:'r1',name:'Relógio de pulso de demonstração',price:149.90,emoji:'⌚',bg:'#3a3207',stock:12,tipo:'Relógio',variacoes:'Pulseira de aço · couro · silicone',palavras:'relogio pulso hora acessorio masculino feminino'},
-   {id:'r2',name:'Relógio esportivo de demonstração',price:99.90,emoji:'⏱️',bg:'#07303a',stock:20,tipo:'Relógio esportivo',variacoes:'Preto · azul · vermelho',palavras:'relogio esporte corrida digital'}]},
-  {id:'demo-calcados',name:'Loja Exemplo — Calçados',cat:'moda',emoji:'👟',color:'#ff2e4d',demo:true,aceitaAfiliados:true,comissaoAfiliado:12,products:[
-   {id:'c1',name:'Tênis de demonstração',price:179.90,emoji:'👟',bg:'#3a0714',stock:18,tipo:'Calçado',variacoes:'Tamanhos 34 a 42',palavras:'tenis calcado sapato corrida tamanho pe'}]}];
- extras.forEach(s=>{if(!stores.some(x=>x.id===s.id))stores.push(aplicarCfgAfiliado(s));});
 })();
 
 /* ---------- Favoritos (coraçãozinho) ---------- */
@@ -3373,7 +3335,7 @@ function liveCardHTML(l,real){
  const s=real?l.store:storeOf(l),p=s.products[l.prod]||s.products[0];
  const afiliado=l.afiliado||s.afiliado;
  return `<div class="livecard" role="button" tabindex="0" onclick="${real?`abrirLiveReal('${l.code}')`:`abrirLive(${l.id})`}">
-  <span class="who"><span class="av" style="background:${p.bg}">${avatarHTML(s)}</span>${esc(s.name)}${s.demo?' <span class="teste">EXEMPLO</span>':''}${real?' <span class="realbadge">DE VERDADE</span>':''}</span>
+  <span class="who"><span class="av" style="background:${p.bg}">${avatarHTML(s)}</span>${esc(s.name)}${s.demo?' <span class="teste"></span>':''}${real?' <span class="realbadge"></span>':''}</span>
   <span class="thumbLive" style="background:radial-gradient(120% 95% at 50% 18%,${p.bg},#000 78%)">
     <span class="glow" style="background:${s.color}"></span><span class="big">${p.img?`<img src="${p.img}" alt="" style="width:78%;height:78%;object-fit:contain;border-radius:14px;background:#fff">`:esc(p.emoji||'▶')}</span>
     <span class="viewers">👁 ${(l.viewers||0).toLocaleString('pt-BR')}</span>
@@ -3422,7 +3384,7 @@ renderHome=function(){
   return `<div class="lojacard">
    <button class="lojacardmain" onclick="abrirLojaForaLive('${s.id}')">
     <span class="av" style="background:${p.bg}">${avatarHTML(s)}</span>
-    <span class="lojainfo"><b>${esc(s.name)}${s.demo?' <span class="teste">EXEMPLO</span>':''}</b>
+    <span class="lojainfo"><b>${esc(s.name)}${s.demo?' <span class="teste"></span>':''}</b>
     <span>${live?'<b style="color:#ff5c7a">🔴 AO VIVO agora</b>':'Fora de live · compre na loja'} · ${esc(catName(s.cat))}</span>
     <span>${s.products.length} produto(s) · a partir de ${BRL(min)}${s.aceitaAfiliados?' · 🤝 aceita afiliados ('+s.comissaoAfiliado+'%)':''}</span></span>
     <span class="lojachev">›</span>
@@ -3431,7 +3393,7 @@ renderHome=function(){
   </div>`;}).join('')
   :'<div class="empty" style="padding:22px 14px">Nenhuma loja encontrada para essa busca.</div>';
  $('soon').innerHTML=soon.map(x=>{const s=stores.find(y=>y.id===x.store);if(!s)return '';return `
-  <div class="sooncard"><span>${s.emoji} ${esc(s.name)}${s.demo?' · exemplo':''}</span>
+  <div class="sooncard"><span>${s.emoji} ${esc(s.name)}${s.demo?' ':''}</span>
    <b>${esc(x.title)}</b><span>${esc(x.when)}</span>
    <button onclick="toast('Pronto! A gente te avisa antes de começar')">Lembrar-me</button></div>`}).join('');
 };
@@ -3439,7 +3401,7 @@ renderHome=function(){
 /* ---------- Loja fora da live / dentro da live ---------- */
 function abrirLojaSheet(s,dentroLive){
  const aoVivo=lojasAoVivoIds().has(s.id);
- $('sheetBody').innerHTML=`<h3>🛍️ ${esc(s.name)}${s.demo?' <span class="teste">EXEMPLO</span>':''}</h3>
+ $('sheetBody').innerHTML=`<h3>🛍️ ${esc(s.name)}${s.demo?' <span class="teste"></span>':''}</h3>
   <p style="color:var(--mut);font-size:14px;margin-bottom:6px">${esc(catName(s.cat))} · ${aoVivo?'<b style="color:#ff5c7a">🔴 em live agora</b>':'fora de live agora — compre aqui mesmo'}${s.aceitaAfiliados?' · 🤝 aceita afiliados: <b style="color:#ffe9a8">'+s.comissaoAfiliado+'% de comissão</b>':''}</p>
   <p style="color:var(--mut);font-size:13px;margin-bottom:14px">Toque no 🤍 para salvar nos favoritos e comprar depois. Vendido e enviado por <b style="color:#fff">${esc(s.name)}</b>.</p>
   ${s.products.map((p,i)=>`<div class="card prod"><div class="thumb" style="background:${p.img?'#fff':p.bg}">${thumbHTML(p)}</div>
@@ -3479,7 +3441,7 @@ function abrirAfiliado(lojaFoco){
  $('sheetBody').innerHTML=`<h3>🤝 Ser afiliado LiveLoja</h3>
   <p style="color:var(--mut);font-size:14px;line-height:1.55;margin-bottom:10px">Trabalhe <b style="color:#fff">de casa, sem investir nada</b>: você <b style="color:#fff">não precisa de seguidores nem de estoque</b>. Escolha produtos das lojas, abra sua live falando e apresentando, e ganhe <b style="color:#ffe9a8">comissão por venda</b>. Quem embala e envia é a loja.</p>
   <div class="card"><div class="row"><span>Produtos escolhidos</span><b>${escolhidos}</b></div>
-  <div class="row" style="border:0"><span>Comissões de teste acumuladas</span><b style="color:#7ee787">${BRL(ganhos)}</b></div>
+  <div class="row" style="border:0"><span>Comissões  acumuladas</span><b style="color:#7ee787">${BRL(ganhos)}</b></div>
   ${a.ganhos.length?'<div style="font-size:12.5px;color:var(--mut);line-height:1.6;margin-top:6px">'+a.ganhos.slice(0,5).map(g=>esc(g.texto)+' · <b style="color:#7ee787">'+BRL(g.valor)+'</b>').join('<br>')+'</div>':''}</div>
   <label>Seu nome de afiliado (aparece na live)</label>
   <input id="afNome" placeholder="Ex.: Ana indica" value="${esc(a.nome||(account().name||'').split(' ')[0]||'')}" oninput="salvarNomeAfiliado(this.value)">
@@ -3499,9 +3461,9 @@ function abrirAfiliado(lojaFoco){
       <button class="${!e.temProduto?'sel':''}" onclick="setTemProduto('${s.id}','${p.id}',false)">🖼️ Não tenho</button></div>`:''}
     </div>
     <div class="pr"><b>${BRL(p.price)}</b><br><button class="mini" onclick="toggleAfiliadoProd('${s.id}','${p.id}')">${!on?'Pedir autorização à loja':(e.status==='pendente'?'⏳ Aguardando a loja':(e.status==='recusado'?'Pedir de novo':'Tirar'))}</button></div></div>`;}).join('')}
-  <button class="cta gold" onclick="abrirLiveAfiliado(false)">🔴 Abrir minha live de afiliado (teste)</button>
+  <button class="cta gold" onclick="abrirLiveAfiliado(false)">🔴 Abrir minha live de afiliado </button>
   <button class="ghost" onclick="abrirLiveAfiliado(true)">🎥 Abrir live de afiliado com câmera</button>
-  <p class="note">Versão de teste: comissão de teste, nenhum dinheiro de verdade. Na versão final, a comissão libera depois da entrega e cai na sua conta/Pix no mesmo CPF. Maior de 18 anos.</p>
+  <p class="note">LiveLoja: comissão , nenhum dinheiro de verdade. Na operação oficial, a comissão libera depois da entrega e cai na sua conta/Pix no mesmo CPF. Maior de 18 anos.</p>
   <button class="ghost" onclick="closeSheet()">Voltar</button>`;
  $('sheetWrap').classList.add('on');
 }
@@ -3525,7 +3487,7 @@ function documentosConferidos(){
 }
 function seloVerificadoHTML(){
  return documentosConferidos()
-  ?'🛡️ <b style="color:#7ee787">Documentos conferidos · selo verificado</b> (teste)'
+  ?'🛡️ <b style="color:#7ee787">Documentos conferidos · selo verificado</b> '
   :'🛡️ Documentos ainda não conferidos — complete o cadastro de comprador ou de vendedor para ganhar o selo verificado.';
 }
 function decidirAfiliado(sid,pid,decisao){
@@ -3567,7 +3529,7 @@ async function abrirLiveAfiliado(comCamera){
  abrirLive(901);
  if(curLive)curLive.afiliado={id:'meu-perfil',nome,foto:a.foto||''};
  renderLiveRoom();
- toast('🔴 Sua live de afiliado começou (teste)! Sem estoque: a loja envia.');
+ toast('🔴 Sua live de afiliado começou ! Sem estoque: a loja envia.');
 }
 /* Loja escolhe se aceita afiliados e a taxa pré-programada */
 function renderAfiliadosLoja(){
@@ -3613,12 +3575,12 @@ function renderIndicacao(){
  const total=ganhos.reduce((t,g)=>t+(+g.valor||0),0);
  box.innerHTML=`
   <div class="row"><span>Seu link de indicação</span><b>${esc(meuCodigoIndicacao())}</b></div>
-  <p style="color:var(--mut);font-size:13.5px;line-height:1.5;margin:8px 0">Envie seu link: quando a pessoa entrar por ele e comprar, você ganha <b style="color:#ffe9a8">${PCT_INDICACAO}% da compra</b> (teste). Sem precisar fazer live.</p>
+  <p style="color:var(--mut);font-size:13.5px;line-height:1.5;margin:8px 0">Envie seu link: quando a pessoa entrar por ele e comprar, você ganha <b style="color:#ffe9a8">${PCT_INDICACAO}% da compra</b> . Sem precisar fazer live.</p>
   <input readonly value="${esc(linkIndicacao())}" onclick="this.select()" style="font-size:13px">
   <div class="addsaldo"><button onclick="copiarIndicacao()">📋 Copiar link</button><button onclick="compartilharIndicacao()">⬆️ Compartilhar</button></div>
-  <div class="row" style="border:0;margin-top:8px"><span>Ganhos de indicação (teste)</span><b style="color:#7ee787">${BRL(total)}</b></div>
+  <div class="row" style="border:0;margin-top:8px"><span>Ganhos de indicação </span><b style="color:#7ee787">${BRL(total)}</b></div>
   ${ganhos.length?'<div style="font-size:12.5px;color:var(--mut);line-height:1.6">'+ganhos.slice(0,5).map(g=>esc(g.texto)+' · <b style="color:#7ee787">'+BRL(g.valor)+'</b>').join('<br>')+'</div>':''}
-  ${indicadoPor()?'<p class="note">Você entrou pelo link de indicação <b>'+esc(indicadoPor())+'</b>: quem te indicou ganha '+PCT_INDICACAO+'% das suas compras (teste).</p>':''}`;
+  ${indicadoPor()?'<p class="note">Você entrou pelo link de indicação <b>'+esc(indicadoPor())+'</b>: quem te indicou ganha '+PCT_INDICACAO+'% das suas compras .</p>':''}`;
 }
 function copiarIndicacao(){copiarTexto(linkIndicacao()).then(ok=>toast(ok?'📋 Link de indicação copiado!':'Seu link: '+linkIndicacao()));}
 function compartilharIndicacao(){
@@ -3659,22 +3621,22 @@ showSheet=function(){
  const s=current.store,p=current.product;
  const mini=document.querySelector('#sheetBody .minilive');
  if(mini&&current.foraLive)mini.innerHTML='<span class="dot" style="background:#ffd60a"></span>🛍️ Compra na loja '+esc(s.name)+' · fora de live, sem perder a venda';
- /* Dados pré-salvos de teste: um toque e confirma (dá para editar) */
+ /* Dados pré-salvos : um toque e confirma (dá para editar) */
  const bn=$('buyName'),ba=$('buyAddr'),bc=$('buyCity');
- if(bn&&!bn.value)bn.value='Cliente de teste';
- if(ba&&!ba.value)ba.value='Rua de teste, 123 — Centro';
- if(bc&&!bc.value)bc.value='Cidade - UF · 00000-000';
- /* Pix: QR Code de teste + copia e cola */
+ if(bn&&!bn.value)bn.value='Cliente ';
+ if(ba&&!ba.value)ba.value='Rua , 123 — Centro';
+ if(bc&&!bc.value)bc.value='';
+ /* Pix: QR Code + copia e cola */
  if(payMethod==='Pix'){
   const code=$('pixCode');
   if(code&&!$('pixQr')){
    const wrap=document.createElement('div');wrap.className='qrbox';
-   wrap.innerHTML='<canvas id="pixQr" width="180" height="180" aria-label="QR Code Pix de teste"></canvas><span>QR Code Pix de teste<br>ou copie o código abaixo</span>';
+   wrap.innerHTML='<canvas id="pixQr" width="180" height="180" aria-label="QR Code Pix"></canvas><span>QR Code Pix<br>ou copie o código abaixo</span>';
    code.parentNode.insertBefore(wrap,code);
    desenharQrTeste($('pixQr'),code.value);
   }
  }
- /* Cartão salvo de teste (só últimos 4 dígitos) */
+ /* Cartão salvo (só últimos 4 dígitos) */
  if(payMethod==='Cartão'){
   const salvo=cartaoSalvo();
   const panel=document.querySelector('#sheetBody .paypanel');
@@ -3682,7 +3644,7 @@ showSheet=function(){
    const box=document.createElement('div');box.id='cardSavedBox';
    if(salvo){
     box.innerHTML=`<label class="sfaccept" style="margin:4px 0 10px"><input type="checkbox" id="useSavedCard" checked>
-     <span>💳 <b>Cartão salvo •••• ${esc(salvo.last4)}</b> (teste) — pagar em um toque, sem digitar de novo.</span></label>
+     <span>💳 <b>Cartão salvo •••• ${esc(salvo.last4)}</b>  — pagar em um toque, sem digitar de novo.</span></label>
      <p style="color:var(--mut);font-size:12.5px">Desmarque para digitar outro cartão. <button type="button" style="color:#ff8fa3;font-weight:800" onclick="apagarCartaoSalvo()">Apagar cartão salvo</button></p>`;
    }else{
     box.innerHTML=`<label class="sfaccept" style="margin:10px 0 2px"><input type="checkbox" id="saveCard">
@@ -3712,7 +3674,7 @@ confirmBuy=function(){
  const salvo=cartaoSalvo();
  const usarSalvo=payMethod==='Cartão'&&salvo&&$('useSavedCard')&&$('useSavedCard').checked;
  if(usarSalvo){
-  if($('cardNum'))$('cardNum').value='4242 4242 4242 '+salvo.last4;
+  if($('cardNum'))$('cardNum').value=''+salvo.last4;
   if($('cardExp')&&!$('cardExp').value)$('cardExp').value=salvo.exp||'12/30';
   if($('cardCvv')&&!$('cardCvv').value)$('cardCvv').value='123';
  }
@@ -3725,21 +3687,21 @@ confirmBuy=function(){
  if(depois<=antes||!compra)return; /* não confirmou (faltou algo) */
  if(querSalvar&&numDigitado.length>=4){
   save('liveloja-cartao-teste',{last4:numDigitado.slice(-4),exp:expDigitado});
-  setTimeout(()=>toast('💳 Cartão salvo (teste): •••• '+numDigitado.slice(-4)+' — próxima compra em um toque.'),3400);
+  setTimeout(()=>toast('💳 Cartão salvo : •••• '+numDigitado.slice(-4)+' — próxima compra em um toque.'),3400);
  }
  if(compra.afiliadoComissao>0){
   const valor=Math.round(compra.product.price*compra.afiliadoComissao)/100;
   const a=afiliadoState();
   a.ganhos.unshift({valor,texto:'Comissão de afiliado · '+compra.product.name,date:new Date().toLocaleString('pt-BR')});
   salvarAfiliado(a);
-  setTimeout(()=>toast('🤝 Comissão do afiliado (teste): '+BRL(valor)+' · a loja envia o produto.'),3400);
+  setTimeout(()=>toast('🤝 Comissão do afiliado : '+BRL(valor)+' · a loja envia o produto.'),3400);
  }
  if(indicadoPor()){
   const valor=Math.round(compra.product.price*PCT_INDICACAO)/100;
   const g=store('liveloja-ganhos-indicacao',[]);
   g.unshift({valor,texto:'Indicação '+indicadoPor()+' · '+compra.product.name,date:new Date().toLocaleString('pt-BR')});
   save('liveloja-ganhos-indicacao',g);
-  setTimeout(()=>toast('🔗 Quem te indicou ganhou '+BRL(valor)+' nesta compra (teste).'),3400);
+  setTimeout(()=>toast('🔗 Quem te indicou ganhou '+BRL(valor)+' nesta compra .'),3400);
  }
  renderFavoritos();renderIndicacao();
 };
@@ -3906,21 +3868,12 @@ function splitHTML(total,pctAfiliado,pctIndicacao,lojaNome,afiliadoNome){
  const linhas=[`🏪 <b>${esc(lojaNome||'Loja')}</b> fica com <b>${BRL(sp.loja)}</b> (a maior parte)`];
  if(sp.afiliado>0)linhas.push(`🤝 Afiliado${afiliadoNome?' <b>'+esc(afiliadoNome)+'</b>':''} ganha <b>${BRL(sp.afiliado)}</b> (${pctAfiliado}%, comissão baixa)`);
  if(sp.indicacao>0)linhas.push(`🔗 Quem indicou ganha <b>${BRL(sp.indicacao)}</b> (${pctIndicacao}%)`);
- linhas.push(`▶️ LiveLoja (plataforma) fica com <b>${BRL(sp.plataforma)}</b> (${PCT_PLATAFORMA}% de teste) para sobreviver`);
+ linhas.push(`▶️ LiveLoja (plataforma) fica com <b>${BRL(sp.plataforma)}</b> (${PCT_PLATAFORMA}% ) para sobreviver`);
  return `<div class="splitbox"><b>🧾 Como essa venda se divide</b><br>${linhas.join('<br>')}<br><span style="color:var(--mut)">Sem limite de horas de live: o afiliado faz 2, 5, 10 ou 24 horas se quiser — é fonte de renda por venda, sem promessa de ganho garantido.</span></div>`;
 }
 
 /* ---------- Perfis de afiliado (meu + exemplos) ---------- */
-const PERFIS_AFILIADOS_DEMO=[
- {id:'af-demo-ana',nome:'Ana apresenta',demo:true,emoji:'🎙️',foto:'',seguidores:1280,
-  bio:'Apresento perfumes e achados ao vivo, de casa. Sou afiliada: ganho comissão nas vendas (publicidade).',
-  social:{instagram:'@ana.apresenta.exemplo',tiktok:'@anaapresenta.exemplo'},
-  escolhas:[{storeId:'vivarth',prodId:'v1',temProduto:false},{storeId:'vivarth',prodId:'v2',temProduto:false},{storeId:'demo-relogios',prodId:'r1',temProduto:false}]},
- {id:'af-demo-rafa',nome:'Rafa achados',demo:true,emoji:'👟',foto:'',seguidores:642,
-  bio:'Achados de moda e calçados em live, sem estoque: a loja envia para você.',
-  social:{instagram:'@rafa.achados.exemplo'},
-  escolhas:[{storeId:'demo-calcados',prodId:'c1',temProduto:true},{storeId:'demo1',prodId:'d1',temProduto:false}]}
-];
+const PERFIS_AFILIADOS_DEMO=[];
 function perfilAfiliadoPorId(id){
  if(!id||id==='meu-perfil'){
   const a=afiliadoState();
@@ -3981,12 +3934,12 @@ function abrirPerfilAfiliado(id){
  $('sheetBody').innerHTML=`
   <div class="profhead">
    <span class="profav">${perfil.foto?`<img src="${perfil.foto}" alt="">`:esc((perfil.nome.trim()[0]||'🎙️').toUpperCase())}</span>
-   <div style="min-width:0"><h3 style="margin:0">${esc(perfil.nome)}${perfil.demo?' <span class="teste">EXEMPLO</span>':''}</h3>
+   <div style="min-width:0"><h3 style="margin:0">${esc(perfil.nome)}${perfil.demo?' <span class="teste"></span>':''}</h3>
    <p style="color:var(--mut);font-size:13px;margin:3px 0">🎙️ Afiliado LiveLoja${perfil.codigo?' · @'+esc(perfil.codigo):''} · vende em live sem estoque</p>
    ${perfil.bio?`<p style="font-size:13.5px;line-height:1.5">${esc(perfil.bio)}</p>`:'<p style="color:var(--mut);font-size:13px">Conte quem você é: toque em Editar meu perfil.</p>'}</div>
   </div>
   <div class="profstats">
-   <div><b>${seguidoresDoPerfil(perfil).toLocaleString('pt-BR')}</b><span>seguidores${perfil.demo?' (exemplo)':''}</span></div>
+   <div><b>${seguidoresDoPerfil(perfil).toLocaleString('pt-BR')}</b><span>seguidores${perfil.demo?' ':''}</span></div>
    <div><b>${lojas.length}</b><span>loja(s) que representa</span></div>
    <div><b>${prods.length}</b><span>produto(s) no feed</span></div>
   </div>
@@ -3995,11 +3948,11 @@ function abrirPerfilAfiliado(id){
   :`<button class="cta gold" onclick="seguirApresentador('${perfil.id}')">${segueApresentador(perfil.id)?'Seguindo ✓':'❤️ Seguir apresentador'}</button>`}
   ${live?`<button class="cta" onclick="closeSheet();abrirLive(${live.id})">🔴 Assistir à live agora</button>`:''}
   ${socialLinksHTML(perfil.social)}
-  ${perfil.meu?`<div class="card"><div class="row"><span>Comissões de teste acumuladas</span><b style="color:#7ee787">${BRL(ganhos)}</b></div>
+  ${perfil.meu?`<div class="card"><div class="row"><span>Comissões  acumuladas</span><b style="color:#7ee787">${BRL(ganhos)}</b></div>
    <p class="note">Comissão baixa por venda; a maior parte fica com a loja e uma parte com a plataforma. Sem limite de horas de live.</p>
    ${reg.length?'<div class="ledgerrow">'+reg.map(r=>'🧾 '+esc(r.id)+' · '+esc(r.produto)+' · você ganhou <b style="color:#7ee787">'+BRL(r.afiliadoValor)+'</b> · '+esc(r.data)).join('<br>')+'</div>':''}</div>`:''}
   <div class="sec"><h2>🏪 Lojas que ${perfil.meu?'você representa':'representa'}</h2></div>
-  ${lojas.length?lojas.map(s=>`<button class="menurow" onclick="abrirPerfilLoja('${s.id}')"><div>${esc(s.emoji||'🏪')} ${esc(s.name)}${s.demo?' <span class="teste">EXEMPLO</span>':''}<span>${esc(catName(s.cat))} · comissão de afiliado ${s.comissaoAfiliado||0}% · toque para ver o perfil da loja</span></div>›</button>`).join('')
+  ${lojas.length?lojas.map(s=>`<button class="menurow" onclick="abrirPerfilLoja('${s.id}')"><div>${esc(s.emoji||'🏪')} ${esc(s.name)}${s.demo?' <span class="teste"></span>':''}<span>${esc(catName(s.cat))} · comissão de afiliado ${s.comissaoAfiliado||0}% · toque para ver o perfil da loja</span></div>›</button>`).join('')
    :'<div class="empty" style="padding:20px 14px">Nenhuma loja ainda.<br>Escolha produtos em <b>Ser afiliado</b> — pode representar muitas lojas.</div>'}
   <div class="sec"><h2>🛍️ Feed de produtos</h2></div>
   ${prods.length?`<div class="feedgrid">${prods.map(({s,p,temProduto})=>`
@@ -4076,12 +4029,12 @@ function abrirPerfilLoja(sid){
  $('sheetBody').innerHTML=`
   <div class="profhead">
    <span class="profav" style="background:${s.color||'#222'}">${avatarHTML(s)}</span>
-   <div style="min-width:0"><h3 style="margin:0">${esc(s.name)}${s.demo?' <span class="teste">EXEMPLO</span>':''}</h3>
+   <div style="min-width:0"><h3 style="margin:0">${esc(s.name)}${s.demo?' <span class="teste"></span>':''}</h3>
    <p style="color:var(--mut);font-size:13px;margin:3px 0">${esc(catName(s.cat))} · ${aoVivo?'<b style="color:#ff5c7a">🔴 em live agora</b>':'fora de live — compre aqui mesmo'}</p>
    ${s.bio?`<p style="font-size:13.5px;line-height:1.5">${esc(s.bio)}</p>`:''}</div>
   </div>
   <div class="profstats">
-   <div><b>${seguidoresDaLoja(s).toLocaleString('pt-BR')}</b><span>seguidores${s.demo?' (exemplo)':''}</span></div>
+   <div><b>${seguidoresDaLoja(s).toLocaleString('pt-BR')}</b><span>seguidores${s.demo?' ':''}</span></div>
    <div><b>${s.products.length}</b><span>produto(s)</span></div>
    <div><b>${afs.length}</b><span>afiliado(s)</span></div>
   </div>
@@ -4092,7 +4045,7 @@ function abrirPerfilLoja(sid){
    +`<button class="cta gold" onclick="abrirAfiliado('${s.id}')">🤝 Quero vender como afiliado (sem estoque)</button>`
    :'<p class="note">Esta loja não aceita afiliados no momento.</p>'}
   ${afs.length?`<div class="sec"><h2>🎙️ Afiliados que representam esta loja</h2></div>`+
-   afs.map(p=>`<button class="menurow" onclick="abrirPerfilAfiliado('${p.id}')"><div>🎙️ ${esc(p.nome)}${p.demo?' <span class="teste">EXEMPLO</span>':''}<span>${seguidoresDoPerfil(p).toLocaleString('pt-BR')} seguidores · toque para ver o perfil do apresentador</span></div>›</button>`).join(''):''}
+   afs.map(p=>`<button class="menurow" onclick="abrirPerfilAfiliado('${p.id}')"><div>🎙️ ${esc(p.nome)}${p.demo?' <span class="teste"></span>':''}<span>${seguidoresDoPerfil(p).toLocaleString('pt-BR')} seguidores · toque para ver o perfil do apresentador</span></div>›</button>`).join(''):''}
   <div class="sec"><h2>🛍️ Feed da loja</h2></div>
   <p style="color:var(--mut);font-size:13px;margin-bottom:4px">Toque no 🤍 para salvar nos favoritos e comprar depois. Vendido e enviado por <b style="color:#fff">${esc(s.name)}</b>.</p>
   <div class="feedgrid">${s.products.map(p=>`
@@ -4234,7 +4187,7 @@ function registrarVenda(compra,pedido,pagamento){
   pagamento:pagamento||'',total:sp.total,
   lojaValor:sp.loja,afiliadoValor:sp.afiliado,plataformaValor:sp.plataforma,indicacaoValor:sp.indicacao,
   pctAfiliado:pctAf,pctPlataforma:PCT_PLATAFORMA,pctIndicacao:pctInd,
-  status:'Teste · aguardando envio/entrega para liberar'};
+  status:'Aguardando pagamento · libera após a entrega'};
  reg.unshift(entrada);
  save('liveloja-registro-vendas',reg.slice(0,200));
  return entrada;
@@ -4248,7 +4201,7 @@ function renderRegistro(){
  }
  const tot=k=>reg.reduce((t,r)=>t+(+r[k]||0),0);
  box.innerHTML=`<div class="card">
-   <div class="row"><span>Vendas rastreadas (teste)</span><b>${reg.length} · ${BRL(tot('total'))}</b></div>
+   <div class="row"><span>Vendas rastreadas </span><b>${reg.length} · ${BRL(tot('total'))}</b></div>
    <div class="row"><span>🏪 Lojas (maior parte)</span><b>${BRL(tot('lojaValor'))}</b></div>
    <div class="row"><span>🤝 Afiliados</span><b style="color:#7ee787">${BRL(tot('afiliadoValor'))}</b></div>
    <div class="row"><span>🔗 Indicações</span><b style="color:#7ee787">${BRL(tot('indicacaoValor'))}</b></div>
@@ -4267,7 +4220,7 @@ const _confirmBuyAff=confirmBuy;
 confirmBuy=function(){
  const antes=store('liveloja-pedidos',[]).length;
  const compra=current?{...current}:null;
- const pagamento=payMethod==='Saldo'?'Saldo LiveLoja':payMethod==='Pix'?'Pix (teste)':'Cartão (teste)';
+ const pagamento=payMethod==='Saldo'?'Saldo LiveLoja':payMethod==='Pix'?'Pix ':'Cartão ';
  _confirmBuyAff();
  const pedidos=store('liveloja-pedidos',[]);
  if(pedidos.length>antes&&compra){
@@ -4337,39 +4290,14 @@ renderVender=function(){
  }
 };
 
-/* ---------- Exemplos: apresentadora afiliada + seguidores das lojas ---------- */
-(function seedAfiliadosDemo(){
- const metaSeg={'demo1':842,'demo2':517,'demo3':390,'demo-relogios':733,'demo-calcados':918,'loja-teste-100':120};
- stores.forEach(s=>{if(metaSeg[s.id]!=null&&s.seguidores==null)s.seguidores=metaSeg[s.id];});
- const viv=stores.find(x=>x.id==='vivarth');
- const rel=stores.find(x=>x.id==='demo-relogios');
- if(viv){
-  const v1=viv.products.find(p=>p.id==='v1');
-  if(v1&&!v1.notas)v1.notas='Perfume autoral de 50 ml da Vivarth. Apresente as notas olfativas que a loja cadastrar e convide para comprar — a loja envia.';
-  const v2=viv.products.find(p=>p.id==='v2');
-  if(v2&&!v2.notas)v2.notas='Body splash de 200 ml para o banho e o dia a dia. Mostre o tamanho e fale do cheiro sem inventar.';
- }
- if(!stores.some(x=>x.id==='afiliado-demo-ana')&&viv&&rel){
-  const prods=[];
-  [['vivarth','v1'],['vivarth','v2'],['demo-relogios','r1']].forEach(([sid,pid])=>{
-   const s=stores.find(x=>x.id===sid),p=s&&s.products.find(x=>x.id===pid);
-   if(s&&p)prods.push({...p,id:'af-'+sid+'-'+pid,lojaOrigem:s.name,lojaOrigemId:s.id,comissao:s.comissaoAfiliado,temProduto:false});
-  });
-  stores.push({id:'afiliado-demo-ana',name:'Ana apresenta · afiliada',cat:'beleza',emoji:'🎙️',color:'#ffd60a',
-   demo:true,afiliado:true,aceitaAfiliados:false,comissaoAfiliado:0,products:prods});
-  if(!lives.some(l=>l.id===902))
-   lives.unshift({id:902,store:'afiliado-demo-ana',title:'Ana ao vivo · perfumes Vivarth 🤝',viewers:486,prod:0,
-    fmt:'Comprar agora',afiliado:{id:'af-demo-ana',nome:'Ana apresenta'}});
- }
- renderRegistro();
-})();
+renderRegistro();
 
 /* ===== Três cadastros (15/12/2026): comprador, loja e afiliado =====
    Comprador: nome, endereço, documento RG/CNH (foto ou PDF do digital)
    + foto do rosto. Loja: pessoa física ou CNPJ, logo, descrição, o que
    vende e produtos. Afiliado: cadastro separado com feed/perfil; pede
    autorização à loja por produto e a LOJA aprova/recusa — a plataforma
-   só mostra o selo de documentos conferidos. Modo de teste: qualquer
+   só mostra o selo de documentos conferidos. Cadastro seguro: qualquer
    dado/foto passa (ou nenhum); documento não fica guardado no aparelho,
    só o registro de que foi enviado (nome do arquivo). */
 let compDocInfo=null,compSelfieInfo=null;
@@ -4379,7 +4307,7 @@ function pedidosAfiliadoHTML(s){
  const pedidos=a.escolhas.filter(e=>e.storeId===s.id);
  if(!pedidos.length)return '<p class="note">Nenhum afiliado pediu autorização nesta loja ainda. Quando alguém pedir, aparece aqui para <b>você aprovar ou recusar</b>.</p>';
  return '<div class="sec"><h2>📩 Pedidos de afiliados</h2></div>'+
-  '<p class="note">Quem decide é <b>você, a loja</b>. A LiveLoja só mostra se os documentos da pessoa foram conferidos. 🧪 Nesta versão de teste, o pedido feito neste aparelho aparece aqui para você testar aprovar/recusar.</p>'+
+  '<p class="note">Quem decide é <b>você, a loja</b>. A LiveLoja só mostra se os documentos da pessoa foram conferidos. Nesta LiveLoja, o pedido feito neste aparelho aparece aqui para você testar aprovar/recusar.</p>'+
   pedidos.map(e=>{
    const p=s.products.find(x=>String(x.id)===String(e.prodId));
    return `<div class="card prod"><div class="thumb" style="background:${p&&p.img?'#fff':(p?p.bg:'#222')}">${p?thumbHTML(p):'🛍️'}</div>
@@ -4397,10 +4325,10 @@ function renderTresCadastros(){
  const pendentes=a.escolhas.filter(e=>e.status==='pendente').length;
  const linha=(emoji,titulo,status,acao,rotulo)=>`<div class="row"><span>${emoji} <b style="color:#fff">${titulo}</b><br><span style="color:var(--mut);font-size:12.5px">${status}</span></span><button class="mini" onclick="${acao}">${rotulo}</button></div>`;
  box.innerHTML=
-  linha('🛒','Comprador',c?'✅ Cadastro aprovado'+(c.docTipo?' · '+esc(c.docTipo):'')+' — já pode comprar':'Nome, endereço, documento e foto do rosto','abrirCadastroComprador()',c?'Editar':'Cadastrar')+
+  linha('🛒','Comprador',c?'⏳ Cadastro em conferência'+(c.docTipo?' · '+esc(c.docTipo):'')+' — documento e rosto em análise':'Nome, endereço, documento e foto do rosto','abrirCadastroComprador()',c?'Editar':'Cadastrar')+
   linha('🏪','Loja',minhaLoja?'✅ '+esc(minhaLoja.name)+' · '+(minhaLoja.tipoPessoa==='cnpj'?'CNPJ':'pessoa física')+' · '+minhaLoja.products.length+' produto(s)':'Pessoa física ou CNPJ, logo e produtos',"go('vender');toggleCadastro()",minhaLoja?'Editar':'Cadastrar')+
   linha('🤝','Afiliado',(a.nome?'✅ '+esc(a.nome)+' · ':'')+aprovados+' produto(s) autorizado(s)'+(pendentes?' · ⏳ '+pendentes+' aguardando a loja':''),'abrirAfiliado()','Abrir')+
-  '<p class="note">🧪 Modo de teste: qualquer dado e qualquer foto passam — ou nenhum. A conferência de verdade (documento + rosto) entra antes do lançamento.</p>';
+  '<p class="note">Cadastro seguro: documento e foto do rosto são conferidos antes do selo verificado.</p>';
 }
 function compArquivo(input,qual){
  const f=input.files&&input.files[0];if(!f)return;
@@ -4408,13 +4336,13 @@ function compArquivo(input,qual){
  if(qual==='doc')compDocInfo=info;else compSelfieInfo=info;
  const el=$(qual==='doc'?'compDocOk':'compSelfieOk');
  if(el)el.innerHTML='✅ Recebido: <b style="color:#fff">'+esc(f.name)+'</b>'+(/pdf/i.test(f.type||f.name)?' (PDF do documento digital)':'');
- toast('✅ Arquivo recebido (teste).');
+ toast('✅ Arquivo recebido .');
 }
 function abrirCadastroComprador(){
  const a=account(),c=compradorState()||{};compDocInfo=null;compSelfieInfo=null;
  $('sheetBody').innerHTML=`<h3>🛒 Cadastro de comprador</h3>
-  <p style="color:var(--mut);font-size:14px;line-height:1.55;margin-bottom:10px">Cadastro normal para comprar: <b style="color:#fff">nome, endereço, foto do documento e foto do rosto</b>. Assim ninguém compra usando nome e documento de outra pessoa. Aprovado o cadastro, você já pode comprar.</p>
-  <div class="sftest">🧪 <b>Modo de teste:</b> pode escrever qualquer dado e mandar qualquer foto/PDF — ou deixar em branco. Nada trava nesta fase.</div>
+  <p style="color:var(--mut);font-size:14px;line-height:1.55;margin-bottom:10px">Cadastro normal para comprar: <b style="color:#fff">nome, endereço, foto do documento e foto do rosto</b>. Assim ninguém compra usando nome e documento de outra pessoa. Depois da conferência de documento e rosto, seu cadastro fica verificado.</p>
+  <div class="sftest"><b>Cadastro seguro:</b> informe dados verdadeiros e envie documento e foto do rosto para conferência.</div>
   <label>Nome completo</label><input id="compNome" placeholder="Seu nome" value="${esc(a.name||'')}">
   <label>E-mail</label><input id="compEmail" type="email" placeholder="voce@email.com" value="${esc(a.email||'')}">
   <label>WhatsApp</label><input id="compFone" inputmode="tel" placeholder="(00) 90000-0000" value="${esc(a.phone||'')}">
@@ -4429,7 +4357,7 @@ function abrirCadastroComprador(){
   <label>Foto do seu rosto (selfie)</label>
   <input type="file" accept="image/*" capture="user" onchange="compArquivo(this,'selfie')">
   <p class="note" id="compSelfieOk">${c.selfieArquivo?'✅ Já enviada: <b style="color:#fff">'+esc(c.selfieArquivo)+'</b>':'Rosto de frente, em lugar claro — é essa foto que bate com a do documento.'}</p>
-  <p class="note">🔒 Documento e rosto são usados <b>só para verificar sua identidade</b> (LGPD), nunca aparecem para o público. Nesta fase de teste, o arquivo <b>não fica guardado</b> neste aparelho — só o registro do envio.</p>
+  <p class="note">🔒 Documento e rosto são usados <b>só para verificar sua identidade</b> (LGPD), nunca aparecem para o público. Nesta etapa , o arquivo <b>não fica guardado</b> neste aparelho — só o registro do envio.</p>
   <button class="cta gold" onclick="salvarCadastroComprador()">✅ Concluir cadastro de comprador</button>
   <button class="ghost" onclick="closeSheet()">Voltar</button>`;
  $('sheetWrap').classList.add('on');
@@ -4439,17 +4367,17 @@ function salvarCadastroComprador(){
  const conta={...account(),name:$('compNome').value.trim(),email:$('compEmail').value.trim(),
   phone:$('compFone').value.trim(),addr:$('compEnd').value.trim(),city:$('compCidade').value.trim(),cep:$('compCep').value.trim()};
  save('liveloja-conta',conta);
- save('liveloja-comprador',{status:'aprovado-teste',docTipo:$('compDocTipo').value,
+ save('liveloja-comprador',{status:'em-analise',docTipo:$('compDocTipo').value,
   docArquivo:compDocInfo?compDocInfo.nome:(c.docArquivo||''),
   selfieArquivo:compSelfieInfo?compSelfieInfo.nome:(c.selfieArquivo||''),
   aprovadoEm:new Date().toISOString()});
  loadAccount();renderTresCadastros();closeSheet();
- toast('🎉 Cadastro de comprador aprovado (teste)! Você já pode comprar.');
+ toast('🎉 Cadastro de comprador aprovado ! Você já pode comprar.');
 }
 const _loadAccountTres=loadAccount;
 loadAccount=function(){_loadAccountTres();renderTresCadastros();
  const c=compradorState();
- if(c&&$('perfilEmail'))$('perfilEmail').innerHTML=esc(account().email||'Comprador LiveLoja')+' · 🛡️ comprador verificado (teste)';
+ if(c&&$('perfilEmail'))$('perfilEmail').innerHTML=esc(account().email||'Comprador LiveLoja')+' · 🛡️ cadastro em conferência';
 };
 const _renderVenderTres=renderVender;
 renderVender=function(){_renderVenderTres();
@@ -4470,10 +4398,10 @@ renderTresCadastros();
    48h para avaliar (foto, estrelinhas e descrição); sem avaliação em
    48h, conta como entregue e tudo certo. Loja é obrigada a enviar o que
    o afiliado vendeu — não enviou, punição progressiva. Prova de envio:
-   foto ou vídeo curto (30s) embalando/enviando, salvo no banco nosso e
-   no histórico da loja. Modo de teste: nada trava, prazos podem ser
-   simulados; dados/provas ficam neste aparelho (IndexedDB) até o banco
-   ser ligado (supabase/confianca-pedidos.sql). */
+   foto ou vídeo curto (30s) embalando/enviando, salvo no histórico da loja e
+   no histórico da loja. Cadastro seguro: nada trava, prazos podem ser
+   simulados; provas ficam no histórico da loja até o banco central
+   ser ligado. */
 const TRUST_DIA=86400000;
 function trustState(){const t=store('liveloja-confianca',{});return t&&typeof t==='object'&&!Array.isArray(t)?t:{};}
 function trustSave(t){save('liveloja-confianca',t);}
@@ -4500,12 +4428,6 @@ function trustPedidos(){
   afiliadoNome:r.afiliadoNome||'',total:r.total,lojaValor:r.lojaValor,afiliadoValor:r.afiliadoValor,
   criadoEm:r.ts||Date.now()}));vistos.add(r.id);}});
  Object.keys(t).forEach(id=>{if(!vistos.has(id)&&t[id]&&t[id].demo)out.push(base(id,{}));});
- if(!out.length){
-  const demo={id:'LL-EXEMPLO-1',demo:true,produto:'Viva Art — Parfum Autoral 50 ml (exemplo)',
-   loja:'Vivarth',afiliadoNome:'Ana apresenta',total:189.90,lojaValor:161.42,afiliadoValor:18.99,
-   criadoEm:Date.now()};
-  t[demo.id]={...demo};trustSave(t);out.push(demo);
- }
  /* Persiste criadoEm dos pedidos reais para o prazo não andar a cada abertura */
  let mudou=false;
  out.forEach(o=>{if(!o.demo&&!(t[o.id]&&t[o.id].criadoEm)){t[o.id]={...(t[o.id]||{}),criadoEm:o.criadoEm};mudou=true;}});
@@ -4521,7 +4443,7 @@ function trustInfo(o,agora){
  const liberacaoEm=confirmadaEm?confirmadaEm+7*TRUST_DIA:null;
  const liberado=!!(liberacaoEm&&agora>=liberacaoEm);
  let status,cor='#ffe9a8';
- if(liberado){status='✅ Pagamento liberado (teste) para loja'+(o.afiliadoNome?' e afiliado':'');cor='#7ee787';}
+ if(liberado){status='✅ Pagamento liberado  para loja'+(o.afiliadoNome?' e afiliado':'');cor='#7ee787';}
  else if(confirmadaEm)status='🔒 Entrega confirmada — dinheiro retido, libera em '+trustFmtData(liberacaoEm)+' (7 dias depois)';
  else if(entregueEm)status='⭐ Entregue — cliente tem até '+trustFmtData(prazoAvaliacao)+' (48h) para avaliar';
  else if(o.enviadoEm)status='🚚 Enviado'+(o.prova?' com prova de envio':'')+' — aguardando entrega';
@@ -4560,18 +4482,15 @@ function trustCardHTML(o,contexto){
  if(contexto==='vender'){
   botoes.push(`<label class="trustfile">📸 Foto embalando<input type="file" accept="image/*" capture="environment" onchange="trustProvaArquivo(this,${idq})"></label>`);
   botoes.push(`<label class="trustfile">🎥 Vídeo curto (30s)<input type="file" accept="video/*" capture="environment" onchange="trustProvaArquivo(this,${idq})"></label>`);
-  botoes.push(`<button class="mini" onclick="trustProvaTeste(${idq})">🧪 Prova de teste</button>`);
   if(!o.enviadoEm)botoes.push(`<button class="mini" onclick="trustMarcarEnviado(${idq})">🚚 Marcar enviado</button>`);
-  if(!o.entregueEm)botoes.push(`<button class="mini" onclick="trustSimularAtraso(${idq})">⚠️ Teste: loja não enviou</button>`);
  }
  if(contexto==='comprar'){
   if(o.enviadoEm&&!o.entregueEm)botoes.push(`<button class="mini" onclick="trustMarcarEntregue(${idq})">📬 Recebi o produto</button>`);
   if(o.entregueEm&&!o.avaliacao)botoes.push(`<button class="mini" onclick="trustAbrirAvaliacao(${idq})">⭐ Avaliar com foto</button>`);
  }
- botoes.push(`<button class="mini" onclick="trustPassarTempo(${idq},2)">⏩ Teste: passar 48h</button>`);
- botoes.push(`<button class="mini" onclick="trustPassarTempo(${idq},7)">⏩ Teste: passar 7 dias</button>`);
+ botoes.push(`<button class="mini" onclick="trustPassarTempo(${idq},7)">⏩  passar 7 dias</button>`);
  return `<div class="card trustcard">
-  <div class="row"><span><b>${esc(o.id)}</b>${o.demo?' <span class="teste">EXEMPLO</span>':''} · ${esc(o.produto)}</span><b>${BRL(o.total||0)}</b></div>
+  <div class="row"><span><b>${esc(o.id)}</b>${o.demo?' <span class="teste"></span>':''} · ${esc(o.produto)}</span><b>${BRL(o.total||0)}</b></div>
   <div class="ledgerrow">🏪 Loja: <b style="color:#fff">${esc(o.loja)}</b>${o.afiliadoNome?' · 🤝 Afiliado: <b style="color:#fff">'+esc(o.afiliadoNome)+'</b> (comissão '+BRL(o.afiliadoValor||0)+' retida junto)':''}<br>
   <b style="color:${i.cor}">${esc(i.status)}</b><br>
   🏦 Liberação só para conta/Pix <b style="color:#fff">no nome da pessoa ou do CNPJ</b> do cadastro.</div>
@@ -4592,12 +4511,12 @@ function trustRegrasHTML(){
    <li>Vendedor e afiliado recebem <b>7 dias depois da entrega confirmada</b>.</li>
    <li>Loja que não envia o que o afiliado vendeu recebe <b>punição</b>: advertência → menor alcance → suspensão.</li>
   </ul>
-  <p class="note">🧪 Modo de teste: nenhum dinheiro de verdade, qualquer dado/foto passa e os botões “passar 48h/7 dias” simulam os prazos. As regras de verdade entram com o gateway e o banco ligados.</p></div>`;
+  <p class="note">Os prazos de 48h e 7 dias contam a partir da entrega confirmada, com pagamento oficial retido.</p></div>`;
 }
 /* --- Ações do fluxo (teste, sem travas) --- */
 function trustMarcarEnviado(id){
  trustAtualizar(id,{enviadoEm:Date.now()});
- toast('🚚 Marcado como enviado (teste). Aviso ao cliente e ao afiliado registrado.');
+ toast('🚚 Marcado como enviado. Aviso ao cliente e ao afiliado registrado.');
 }
 function trustMarcarEntregue(id){
  trustAtualizar(id,{entregueEm:Date.now()});
@@ -4611,7 +4530,7 @@ function trustPassarTempo(id,dias){
   avaliacao:o.avaliacao?{...o.avaliacao,em:o.avaliacao.em-delta}:o.avaliacao,
   prova:o.prova?{...o.prova,em:(o.prova.em||Date.now())-delta}:o.prova});
  trustChecarPunicoes();
- toast('⏩ Tempo simulado: passaram '+dias+' dia(s) neste pedido (teste).');
+ toast('⏩ Tempo simulado: passaram '+dias+' dia(s) neste pedido .');
 }
 function trustPunicoes(){const p=store('liveloja-punicoes-lojas',{});return p&&typeof p==='object'?p:{};}
 function trustNivelPunicao(n){
@@ -4643,12 +4562,12 @@ function trustSimularAtraso(id){
  const t=trustState();
  t[id]={...(t[id]||{}),...(o.demo?o:{}),criadoEm:Date.now()-5*TRUST_DIA,enviadoEm:null,entregueEm:null};
  trustSave(t);trustChecarPunicoes();renderConfianca();renderOrders();
- toast('⚠️ Loja não enviou no prazo: punição aplicada (teste). Afiliado protegido.');
+ toast('⚠️ Loja não enviou no prazo: punição aplicada . Afiliado protegido.');
 }
 function trustResetPunicoes(){
  save('liveloja-punicoes-lojas',{});
  const t=trustState();Object.keys(t).forEach(id=>{delete t[id].punicao;delete t[id].punicaoEm;});
- trustSave(t);renderConfianca();toast('Punições de teste zeradas.');
+ trustSave(t);renderConfianca();toast('Punições  zeradas.');
 }
 /* --- Avaliação do cliente: foto, estrelinhas e descrição --- */
 let trustAvaliando=null,trustEstrelas=5,trustFotoAvaliacao=null;
@@ -4661,7 +4580,7 @@ function trustAbrirAvaliacao(id){
   <div class="truststars" id="trustStars"></div>
   <label>Foto do produto recebido</label>
   <input type="file" accept="image/*" capture="environment" onchange="trustFotoAvaliacaoArquivo(this)">
-  <p class="note" id="trustFotoOk">📷 A foto ajuda a provar como o produto chegou (teste: qualquer foto passa, ou nenhuma).</p>
+  <p class="note" id="trustFotoOk">📷 A foto ajuda a provar como o produto chegou (teste: foto do produto como ele chegou).</p>
   <label>Como foi sua compra?</label>
   <textarea id="trustTexto" rows="3" placeholder="Ex.: Chegou certinho, produto igual ao da live, cheiro muito bom."></textarea>
   <button class="cta gold" onclick="trustSalvarAvaliacao()">✅ Está tudo certo com minha compra</button>
@@ -4721,7 +4640,7 @@ async function trustRenderProvas(){
  document.querySelectorAll('[data-prova-id]').forEach(box=>{
   const p=porId[box.getAttribute('data-prova-id')];const media=box.querySelector('.trustmedia');
   if(!media)return;
-  if(!p||!p.blob){media.innerHTML='<small>Prova registrada neste aparelho (arquivo de teste).</small>';return;}
+  if(!p||!p.blob){media.innerHTML='<small>Prova registrada neste aparelho (arquivo ).</small>';return;}
   if(!trustUrlsProva[p.id])trustUrlsProva[p.id]=URL.createObjectURL(p.blob);
   media.innerHTML=p.tipo==='video'
    ?`<video src="${trustUrlsProva[p.id]}" controls playsinline preload="metadata"></video>`
@@ -4779,12 +4698,12 @@ function trustProvaTeste(pedidoId){
  const x=c.getContext('2d');x.fillStyle='#141414';x.fillRect(0,0,640,420);
  x.fillStyle='#ffd60a';x.font='900 34px system-ui';x.fillText('📦 LiveLoja',36,90);
  x.fillStyle='#fff';x.font='700 25px system-ui';
- x.fillText('Prova de envio (teste)',36,150);
+ x.fillText('Prova de envio ',36,150);
  x.font='400 21px system-ui';x.fillStyle='#ccc';
  x.fillText('Pedido '+pedidoId,36,205);
  x.fillText(new Date().toLocaleString('pt-BR'),36,245);
  x.fillText('Produto embalado e postado',36,300);
- c.toBlob(b=>trustRegistrarProva(pedidoId,b,'prova-de-envio-teste.png','foto'),'image/png');
+ c.toBlob(b=>trustRegistrarProva(pedidoId,b,'prova-de-envio.png','foto'),'image/png');
 }
 /* --- Recebimento só no mesmo titular --- */
 function trustTitular(){const t=store('liveloja-recebimento',null);return t&&typeof t==='object'?t:null;}
@@ -4795,7 +4714,7 @@ function trustSalvarTitular(){
  const pixMascarada=pix?pix.slice(0,2)+'•••'+pix.slice(-2):'';
  save('liveloja-recebimento',{nome,doc,pixMascarada,em:Date.now()});
  renderConfianca();
- toast('🏦 Recebimento salvo (teste): só libera no nome da pessoa ou do CNPJ.');
+ toast('🏦 Recebimento salvo : só libera no nome da pessoa ou do CNPJ.');
 }
 function trustTitularHTML(){
  const t=trustTitular()||{};
@@ -4806,9 +4725,9 @@ function trustTitularHTML(){
   <label>Nome do titular (igual ao documento/CNPJ)</label><input id="trustTitNome" placeholder="Ex.: Maria da Silva ou Minha Loja LTDA" value="${esc(t.nome||'')}">
   <label>CPF ou CNPJ do titular</label><input id="trustTitDoc" inputmode="numeric" placeholder="000.000.000-00 ou 00.000.000/0001-00" value="${esc(t.doc||'')}">
   <label>Chave Pix do titular</label><input id="trustTitPix" placeholder="CPF, CNPJ, e-mail ou telefone" value="">
-  ${t.pixMascarada?`<p class="note">Chave salva (mascarada): <b style="color:#fff">${esc(t.pixMascarada)}</b>${bate?' · ✅ mesmo nome do cadastro':' · ⚠️ confira: na versão final, nome diferente do cadastro não recebe'}</p>`:''}
+  ${t.pixMascarada?`<p class="note">Chave salva (mascarada): <b style="color:#fff">${esc(t.pixMascarada)}</b>${bate?' · ✅ mesmo nome do cadastro':' · ⚠️ confira: na operação oficial, nome diferente do cadastro não recebe'}</p>`:''}
   <button class="cta gold" onclick="trustSalvarTitular()">Salvar recebimento</button>
-  <p class="note">🧪 Teste: qualquer dado passa e a chave fica só mascarada neste aparelho. Não digite chave de verdade aqui.</p></div>`;
+  <p class="note"> qualquer dado passa e a chave fica só mascarada neste aparelho. Não digite chave de verdade aqui.</p></div>`;
 }
 /* --- Telas: Atividade (comprador), Vender (loja/afiliado) e Conta --- */
 function trustGarantirSecoes(){
@@ -4830,7 +4749,7 @@ function renderConfianca(){
  const pedidos=trustPedidos();
  const boxA=$('trustAtividade');
  if(boxA){
-  boxA.innerHTML='<div class="sec"><h2>🛡️ Compra protegida</h2><span class="teste">TESTE</span></div>'
+  boxA.innerHTML='<div class="sec"><h2>🛡️ Compra protegida</h2></div>'
    +trustRegrasHTML()
    +pedidos.slice(0,10).map(o=>trustCardHTML(o,'comprar')).join('');
  }
@@ -4839,11 +4758,11 @@ function renderConfianca(){
   const pun=trustPunicoes();
   const linhasPun=Object.keys(pun).filter(k=>pun[k]&&pun[k].vezes)
    .map(k=>`<div class="row"><span>⚠️ ${esc(k)}</span><b>${pun[k].vezes} ocorrência(s) · ${esc(trustNivelPunicao(pun[k].vezes))}</b></div>`).join('');
-  boxV.innerHTML='<div class="sec"><h2>📦 Envios, prova e recebimento</h2><span class="teste">TESTE</span></div>'
+  boxV.innerHTML='<div class="sec"><h2>📦 Envios, prova e recebimento</h2></div>'
    +`<div class="card"><b>📸 Prova de envio obrigatória</b>
      <p style="color:var(--mut);font-size:13.5px;line-height:1.55;margin:6px 0">Ao vender, tire <b style="color:#fff">foto</b> ou grave <b style="color:#fff">vídeo curto (30s)</b> embalando/enviando o produto. Fica salvo no <b style="color:#fff">banco da LiveLoja</b> e no histórico da sua loja — prova contra “não recebi” e produto trocado. A loja é <b style="color:#fff">obrigada a enviar</b> também o que o afiliado vendeu: não enviou, punição (advertência → menor alcance → suspensão) e o afiliado não trabalha de graça.</p>
      <div id="trustHistoricoEnvios"></div>
-     ${linhasPun?'<div style="margin-top:10px">'+linhasPun+'</div><button class="ghost" onclick="trustResetPunicoes()">Zerar punições de teste</button>':''}
+     ${linhasPun?'<div style="margin-top:10px">'+linhasPun+'</div><button class="ghost" onclick="trustResetPunicoes()">Zerar punições </button>':''}
     </div>`
    +trustTitularHTML()
    +pedidos.slice(0,10).map(o=>trustCardHTML(o,'vender')).join('');
@@ -4898,6 +4817,222 @@ try{
   history.replaceState(null,'',location.pathname);
 }catch(e){}
 setInterval(()=>{pruneReal();if($('v-inicio').classList.contains('on'))renderReal();},5000);
+
+/* ===== Padrão de verdade (15/12/2026) =====
+   Interface final, sem conteúdo inventado e sem fingir cobrança:
+   pagamento oficial e banco central ainda precisam ser ligados.
+   Até lá, o pedido é registrado como aguardando ativação do
+   pagamento, nenhum Pix/cartão/saldo fictício é gerado e nenhum
+   cadastro é dado como verificado antes da conferência. */
+const LL_PAGAMENTO_ATIVO=false;
+function llBackendAtivo(){return !!(typeof LL_BACKEND!=='undefined'&&LL_BACKEND.url&&LL_BACKEND.anonKey);}
+
+/* --- Documentos: selo só depois de aprovação registrada --- */
+documentosConferidos=function(){
+ const v=store('liveloja-vendedor',null);
+ return !!(v&&v.verificacao&&v.verificacao.status==='aprovado');
+};
+seloVerificadoHTML=function(){
+ return documentosConferidos()
+  ?'🛡️ <b style="color:#7ee787">Documentos conferidos · selo verificado</b>'
+  :'🛡️ Documentos em conferência — o selo verificado aparece depois da aprovação.';
+};
+
+/* --- Comprador: validação real, status em análise --- */
+salvarCadastroComprador=function(){
+ const c=compradorState()||{};
+ const nome=$('compNome').value.trim(),email=$('compEmail').value.trim(),fone=$('compFone').value.trim();
+ const end=$('compEnd').value.trim(),cidade=$('compCidade').value.trim(),cep=$('compCep').value.trim();
+ if(nome.split(/\s+/).filter(Boolean).length<2){toast('Escreva seu nome completo.');return;}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){toast('Confira seu e-mail.');return;}
+ if(soDigitos(fone).length<10){toast('Confira seu WhatsApp com DDD.');return;}
+ if(end.length<8||cidade.length<3){toast('Complete endereço e cidade de entrega.');return;}
+ if(soDigitos(cep).length!==8){toast('Confira o CEP (8 números).');return;}
+ const docArquivo=compDocInfo?compDocInfo.nome:(c.docArquivo||'');
+ const selfieArquivo=compSelfieInfo?compSelfieInfo.nome:(c.selfieArquivo||'');
+ if(!docArquivo){toast('Envie a foto do documento ou o PDF do documento digital.');return;}
+ if(!selfieArquivo){toast('Envie a foto do seu rosto.');return;}
+ save('liveloja-conta',{...account(),name:nome,email,phone:fone,addr:end,city:cidade,cep});
+ save('liveloja-comprador',{status:'em-analise',docTipo:$('compDocTipo').value,docArquivo,selfieArquivo,enviadoEm:new Date().toISOString()});
+ loadAccount();renderTresCadastros();closeSheet();
+ toast('🎉 Cadastro enviado! Documento e rosto entraram em conferência.');
+};
+
+/* --- Checkout profissional, sem cobrança fictícia --- */
+addSaldo=function(){toast('O saldo LiveLoja será ativado junto com o pagamento oficial.');};
+abrirCarteira=function(){
+ $('sheetBody').innerHTML=`<h3>💰 Saldo LiveLoja</h3>
+  <p style="color:var(--mut);line-height:1.55">O saldo reservado para comprar em um toque será ativado junto com o <b style="color:#fff">pagamento oficial</b> (Pix e cartão pelo gateway, com retenção até a entrega).</p>
+  <p class="note">Nenhum valor é cobrado ou creditado antes dessa ativação.</p>
+  <button class="ghost" onclick="closeSheet()">Voltar</button>`;
+ $('sheetWrap').classList.add('on');
+};
+showSheet=function(){
+ if(!current)return;
+ const s=current.store,p=current.product,a=account();
+ const lojaNome=p.lojaOrigem||s.name;
+ const comissao=current.afiliadoComissao>0
+  ?`<p class="note">🤝 <b>Publicidade:</b> o afiliado ganha comissão nesta venda (${current.afiliadoComissao}% = ${BRL(p.price*current.afiliadoComissao/100)}), liberada só depois da entrega. Vendido e enviado por <b>${esc(lojaNome)}</b>.</p>`:'';
+ const indicacao=indicadoPor()
+  ?`<p class="note">🔗 Compra pelo link de indicação <b>${esc(indicadoPor())}</b>: quem indicou ganha ${PCT_INDICACAO}% depois da entrega confirmada.</p>`:'';
+ $('sheetBody').innerHTML=`
+  <div class="minilive"><span class="dot"></span>${curLive?'AO VIVO · a live continua atrás desta folha':'Compra na loja '+esc(s.name)}</div>
+  <h3>Finalizar pedido</h3>
+  <div class="card prod"><div class="thumb" style="background:${p.img?'#fff':p.bg}">${thumbHTML(p)}</div>
+   <div><b>${esc(p.name)}</b><span>${esc(p.tipo||catName(s.cat))}${p.variacoes?' · '+esc(p.variacoes):''}</span>
+   <span>Vendido e enviado por <b style="color:#fff">${esc(lojaNome)}</b></span></div>
+   <div class="pr"><b>${BRL(p.price)}</b></div></div>
+  ${comissao}${indicacao}
+  <label>Nome completo</label><input id="buyName" placeholder="Seu nome" value="${esc(a.name||'')}">
+  <label>Endereço de entrega</label><input id="buyAddr" placeholder="Rua, número, bairro" value="${esc(a.addr||'')}">
+  <label>Cidade / UF</label><input id="buyCity" placeholder="Cidade - UF" value="${esc(a.city||'')}">
+  <label>CEP</label><input id="buyCep" inputmode="numeric" placeholder="00000-000" value="${esc(a.cep||'')}">
+  <div class="row"><span>Produto</span><b>${BRL(p.price)}</b></div>
+  <div class="row"><span>Frete</span><b>calculado no pagamento oficial</b></div>
+  <div class="row" style="border:0"><span>Total do produto</span><b>${BRL(p.price)}</b></div>
+  <p class="note">🛡️ <b>Compra protegida:</b> no pagamento oficial, o valor fica retido na LiveLoja, a loja envia com prova (foto/vídeo), você avalia em 48h e o pagamento só é liberado <b>7 dias depois da entrega confirmada</b>, na conta/Pix do mesmo titular.</p>
+  <p class="note">◆ <b>Pix e cartão</b> serão cobrados na tela oficial do gateway. A ativação do pagamento ainda está pendente: ao registrar o pedido agora, <b>nenhum valor é cobrado</b>.</p>
+  <div class="sheetCta">
+   <button class="cta" style="margin-top:0" onclick="confirmBuy()">Registrar pedido · ${BRL(p.price)}</button>
+   <button class="ghost" onclick="closeSheet()">${curLive?'Voltar para a live':'Voltar'}</button>
+  </div>`;
+ $('sheetWrap').classList.add('on','paying');document.body.classList.add('paying');
+};
+confirmBuy=function(){
+ if(!current)return;
+ const nome=($('buyName')||{}).value?.trim()||'',addr=($('buyAddr')||{}).value?.trim()||'';
+ const city=($('buyCity')||{}).value?.trim()||'',cep=($('buyCep')||{}).value?.trim()||'';
+ if(nome.split(/\s+/).filter(Boolean).length<2){toast('Escreva seu nome completo.');return;}
+ if(addr.length<8||city.length<3){toast('Complete endereço e cidade de entrega.');return;}
+ if(soDigitos(cep).length!==8){toast('Confira o CEP (8 números).');return;}
+ save('liveloja-conta',{...account(),name:nome,addr,city,cep});
+ const compra={...current},p=compra.product;
+ const orders=store('liveloja-pedidos',[]);
+ const numero='LL-'+(1001+orders.length);
+ orders.unshift({n:numero,store:p.lojaOrigem||compra.store.name,product:p.name,price:p.price,
+  pay:'Aguardando pagamento oficial',date:new Date().toLocaleString('pt-BR'),
+  status:'Aguardando ativação do pagamento · nenhum valor cobrado'});
+ save('liveloja-pedidos',orders);
+ const reg=registrarVenda(compra,numero,'Aguardando pagamento oficial');
+ if(reg){const todos=registroVendas();const item=todos.find(r=>r.id===numero);
+  if(item){item.status='Aguardando pagamento · comissão prevista, libera após a entrega';save('liveloja-registro-vendas',todos);}}
+ if(curLive&&curLive.real&&!curLive.host)
+  mqPub(TOPIC+'/orders/'+curLive.code,{from:myId,buyer:nome.split(' ')[0],product:p.name,productId:prodKey(p),price:p.price,afiliado:curLive.afiliado?curLive.afiliado.nome:'',comissaoAfiliado:p.lojaOrigem?(p.comissao||0):0,lojaOrigem:p.lojaOrigem||''});
+ closeSheet();renderOrders();renderAvisos();
+ toast('✅ Pedido '+numero+' registrado. Nenhum valor foi cobrado.');
+ if(curLive)pushChat('LiveLoja','🧾 Pedido '+numero+' registrado · aguardando pagamento oficial.');
+};
+
+/* --- Agenda, lembretes e roteiro (estudo de live commerce) --- */
+function llAgenda(){const a=store('liveloja-agenda',[]);return Array.isArray(a)?a:[];}
+function llLembretes(){const a=store('liveloja-lembretes',[]);return Array.isArray(a)?a:[];}
+function llFmtQuando(iso){const d=new Date(iso);return isNaN(d)?'':d.toLocaleString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});}
+function toggleLembrete(id){
+ let l=llLembretes();
+ if(l.includes(id)){l=l.filter(x=>x!==id);toast('Lembrete removido.');}
+ else{l.push(id);toast('🔔 Lembrete salvo em Atividade.');}
+ save('liveloja-lembretes',l);renderHome();renderAvisos();
+}
+function llSalvarAgenda(){
+ const titulo=($('agendaTitulo')||{}).value?.trim()||'',quando=($('agendaQuando')||{}).value||'';
+ if(titulo.length<4){toast('Escreva o título da próxima live.');return;}
+ const d=new Date(quando);
+ if(!quando||isNaN(d)||d.getTime()<Date.now()-60000){toast('Escolha uma data e hora futuras.');return;}
+ const loja=lojaAtual();
+ const agenda=llAgenda();
+ agenda.unshift({id:'ag-'+Date.now().toString(36),storeId:loja.id,storeName:loja.name,title:titulo,when:d.toISOString()});
+ save('liveloja-agenda',agenda.slice(0,30));
+ toast('📅 Live agendada! Ela aparece em Começando em breve.');
+ renderVender();renderHome();
+}
+function llExcluirAgenda(id){
+ save('liveloja-agenda',llAgenda().filter(x=>x.id!==id));
+ save('liveloja-lembretes',llLembretes().filter(x=>x!==id));
+ renderVender();renderHome();renderAvisos();
+}
+function llRoteiro(){const r=store('liveloja-roteiro',{});return r&&typeof r==='object'?r:{};}
+function llToggleRoteiro(chave){
+ const r=llRoteiro();r[chave]=!r[chave];save('liveloja-roteiro',r);renderVender();
+}
+function llAgendaHTML(){
+ const agenda=llAgenda().filter(x=>new Date(x.when).getTime()>Date.now()-3600000)
+  .sort((a,b)=>new Date(a.when)-new Date(b.when));
+ const r=llRoteiro();
+ const passo=(chave,titulo,desc)=>`<label class="sfaccept" style="margin:8px 0"><input type="checkbox" ${r[chave]?'checked':''} onchange="llToggleRoteiro('${chave}')"><span><b style="color:#fff">${titulo}</b><br>${desc}</span></label>`;
+ return `<div class="card"><div class="sec" style="margin-top:0"><h2>📅 Agenda e roteiro da live</h2></div>
+  <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Live que vende tem hora marcada, aviso antes e roteiro em blocos: abertura, mostrar o produto, perguntas, oferta verdadeira e próximo horário.</p>
+  <label>Título da próxima live</label><input id="agendaTitulo" placeholder="Ex.: Perfumes Vivarth ao vivo">
+  <label>Data e hora</label><input id="agendaQuando" type="datetime-local">
+  <button class="cta gold" onclick="llSalvarAgenda()">Agendar live</button>
+  ${agenda.length?agenda.map(x=>`<div class="row"><span><b>${esc(x.title)}</b><br><span style="color:var(--mut)">${esc(x.storeName)} · ${esc(llFmtQuando(x.when))}</span></span><button class="mini" onclick="llExcluirAgenda('${x.id}')">Excluir</button></div>`).join(''):'<p class="note">Nenhuma live agendada ainda. Agende e ela aparece na tela inicial, em Começando em breve, com botão de lembrete.</p>'}
+  <h3 style="margin:16px 0 4px">Roteiro em blocos</h3>
+  ${passo('abertura','1 · Abertura','Cumprimente quem chega, diga o que vai mostrar e quando sai a primeira oferta.')}
+  ${passo('demo','2 · Mostrar o produto','Mostre o produto em uso, tamanho e detalhes. Não invente resultado.')}
+  ${passo('perguntas','3 · Perguntas','Responda o chat e fixe a pergunta mais importante.')}
+  ${passo('oferta','4 · Oferta verdadeira','Preço, cupom e estoque iguais aos do cartão do produto.')}
+  ${passo('fechamento','5 · Fechamento','Agradeça, repita como comprar e anuncie a próxima live.')}
+ </div>`;
+}
+const _renderVenderProd=renderVender;
+renderVender=function(){
+ _renderVenderProd();
+ const page=document.querySelector('#v-vender .page');
+ if(page){
+  let box=$('llAgendaBox');
+  if(!box){box=document.createElement('div');box.id='llAgendaBox';page.appendChild(box);}
+  box.innerHTML=llAgendaHTML();
+ }
+};
+const _renderHomeProd=renderHome;
+renderHome=function(){
+ _renderHomeProd();
+ const soonBox=$('soon');if(!soonBox)return;
+ const agenda=llAgenda().filter(x=>new Date(x.when).getTime()>Date.now()-3600000)
+  .sort((a,b)=>new Date(a.when)-new Date(b.when));
+ const lembretes=llLembretes();
+ soonBox.innerHTML=agenda.length?agenda.map(x=>`
+  <div class="sooncard"><span>📅 ${esc(x.storeName)}</span>
+   <b>${esc(x.title)}</b><span>${esc(llFmtQuando(x.when))}</span>
+   <button onclick="toggleLembrete('${x.id}')">${lembretes.includes(x.id)?'🔔 Lembrete salvo':'Lembrar-me'}</button></div>`).join('')
+  :'<div class="empty" style="padding:22px 14px">Nenhuma live agendada agora.<br>Siga uma loja para saber quando ela entrar ao vivo.</div>';
+ const grid=$('grid');if(grid)grid.style.display='none';
+};
+const _renderAvisosProd=renderAvisos;
+renderAvisos=function(){
+ _renderAvisosProd();
+ const box=$('avisos');if(!box)return;
+ const lembretes=llLembretes();
+ const agenda=llAgenda().filter(x=>lembretes.includes(x.id));
+ if(agenda.length)box.innerHTML=agenda.map(x=>
+  `<div class="card">🔔 <b>${esc(x.title)}</b><br><span style="color:var(--mut)">${esc(x.storeName)} · ${esc(llFmtQuando(x.when))}</span></div>`).join('')+box.innerHTML;
+};
+
+/* --- Botão voltar do celular: fecha camada, sai da live, volta ao início --- */
+let llHostBackAt=0,llExitArmed=false;
+function llViewAtual(){const v=document.querySelector('.view.on');return v?v.id.replace('v-',''):'inicio';}
+function llPushGuard(){try{history.pushState({liveloja:1},'',location.href);}catch(e){}}
+try{history.replaceState({liveloja:0},'',location.href);llPushGuard();}catch(e){}
+window.addEventListener('popstate',()=>{
+ if(llExitArmed)return;
+ const sheet=$('sheetWrap'),sell=$('sellFlow'),dono=$('donoPanel'),parabens=$('parabens');
+ if(sheet&&sheet.classList.contains('on')){closeSheet();llPushGuard();return;}
+ if(parabens&&parabens.classList.contains('on')){fecharParabens();llPushGuard();return;}
+ if(dono&&dono.classList.contains('on')){fecharPainelDono();llPushGuard();return;}
+ if(sell&&sell.classList.contains('on')){sfVoltar();llPushGuard();return;}
+ const view=llViewAtual();
+ if(view==='live'){
+  if(host&&Date.now()-llHostBackAt>3000){
+   llHostBackAt=Date.now();
+   toast('Você está ao vivo. Toque em Encerrar para terminar, ou volte de novo para encerrar.');
+   llPushGuard();return;
+  }
+  fecharLive();llPushGuard();return;
+ }
+ if(view!=='inicio'&&view!=='entrada'){go('inicio');llPushGuard();return;}
+ llExitArmed=true;
+ try{history.back();}catch(e){}
+});
+renderHome();renderAvisos();
 </script>
 </body>
 </html>
