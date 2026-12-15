@@ -603,3 +603,25 @@ dias" simulam os prazos e há um pedido **EXEMPLO** para testar tudo.
   `aria-live` nos avisos, folha como diálogo, aba atual do menu
   anunciada (`aria-current`), respeito a "reduzir movimento" e
   imagens de categoria com carregamento preguiçoso.
+
+## Contagem de 1 minuto e aviso para seguidores (15/12/2026)
+
+- Ao tocar para fazer a live (loja ou afiliado, com ou sem câmera),
+  a sala já nasce pública em **contagem de 1 minuto**: aparece no
+  feed, na busca e na categoria como **"começa em 1 minuto"**, com
+  os segundos piscando no cartão (1:00, 0:50, 0:49... 0:10, 0:09,
+  0:08) e quantas pessoas já estão esperando.
+- O público já entra na sala durante a contagem, vê o apresentador
+  se preparando, pode seguir a loja e conversar no chat. A compra
+  só abre quando a contagem zera; o microfone do apresentador
+  também só abre no zero. Dá para cancelar a contagem antes de abrir.
+- Ao zerar, a live abre sozinha para todo mundo, o tempo de live e
+  as métricas começam a contar dali (o minuto de preparação não
+  conta como tempo ao vivo) e quem **segue ou favoritou a loja**
+  (ou segue o apresentador afiliado) recebe o aviso **"a live
+  começou"**: dentro do aplicativo, em Atividade com botão
+  "Assistir agora", pontinho no sininho e notificação do navegador
+  quando a pessoa permite. O aviso dispara uma vez só por live.
+- Honesto: notificação com o aplicativo totalmente fechado (push)
+  depende do backend e do aplicativo nas lojas; nesta versão web,
+  o aviso chega com a LiveLoja aberta no navegador/aparelho.

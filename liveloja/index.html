@@ -634,6 +634,29 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .checkitem input{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:var(--gold)}
 .checkitem b{color:#fff}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Contagem de 1 minuto antes da live + aviso para seguidores */
+.livecard.countdown .thumbLive{outline:2px solid #ffd60a;outline-offset:-2px}
+.livecard .countdownBadge{position:absolute;z-index:4;left:50%;top:44%;transform:translate(-50%,-50%);min-width:76px;padding:8px 12px;border-radius:18px;background:#000c;border:2px solid #ffd60a;color:#ffd60a;text-align:center;box-shadow:0 10px 28px #000a;pointer-events:none}
+.livecard .countdownBadge small{display:block;color:#fff;font-size:10px;font-weight:900;letter-spacing:.8px;text-transform:uppercase}
+.livecard .countdownBadge b{display:block;font-size:34px;line-height:1;font-variant-numeric:tabular-nums;animation:llCountPulse 1s ease-in-out infinite}
+.livecard.countdown .viewers{background:#ffd60a;color:#000;font-variant-numeric:tabular-nums}
+.livecard.countdown .fmt{background:#000c;color:#ffd60a;border:1px solid #ffd60a88}
+.countdownOverlay{position:absolute;z-index:9;inset:0;display:none;align-items:center;justify-content:center;padding:110px 22px 190px;pointer-events:none;background:linear-gradient(180deg,#0005,transparent 34%,transparent 62%,#0008)}
+.countdownOverlay.on{display:flex}
+.countdownBox{width:min(88vw,390px);padding:20px 18px 18px;border-radius:26px;background:#000b;border:2px solid #ffd60a;box-shadow:0 22px 60px #000c;text-align:center;color:#fff;backdrop-filter:blur(5px)}
+.countdownBox .cdKicker{color:#ffd60a;font-size:13px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase}
+.countdownBox .cdNum{font-size:clamp(76px,24vw,124px);line-height:.95;font-weight:900;color:#ffd60a;font-variant-numeric:tabular-nums;text-shadow:0 8px 30px #000;animation:llCountPulse 1s ease-in-out infinite}
+.countdownBox .cdTitle{font-size:21px;font-weight:900;line-height:1.2}
+.countdownBox p{color:#e8e8e8;font-size:14px;line-height:1.45;margin:8px 0 0}
+.countdownBox .cdWait{color:#ffd60a;font-weight:800}
+.countdownBox button{pointer-events:auto;margin-top:14px;background:#fff;color:#000;font-weight:900;border-radius:99px;padding:11px 18px}
+@keyframes llCountPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.38;transform:scale(.94)}}
+body.ll-countdown .aovivo{background:#ffd60a;color:#000}
+body.ll-countdown .pin{opacity:.72}
+.avisoLive{border:1px solid #ffd60a66;background:linear-gradient(135deg,#2b2100,#171717)}
+.avisoLive .mini{margin-top:9px}
+@media (prefers-reduced-motion:reduce){.livecard .countdownBadge b,.countdownBox .cdNum{animation:none}}
 </style>
 </head>
 <body>
@@ -668,7 +691,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <button class="brandbtn" onclick="logoRecarregar()" aria-label="LiveLoja — voltar ao início e atualizar as lives"><img class="logoimg-t" alt="LiveLoja"></button>
       <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="busca" placeholder="Pesquisar relógio, roupa, perfume…" aria-label="Pesquisar na LiveLoja" oninput="buscaDigitou()" onkeydown="if(event.key==='Enter'){salvarBuscaRecente(this.value);this.blur()}"><button type="button" class="clearbusca" onclick="limparBusca()" aria-label="Limpar busca">✕</button></div>
       <button class="iconbtn" onclick="go('atividade')" aria-label="Mensagens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg></button>
-      <button class="iconbtn" onclick="go('atividade')" aria-label="Avisos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg><span class="dot"></span></button>
+      <button class="iconbtn" onclick="go('atividade')" aria-label="Avisos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg><span class="dot" id="avisosDot" style="display:none"></span></button>
       <button class="iconbtn gold" onclick="go('atividade')" aria-label="Brindes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4"/><path d="M5.5 12v8.5h13V12M12 8v12.5M12 8a3 3 0 1 1 3-3c0 2-3 3-3 3Zm0 0a3 3 0 1 0-3-3c0 2 3 3 3 3Z"/></svg></button>
     </div>
     <div class="recentes" id="buscasRecentes"></div>
@@ -760,7 +783,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
       <button class="cta" id="btnLivePropria" onclick="abrirLiveLoja()">Abrir minha live (câmera)</button>
       <div class="camstatus" id="camStatus"></div>
       <p class="note">Ao tocar no botão, o <b>navegador pede permissão</b> para usar câmera e microfone — toque em <b>Permitir</b>. Se nenhum aviso aparecer, a permissão pode estar bloqueada: toque no <b>cadeado</b> (ou no ícone da câmera) na barra de endereço e libere <b>Câmera</b> e <b>Microfone</b> para este site. A câmera de trás costuma ter a melhor qualidade.</p>
-      <p class="note"><b>Live em 2 aparelhos:</b> abra a live aqui e, no outro celular/computador, abra a LiveLoja — sua live já vai estar na tela inicial, em <b>Ao vivo agora</b>. Durante a live aparece <b>um produto só em destaque</b>: use as <b>setinhas ‹ ›</b> (ou passe o dedo no cartão) para trocar, <b>↺</b> para recomeçar a lista e <b>＋ Produtos</b> para adicionar mais produtos da loja sem encerrar. Só você vê o <b>painel de vendas</b>.<br><br>Live é <b>pública</b>: qualquer pessoa que entrar na LiveLoja pode assistir e falar no chat. Não mostre documentos, endereço ou dados pessoais.</p>
+      <p class="note"><b>Contagem de 1 minuto:</b> ao tocar para fazer a live, ela já aparece na tela inicial como <b>“começa em 1 minuto”</b>, com os segundos piscando, para o público entrar e você se preparar. Quando zerar, a live abre sozinha e quem segue ou favoritou sua loja recebe o aviso <b>“a live começou”</b>. <b>Live em 2 aparelhos:</b> abra a live aqui e, no outro celular/computador, abra a LiveLoja — sua live já vai estar na tela inicial. Durante a live aparece <b>um produto só em destaque</b>: use as <b>setinhas ‹ ›</b> (ou passe o dedo no cartão) para trocar, <b>↺</b> para recomeçar a lista e <b>＋ Produtos</b> para adicionar mais produtos da loja sem encerrar. Só você vê o <b>painel de vendas</b>.<br><br>Live é <b>pública</b>: qualquer pessoa que entrar na LiveLoja pode assistir e falar no chat. Não mostre documentos, endereço ou dados pessoais.</p>
     </div>
     <div class="card"><div class="sec" style="margin-top:0"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 5.8a3.2 3.2 0 0 1 0 5.6M17.6 14.9A5.5 5.5 0 0 1 20.5 20"/></svg>Afiliados da minha loja</h2></div><div id="afiliadosLoja"></div></div>
     <div class="card">
@@ -876,6 +899,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     <div class="badge"><span class="aovivo"><i></i>AO VIVO</span></div>
     <button class="affpip" id="affPip" style="display:none" aria-label="Produto apresentado pelo afiliado"></button>
     <div class="liveStatus" id="liveStatus"></div>
+    <div class="countdownOverlay" id="countdownOverlay" role="status" aria-live="polite"></div>
     <div class="idleWarn" id="idleWarn" role="alert"></div>
     <button class="miniStats" id="miniStats" onclick="togglePainel()" aria-label="Painel de vendas"></button>
     <div class="hostbar" id="hostbar"></div>
@@ -1158,6 +1182,10 @@ function abrirLive(id){
 }
 function fecharLive(){
  if(host){endHost();return;}
+ if(curLive&&curLive.id===901&&curLive.phase==='contagem'){
+  const i=lives.findIndex(l=>l.id===901);if(i>=0)lives.splice(i,1);
+ }
+ esconderContagem();
  if(viewer)leaveViewer();
  document.body.classList.remove('inlive');
  clearInterval(chatTimer);clearInterval(auctionTimer);clearInterval(prevTimer);prevTimer=null;clearInterval(flashTimer);flashTimer=null;auction=null;const cb=$('couponBanner');if(cb)cb.style.display='none';const pm=$('pinnedMsg');if(pm)pm.style.display='none';curLive=null;
@@ -1336,6 +1364,7 @@ function toggleFollow(){
  const s=storeOf(curLive);
  seguindo=seguindo.includes(s.id)?seguindo.filter(x=>x!==s.id):[...seguindo,s.id];
  save('liveloja-seguindo',seguindo);
+ if(seguindo.includes(s.id))aoSeguirLoja(s.id);
  if(curLive.real){const fb=$('followBtn'),on=seguindo.includes(s.id);fb.textContent=on?'Seguindo ✓':'Seguir';fb.classList.toggle('on',on);}
  else renderLiveRoom();
  renderAvisos();loadAccount();
@@ -2623,7 +2652,7 @@ function mqRoute(topic,m){
   if(m.ended){realLives.delete(code);
    if(viewer&&viewer.code===code){liveAcabouViewer('A live foi encerrada.');return;}}
   else if(m.ts&&Date.now()-m.ts>30000){realLives.delete(code);}
-  else{const info=cleanInfo(m,code);if(info)realLives.set(code,{...info,seen:Date.now()});}
+  else{const info=cleanInfo(m,code);if(info){const anterior=realLives.get(code);realLives.set(code,{...info,seen:Date.now()});verificarAvisoLive(info,anterior);}}
   pruneReal();if($('v-inicio').classList.contains('on'))renderReal();
   if(viewer&&viewer.code===code&&!m.ended){viewer.lastSeen=Date.now();applyRemoteInfo(m);}
   return;
@@ -2673,7 +2702,11 @@ function cleanInfo(m,code){
  const st=m.store||{};
  const products=(Array.isArray(st.products)?st.products:[]).slice(0,60).map(cleanProduct);
  if(!products.length)products.push(cleanProduct({}));
- return{code,title:String(m.title||'Live ao vivo').slice(0,90),fmt:'Comprar agora',
+ const agora=Date.now(),startsAt=+m.startsAt||0;
+ const phase=(m.phase==='contagem'&&startsAt>agora&&startsAt<=agora+90000)?'contagem':'live';
+ return{code,title:String(m.title||'Live ao vivo').slice(0,90),fmt:'Comprar agora',phase,
+  startsAt:phase==='contagem'?startsAt:0,liveStartedAt:Math.max(0,+m.liveStartedAt||0),
+  sessionId:String(m.sessionId||'').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,60),
   afiliado:(m.afiliado&&m.afiliado.nome?{id:String(m.afiliado.id||'').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,40),nome:String(m.afiliado.nome).slice(0,40),...(imgOk(m.afiliado.foto)?{foto:imgOk(m.afiliado.foto)}:{})}:null),
   prod:Math.min(products.length-1,Math.max(0,+m.prod||0)),viewers:Math.max(0,+m.viewers||0),
   likes:Math.max(0,+m.likes||0),
@@ -2948,7 +2981,7 @@ function tentarDeNovoCamera(){
  if(pendingLive)startHostLive(pendingLive.store,pendingLive.title,pendingLive.facing);
 }
 async function startHostLive(store,title,facing){
- if(host){toast('Você já está ao vivo 🙂');go('live');return;}
+ if(host){toast(host.phase==='contagem'?'Sua live já está na contagem de 1 minuto.':'Você já está ao vivo 🙂');go('live');return;}
  if(abrindoLive)return;
  pendingLive={store,title,facing:facing||camFacing};
  if(viewer)leaveViewer();
@@ -2964,29 +2997,32 @@ async function startHostLive(store,title,facing){
  if(!stream.getVideoTracks().length)
   toast('Live só com voz 🎙️ (a câmera não abriu, mas o microfone sim)');
  if(!stores.some(x=>x.id===store.id))stores.unshift(store);
- const code=genCode();
- curLive={id:'real-'+code,store:store.id,title,viewers:0,prod:0,fmt:'Comprar agora',real:true,code,host:true,prev:null,liveCoupon:null,flash:null,pinned:null,soldCounts:{}};
- host={code,store,title,stream,peers:new Map(),presence:new Map(),likes:0,sales:[],muted:false,facing:pendingLive.facing||'user',timer:null,camInfo:infoCamera(stream),catalog:store.catalog||store.products,startedAt:Date.now(),peakViewers:0,liveCoupon:null,flash:null,pinned:null};painelAberto=false;try{localStorage.removeItem('liveloja_resumo_live')}catch(e){}
+ const code=genCode(),agora=Date.now(),startsAt=agora+LL_COUNTDOWN_MS;
+ const sessionId=code+'-'+agora.toString(36);
+ stream.getAudioTracks().forEach(t=>t.enabled=false); /* microfone só abre quando a contagem zera */
+ curLive={id:'real-'+code,store:store.id,title,viewers:0,prod:0,fmt:'Comprar agora',real:true,code,host:true,phase:'contagem',startsAt,liveStartedAt:0,sessionId,prev:null,liveCoupon:null,flash:null,pinned:null,soldCounts:{}};
+ host={code,store,title,stream,peers:new Map(),presence:new Map(),likes:0,sales:[],muted:false,facing:pendingLive.facing||'user',timer:null,countdownTimer:null,camInfo:infoCamera(stream),catalog:store.catalog||store.products,prepStartedAt:agora,startedAt:startsAt,phase:'contagem',startsAt,liveStartedAt:0,sessionId,peakViewers:0,liveCoupon:null,flash:null,pinned:null};painelAberto=false;try{localStorage.removeItem('liveloja_resumo_live')}catch(e){}
  document.body.classList.add('inlive');go('live');renderLiveRoom();startChat();
  $('likes').textContent='0';
  mqConnect();
  [TOPIC+'/sig/'+code+'/host',TOPIC+'/chat/'+code,TOPIC+'/presence/'+code+'/+',
   TOPIC+'/orders/'+code,TOPIC+'/likes/'+code].forEach(mqSub);
- renderHostbar();renderSellerPanel();announceLive();
- startIdleWatch();host.timer=setInterval(()=>{announceLive();updateHostViewers();renderMiniStats();},4000);
+ renderHostbar();renderSellerPanel();announceLive();renderCountdown();
+ host.timer=setInterval(()=>{announceLive();updateHostViewers();renderMiniStats();},4000);
+ host.countdownTimer=setInterval(tickCountdown,200);
  try{host.wake=await navigator.wakeLock?.request('screen');}catch(e){}
- setLiveStatus('');renderMiniStats();
- toast('🔴 Você está AO VIVO! Sua live já aparece na tela inicial de quem entrar.');
+ setLiveStatus('Começa em 1 minuto');renderMiniStats();
+ toast('Sua live já aparece para o público: começa em 1 minuto. Prepare-se!');
 }
 function hostInfo(){
  const s=storeOf(curLive);
- return{code:host.code,ts:Date.now(),title:host.title,prod:curLive.prod,viewers:curLive.viewers,likes:host.likes,afiliado:host.afiliado||null,prev:(curLive.prev&&graceActive(curLive.prev,Date.now())?{idx:curLive.prev.idx,expiresAt:curLive.prev.expiresAt}:null),liveCoupon:host.liveCoupon||null,flash:(host.flash&&host.flash.endsAt>Date.now())?host.flash:null,pinned:host.pinned||null,soldCounts:curLive.soldCounts||{},
+ return{code:host.code,ts:Date.now(),title:host.title,phase:host.phase||'live',startsAt:host.startsAt||0,liveStartedAt:host.liveStartedAt||0,sessionId:host.sessionId||'',prod:curLive.prod,viewers:curLive.viewers,likes:host.likes,afiliado:host.afiliado||null,prev:(curLive.prev&&graceActive(curLive.prev,Date.now())?{idx:curLive.prev.idx,expiresAt:curLive.prev.expiresAt}:null),liveCoupon:host.liveCoupon||null,flash:(host.flash&&host.flash.endsAt>Date.now())?host.flash:null,pinned:host.pinned||null,soldCounts:curLive.soldCounts||{},
   store:{id:s.id,name:s.name,cat:s.cat,emoji:s.emoji,color:s.color,afiliado:!!s.afiliado,
    ...(imgOk(s.logo)?{logo:s.logo}:{}),products:s.products.map(p=>({id:p.id||'',name:p.name,price:p.price,emoji:p.emoji,bg:p.bg,tipo:p.tipo||'',variacoes:p.variacoes||'',palavras:p.palavras||'',...(p.lojaOrigem?{lojaOrigem:p.lojaOrigem,lojaOrigemId:p.lojaOrigemId||'',comissao:p.comissao||0,temProduto:!!p.temProduto}:{}),notas:p.notas||'',...(p.video?{video:p.video}:{}),...(p.fotos?{fotos:p.fotos}:{}),...(p.stock!=null?{stock:+p.stock|0}:{}),...(imgOk(p.img)?{img:p.img}:{})}))}};
 }
 function announceLive(){if(!host)return;const info=hostInfo();
  mqPub(TOPIC+'/directory/'+host.code,info,true);mqPub(TOPIC+'/state/'+host.code,info);}
-function tempoLive(){if(!host)return'00:00';const seg=Math.floor((Date.now()-host.startedAt)/1000);
+function tempoLive(){if(!host)return'00:00';if(host.phase==='contagem')return'começa em '+fmtContagem(host.startsAt-Date.now());const seg=Math.max(0,Math.floor((Date.now()-host.startedAt)/1000));
  const h=Math.floor(seg/3600),m=Math.floor(seg%3600/60),x=seg%60;
  return (h?h+':':'')+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0');}
 function renderMiniStats(){
@@ -3070,7 +3106,8 @@ async function virarCamera(){
  }catch(e){toast('Não consegui virar a câmera neste aparelho ('+(e&&e.message?e.message:'erro')+').');}
 }
 function mutarMic(){if(!host)return;host.muted=!host.muted;
- host.stream.getAudioTracks().forEach(t=>t.enabled=!host.muted);renderHostbar();}
+ host.stream.getAudioTracks().forEach(t=>t.enabled=!host.muted&&host.phase!=='contagem');renderHostbar();
+ if(host.phase==='contagem')toast(host.muted?'Microfone mutado para quando a live abrir.':'Microfone abre sozinho quando a contagem zerar.');}
 /* Qualidade da transmissao: sem isto o WebRTC comeca com bitrate baixo
    e a imagem chega borrada para quem assiste. 4 Mbps + manter resolucao
    + codec moderno (H264/VP9 quando o aparelho tem). */
@@ -3182,12 +3219,12 @@ function renderLiveSummary(){
 }
 function fecharResumoLive(){try{localStorage.removeItem('liveloja_resumo_live')}catch(e){}renderLiveSummary();}
 function endHost(reasonMsg){
- if(!host)return;const code=host.code;
- const resumo=montarResumoLive();if(resumo){try{save('liveloja_resumo_live',resumo)}catch(e){}}
+ if(!host)return;const code=host.code,eraContagem=host.phase==='contagem';
+ const resumo=eraContagem?null:montarResumoLive();if(resumo){try{save('liveloja_resumo_live',resumo)}catch(e){}}
  mqPub(TOPIC+'/directory/'+code,{code,ended:true});mqClearRetained(TOPIC+'/directory/'+code);
  mqPub(TOPIC+'/state/'+code,{code,ended:true});
  mqPub(TOPIC+'/sig/'+code+'/all',{type:'ended'});
- clearInterval(host.timer);stopIdleWatch();hideIdleWarn();clearInterval(prevTimer);prevTimer=null;clearInterval(flashTimer);flashTimer=null;const cbEnd=$('couponBanner');if(cbEnd)cbEnd.style.display='none';const pmEnd=$('pinnedMsg');if(pmEnd)pmEnd.style.display='none';
+ clearInterval(host.timer);clearInterval(host.countdownTimer);esconderContagem();stopIdleWatch();hideIdleWarn();clearInterval(prevTimer);prevTimer=null;clearInterval(flashTimer);flashTimer=null;const cbEnd=$('couponBanner');if(cbEnd)cbEnd.style.display='none';const pmEnd=$('pinnedMsg');if(pmEnd)pmEnd.style.display='none';
  for(const{pc}of host.peers.values()){try{pc.close()}catch(e){}}
  host.stream.getTracks().forEach(t=>t.stop());
  try{host.wake&&host.wake.release();}catch(e){}
@@ -3196,7 +3233,7 @@ function endHost(reasonMsg){
  realLives.delete(code);host=null;
  document.body.classList.remove('inlive');clearInterval(chatTimer);curLive=null;
  setLiveStatus('');$('hostbar').style.display='none';$('sellerPanel').style.display='none';$('soundBtn').style.display='none';if($('miniStats'))$('miniStats').style.display='none';
- go('inicio');renderHome();renderLiveSummary();toast(resumo&&resumo.sales.length?('Live encerrada \u{1F4CA} '+resumo.sales.length+' venda(s) \u00B7 '+BRL(resumo.sales.reduce((a,x)=>a+x.price,0))):(reasonMsg||'Live encerrada. Obrigado! \u{1F44B}'));
+ go('inicio');renderHome();renderLiveSummary();toast(eraContagem?'Contagem cancelada. A live não abriu.':(resumo&&resumo.sales.length?('Live encerrada \u{1F4CA} '+resumo.sales.length+' venda(s) \u00B7 '+BRL(resumo.sales.reduce((a,x)=>a+x.price,0))):(reasonMsg||'Live encerrada. Obrigado! \u{1F44B}')));
 }
 
 /* ---------- Comprador (viewer) ---------- */
@@ -3213,12 +3250,12 @@ function abrirLiveReal(code){
  else{st={id:'real-'+code,name:'Live '+code,cat:'beleza',emoji:'📹',color:'#d4af37',demo:false,
   products:[{name:'Produto da live',price:0,emoji:'🛍️',bg:'#3a2c07'}]};stores.unshift(st);}
  curLive={id:'real-'+code,store:st.id,title:info?info.title:'Live '+code,
-  viewers:info?info.viewers:0,prod:info?info.prod:0,fmt:'Comprar agora',real:true,code,host:false,prev:info?info.prev:null,liveCoupon:info?info.liveCoupon:null,flash:info?info.flash:null,pinned:info?info.pinned:null,soldCounts:info?info.soldCounts||{}:{},afiliado:info?info.afiliado:null};
+  viewers:info?info.viewers:0,prod:info?info.prod:0,fmt:'Comprar agora',real:true,code,host:false,phase:info?info.phase:'live',startsAt:info?info.startsAt:0,liveStartedAt:info?info.liveStartedAt:0,sessionId:info?info.sessionId:'',prev:info?info.prev:null,liveCoupon:info?info.liveCoupon:null,flash:info?info.flash:null,pinned:info?info.pinned:null,soldCounts:info?info.soldCounts||{}:{},afiliado:info?info.afiliado:null};
  viewer={code,pc:null,stream:null,pending:[],connected:false,timer:null,presenceTimer:null,retries:0,lastSeen:Date.now(),lastJoin:0,offerAt:0,retryTimer:null,ended:false};
- document.body.classList.add('inlive');go('live');renderLiveRoom();startChat();renderCouponBanner();renderPinned();if(curLive.prev)ensurePrevTicker();if(curLive.flash)ensureFlashTicker();
+ document.body.classList.add('inlive');go('live');renderLiveRoom();startChat();renderCouponBanner();renderPinned();renderCountdown();if(curLive.prev)ensurePrevTicker();if(curLive.flash)ensureFlashTicker();
  $('likes').textContent=info?info.likes:0;
- stageMsg('📹 Conectando na live…<br><small>Se demorar, confira se a loja já abriu a live.</small>');
- setLiveStatus('Conectando na live…');
+ stageMsg(curLive.phase==='contagem'?'':'📹 Conectando na live…<br><small>Se demorar, confira se a loja já abriu a live.</small>');
+ setLiveStatus(curLive.phase==='contagem'?'Começa em '+fmtContagem(curLive.startsAt-Date.now()):'Conectando na live…');
  renderViewerbar();
  mqConnect();
  [TOPIC+'/sig/'+code+'/'+myId,TOPIC+'/sig/'+code+'/all',TOPIC+'/chat/'+code,TOPIC+'/state/'+code,TOPIC+'/orders/'+code].forEach(mqSub);
@@ -3276,6 +3313,7 @@ async function retryViewer(){
 function liveAcabouViewer(msg){
  if(!viewer||viewer.ended)return;
  viewer.ended=true;const code=viewer.code;
+ esconderContagem();
  realLives.delete(code);
  setLiveStatus('Live encerrada.');
  stageMsg('🔴 Live encerrada<br><small>Obrigado por assistir! Voltando…</small>');
@@ -3311,7 +3349,7 @@ async function viewerSignal(m){
   pc.onicecandidate=e=>{if(e.candidate)mqPub(TOPIC+'/sig/'+viewer.code+'/host',{type:'ice',from:myId,candidate:e.candidate});};
   pc.onconnectionstatechange=()=>{
    if(!viewer||viewer.pc!==pc)return;
-   if(pc.connectionState==='connected'){viewer.connected=true;viewer.retries=0;viewer.lastSeen=Date.now();setLiveStatus('🔴 Ao vivo');stageMsg('');}
+   if(pc.connectionState==='connected'){viewer.connected=true;viewer.retries=0;viewer.lastSeen=Date.now();setLiveStatus(curLive&&curLive.phase==='contagem'?'Começa em '+fmtContagem(curLive.startsAt-Date.now()):'Ao vivo');stageMsg('');renderCountdown();}
    if(pc.connectionState==='failed'){viewer.connected=false;agendarRetryViewer();}
    if(pc.connectionState==='disconnected'){viewer.connected=false;
     setLiveStatus('Conexao instavel… tentando voltar sozinho.');
@@ -3336,8 +3374,11 @@ function applyRemoteInfo(m){
  const info=cleanInfo(m,viewer?viewer.code:curLive.code);if(!info||!curLive||curLive.host)return;
  const i=stores.findIndex(x=>x.id===info.store.id);
  if(i>=0)stores[i]=info.store;else stores.unshift(info.store);
- const changed=curLive.store!==info.store.id||curLive.prod!==info.prod||curLive.title!==info.title||JSON.stringify(curLive.prev||null)!==JSON.stringify(info.prev||null)||((curLive.liveCoupon||{}).code||'')!==((info.liveCoupon||{}).code||'')||JSON.stringify(curLive.flash||null)!==JSON.stringify(info.flash||null)||JSON.stringify(curLive.pinned||null)!==JSON.stringify(info.pinned||null)||JSON.stringify(curLive.soldCounts||{})!==JSON.stringify(info.soldCounts||{});
- curLive.store=info.store.id;curLive.prod=info.prod;curLive.title=info.title;curLive.viewers=info.viewers;curLive.prev=info.prev||null;curLive.liveCoupon=info.liveCoupon||null;curLive.flash=info.flash||null;curLive.pinned=info.pinned||null;curLive.soldCounts=info.soldCounts||{};curLive.afiliado=info.afiliado||null;
+ const faseAnterior=curLive.phase;
+ const changed=curLive.store!==info.store.id||curLive.prod!==info.prod||curLive.title!==info.title||curLive.phase!==info.phase||curLive.startsAt!==info.startsAt||JSON.stringify(curLive.prev||null)!==JSON.stringify(info.prev||null)||((curLive.liveCoupon||{}).code||'')!==((info.liveCoupon||{}).code||'')||JSON.stringify(curLive.flash||null)!==JSON.stringify(info.flash||null)||JSON.stringify(curLive.pinned||null)!==JSON.stringify(info.pinned||null)||JSON.stringify(curLive.soldCounts||{})!==JSON.stringify(info.soldCounts||{});
+ curLive.store=info.store.id;curLive.prod=info.prod;curLive.title=info.title;curLive.viewers=info.viewers;curLive.phase=info.phase;curLive.startsAt=info.startsAt;curLive.liveStartedAt=info.liveStartedAt;curLive.sessionId=info.sessionId;curLive.prev=info.prev||null;curLive.liveCoupon=info.liveCoupon||null;curLive.flash=info.flash||null;curLive.pinned=info.pinned||null;curLive.soldCounts=info.soldCounts||{};curLive.afiliado=info.afiliado||null;
+ renderCountdown();
+ if(faseAnterior==='contagem'&&info.phase==='live'){setLiveStatus('Ao vivo');toast('A live começou!');}
  $('liveViewers').textContent='👁 '+info.viewers.toLocaleString('pt-BR');
  $('likes').textContent=info.likes;
  if(changed){
@@ -3489,7 +3530,7 @@ function toggleFav(sid,pid,ev){
  const s=stores.find(x=>x.id===sid);const p=s&&s.products.find(x=>String(x.id)===String(pid));
  let f=favoritos();
  if(isFav(sid,pid)){f=f.filter(x=>!(x.storeId===sid&&String(x.prodId)===String(pid)));toast('Removido dos favoritos 🤍');}
- else if(s&&p){f.unshift({storeId:sid,prodId:p.id,storeName:s.name,name:p.name,price:p.price,emoji:p.emoji,bg:p.bg,...(p.img?{img:p.img}:{})});toast('❤️ Salvo nos favoritos! Compre depois em Atividade.');}
+ else if(s&&p){f.unshift({storeId:sid,prodId:p.id,storeName:s.name,name:p.name,price:p.price,emoji:p.emoji,bg:p.bg,...(p.img?{img:p.img}:{})});aoSeguirLoja(sid);toast('Salvo nos favoritos! Avisamos quando '+s.name+' entrar ao vivo.');}
  save('liveloja-favoritos',f);renderFavoritos();
  if(curLive)renderPin();
  if($('v-inicio').classList.contains('on'))renderHome();
@@ -3530,12 +3571,14 @@ function lojasAoVivoIds(){
 function liveCardHTML(l,real){
  const s=real?l.store:storeOf(l),p=s.products[l.prod]||s.products[0];
  const afiliado=l.afiliado||s.afiliado;
- return `<div class="livecard" role="button" tabindex="0" onclick="${real?`abrirLiveReal('${l.code}')`:`abrirLive(${l.id})`}">
+ const contagem=l.phase==='contagem'&&l.startsAt>Date.now();
+ return `<div class="livecard${contagem?' countdown':''}" role="button" tabindex="0" onclick="${real?`abrirLiveReal('${l.code}')`:`abrirLive(${l.id})`}">
   <span class="who"><span class="av" style="background:${p.bg}">${avatarHTML(s)}</span>${esc(s.name)}${s.demo?' <span class="teste"></span>':''}${real?' <span class="realbadge"></span>':''}</span>
   <span class="thumbLive" style="background:radial-gradient(120% 95% at 50% 18%,${p.bg},#000 78%)">
     <span class="glow" style="background:${s.color}"></span><span class="big">${p.img?`<img src="${p.img}" alt="" style="width:78%;height:78%;object-fit:contain;border-radius:14px;background:#fff">`:esc(p.emoji||'▶')}</span>
-    <span class="viewers">👁 ${(l.viewers||0).toLocaleString('pt-BR')}</span>
-    <span class="fmt">${afiliado?'🤝 Afiliado · comissão':l.fmt==='Leilão ao vivo'?'Leilão':l.flash?'Oferta agora':'Comprar agora'}</span>
+    ${contagem?`<span class="countdownBadge"><small>Começa em</small><b data-ll-countdown="${l.startsAt}">${fmtContagem(l.startsAt-Date.now())}</b></span>`:''}
+    <span class="viewers">${contagem?`Começa em <b data-ll-countdown="${l.startsAt}">${fmtContagem(l.startsAt-Date.now())}</b> · 👁 ${(l.viewers||0).toLocaleString('pt-BR')} esperando`:'👁 '+(l.viewers||0).toLocaleString('pt-BR')}</span>
+    <span class="fmt">${contagem?'Preparando a live':afiliado?'🤝 Afiliado · comissão':l.fmt==='Leilão ao vivo'?'Leilão':l.flash?'Oferta agora':'Comprar agora'}</span>
     ${favBtnHTML(s.id,p.id,'favcard')}
   </span>
   <h3>${esc(l.title)}</h3>
@@ -3550,9 +3593,9 @@ renderReal=function(){
   .filter(info=>(filtro==='seguindo'?seguindo.includes(info.store.id):true)
    &&(!CATS.some(c=>c.id===filtro)||info.store.cat===filtro)
    &&matchQ(info.title+' '+textoLoja(info.store),q))
-  .sort((a,b)=>(b.viewers||0)-(a.viewers||0)||b.seen-a.seen);
+  .sort((a,b)=>((b.phase==='contagem')-(a.phase==='contagem'))||(b.viewers||0)-(a.viewers||0)||b.seen-a.seen);
  g.innerHTML=list.map(info=>liveCardHTML(info,true)).join('');
- $('semReal').innerHTML=list.length?'':'<div class="empty" style="padding:20px 16px 8px">Nenhuma live de verdade agora'+(q?' para essa busca':'')+'.<br>Quando uma loja ou afiliado abrir uma live, ela aparece aqui sozinha — sem código, é só tocar e assistir.</div>';
+ $('semReal').innerHTML=list.length?'':'<div class="empty" style="padding:20px 16px 8px">Nenhuma live de verdade agora'+(q?' para essa busca':'')+'.<br>Quando uma loja ou afiliado tocar para fazer a live, ela aparece aqui com a contagem de 1 minuto — sem código, é só tocar e entrar.</div>';
 };
 renderHome=function(){
  renderLiveSummary();renderReal();renderFavoritos();
@@ -3720,12 +3763,13 @@ async function abrirLiveAfiliado(comCamera){
  const nova={id:'afiliado-demo',name:nome+' · afiliado',cat:'beleza',emoji:'🤝',color:'#ffd60a',demo:true,afiliado:true,logo:a.foto||'',aceitaAfiliados:false,comissaoAfiliado:0,products:produtos};
  if(loja)Object.assign(loja,nova);else{loja=nova;stores.unshift(loja);}
  let live=lives.find(l=>l.id===901);
- if(live)Object.assign(live,{store:loja.id,title:nome+' ao vivo · achados das lojas 🤝',prod:0,viewers:321,fmt:'Comprar agora',afiliado:{id:'meu-perfil',nome,foto:a.foto||''}});
- else{lives.unshift({id:901,store:loja.id,title:nome+' ao vivo · achados das lojas 🤝',viewers:321,prod:0,fmt:'Comprar agora',afiliado:{id:'meu-perfil',nome,foto:a.foto||''}});}
+ const startsAt=Date.now()+LL_COUNTDOWN_MS,sessionId='afiliado-'+Date.now().toString(36);
+ const dadosLive={store:loja.id,title:nome+' ao vivo · achados das lojas 🤝',prod:0,viewers:0,fmt:'Comprar agora',phase:'contagem',startsAt,liveStartedAt:0,sessionId,afiliado:{id:'meu-perfil',nome,foto:a.foto||''}};
+ if(live)Object.assign(live,dadosLive);else{lives.unshift({id:901,...dadosLive});}
  abrirLive(901);
- if(curLive)curLive.afiliado={id:'meu-perfil',nome,foto:a.foto||''};
- renderLiveRoom();
- toast('🔴 Sua live de afiliado começou ! Sem estoque: a loja envia.');
+ if(curLive){curLive.afiliado={id:'meu-perfil',nome,foto:a.foto||''};curLive.phase='contagem';curLive.startsAt=startsAt;curLive.sessionId=sessionId;}
+ renderLiveRoom();renderCountdown();
+ toast('Sua live de afiliado aparece em contagem: começa em 1 minuto. Prepare-se!');
 }
 /* Loja escolhe se aceita afiliados e a taxa pré-programada */
 function renderAfiliadosLoja(){
@@ -4112,7 +4156,8 @@ function seguirApresentador(id){
  const perfil=perfilAfiliadoPorId(id);
  l=l.includes(id)?l.filter(x=>x!==id):[...l,id];
  save('liveloja-seguindo-apresentadores',l);
- toast(l.includes(id)?'Você está seguindo '+(perfil?perfil.nome:'o apresentador')+' ❤️ Avisamos quando entrar ao vivo.':'Você deixou de seguir '+(perfil?perfil.nome:'o apresentador'));
+ if(l.includes(id))aoSeguirApresentador(id);
+ toast(l.includes(id)?'Você está seguindo '+(perfil?perfil.nome:'o apresentador')+'. Avisamos quando entrar ao vivo.':'Você deixou de seguir '+(perfil?perfil.nome:'o apresentador'));
  renderAffHeader();
  if($('sheetWrap').classList.contains('on'))abrirPerfilAfiliado(id);
  renderAvisos();
@@ -4201,7 +4246,8 @@ function seguirLoja(sid){
  const s=stores.find(x=>x.id===sid);if(!s)return;
  seguindo=seguindo.includes(sid)?seguindo.filter(x=>x!==sid):[...seguindo,sid];
  save('liveloja-seguindo',seguindo);
- toast(seguindo.includes(sid)?'Você está seguindo '+s.name+' ❤️':'Você deixou de seguir '+s.name);
+ if(seguindo.includes(sid))aoSeguirLoja(sid);
+ toast(seguindo.includes(sid)?'Você está seguindo '+s.name+'. Avisamos quando entrar ao vivo.':'Você deixou de seguir '+s.name);
  renderAvisos();loadAccount();renderHome();
  if($('sheetWrap').classList.contains('on'))abrirPerfilLoja(sid);
 }
@@ -4213,8 +4259,8 @@ function afiliadosDaLoja(sid){
 }
 function liveDaLoja(sid){
  const demo=lives.find(l=>l.store===sid);
- if(demo)return{texto:'🔴 Assistir à live agora',acao:`closeSheet();abrirLive(${demo.id})`};
- for(const info of realLives.values())if(info.store.id===sid)return{texto:'🔴 Assistir à live agora',acao:`closeSheet();abrirLiveReal('${info.code}')`};
+ if(demo)return{texto:demo.phase==='contagem'?'Entrar na contagem — começa em '+fmtContagem(demo.startsAt-Date.now()):'Assistir à live agora',acao:`closeSheet();abrirLive(${demo.id})`,phase:demo.phase,startsAt:demo.startsAt};
+ for(const info of realLives.values())if(info.store.id===sid)return{texto:info.phase==='contagem'?'Entrar na contagem — começa em '+fmtContagem(info.startsAt-Date.now()):'Assistir à live agora',acao:`closeSheet();abrirLiveReal('${info.code}')`,phase:info.phase,startsAt:info.startsAt};
  return null;
 }
 function abrirPerfilLoja(sid){
@@ -4226,7 +4272,7 @@ function abrirPerfilLoja(sid){
   <div class="profhead">
    <span class="profav" style="background:${s.color||'#222'}">${avatarHTML(s)}</span>
    <div style="min-width:0"><h3 style="margin:0">${esc(s.name)}${s.demo?' <span class="teste"></span>':''}</h3>
-   <p style="color:var(--mut);font-size:13px;margin:3px 0">${esc(catName(s.cat))} · ${aoVivo?'<b style="color:#ff5c7a">🔴 em live agora</b>':'fora de live — compre aqui mesmo'}</p>
+   <p style="color:var(--mut);font-size:13px;margin:3px 0">${esc(catName(s.cat))} · ${live&&live.phase==='contagem'?'<b style="color:#ffd60a">começa em '+fmtContagem(live.startsAt-Date.now())+'</b>':aoVivo?'<b style="color:#ff5c7a">em live agora</b>':'fora de live — compre aqui mesmo'}</p>
    ${s.bio?`<p style="font-size:13.5px;line-height:1.5">${esc(s.bio)}</p>`:''}</div>
   </div>
   <div class="profstats">
@@ -5372,7 +5418,8 @@ function vitrineSeguir(sid){
  const s=vitrineStore(sid);if(!s)return;
  seguindo=seguindo.includes(sid)?seguindo.filter(x=>x!==sid):[...seguindo,sid];
  save('liveloja-seguindo',seguindo);
- toast(seguindo.includes(sid)?'Você está seguindo '+s.name+' ❤️':'Você deixou de seguir '+s.name);
+ if(seguindo.includes(sid))aoSeguirLoja(sid);
+ toast(seguindo.includes(sid)?'Você está seguindo '+s.name+'. Avisamos quando entrar ao vivo.':'Você deixou de seguir '+s.name);
  renderHome();renderAvisos();loadAccount();
  if($('sheetWrap').classList.contains('on'))abrirPerfilLoja(sid);
  else if(curLive&&curLive.vitrine)renderLiveRoom();
@@ -5473,7 +5520,7 @@ function abrirNotificacoesConta(){
  const n=notifPrefs();
  const linha=(id,titulo,sub,on)=>`<label class="conta-toggle"><span><b>${titulo}</b><span>${sub}</span></span><input type="checkbox" id="${id}" ${on?'checked':''} onchange="salvarNotifConta()"></label>`;
  contaSheet(`<h3>Notificações</h3>
-  <p style="color:var(--mut);font-size:14px;line-height:1.55;margin-bottom:8px">Os avisos aparecem dentro do aplicativo, em Atividade. Notificação no celular (push) chega junto com o aplicativo nas lojas.</p>
+  <p style="color:var(--mut);font-size:14px;line-height:1.55;margin-bottom:8px">Quando uma loja que você segue ou favorita entra ao vivo, o aviso aparece dentro do aplicativo, em Atividade, e também como notificação do navegador se você permitir. Push com o aplicativo fechado chega junto com o aplicativo nas lojas.</p>
   ${linha('ntLives','Lives das lojas que sigo','Avisar quando uma loja seguida entrar ao vivo',n.lives)}
   ${linha('ntLembretes','Lembretes de lives agendadas','Avisar das lives que você marcou para lembrar',n.lembretes)}
   ${linha('ntNovidades','Novidades da LiveLoja','Lançamentos, cupões e campanhas',n.novidades)}
@@ -5730,12 +5777,12 @@ function renderPaineisMet(){
 const _startHostLiveMet=startHostLive;
 startHostLive=async function(store,title,facing){
  await _startHostLiveMet(store,title,facing);
- if(host)metIniciarSessao(store&&store.afiliado?'afiliado':'loja',store);
+ if(host&&host.phase!=='contagem')metIniciarSessao(store&&store.afiliado?'afiliado':'loja',store);
 };
 const _abrirLiveAfiliadoMet=abrirLiveAfiliado;
 abrirLiveAfiliado=async function(comCamera){
  await _abrirLiveAfiliadoMet(comCamera);
- if(!comCamera&&curLive&&curLive.id===901&&!metSessaoAbertaId)
+ if(!comCamera&&curLive&&curLive.id===901&&curLive.phase!=='contagem'&&!metSessaoAbertaId)
   metIniciarSessao('afiliado',{id:'afiliado-live',name:(afiliadoState().nome||'Afiliado')+' · afiliado'});
 };
 const _endHostMet=endHost;
@@ -6028,6 +6075,213 @@ toast=function(m){
 const _goAria=go;
 go=function(v){_goAria(v);document.querySelectorAll('#nav button').forEach(b=>{if(b.dataset.nav===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});};
 renderChecklistLive();renderBuscasRecentes();
+
+/* ===== Contagem de 1 minuto + aviso para quem segue/favorita =====
+   Ao tocar para fazer a live, a sala já nasce pública em contagem:
+   aparece no feed/busca/categoria como "começa em 1 minuto", o
+   público entra e espera vendo os segundos piscando, o microfone
+   do apresentador só abre no zero e quem segue/favorita a loja é
+   avisado na virada para ao vivo. Aviso dentro do app sempre;
+   notificação do navegador quando a pessoa permite. Push com o
+   app fechado depende do backend/app nas lojas (não fingir). */
+const LL_COUNTDOWN_MS=60000;
+function fmtContagem(ms){
+ const seg=Math.max(0,Math.ceil((+ms||0)/1000));
+ return Math.floor(seg/60)+':'+String(seg%60).padStart(2,'0');
+}
+function esconderContagem(){
+ const el=$('countdownOverlay');
+ if(el){el.classList.remove('on');el.innerHTML='';}
+ document.body.classList.remove('ll-countdown');
+ const badge=document.querySelector('#v-live .aovivo');
+ if(badge)badge.innerHTML='<i></i>AO VIVO';
+}
+function renderCountdown(){
+ const el=$('countdownOverlay');
+ if(!el||!curLive||curLive.phase!=='contagem'||!curLive.startsAt||curLive.startsAt<=Date.now()){
+  esconderContagem();return;
+ }
+ const restante=curLive.startsAt-Date.now(),seg=Math.ceil(restante/1000);
+ const s=storeOf(curLive),nome=s?s.name:'A loja';
+ const souHost=!!(curLive.host||curLive.id===901);
+ el.innerHTML=`<div class="countdownBox">
+  <div class="cdKicker">${souHost?'Prepare-se':'A live vai começar'}</div>
+  <div class="cdNum" data-ll-countdown="${curLive.startsAt}">${fmtContagem(restante)}</div>
+  <div class="cdTitle">${esc(nome)} começa em ${seg===60?'1 minuto':seg+' segundo'+(seg===1?'':'s')}</div>
+  <p>${souHost?'Sua live já está aparecendo para o público entrar. Arrume a luz, o produto e o sorriso: quando zerar, o microfone abre e a live começa sozinha.':'Você já entrou na sala. Fique aqui: quando a contagem zerar, a live abre sozinha.'}</p>
+  <p class="cdWait"><span data-ll-waiting>${(curLive.viewers||0).toLocaleString('pt-BR')}</span> pessoa(s) esperando</p>
+  ${souHost?'<button type="button" onclick="fecharLive()">Cancelar contagem</button>':''}
+ </div>`;
+ el.classList.add('on');
+ document.body.classList.add('ll-countdown');
+ const badge=document.querySelector('#v-live .aovivo');
+ if(badge)badge.innerHTML='<i></i>COMEÇA EM '+fmtContagem(restante);
+ setLiveStatus('Começa em '+fmtContagem(restante));
+}
+function atualizarContagensNaTela(){
+ const agora=Date.now();
+ document.querySelectorAll('[data-ll-countdown]').forEach(el=>{
+  const fim=+el.getAttribute('data-ll-countdown')||0;
+  el.textContent=fmtContagem(fim-agora);
+ });
+ document.querySelectorAll('[data-ll-waiting]').forEach(el=>{
+  el.textContent=((curLive&&curLive.viewers)||0).toLocaleString('pt-BR');
+ });
+ if(curLive&&curLive.phase==='contagem'&&curLive.startsAt>agora){
+  const badge=document.querySelector('#v-live .aovivo');
+  if(badge)badge.innerHTML='<i></i>COMEÇA EM '+fmtContagem(curLive.startsAt-agora);
+  setLiveStatus('Começa em '+fmtContagem(curLive.startsAt-agora));
+ }
+}
+function abrirLiveDepoisContagem(){
+ if(!curLive||curLive.phase!=='contagem')return;
+ const agora=Date.now();
+ curLive.phase='live';curLive.liveStartedAt=curLive.startsAt||agora;curLive.startsAt=0;
+ esconderContagem();setLiveStatus('Ao vivo');renderPin();
+ if(host&&curLive.host){
+  host.phase='live';host.liveStartedAt=curLive.liveStartedAt;host.startedAt=curLive.liveStartedAt;host.startsAt=0;
+  clearInterval(host.countdownTimer);host.countdownTimer=null;
+  host.stream.getAudioTracks().forEach(t=>t.enabled=!host.muted);
+  startIdleWatch();announceLive();renderHostbar();renderSellerPanel();renderMiniStats();
+  try{metIniciarSessao(host.store&&host.store.afiliado?'afiliado':'loja',host.store);}catch(e){}
+  toast('Você está AO VIVO! Quem segue sua loja foi avisado.');
+  pushChat('LiveLoja','A live começou! Boas compras.');
+ }else if(curLive.id===901){
+  const live=lives.find(l=>l.id===901);
+  if(live){live.phase='live';live.liveStartedAt=curLive.liveStartedAt;live.startsAt=0;}
+  try{metIniciarSessao('afiliado',{id:'afiliado-live',name:(afiliadoState().nome||'Afiliado')+' · afiliado'});}catch(e){}
+  toast('Sua live de afiliado começou! Sem estoque: a loja envia.');
+ }else{
+  toast('A live começou!');
+ }
+ if($('v-inicio').classList.contains('on'))renderReal();
+}
+function tickCountdown(){
+ atualizarContagensNaTela();
+ if(curLive&&curLive.phase==='contagem'&&curLive.startsAt&&curLive.startsAt<=Date.now())
+  abrirLiveDepoisContagem();
+ let virou=false;
+ realLives.forEach(info=>{
+  if(info.phase==='contagem'&&info.startsAt&&info.startsAt<=Date.now()){
+   info.phase='live';info.liveStartedAt=info.startsAt;info.startsAt=0;virou=true;
+   verificarAvisoLive(info,{phase:'contagem',sessionId:info.sessionId});
+  }
+ });
+ if(virou&&$('v-inicio').classList.contains('on'))renderReal();
+}
+setInterval(tickCountdown,250);
+
+/* Compra só abre quando a live abre; seguir/chat já funcionam na espera. */
+function compraBloqueadaContagem(){
+ if(curLive&&curLive.phase==='contagem'&&curLive.startsAt>Date.now()){
+  toast('A live começa em '+fmtContagem(curLive.startsAt-Date.now())+'. A compra abre quando a contagem zerar.');
+  return true;
+ }
+ return false;
+}
+const _openBuyContagem=openBuy;
+openBuy=function(couponCode){if(compraBloqueadaContagem())return;_openBuyContagem(couponCode);};
+const _buyProductContagem=buyProduct;
+buyProduct=function(i,couponCode){if(compraBloqueadaContagem())return;_buyProductContagem(i,couponCode);};
+const _comprarDaLojaContagem=comprarDaLoja;
+comprarDaLoja=function(sid,pid){
+ if(curLive&&storeOf(curLive)&&storeOf(curLive).id===sid&&compraBloqueadaContagem())return;
+ _comprarDaLojaContagem(sid,pid);
+};
+
+/* ---------- Aviso "a live começou" para seguidores/favoritos ---------- */
+function avisosLive(){const a=store('liveloja-avisos-live',[]);return Array.isArray(a)?a:[];}
+function salvarAvisosLive(a){save('liveloja-avisos-live',a.slice(0,30));atualizarDotAvisos();}
+function avisosLiveLidos(){const a=store('liveloja-avisos-live-lidos',[]);return Array.isArray(a)?a:[];}
+function atualizarDotAvisos(){
+ const dot=$('avisosDot');if(!dot)return;
+ const lidos=new Set(avisosLiveLidos());
+ dot.style.display=avisosLive().some(a=>!lidos.has(a.id))?'block':'none';
+}
+function lojasParaAvisar(){
+ const ids=new Set(seguindo||[]);
+ favoritos().forEach(f=>{if(f.storeId)ids.add(f.storeId);});
+ return ids;
+}
+function chaveAvisoLive(info){
+ return (info.code||'')+':'+(info.sessionId||info.liveStartedAt||info.startsAt||'live');
+}
+function marcarAvisosJaVistos(predicado){
+ const atuais=avisosLive(),ids=new Set(atuais.map(a=>a.id));
+ realLives.forEach(info=>{
+  if(info.phase==='live'&&predicado(info)){
+   const id=chaveAvisoLive(info);
+   if(!ids.has(id))atuais.unshift({id,code:info.code,storeId:info.store.id,storeName:info.store.name,title:info.title,ts:Date.now(),jaEstava:true});
+  }
+ });
+ salvarAvisosLive(atuais);
+}
+function pedirPermissaoNotificacao(){
+ try{
+  if(!('Notification' in window)||Notification.permission!=='default')return;
+  const p=Notification.requestPermission();
+  if(p&&p.catch)p.catch(()=>{});
+ }catch(e){}
+}
+function aoSeguirLoja(sid){
+ marcarAvisosJaVistos(info=>info.store&&info.store.id===sid);
+ pedirPermissaoNotificacao();
+}
+function aoSeguirApresentador(id){
+ marcarAvisosJaVistos(info=>info.afiliado&&info.afiliado.id===id);
+ pedirPermissaoNotificacao();
+}
+function mostrarNotificacaoNavegador(aviso){
+ try{
+  if(!('Notification' in window)||Notification.permission!=='granted')return;
+  const n=new Notification('A live começou na LiveLoja',{
+   body:aviso.storeName+' entrou ao vivo agora. Toque para assistir.',
+   tag:'liveloja-'+aviso.id,renotify:false});
+  n.onclick=()=>{try{window.focus();}catch(e){}abrirLiveReal(aviso.code);n.close();};
+ }catch(e){}
+}
+function verificarAvisoLive(info,anterior){
+ if(!info||info.phase!=='live'||!info.store)return;
+ if(host&&host.code===info.code)return;
+ let prefs={lives:true};try{prefs=notifPrefs();}catch(e){}
+ if(prefs.lives===false)return;
+ const segueLoja=lojasParaAvisar().has(info.store.id);
+ const segueApresentador=!!(info.afiliado&&info.afiliado.id&&seguindoApresentadores().includes(info.afiliado.id));
+ if(!segueLoja&&!segueApresentador)return;
+ const id=chaveAvisoLive(info),lista=avisosLive();
+ if(lista.some(a=>a.id===id))return;
+ const aviso={id,code:info.code,storeId:info.store.id,storeName:info.store.name,title:info.title,ts:Date.now()};
+ lista.unshift(aviso);salvarAvisosLive(lista);renderAvisos();
+ const jaEstouNela=!!(curLive&&curLive.real&&curLive.code===info.code);
+ if(!jaEstouNela){
+  toast('A live começou: '+info.store.name+' entrou ao vivo agora.');
+  mostrarNotificacaoNavegador(aviso);
+ }
+}
+function abrirAvisoLive(code){
+ const lidos=new Set(avisosLiveLidos());
+ avisosLive().filter(a=>a.code===code).forEach(a=>lidos.add(a.id));
+ save('liveloja-avisos-live-lidos',[...lidos].slice(-60));atualizarDotAvisos();
+ abrirLiveReal(code);
+}
+const _renderAvisosLive=renderAvisos;
+renderAvisos=function(){
+ _renderAvisosLive();
+ const box=$('avisos');if(!box)return;
+ const lista=avisosLive().filter(a=>!a.jaEstava).slice(0,8);
+ if(!lista.length)return;
+ box.innerHTML=lista.map(a=>`<div class="card avisoLive"><b>A live começou</b><br>${esc(a.storeName)} entrou ao vivo${a.title?' · '+esc(a.title):''}.<br><button class="mini" onclick="abrirAvisoLive('${esc(a.code)}')">Assistir agora</button></div>`).join('')+box.innerHTML;
+};
+const _goAvisosLive=go;
+go=function(v){
+ _goAvisosLive(v);
+ if(v==='atividade'){
+  save('liveloja-avisos-live-lidos',avisosLive().map(a=>a.id));
+  atualizarDotAvisos();renderAvisos();
+ }
+};
+atualizarDotAvisos();renderAvisos();
+
 </script>
 </body>
 </html>
