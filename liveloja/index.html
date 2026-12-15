@@ -287,8 +287,13 @@ body.paying .chat p:nth-last-child(n+3){display:none}
 /* Fluxo de vender: folha inicial + cadastro de vendedor (14/12/2026) */
 .sellintro{text-align:center}
 .sellintro .silogo{height:54px;width:auto;margin:2px auto 6px;display:block}
-.sellintro .sirow{display:flex;justify-content:center;gap:10px;margin:10px 0 4px}
-.sellintro .sirow span{width:62px;height:62px;border-radius:16px;background:linear-gradient(160deg,#ffe45c,#e6b800);display:grid;place-items:center;font-size:32px}
+.sellintro .sirow{overflow:hidden;margin:10px -4px 4px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.sellintro .sitrack{display:flex;width:max-content;padding:2px 0;animation:siscroll 22s linear infinite;will-change:transform}
+.sellintro .sirow:active .sitrack,.sellintro .sirow:hover .sitrack{animation-play-state:paused}
+@keyframes siscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.sellintro .sitrack{animation:none}}
+.sellintro .sirow span{flex:0 0 auto;margin-right:10px;width:64px;height:64px;border-radius:16px;background:linear-gradient(160deg,#ffe45c,#e6b800);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:28px;line-height:1.05;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.sellintro .sirow span small{font-size:8.5px;font-weight:700;color:#3a2f00;letter-spacing:.02em}
 .sellintro h3{font-size:26px;margin:14px 0 6px}
 .sibenefit{display:flex;gap:14px;text-align:left;padding:13px 2px;border-bottom:1px solid var(--line)}
 .sibenefit:last-of-type{border-bottom:0}
@@ -1826,7 +1831,7 @@ function abrirVender(){
 function abrirFolhaVender(){
  $('sheetBody').innerHTML=`<div class="sellintro">
   <img class="silogo logoimg-t" alt="LiveLoja">
-  <div class="sirow" aria-hidden="true"><span>💄</span><span>👟</span><span>🎧</span><span>🧸</span></div>
+  <div class="sirow" aria-hidden="true"><div class="sitrack"><span>💄<small>Beleza</small></span><span>👟<small>Tênis</small></span><span>🎧<small>Eletrônicos</small></span><span>🧸<small>Brinquedos</small></span><span>🃏<small>Cartas</small></span><span>🎮<small>Games</small></span><span>⌚<small>Relógios</small></span><span>💍<small>Joias</small></span><span>👗<small>Moda fem.</small></span><span>🧥<small>Moda masc.</small></span><span>👜<small>Bolsas</small></span><span>🍬<small>Alimentos</small></span><span>🎒<small>Ar livre</small></span><span>🏀<small>Esporte</small></span><span>👶<small>Bebê e kids</small></span><span>📚<small>Livros</small></span><span>🪴<small>Casa</small></span><span>🎸<small>Música</small></span><span>💎<small>Cristais</small></span><span>🪙<small>Colecionáveis</small></span><span>🏺<small>Antiguidades</small></span><span>📦<small>Atacado</small></span><span>⚾<small>Cards esporte</small></span><span>🏈<small>Memorabília</small></span><span>💄<small>Beleza</small></span><span>👟<small>Tênis</small></span><span>🎧<small>Eletrônicos</small></span><span>🧸<small>Brinquedos</small></span><span>🃏<small>Cartas</small></span><span>🎮<small>Games</small></span><span>⌚<small>Relógios</small></span><span>💍<small>Joias</small></span><span>👗<small>Moda fem.</small></span><span>🧥<small>Moda masc.</small></span><span>👜<small>Bolsas</small></span><span>🍬<small>Alimentos</small></span><span>🎒<small>Ar livre</small></span><span>🏀<small>Esporte</small></span><span>👶<small>Bebê e kids</small></span><span>📚<small>Livros</small></span><span>🪴<small>Casa</small></span><span>🎸<small>Música</small></span><span>💎<small>Cristais</small></span><span>🪙<small>Colecionáveis</small></span><span>🏺<small>Antiguidades</small></span><span>📦<small>Atacado</small></span><span>⚾<small>Cards esporte</small></span><span>🏈<small>Memorabília</small></span></div></div>
   <h3>Você quer vender?</h3>
   <div class="sibenefit"><div class="ic">⏱️</div><div><b>Venda ao vivo, sem esperar dias</b>
    <p>Você cadastra sua loja e seus produtos uma vez. Na hora da live, escolhe o que vai vender e abre a câmera: quem entra no aplicativo já vê sua live.</p></div></div>
