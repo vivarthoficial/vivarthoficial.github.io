@@ -618,6 +618,22 @@ body.paying .chat p:nth-last-child(n+3){display:none}
 .stage .coverimg{width:min(64vw,310px);height:auto;z-index:1;filter:drop-shadow(0 20px 38px #000a);animation:float 3.5s ease-in-out infinite}
 #liveAv .catimg{width:100%;height:100%}
 .profhead .profav .catimg{width:100%;height:100%}
+
+/* Revisão completa 15/12: foco visível, busca, checklist pré-live */
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.search .clearbusca{display:none;flex:none;width:28px;height:28px;border-radius:50%;background:#2c2c2c;color:#fff;font-weight:800;line-height:1}
+.search.temtexto .clearbusca{display:block}
+.recentes{display:none;gap:7px;overflow-x:auto;padding:2px 0 7px;scrollbar-width:none}
+.recentes::-webkit-scrollbar{display:none}
+.recentes.on{display:flex}
+.recentes button{flex:none;background:#1e1e1e;border:1px solid #333;color:#ddd;border-radius:99px;padding:7px 12px;font-size:13px;font-weight:700}
+.recentes .rlab{flex:none;color:var(--mut);font-size:13px;font-weight:700;padding:7px 0}
+.checkbar{height:8px;background:#262626;border-radius:99px;overflow:hidden;margin:10px 0 4px}
+.checkbar i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .25s}
+.checkitem{display:flex;gap:10px;align-items:flex-start;background:#1b1b1b;border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin:8px 0;font-size:14px;line-height:1.45;color:#ddd;cursor:pointer}
+.checkitem input{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:var(--gold)}
+.checkitem b{color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -650,11 +666,12 @@ body.paying .chat p:nth-last-child(n+3){display:none}
   <section class="view" id="v-inicio"><div class="page home">
     <div class="topbar">
       <button class="brandbtn" onclick="logoRecarregar()" aria-label="LiveLoja — voltar ao início e atualizar as lives"><img class="logoimg-t" alt="LiveLoja"></button>
-      <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="busca" placeholder="Pesquisar relógio, roupa, perfume…" aria-label="Pesquisar na LiveLoja" oninput="renderHome()"></div>
+      <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="busca" placeholder="Pesquisar relógio, roupa, perfume…" aria-label="Pesquisar na LiveLoja" oninput="buscaDigitou()" onkeydown="if(event.key==='Enter'){salvarBuscaRecente(this.value);this.blur()}"><button type="button" class="clearbusca" onclick="limparBusca()" aria-label="Limpar busca">✕</button></div>
       <button class="iconbtn" onclick="go('atividade')" aria-label="Mensagens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg></button>
       <button class="iconbtn" onclick="go('atividade')" aria-label="Avisos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg><span class="dot"></span></button>
       <button class="iconbtn gold" onclick="go('atividade')" aria-label="Brindes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4"/><path d="M5.5 12v8.5h13V12M12 8v12.5M12 8a3 3 0 1 1 3-3c0 2-3 3-3 3Zm0 0a3 3 0 1 0-3-3c0 2 3 3 3 3Z"/></svg></button>
     </div>
+    <div class="recentes" id="buscasRecentes"></div>
     <div id="liveSummary"></div>
     <div class="tiles" id="tiles"></div>
     <div class="sec"><h2><span class="livedot"></span>Ao vivo agora</h2></div>
@@ -675,24 +692,25 @@ body.paying .chat p:nth-last-child(n+3){display:none}
 
   <section class="view" id="v-vender"><div class="page">
     <h1>Vender ao vivo</h1>
-    <p class="sub">Sua loja fica <b>cadastrada uma vez</b>, com todos os produtos. Para abrir a live, é só <b>escolher quais produtos quer vender hoje</b> e tocar em abrir — nada de preencher tabelinha de novo. A live aparece sozinha na tela inicial de quem entrar. Nesta LiveLoja, nada é cobrado de verdade.</p>
-    <div class="card"><b>🤝 Não tenho loja / não tenho estoque</b>
+    <p class="sub">Sua loja fica <b>cadastrada uma vez</b>, com todos os produtos. Para abrir a live, é só <b>escolher quais produtos quer vender hoje</b> e tocar em abrir — nada de preencher tabelinha de novo. A live aparece sozinha na tela inicial de quem entrar. O pagamento oficial, quando ativado, fica retido na LiveLoja até a entrega.</p>
+    <div class="card"><b>Não tenho loja / não tenho estoque</b>
       <p style="color:var(--mut);font-size:13.5px;line-height:1.55;margin:8px 0">Seja <b style="color:#fff">afiliado</b>: escolha produtos das lojas, faça live de casa <b style="color:#fff">sem seguidores e sem investir nada</b> e ganhe comissão por venda. A loja embala e envia.</p>
       <button class="cta gold" onclick="abrirAfiliado()">Quero ser afiliado</button></div>
     <div id="painelLojaVender"></div>
+    <div id="checklistLive"></div>
     <div class="card">
       <label>Qual loja vai fazer a live?</label>
       <select id="storeSel" onchange="trocarLoja(this.value)"></select>
       <div id="storeInfo"></div>
       <div class="chips">
-        <button onclick="toggleCadastro()">🏪 Cadastrar / editar minha loja</button>
-        <button onclick="toggleGerenciar()" id="btnGerenciar">✏️ Gerenciar produtos</button>
-        <button onclick="abrirFolhaVender()">🧾 Cadastro de vendedor</button>
+        <button onclick="toggleCadastro()">Cadastrar / editar minha loja</button>
+        <button onclick="toggleGerenciar()" id="btnGerenciar">Gerenciar produtos</button>
+        <button onclick="abrirFolhaVender()">Cadastro de vendedor</button>
       </div>
       <div id="cadastroLoja" style="display:none">
         <label>Nome da minha loja</label><input id="myStoreName" placeholder="Ex.: Minha Loja">
         <label>Você é pessoa física ou empresa?</label>
-        <select id="myStoreTipo"><option value="pf">👤 Pessoa física (CPF)</option><option value="cnpj">🏢 Empresa (CNPJ)</option></select>
+        <select id="myStoreTipo"><option value="pf">Pessoa física (CPF)</option><option value="cnpj">Empresa (CNPJ)</option></select>
         <label>CPF ou CNPJ da loja</label><input id="myStoreDoc" inputmode="numeric" placeholder="Ex.: 000.000.000-00 ou 00.000.000/0001-00">
         <label>O que a sua loja vende?</label><input id="myStoreVende" placeholder="Ex.: Perfumes, cosméticos e body splash">
         <label>Categoria</label><select id="myStoreCat"></select>
@@ -701,7 +719,7 @@ body.paying .chat p:nth-last-child(n+3){display:none}
         <label>Instagram da loja (opcional)</label><input id="myStoreInsta" placeholder="@minhaloja">
         <label>Ou escolha um símbolo para a loja</label><select id="myStoreEmoji"><option>🛍️</option><option>✨</option><option>🌸</option><option>👕</option><option>🏠</option><option>🎧</option><option>🏆</option><option>💄</option></select>
         <button class="cta gold" onclick="salvarMinhaLoja()">Salvar minha loja</button>
-        <p class="note">Cadastro seguro: qualquer dado passa. Fica salvo neste aparelho. Na operação oficial, documento e rosto são conferidos antes de vender/sacar, e o pagamento é liberado à loja depois do envio.</p>
+        <p class="note">Fica salvo neste aparelho. Na operação oficial, documento e rosto são conferidos antes de vender/sacar, e o pagamento é liberado à loja depois do envio.</p>
       </div>
       <div id="gerenciar" style="display:none">
         <label>Nome do produto novo</label><input id="newProdName" placeholder="Ex.: Perfume 50 ml">
@@ -716,7 +734,7 @@ body.paying .chat p:nth-last-child(n+3){display:none}
       <label>Vídeo do produto (link .mp4, opcional — passa na tela da live do afiliado)</label><input id="newProdVideo" placeholder="https://…/video-do-produto.mp4">
       <label>Notas / pontos de fala (o afiliado lê na live)</label><input id="newProdNotas" placeholder="Ex.: notas olfativas, tamanho, como usar…">
       <label>Foto do produto — foto boa, de preferência fundo branco</label><input id="newProdImg" type="file" accept="image/*" onchange="lerFotoProduto(this)">
-        <button class="cta gold" onclick="adicionarProduto()">➕ Cadastrar produto na loja</button>
+        <button class="cta gold" onclick="adicionarProduto()">Cadastrar produto na loja</button>
         <p class="note">Com “Gerenciar produtos” ligado, aparece o botão <b>Excluir</b> em cada produto da lista abaixo (só na sua loja).</p>
       </div>
     </div>
@@ -730,27 +748,27 @@ body.paying .chat p:nth-last-child(n+3){display:none}
         <button onclick="selecionarQtd(9999)">Todos</button>
         <button onclick="selecionarQtd(0)">Limpar</button>
       </div>
-      <input id="prodBusca" placeholder="🔎 Buscar produto da loja…" oninput="renderPick()" style="margin-bottom:8px">
+      <input id="prodBusca" placeholder="Buscar produto da loja…" oninput="renderPick()" style="margin-bottom:8px">
       <div class="prodpick" id="prodPick"></div>
       <p class="selcount" id="selCount"></p>
       <label>Título da live (opcional)</label><input id="sTitle" placeholder="Ex.: Novidades de hoje ao vivo">
       <label>Câmera da live</label>
       <div class="seg" id="camSeg">
-        <button id="camFrente" onclick="setCamFacing('user')">🤳 Câmera da frente</button>
-        <button id="camTras" onclick="setCamFacing('environment')">📷 Câmera de trás</button>
+        <button id="camFrente" onclick="setCamFacing('user')">Câmera da frente</button>
+        <button id="camTras" onclick="setCamFacing('environment')">Câmera de trás</button>
       </div>
-      <button class="cta" id="btnLivePropria" onclick="abrirLiveLoja()">🔴 Abrir minha live  (câmera)</button>
+      <button class="cta" id="btnLivePropria" onclick="abrirLiveLoja()">Abrir minha live (câmera)</button>
       <div class="camstatus" id="camStatus"></div>
-      <p class="note">🎥 Ao tocar no botão, o <b>navegador pede permissão</b> para usar câmera e microfone — toque em <b>Permitir</b>. Se nenhum aviso aparecer, a permissão pode estar bloqueada: toque no <b>cadeado 🔒</b> (ou no ícone da câmera) na barra de endereço e libere <b>Câmera</b> e <b>Microfone</b> para este site. A câmera de trás costuma ter a melhor qualidade.</p>
-      <p class="note">📹 <b>Live em 2 aparelhos:</b> abra a live aqui e, no outro celular/computador, abra a LiveLoja — sua live já vai estar na tela inicial, em <b>Ao vivo agora</b>. Durante a live aparece <b>um produto só em destaque</b>: use as <b>setinhas ‹ ›</b> (ou passe o dedo no cartão) para trocar, <b>↺</b> para recomeçar a lista e <b>＋ Produtos</b> para adicionar mais produtos da loja sem encerrar. Só você vê o <b>painel de vendas</b>.<br><br>⚠️ Live  é <b>pública</b>: qualquer pessoa que entrar na LiveLoja pode assistir e falar no chat. Não mostre documentos, endereço ou dados pessoais.</p>
+      <p class="note">Ao tocar no botão, o <b>navegador pede permissão</b> para usar câmera e microfone — toque em <b>Permitir</b>. Se nenhum aviso aparecer, a permissão pode estar bloqueada: toque no <b>cadeado</b> (ou no ícone da câmera) na barra de endereço e libere <b>Câmera</b> e <b>Microfone</b> para este site. A câmera de trás costuma ter a melhor qualidade.</p>
+      <p class="note"><b>Live em 2 aparelhos:</b> abra a live aqui e, no outro celular/computador, abra a LiveLoja — sua live já vai estar na tela inicial, em <b>Ao vivo agora</b>. Durante a live aparece <b>um produto só em destaque</b>: use as <b>setinhas ‹ ›</b> (ou passe o dedo no cartão) para trocar, <b>↺</b> para recomeçar a lista e <b>＋ Produtos</b> para adicionar mais produtos da loja sem encerrar. Só você vê o <b>painel de vendas</b>.<br><br>Live é <b>pública</b>: qualquer pessoa que entrar na LiveLoja pode assistir e falar no chat. Não mostre documentos, endereço ou dados pessoais.</p>
     </div>
     <div class="card"><div class="sec" style="margin-top:0"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 5.8a3.2 3.2 0 0 1 0 5.6M17.6 14.9A5.5 5.5 0 0 1 20.5 20"/></svg>Afiliados da minha loja</h2></div><div id="afiliadosLoja"></div></div>
     <div class="card">
       <div class="sec" style="margin-top:0"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2.5 2.5 0 0 0 0 5v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1a2.5 2.5 0 0 0 0-5Z"/><path d="M13 6v2M13 11v2M13 16v2"/></svg>Cupons da loja</h2></div>
-      <p class="sub" style="margin-bottom:10px">Cadastre cupons com <b>código e texto que você escolher</b>. Na live, toque em 🎟️ e envie um para a tela de quem assiste: a pessoa toca, copia o código e a compra já abre com ele preenchido.</p>
+      <p class="sub" style="margin-bottom:10px">Cadastre cupons com <b>código e texto que você escolher</b>. Na live, toque em Cupons e envie um para a tela de quem assiste: a pessoa toca, copia o código e a compra já abre com ele preenchido.</p>
       <label>Código do cupom</label><input id="cupomCode" placeholder="Ex.: LIVE10" style="text-transform:uppercase">
       <label>Texto do cupom (o que aparece para o cliente)</label><input id="cupomDesc" placeholder="Ex.: 10% off hoje na live">
-      <button class="cta gold" id="salvarCupomBtn" onclick="salvarCupom()">➕ Cadastrar cupom</button>
+      <button class="cta gold" id="salvarCupomBtn" onclick="salvarCupom()">Cadastrar cupom</button>
       <div id="cupomList" style="margin-top:12px"></div>
     </div>
   </div></section>
@@ -826,9 +844,9 @@ body.paying .chat p:nth-last-child(n+3){display:none}
       <p style="color:var(--mut);font-size:13.5px;line-height:1.5;margin-top:8px">O saldo LiveLoja será ativado junto com o pagamento oficial. Até lá, nenhum valor é cobrado nesta tela.</p>
       <label style="display:block;margin-top:16px">Forma de pagamento preferida</label>
       <select id="aPayPref">
-        <option value="Saldo">💰 Saldo LiveLoja (um toque)</option>
+        <option value="Saldo">Saldo LiveLoja (um toque)</option>
         <option value="Pix">◆ Pix</option>
-        <option value="Cartão">💳 Cartão</option>
+        <option value="Cartão">Cartão</option>
       </select>
       <p class="note">Cartão e Pix serão processados pelo gateway oficial da LiveLoja. O valor fica retido e só é liberado à loja depois da entrega confirmada.</p>
     </div>
@@ -862,7 +880,7 @@ body.paying .chat p:nth-last-child(n+3){display:none}
     <button class="miniStats" id="miniStats" onclick="togglePainel()" aria-label="Painel de vendas"></button>
     <div class="hostbar" id="hostbar"></div>
     <div class="sellerPanel" id="sellerPanel"></div>
-    <button class="soundbtn" id="soundBtn" onclick="ativarSom()">🔊 Ativar som</button>
+    <button class="soundbtn" id="soundBtn" onclick="ativarSom()">Ativar som</button>
     <div class="side">
       <button onclick="heart()" aria-label="Curtir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12.6 12 21l-8.5-8.4A5.2 5.2 0 0 1 12 6.2a5.2 5.2 0 0 1 8.5 6.4Z"/></svg><small id="likes">0</small></button>
       <button onclick="shareLive()" aria-label="Compartilhar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7 8.5 12 3.5l5 5"/><path d="M5 13v7.5h14V13"/></svg><small>Compartilhar</small></button>
@@ -909,14 +927,14 @@ body.paying .chat p:nth-last-child(n+3){display:none}
     </div>
     <div class="dpbody" id="dpBody"></div>
   </div>
-  <div id="sheetWrap">
+  <div id="sheetWrap" role="dialog" aria-modal="true" aria-label="Janela da LiveLoja">
     <div class="back" onclick="closeSheet()"></div>
     <div id="sheet"><div class="grab"></div><div id="sheetBody"></div></div>
   </div>
   <div id="pullInd" aria-hidden="true"></div>
-  <div id="toast"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
 
-  <nav id="nav" style="display:none">
+  <nav id="nav" style="display:none" aria-label="Menu principal">
     <button class="sel" data-nav="inicio" onclick="go('inicio')"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></i>Início</button>
     <button data-nav="categorias" onclick="go('categorias')"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg></i>Categorias</button>
     <button data-nav="vender" onclick="abrirVender()"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8.5v7M8.5 12h7"/></svg></i>Vender</button>
@@ -1009,7 +1027,7 @@ const CATS=[
  {id:'brinquedos',name:'Brinquedos e hobbies',curto:'Brinquedos'}];
 /* Imagens das categorias: produtos 3D quase realistas num padrão só
    (fundo transparente, produto central, luz de estúdio), em catimg.js. */
-const catImg=(id,cls)=>'<img class="'+(cls||'catimg')+'" src="'+((typeof CATIMG3D!=='undefined'&&(CATIMG3D[id]||CATIMG3D.beleza))||'')+'" alt="" draggable="false">';
+const catImg=(id,cls)=>'<img loading="lazy" decoding="async" class="'+(cls||'catimg')+'" src="'+((typeof CATIMG3D!=='undefined'&&(CATIMG3D[id]||CATIMG3D.beleza))||'')+'" alt="" draggable="false">';
 const siTrackHTML=()=>{const one=CATS.map(c=>'<span>'+catImg(c.id)+'<small>'+esc(c.curto||c.name)+'</small></span>').join('');return one+one;};
 /* Abertura: fundo amarelo, produtos 3D voando e logo surgindo no centro.
    Aparece em toda abertura do aplicativo; é rápida e o toque pula,
@@ -2900,7 +2918,7 @@ async function mostrarErroCamera(erros){
  }else if(negado){
   titulo='A permissão da câmera está bloqueada 🚫🎥';
   passos='O navegador não mostra o aviso de novo enquanto estiver bloqueado. Para liberar:<br><br>'
-   +'1️⃣ Toque no <b>cadeado 🔒</b> (ou no ícone da câmera) na <b>barra de endereço</b>, no topo.<br>'
+   +'1️⃣ Toque no <b>cadeado</b> (ou no ícone da câmera) na <b>barra de endereço</b>, no topo.<br>'
    +'2️⃣ Em <b>Permissões</b>, coloque <b>Câmera: Permitir</b> e <b>Microfone: Permitir</b>.<br>'
    +'3️⃣ Volte aqui e toque em <b>Tentar de novo</b>.<br><br>'
    +'📱 <b>No iPhone:</b> Ajustes → Safari → Câmera e Microfone → Permitir.<br>'
@@ -2915,7 +2933,7 @@ async function mostrarErroCamera(erros){
   passos='Outro aplicativo ou aba (Zoom, Meet, WhatsApp, câmera do celular) está usando a câmera. Feche ele e toque em <b>Tentar de novo</b>.';
  }else{
   titulo='Não consegui abrir a câmera 🎥';
-  passos='Confira a permissão de câmera e microfone no <b>cadeado 🔒</b> da barra de endereço, feche outros aplicativos que usam a câmera e tente de novo.';
+  passos='Confira a permissão de câmera e microfone no <b>cadeado</b> da barra de endereço, feche outros aplicativos que usam a câmera e tente de novo.';
  }
  if(dentroDeApp)passos+='<br><br>⚠️ Você parece estar dentro de outro aplicativo. Abra o link direto no <b>Chrome</b> ou <b>Safari</b>, porque aqui dentro a câmera pode ficar bloqueada.';
  $('sheetBody').innerHTML=`<h3>${titulo}</h3>
@@ -4758,7 +4776,7 @@ function trustAbrirAvaliacao(id){
   <div class="truststars" id="trustStars"></div>
   <label>Foto do produto recebido</label>
   <input type="file" accept="image/*" capture="environment" onchange="trustFotoAvaliacaoArquivo(this)">
-  <p class="note" id="trustFotoOk">📷 A foto ajuda a provar como o produto chegou (teste: foto do produto como ele chegou).</p>
+  <p class="note" id="trustFotoOk">📷 A foto ajuda a provar como o produto chegou (foto do produto como ele chegou).</p>
   <label>Como foi sua compra?</label>
   <textarea id="trustTexto" rows="3" placeholder="Ex.: Chegou certinho, produto igual ao da live, cheiro muito bom."></textarea>
   <button class="cta gold" onclick="trustSalvarAvaliacao()">✅ Está tudo certo com minha compra</button>
@@ -4827,7 +4845,7 @@ async function trustRenderProvas(){
  const hist=$('trustHistoricoEnvios');
  if(hist){
   hist.innerHTML=provas.length
-   ?`<p class="note">📦 <b>${provas.length} envio(s) com prova</b> salvos no banco da LiveLoja (teste: neste aparelho). É a prova contra “não recebi” ou produto trocado.</p>`
+   ?`<p class="note">📦 <b>${provas.length} envio(s) com prova</b> salvos no banco da LiveLoja (nesta fase, neste aparelho). É a prova contra “não recebi” ou produto trocado.</p>`
     +provas.slice(0,20).map(p=>`<div class="trustproof" data-prova-id="${esc(p.id)}">
       <small><b style="color:#fff">${esc(p.pedido)}</b> · ${esc(p.produto||'')} · ${p.tipo==='video'?'🎥 vídeo':'📸 foto'} · ${trustFmtData(p.em)}</small>
       <div class="trustmedia">Carregando prova…</div></div>`).join('')
@@ -5954,6 +5972,62 @@ function patroEncerrar(id){
  renderHome();renderCats();renderPaineisMet();toast('⏹️ Patrocinado encerrado.');
 }
 renderPaineisMet();
+
+/* ===== Revisão completa (15/12/2026): checklist pré-live, busca
+   recente/limpar, avisos profissionais e navegação acessível.
+   Ideias dos apps de referência, sem copiar: preparar produtos e
+   oferta antes, luz/celular firme, segundo aparelho no chat e
+   repetir produto/preço para quem entra no meio da live. ===== */
+const CHECK_LIVE=[
+ ['luz','Luz de frente','Rosto e produto bem iluminados, sem janela forte atrás.'],
+ ['firme','Celular firme','Tripé ou apoio estável, na altura dos olhos, bateria e internet conferidas.'],
+ ['produtos','Produtos escolhidos','Produtos da live marcados, preço e estoque conferidos.'],
+ ['oferta','Oferta da live pronta','Cupom ou oferta verdadeira preparados para anunciar na live.'],
+ ['chat','Chat acompanhado','Segundo aparelho ou uma pessoa ajudando a responder comentários.'],
+ ['roteiro','Roteiro na cabeça','Repetir produto, preço e próximo horário para quem entra no meio.']
+];
+function checklistState(){const c=store('liveloja-checklist-live',{});return c&&typeof c==='object'?c:{};}
+function toggleCheckLive(k){const c=checklistState();c[k]=!c[k];save('liveloja-checklist-live',c);renderChecklistLive();}
+function limparCheckLive(){save('liveloja-checklist-live',{});renderChecklistLive();toast('Checklist limpo para a próxima live.');}
+function renderChecklistLive(){
+ const box=$('checklistLive');if(!box)return;
+ const c=checklistState(),feitos=CHECK_LIVE.filter(x=>c[x[0]]).length;
+ box.innerHTML=`<div class="card"><div class="sec" style="margin-top:0"><h2>Antes de entrar ao vivo</h2><span class="teste">${feitos} de ${CHECK_LIVE.length} prontos</span></div>
+  <div class="checkbar" role="progressbar" aria-valuemin="0" aria-valuemax="${CHECK_LIVE.length}" aria-valuenow="${feitos}" aria-label="Checklist da live"><i style="width:${Math.round(feitos/CHECK_LIVE.length*100)}%"></i></div>
+  ${CHECK_LIVE.map(x=>`<label class="checkitem"><input type="checkbox" ${c[x[0]]?'checked':''} onchange="toggleCheckLive('${x[0]}')"><span><b>${x[1]}</b><br>${x[2]}</span></label>`).join('')}
+  ${feitos===CHECK_LIVE.length?'<p class="note">Tudo pronto. Boa live!</p>':''}
+  <button class="ghost" onclick="limparCheckLive()">Limpar para a próxima live</button></div>`;
+}
+const _renderVenderCheck=renderVender;
+renderVender=function(){_renderVenderCheck();renderChecklistLive();};
+function buscasRecentes(){const a=store('liveloja-buscas-recentes',[]);return Array.isArray(a)?a:[];}
+function renderBuscasRecentes(){
+ const box=$('buscasRecentes');if(!box)return;
+ const lista=buscasRecentes(),busca=($('busca')||{}).value||'';
+ box.classList.toggle('on',!!lista.length&&!busca.trim());
+ box.innerHTML=lista.length?'<span class="rlab">Recentes:</span>'+lista.map(q=>`<button type="button" onclick="usarBuscaRecente('${esc(q).replace(/'/g,"\\'")}')">${esc(q)}</button>`).join(''):'';
+ const wrap=document.querySelector('.search');if(wrap)wrap.classList.toggle('temtexto',!!busca.trim());
+}
+function salvarBuscaRecente(q){
+ q=String(q||'').trim().slice(0,40);if(q.length<2)return;
+ save('liveloja-buscas-recentes',[q,...buscasRecentes().filter(x=>x.toLowerCase()!==q.toLowerCase())].slice(0,6));
+ renderBuscasRecentes();
+}
+function usarBuscaRecente(q){const b=$('busca');if(!b)return;b.value=q;buscaDigitou();}
+function limparBusca(){const b=$('busca');if(!b)return;b.value='';buscaDigitou();b.focus();}
+function buscaDigitou(){renderHome();renderBuscasRecentes();}
+const _renderHomeRecentes=renderHome;
+renderHome=function(){_renderHomeRecentes();renderBuscasRecentes();};
+/* Avisos sem emoji: padrão profissional, texto direto */
+const _toastOrig=toast;
+toast=function(m){
+ const limpo=String(m==null?'':m).replace(/^[\s\p{Extended_Pictographic}\uFE0F\u200D]+/u,'').replace(/\s+[\p{Extended_Pictographic}\uFE0F]+(?=\s|$)/gu,'').trim();
+ _toastOrig(limpo||String(m||''));
+};
+/* Menu inferior anuncia a aba atual para leitores de tela */
+const _goAria=go;
+go=function(v){_goAria(v);document.querySelectorAll('#nav button').forEach(b=>{if(b.dataset.nav===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});};
+renderChecklistLive();renderBuscasRecentes();
 </script>
 </body>
 </html>

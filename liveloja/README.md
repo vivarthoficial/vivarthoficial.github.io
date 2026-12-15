@@ -579,3 +579,27 @@ dias" simulam os prazos e há um pedido **EXEMPLO** para testar tudo.
   `supabase/patrocinio.sql` (planos, campanhas, leitura pública
   só dos ativos para ordenar e mostrar o selo, escrita só pelo
   backend após pagamento confirmado).
+
+## Revisão completa de todas as partes (15/12/2026)
+
+- Conferência fluxo a fluxo (abertura, início/feed, categorias,
+  vender, folha de vender, cadastro de vendedor, loja, afiliado,
+  conta, atividade, live, compra, favoritos, busca, patrocinado,
+  métricas e voltar/rolagem/puxar para atualizar) com simulação
+  automatizada do código real da página.
+- **Checklist antes de entrar ao vivo** em Vender, com progresso e
+  itens salvos neste aparelho: luz de frente, celular firme,
+  produtos e preço conferidos, oferta/cupom prontos, chat
+  acompanhado (segundo aparelho ou ajudante) e roteiro de repetir
+  produto, preço e próximo horário — práticas dos aplicativos de
+  referência, sem copiar marca, textos ou imagens.
+- **Busca** com botão de limpar e **buscas recentes** em chips
+  (salvas neste aparelho), Enter guarda a busca.
+- **Padrão profissional:** avisos (toast) sem emoji, botões e notas
+  de Vender sem emoji decorativo, descrição do aplicativo
+  (manifest) sem "versão de teste" e textos de prova de envio sem
+  "(teste: ...)".
+- **Acessibilidade e desempenho:** foco visível no teclado,
+  `aria-live` nos avisos, folha como diálogo, aba atual do menu
+  anunciada (`aria-current`), respeito a "reduzir movimento" e
+  imagens de categoria com carregamento preguiçoso.
