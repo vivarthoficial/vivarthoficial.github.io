@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https: wss:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Permissions-Policy" content="camera=(self), microphone=(self), geolocation=(), payment=(self)">
 <meta name="description" content="LiveLoja — lojas vendendo ao vivo. Assista, converse e compre sem sair da live. Afiliados apresentam produtos de lojas autorizadas, mesmo sem estoque.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LiveLoja">
@@ -1426,8 +1429,13 @@ function startChat(){
  const push=()=>{const[n,m]=chats[k++%chats.length];pushChat(n,m);};
  push();chatTimer=setInterval(push,3400);
 }
+let _chatUltimo=0,_chatSeq=[];
 function sendChat(){
- const v=$('chatInput').value.trim();if(!v)return;
+ const agora=Date.now();
+ _chatSeq=_chatSeq.filter(t=>agora-t<10000);
+ if(agora-_chatUltimo<800||_chatSeq.length>=6){toast('Calma aí 🙂 muitas mensagens seguidas.');return;}
+ const v=$('chatInput').value.trim().slice(0,240);if(!v)return;
+ _chatUltimo=agora;_chatSeq.push(agora);
  const a=account();const nome=a.name?a.name.split(' ')[0]:(curLive&&curLive.host?storeOf(curLive).name:'Você');
  if(isBlockedName(blockedList(),nome)){
   pushChat('LiveLoja','🚫 Você foi bloqueado de comentar nesta live .');
@@ -3039,9 +3047,41 @@ async function startHostLive(store,title,facing){
  host.timer=setInterval(()=>{announceLive();updateHostViewers();renderMiniStats();},4000);
  host.countdownTimer=setInterval(tickCountdown,200);
  try{host.wake=await navigator.wakeLock?.request('screen');}catch(e){}
+ vigiarCameraHost();
  setLiveStatus('Começa em 1 minuto');renderMiniStats();
  toast('Sua live já aparece para o público: começa em 1 minuto. Prepare-se!');
 }
+/* Se o sistema derrubar a camera no meio da live (ligacao, outro app),
+   tenta religar sozinho sem encerrar a live. Wake lock tambem volta
+   quando a pessoa retorna para a aba. */
+function vigiarCameraHost(){
+ if(!host||!host.stream)return;
+ host.stream.getVideoTracks().forEach(t=>{
+  t.onended=async()=>{
+   if(!host)return;
+   toast('A câmera caiu — religando…');
+   try{
+    const r=await pedirStream(host.facing||'user',false,true);
+    if(r.stream&&r.stream.getVideoTracks().length&&host){
+     const nova=r.stream.getVideoTracks()[0];
+     host.stream.getVideoTracks().forEach(x=>host.stream.removeTrack(x));
+     host.stream.addTrack(nova);host.camInfo=infoCamera(host.stream);
+     for(const{pc}of host.peers.values()){
+      const s=pc.getSenders().find(x=>x.track&&x.track.kind==='video');
+      if(s){await s.replaceTrack(nova);tuneSender(pc);}
+     }
+     const v=setLiveStream(host.stream,(host.facing||'user')==='user');v.muted=true;
+     vigiarCameraHost();toast('Câmera de volta ✅');
+    }else toast('Não consegui religar a câmera. Toque em virar câmera para tentar.');
+   }catch(e){toast('Não consegui religar a câmera. Toque em virar câmera para tentar.');}
+  };
+ });
+}
+document.addEventListener('visibilitychange',async()=>{
+ if(document.visibilityState==='visible'&&host){
+  try{host.wake=await navigator.wakeLock?.request('screen');}catch(e){}
+ }
+});
 function hostInfo(){
  const s=storeOf(curLive);
  return{code:host.code,ts:Date.now(),title:host.title,phase:host.phase||'live',startsAt:host.startsAt||0,liveStartedAt:host.liveStartedAt||0,sessionId:host.sessionId||'',prod:curLive.prod,viewers:curLive.viewers,likes:host.likes,afiliado:host.afiliado||null,prev:(curLive.prev&&graceActive(curLive.prev,Date.now())?{idx:curLive.prev.idx,expiresAt:curLive.prev.expiresAt}:null),liveCoupon:host.liveCoupon||null,flash:(host.flash&&host.flash.endsAt>Date.now())?host.flash:null,pinned:host.pinned||null,soldCounts:curLive.soldCounts||{},
@@ -5643,8 +5683,27 @@ function abrirAjudaConta(tipo){
  const textos={
   contato:['Fale conosco','O canal oficial de atendimento da LiveLoja abre junto com o lançamento. Enquanto isso, as respostas mais comuns estão em Perguntas frequentes.'],
   denuncia:['Denúncias','Viu produto falsificado, promessa enganosa ou comportamento abusivo numa live? A denúncia formal abre junto com o lançamento, com moderação e punição para a loja. No chat da live, o filtro de palavrões e o bloqueio já funcionam.'],
-  privacidade:['Política de privacidade','Documento e foto do rosto são usados só para verificar sua identidade (LGPD), nunca aparecem para o público e ficam em banco privado, com acesso só de quem confere os cadastros. Seus dados de entrega servem para a compra em um toque e para o envio do pedido. O texto jurídico final será publicado antes da abertura para o público.'],
-  termos:['Termos e condições','Resumo das regras: todo cadastro envia documento e foto do rosto (no CNPJ, do dono/representante); a loja é obrigada a enviar o que vendeu, inclusive o que o afiliado vendeu, com prova de envio; o cliente avalia em até 48h da entrega e o pagamento é liberado ao vendedor e ao afiliado 7 dias depois da entrega confirmada, só para conta no mesmo nome. Os termos completos serão publicados antes da abertura para o público.']
+  privacidade:['Política de privacidade',`<b>Versão de 15/12/2026.</b><br><br>
+<b>1. O que coletamos.</b> Dados de cadastro (nome, e-mail, telefone, endereço de entrega), documento de identidade (RG/CNH) e foto do rosto para verificação, dados da loja e dos produtos, pedidos, avaliações, comentários e registros técnicos de uso e segurança.<br><br>
+<b>2. Para que usamos.</b> Criar e proteger sua conta, verificar identidade e maioridade, processar compras e vendas, calcular comissões, prevenir fraude, moderar lives e comentários, cumprir obrigações legais e melhorar o aplicativo. Documento e foto do rosto são usados só para verificação (LGPD), nunca aparecem para o público e ficam em banco privado, com acesso restrito a quem confere os cadastros.<br><br>
+<b>3. Compartilhamento.</b> Só compartilhamos o necessário: com a loja/afiliado envolvido no seu pedido (dados de entrega), com o gateway de pagamento e transportadoras quando a operação oficial estiver ativa, e com autoridades quando a lei exigir. Não vendemos seus dados pessoais.<br><br>
+<b>4. Pagamento.</b> Dados de cartão são tratados pelo gateway de pagamento; a LiveLoja não guarda número completo de cartão. Repasses só para conta/Pix no mesmo nome do cadastro verificado.<br><br>
+<b>5. Segurança.</b> Acesso ao banco de documentos é restrito, com registro de quem conferiu. Em caso de incidente relevante, avisaremos os titulares e a ANPD nos prazos da LGPD.<br><br>
+<b>6. Seus direitos.</b> Você pode pedir acesso, correção, portabilidade e exclusão dos seus dados, e revogar consentimentos, pelo canal oficial de atendimento. Alguns dados precisam ser mantidos por obrigação legal ou para defesa em disputas.<br><br>
+<b>7. Crianças e adolescentes.</b> Comprar, vender e ser afiliado exige 18 anos ou mais.<br><br>
+<b>8. Mudanças.</b> Se esta política mudar, avisaremos no aplicativo antes de a nova versão valer.`],
+  termos:['Termos e condições',`<b>Versão de 15/12/2026.</b> Ao usar a LiveLoja você concorda com estes termos.<br><br>
+<b>1. O que é a LiveLoja.</b> Plataforma brasileira de venda por live: lojas vendem ao vivo, afiliados apresentam produtos de lojas que autorizaram e compradores compram sem sair da live. A LiveLoja intermedia a venda; quem vende e envia é a loja indicada no produto.<br><br>
+<b>2. Cadastro e verificação.</b> Todo cadastro (comprador, loja e afiliado) envia documento (RG/CNH) e foto do rosto; no CNPJ, do dono/representante. É preciso ter 18 anos ou mais. Vender e sacar só depois da aprovação da verificação. Cadastro com documento de outra pessoa é proibido e gera bloqueio.<br><br>
+<b>3. Loja.</b> A loja é obrigada a enviar o que vendeu, inclusive o que o afiliado vendeu em seu nome, no prazo anunciado, com prova de envio (foto ou vídeo curto no aplicativo). Produto deve ser igual ao anunciado, lícito e com preço final claro. Não enviar, enviar produto diferente ou falsificado gera punição progressiva, retenção de valores e bloqueio.<br><br>
+<b>4. Afiliado.</b> Afiliado maior de 18 anos, sem precisar de seguidores nem estoque, só apresenta produto de loja que autorizou, com selo de publicidade/comissão visível. A comissão é a escolhida pela loja entre as opções da plataforma e aparece antes da venda.<br><br>
+<b>5. Compra, retenção e liberação.</b> O valor da compra fica retido. O comprador avalia em até 48h após a entrega (sem avaliação, conta como entregue). Vendedor e afiliado recebem 7 dias depois da entrega confirmada, só em conta/Pix no mesmo nome do cadastro verificado. Enquanto o pagamento oficial não estiver ativo, nenhum valor é cobrado.<br><br>
+<b>6. Arrependimento e defeito.</b> Valem os direitos do Código de Defesa do Consumidor, incluindo arrependimento em 7 dias corridos da entrega em compra online e garantia por defeito, com devolução conforme a lei.<br><br>
+<b>7. Conduta nas lives.</b> Proibido xingamento, assédio, promessa de ganho garantido, produto proibido, sorteio/brinde sem autorização legal e tentativa de vender por fora para fugir das regras. Comentários podem ser filtrados e contas bloqueadas, com punições progressivas.<br><br>
+<b>8. Patrocinado.</b> Lives patrocinadas aparecem na frente sempre com o selo “Patrocinado” visível.<br><br>
+<b>9. Taxas.</b> Percentuais de plataforma, afiliado e indicação são mostrados antes da venda e podem mudar com aviso prévio; mudança não vale para venda já feita.<br><br>
+<b>10. Responsabilidade.</b> A loja responde pelo produto, estoque e envio. A LiveLoja responde pela intermediação, retenção e repasse conforme estes termos.<br><br>
+<b>11. Mudanças e lei.</b> Mudanças relevantes serão avisadas no aplicativo. Vale a lei brasileira; disputas podem ser levadas ao Juizado Especial Cível do domicílio do consumidor.`]
  };
  const t=textos[tipo]||textos.contato;
  contaSheet(`<h3>${t[0]}</h3><p style="color:var(--mut);font-size:14px;line-height:1.6">${t[1]}</p>
@@ -6705,6 +6764,10 @@ try{
  const wrap=$('sheetWrap');
  if(wrap)llFolhaObs.observe(wrap,{attributes:true,attributeFilter:['class']});
 }catch(e){}
+/* PWA: abre como aplicativo e aguenta internet fraca (rede primeiro). */
+if('serviceWorker' in navigator&&location.protocol==='https:'){
+ window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});
+}
 </script>
 </body>
 </html>
