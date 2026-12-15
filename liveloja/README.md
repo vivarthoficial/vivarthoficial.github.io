@@ -105,3 +105,28 @@ pré-cadastrado. Menu de baixo: Início, Categorias, Vender, Atividade e Conta.
   validação de formato; o número **nunca é guardado**, nem neste aparelho).
   Ao confirmar, a folha fecha e a pessoa volta para a live, com o aviso da
   compra no chat e o pedido em Atividade.
+
+## Tela da live limpa (14/12/2026, noite)
+
+- **Um produto só em destaque por vez**, com foto (ou símbolo) e valor, em
+  cartão compacto no canto inferior. Ao trocar (setinhas ‹ › ou passar o
+  dedo no cartão), o anterior sai e entra o próximo — sem bandeja de
+  produtos enchendo a tela e sem avisos repetidos de "agora em destaque"
+  no chat. Botão **↺** recomeça a lista do primeiro produto (para lives
+  longas) e **＋ Produtos** adiciona ou tira produtos já cadastrados na
+  loja durante a live, sem encerrar; quem assiste vê a troca na hora.
+- **Comentários subindo** à esquerda, sem caixas, com os mais antigos
+  desbotando — igual live de aplicativo, sem cobrir quem apresenta.
+- **Tela limpa para o vendedor se ver:** controles da live viraram
+  ícones redondos pequenos na lateral (câmera frente/trás, microfone,
+  painel, enquadramento, enviar link, encerrar). O painel de vendas fica
+  fechado; um selo discreto mostra assistindo · vendidos · total · tempo
+  de live, e tocar nele abre o painel completo (compradores, curtidas,
+  câmera).
+- **Loja com nome, logo e produtos:** no cadastro da loja dá para enviar
+  a **logo** (foto) ou escolher um símbolo, e cada produto pode ter
+  **foto** — logo e foto aparecem na live e para quem assiste.
+- **Câmera:** vídeo 3:4 (ex.: 1088×1440) agora preenche a tela em vez de
+  ficar com faixas desfocadas lavadas; pede primeiro o formato 9:16,
+  compensa a exposição e aplica contraste/saturação leves para a imagem
+  não ficar lavada. Botão 🖼️/⛶ alterna ver inteiro / tela cheia.
