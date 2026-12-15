@@ -493,6 +493,29 @@ body.paying .chat p:nth-last-child(n+3){display:none}
 .feedcard span{color:var(--mut);font-size:12px;line-height:1.45;display:block}
 .splitbox{background:rgba(255,214,10,.09);border:1px solid rgba(255,214,10,.4);border-radius:14px;padding:11px 13px;margin:10px 0;font-size:13px;line-height:1.65}
 .ledgerrow{font-size:12.5px;color:var(--mut);line-height:1.6}
+/* Regras de confiança: prazos, avaliação, prova de envio e punição */
+.trustrules ul{margin:8px 0 4px 18px;color:var(--mut);font-size:13.5px;line-height:1.6}
+.trustrules li b{color:#fff}
+.truststeps{display:grid;gap:7px;margin:10px 0}
+.truststep{display:flex;gap:9px;align-items:flex-start;background:#101014;border:1px solid var(--line);border-radius:12px;padding:9px 11px;opacity:.72}
+.truststep.ok{opacity:1;border-color:#2e9b5766}
+.truststep b{display:block;font-size:13.5px}
+.truststep small{color:var(--mut);font-size:12px;line-height:1.45}
+.trustactions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.trustactions .mini{font-size:12.5px;padding:9px 11px}
+.trustfile{background:#ffd60a;color:#000;font-weight:800;border-radius:10px;padding:9px 11px;font-size:12.5px;cursor:pointer}
+.trustfile input{display:none}
+.trustproof{margin-top:10px;background:#101014;border:1px solid var(--line);border-radius:12px;padding:10px}
+.trustproof small{color:var(--mut);line-height:1.5}
+.trustmedia{margin-top:8px}
+.trustmedia img,.trustmedia video{width:100%;max-height:320px;object-fit:contain;background:#000;border-radius:10px;display:block}
+.trustreview{margin-top:10px;background:#101014;border:1px solid #d4af3766;border-radius:12px;padding:10px;display:grid;gap:5px;font-size:13.5px;line-height:1.5}
+.trustreview img{width:100%;max-height:280px;object-fit:contain;background:#000;border-radius:10px}
+.trustreview small{color:var(--mut)}
+.truststars{display:flex;gap:4px;align-items:center;margin:12px 0}
+.truststars button{background:none;border:0;color:#555;font-size:38px;line-height:1;padding:2px}
+.truststars button.sel{color:#ffd60a}
+.truststars span{color:var(--mut);font-weight:800;margin-left:8px}
 </style>
 </head>
 <body>
@@ -4438,6 +4461,413 @@ renderVender=function(){_renderVenderTres();
  renderTresCadastros();
 };
 renderTresCadastros();
+
+
+/* ===== Regras de confiança (15/12/2026) =====
+   Todo cadastro com documento + foto do rosto (CNPJ: dono/representante).
+   Pagamento retido pela LiveLoja e liberado só para conta/Pix no nome da
+   pessoa ou do CNPJ, 7 dias depois da entrega confirmada. Cliente tem
+   48h para avaliar (foto, estrelinhas e descrição); sem avaliação em
+   48h, conta como entregue e tudo certo. Loja é obrigada a enviar o que
+   o afiliado vendeu — não enviou, punição progressiva. Prova de envio:
+   foto ou vídeo curto (30s) embalando/enviando, salvo no banco nosso e
+   no histórico da loja. Modo de teste: nada trava, prazos podem ser
+   simulados; dados/provas ficam neste aparelho (IndexedDB) até o banco
+   ser ligado (supabase/confianca-pedidos.sql). */
+const TRUST_DIA=86400000;
+function trustState(){const t=store('liveloja-confianca',{});return t&&typeof t==='object'&&!Array.isArray(t)?t:{};}
+function trustSave(t){save('liveloja-confianca',t);}
+function trustFmtData(ts){return ts?new Date(ts).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'—';}
+function trustAddDiasUteis(ts,n){const d=new Date(ts);let add=0;while(add<n){d.setDate(d.getDate()+1);if(d.getDay()!==0&&d.getDay()!==6)add++;}return d.getTime();}
+function trustPedidos(){
+ const pedidos=store('liveloja-pedidos',[]),reg=registroVendas(),t=trustState();
+ const out=[],vistos=new Set();
+ const base=(id,extra)=>{
+  const salvo=t[id]||{};
+  const o={id,produto:'Produto',loja:'Loja',afiliadoNome:'',total:0,lojaValor:0,afiliadoValor:0,
+   criadoEm:Date.now(),...extra,...salvo};
+  if(!o.criadoEm)o.criadoEm=Date.now();
+  return o;
+ };
+ pedidos.forEach(p=>{
+  const r=reg.find(x=>x.id===p.n)||{};
+  out.push(base(p.n,{produto:p.product,loja:r.loja||p.store,afiliadoNome:r.afiliadoNome||'',
+   total:r.total!=null?r.total:p.price,lojaValor:r.lojaValor||0,afiliadoValor:r.afiliadoValor||0,
+   criadoEm:r.ts||(t[p.n]&&t[p.n].criadoEm)||Date.now()}));
+  vistos.add(p.n);
+ });
+ reg.forEach(r=>{if(!vistos.has(r.id)){out.push(base(r.id,{produto:r.produto,loja:r.loja,
+  afiliadoNome:r.afiliadoNome||'',total:r.total,lojaValor:r.lojaValor,afiliadoValor:r.afiliadoValor,
+  criadoEm:r.ts||Date.now()}));vistos.add(r.id);}});
+ Object.keys(t).forEach(id=>{if(!vistos.has(id)&&t[id]&&t[id].demo)out.push(base(id,{}));});
+ if(!out.length){
+  const demo={id:'LL-EXEMPLO-1',demo:true,produto:'Viva Art — Parfum Autoral 50 ml (exemplo)',
+   loja:'Vivarth',afiliadoNome:'Ana apresenta',total:189.90,lojaValor:161.42,afiliadoValor:18.99,
+   criadoEm:Date.now()};
+  t[demo.id]={...demo};trustSave(t);out.push(demo);
+ }
+ /* Persiste criadoEm dos pedidos reais para o prazo não andar a cada abertura */
+ let mudou=false;
+ out.forEach(o=>{if(!o.demo&&!(t[o.id]&&t[o.id].criadoEm)){t[o.id]={...(t[o.id]||{}),criadoEm:o.criadoEm};mudou=true;}});
+ if(mudou)trustSave(t);
+ return out.sort((a,b)=>b.criadoEm-a.criadoEm);
+}
+function trustInfo(o,agora){
+ agora=agora||Date.now();
+ const prazoEnvio=trustAddDiasUteis(o.criadoEm,2);
+ const entregueEm=o.entregueEm||null;
+ const prazoAvaliacao=entregueEm?entregueEm+2*TRUST_DIA:null;
+ const confirmadaEm=o.avaliacao?o.avaliacao.em:(prazoAvaliacao&&agora>prazoAvaliacao?prazoAvaliacao:null);
+ const liberacaoEm=confirmadaEm?confirmadaEm+7*TRUST_DIA:null;
+ const liberado=!!(liberacaoEm&&agora>=liberacaoEm);
+ let status,cor='#ffe9a8';
+ if(liberado){status='✅ Pagamento liberado (teste) para loja'+(o.afiliadoNome?' e afiliado':'');cor='#7ee787';}
+ else if(confirmadaEm)status='🔒 Entrega confirmada — dinheiro retido, libera em '+trustFmtData(liberacaoEm)+' (7 dias depois)';
+ else if(entregueEm)status='⭐ Entregue — cliente tem até '+trustFmtData(prazoAvaliacao)+' (48h) para avaliar';
+ else if(o.enviadoEm)status='🚚 Enviado'+(o.prova?' com prova de envio':'')+' — aguardando entrega';
+ else if(agora>prazoEnvio){status='⚠️ Loja atrasou o envio (prazo era '+trustFmtData(prazoEnvio)+') — punição aplicada';cor='#ff8fa3';}
+ else status='📦 Pago e retido — loja tem até '+trustFmtData(prazoEnvio)+' (2 dias úteis) para enviar com prova';
+ return {prazoEnvio,entregueEm,prazoAvaliacao,confirmadaEm,liberacaoEm,liberado,status,cor};
+}
+function trustAtualizar(id,mudanca){
+ const t=trustState();const atual=trustPedidos().find(o=>o.id===id)||{id};
+ t[id]={...(t[id]||{}),...(atual.demo?atual:{}),...mudanca};
+ trustSave(t);renderConfianca();renderOrders();
+}
+function trustTimelineHTML(o){
+ const i=trustInfo(o),agora=Date.now();
+ const passo=(ok,rotulo,detalhe)=>`<div class="truststep ${ok?'ok':''}"><span>${ok?'✅':'⏳'}</span><div><b>${rotulo}</b><small>${detalhe}</small></div></div>`;
+ return `<div class="truststeps">
+  ${passo(true,'Pago · dinheiro retido','A LiveLoja guarda o valor. Ninguém recebe antes da entrega.')}
+  ${passo(!!o.enviadoEm,'Prova de envio + postagem',o.enviadoEm?('Enviado em '+trustFmtData(o.enviadoEm)+(o.prova?' · prova salva 📸':'')):('Loja envia foto/vídeo embalando e posta até '+trustFmtData(i.prazoEnvio)))}
+  ${passo(!!i.entregueEm,'Entrega',i.entregueEm?('Entregue em '+trustFmtData(i.entregueEm)):'Aguardando o produto chegar ao cliente')}
+  ${passo(!!i.confirmadaEm,'Avaliação do cliente (48h)',o.avaliacao?('Avaliado em '+trustFmtData(o.avaliacao.em)):i.entregueEm?(i.confirmadaEm?'Sem avaliação em 48h: conta como entregue e tudo certo':'Avaliar até '+trustFmtData(i.prazoAvaliacao)):'Foto, estrelinhas e descrição, igual à Shopee')}
+  ${passo(i.liberado,'Liberação do pagamento (+7 dias)',i.liberacaoEm?(i.liberado?'Liberado em '+trustFmtData(i.liberacaoEm):'Libera em '+trustFmtData(i.liberacaoEm)+' para loja'+(o.afiliadoNome?' e afiliado':'')):'Só 7 dias depois da entrega confirmada, na conta/Pix do mesmo titular')}
+ </div>`;
+}
+function trustAvaliacaoHTML(o){
+ if(!o.avaliacao)return '';
+ const a=o.avaliacao;
+ return `<div class="trustreview"><b>${'⭐'.repeat(Math.max(1,Math.min(5,a.estrelas||5)))}</b>
+  <span>${esc(a.texto||'Cliente confirmou: está tudo certo com a compra.')}</span>
+  ${a.foto?`<img src="${a.foto}" alt="Foto da avaliação do cliente">`:a.fotoNome?`<small>📷 Foto enviada: ${esc(a.fotoNome)}</small>`:''}
+  <small>Avaliação do cliente · ${trustFmtData(a.em)}</small></div>`;
+}
+function trustCardHTML(o,contexto){
+ const i=trustInfo(o);
+ const idq="'"+String(o.id).replace(/'/g,"\\'")+"'";
+ const botoes=[];
+ if(contexto==='vender'){
+  botoes.push(`<label class="trustfile">📸 Foto embalando<input type="file" accept="image/*" capture="environment" onchange="trustProvaArquivo(this,${idq})"></label>`);
+  botoes.push(`<label class="trustfile">🎥 Vídeo curto (30s)<input type="file" accept="video/*" capture="environment" onchange="trustProvaArquivo(this,${idq})"></label>`);
+  botoes.push(`<button class="mini" onclick="trustProvaTeste(${idq})">🧪 Prova de teste</button>`);
+  if(!o.enviadoEm)botoes.push(`<button class="mini" onclick="trustMarcarEnviado(${idq})">🚚 Marcar enviado</button>`);
+  if(!o.entregueEm)botoes.push(`<button class="mini" onclick="trustSimularAtraso(${idq})">⚠️ Teste: loja não enviou</button>`);
+ }
+ if(contexto==='comprar'){
+  if(o.enviadoEm&&!o.entregueEm)botoes.push(`<button class="mini" onclick="trustMarcarEntregue(${idq})">📬 Recebi o produto</button>`);
+  if(o.entregueEm&&!o.avaliacao)botoes.push(`<button class="mini" onclick="trustAbrirAvaliacao(${idq})">⭐ Avaliar com foto</button>`);
+ }
+ botoes.push(`<button class="mini" onclick="trustPassarTempo(${idq},2)">⏩ Teste: passar 48h</button>`);
+ botoes.push(`<button class="mini" onclick="trustPassarTempo(${idq},7)">⏩ Teste: passar 7 dias</button>`);
+ return `<div class="card trustcard">
+  <div class="row"><span><b>${esc(o.id)}</b>${o.demo?' <span class="teste">EXEMPLO</span>':''} · ${esc(o.produto)}</span><b>${BRL(o.total||0)}</b></div>
+  <div class="ledgerrow">🏪 Loja: <b style="color:#fff">${esc(o.loja)}</b>${o.afiliadoNome?' · 🤝 Afiliado: <b style="color:#fff">'+esc(o.afiliadoNome)+'</b> (comissão '+BRL(o.afiliadoValor||0)+' retida junto)':''}<br>
+  <b style="color:${i.cor}">${esc(i.status)}</b><br>
+  🏦 Liberação só para conta/Pix <b style="color:#fff">no nome da pessoa ou do CNPJ</b> do cadastro.</div>
+  ${trustTimelineHTML(o)}
+  ${o.prova?`<div class="trustproof" data-prova-id="${esc(o.prova.id)}"><small>📸 Prova de envio salva · ${esc(o.prova.nome||o.prova.tipo)} · ${trustFmtData(o.prova.em)}</small><div class="trustmedia">Carregando prova…</div></div>`:''}
+  ${trustAvaliacaoHTML(o)}
+  ${o.punicao?`<p class="note" style="border-color:#ff2e4d88;background:#ff2e4d18;color:#ffb3c0">⚠️ <b>Punição da loja:</b> ${esc(o.punicao)} O afiliado não trabalha de graça: a comissão fica registrada e protegida, e o cliente é reembolsado se o produto não for enviado.</p>`:''}
+  <div class="trustactions">${botoes.join('')}</div>
+ </div>`;
+}
+function trustRegrasHTML(){
+ return `<div class="card trustrules"><b>🛡️ Compra protegida LiveLoja</b>
+  <ul>
+   <li><b>Todo cadastro</b> (comprador, loja e afiliado) envia <b>documento + foto do rosto</b>. Se for CNPJ, a foto é do <b>dono/representante</b>.</li>
+   <li>O dinheiro fica <b>retido com a LiveLoja</b> e só libera para <b>conta/Pix no nome da pessoa ou do CNPJ</b> — nunca para terceiro.</li>
+   <li>Loja posta em até <b>2 dias úteis</b> com <b>prova de envio</b> (foto ou vídeo curto embalando).</li>
+   <li>Cliente tem <b>48 horas</b> depois da entrega para avaliar com <b>foto, estrelinhas e descrição</b>. Sem avaliação, conta como entregue e tudo certo.</li>
+   <li>Vendedor e afiliado recebem <b>7 dias depois da entrega confirmada</b>.</li>
+   <li>Loja que não envia o que o afiliado vendeu recebe <b>punição</b>: advertência → menor alcance → suspensão.</li>
+  </ul>
+  <p class="note">🧪 Modo de teste: nenhum dinheiro de verdade, qualquer dado/foto passa e os botões “passar 48h/7 dias” simulam os prazos. As regras de verdade entram com o gateway e o banco ligados.</p></div>`;
+}
+/* --- Ações do fluxo (teste, sem travas) --- */
+function trustMarcarEnviado(id){
+ trustAtualizar(id,{enviadoEm:Date.now()});
+ toast('🚚 Marcado como enviado (teste). Aviso ao cliente e ao afiliado registrado.');
+}
+function trustMarcarEntregue(id){
+ trustAtualizar(id,{entregueEm:Date.now()});
+ toast('📬 Entrega confirmada! Você tem 48h para avaliar com foto e estrelinhas ⭐');
+}
+function trustPassarTempo(id,dias){
+ const o=trustPedidos().find(x=>x.id===id);if(!o)return;
+ const delta=dias*TRUST_DIA,ajusta=ts=>ts?ts-delta:ts;
+ trustAtualizar(id,{criadoEm:o.criadoEm-delta,enviadoEm:ajusta(o.enviadoEm),
+  entregueEm:ajusta(o.entregueEm),
+  avaliacao:o.avaliacao?{...o.avaliacao,em:o.avaliacao.em-delta}:o.avaliacao,
+  prova:o.prova?{...o.prova,em:(o.prova.em||Date.now())-delta}:o.prova});
+ trustChecarPunicoes();
+ toast('⏩ Tempo simulado: passaram '+dias+' dia(s) neste pedido (teste).');
+}
+function trustPunicoes(){const p=store('liveloja-punicoes-lojas',{});return p&&typeof p==='object'?p:{};}
+function trustNivelPunicao(n){
+ return ['','1ª vez: advertência registrada na loja',
+  '2ª vez: menor alcance nas buscas e nas lives',
+  '3ª vez: suspensão de vender por 7 dias',
+  'Repetiu: suspensão de 30 dias e revisão do cadastro'][Math.min(4,n)]||'';
+}
+function trustAplicarPunicao(o){
+ const todas=trustPunicoes();const chave=o.loja||'loja';
+ const atual=todas[chave]||{vezes:0,historico:[]};
+ atual.vezes=(atual.vezes||0)+1;
+ const texto=trustNivelPunicao(atual.vezes)+' — não enviou o pedido '+o.id+' no prazo.';
+ atual.historico=[...(atual.historico||[]),{pedido:o.id,em:Date.now(),texto}].slice(-30);
+ todas[chave]=atual;save('liveloja-punicoes-lojas',todas);
+ const t=trustState();t[o.id]={...(t[o.id]||{}),punicao:texto,punicaoEm:Date.now()};trustSave(t);
+ return texto;
+}
+function trustChecarPunicoes(){
+ let mudou=false;
+ trustPedidos().forEach(o=>{
+  if(!o.enviadoEm&&!o.punicao&&Date.now()>trustInfo(o).prazoEnvio){trustAplicarPunicao(o);mudou=true;}
+ });
+ if(mudou)renderConfianca();
+ return mudou;
+}
+function trustSimularAtraso(id){
+ const o=trustPedidos().find(x=>x.id===id);if(!o)return;
+ const t=trustState();
+ t[id]={...(t[id]||{}),...(o.demo?o:{}),criadoEm:Date.now()-5*TRUST_DIA,enviadoEm:null,entregueEm:null};
+ trustSave(t);trustChecarPunicoes();renderConfianca();renderOrders();
+ toast('⚠️ Loja não enviou no prazo: punição aplicada (teste). Afiliado protegido.');
+}
+function trustResetPunicoes(){
+ save('liveloja-punicoes-lojas',{});
+ const t=trustState();Object.keys(t).forEach(id=>{delete t[id].punicao;delete t[id].punicaoEm;});
+ trustSave(t);renderConfianca();toast('Punições de teste zeradas.');
+}
+/* --- Avaliação do cliente: foto, estrelinhas e descrição --- */
+let trustAvaliando=null,trustEstrelas=5,trustFotoAvaliacao=null;
+function trustAbrirAvaliacao(id){
+ trustAvaliando=id;trustEstrelas=5;trustFotoAvaliacao=null;
+ const o=trustPedidos().find(x=>x.id===id)||{};
+ $('sheetBody').innerHTML=`<h3>⭐ Avaliar sua compra</h3>
+  <p style="color:var(--mut);font-size:14px;line-height:1.55"><b style="color:#fff">${esc(o.produto||'Produto')}</b> · ${esc(o.loja||'')}<br>
+  Conte se chegou tudo certo. Sua avaliação libera o relógio dos <b style="color:#fff">7 dias</b> para loja${o.afiliadoNome?' e afiliado':''} receberem. Sem avaliar em 48h, conta como entregue e tudo certo.</p>
+  <div class="truststars" id="trustStars"></div>
+  <label>Foto do produto recebido</label>
+  <input type="file" accept="image/*" capture="environment" onchange="trustFotoAvaliacaoArquivo(this)">
+  <p class="note" id="trustFotoOk">📷 A foto ajuda a provar como o produto chegou (teste: qualquer foto passa, ou nenhuma).</p>
+  <label>Como foi sua compra?</label>
+  <textarea id="trustTexto" rows="3" placeholder="Ex.: Chegou certinho, produto igual ao da live, cheiro muito bom."></textarea>
+  <button class="cta gold" onclick="trustSalvarAvaliacao()">✅ Está tudo certo com minha compra</button>
+  <button class="ghost" onclick="closeSheet()">Avaliar depois</button>`;
+ $('sheetWrap').classList.add('on');trustRenderEstrelas();
+}
+function trustRenderEstrelas(){
+ const box=$('trustStars');if(!box)return;
+ box.innerHTML=[1,2,3,4,5].map(n=>`<button class="${n<=trustEstrelas?'sel':''}" onclick="trustEstrelas=${n};trustRenderEstrelas()" aria-label="${n} estrela(s)">★</button>`).join('')
+  +`<span>${trustEstrelas} de 5</span>`;
+}
+function trustFotoAvaliacaoArquivo(input){
+ const f=input.files&&input.files[0];if(!f)return;
+ trustFotoAvaliacao={nome:f.name,foto:''};
+ const el=$('trustFotoOk');if(el)el.innerHTML='✅ Foto recebida: <b style="color:#fff">'+esc(f.name)+'</b>';
+ if(/^image\//.test(f.type||''))lerImagem(input,420,d=>{if(trustFotoAvaliacao)trustFotoAvaliacao.foto=d;});
+}
+function trustSalvarAvaliacao(){
+ if(!trustAvaliando)return;
+ const texto=(($('trustTexto')||{}).value||'').trim().slice(0,400);
+ trustAtualizar(trustAvaliando,{avaliacao:{estrelas:trustEstrelas,texto,
+  foto:trustFotoAvaliacao?trustFotoAvaliacao.foto:'',fotoNome:trustFotoAvaliacao?trustFotoAvaliacao.nome:'',
+  em:Date.now()}});
+ closeSheet();
+ toast('⭐ Avaliação enviada! Aviso ao vendedor: entrega verificada, pagamento libera em 7 dias.');
+}
+/* --- Prova de envio: foto/vídeo salvo no banco nosso (IndexedDB no teste) --- */
+function trustDb(){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open('liveloja-provas-envio',1);
+  req.onupgradeneeded=()=>req.result.createObjectStore('provas',{keyPath:'id'});
+  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+ });
+}
+async function trustSalvarProva(prova){
+ const db=await trustDb();
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction('provas','readwrite');
+  tx.objectStore('provas').put(prova);
+  tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);
+ });
+}
+async function trustListarProvas(){
+ try{
+  const db=await trustDb();
+  return await new Promise((resolve,reject)=>{
+   const req=db.transaction('provas').objectStore('provas').getAll();
+   req.onsuccess=()=>resolve((req.result||[]).sort((a,b)=>b.em-a.em));
+   req.onerror=()=>reject(req.error);
+  });
+ }catch(e){return [];}
+}
+const trustUrlsProva={};
+async function trustRenderProvas(){
+ const provas=await trustListarProvas();
+ const porId={};provas.forEach(p=>porId[p.id]=p);
+ document.querySelectorAll('[data-prova-id]').forEach(box=>{
+  const p=porId[box.getAttribute('data-prova-id')];const media=box.querySelector('.trustmedia');
+  if(!media)return;
+  if(!p||!p.blob){media.innerHTML='<small>Prova registrada neste aparelho (arquivo de teste).</small>';return;}
+  if(!trustUrlsProva[p.id])trustUrlsProva[p.id]=URL.createObjectURL(p.blob);
+  media.innerHTML=p.tipo==='video'
+   ?`<video src="${trustUrlsProva[p.id]}" controls playsinline preload="metadata"></video>`
+   :`<img src="${trustUrlsProva[p.id]}" alt="Prova de envio">`;
+ });
+ const hist=$('trustHistoricoEnvios');
+ if(hist){
+  hist.innerHTML=provas.length
+   ?`<p class="note">📦 <b>${provas.length} envio(s) com prova</b> salvos no banco da LiveLoja (teste: neste aparelho). É a prova contra “não recebi” ou produto trocado.</p>`
+    +provas.slice(0,20).map(p=>`<div class="trustproof" data-prova-id="${esc(p.id)}">
+      <small><b style="color:#fff">${esc(p.pedido)}</b> · ${esc(p.produto||'')} · ${p.tipo==='video'?'🎥 vídeo':'📸 foto'} · ${trustFmtData(p.em)}</small>
+      <div class="trustmedia">Carregando prova…</div></div>`).join('')
+   :'<p class="note">Nenhuma prova de envio ainda. Ao vender, tire foto ou grave vídeo curto embalando o produto: fica salvo aqui, no histórico da sua loja.</p>';
+  if(provas.length)trustRenderProvasMedia(provas);
+ }
+}
+function trustRenderProvasMedia(provas){
+ const porId={};provas.forEach(p=>porId[p.id]=p);
+ document.querySelectorAll('#trustHistoricoEnvios [data-prova-id]').forEach(box=>{
+  const p=porId[box.getAttribute('data-prova-id')];const media=box.querySelector('.trustmedia');
+  if(!p||!media||!p.blob)return;
+  if(!trustUrlsProva[p.id])trustUrlsProva[p.id]=URL.createObjectURL(p.blob);
+  media.innerHTML=p.tipo==='video'
+   ?`<video src="${trustUrlsProva[p.id]}" controls playsinline preload="metadata"></video>`
+   :`<img src="${trustUrlsProva[p.id]}" alt="Prova de envio">`;
+ });
+}
+async function trustRegistrarProva(pedidoId,blob,nome,tipo){
+ const o=trustPedidos().find(x=>x.id===pedidoId)||{id:pedidoId,produto:''};
+ const prova={id:'prova-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7),
+  pedido:pedidoId,produto:o.produto||'',loja:o.loja||'',tipo,nome:String(nome||'prova').slice(0,90),
+  em:Date.now(),blob};
+ try{await trustSalvarProva(prova);}
+ catch(e){/* teste: se o banco local falhar, guarda só o registro */}
+ trustAtualizar(pedidoId,{prova:{id:prova.id,tipo,nome:prova.nome,em:prova.em},
+  enviadoEm:o.enviadoEm||Date.now()});
+ toast(tipo==='video'?'🎥 Vídeo de envio salvo no banco da LiveLoja!':'📸 Foto de envio salva no banco da LiveLoja!');
+}
+function trustProvaArquivo(input,pedidoId){
+ const f=input.files&&input.files[0];if(!f)return;
+ const tipo=/^video\//.test(f.type||'')?'video':'foto';
+ if(tipo==='video'){
+  const v=document.createElement('video');v.preload='metadata';
+  v.onloadedmetadata=()=>{
+   URL.revokeObjectURL(v.src);
+   if(v.duration>35)toast('🎥 Vídeo com '+Math.round(v.duration)+'s — o ideal é até 30s. No teste, passa mesmo assim.');
+   trustRegistrarProva(pedidoId,f,f.name,tipo);
+  };
+  v.onerror=()=>trustRegistrarProva(pedidoId,f,f.name,tipo);
+  v.src=URL.createObjectURL(f);
+ }else trustRegistrarProva(pedidoId,f,f.name,tipo);
+}
+function trustProvaTeste(pedidoId){
+ const c=document.createElement('canvas');c.width=640;c.height=420;
+ const x=c.getContext('2d');x.fillStyle='#141414';x.fillRect(0,0,640,420);
+ x.fillStyle='#ffd60a';x.font='900 34px system-ui';x.fillText('📦 LiveLoja',36,90);
+ x.fillStyle='#fff';x.font='700 25px system-ui';
+ x.fillText('Prova de envio (teste)',36,150);
+ x.font='400 21px system-ui';x.fillStyle='#ccc';
+ x.fillText('Pedido '+pedidoId,36,205);
+ x.fillText(new Date().toLocaleString('pt-BR'),36,245);
+ x.fillText('Produto embalado e postado',36,300);
+ c.toBlob(b=>trustRegistrarProva(pedidoId,b,'prova-de-envio-teste.png','foto'),'image/png');
+}
+/* --- Recebimento só no mesmo titular --- */
+function trustTitular(){const t=store('liveloja-recebimento',null);return t&&typeof t==='object'?t:null;}
+function trustSalvarTitular(){
+ const nome=(($('trustTitNome')||{}).value||'').trim().slice(0,80);
+ const doc=(($('trustTitDoc')||{}).value||'').trim().slice(0,30);
+ const pix=(($('trustTitPix')||{}).value||'').trim();
+ const pixMascarada=pix?pix.slice(0,2)+'•••'+pix.slice(-2):'';
+ save('liveloja-recebimento',{nome,doc,pixMascarada,em:Date.now()});
+ renderConfianca();
+ toast('🏦 Recebimento salvo (teste): só libera no nome da pessoa ou do CNPJ.');
+}
+function trustTitularHTML(){
+ const t=trustTitular()||{};
+ const cadastroNome=(minhaLoja&&minhaLoja.name)||account().name||'';
+ const bate=t.nome&&cadastroNome&&normText(t.nome)===normText(cadastroNome);
+ return `<div class="card"><b>🏦 Recebimento no seu nome</b>
+  <p style="color:var(--mut);font-size:13.5px;line-height:1.55;margin:6px 0">Vendedor e afiliado só recebem em <b style="color:#fff">conta/Pix no nome da pessoa ou do CNPJ do cadastro</b> — nunca em nome de terceiro. E só <b style="color:#fff">7 dias depois da entrega confirmada</b>.</p>
+  <label>Nome do titular (igual ao documento/CNPJ)</label><input id="trustTitNome" placeholder="Ex.: Maria da Silva ou Minha Loja LTDA" value="${esc(t.nome||'')}">
+  <label>CPF ou CNPJ do titular</label><input id="trustTitDoc" inputmode="numeric" placeholder="000.000.000-00 ou 00.000.000/0001-00" value="${esc(t.doc||'')}">
+  <label>Chave Pix do titular</label><input id="trustTitPix" placeholder="CPF, CNPJ, e-mail ou telefone" value="">
+  ${t.pixMascarada?`<p class="note">Chave salva (mascarada): <b style="color:#fff">${esc(t.pixMascarada)}</b>${bate?' · ✅ mesmo nome do cadastro':' · ⚠️ confira: na versão final, nome diferente do cadastro não recebe'}</p>`:''}
+  <button class="cta gold" onclick="trustSalvarTitular()">Salvar recebimento</button>
+  <p class="note">🧪 Teste: qualquer dado passa e a chave fica só mascarada neste aparelho. Não digite chave de verdade aqui.</p></div>`;
+}
+/* --- Telas: Atividade (comprador), Vender (loja/afiliado) e Conta --- */
+function trustGarantirSecoes(){
+ const atividade=document.querySelector('#v-atividade .page');
+ if(atividade&&!$('trustAtividade')){
+  const d=document.createElement('div');d.id='trustAtividade';
+  const registro=$('registroList');
+  if(registro&&registro.parentNode===atividade)atividade.insertBefore(d,registro);
+  else atividade.appendChild(d);
+ }
+ const vender=document.querySelector('#v-vender .page');
+ if(vender&&!$('trustVender')){
+  const d=document.createElement('div');d.id='trustVender';
+  vender.appendChild(d);
+ }
+}
+function renderConfianca(){
+ trustGarantirSecoes();
+ const pedidos=trustPedidos();
+ const boxA=$('trustAtividade');
+ if(boxA){
+  boxA.innerHTML='<div class="sec"><h2>🛡️ Compra protegida</h2><span class="teste">TESTE</span></div>'
+   +trustRegrasHTML()
+   +pedidos.slice(0,10).map(o=>trustCardHTML(o,'comprar')).join('');
+ }
+ const boxV=$('trustVender');
+ if(boxV){
+  const pun=trustPunicoes();
+  const linhasPun=Object.keys(pun).filter(k=>pun[k]&&pun[k].vezes)
+   .map(k=>`<div class="row"><span>⚠️ ${esc(k)}</span><b>${pun[k].vezes} ocorrência(s) · ${esc(trustNivelPunicao(pun[k].vezes))}</b></div>`).join('');
+  boxV.innerHTML='<div class="sec"><h2>📦 Envios, prova e recebimento</h2><span class="teste">TESTE</span></div>'
+   +`<div class="card"><b>📸 Prova de envio obrigatória</b>
+     <p style="color:var(--mut);font-size:13.5px;line-height:1.55;margin:6px 0">Ao vender, tire <b style="color:#fff">foto</b> ou grave <b style="color:#fff">vídeo curto (30s)</b> embalando/enviando o produto. Fica salvo no <b style="color:#fff">banco da LiveLoja</b> e no histórico da sua loja — prova contra “não recebi” e produto trocado. A loja é <b style="color:#fff">obrigada a enviar</b> também o que o afiliado vendeu: não enviou, punição (advertência → menor alcance → suspensão) e o afiliado não trabalha de graça.</p>
+     <div id="trustHistoricoEnvios"></div>
+     ${linhasPun?'<div style="margin-top:10px">'+linhasPun+'</div><button class="ghost" onclick="trustResetPunicoes()">Zerar punições de teste</button>':''}
+    </div>`
+   +trustTitularHTML()
+   +pedidos.slice(0,10).map(o=>trustCardHTML(o,'vender')).join('');
+ }
+ trustRenderProvas();
+}
+const _renderOrdersTrust=renderOrders;
+renderOrders=function(){_renderOrdersTrust();renderConfianca();};
+const _renderVenderTrust=renderVender;
+renderVender=function(){_renderVenderTrust();renderConfianca();};
+const _renderTresTrust=renderTresCadastros;
+renderTresCadastros=function(){
+ _renderTresTrust();
+ const box=$('tresCadastros');
+ if(box&&!$('trustCadastroNota')){
+  const d=document.createElement('div');d.id='trustCadastroNota';d.className='note';
+  d.innerHTML='🛡️ <b>Todos os cadastros</b> (comprador, loja e afiliado) enviam <b>documento + foto do rosto</b>; no CNPJ, a foto é do <b>dono/representante</b>. Pagamento só no nome da pessoa ou do CNPJ, <b>7 dias depois da entrega confirmada</b> (cliente avalia em 48h).';
+  box.appendChild(d);
+ }
+};
+const _goTrust=go;
+go=function(v){_goTrust(v);if(v==='atividade'||v==='vender'||v==='conta')renderConfianca();};
+trustChecarPunicoes();
+renderConfianca();
 
 renderInteresses();
 initPullRefresh();

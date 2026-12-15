@@ -360,3 +360,38 @@ recombinação/confiança, copiável pelos grandes — o diferencial tem de
 ser confiança verificada + autorização da loja + simplicidade, cuidando
 para o cadastro do comprador não ficar pesado a ponto de travar a
 compra (LGPD/biometria entram no desenho final).
+
+## Regras de confiança: retenção, avaliação, prova de envio e punição (15/12/2026)
+
+Regras fechadas pelo Maicon, visíveis no app em **Atividade → "Compra
+protegida"** (comprador) e **Vender → "Envios, prova e recebimento"**
+(loja/afiliado), com linha do tempo e prazos de cada pedido. Modo de
+teste: nada trava, nenhum dinheiro de verdade, botões "passar 48h/7
+dias" simulam os prazos e há um pedido **EXEMPLO** para testar tudo.
+
+1. **Todo cadastro com documento + foto do rosto** — comprador, loja e
+   afiliado; se for CNPJ, a foto é do **dono/representante**.
+2. **Pagamento só no mesmo titular:** conta/Pix no nome da pessoa ou do
+   CNPJ do cadastro, nunca de terceiro (em Vender → "Recebimento no seu
+   nome"; no teste a chave fica só mascarada no aparelho).
+3. **Dinheiro retido:** a LiveLoja guarda o valor. Loja posta em até
+   **2 dias úteis**; cliente tem **48 horas** depois da entrega para
+   avaliar com **foto, estrelinhas e descrição** (igual à Shopee); sem
+   avaliação em 48h, conta como **entregue e tudo certo**, com aviso ao
+   vendedor. **Vendedor e afiliado recebem 7 dias depois da entrega
+   confirmada.**
+4. **Loja obrigada a enviar** também o que o afiliado vendeu. Não
+   enviou no prazo: **punição progressiva** — 1ª vez advertência, 2ª
+   menor alcance nas buscas/lives, 3ª suspensão de 7 dias, repetindo
+   suspensão de 30 dias e revisão. O afiliado não trabalha de graça: a
+   comissão fica registrada/protegida e o cliente é reembolsado se o
+   produto não for enviado.
+5. **Prova de envio:** ao vender, a loja tira **foto** ou grava
+   **vídeo curto (~30s)** embalando/enviando o produto. Fica salvo no
+   banco da LiveLoja e no **histórico de envios da loja** (Vender), como
+   prova contra "não recebi" ou produto trocado. Nesta fase as provas
+   ficam no aparelho (IndexedDB, com prévia de foto/vídeo); a estrutura
+   do banco está em `supabase/confianca-pedidos.sql` (pedidos com
+   prazos, bucket **privado** `provas-envio`, avaliações, conta de
+   recebimento do mesmo titular e punições, tudo com RLS e escrita só
+   pelo backend depois do pagamento confirmado pelo gateway).
