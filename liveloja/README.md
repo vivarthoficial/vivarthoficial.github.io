@@ -481,3 +481,50 @@ dias" simulam os prazos e há um pedido **EXEMPLO** para testar tudo.
 - Fontes guardadas localmente em `catgrid-src/` (grades geradas) e
   `catimg/` (recortes individuais), para reaproveitar em categorias
   futuras (já há perfume e suplemento recortados de reserva).
+
+## Conta no padrão dos prints (15/12/2026)
+
+- A aba Conta ficou bem parecida com os prints de referência que o
+  Maicon mandou, em português do Brasil e nas cores preto/amarelo da
+  LiveLoja, sem copiar marca/textos e sem os dados pessoais do print:
+  topo com foto/inicial, nome e botão "Ver perfil" (abre o perfil de
+  afiliado); seção Conta com dois cartões — "Convites e crédito" com
+  o total ganho de indicação e "Minhas recompensas / Ver cupões" — e
+  lista com ícone em círculo e setinha: Estado da conta, Pagamentos
+  e envios, Cartões-presente, Endereços, Notificações, Controles da
+  conta, Alterar e-mail, Alterar número de telefone, Alterar senha,
+  Chave de acesso e Preferências; seção "Ajuda e informações legais"
+  (Fale conosco, Denúncias, Política de privacidade, Termos e
+  condições, Perguntas frequentes) e botão Sair no fim.
+- Cada item está ligado ao que já existe: convites levam à indicação,
+  recompensas mostram os cupões cadastrados nas lojas, estado da
+  conta e controles levam aos três cadastros/afiliado/lojas seguidas,
+  endereços aos dados de entrega, notificações salvam as preferências
+  de avisos (push chega com o aplicativo nas lojas), alterar
+  e-mail/telefone e preferências salvam de verdade neste aparelho.
+- Honesto o que ainda não funciona: cartões-presente, alterar senha
+  e chave de acesso chegam com o pagamento/login oficiais; canal de
+  suporte e denúncia formal abrem no lançamento; privacidade e
+  termos mostram o resumo das regras, com texto jurídico final antes
+  da abertura para o público.
+
+## Loja e Afiliado: controle total e métricas (15/12/2026)
+
+- Na Conta entraram os painéis "Minha loja — controle e métricas" e
+  "Afiliado — controle e métricas" (o da loja também aparece no topo
+  de Vender; o do afiliado também abre na aba Ser afiliado), cada um
+  com botões de controle (abrir live, editar, produtos, afiliados,
+  cupões, perfil, registro) e métricas dos últimos 30 dias: o que
+  vendeu, o que ainda não vendeu, produto que mais vende e melhores
+  horários/dia de venda (das vendas reais do registro rastreado, sem
+  número inventado; sem venda, diz que aparece depois das primeiras).
+- Horas de live registradas de verdade: ao abrir a live (loja ou
+  afiliado, com câmera ou na live de afiliado) a sessão é gravada e
+  ao encerrar é fechada com duração, vendas, pico e curtidas. O
+  painel mostra horas da semana (zera toda segunda-feira) e o total
+  de 30 dias, com a quantidade de lives. Nesta fase fica neste
+  aparelho (`liveloja-live-sessoes`); no lançamento, no banco.
+- Afiliado também tem o controle dos pedidos de afiliação: para
+  quantas empresas pediu, quantas aprovaram, quantos aguardam e
+  quantos foram recusados, empresa por empresa, além de comissões
+  de 30 dias, produto que mais vende e melhores horários.

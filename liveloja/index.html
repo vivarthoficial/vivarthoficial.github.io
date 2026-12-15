@@ -189,6 +189,48 @@ body.inlive nav{display:none!important}
 .menurow{width:100%;display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px;margin-bottom:10px;color:#fff;font-weight:700;font-size:15px;text-align:left}
 .menurow span{color:var(--mut);font-weight:400;font-size:13px;display:block;margin-top:2px}
 
+/* Conta (prints de referência, cores LiveLoja) */
+.conta-head{display:flex;gap:16px;align-items:center;padding:10px 2px 20px}
+.conta-av{width:74px;height:74px;border-radius:50%;background:var(--gold);color:#000;font-size:32px;font-weight:800;display:grid;place-items:center;flex:none;overflow:hidden}
+.conta-av img{width:100%;height:100%;object-fit:cover}
+.conta-av svg{width:38px;height:38px}
+.conta-head b{font-size:24px;line-height:1.15;word-break:break-word}
+.verperfil{display:inline-block;background:#fff;color:#000;font-weight:800;font-size:14px;border-radius:99px;padding:8px 18px;margin-top:8px}
+.conta-email{color:var(--mut);font-size:13px;margin-top:8px;line-height:1.4}
+.conta-h2{font-size:21px;margin:8px 0 14px}
+.conta-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.conta-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:left;color:#fff;min-height:118px}
+.conta-card svg{width:30px;height:30px;color:var(--gold);margin-bottom:12px}
+.conta-card b{display:block;font-size:16px;line-height:1.3}
+.conta-card span{display:block;color:var(--mut);font-size:14px;margin-top:4px}
+.conta-card em{font-style:normal;color:#7ee787;font-weight:800}
+.conta-list{margin-bottom:26px}
+.conta-row{width:100%;display:flex;align-items:center;gap:14px;padding:11px 2px;color:#fff;text-align:left;border-bottom:1px solid #1c1c1c}
+.conta-row:last-child{border-bottom:0}
+.conta-ico{width:46px;height:46px;border-radius:50%;background:#1e1e1e;border:1px solid var(--line);display:grid;place-items:center;flex:none;color:#fff}
+.conta-ico svg{width:23px;height:23px}
+.conta-row .tx{flex:1;min-width:0}
+.conta-row .tx b{display:block;font-size:16.5px;font-weight:700}
+.conta-row .tx span{display:block;color:var(--mut);font-size:13.5px;margin-top:2px;word-break:break-all}
+.conta-row .chev{color:#888;font-size:22px;flex:none}
+.sairbtn{width:100%;background:var(--gold);color:#000;font-weight:900;font-size:16.5px;border-radius:99px;padding:17px;margin:22px 0 8px;display:flex;align-items:center;justify-content:center;gap:10px}
+.sairbtn svg{width:21px;height:21px}
+.conta-toggle{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 2px;border-bottom:1px solid var(--line)}
+.conta-toggle b{display:block;font-size:15.5px}
+.conta-toggle span{display:block;color:var(--mut);font-size:13px;margin-top:2px;line-height:1.4}
+.conta-toggle input{width:24px;height:24px;flex:none;accent-color:var(--gold);margin:0}
+
+/* Painéis Loja/Afiliado: controle e métricas */
+.metgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.metbox{background:#101010;border:1px solid var(--line);border-radius:14px;padding:12px}
+.metbox b{display:block;font-size:19px;color:#ffe9a8}
+.metbox span{display:block;color:var(--mut);font-size:12.5px;margin-top:3px;line-height:1.4}
+.metlist{font-size:13.5px;line-height:1.65;color:var(--mut)}
+.metlist b{color:#fff}
+.metbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.metbtns button{background:#262626;border:1px solid #3a3a3a;color:#fff;font-weight:700;font-size:13px;border-radius:99px;padding:9px 13px}
+.metbtns button.gold{background:var(--gold);color:#000;border-color:var(--gold)}
+
 .stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center 30%;background:transparent;z-index:1;filter:contrast(1.06) saturate(1.1) brightness(1.02)}
 .stage video#liveVideoBg{object-fit:cover;filter:blur(30px) brightness(.5) saturate(1.15);transform:scale(1.18);z-index:0}
 .stage video#liveVideoBg.mirror{transform:scale(1.18) scaleX(-1)}
@@ -617,6 +659,7 @@ body.paying .chat p:nth-last-child(n+3){display:none}
     <div class="card"><b>🤝 Não tenho loja / não tenho estoque</b>
       <p style="color:var(--mut);font-size:13.5px;line-height:1.55;margin:8px 0">Seja <b style="color:#fff">afiliado</b>: escolha produtos das lojas, faça live de casa <b style="color:#fff">sem seguidores e sem investir nada</b> e ganhe comissão por venda. A loja embala e envia.</p>
       <button class="cta gold" onclick="abrirAfiliado()">Quero ser afiliado</button></div>
+    <div id="painelLojaVender"></div>
     <div class="card">
       <label>Qual loja vai fazer a live?</label>
       <select id="storeSel" onchange="trocarLoja(this.value)"></select>
@@ -705,11 +748,47 @@ body.paying .chat p:nth-last-child(n+3){display:none}
   </div></section>
 
   <section class="view" id="v-conta"><div class="page">
-    <div class="card profile">
-      <span class="av" style="background:#3a2c07">👤</span>
-      <div><b id="perfilNome" style="font-size:18px">Minha conta</b><br><span style="color:var(--mut);font-size:13px" id="perfilEmail">Complete seus dados abaixo</span></div>
+    <div class="conta-head">
+      <span class="conta-av" id="contaAvatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.2" r="3.6"/><path d="M4.8 20.4a7.4 7.4 0 0 1 14.4 0"/></svg></span>
+      <div><b id="perfilNome">Minha conta</b><br>
+      <button class="verperfil" onclick="abrirPerfilAfiliado('meu-perfil')">Ver perfil</button>
+      <div class="conta-email" id="perfilEmail">Complete seus dados abaixo</div></div>
     </div>
-    <div class="sec"><h2>🧾 Meus três cadastros</h2></div>
+    <h2 class="conta-h2">Conta</h2>
+    <div class="conta-cards">
+      <button class="conta-card" onclick="contaIr('sec-indicacao')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 5.8a3.2 3.2 0 0 1 0 5.6M17.6 14.9A5.5 5.5 0 0 1 20.5 20"/></svg>
+        <b>Convites e crédito</b><span>Total ganho: <em id="contaTotalGanho">R$ 0,00</em></span>
+      </button>
+      <button class="conta-card" onclick="abrirCuponsConta()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8 4.5 3.5L12 5l4 6.5L20.5 8l-1.7 9.5H5.2Z"/><path d="M5.2 20.5h13.6"/></svg>
+        <b>Minhas recompensas</b><span>Ver cupões</span>
+      </button>
+    </div>
+    <nav class="conta-list" aria-label="Conta">
+    <button class="conta-row" onclick="contaIr('sec-cadastros')"><span class="conta-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 11.6 2.1 2.1L15.4 9.4"/></svg></span><span class="tx"><b>Estado da conta</b><span id="contaEstadoSub">Confira seus cadastros</span></span><span class="chev">›</span></button>
+    <button class="conta-row" onclick="abrirPagamentosConta()"><span class="conta-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M6.5 15h4"/></svg></span><span class="tx"><b>Pagamentos e envios</b><span>Saldo, pagamento e entregas</span></span><span class="chev">›</span></button>
+    <button class="conta-row" onclick="abrirCartoesPresente()"><span class="conta-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="4"/><path d="M6 14v7h12v-7M12 10v11M12 10a3 3 0 1 1 3-3c0 2-3 3-3 3Zm0 0a3 3 0 1 0-3-3c0 2 3 3 3 3Z"/></svg></span><span class="tx"><b>Cartões-presente</b></span><span class="chev">›</span></button>
+    <button class="conta-row" onclick="contaIr('sec-dados')"><span class="conta-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.4"/></svg></span><span class="tx"><b>Endereços</b><span>Endereço de entrega</span></span><span class="chev">›</span></button>
+    <button class="conta-row" onclick="abrirNotificacoesConta()"><span class="conta-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15Z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg></span><span class="tx"><b>Notificações</b><span>Avisos de lives e lembretes</span></span><span class="chev">›</span></button>
+    <button class="conta-row" onclick="abrirControlesConta()"><span class="conta-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span><span class="tx"><b>Controles da conta</b><span>Cadastros, afiliado e lojas que você segue</span></span><span class="chev">›</span></button>
+    <button class="conta-row" onclick="abrirAlterarEmail()"><span class="conta-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span><span class="tx"><b>Alterar e-mail</b><span id="contaEmailSub">Toque para informar seu e-mail</span></span><span class="chev">›</span></button>
+    <button class="conta-row" onclick="abrirAlterarTelefone()"><span class="conta-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.8" width="10" height="18.4" rx="2.4"/><path d="M10.8 18.6h2.4"/></svg></span><span class="tx"><b>Alterar número de telefone</b><span id="contaFoneSub">Toque para informar seu WhatsApp</span></span><span class="chev">›</span></button>
+    <button class="conta-row" onclick="abrirSenhaConta()"><span class="conta-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.4"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.4" r="1.4"/></svg></span><span class="tx"><b>Alterar senha</b></span><span class="chev">›</span></button>
+    <button class="conta-row" onclick="abrirChaveConta()"><span class="conta-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="14.5" r="4.5"/><path d="m11.3 11.2 8-8M16 6.5l3 3M13.2 9.3l2.4 2.4"/></svg></span><span class="tx"><b>Chave de acesso</b></span><span class="chev">›</span></button>
+    <button class="conta-row" onclick="abrirPreferenciasConta()"><span class="conta-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></span><span class="tx"><b>Preferências</b><span>Pagamento preferido e avisos</span></span><span class="chev">›</span></button>
+    </nav>
+    <h2 class="conta-h2">Ajuda e informações legais</h2>
+    <nav class="conta-list" aria-label="Ajuda e informações legais">
+    <button class="conta-row" onclick="abrirAjudaConta('contato')"><span class="conta-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v11H9l-5 4Z"/><path d="M8 9.5h8M8 13h5"/></svg></span><span class="tx"><b>Fale conosco</b></span><span class="chev">›</span></button>
+    <button class="conta-row" onclick="abrirAjudaConta('denuncia')"><span class="conta-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 2.8 20h18.4Z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.4" r=".6" fill="currentColor"/></svg></span><span class="tx"><b>Denúncias</b></span><span class="chev">›</span></button>
+    <button class="conta-row" onclick="abrirAjudaConta('privacidade')"><span class="conta-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7Z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span><span class="tx"><b>Política de privacidade</b></span><span class="chev">›</span></button>
+    <button class="conta-row" onclick="abrirAjudaConta('termos')"><span class="conta-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7Z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span><span class="tx"><b>Termos e condições</b></span><span class="chev">›</span></button>
+    <button class="conta-row" onclick="abrirFaqVender()"><span class="conta-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4A2.6 2.6 0 1 1 12 12.6V14"/><circle cx="12" cy="17.2" r=".7" fill="currentColor"/></svg></span><span class="tx"><b>Perguntas frequentes</b></span><span class="chev">›</span></button>
+    </nav>
+    <div id="painelLojaConta"></div>
+    <div id="painelAfiliadoConta"></div>
+    <div class="sec" id="sec-cadastros"><h2>🧾 Meus três cadastros</h2></div>
     <div class="card" id="tresCadastros"></div>
     <button class="menurow" onclick="abrirAfiliado()"><div>🤝 Ser afiliado<span>Vender em live sem estoque e sem seguidores</span></div>›</button>
     <button class="menurow" onclick="abrirPerfilAfiliado('meu-perfil')"><div>🎙️ Meu perfil de afiliado<span>Foto, seguidores, redes e lojas que você representa</span></div>›</button>
@@ -719,9 +798,9 @@ body.paying .chat p:nth-last-child(n+3){display:none}
     <button class="menurow" onclick="verSeguindo()"><div>❤️ Lojas que sigo<span id="seguindoQtd">Nenhuma ainda</span></div>›</button>
     <button class="menurow" onclick="abrirVender()"><div>🔴 Vender ao vivo<span>Abra a live da sua loja</span></div>›</button>
     <button class="menurow" onclick="abrirPainelDono()"><div>🛡️ Painel do dono<span>Verificar vendedores: documento e foto do rosto</span></div>›</button>
-    <div class="sec"><h2>🔗 Indique e ganhe</h2></div>
+    <div class="sec" id="sec-indicacao"><h2>🔗 Indique e ganhe</h2></div>
     <div class="card"><div id="indicacaoBox"></div></div>
-    <div class="sec"><h2>💰 Saldo LiveLoja</h2></div>
+    <div class="sec" id="sec-saldo"><h2>💰 Saldo LiveLoja</h2></div>
     <div class="card">
       <div class="row"><span>Saldo reservado na conta</span><b id="saldoValor">R$ 0,00</b></div>
       <p style="color:var(--mut);font-size:13.5px;line-height:1.5;margin-top:8px">O saldo LiveLoja será ativado junto com o pagamento oficial. Até lá, nenhum valor é cobrado nesta tela.</p>
@@ -733,7 +812,7 @@ body.paying .chat p:nth-last-child(n+3){display:none}
       </select>
       <p class="note">Cartão e Pix serão processados pelo gateway oficial da LiveLoja. O valor fica retido e só é liberado à loja depois da entrega confirmada.</p>
     </div>
-    <div class="sec"><h2>Dados para comprar em um toque</h2></div>
+    <div class="sec" id="sec-dados"><h2>Dados para comprar em um toque</h2></div>
     <div class="card">
       <label>Nome completo</label><input id="aName" placeholder="Seu nome">
       <label>E-mail</label><input id="aEmail" type="email" placeholder="voce@email.com">
@@ -744,7 +823,7 @@ body.paying .chat p:nth-last-child(n+3){display:none}
       <button class="cta gold" onclick="saveAccount()">Salvar meus dados</button>
       <p class="note">Seus dados de entrega ficam salvos para a compra na live ser em um toque. Nunca digite senha ou número completo de cartão fora da tela oficial de pagamento.</p>
     </div>
-    <button class="ghost" onclick="sair()">Sair e ver a tela de entrada</button>
+    <button class="sairbtn" onclick="sair()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h5v16h-5"/><path d="m10.5 8-4 4 4 4M6.5 12H17"/></svg>Sair</button>
   </div></section>
 
   <section class="view" id="v-live">
@@ -5289,6 +5368,364 @@ abrirPerfilLoja=function(sid){
 };
 renderCats();
 renderHome();renderAvisos();
+
+/* ===== Conta no padrão dos prints (15/12/2026) =====
+   Topo com foto/inicial, nome e Ver perfil; cartões de convites e
+   recompensas; lista da conta e ajuda, ligadas ao que já existe
+   (indicação, cupões, endereços, cadastros, notificações).
+   O que ainda não funciona (cartões-presente, senha, chave de
+   acesso, canal de suporte) é dito com honestidade na tela. */
+function contaSheet(html){
+ $('sheetBody').innerHTML=html+'<button class="ghost" onclick="closeSheet()">Voltar</button>';
+ $('sheetWrap').classList.add('on');
+}
+function contaIr(id){
+ const el=$(id);if(!el)return;
+ el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function contaTotalIndicacao(){
+ return store('liveloja-ganhos-indicacao',[]).reduce((t,g)=>t+(+g.valor||0),0);
+}
+function renderContaNova(){
+ const a=account(),af=afiliadoState();
+ const nome=(a.name||af.nome||'').trim();
+ const av=$('contaAvatar');
+ if(av){
+  if(af.foto)av.innerHTML='<img src="'+af.foto+'" alt="">';
+  else if(nome)av.textContent=nome[0].toUpperCase();
+ }
+ if(nome&&$('perfilNome'))$('perfilNome').textContent=nome;
+ if($('contaTotalGanho'))$('contaTotalGanho').textContent=BRL(contaTotalIndicacao());
+ if($('contaEmailSub'))$('contaEmailSub').textContent=a.email||'Toque para informar seu e-mail';
+ if($('contaFoneSub'))$('contaFoneSub').textContent=a.phone||'Toque para informar seu WhatsApp';
+ const c=compradorState();
+ if($('contaEstadoSub'))$('contaEstadoSub').textContent=c
+  ?'Comprador em conferência · confira loja e afiliado'
+  :'Complete o cadastro de comprador, loja e afiliado';
+}
+function abrirCuponsConta(){
+ const todos=cuponsTodos();
+ const lista=Object.keys(todos).flatMap(sid=>(Array.isArray(todos[sid])?todos[sid]:[]));
+ contaSheet(`<h3>Minhas recompensas</h3>
+  <p style="color:var(--mut);font-size:14px;line-height:1.55;margin-bottom:12px">Cupões cadastrados nas suas lojas, para enviar durante a live. Recompensas e cupões de compra da LiveLoja chegam junto com o pagamento oficial.</p>
+  ${lista.length?lista.map(c=>`<div class="card prod"><span class="thumb" style="background:#3a2c07">🎟️</span>
+    <div><b>${esc(c.code)}</b><span>${esc(c.desc||'Sem descrição')}</span></div>
+    <div class="pr"><button class="mini" onclick="copiarTexto('${esc(c.code)}').then(ok=>toast(ok?'Cupom copiado!':'Cupom: ${esc(c.code)}'))">Copiar</button></div></div>`).join('')
+   :'<div class="empty" style="padding:22px 14px">Nenhum cupão ainda.<br>Cadastre o primeiro na sua loja, em Vender.</div>'}
+  <button class="cta gold" onclick="closeSheet();go('vender')">Cadastrar cupom na minha loja</button>`);
+}
+function abrirPagamentosConta(){
+ contaSheet(`<h3>Pagamentos e envios</h3>
+  <p style="color:var(--mut);font-size:14px;line-height:1.55;margin-bottom:12px">O pagamento oficial (Pix e cartão, com valor retido e liberação 7 dias depois da entrega confirmada) ainda será ligado. Até lá, nenhum valor é cobrado.</p>
+  <button class="menurow" onclick="closeSheet();contaIr('sec-saldo')"><div>Saldo e forma de pagamento<span>Saldo LiveLoja e pagamento preferido</span></div>›</button>
+  <button class="menurow" onclick="closeSheet();go('atividade')"><div>Meus pedidos<span>Compras, entrega e avaliação em 48h</span></div>›</button>
+  <button class="menurow" onclick="closeSheet();go('vender')"><div>Envios da minha loja<span>Prova de envio e recebimento</span></div>›</button>`);
+}
+function abrirCartoesPresente(){
+ contaSheet(`<h3>Cartões-presente</h3>
+  <p style="color:var(--mut);font-size:14px;line-height:1.55">Os cartões-presente da LiveLoja ainda não estão disponíveis. Eles chegam junto com o pagamento oficial, para presentear alguém com saldo para comprar nas lives.</p>
+  <button class="cta gold" onclick="abrirCuponsConta()">Ver minhas recompensas e cupões</button>`);
+}
+function notifPrefs(){const n=store('liveloja-notif-prefs',{});return{lives:n.lives!==false,lembretes:n.lembretes!==false,novidades:!!n.novidades};}
+function salvarNotifConta(){
+ save('liveloja-notif-prefs',{lives:$('ntLives').checked,lembretes:$('ntLembretes').checked,novidades:$('ntNovidades').checked});
+ toast('Preferências de notificação salvas ✅');
+}
+function abrirNotificacoesConta(){
+ const n=notifPrefs();
+ const linha=(id,titulo,sub,on)=>`<label class="conta-toggle"><span><b>${titulo}</b><span>${sub}</span></span><input type="checkbox" id="${id}" ${on?'checked':''} onchange="salvarNotifConta()"></label>`;
+ contaSheet(`<h3>Notificações</h3>
+  <p style="color:var(--mut);font-size:14px;line-height:1.55;margin-bottom:8px">Os avisos aparecem dentro do aplicativo, em Atividade. Notificação no celular (push) chega junto com o aplicativo nas lojas.</p>
+  ${linha('ntLives','Lives das lojas que sigo','Avisar quando uma loja seguida entrar ao vivo',n.lives)}
+  ${linha('ntLembretes','Lembretes de lives agendadas','Avisar das lives que você marcou para lembrar',n.lembretes)}
+  ${linha('ntNovidades','Novidades da LiveLoja','Lançamentos, cupões e campanhas',n.novidades)}
+  <button class="cta gold" onclick="closeSheet();go('atividade')">Ver meus avisos</button>`);
+}
+function abrirControlesConta(){
+ contaSheet(`<h3>Controles da conta</h3>
+  <button class="menurow" onclick="closeSheet();contaIr('sec-cadastros')"><div>Meus três cadastros<span>Comprador, loja e afiliado, com documento e foto do rosto</span></div>›</button>
+  <button class="menurow" onclick="abrirAfiliado()"><div>Ser afiliado<span>Vender em live sem estoque e sem seguidores</span></div>›</button>
+  <button class="menurow" onclick="abrirPerfilAfiliado('meu-perfil')"><div>Meu perfil de afiliado<span>Foto, seguidores, redes e lojas que você representa</span></div>›</button>
+  <button class="menurow" onclick="closeSheet();verSeguindo()"><div>Lojas que sigo<span>${seguindo.length?seguindo.length+' loja(s)':'Nenhuma ainda'}</span></div>›</button>
+  <button class="menurow" onclick="closeSheet();go('atividade')"><div>Meus favoritos e pedidos<span>Produtos salvos e compras nas lives</span></div>›</button>
+  <button class="menurow" onclick="closeSheet();abrirPainelDono()"><div>Painel do dono<span>Verificar vendedores: documento e foto do rosto</span></div>›</button>`);
+}
+function abrirAlterarEmail(){
+ contaSheet(`<h3>Alterar e-mail</h3>
+  <label>Seu e-mail</label><input id="ctEmail" type="email" placeholder="voce@email.com" value="${esc(account().email||'')}">
+  <button class="cta gold" onclick="salvarAlterarEmail()">Salvar e-mail</button>`);
+}
+function salvarAlterarEmail(){
+ const v=$('ctEmail').value.trim();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){toast('Escreva um e-mail válido, ex.: voce@email.com');return;}
+ save('liveloja-conta',{...account(),email:v});
+ loadAccount();closeSheet();toast('E-mail atualizado ✅');
+}
+function abrirAlterarTelefone(){
+ contaSheet(`<h3>Alterar número de telefone</h3>
+  <label>Seu WhatsApp (com DDD)</label><input id="ctFone" inputmode="tel" placeholder="(00) 90000-0000" value="${esc(account().phone||'')}">
+  <button class="cta gold" onclick="salvarAlterarTelefone()">Salvar número</button>`);
+}
+function salvarAlterarTelefone(){
+ const v=$('ctFone').value.trim();
+ if(v.replace(/\D/g,'').length<10){toast('Escreva o número com DDD, ex.: (51) 90000-0000');return;}
+ save('liveloja-conta',{...account(),phone:v});
+ loadAccount();closeSheet();toast('Número atualizado ✅');
+}
+function abrirSenhaConta(){
+ contaSheet(`<h3>Alterar senha</h3>
+  <p style="color:var(--mut);font-size:14px;line-height:1.55">O login oficial da LiveLoja ainda será ligado, junto com o banco de dados. Quando ele estiver ativo, você define e altera sua senha aqui, nesta tela. Senha nunca é pedida no chat.</p>`);
+}
+function abrirChaveConta(){
+ contaSheet(`<h3>Chave de acesso</h3>
+  <p style="color:var(--mut);font-size:14px;line-height:1.55">A chave de acesso (entrar com digital ou rosto do celular, sem digitar senha) chega junto com o login oficial da LiveLoja.</p>`);
+}
+function abrirPreferenciasConta(){
+ const pref=account().payPref||'Saldo';
+ contaSheet(`<h3>Preferências</h3>
+  <label>Forma de pagamento preferida</label>
+  <select id="ctPayPref" onchange="salvarPreferenciasConta()">
+    <option value="Saldo" ${pref==='Saldo'?'selected':''}>Saldo LiveLoja (um toque)</option>
+    <option value="Pix" ${pref==='Pix'?'selected':''}>Pix</option>
+    <option value="Cartão" ${pref==='Cartão'?'selected':''}>Cartão</option>
+  </select>
+  <button class="menurow" onclick="abrirNotificacoesConta()"><div>Notificações<span>Avisos de lives, lembretes e novidades</span></div>›</button>
+  <button class="menurow" onclick="closeSheet();go('categorias')"><div>Categorias de interesse<span>Ver todas as categorias da LiveLoja</span></div>›</button>
+  <p class="note">Idioma: português do Brasil.</p>`);
+}
+function salvarPreferenciasConta(){
+ const v=$('ctPayPref').value;
+ save('liveloja-conta',{...account(),payPref:v});
+ if($('aPayPref'))$('aPayPref').value=v;
+ toast('Preferência salva ✅');
+}
+function abrirAjudaConta(tipo){
+ const textos={
+  contato:['Fale conosco','O canal oficial de atendimento da LiveLoja abre junto com o lançamento. Enquanto isso, as respostas mais comuns estão em Perguntas frequentes.'],
+  denuncia:['Denúncias','Viu produto falsificado, promessa enganosa ou comportamento abusivo numa live? A denúncia formal abre junto com o lançamento, com moderação e punição para a loja. No chat da live, o filtro de palavrões e o bloqueio já funcionam.'],
+  privacidade:['Política de privacidade','Documento e foto do rosto são usados só para verificar sua identidade (LGPD), nunca aparecem para o público e ficam em banco privado, com acesso só de quem confere os cadastros. Seus dados de entrega servem para a compra em um toque e para o envio do pedido. O texto jurídico final será publicado antes da abertura para o público.'],
+  termos:['Termos e condições','Resumo das regras: todo cadastro envia documento e foto do rosto (no CNPJ, do dono/representante); a loja é obrigada a enviar o que vendeu, inclusive o que o afiliado vendeu, com prova de envio; o cliente avalia em até 48h da entrega e o pagamento é liberado ao vendedor e ao afiliado 7 dias depois da entrega confirmada, só para conta no mesmo nome. Os termos completos serão publicados antes da abertura para o público.']
+ };
+ const t=textos[tipo]||textos.contato;
+ contaSheet(`<h3>${t[0]}</h3><p style="color:var(--mut);font-size:14px;line-height:1.6">${t[1]}</p>
+  ${tipo==='contato'?'<button class="cta gold" onclick="abrirFaqVender()">Perguntas frequentes</button>':''}`);
+}
+const _loadAccountConta=loadAccount;
+loadAccount=function(){_loadAccountConta();renderContaNova();};
+const _goConta=go;
+go=function(v){_goConta(v);if(v==='conta')renderContaNova();};
+renderContaNova();
+
+/* ===== Loja e Afiliado: controle total e métricas (15/12/2026) =====
+   Horas de live registradas de verdade ao abrir/encerrar a live
+   (sessões salvas neste aparelho; no lançamento, no banco).
+   Semana zera toda segunda-feira; total de 30 dias ao lado.
+   Vendas vêm do registro rastreado: o que vendeu, o que não vendeu,
+   produto que mais vende e melhores horários. Afiliado também vê
+   o controle dos pedidos de afiliação por empresa. */
+function metSessoes(){const r=store('liveloja-live-sessoes',[]);return Array.isArray(r)?r:[];}
+function metSalvarSessoes(l){save('liveloja-live-sessoes',l.slice(0,300));}
+(function metImportarResumo(){
+ try{
+  if(store('liveloja-live-sessoes-importado',false))return;
+  const r=store('liveloja_resumo_live',null);
+  if(r&&r.startedAt&&r.endedAt&&r.endedAt>r.startedAt){
+   const l=metSessoes();
+   l.unshift({id:'resumo-'+r.startedAt,tipo:'loja',lojaNome:r.store||'',inicio:r.startedAt,fim:r.endedAt,
+    vendas:(r.sales||[]).reduce((t,x)=>t+(+x.price||0),0),qtd:(r.sales||[]).length,
+    peakViewers:r.peakViewers||0,likes:r.likes||0});
+   metSalvarSessoes(l);
+  }
+  save('liveloja-live-sessoes-importado',true);
+ }catch(e){}
+})();
+let metSessaoAbertaId=null;
+function metIniciarSessao(tipo,loja){
+ const inicio=(host&&host.startedAt)||Date.now();
+ const id='live-'+inicio+'-'+Math.random().toString(36).slice(2,7);
+ const l=metSessoes();
+ l.unshift({id,tipo,lojaId:loja?loja.id:'',lojaNome:loja?loja.name:'',inicio,fim:null,vendas:0,qtd:0,peakViewers:0,likes:0});
+ metSalvarSessoes(l);metSessaoAbertaId=id;
+ return id;
+}
+function metFinalizarSessao(){
+ if(!metSessaoAbertaId)return;
+ const l=metSessoes();const s=l.find(x=>x.id===metSessaoAbertaId);
+ metSessaoAbertaId=null;
+ if(!s||s.fim)return;
+ s.fim=Date.now();
+ if(host){s.vendas=host.sales.reduce((t,x)=>t+(+x.price||0),0);s.qtd=host.sales.length;
+  s.peakViewers=Math.max(host.peakViewers||0,(curLive&&curLive.viewers)||0);s.likes=host.likes||0;}
+ metSalvarSessoes(l);
+}
+window.addEventListener('beforeunload',()=>{try{metFinalizarSessao();}catch(e){}});
+function metInicioSemana(agora){
+ const d=new Date(agora||Date.now());d.setHours(0,0,0,0);
+ const dia=(d.getDay()+6)%7; /* segunda = 0 */
+ d.setDate(d.getDate()-dia);return d.getTime();
+}
+function metHoras(tipo,desde,ate){
+ ate=ate||Date.now();
+ return metSessoes().filter(s=>s.tipo===tipo).reduce((t,s)=>{
+  const ini=Math.max(s.inicio,desde),fim=Math.min(s.fim||ate,ate);
+  return t+Math.max(0,fim-ini);
+ },0);
+}
+function metLivesQtd(tipo,desde){
+ return metSessoes().filter(s=>s.tipo===tipo&&(s.fim||Date.now())>=desde).length;
+}
+function metFmtHoras(ms){
+ const min=Math.round(ms/60000),h=Math.floor(min/60),m=min%60;
+ if(h&&m)return h+'h '+m+'min';
+ if(h)return h+'h';
+ return m+'min';
+}
+function metMelhoresHorarios(vendas){
+ if(!vendas.length)return'';
+ const faixas=[[0,6,'madrugada (0h–6h)'],[6,12,'manhã (6h–12h)'],[12,18,'tarde (12h–18h)'],[18,24,'noite (18h–24h)']];
+ const porFaixa=faixas.map(([a,b,nome])=>{
+  const v=vendas.filter(r=>{const h=new Date(r.ts).getHours();return h>=a&&h<b;});
+  return{nome,qtd:v.length,total:v.reduce((t,r)=>t+(+r.total||0),0)};
+ }).filter(f=>f.qtd).sort((x,y)=>y.qtd-x.qtd||y.total-x.total);
+ const dias=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+ const porDia=dias.map((nome,i)=>({nome,qtd:vendas.filter(r=>new Date(r.ts).getDay()===i).length}))
+  .filter(d=>d.qtd).sort((x,y)=>y.qtd-x.qtd);
+ return porFaixa.slice(0,2).map(f=>'<b>'+f.nome+'</b> ('+f.qtd+' venda'+(f.qtd>1?'s':'')+')').join(' · ')
+  +(porDia.length?' · melhor dia: <b>'+porDia[0].nome+'</b>':'');
+}
+function metResumoProdutos(produtos,vendas){
+ const porProduto=produtos.map(p=>{
+  const v=vendas.filter(r=>String(r.produtoId)===String(p.id)||r.produto===p.name);
+  return{p,qtd:v.length,total:v.reduce((t,r)=>t+(+r.total||0),0)};
+ }).sort((x,y)=>y.qtd-x.qtd||y.total-x.total);
+ return{mais:porProduto.find(x=>x.qtd>0)||null,
+  semVenda:porProduto.filter(x=>!x.qtd).map(x=>x.p.name),
+  venderam:porProduto.filter(x=>x.qtd>0)};
+}
+function metGridHTML(tipo,vendas30,extra){
+ const agora=Date.now(),semana=metInicioSemana(agora),d30=agora-30*864e5;
+ return `<div class="metgrid">
+  <div class="metbox"><b>${metFmtHoras(metHoras(tipo,semana,agora))}</b><span>horas de live nesta semana (${metLivesQtd(tipo,semana)} live(s)) · zera toda segunda</span></div>
+  <div class="metbox"><b>${metFmtHoras(metHoras(tipo,d30,agora))}</b><span>horas de live nos últimos 30 dias (${metLivesQtd(tipo,d30)} live(s))</span></div>
+  <div class="metbox"><b>${vendas30.length} venda(s)</b><span>nos últimos 30 dias · ${BRL(vendas30.reduce((t,r)=>t+(+r.total||0),0))}</span></div>
+  ${extra}
+ </div>`;
+}
+function painelLojaHTML(){
+ const s=lojaAtual();if(!s)return'';
+ const agora=Date.now(),d30=agora-30*864e5;
+ const vendas=registroVendas().filter(r=>(r.lojaId===s.id||r.loja===s.name)&&r.ts>=d30);
+ const resumo=metResumoProdutos(s.products||[],vendas);
+ const horarios=metMelhoresHorarios(vendas);
+ return `<div class="sec"><h2>🏪 Minha loja — controle e métricas</h2></div>
+ <div class="card">
+  <b style="font-size:16px">${esc(s.name)}</b>
+  <span style="color:var(--mut);font-size:13px"> · ${(s.products||[]).length} produto(s) cadastrado(s)</span>
+  ${metGridHTML('loja',vendas,`<div class="metbox"><b>${resumo.mais?esc(resumo.mais.p.name):'—'}</b><span>produto que mais vende${resumo.mais?' ('+resumo.mais.qtd+' venda(s) em 30 dias)':' · nenhuma venda ainda'}</span></div>`)}
+  <div class="metlist">
+   ${resumo.venderam.length?'✅ <b>Vendeu:</b> '+resumo.venderam.map(x=>esc(x.p.name)+' ('+x.qtd+')').join(', ')+'<br>':'✅ <b>Vendeu:</b> nada nos últimos 30 dias ainda.<br>'}
+   ${resumo.semVenda.length?'🕐 <b>Ainda não vendeu:</b> '+resumo.semVenda.slice(0,8).map(esc).join(', ')+(resumo.semVenda.length>8?' e mais '+(resumo.semVenda.length-8):'')+'<br>':''}
+   ${horarios?'🕗 <b>Melhores horários de venda:</b> '+horarios+'<br>':'🕗 <b>Melhores horários:</b> aparecem depois das primeiras vendas.<br>'}
+   <span style="font-size:12.5px">Horas de live e vendas registradas neste aparelho; no lançamento, tudo fica no banco da LiveLoja.</span>
+  </div>
+  <div class="metbtns">
+   <button class="gold" onclick="abrirVender()">🔴 Abrir live da loja</button>
+   <button onclick="go('vender');toggleCadastro()">✏️ Editar loja</button>
+   <button onclick="go('vender');toggleGerenciar()">📦 Gerenciar produtos</button>
+   <button onclick="go('vender');setTimeout(()=>{const e=$('afiliadosLoja');if(e)e.scrollIntoView({behavior:'smooth'})},80)">🤝 Afiliados e pedidos</button>
+   <button onclick="abrirCuponsConta()">🎟️ Cupões</button>
+   <button onclick="abrirPerfilLoja('${s.id}')">👀 Perfil da loja</button>
+   <button onclick="go('atividade')">🧾 Registro de vendas</button>
+  </div>
+ </div>`;
+}
+function painelAfiliadoHTML(){
+ const a=afiliadoState();
+ const agora=Date.now(),d30=agora-30*864e5;
+ const vendas=registroVendas().filter(r=>r.afiliadoId==='meu-perfil'&&r.ts>=d30);
+ const comissoes=vendas.reduce((t,r)=>t+(+r.afiliadoValor||0),0);
+ const pedidos=a.escolhas||[];
+ const empresas=[...new Set(pedidos.map(e=>e.storeId))];
+ const aprovados=pedidos.filter(e=>!e.status||e.status==='aprovado');
+ const empresasAprovadas=[...new Set(aprovados.map(e=>e.storeId))];
+ const pendentes=pedidos.filter(e=>e.status==='pendente');
+ const recusados=pedidos.filter(e=>e.status==='recusado');
+ const produtos=produtosAfiliado();
+ const resumo=metResumoProdutos(produtos,vendas);
+ const horarios=metMelhoresHorarios(vendas);
+ const nomeLoja=sid=>{const st=stores.find(x=>x.id===sid);return st?st.name:sid;};
+ return `<div class="sec"><h2>🤝 Afiliado — controle e métricas</h2></div>
+ <div class="card">
+  <b style="font-size:16px">${esc(a.nome||'Seu perfil de afiliado')}</b>
+  <span style="color:var(--mut);font-size:13px"> · vende em live sem estoque</span>
+  ${metGridHTML('afiliado',vendas,`<div class="metbox"><b>${BRL(comissoes)}</b><span>comissões nos últimos 30 dias (liberam após a entrega)</span></div>`)}
+  <div class="metlist">
+   📩 <b>Pedidos de afiliação:</b> pediu para <b>${empresas.length} empresa(s)</b> · <b>${empresasAprovadas.length} aprovaram</b> · ${pendentes.length} aguardando · ${recusados.length} recusado(s)<br>
+   ${pedidos.length?'🏪 <b>Empresas:</b> '+empresas.map(sid=>{
+      const es=pedidos.filter(e=>e.storeId===sid);
+      const ap=es.filter(e=>!e.status||e.status==='aprovado').length;
+      const pe=es.filter(e=>e.status==='pendente').length;
+      const re=es.filter(e=>e.status==='recusado').length;
+      return esc(nomeLoja(sid))+' ('+(ap?ap+' aprovado(s)':'')+(pe?(ap?' · ':'')+pe+' aguardando':'')+(re?((ap||pe)?' · ':'')+re+' recusado(s)':'')+')';
+     }).join(' · ')+'<br>':'📩 Você ainda não pediu afiliação a nenhuma empresa.<br>'}
+   ${resumo.mais?'🏆 <b>Produto que mais vende:</b> '+esc(resumo.mais.p.name)+' ('+resumo.mais.qtd+' venda(s))<br>':'🏆 <b>Produto que mais vende:</b> nenhuma venda ainda.<br>'}
+   ${resumo.venderam.length?'✅ <b>Vendeu:</b> '+resumo.venderam.map(x=>esc(x.p.name)+' ('+x.qtd+')').join(', ')+'<br>':''}
+   ${resumo.semVenda.length?'🕐 <b>Ainda não vendeu:</b> '+resumo.semVenda.slice(0,8).map(esc).join(', ')+(resumo.semVenda.length>8?' e mais '+(resumo.semVenda.length-8):'')+'<br>':''}
+   ${horarios?'🕗 <b>Melhores horários de venda:</b> '+horarios+'<br>':'🕗 <b>Melhores horários:</b> aparecem depois das primeiras vendas.<br>'}
+   <span style="font-size:12.5px">Horas de live e comissões registradas neste aparelho; no lançamento, tudo fica no banco da LiveLoja.</span>
+  </div>
+  <div class="metbtns">
+   <button class="gold" onclick="abrirAfiliado()">🔴 Abrir minha live de afiliado</button>
+   <button onclick="abrirAfiliado()">📩 Pedir afiliação a empresas</button>
+   <button onclick="abrirPerfilAfiliado('meu-perfil')">👀 Meu perfil</button>
+   <button onclick="editarPerfilAfiliado()">✏️ Editar perfil</button>
+   <button onclick="go('atividade')">🧾 Registro e comissões</button>
+  </div>
+ </div>`;
+}
+function renderPaineisMet(){
+ const l=painelLojaHTML(),a=painelAfiliadoHTML();
+ if($('painelLojaConta'))$('painelLojaConta').innerHTML=l;
+ if($('painelLojaVender'))$('painelLojaVender').innerHTML=l;
+ if($('painelAfiliadoConta'))$('painelAfiliadoConta').innerHTML=a;
+}
+const _startHostLiveMet=startHostLive;
+startHostLive=async function(store,title,facing){
+ await _startHostLiveMet(store,title,facing);
+ if(host)metIniciarSessao(store&&store.afiliado?'afiliado':'loja',store);
+};
+const _abrirLiveAfiliadoMet=abrirLiveAfiliado;
+abrirLiveAfiliado=async function(comCamera){
+ await _abrirLiveAfiliadoMet(comCamera);
+ if(!comCamera&&curLive&&curLive.id===901&&!metSessaoAbertaId)
+  metIniciarSessao('afiliado',{id:'afiliado-live',name:(afiliadoState().nome||'Afiliado')+' · afiliado'});
+};
+const _endHostMet=endHost;
+endHost=function(reasonMsg){
+ metFinalizarSessao();
+ _endHostMet(reasonMsg);
+ renderPaineisMet();
+};
+const _fecharLiveMet=fecharLive;
+fecharLive=function(){
+ if(!host)metFinalizarSessao();
+ _fecharLiveMet();
+ renderPaineisMet();
+};
+const _abrirAfiliadoMet=abrirAfiliado;
+abrirAfiliado=function(lojaFoco){
+ _abrirAfiliadoMet(lojaFoco);
+ const h=document.querySelector('#sheetBody h3');
+ if(h&&!$('painelAfiliadoSheet')){
+  const d=document.createElement('div');d.id='painelAfiliadoSheet';d.innerHTML=painelAfiliadoHTML();
+  h.insertAdjacentElement('afterend',d);
+ }
+};
+const _goMet=go;
+go=function(v){_goMet(v);if(v==='conta'||v==='vender')renderPaineisMet();};
+const _renderVenderMet=renderVender;
+renderVender=function(){_renderVenderMet();renderPaineisMet();};
+renderPaineisMet();
 </script>
 </body>
 </html>
