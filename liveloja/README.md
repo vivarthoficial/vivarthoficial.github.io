@@ -14,8 +14,12 @@ Endereço: https://vivarthoficial.github.io/liveloja/
   etiqueta sai pronta, honrar vendas, integridade, maior de idade/CNPJ),
   categoria em grade de cartões amarelos, subcategoria em pílulas, pessoa
   física ou empresa, faturamento mensal, horas de live por semana e
-  endereço de coleta/devolução. Ao concluir, cai na página Vender com o
-  cadastro da loja pré-preenchido (nome e categoria). Quem já concluiu vai
+  endereço de coleta/devolução. Ao concluir, abre a tela de **parabéns
+  com confetes caindo** ("Prepare-se para entrar ao vivo", sem bônus ou
+  prêmio inventado) com os próximos passos clicáveis — criar a live,
+  adicionar produtos à loja, convidar compradores (compartilha/copia o
+  link) e entrar ao vivo — e depois cai na página Vender com o cadastro
+  da loja pré-preenchido (nome e categoria). Quem já concluiu vai
   direto para Vender; dá para refazer pelo botão **Cadastro de vendedor**.
   Tudo salvo só neste aparelho nesta versão de teste.
 

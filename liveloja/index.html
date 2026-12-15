@@ -341,6 +341,31 @@ body.paying .chat p:nth-last-child(n+3){display:none}
 .sffootrow .sfstep{color:var(--mut);font-size:13px;font-weight:700}
 .sfnext{background:var(--gold);color:#000;font-weight:900;font-size:16px;border-radius:99px;padding:15px 34px}
 .sfnext:disabled{background:#4a420f;color:#8f8548;cursor:not-allowed}
+/* Parabéns ao concluir o cadastro de vendedor: confetes + próximos passos */
+#parabens{position:absolute;inset:0;z-index:75;background:#0a0a0a;display:none;flex-direction:column;overflow:hidden}
+#parabens.on{display:flex}
+#confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+#confetti i{position:absolute;top:-24px;display:block;opacity:0;animation:confettiFall linear forwards}
+@keyframes confettiFall{0%{opacity:1;transform:translate3d(0,-24px,0) rotate(0deg)}85%{opacity:1}100%{opacity:0;transform:translate3d(var(--drift,0px),110vh,0) rotate(var(--spin,540deg))}}
+.pbclose{position:absolute;top:calc(10px + env(safe-area-inset-top));right:14px;z-index:3;width:44px;height:44px;display:grid;place-items:center;font-size:26px;color:#fff}
+.pbbody{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(34px + env(safe-area-inset-top)) 20px 28px;position:relative;z-index:1}
+.pbavatar{position:relative;width:104px;height:104px;margin:8px auto 18px;border-radius:50%;background:#f2f2f2;color:#111;display:grid;place-items:center;font-size:52px;font-weight:900;text-transform:uppercase}
+.pbavatar .pblive{position:absolute;right:-8px;top:2px;background:#e8262f;color:#fff;border:3px solid #0a0a0a;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;font-size:13px;letter-spacing:1px}
+.pbbody h2{font-size:29px;line-height:1.2;text-align:center;margin:0 0 8px}
+.pbbody .pbsub{color:var(--mut);font-size:14.5px;line-height:1.55;text-align:center;margin:0 auto 24px;max-width:340px}
+.pbstepstitle{font-size:17px;font-weight:900;margin:0 2px 10px}
+.pbsteps{background:#1b1b1b;border-radius:18px;overflow:hidden;margin-bottom:22px}
+.pbstep{display:flex;align-items:center;gap:13px;width:100%;text-align:left;color:#fff;padding:17px 16px;border-bottom:1px solid #2b2b2b}
+.pbstep:last-child{border-bottom:0}
+.pbstep:active{background:#262626}
+.pbstep .n{width:30px;height:30px;flex:none;border-radius:50%;border:2px solid #666;display:grid;place-items:center;font-size:13px;font-weight:900;color:#ddd}
+.pbstep.done .n{background:var(--gold);border-color:var(--gold);color:#000}
+.pbstep b{display:block;font-size:15.5px}
+.pbstep span{display:block;color:var(--mut);font-size:12.5px;line-height:1.4;margin-top:2px}
+.pbstep .chev{margin-left:auto;color:#999;font-size:22px;flex:none}
+.pbcta{display:block;width:100%;background:var(--gold);color:#000;font-weight:900;font-size:16.5px;border-radius:99px;padding:17px 20px}
+.pbnote{color:var(--mut);font-size:12.5px;line-height:1.5;text-align:center;margin-top:14px}
+@media (prefers-reduced-motion:reduce){#confetti{display:none}}
 #toast{position:absolute;left:50%;bottom:100px;transform:translateX(-50%) translateY(20px);background:#fff;color:#000;font-weight:700;font-size:14px;padding:13px 18px;border-radius:14px;z-index:90;opacity:0;pointer-events:none;transition:.25s;max-width:88%;text-align:center}
 #toast.on{opacity:1;transform:translateX(-50%)}
 /* Puxar para recarregar: indicador discreto no topo (só aparece no gesto) */
@@ -590,6 +615,11 @@ body.paying .chat p:nth-last-child(n+3){display:none}
         <button class="sfnext" id="sfNext" onclick="sfAvancar()">Próximo</button>
       </div>
     </div>
+  </div>
+  <div id="parabens" role="dialog" aria-label="Cadastro de vendedor concluído">
+    <div id="confetti" aria-hidden="true"></div>
+    <button class="pbclose" onclick="fecharParabens()" aria-label="Fechar">✕</button>
+    <div class="pbbody" id="pbBody"></div>
   </div>
   <div id="sheetWrap">
     <div class="back" onclick="closeSheet()"></div>
@@ -1729,8 +1759,100 @@ function sfAvancar(){
  $('cadastroLoja').style.display='block';
  if(!$('myStoreName').value.trim())$('myStoreName').value=perfil.nome;
  $('myStoreCat').value=perfil.cat;
- toast('Cadastro de vendedor pronto ✅ Agora confirme o nome e a logo da sua loja.');
- const el=$('cadastroLoja');if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'});
+ mostrarParabensVendedor(perfil);
+}
+/* Tela de parabéns com confetes ao concluir o cadastro de vendedor.
+   Sem bônus/prêmio inventado: só a sensação de conquista e os próximos
+   passos, ligados às telas que já existem. */
+function soltarConfetes(){
+ const box=$('confetti');if(!box)return;
+ box.innerHTML='';
+ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const cores=['#ffd60a','#ff2e4d','#2ea6ff','#37d67a','#ff8a00','#b45cff','#ffffff'];
+ for(let i=0;i<90;i++){
+  const p=document.createElement('i');
+  const w=6+Math.random()*7;
+  p.style.left=(Math.random()*100)+'%';
+  p.style.width=w+'px';
+  p.style.height=(Math.random()<.35?w:w*1.7)+'px';
+  p.style.background=cores[i%cores.length];
+  p.style.borderRadius=Math.random()<.35?'50%':'2px';
+  p.style.animationDuration=(2.4+Math.random()*2.2)+'s';
+  p.style.animationDelay=(Math.random()*1.1)+'s';
+  p.style.setProperty('--drift',Math.round((Math.random()-.5)*160)+'px');
+  p.style.setProperty('--spin',Math.round(360+Math.random()*720)+'deg');
+  box.appendChild(p);
+ }
+ setTimeout(()=>{box.innerHTML='';},6500);
+}
+function mostrarParabensVendedor(perfil){
+ const nomeLoja=(minhaLoja&&minhaLoja.name)||perfil.nome||'Sua loja';
+ const inicial=(nomeLoja.trim()[0]||'L').toUpperCase();
+ const temProdutos=!!(minhaLoja&&minhaLoja.products.length);
+ const passos=[
+  {n:1,done:!!minhaLoja,titulo:'Criar a live',desc:'Escolha os produtos e o título da sua live',acao:"passoParabens('criar')"},
+  {n:2,done:temProdutos,titulo:'Adicionar produtos à loja',desc:temProdutos?minhaLoja.products.length+' produto(s) já cadastrado(s)':'Cadastre uma vez e use em toda live',acao:"passoParabens('produtos')"},
+  {n:3,done:false,titulo:'Convidar compradores',desc:'Envie o link da LiveLoja para quem vai assistir',acao:'convidarCompradores()'},
+  {n:4,done:false,titulo:'Entrar ao vivo',desc:temProdutos?'Abra a câmera e comece a vender':'Depois de cadastrar os produtos, é só abrir a câmera',acao:"passoParabens('aovivo')"}];
+ $('pbBody').innerHTML=`
+  <div class="pbavatar" aria-hidden="true">${esc(inicial)}<span class="pblive">▶</span></div>
+  <h2>Prepare-se para entrar ao vivo</h2>
+  <p class="pbsub">Parabéns! 🎉 O cadastro de vendedor de <b style="color:#fff">${esc(nomeLoja)}</b> está pronto. Você pode editar sua loja e seus produtos quando quiser.</p>
+  <p class="pbstepstitle">Seus próximos passos</p>
+  <div class="pbsteps">${passos.map(p=>`
+   <button class="pbstep ${p.done?'done':''}" onclick="${p.acao}">
+    <span class="n">${p.done?'✓':p.n}</span>
+    <span><b>${p.titulo}</b><span>${esc(p.desc)}</span></span>
+    <span class="chev">›</span>
+   </button>`).join('')}
+  </div>
+  <button class="pbcta" onclick="fecharParabens()">Ir para minha loja</button>
+  <p class="pbnote">Nesta versão de teste, o cadastro fica salvo neste aparelho e nenhuma venda de verdade é cobrada ainda.</p>`;
+ $('parabens').classList.add('on');
+ $('pbBody').scrollTop=0;
+ soltarConfetes();
+}
+function fecharParabens(){
+ $('parabens').classList.remove('on');
+ const box=$('confetti');if(box)box.innerHTML='';
+ go('vender');
+ const el=$('cadastroLoja');
+ if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function passoParabens(destino){
+ $('parabens').classList.remove('on');
+ const box=$('confetti');if(box)box.innerHTML='';
+ go('vender');
+ if(destino==='produtos'){
+  if(minhaLoja){gerenciando=true;$('gerenciar').style.display='block';
+   $('btnGerenciar').textContent='✏️ Gerenciar produtos (ligado)';renderPick();}
+  else $('cadastroLoja').style.display='block';
+  const el=minhaLoja?$('gerenciar'):$('cadastroLoja');
+  if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'});
+  return;
+ }
+ if(destino==='aovivo'){
+  if(minhaLoja&&minhaLoja.products.length){
+   lojaSelId=minhaLoja.id;save('liveloja-loja-sel',lojaSelId);renderVender();
+   abrirLiveLoja();return;
+  }
+  toast('Primeiro cadastre sua loja e pelo menos 1 produto 🙂');
+  passoParabens('produtos');return;
+ }
+ /* criar: título e escolha de produtos da live */
+ const el=$('sTitle');
+ if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function convidarCompradores(){
+ const perfil=store('liveloja-vendedor',{})||{};
+ const nomeLoja=(minhaLoja&&minhaLoja.name)||perfil.nome||'minha loja';
+ const url=location.origin+location.pathname;
+ const t='Venha assistir às lives de '+nomeLoja+' na LiveLoja e comprar ao vivo: '+url;
+ if(navigator.share){navigator.share({title:'LiveLoja',text:t}).catch(()=>{});return;}
+ if(navigator.clipboard&&navigator.clipboard.writeText)
+  navigator.clipboard.writeText(t).then(()=>toast('Link copiado 📩 Envie para seus compradores'))
+   .catch(()=>toast(url));
+ else toast(url);
 }
 
 function go(v){
