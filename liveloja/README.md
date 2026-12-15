@@ -35,6 +35,19 @@ A live agora funciona entre aparelhos de verdade, sem conta paga:
   minuto depois da troca, moderação de comentários (filtro de palavrão e
   bloquear quem comenta) e alerta de vendedor parado/em silêncio (a live
   encerra sozinha no 5º aviso).
+- **Painel pós-live:** ao encerrar, o vendedor cai no **Resumo da sua
+  live** na tela inicial (total vendido, produtos vendidos, compradores,
+  tempo de live, pico de espectadores, curtidas e lista das vendas).
+- **Vender melhor na live (referência TikTok Shop/Shopee/Whatnot):**
+  ⚡ **oferta relâmpago** que o vendedor inicia (desconto e duração à
+  escolha dele, relógio na tela de quem assiste, preço volta sozinho ao
+  zerar); **estoque “restam X”** com barra (só quando a loja define o
+  estoque — nada inventado) e **vendidos nesta live**; **prova social
+  real** (“fulano comprou agora” no chat de quem assiste, só de compra de
+  verdade); **pergunta fixada** 📌 no topo (vendedor toca no comentário);
+  produtos **numerados #01, #02…** com **“A seguir”** para segurar quem
+  entrou no meio; feed com selo de loja seguida, “a partir de” e
+  “⚡ Oferta agora” nas lives de verdade.
 - **Limites do teste:** canal público — qualquer pessoa que entrar pode assistir
   e falar no chat; não mostrar documentos/dados pessoais. Cada espectador é
   uma conexão separada com o celular da loja, então o teste vai melhor com
