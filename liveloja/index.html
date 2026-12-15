@@ -235,6 +235,20 @@ body.inlive #nav{display:none!important}
 .metbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .metbtns button{background:#262626;border:1px solid #3a3a3a;color:#fff;font-weight:700;font-size:13px;border-radius:99px;padding:9px 13px}
 .metbtns button.gold{background:var(--gold);color:#000;border-color:var(--gold)}
+/* Patrocinado: loja paga para ficar na frente, sempre com selo claro */
+.patrobadge{position:absolute;top:9px;right:9px;z-index:3;background:var(--gold);color:#000;font-size:10.5px;font-weight:900;border-radius:7px;padding:4px 7px;letter-spacing:.2px;line-height:1.2}
+.patrobadge.inline{position:static;display:inline-block;vertical-align:1px;margin-left:6px}
+.livecard.patrocinado .thumbLive{border-color:#d4af37;box-shadow:0 0 0 1px #d4af3766}
+.lojacard.patrocinado{border-color:#d4af37}
+.catcard.patrocinado{outline:2px solid #d4af37;outline-offset:-2px}
+.planocard{display:block;width:100%;text-align:left;background:#101010;border:2px solid #333;border-radius:16px;padding:14px;margin:10px 0;color:#fff}
+.planocard.sel{border-color:var(--gold);background:#d4af3714}
+.planocard b{font-size:16px}
+.planocard span{display:block;color:var(--mut);font-size:13px;line-height:1.5;margin-top:3px}
+.planocard .preco{color:#ffe9a8;font-weight:900;font-size:15px;margin-top:6px}
+.patropreco{display:flex;align-items:center;gap:8px;margin-top:8px;color:var(--mut);font-size:12.5px}
+.patropreco input{width:120px;margin:0;padding:8px 10px}
+
 
 .stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center 30%;background:transparent;z-index:1;filter:contrast(1.06) saturate(1.1) brightness(1.02)}
 .stage video#liveVideoBg{object-fit:cover;filter:blur(30px) brightness(.5) saturate(1.15);transform:scale(1.18);z-index:0}
@@ -5731,6 +5745,214 @@ const _goMet=go;
 go=function(v){_goMet(v);if(v==='conta'||v==='vender')renderPaineisMet();};
 const _renderVenderMet=renderVender;
 renderVender=function(){_renderVenderMet();renderPaineisMet();};
+renderPaineisMet();
+
+/* ===== Patrocinado (15/12/2026) =====
+   A loja pode pagar para ficar na frente: primeiro no feed, na
+   busca, nas categorias e em "Lojas para comprar", sempre com o
+   selo claro "Patrocinado" (nunca escondido). Planos e valores
+   são a definir pelo dono: a estrutura abaixo é editável (os
+   valores ficam em branco = "a definir" até ele fechar os
+   preços; nenhum preço foi inventado). A cobrança entra junto
+   com o pagamento oficial; até lá, ativar aqui mostra como fica
+   e nenhum valor é cobrado. No lançamento, campanhas e
+   resultados ficam no banco (supabase/patrocinio.sql). */
+const PATRO_PLANOS_PADRAO=[
+ {id:'essencial',nome:'Essencial',escopo:'loja',desc:'Sua loja na frente na busca, nas categorias e em "Lojas para comprar".',preco:null},
+ {id:'destaque',nome:'Destaque',escopo:'live',desc:'Sua live na frente no feed, na busca e na categoria dela.',preco:null},
+ {id:'topo',nome:'Topo total',escopo:'tudo',desc:'Loja e live na frente em tudo: feed, busca, categorias e "Lojas para comprar".',preco:null}];
+const PATRO_PERIODOS=[{dias:1,nome:'1 dia'},{dias:3,nome:'3 dias'},{dias:7,nome:'7 dias'},{dias:30,nome:'30 dias'}];
+let patroPlanoSel='topo',patroDiasSel=7;
+function patroPlanos(){
+ const salvos=store('liveloja-patrocinio-planos',null);
+ return PATRO_PLANOS_PADRAO.map(p=>{
+  const s=Array.isArray(salvos)?salvos.find(x=>x.id===p.id):null;
+  return{...p,preco:(s&&s.preco!=null&&s.preco!==''&&isFinite(+s.preco))?+s.preco:null};
+ });
+}
+function patroSalvarPreco(planoId,valor){
+ const planos=patroPlanos().map(p=>p.id===planoId?{id:p.id,preco:(valor===''||valor==null||!isFinite(+valor))?null:+valor}:{id:p.id,preco:p.preco});
+ save('liveloja-patrocinio-planos',planos);abrirPatrocinio();
+}
+function patroCampanhas(){const c=store('liveloja-patrocinios',[]);return Array.isArray(c)?c:[];}
+function patroSalvarCampanhas(c){save('liveloja-patrocinios',c);}
+function patroAtiva(c,agora){return c&&c.status==='ativo'&&(c.fim||0)>(agora||Date.now());}
+function patrocinioAtivo(storeId,tipo){
+ return patroCampanhas().find(c=>c.storeId===storeId&&patroAtiva(c)&&(c.escopo==='tudo'||!tipo||c.escopo===tipo))||null;
+}
+function patroSeloHTML(inline){return `<span class="patrobadge${inline?' inline':''}">Patrocinado</span>`;}
+function patroFmtData(ts){try{return new Date(ts).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});}catch(e){return '';}}
+function patroRestante(c){
+ const ms=Math.max(0,(c.fim||0)-Date.now()),dias=Math.floor(ms/864e5),horas=Math.floor(ms%864e5/36e5);
+ if(dias)return dias+' dia(s) e '+horas+'h restantes';
+ if(horas)return horas+'h restantes';
+ return Math.max(1,Math.round(ms/60000))+' min restantes';
+}
+function patroRegistrarImpressao(c){
+ try{
+  const chave='ll-patro-imp-'+c.id;
+  if(sessionStorage.getItem(chave))return;
+  sessionStorage.setItem(chave,'1');
+ }catch(e){}
+ const lista=patroCampanhas(),alvo=lista.find(x=>x.id===c.id);
+ if(alvo){alvo.impressoes=(alvo.impressoes||0)+1;patroSalvarCampanhas(lista);}
+}
+document.addEventListener('click',e=>{
+ const el=e.target&&e.target.closest?e.target.closest('[data-patro-id]'):null;
+ if(!el)return;
+ const lista=patroCampanhas(),alvo=lista.find(x=>x.id===el.getAttribute('data-patro-id'));
+ if(alvo&&patroAtiva(alvo)){alvo.cliques=(alvo.cliques||0)+1;patroSalvarCampanhas(lista);}
+},true);
+/* Ordena patrocinados primeiro (preservando a ordem dos demais),
+   coloca o selo e conta a impressão uma vez por sessão. */
+function patroOrdenar(container,tipo,storeIdDe){
+ if(!container||!container.children)return;
+ const filhos=[...container.children];
+ if(!filhos.length)return;
+ filhos.forEach(el=>{
+  const sid=storeIdDe(el);if(!sid)return;
+  el.setAttribute('data-patro-store',sid);
+  const c=patrocinioAtivo(sid,tipo);
+  el.classList.toggle('patrocinado',!!c);
+  if(c){
+   el.setAttribute('data-patro-id',c.id);
+   const thumb=el.querySelector('.thumbLive');
+   if(thumb&&!thumb.querySelector('.patrobadge'))thumb.insertAdjacentHTML('beforeend',patroSeloHTML(false));
+   const info=el.querySelector('.lojainfo b');
+   if(info&&!info.querySelector('.patrobadge'))info.insertAdjacentHTML('beforeend',patroSeloHTML(true));
+   patroRegistrarImpressao(c);
+  }else el.removeAttribute('data-patro-id');
+ });
+ filhos.sort((a,b)=>(b.classList.contains('patrocinado')?1:0)-(a.classList.contains('patrocinado')?1:0))
+  .forEach(el=>container.appendChild(el));
+}
+function patroStoreIdLiveCard(el){
+ const oc=el.getAttribute('onclick')||'';
+ const m=oc.match(/abrirLive\((\d+)\)/);
+ if(m){const l=lives.find(x=>x.id===+m[1]);return l?l.store:null;}
+ return el.getAttribute('data-patro-store');
+}
+function patroStoreIdLojaCard(el){
+ const btn=el.querySelector('.lojacardmain');
+ const oc=(btn&&btn.getAttribute('onclick'))||'';
+ const m=oc.match(/abrirLojaForaLive\('([^']+)'\)/);
+ return m?m[1]:el.getAttribute('data-patro-store');
+}
+const _renderHomePatro=renderHome;
+renderHome=function(){
+ _renderHomePatro();
+ patroOrdenar($('gridReal'),'live',patroStoreIdLiveCard);
+ patroOrdenar($('grid'),'live',patroStoreIdLiveCard);
+ patroOrdenar($('lojasGrid'),'loja',patroStoreIdLojaCard);
+};
+const _renderRealPatro=renderReal;
+renderReal=function(){
+ _renderRealPatro();
+ patroOrdenar($('gridReal'),'live',el=>{
+  const oc=el.getAttribute('onclick')||'';
+  const m=oc.match(/abrirLiveReal\('([^']+)'\)/);
+  if(m){try{const info=realLives.get(m[1]);if(info&&info.store)return info.store.id;}catch(e){}}
+  return patroStoreIdLiveCard(el);
+ });
+};
+const _renderCatsPatro=renderCats;
+renderCats=function(){
+ _renderCatsPatro();
+ const grid=$('catgrid');if(!grid||!grid.children)return;
+ const cards=[...grid.children];
+ cards.forEach((card,i)=>{
+  const c=CATS[i];if(!c)return;
+  const camp=patroCampanhas().find(x=>patroAtiva(x)&&(x.escopo==='tudo'||x.escopo==='loja')&&(()=>{
+   const s=stores.find(y=>y.id===x.storeId);return s&&s.cat===c.id;})());
+  card.classList.toggle('patrocinado',!!camp);
+  if(camp){
+   card.setAttribute('data-patro-id',camp.id);
+   const v=card.querySelector('.catview');
+   if(v&&!v.querySelector('.patrobadge'))v.insertAdjacentHTML('beforeend',patroSeloHTML(true));
+   patroRegistrarImpressao(camp);
+  }else card.removeAttribute('data-patro-id');
+ });
+ cards.sort((a,b)=>(b.classList.contains('patrocinado')?1:0)-(a.classList.contains('patrocinado')?1:0))
+  .forEach(card=>grid.appendChild(card));
+};
+/* ---------- Controle no painel da loja ---------- */
+function patrocinioPainelHTML(){
+ const s=lojaAtual();if(!s)return'';
+ const minhas=patroCampanhas().filter(c=>c.storeId===s.id);
+ const ativa=minhas.find(c=>patroAtiva(c));
+ const vendas=ativa?registroVendas().filter(r=>(r.lojaId===s.id||r.loja===s.name)&&r.ts>=ativa.inicio):[];
+ return `<div class="card">
+  <b style="font-size:16px">📣 Patrocinado — fique na frente</b>
+  <p style="color:var(--mut);font-size:13.5px;line-height:1.55;margin:6px 0">Pague para sua <b style="color:#fff">loja e sua live aparecerem primeiro</b> no feed, na busca e nas categorias, onde todo mundo encontra. Sempre com o selo claro <b style="color:#ffe9a8">“Patrocinado”</b>.</p>
+  ${ativa?`<div class="metgrid">
+    <div class="metbox"><b>Ativo</b><span>plano ${esc(ativa.planoNome||'')} · ${patroRestante(ativa)} · até ${patroFmtData(ativa.fim)}</span></div>
+    <div class="metbox"><b>${ativa.impressoes||0} vez(es) visto</b><span>${ativa.cliques||0} toque(s) no patrocinado</span></div>
+    <div class="metbox"><b>${vendas.length} venda(s)</b><span>desde o início do patrocinado · ${BRL(vendas.reduce((t,r)=>t+(+r.total||0),0))}</span></div>
+    <div class="metbox"><b>${ativa.preco!=null?BRL(ativa.preco):'Valor a definir'}</b><span>${ativa.dias} dia(s) · cobrança entra com o pagamento oficial</span></div>
+   </div>
+   <div class="metbtns">
+    <button onclick="patroPausar('${ativa.id}')">⏸️ Pausar</button>
+    <button onclick="patroEncerrar('${ativa.id}')">⏹️ Encerrar</button>
+    <button onclick="abrirPatrocinio()">🔁 Renovar / trocar de plano</button>
+   </div>`
+  :`<div class="metbtns"><button class="gold" onclick="abrirPatrocinio()">📣 Impulsionar minha loja / live</button></div>`}
+  ${minhas.filter(c=>c.status==='pausado').map(c=>`<div class="metlist" style="margin-top:8px">⏸️ <b>Pausado:</b> plano ${esc(c.planoNome||'')} · ${c.impressoes||0} vez(es) visto · ${c.cliques||0} toque(s)
+   <div class="metbtns"><button onclick="patroRetomar('${c.id}')">▶️ Retomar</button><button onclick="patroEncerrar('${c.id}')">⏹️ Encerrar</button></div></div>`).join('')}
+  ${minhas.some(c=>c.status==='encerrado'||(c.status==='ativo'&&!patroAtiva(c)))?'<div class="metlist" style="margin-top:8px">🧾 <b>Histórico:</b> '+minhas.filter(c=>c.status==='encerrado'||(c.status==='ativo'&&!patroAtiva(c))).slice(0,3).map(c=>esc(c.planoNome||'Plano')+' · '+patroFmtData(c.inicio)+' a '+patroFmtData(c.fim)+' · '+(c.impressoes||0)+' visto · '+(c.cliques||0)+' toque(s)').join('<br>')+'</div>':''}
+ </div>`;
+}
+const _painelLojaHTMLPatro=painelLojaHTML;
+painelLojaHTML=function(){
+ const h=_painelLojaHTMLPatro();
+ return h?h+patrocinioPainelHTML():h;
+};
+function abrirPatrocinio(){
+ const s=lojaAtual();if(!s)return;
+ const planos=patroPlanos();
+ $('sheetBody').innerHTML=`<h3>📣 Impulsionar ${esc(s.name)}</h3>
+  <p style="color:var(--mut);font-size:14px;line-height:1.55;margin-bottom:6px">Sua loja e sua live <b style="color:#fff">na frente de todo mundo</b>: primeiro no feed, na busca e nas categorias. Quem vê, vê o selo <b style="color:#ffe9a8">“Patrocinado”</b> — claro para todo mundo, igual às outras plataformas.</p>
+  ${planos.map(p=>`<button type="button" class="planocard ${patroPlanoSel===p.id?'sel':''}" onclick="patroPlanoSel='${p.id}';abrirPatrocinio()">
+    <b>${esc(p.nome)}</b><span>${esc(p.desc)}</span>
+    <span class="preco">${p.preco!=null?BRL(p.preco):'Valor a definir'}</span>
+   </button>
+   <div class="patropreco"><span>Valor do plano (a definir pelo dono):</span>
+    <input type="number" min="0" step="0.01" inputmode="decimal" placeholder="a definir" value="${p.preco!=null?p.preco:''}" onchange="patroSalvarPreco('${p.id}',this.value)" aria-label="Valor do plano ${esc(p.nome)}"></div>`).join('')}
+  <label>Período do impulsionamento</label>
+  <div class="seg">${PATRO_PERIODOS.map(p=>`<button type="button" class="${patroDiasSel===p.dias?'sel':''}" onclick="patroDiasSel=${p.dias};abrirPatrocinio()">${p.nome}</button>`).join('')}</div>
+  <button class="cta gold" onclick="patroAtivar()">📣 Ativar impulsionamento</button>
+  <p class="note">A cobrança entra junto com o pagamento oficial da LiveLoja. Até lá, ativar aqui mostra sua loja na frente com o selo “Patrocinado” e <b>nenhum valor é cobrado</b>. Você pode pausar ou encerrar quando quiser no painel da loja.</p>
+  <button class="ghost" onclick="closeSheet()">Voltar</button>`;
+ $('sheetWrap').classList.add('on');
+ const sh=$('sheet');if(sh)sh.scrollTop=0;
+}
+function patroAtivar(){
+ const s=lojaAtual();if(!s)return;
+ const plano=patroPlanos().find(p=>p.id===patroPlanoSel)||patroPlanos()[0];
+ const agora=Date.now();
+ const lista=patroCampanhas().map(c=>c.storeId===s.id&&c.status!=='encerrado'?{...c,status:'encerrado'}:c);
+ lista.unshift({id:'patro-'+agora,storeId:s.id,storeName:s.name,planoId:plano.id,planoNome:plano.nome,
+  escopo:plano.escopo,preco:plano.preco,dias:patroDiasSel,inicio:agora,fim:agora+patroDiasSel*864e5,
+  status:'ativo',impressoes:0,cliques:0});
+ patroSalvarCampanhas(lista);
+ closeSheet();renderHome();renderCats();renderPaineisMet();
+ toast('📣 Patrocinado ativo! '+s.name+' agora aparece na frente, com o selo Patrocinado.');
+}
+function patroPausar(id){
+ patroSalvarCampanhas(patroCampanhas().map(c=>c.id===id?{...c,status:'pausado',pausadoEm:Date.now()}:c));
+ renderHome();renderCats();renderPaineisMet();toast('⏸️ Patrocinado pausado. O tempo restante fica guardado.');
+}
+function patroRetomar(id){
+ patroSalvarCampanhas(patroCampanhas().map(c=>{
+  if(c.id!==id)return c;
+  const restante=Math.max(0,(c.fim||0)-(c.pausadoEm||Date.now()));
+  return{...c,status:'ativo',fim:Date.now()+restante,pausadoEm:null};
+ }));
+ renderHome();renderCats();renderPaineisMet();toast('▶️ Patrocinado retomado, na frente de novo.');
+}
+function patroEncerrar(id){
+ patroSalvarCampanhas(patroCampanhas().map(c=>c.id===id?{...c,status:'encerrado'}:c));
+ renderHome();renderCats();renderPaineisMet();toast('⏹️ Patrocinado encerrado.');
+}
 renderPaineisMet();
 </script>
 </body>

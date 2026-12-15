@@ -556,3 +556,26 @@ dias" simulam os prazos e há um pedido **EXEMPLO** para testar tudo.
 - **Colar ponto de luz** ganhou imagem 3D própria de colar (antes
   usava a imagem do anel da categoria Joias), em `catimg.js`
   (chave `colar`, fonte em `catimg/colar.webp`).
+
+## Patrocinado: loja na frente (15/12/2026)
+
+- A loja pode pagar para ficar na frente, como nas outras
+  plataformas: primeiro no feed de lives, na busca, nas
+  categorias e em "Lojas para comprar", sempre com o selo claro
+  **"Patrocinado"** no cartão (nunca escondido).
+- Planos em estrutura editável, **valores a definir pelo dono**
+  (nenhum preço inventado): Essencial (loja na frente na busca,
+  categorias e lojas), Destaque (live na frente no feed, busca e
+  categoria) e Topo total (loja e live na frente em tudo), por
+  1, 3, 7 ou 30 dias. O valor de cada plano é editável na tela
+  de impulsionamento e fica salvo neste aparelho.
+- Controle no painel da loja (Conta e Vender): impulsionar
+  loja/live, período, tempo restante, resultado (vezes visto,
+  toques e vendas desde o início), pausar (tempo guardado),
+  retomar, encerrar e histórico.
+- Honesto: a cobrança entra junto com o pagamento oficial.
+  Até lá, ativar mostra a loja na frente com o selo e nenhum
+  valor é cobrado. Estrutura do banco pronta em
+  `supabase/patrocinio.sql` (planos, campanhas, leitura pública
+  só dos ativos para ordenar e mostrar o selo, escrita só pelo
+  backend após pagamento confirmado).
