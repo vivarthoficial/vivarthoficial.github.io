@@ -111,14 +111,14 @@ h1{font-size:26px;margin:8px 0 4px}.sub{color:var(--mut);font-size:14px;margin-b
 @keyframes blink{50%{opacity:.25}}
 .badge{position:absolute;top:calc(76px + env(safe-area-inset-top));left:14px;z-index:5;display:flex;gap:8px;align-items:center}
 .viewers2{background:#0009;padding:5px 10px;border-radius:7px;font-size:12px;font-weight:700}
-.side{position:absolute;right:10px;bottom:262px;z-index:6;display:flex;flex-direction:column;gap:17px;align-items:center}
+.side{position:absolute;right:10px;bottom:356px;z-index:6;display:flex;flex-direction:column;gap:17px;align-items:center}
 .side button{color:#fff;font-size:29px;display:flex;flex-direction:column;align-items:center;gap:2px;text-shadow:0 2px 8px #000}
 .side small{font-size:11px;font-weight:700}
-.chat{position:absolute;left:14px;right:84px;bottom:252px;z-index:5;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+.chat{position:absolute;left:14px;right:84px;bottom:348px;z-index:5;display:flex;flex-direction:column;gap:6px;pointer-events:none}
 .chat p{font-size:13px;text-shadow:0 1px 6px #000;animation:in .3s;line-height:1.35}
 .chat b{color:#ffd76a}
 @keyframes in{from{opacity:0;transform:translateY(8px)}}
-.liveInfo{position:absolute;left:14px;right:84px;bottom:210px;z-index:5}
+.liveInfo{position:absolute;left:14px;right:84px;bottom:306px;z-index:5}
 .liveInfo h2{font-size:18px;text-shadow:0 2px 10px #000}
 .pin{position:absolute;left:12px;right:12px;bottom:calc(66px + env(safe-area-inset-bottom));z-index:7;background:#fffffff4;color:#000;border-radius:17px;padding:11px;box-shadow:0 12px 34px #0009}
 .pin .toprow{display:flex;gap:11px;align-items:center}
@@ -180,6 +180,48 @@ body.inlive nav{display:none!important}
 .codebox{display:flex;gap:8px;margin:4px 0 6px}
 .codebox input{margin:0;text-transform:uppercase;letter-spacing:2px;font-weight:800;text-align:center}
 .codebox button{flex:none;background:var(--gold);color:#000;font-weight:900;border-radius:12px;padding:0 18px}
+/* Loja cadastrada + escolha de produtos da live */
+.seg{display:flex;gap:8px;margin:6px 0 14px}
+.seg button{flex:1;background:#1e1e1e;color:#fff;border:2px solid #333;border-radius:13px;padding:13px 8px;font-weight:800;font-size:14px}
+.seg button.sel{border-color:var(--gold);background:#d4af3726;color:#ffe9a8}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+.chips button{background:#262626;color:#fff;border:1px solid #3a3a3a;border-radius:99px;padding:8px 13px;font-weight:700;font-size:13px}
+.chips button:active{background:#3a3a3a}
+.prodpick{max-height:340px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border:1px solid var(--line);border-radius:14px;padding:6px;background:#101010;scrollbar-width:thin;scrollbar-color:#666 #111}
+.prodpick::-webkit-scrollbar{width:9px}.prodpick::-webkit-scrollbar-thumb{background:#555;border-radius:99px}
+.pickrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;color:#fff;padding:9px 8px;border-radius:11px;border:1.5px solid transparent}
+.pickrow.on{background:#d4af371c;border-color:#d4af3788}
+.pickrow .thumb{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;font-size:21px;flex:none}
+.pickrow .pt{flex:1;min-width:0}
+.pickrow .pt b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pickrow .pt span{font-size:12px;color:var(--mut)}
+.pickrow .pr{font-weight:900;font-size:14px;white-space:nowrap}
+.pickrow .chk{width:26px;height:26px;flex:none;border-radius:8px;border:2px solid #555;display:grid;place-items:center;font-size:15px;font-weight:900;color:#000}
+.pickrow.on .chk{background:var(--gold);border-color:var(--gold)}
+.pickrow .del{flex:none;background:#3a0d16;color:#ff8fa3;border-radius:9px;padding:7px 10px;font-weight:800;font-size:12px}
+.selcount{font-size:14px;font-weight:800;color:#ffe9a8;margin:10px 2px 2px}
+/* Bandeja de produtos da live (passar o dedo / clicar para trocar) */
+.tray{display:flex;gap:8px;overflow-x:auto;touch-action:pan-x pan-y;margin-top:10px;padding:2px 2px 6px;scrollbar-width:none;scroll-snap-type:x proximity}
+.tray::-webkit-scrollbar{display:none}
+.tray button{flex:none;width:58px;scroll-snap-align:center;background:#f1f1f1;border:2.5px solid transparent;border-radius:13px;padding:6px 3px 5px;color:#000;text-align:center}
+.tray button.on{border-color:var(--red);background:#fff;box-shadow:0 4px 14px #0003}
+.tray .tem{font-size:22px;display:block;line-height:1.15}
+.tray .tn{font-size:9.5px;font-weight:800;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tray .tp{font-size:10px;font-weight:900;color:#c40f31;display:block}
+.traylabel{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12px;font-weight:800;color:#444}
+.traylabel .navp{display:flex;gap:6px}
+.traylabel .navp button{background:#000;color:#fff;width:34px;height:30px;border-radius:9px;font-size:17px;font-weight:900;display:grid;place-items:center}
+/* Painel do vendedor (só quem vende vê) */
+.sellerPanel{position:absolute;z-index:8;left:14px;top:calc(214px + env(safe-area-inset-top));width:min(248px,72vw);background:#000d9;border:1px solid #d4af3799;border-radius:16px;padding:11px 12px;display:none;backdrop-filter:blur(4px)}
+.sellerPanel h4{font-size:12px;letter-spacing:.6px;color:#ffe9a8;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.sellerPanel h4 button{color:#fff;font-size:15px;padding:0 2px}
+.spgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.spgrid div{background:#ffffff14;border-radius:11px;padding:8px 9px}
+.spgrid b{display:block;font-size:18px;line-height:1.15}
+.spgrid span{font-size:10.5px;color:#ccc;font-weight:700}
+.spbuyers{margin-top:9px;font-size:12px;line-height:1.5;color:#eee;max-height:104px;overflow-y:auto;scrollbar-width:thin}
+.spbuyers b{color:#7ee787}
+.spbuyers .none{color:#aaa}
 #toast{position:absolute;left:50%;bottom:100px;transform:translateX(-50%) translateY(20px);background:#fff;color:#000;font-weight:700;font-size:14px;padding:13px 18px;border-radius:14px;z-index:90;opacity:0;pointer-events:none;transition:.25s;max-width:88%;text-align:center}
 #toast.on{opacity:1;transform:translateX(-50%)}
 </style>
@@ -235,20 +277,51 @@ body.inlive nav{display:none!important}
 
   <section class="view" id="v-vender"><div class="page">
     <h1>Vender ao vivo</h1>
-    <p class="sub">Monte sua loja, cadastre o produto e abra a live <b>de verdade, com a câmera</b>. Assim que você abrir, sua live aparece sozinha na tela inicial de todo mundo que entrar na LiveLoja — é só a pessoa tocar e assistir. Nesta versão de teste, nada é cobrado de verdade.</p>
+    <p class="sub">Sua loja fica <b>cadastrada uma vez</b>, com todos os produtos. Para abrir a live, é só <b>escolher quais produtos quer vender hoje</b> e tocar em abrir — nada de preencher tabelinha de novo. A live aparece sozinha na tela inicial de quem entrar. Nesta versão de teste, nada é cobrado de verdade.</p>
     <div class="card">
-      <label>Nome da loja</label><input id="sName" placeholder="Ex.: Minha Loja">
-      <label>Categoria</label><select id="sCat"></select>
-      <label>Título da live</label><input id="sTitle" placeholder="Ex.: Novidades de hoje ao vivo">
-      <label>Produto em destaque</label><input id="sProd" placeholder="Ex.: Perfume 50 ml">
-      <label>Preço (R$)</label><input id="sPrice" inputmode="decimal" placeholder="Ex.: 99,90">
-      <label>Como quer vender?</label>
-      <select id="sFmt"><option value="Comprar agora">Comprar agora (preço fixo)</option><option value="Leilão ao vivo">Leilão ao vivo (lances)</option></select>
-      <button class="cta" id="btnLivePropria" onclick="createLive()">🔴 Abrir minha live DE VERDADE (câmera)</button>
-      <button class="cta gold" id="btnLiveVivarth" onclick="liveVivarth()">✨ Fazer live da Vivarth (3 produtos)</button>
+      <label>Qual loja vai fazer a live?</label>
+      <select id="storeSel" onchange="trocarLoja(this.value)"></select>
+      <div id="storeInfo"></div>
+      <div class="chips">
+        <button onclick="toggleCadastro()">🏪 Cadastrar / editar minha loja</button>
+        <button onclick="toggleGerenciar()" id="btnGerenciar">✏️ Gerenciar produtos</button>
+      </div>
+      <div id="cadastroLoja" style="display:none">
+        <label>Nome da minha loja</label><input id="myStoreName" placeholder="Ex.: Minha Loja">
+        <label>Categoria</label><select id="myStoreCat"></select>
+        <button class="cta gold" onclick="salvarMinhaLoja()">Salvar minha loja</button>
+        <p class="note">Fica salvo neste aparelho nesta versão de teste. Na versão final: cadastro com CNPJ, pagamento recebido pela LiveLoja e liberado ao vendedor depois do envio.</p>
+      </div>
+      <div id="gerenciar" style="display:none">
+        <label>Nome do produto novo</label><input id="newProdName" placeholder="Ex.: Perfume 50 ml">
+        <label>Preço (R$)</label><input id="newProdPrice" inputmode="decimal" placeholder="Ex.: 99,90">
+        <button class="cta gold" onclick="adicionarProduto()">➕ Cadastrar produto na loja</button>
+        <p class="note">Com “Gerenciar produtos” ligado, aparece o botão <b>Excluir</b> em cada produto da lista abaixo (só na sua loja).</p>
+      </div>
+    </div>
+    <div class="card">
+      <label>Quais produtos você quer vender nesta live?</label>
+      <div class="chips">
+        <button onclick="selecionarQtd(1)">1 produto</button>
+        <button onclick="selecionarQtd(3)">3</button>
+        <button onclick="selecionarQtd(10)">10</button>
+        <button onclick="selecionarQtd(50)">50</button>
+        <button onclick="selecionarQtd(9999)">Todos</button>
+        <button onclick="selecionarQtd(0)">Limpar</button>
+      </div>
+      <input id="prodBusca" placeholder="🔎 Buscar produto da loja…" oninput="renderPick()" style="margin-bottom:8px">
+      <div class="prodpick" id="prodPick"></div>
+      <p class="selcount" id="selCount"></p>
+      <label>Título da live (opcional)</label><input id="sTitle" placeholder="Ex.: Novidades de hoje ao vivo">
+      <label>Câmera da live</label>
+      <div class="seg" id="camSeg">
+        <button id="camFrente" onclick="setCamFacing('user')">🤳 Câmera da frente</button>
+        <button id="camTras" onclick="setCamFacing('environment')">📷 Câmera de trás</button>
+      </div>
+      <button class="cta" id="btnLivePropria" onclick="abrirLiveLoja()">🔴 Abrir minha live DE VERDADE (câmera)</button>
       <div class="camstatus" id="camStatus"></div>
-      <p class="note">🎥 Ao tocar no botão, o <b>navegador pede permissão</b> para usar câmera e microfone — toque em <b>Permitir</b>. Se nenhum aviso aparecer, a permissão pode estar bloqueada: toque no <b>cadeado 🔒</b> (ou no ícone da câmera) na barra de endereço e libere <b>Câmera</b> e <b>Microfone</b> para este site.</p>
-      <p class="note">📹 <b>Teste em 2 aparelhos:</b> abra a live aqui e, no outro celular/computador, abra a LiveLoja — sua live já vai estar na tela inicial, em <b>Ao vivo agora</b>. É só tocar nela para assistir, conversar no chat e comprar sem sair da live.<br><br>⚠️ Live de teste é <b>pública</b>: qualquer pessoa que entrar na LiveLoja pode assistir e falar no chat. Não mostre documentos, endereço ou dados pessoais. Na versão final: cadastro da loja com CNPJ, pagamento recebido pela LiveLoja e liberado ao vendedor depois do envio do produto.</p>
+      <p class="note">🎥 Ao tocar no botão, o <b>navegador pede permissão</b> para usar câmera e microfone — toque em <b>Permitir</b>. Se nenhum aviso aparecer, a permissão pode estar bloqueada: toque no <b>cadeado 🔒</b> (ou no ícone da câmera) na barra de endereço e libere <b>Câmera</b> e <b>Microfone</b> para este site. A câmera de trás costuma ter a melhor qualidade.</p>
+      <p class="note">📹 <b>Teste em 2 aparelhos:</b> abra a live aqui e, no outro celular/computador, abra a LiveLoja — sua live já vai estar na tela inicial, em <b>Ao vivo agora</b>. Durante a live, <b>passe o dedo na bandeja de produtos</b> (ou toque num produto) para trocar o destaque: muda na hora na tela de quem assiste. Só você vê o <b>painel de vendas</b>.<br><br>⚠️ Live de teste é <b>pública</b>: qualquer pessoa que entrar na LiveLoja pode assistir e falar no chat. Não mostre documentos, endereço ou dados pessoais.</p>
     </div>
   </div></section>
 
@@ -293,6 +366,7 @@ body.inlive nav{display:none!important}
     <div class="badge"><span class="aovivo"><i></i>AO VIVO</span><span class="viewers2" id="liveViewers"></span></div>
     <div class="liveStatus" id="liveStatus"></div>
     <div class="hostbar" id="hostbar"></div>
+    <div class="sellerPanel" id="sellerPanel"></div>
     <button class="soundbtn" id="soundBtn" onclick="ativarSom()">🔊 Ativar som</button>
     <div class="side">
       <button onclick="heart()">❤️<small id="likes">0</small></button>
@@ -341,11 +415,20 @@ const CATS=[
  {id:'colecionaveis',name:'Colecionáveis',emoji:'🃏'},
  {id:'esporte',name:'Esporte',emoji:'⚽'}];
 const catName=id=>(CATS.find(c=>c.id===id)||{}).name||id;
+function produtosTeste100(){
+ const bases=[['Perfume de teste','🌸'],['Creme de teste','🧴'],['Body splash de teste','💦'],['Kit de teste','🎁'],['Óleo corporal de teste','✨'],['Sabonete de teste','🧼'],['Máscara capilar de teste','💆'],['Hidratante de teste','🫧'],['Colônia de teste','🌿'],['Sérum de teste','💧']];
+ const bgs=['#3a2c07','#07303a','#3a3207','#2c073a','#073a1e','#3a0714','#07263a','#332407','#24073a','#0d2c2c'];
+ const out=[];
+ for(let i=1;i<=100;i++){const b=bases[(i-1)%bases.length];
+  out.push({id:'t'+i,name:b[0]+' '+String(i).padStart(2,'0'),price:Math.round((29.9+((i*37)%170)+((i%4)*0.09))*100)/100,emoji:b[1],bg:bgs[(i-1)%bgs.length]});}
+ return out;
+}
 let stores=[
  {id:'vivarth',name:'Vivarth',cat:'beleza',emoji:'✨',color:'#d4af37',demo:false,products:[
-   {name:'Viva Art — Parfum Autoral 50 ml',price:189.90,emoji:'🌸',bg:'#3a2c07'},
-   {name:'Body Splash Collection 200 ml',price:129.99,emoji:'💦',bg:'#07303a'},
-   {name:'Linha Gold 100 ml — nº 00 a 99',price:119.99,emoji:'🏆',bg:'#3a3207'}]},
+   {id:'v1',name:'Viva Art — Parfum Autoral 50 ml',price:189.90,emoji:'🌸',bg:'#3a2c07'},
+   {id:'v2',name:'Body Splash Collection 200 ml',price:129.99,emoji:'💦',bg:'#07303a'},
+   {id:'v3',name:'Linha Gold 100 ml — nº 00 a 99',price:119.99,emoji:'🏆',bg:'#3a3207'}]},
+ {id:'loja-teste-100',name:'Loja Teste — 100 produtos',cat:'beleza',emoji:'🧪',color:'#16a34a',demo:true,products:produtosTeste100()},
  {id:'demo1',name:'Loja Exemplo — Moda',cat:'moda',emoji:'👕',color:'#ff2e4d',demo:true,products:[
    {name:'Produto de demonstração',price:79.90,emoji:'👕',bg:'#3a0714'}]},
  {id:'demo2',name:'Loja Exemplo — Casa',cat:'casa',emoji:'🏠',color:'#2e9bff',demo:true,products:[
@@ -375,7 +458,7 @@ function comecar(como){
 function entrarApp(){
  save('liveloja-entrou',true);
  $('nav').style.display='flex';
- renderTiles();renderHome();renderCats();renderOrders();renderAvisos();loadAccount();mqConnect();
+ renderTiles();renderHome();renderCats();renderOrders();renderAvisos();loadAccount();renderVender();mqConnect();
  go('inicio');
 }
 function sair(){save('liveloja-entrou',false);$('nav').style.display='none';go('entrada');}
@@ -432,7 +515,7 @@ function renderCats(){
   return `<button class="catcard" onclick="filtro='${c.id}';renderTiles();renderHome();go('inicio')">
    <span class="em">${c.emoji}</span><b>${c.name}</b>
    <span>${n?n+' live(s) agora':'Nenhuma live agora'}</span></button>`}).join('');
- $('sCat').innerHTML=CATS.map(c=>`<option value="${c.id}">${c.emoji} ${c.name}</option>`).join('');
+ const sc=$('sCat');if(sc)sc.innerHTML=CATS.map(c=>`<option value="${c.id}">${c.emoji} ${c.name}</option>`).join('');
 }
 function abrirLive(id){
  setLiveStatus('');$('hostbar').style.display='none';$('soundBtn').style.display='none';
@@ -470,6 +553,14 @@ function renderLiveRoom(){
 }
 function renderPin(){
  const l=curLive,s=storeOf(l),p=s.products[l.prod];
+ const tray=s.products.length>1?`
+   <div class="traylabel"><span>🛍️ Produtos desta live · ${l.prod+1} de ${s.products.length}${l.host?' · passe o dedo ou toque para trocar':''}</span>
+    ${l.host?`<span class="navp"><button onclick="passarProd(-1)" aria-label="Produto anterior">‹</button><button onclick="passarProd(1)" aria-label="Próximo produto">›</button></span>`:''}</div>
+   <div class="tray" id="tray">${s.products.map((x,i)=>`
+    <button class="${i===l.prod?'on':''}" onclick="${l.host?`setProd(${i})`:`buyProduct(${i})`}">
+     <span class="tem">${x.emoji}</span><span class="tn">${esc(x.name)}</span><span class="tp">${BRL(x.price)}</span>
+    </button>`).join('')}</div>`:'';
+
  const leilao=l.fmt==='Leilão ao vivo';
  if(leilao&&!auction)startAuction(p);
  $('pin').innerHTML=`
@@ -477,8 +568,8 @@ function renderPin(){
    <div class="thumb" style="background:${p.bg}">${p.emoji}</div>
    <div class="pt"><b>${esc(p.name)}</b><span>${leilao?'Leilão ao vivo · dê seu lance':'Preço fixo · sem sair da live'}</span>
    <div class="price">${BRL(leilao&&auction?auction.bid:p.price)}</div></div>
-   ${s.products.length>1&&(!l.real||l.host)?`<button class="swap" onclick="swapProd()">Trocar</button>`:''}
-  </div>
+   ${s.products.length>1&&l.host?`<button class="swap" onclick="passarProd(1)">Trocar ›</button>`:''}
+  </div>${tray}
   ${leilao?`<div class="auction"><span>Lance atual<br><b id="bidNow">${BRL(auction.bid)}</b> · <span id="bidWho">${esc(auction.who)}</span></span>
     <span>Termina em<br><span class="timer" id="bidTimer">${auction.secs}s</span></span></div>`:''}
   <div class="actions">
@@ -487,11 +578,20 @@ function renderPin(){
           :l.host?`<button class="buy" onclick="toast('Você é a loja 🙂 Quem assiste compra por aqui')">🛍️ Produto fixado para quem assiste</button>`
           :`<button class="buy" onclick="openBuy()">Comprar agora · ${BRL(p.price)}</button>`}
   </div>`;
+ const tr=$('tray');if(tr&&tr.children[l.prod])tr.children[l.prod].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
 }
-function swapProd(){const s=storeOf(curLive);curLive.prod=(curLive.prod+1)%s.products.length;
+function setProd(i){
+ if(!curLive||!curLive.host)return;
+ const s=storeOf(curLive);
+ curLive.prod=((i%s.products.length)+s.products.length)%s.products.length;
  clearInterval(auctionTimer);auction=null;
- if(curLive.real&&curLive.host){renderPin();announceLive();pushChat('LiveLoja','🛍️ Produto fixado: '+s.products[curLive.prod].name);}
- else renderLiveRoom();}
+ renderPin();
+ const p=s.products[curLive.prod];
+ $('liveAv').style.background=p.bg;
+ if(curLive.real){announceLive();pushChat('LiveLoja','🛍️ Agora em destaque: '+p.name+' · '+BRL(p.price));}
+}
+function passarProd(d){if(curLive)setProd(curLive.prod+d);}
+function swapProd(){passarProd(1);}
 function toggleFollow(){
  const s=storeOf(curLive);
  seguindo=seguindo.includes(s.id)?seguindo.filter(x=>x!==s.id):[...seguindo,s.id];
@@ -647,19 +747,125 @@ function renderAvisos(){
   :'<div class="card">🔔 Siga uma loja numa live para receber o aviso quando ela começar.</div>')
   +'<div class="card">🎁 Brindes ao vivo e cupons chegam na próxima versão.</div>';
 }
-async function createLive(){
- const name=$('sName').value.trim(),prod=$('sProd').value.trim();
- const price=parseFloat(($('sPrice').value||'').replace(/\./g,'').replace(',','.'));
- if(!name||!prod||!price){toast('Preencha nome da loja, produto e preço 🙂');return;}
- const id='loja'+Date.now();
- const st={id,name,cat:$('sCat').value,emoji:'🛍️',color:'#ff2e4d',demo:false,
-  products:[{name:prod,price,emoji:'🛍️',bg:'#3a0714'}]};
- stores.unshift(st);
- await startHostLive(st,$('sTitle').value.trim()||name+' ao vivo');
+/* ===== Loja cadastrada uma vez + produtos escolhidos para a live ===== */
+let minhaLoja=store('liveloja-minha-loja',null);
+if(minhaLoja&&minhaLoja.id&&Array.isArray(minhaLoja.products)){
+ const i=stores.findIndex(x=>x.id===minhaLoja.id);
+ if(i>=0)stores[i]=minhaLoja;else stores.unshift(minhaLoja);
+}else minhaLoja=null;
+let lojaSelId=store('liveloja-loja-sel','vivarth');
+if(!stores.some(x=>x.id===lojaSelId))lojaSelId='vivarth';
+let selecoes=store('liveloja-selecoes',{});
+let gerenciando=false;
+let camFacing=store('liveloja-camera','user');
+function lojaAtual(){return stores.find(x=>x.id===lojaSelId)||stores[0];}
+function selecaoAtual(){
+ const s=lojaAtual();let sel=selecoes[s.id];
+ if(!Array.isArray(sel)||!sel.length)sel=s.products.slice(0,Math.min(3,s.products.length)).map(p=>p.id);
+ sel=sel.filter(id=>s.products.some(p=>p.id===id));
+ if(!sel.length&&s.products.length)sel=[s.products[0].id];
+ selecoes[s.id]=sel;return sel;
 }
+function salvarSelecao(){save('liveloja-selecoes',selecoes);}
+function renderVender(){
+ const sel=$('storeSel');if(!sel)return;
+ sel.innerHTML=stores.filter(x=>!x.demo||x.id==='loja-teste-100').map(x=>
+  `<option value="${x.id}" ${x.id===lojaSelId?'selected':''}>${x.emoji} ${esc(x.name)} (${x.products.length} produto${x.products.length===1?'':'s'})</option>`).join('');
+ const s=lojaAtual();
+ $('storeInfo').innerHTML=`<p class="note" style="margin-top:2px">${s.emoji} <b>${esc(s.name)}</b> · ${esc(catName(s.cat))} · <b>${s.products.length} produto(s) cadastrado(s)</b>${s.id==='loja-teste-100'?' · loja de teste para você ver como fica com muitos produtos':''}${minhaLoja&&s.id===minhaLoja.id?' · sua loja, salva neste aparelho':''}</p>`;
+ $('myStoreCat').innerHTML=CATS.map(c=>`<option value="${c.id}">${c.emoji} ${c.name}</option>`).join('');
+ if(minhaLoja){$('myStoreName').value=minhaLoja.name;$('myStoreCat').value=minhaLoja.cat;}
+ setCamFacing(camFacing,true);
+ renderPick();
+}
+function trocarLoja(id){lojaSelId=id;save('liveloja-loja-sel',id);$('prodBusca').value='';renderVender();}
+function toggleCadastro(){const el=$('cadastroLoja');el.style.display=el.style.display==='none'?'block':'none';}
+function toggleGerenciar(){gerenciando=!gerenciando;$('gerenciar').style.display=gerenciando?'block':'none';
+ $('btnGerenciar').textContent=gerenciando?'✏️ Gerenciar produtos (ligado)':'✏️ Gerenciar produtos';renderPick();}
+function salvarMinhaLoja(){
+ const name=$('myStoreName').value.trim();
+ if(!name){toast('Escreva o nome da sua loja 🏪');return;}
+ if(!minhaLoja)minhaLoja={id:'minha-loja',name,cat:$('myStoreCat').value,emoji:'🛍️',color:'#ff2e4d',demo:false,products:[]};
+ else{minhaLoja.name=name;minhaLoja.cat=$('myStoreCat').value;}
+ const i=stores.findIndex(x=>x.id===minhaLoja.id);
+ if(i>=0)stores[i]=minhaLoja;else stores.unshift(minhaLoja);
+ save('liveloja-minha-loja',minhaLoja);
+ lojaSelId=minhaLoja.id;save('liveloja-loja-sel',lojaSelId);
+ $('cadastroLoja').style.display='none';renderVender();
+ toast('Loja salva ✅ Agora cadastre os produtos uma vez e use em toda live.');
+}
+function adicionarProduto(){
+ if(!minhaLoja){toast('Primeiro cadastre sua loja 🏪');$('cadastroLoja').style.display='block';return;}
+ const name=$('newProdName').value.trim();
+ const price=parseFloat(($('newProdPrice').value||'').replace(/\./g,'').replace(',','.'));
+ if(!name||!price){toast('Escreva o nome e o preço do produto 🙂');return;}
+ const emojis=['🛍️','✨','🌸','🎁','💦','🏆'],bgs=['#3a0714','#3a2c07','#07303a','#2c073a','#073a1e','#332407'];
+ const n=minhaLoja.products.length;
+ minhaLoja.products.push({id:'p'+Date.now(),name,price,emoji:emojis[n%emojis.length],bg:bgs[n%bgs.length]});
+ save('liveloja-minha-loja',minhaLoja);
+ lojaSelId=minhaLoja.id;save('liveloja-loja-sel',lojaSelId);
+ $('newProdName').value='';$('newProdPrice').value='';
+ renderVender();toast('Produto cadastrado ✅ Ele já entra na seleção da live.');
+}
+function excluirProduto(id){
+ if(!minhaLoja||lojaSelId!==minhaLoja.id)return;
+ minhaLoja.products=minhaLoja.products.filter(p=>p.id!==id);
+ save('liveloja-minha-loja',minhaLoja);
+ if(selecoes[minhaLoja.id])selecoes[minhaLoja.id]=selecoes[minhaLoja.id].filter(x=>x!==id);
+ salvarSelecao();renderVender();toast('Produto excluído da loja.');
+}
+function renderPick(){
+ const box=$('prodPick');if(!box)return;
+ const s=lojaAtual(),sel=selecaoAtual();
+ const q=($('prodBusca').value||'').trim().toLowerCase();
+ const list=s.products.filter(p=>!q||p.name.toLowerCase().includes(q));
+ box.innerHTML=list.length?list.map(p=>{const on=sel.includes(p.id);return `
+  <div class="pickrow ${on?'on':''}">
+   <button style="display:flex;align-items:center;gap:10px;flex:1;min-width:0;text-align:left;color:#fff" onclick="togglePick('${p.id}')">
+    <span class="chk">${on?'✓':''}</span>
+    <span class="thumb" style="background:${p.bg}">${p.emoji}</span>
+    <span class="pt"><b>${esc(p.name)}</b><span>${on?'Vai para esta live':'Toque para incluir nesta live'}</span></span>
+    <span class="pr">${BRL(p.price)}</span>
+   </button>
+   ${gerenciando&&minhaLoja&&s.id===minhaLoja.id?`<button class="del" onclick="excluirProduto('${p.id}')">Excluir</button>`:''}
+  </div>`;}).join('')
+ :'<div class="empty" style="padding:26px 14px"><span class="big">🛍️</span>Nenhum produto aqui ainda.<br>Cadastre o primeiro em <b>Gerenciar produtos</b>.</div>';
+ $('selCount').textContent=sel.length
+  ?'✅ '+sel.length+' produto(s) escolhido(s) para esta live, de '+s.products.length+' cadastrado(s).'
+  :'⚠️ Escolha pelo menos 1 produto para abrir a live.';
+}
+function togglePick(id){
+ const s=lojaAtual();let sel=selecaoAtual();
+ sel=sel.includes(id)?sel.filter(x=>x!==id):[...sel,id];
+ /* Mantem a ordem do cadastro da loja */
+ selecoes[s.id]=s.products.filter(p=>sel.includes(p.id)).map(p=>p.id);
+ salvarSelecao();renderPick();
+}
+function selecionarQtd(n){
+ const s=lojaAtual();
+ selecoes[s.id]=n<=0?[]:s.products.slice(0,n).map(p=>p.id);
+ salvarSelecao();renderPick();
+}
+function setCamFacing(f,silent){
+ camFacing=f==='environment'?'environment':'user';
+ save('liveloja-camera',camFacing);
+ const a=$('camFrente'),b=$('camTras');
+ if(a)a.classList.toggle('sel',camFacing==='user');
+ if(b)b.classList.toggle('sel',camFacing==='environment');
+ if(!silent)toast(camFacing==='environment'?'📷 Câmera de trás (melhor qualidade)':'🤳 Câmera da frente');
+}
+async function abrirLiveLoja(){
+ const s=lojaAtual(),sel=selecaoAtual();
+ const produtos=s.products.filter(p=>sel.includes(p.id));
+ if(!produtos.length){toast('Escolha pelo menos 1 produto para a live 🙂');return;}
+ const lojaLive={...s,products:produtos};
+ const title=$('sTitle').value.trim()||s.name+' ao vivo';
+ await startHostLive(lojaLive,title,camFacing);
+}
+async function createLive(){await abrirLiveLoja();}
 async function liveVivarth(){
- const st=stores.find(x=>x.id==='vivarth');
- await startHostLive(st,'Perfumes Vivarth ao vivo ✨');
+ lojaSelId='vivarth';save('liveloja-loja-sel','vivarth');renderVender();
+ await abrirLiveLoja();
 }
 function go(v){
  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
@@ -669,6 +875,7 @@ function go(v){
  if(v==='atividade'){renderOrders();renderAvisos();}
  if(v==='conta')loadAccount();
  if(v==='inicio')renderHome();
+ if(v==='vender')renderVender();
 }
 let toastT=null;
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');
@@ -755,20 +962,22 @@ function mqRoute(topic,m){
   return;
  }
  if(kind==='presence'&&host){host.presence.set(parts[4],Date.now());updateHostViewers();return;}
- if(kind==='likes'&&host){host.likes++;$('likes').textContent=host.likes;return;}
+ if(kind==='likes'&&host){host.likes++;$('likes').textContent=host.likes;renderSellerPanel();return;}
  if(kind==='orders'&&host){
-  const txt='🛒 Pedido de teste de '+String(m.buyer||'Cliente').slice(0,30)+': '+String(m.product||'').slice(0,80)+' · '+BRL(+m.price||0);
+  const venda={buyer:String(m.buyer||'Cliente').slice(0,30),product:String(m.product||'').slice(0,80),price:+m.price||0,ts:Date.now()};
+  host.sales.unshift(venda);renderSellerPanel();
+  const txt='🛒 '+venda.buyer+' comprou '+venda.product+' · '+BRL(venda.price);
   pushChat('LiveLoja',txt);toast(txt);return;
  }
 }
 const hexOk=c=>/^#[0-9a-f]{6}$/i.test(c||'')?c:'#d4af37';
-function cleanProduct(p){return{name:String(p&&p.name||'Produto').slice(0,90),
+function cleanProduct(p){return{id:String(p&&p.id||'').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,30),name:String(p&&p.name||'Produto').slice(0,90),
  price:Math.min(100000,Math.max(0,+p.price||0)),emoji:[...String(p&&p.emoji||'🛍️')].slice(0,2).join(''),
  bg:hexOk(p&&p.bg)};}
 function cleanInfo(m,code){
  if(!/^[A-Z0-9]{4,8}$/.test(code||''))return null;
  const st=m.store||{};
- const products=(Array.isArray(st.products)?st.products:[]).slice(0,10).map(cleanProduct);
+ const products=(Array.isArray(st.products)?st.products:[]).slice(0,60).map(cleanProduct);
  if(!products.length)products.push(cleanProduct({}));
  return{code,title:String(m.title||'Live ao vivo').slice(0,90),fmt:'Comprar agora',
   prod:Math.min(products.length-1,Math.max(0,+m.prod||0)),viewers:Math.max(0,+m.viewers||0),
@@ -828,7 +1037,7 @@ function applyVideoFit(){
  const va=v.videoWidth/v.videoHeight;
  const sa=(stage.clientWidth||360)/(stage.clientHeight||640);
  const visivel=va>sa?sa/va:va/sa; /* fracao da imagem que sobraria no cover */
- const fill=fitMode==='fill'||(fitMode==='auto'&&visivel>=0.74);
+ const fill=fitMode==='fill'||(fitMode==='auto'&&visivel>=0.86);
  v.classList.toggle('fill',fill);
  if(bg)bg.style.display=fill?'none':'block';
  document.querySelectorAll('[data-fitbtn]').forEach(b=>b.textContent=fill?'🖼️ Ver inteiro':'⛶ Tela cheia');
@@ -863,7 +1072,7 @@ let pendingLive=null,abrindoLive=false;
 function setCamStatus(msg){
  const el=$('camStatus');if(!el)return;
  el.textContent=msg||'';el.style.display=msg?'block':'none';
- ['btnLivePropria','btnLiveVivarth'].forEach(id=>{const b=$(id);if(b)b.disabled=!!msg;});
+ ['btnLivePropria'].forEach(id=>{const b=$(id);if(b)b.disabled=!!msg;});
 }
 /* Camera com qualidade e sem zoom:
    - Pede resolucao alta no formato da tela (celular em pe: 1080x1920,
@@ -879,13 +1088,15 @@ const AUDIO_LIVE={echoCancellation:true,noiseSuppression:true,autoGainControl:tr
 function videoTries(facing,exactFacing){
  const emPe=(window.innerHeight||0)>=(window.innerWidth||0);
  const fm=exactFacing?{exact:facing}:{ideal:facing};
- const base={facingMode:fm,frameRate:{ideal:30,max:30},resizeMode:{ideal:'none'}};
+ const base={facingMode:fm,frameRate:{ideal:30,max:60},resizeMode:{ideal:'none'}};
  const retrato=[
+  {...base,width:{ideal:1440},height:{ideal:2560},aspectRatio:{ideal:0.5625}},
   {...base,width:{ideal:1080},height:{ideal:1920},aspectRatio:{ideal:0.5625}},
   {...base,width:{ideal:720},height:{ideal:1280},aspectRatio:{ideal:0.5625}},
   {...base,width:{ideal:1920},height:{ideal:1080}},
   {facingMode:{ideal:facing},width:{ideal:1280},height:{ideal:720},frameRate:{ideal:30}}];
  const deitado=[
+  {...base,width:{ideal:2560},height:{ideal:1440},aspectRatio:{ideal:1.7778}},
   {...base,width:{ideal:1920},height:{ideal:1080},aspectRatio:{ideal:1.7778}},
   {...base,width:{ideal:1280},height:{ideal:720},aspectRatio:{ideal:1.7778}},
   {facingMode:{ideal:facing},width:{ideal:1280},height:{ideal:720},frameRate:{ideal:30}}];
@@ -898,7 +1109,7 @@ function notaStream(st){
  const emPe=(window.innerHeight||0)>=(window.innerWidth||0);
  const alvo=emPe?0.5625:1.7778,asp=w/h;
  const forma=Math.exp(-Math.abs(Math.log(asp/alvo)));
- const pixels=Math.min(w*h,1920*1080)/10000;
+ const pixels=Math.min(w*h,2560*1440)/10000;
  const fps=c.frameRate?Math.min(c.frameRate,30)/30:0.85;
  return pixels*forma*fps;
 }
@@ -912,7 +1123,7 @@ function streamBom(st){
 }
 async function melhorarCamera(st){
  const t=st&&st.getVideoTracks()[0];if(!t)return st;
- try{t.contentHint='motion';}catch(e){}
+ try{t.contentHint='detail';}catch(e){}
  let caps={};try{caps=t.getCapabilities?t.getCapabilities():{};}catch(e){}
  const ajustes=[];
  if(caps.zoom&&typeof caps.zoom.min==='number')ajustes.push({zoom:caps.zoom.min});
@@ -1018,19 +1229,19 @@ async function mostrarErroCamera(erros){
 }
 function tentarDeNovoCamera(){
  closeSheet();
- if(pendingLive)startHostLive(pendingLive.store,pendingLive.title);
+ if(pendingLive)startHostLive(pendingLive.store,pendingLive.title,pendingLive.facing);
 }
-async function startHostLive(store,title){
+async function startHostLive(store,title,facing){
  if(host){toast('Você já está ao vivo 🙂');go('live');return;}
  if(abrindoLive)return;
- pendingLive={store,title};
+ pendingLive={store,title,facing:facing||camFacing};
  if(viewer)leaveViewer();
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
   mostrarErroCamera(['SemSuporte']);return;}
  abrindoLive=true;
  setCamStatus('📹 Abrindo a câmera… Se aparecer um aviso do navegador, toque em Permitir.');
  let resultado;
- try{resultado=await pedirStream();}
+ try{resultado=await pedirStream(pendingLive.facing||'user');}
  finally{abrindoLive=false;setCamStatus('');}
  const stream=resultado.stream;
  if(!stream){mostrarErroCamera(resultado.erros);return;}
@@ -1039,13 +1250,13 @@ async function startHostLive(store,title){
  if(!stores.some(x=>x.id===store.id))stores.unshift(store);
  const code=genCode();
  curLive={id:'real-'+code,store:store.id,title,viewers:0,prod:0,fmt:'Comprar agora',real:true,code,host:true};
- host={code,store,title,stream,peers:new Map(),presence:new Map(),likes:0,muted:false,facing:'user',timer:null,camInfo:infoCamera(stream)};
+ host={code,store,title,stream,peers:new Map(),presence:new Map(),likes:0,sales:[],muted:false,facing:pendingLive.facing||'user',timer:null,camInfo:infoCamera(stream)};painelAberto=true;
  document.body.classList.add('inlive');go('live');renderLiveRoom();startChat();
  $('likes').textContent='0';
  mqConnect();
  [TOPIC+'/sig/'+code+'/host',TOPIC+'/chat/'+code,TOPIC+'/presence/'+code+'/+',
   TOPIC+'/orders/'+code,TOPIC+'/likes/'+code].forEach(mqSub);
- renderHostbar();announceLive();
+ renderHostbar();renderSellerPanel();announceLive();
  host.timer=setInterval(()=>{announceLive();updateHostViewers();},4000);
  try{host.wake=await navigator.wakeLock?.request('screen');}catch(e){}
  setLiveStatus(hostStatusText());
@@ -1055,7 +1266,7 @@ function hostInfo(){
  const s=storeOf(curLive);
  return{code:host.code,ts:Date.now(),title:host.title,prod:curLive.prod,viewers:curLive.viewers,likes:host.likes,
   store:{id:s.id,name:s.name,cat:s.cat,emoji:s.emoji,color:s.color,
-   products:s.products.map(p=>({name:p.name,price:p.price,emoji:p.emoji,bg:p.bg}))}};
+   products:s.products.map(p=>({id:p.id||'',name:p.name,price:p.price,emoji:p.emoji,bg:p.bg}))}};
 }
 function announceLive(){if(!host)return;const info=hostInfo();
  mqPub(TOPIC+'/directory/'+host.code,info,true);mqPub(TOPIC+'/state/'+host.code,info);}
@@ -1065,14 +1276,31 @@ function updateHostViewers(){
  for(const[k,t]of host.presence)if(now-t>12000)host.presence.delete(k);
  curLive.viewers=host.presence.size;
  $('liveViewers').textContent='👁 '+curLive.viewers.toLocaleString('pt-BR');
- setLiveStatus(hostStatusText());
+ setLiveStatus(hostStatusText());renderSellerPanel();
 }
+let painelAberto=true;
+function renderSellerPanel(){
+ const el=$('sellerPanel');if(!el)return;
+ if(!host){el.style.display='none';return;}
+ el.style.display=painelAberto?'block':'none';
+ const total=host.sales.reduce((a,x)=>a+x.price,0);
+ el.innerHTML=`<h4>📊 PAINEL DO VENDEDOR <button onclick="painelAberto=false;renderSellerPanel()" aria-label="Fechar painel">✕</button></h4>
+  <div class="spgrid">
+   <div><b>👁 ${curLive.viewers.toLocaleString('pt-BR')}</b><span>assistindo agora</span></div>
+   <div><b>❤️ ${host.likes.toLocaleString('pt-BR')}</b><span>curtidas</span></div>
+   <div><b>🛍️ ${host.sales.length}</b><span>produto(s) vendido(s)</span></div>
+   <div><b>${BRL(total)}</b><span>total vendido (teste)</span></div>
+  </div>
+  <div class="spbuyers">${host.sales.length?host.sales.slice(0,6).map(x=>`<div>🛒 <b>${esc(x.buyer)}</b> comprou ${esc(x.product)} · ${BRL(x.price)}</div>`).join(''):'<span class="none">Nenhuma venda ainda nesta live. Quando alguém comprar, aparece aqui na hora.</span>'}</div>`;
+}
+function togglePainel(){painelAberto=!painelAberto;renderSellerPanel();}
 function renderHostbar(){
  const b=$('hostbar');if(!host){b.style.display='none';return;}
  b.style.display='flex';
  b.innerHTML=`<button onclick="copiarLink()">🔗 Copiar link</button>
   <button onclick="enviarLink()">📩 Enviar</button>
-  <button onclick="virarCamera()">🔄 Câmera</button>
+  <button onclick="virarCamera()">${host.facing==='environment'?'📷 Trás':'🤳 Frente'} · trocar</button>
+  <button onclick="togglePainel()">📊 Painel</button>
   <button data-fitbtn onclick="toggleFit()">🖼️ Ver inteiro</button>
   <button onclick="mutarMic()">${host.muted?'🎙️ Ligar mic':'🔇 Mutar'}</button>
   <button class="end" onclick="fecharLive()">⏹ Encerrar</button>`;
@@ -1098,7 +1326,8 @@ async function virarCamera(){
    if(sender){await sender.replaceTrack(track);tuneSender(pc);}
   }
   const v=setLiveStream(host.stream,next==='user');v.muted=true;
-  setLiveStatus(hostStatusText());
+  setCamFacing(next,true);renderHostbar();setLiveStatus(hostStatusText());
+  toast(next==='environment'?'📷 Câmera de trás':'🤳 Câmera da frente');
  }catch(e){toast('Não consegui virar a câmera neste aparelho ('+(e&&e.message?e.message:'erro')+').');}
 }
 function mutarMic(){if(!host)return;host.muted=!host.muted;
@@ -1129,10 +1358,13 @@ function tuneSender(pc){
    if(!params.encodings||!params.encodings.length)params.encodings=[{}];
    params.encodings.forEach(enc=>{
     if(kind==='video'){
-     enc.maxBitrate=4000000;enc.maxFramerate=30;
+     const tr=sender.track,s2=tr&&tr.getSettings?tr.getSettings():{};
+     const px=(s2.width||1280)*(s2.height||720);
+     enc.maxBitrate=px>=2000000?8000000:px>=900000?6000000:3500000;
+     enc.maxFramerate=30;
      enc.scaleResolutionDownBy=1;enc.priority='high';enc.networkPriority='high';
     }else if(kind==='audio'){
-     enc.maxBitrate=64000;enc.priority='high';enc.networkPriority='high';
+     enc.maxBitrate=96000;enc.priority='high';enc.networkPriority='high';
     }
    });
    if(kind==='video')params.degradationPreference='maintain-resolution';
@@ -1149,6 +1381,7 @@ async function hostSignal(m){
   preferCodecs(pc);tuneSender(pc);
   pc.onicecandidate=e=>{if(e.candidate)mqPub(TOPIC+'/sig/'+host.code+'/'+vid,{type:'ice',candidate:e.candidate});};
   pc.onconnectionstatechange=()=>{
+   if(pc.connectionState==='connected')tuneSender(pc);
    if(['failed','closed','disconnected'].includes(pc.connectionState)){
     if(host&&host.peers.get(vid)===peer)host.peers.delete(vid);
    }};
@@ -1182,7 +1415,7 @@ function endHost(){
   TOPIC+'/orders/'+code,TOPIC+'/likes/'+code].forEach(mqUnsub);
  realLives.delete(code);host=null;
  document.body.classList.remove('inlive');clearInterval(chatTimer);curLive=null;
- setLiveStatus('');$('hostbar').style.display='none';$('soundBtn').style.display='none';
+ setLiveStatus('');$('hostbar').style.display='none';$('sellerPanel').style.display='none';$('soundBtn').style.display='none';
  go('inicio');renderHome();toast('Live encerrada. Obrigado! 👋');
 }
 
@@ -1215,6 +1448,7 @@ function abrirLiveReal(code){
  mqPub(TOPIC+'/presence/'+code+'/'+myId,{from:myId,ts:Date.now()});
 }
 function renderViewerbar(){
+ $('sellerPanel').style.display='none';
  const b=$('hostbar');b.style.display='flex';
  b.innerHTML=`<button onclick="retryViewer()">🔄 Reconectar</button>
   <button data-fitbtn onclick="toggleFit()">🖼️ Ver inteiro</button>
@@ -1296,6 +1530,12 @@ function leaveViewer(){
 }
 
 renderInteresses();
+(function(){let x0=null;const pin=$('pin');
+ pin.addEventListener('touchstart',e=>{x0=e.changedTouches[0].clientX;},{passive:true});
+ pin.addEventListener('touchend',e=>{if(x0===null||!curLive||!curLive.host)return;
+  const dx=e.changedTouches[0].clientX-x0;x0=null;
+  if(Math.abs(dx)>48)passarProd(dx<0?1:-1);},{passive:true});
+})();
 mqConnect();
 const _liveParam=(new URLSearchParams(location.search).get('live')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);
 if(_liveParam){save('liveloja-entrou',true);entrarApp();setTimeout(()=>abrirLiveReal(_liveParam),350);}

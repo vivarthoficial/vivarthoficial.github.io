@@ -7,13 +7,16 @@ Endereço: https://vivarthoficial.github.io/liveloja/
 
 A live agora funciona entre aparelhos de verdade, sem conta paga:
 
-- **Vendedor:** aba **Vender** → preencher loja/produto (ou **Fazer live da
-  Vivarth**) → **Abrir minha live DE VERDADE (câmera)** → permitir câmera e
-  microfone. A live aparece **sozinha na tela inicial** de quem entrar na
-  LiveLoja, em **Ao vivo agora** — sem código. Botões para virar a câmera,
-  mutar e encerrar (copiar/enviar link continua como reserva escondida).
-  Trocar o produto fixado atualiza na tela de quem assiste. Ao encerrar, a
-  live some da grade automaticamente.
+- **Vendedor:** aba **Vender** → escolher a loja (já cadastrada, com os
+  produtos) → marcar quais produtos quer vender nesta live (1, 3, 10, 50 ou
+  todos) → escolher câmera da frente ou de trás → **Abrir minha live DE
+  VERDADE (câmera)** → permitir câmera e microfone. A live aparece
+  **sozinha na tela inicial** de quem entrar na LiveLoja, em **Ao vivo
+  agora** — sem código. Durante a live, a **bandeja de produtos** fica na
+  tela: passar o dedo nela, tocar num produto ou usar as setinhas troca o
+  produto em destaque na hora na tela de quem assiste. Só o vendedor vê o
+  **painel de vendas** (assistindo, curtidas, produtos vendidos, quem
+  comprou e total). Ao encerrar, a live some da grade automaticamente.
 - **Comprador:** entra na LiveLoja e toca na live em **Ao vivo agora** na
   tela inicial. Vê o vídeo ao vivo, conversa
   no chat real, manda coração e compra em um toque sem sair da live (teste,
@@ -39,6 +42,10 @@ de verdade), atividade com pedidos e avisos, e conta com endereço
 pré-cadastrado. Menu de baixo: Início, Categorias, Vender, Atividade e Conta.
 
 - Primeira loja: **Vivarth** (Viva Art R$ 189,90 · Body Splash R$ 129,99 · Linha Gold R$ 119,99).
+- **Loja Teste — 100 produtos** de exemplo, para testar a escolha de
+  produtos da live com catálogo grande. **Minha loja**: cadastro uma vez
+  (nome, categoria e produtos), salvo neste aparelho nesta versão; quem já
+  cadastrou não preenche tabelinha de novo para abrir live.
 - Demais lojas são de demonstração, marcadas "EXEMPLO".
 - Pagamento ainda **sem gateway real**: a tela de Pix/cartão e o leilão são de
   teste e nenhum valor é cobrado.
@@ -64,17 +71,17 @@ pré-cadastrado. Menu de baixo: Início, Categorias, Vender, Atividade e Conta.
 - **Sem zoom:** a causa do rosto gigante/borrado era o vídeo deitado
   (ex.: 1920×1080 ou 640×480) sendo ampliado com `object-fit:cover` para
   preencher a tela em pé, cortando a maior parte da imagem. Agora, se
-  preencher cortaria mais de ~26%, a live mostra a **pessoa inteira**
+  preencher cortaria mais de ~14%, a live mostra a **pessoa inteira**
   (`contain`) com o fundo desfocado atrás; vídeo em pé 9:16 continua em
   tela cheia. Botão **🖼️ Ver inteiro / ⛶ Tela cheia** na live troca na mão.
-- **Captura:** pede 1080×1920 (depois 720×1280) a 30fps com
+- **Captura:** pede até 1440×2560 (depois 1080×1920 e 720×1280) com
   `resizeMode:'none'` para o navegador não recortar o sensor (recorte =
   zoom digital); se o aparelho só entrega vídeo largo em HD, aceita esse.
   Compara o que cada tentativa entregou e fica com a melhor. Liga foco,
   exposição e balanço de branco contínuos e volta o **zoom para o mínimo**
   quando o aparelho permite. A resolução real aparece no aviso da live
   (ex.: "📹 1920×1080 · 30fps").
-- **Transmissão:** bitrate de vídeo até **4 Mbps** a 30fps, sem reduzir a
+- **Transmissão:** bitrate de vídeo até **8 Mbps** (conforme a resolução) a 30fps, sem reduzir a
   resolução (`maintain-resolution`), prioridade alta e codec moderno
   (H264/VP9) quando disponível — antes o WebRTC começava com bitrate
   baixo e a imagem chegava borrada para quem assiste.
