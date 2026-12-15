@@ -466,3 +466,18 @@ dias" simulam os prazos e há um pedido **EXEMPLO** para testar tudo.
   registram pedido — tocar em Comprar avisa que as vendas abrem
   junto com o pagamento oficial. O resto segue em padrão de
   verdade, sem "teste/exemplo" escrito nas outras telas.
+
+## Imagens 3D quase realistas das categorias (15/12/2026)
+
+- A pedido do Maicon (vídeo de referência), as ilustrações em SVG
+  saíram e entraram **produtos 3D quase realistas**, gerados num
+  padrão só: fundo transparente, produto central, luz de estúdio e
+  sombra suave — sem emoji e sem copiar imagens de outro aplicativo.
+- São as 30 categorias, em `catimg.js` (WebP embutido, ~550 KB),
+  carregado antes do script principal. O mesmo padrão aparece nos
+  quadradinhos amarelos do carrossel da folha "Você quer vender?",
+  na grade de categorias, no cadastro de vendedor, nos interesses,
+  na animação de abertura e nas capas/produtos das lives do feed.
+- Fontes guardadas localmente em `catgrid-src/` (grades geradas) e
+  `catimg/` (recortes individuais), para reaproveitar em categorias
+  futuras (já há perfume e suplemento recortados de reserva).
