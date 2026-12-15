@@ -233,3 +233,42 @@ pré-cadastrado. Menu de baixo: Início, Categorias, Vender, Atividade e Conta.
   (marca de tempo no endereço fura o cache do celular), igual ao site
   da Vivarth — nada de tela antiga guardada. Ao voltar, avisa
   "Lives atualizadas".
+
+## Afiliado, indicação, busca, favoritos e um toque (15/12/2026)
+
+Visão fechada pelo Maicon, tudo em modo de teste sem travas:
+
+- **Afiliado sem estoque e sem seguidores:** em Conta, em Vender ou na
+  folha de vender, "Ser afiliado" abre o catálogo de produtos das lojas
+  que aceitam afiliados, com a **comissão visível em % e em reais por
+  venda**. Para cada produto a pessoa escolhe **"tenho o produto"**
+  (selo "Produto na mão") ou **"não tenho"** (as imagens do produto
+  passam na tela durante a live enquanto ela fala, selo "Apresentação
+  pela loja", sem fingir que testou). Dá para abrir a live de afiliado
+  de teste ou com câmera de verdade; quem assiste vê o selo de
+  publicidade/comissão e "vendido e enviado por: loja". A comissão de
+  teste acumula na área do afiliado.
+- **Loja escolhe:** em Vender, "Afiliados da minha loja" liga/desliga
+  afiliados e escolhe a taxa entre opções pré-programadas
+  (5%, 10%, 15%, 20%, 25%, 30%). A maior parte da venda fica com a loja.
+- **Link de indicação:** em Conta, "Indique e ganhe" gera o link
+  pessoal (`?ref=CODIGO`); quem entra por ele e compra gera **5% de
+  teste** para quem indicou, visível na compra e no card de ganhos.
+  Compartilhar live já leva o código de indicação junto.
+- **Busca/feed sem perder venda:** a busca acha por nome, tipo,
+  tamanho/variações e palavras (relógio, roupa, tênis 34...). Na tela
+  inicial, **"Lojas para comprar" mostra quem está em live primeiro** e
+  depois as lojas fora de live, com acesso à loja para comprar fora da
+  live. Cadastro de produto completo: tipo, tamanho/variações,
+  descrição/palavras de busca e foto boa com **fundo branco** (a foto
+  enviada é montada em fundo branco quadrado).
+- **Favoritos:** coraçãozinho no produto da live, nos cards e na loja;
+  salva em Atividade → "Meus favoritos" para comprar depois.
+- **Compra em um toque:** endereço/dados pré-salvos (de teste, editáveis
+  quando ainda não há cadastro), **Pix copia e cola + QR Code de
+  teste**, **cartão salvo de teste** (só últimos 4 dígitos) para pagar
+  sem digitar de novo, live continuando minimizada atrás durante o
+  pagamento e **passar o dedo para cima/baixo pula de live**.
+- Testes automatizados com o código real da página (jsdom): 33/33
+  verificações passaram. Câmera, gesto no celular e conexão entre
+  aparelhos reais só se confirmam no aparelho do Maicon.

@@ -430,6 +430,36 @@ body.paying .chat p:nth-last-child(n+3){display:none}
 .pinnedMsg b{color:#ffe9a8}.pinnedMsg button{float:right;color:#fff;font-size:14px;padding:0 2px}
 .chat .pinbtn{pointer-events:auto;background:#000a;color:#fff;font-size:11px;border-radius:99px;padding:2px 7px;margin-left:7px;vertical-align:1px}
 
+
+/* Afiliado, favoritos, lojas fora de live, QR e compra em um toque */
+.favbtn{font-size:20px;line-height:1;padding:6px;border-radius:999px;background:rgba(255,255,255,.08)}
+.favbtn.on{background:rgba(255,46,77,.18)}
+.favcard{position:absolute;right:8px;bottom:8px;z-index:3;background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
+.livecard{position:relative;text-align:left}
+.lojagrid{display:flex;flex-direction:column;gap:10px}
+.lojacard{position:relative;display:flex;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+.lojacardmain{display:flex;align-items:center;gap:12px;flex:1;text-align:left;min-width:0}
+.lojacardmain .av{width:46px;height:46px;border-radius:999px;display:grid;place-items:center;font-size:22px;flex:none;overflow:hidden}
+.lojacardmain .av img{width:100%;height:100%;object-fit:cover}
+.lojainfo{display:flex;flex-direction:column;gap:2px;min-width:0}
+.lojainfo b{font-size:15px}
+.lojainfo span{color:var(--mut);font-size:12.5px;line-height:1.45}
+.lojachev{font-size:26px;color:var(--mut);flex:none}
+.favloja{flex:none}
+.segmini{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.segmini button{border:1.5px solid var(--line);background:#17171c;color:#fff;border-radius:999px;padding:7px 11px;font-size:12.5px;font-weight:800}
+.segmini button.sel{background:#ffd60a;color:#000;border-color:#ffd60a}
+.affbanner{flex-basis:100%;background:rgba(255,214,10,.13);border:1px solid rgba(255,214,10,.45);color:#ffe9a8;border-radius:12px;padding:8px 10px;font-size:12px;line-height:1.5}
+.qrbox{display:flex;flex-direction:column;align-items:center;gap:8px;background:#fff;border-radius:16px;padding:14px;margin:10px 0}
+.qrbox canvas{width:180px;height:180px}
+.qrbox span{color:#000;font-size:12.5px;font-weight:800;text-align:center;line-height:1.45}
+.showcase{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:90px 22px 210px;background:radial-gradient(90% 60% at 50% 30%,#2a2407,#000 75%);text-align:center}
+.showcard{background:#fff;border-radius:24px;width:min(72vw,300px);aspect-ratio:1;display:grid;place-items:center;box-shadow:0 24px 60px rgba(0,0,0,.6);transition:transform 2.6s ease;overflow:hidden}
+.showcard img{width:100%;height:100%;object-fit:contain}
+.showemoji{font-size:120px}
+.showname{font-size:21px;font-weight:900;line-height:1.25}
+.showselo{color:#ffe9a8;font-size:13px;font-weight:800;line-height:1.5}
+.showfala{color:var(--mut);font-size:13px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -461,7 +491,7 @@ body.paying .chat p:nth-last-child(n+3){display:none}
   <section class="view" id="v-inicio"><div class="page home">
     <div class="topbar">
       <button class="brandbtn" onclick="logoRecarregar()" aria-label="LiveLoja — voltar ao início e atualizar as lives"><img class="logoimg-t" alt="LiveLoja"></button>
-      <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="busca" placeholder="Pesquisar" aria-label="Pesquisar na LiveLoja" oninput="renderHome()"></div>
+      <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="busca" placeholder="Pesquisar relógio, roupa, perfume…" aria-label="Pesquisar na LiveLoja" oninput="renderHome()"></div>
       <button class="iconbtn" onclick="go('atividade')" aria-label="Mensagens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg></button>
       <button class="iconbtn" onclick="go('atividade')" aria-label="Avisos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg><span class="dot"></span></button>
       <button class="iconbtn gold" onclick="toast('Brindes ao vivo chegam na próxima versão 🎁')" aria-label="Brindes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4"/><path d="M5.5 12v8.5h13V12M12 8v12.5M12 8a3 3 0 1 1 3-3c0 2-3 3-3 3Zm0 0a3 3 0 1 0-3-3c0 2 3 3 3 3Z"/></svg></button>
@@ -474,7 +504,9 @@ body.paying .chat p:nth-last-child(n+3){display:none}
     <div class="sec"><h2><span class="livedot"></span>Lives de demonstração</h2><span class="teste">TESTE</span></div>
     <div class="grid" id="grid"></div>
     <div id="semResultado"></div>
-    <div class="sec"><h2>Começando em breve</h2></div>
+    <div class="sec"><h2>Lojas para comprar</h2><span class="teste">EM LIVE PRIMEIRO</span></div>
+    <div id="lojasGrid" class="lojagrid"></div>
+    <div class="secttl"><h2>Começando em breve</h2></div>
     <div class="soon" id="soon"></div>
   </div></section>
 
@@ -486,6 +518,9 @@ body.paying .chat p:nth-last-child(n+3){display:none}
   <section class="view" id="v-vender"><div class="page">
     <h1>Vender ao vivo</h1>
     <p class="sub">Sua loja fica <b>cadastrada uma vez</b>, com todos os produtos. Para abrir a live, é só <b>escolher quais produtos quer vender hoje</b> e tocar em abrir — nada de preencher tabelinha de novo. A live aparece sozinha na tela inicial de quem entrar. Nesta versão de teste, nada é cobrado de verdade.</p>
+    <div class="card"><b>🤝 Não tenho loja / não tenho estoque</b>
+      <p style="color:var(--mut);font-size:13.5px;line-height:1.55;margin:8px 0">Seja <b style="color:#fff">afiliado</b>: escolha produtos das lojas, faça live de casa <b style="color:#fff">sem seguidores e sem investir nada</b> e ganhe comissão por venda. A loja embala e envia.</p>
+      <button class="cta gold" onclick="abrirAfiliado()">Quero ser afiliado</button></div>
     <div class="card">
       <label>Qual loja vai fazer a live?</label>
       <select id="storeSel" onchange="trocarLoja(this.value)"></select>
@@ -507,7 +542,13 @@ body.paying .chat p:nth-last-child(n+3){display:none}
         <label>Nome do produto novo</label><input id="newProdName" placeholder="Ex.: Perfume 50 ml">
         <label>Preço (R$)</label><input id="newProdPrice" inputmode="decimal" placeholder="Ex.: 99,90">
         <label>Estoque para a live (opcional — mostra “restam X”)</label><input id="newProdStock" inputmode="numeric" placeholder="Ex.: 30">
-        <label>Foto do produto (opcional)</label><input id="newProdImg" type="file" accept="image/*" onchange="lerFotoProduto(this)">
+        <label>Tipo do produto (para a busca achar)</label>
+      <input id="newProdTipo" placeholder="Ex.: Relógio, Roupa, Calçado, Perfume">
+      <label>Tamanho / variações</label>
+      <input id="newProdVar" placeholder="Ex.: Tamanhos P, M, G · 34 a 42 · 50 ml">
+      <label>Descrição e palavras de busca</label>
+      <input id="newProdDesc" placeholder="Ex.: relógio de pulso masculino aço">
+      <label>Foto do produto — foto boa, de preferência fundo branco</label><input id="newProdImg" type="file" accept="image/*" onchange="lerFotoProduto(this)">
         <button class="cta gold" onclick="adicionarProduto()">➕ Cadastrar produto na loja</button>
         <p class="note">Com “Gerenciar produtos” ligado, aparece o botão <b>Excluir</b> em cada produto da lista abaixo (só na sua loja).</p>
       </div>
@@ -536,6 +577,7 @@ body.paying .chat p:nth-last-child(n+3){display:none}
       <p class="note">🎥 Ao tocar no botão, o <b>navegador pede permissão</b> para usar câmera e microfone — toque em <b>Permitir</b>. Se nenhum aviso aparecer, a permissão pode estar bloqueada: toque no <b>cadeado 🔒</b> (ou no ícone da câmera) na barra de endereço e libere <b>Câmera</b> e <b>Microfone</b> para este site. A câmera de trás costuma ter a melhor qualidade.</p>
       <p class="note">📹 <b>Teste em 2 aparelhos:</b> abra a live aqui e, no outro celular/computador, abra a LiveLoja — sua live já vai estar na tela inicial, em <b>Ao vivo agora</b>. Durante a live aparece <b>um produto só em destaque</b>: use as <b>setinhas ‹ ›</b> (ou passe o dedo no cartão) para trocar, <b>↺</b> para recomeçar a lista e <b>＋ Produtos</b> para adicionar mais produtos da loja sem encerrar. Só você vê o <b>painel de vendas</b>.<br><br>⚠️ Live de teste é <b>pública</b>: qualquer pessoa que entrar na LiveLoja pode assistir e falar no chat. Não mostre documentos, endereço ou dados pessoais.</p>
     </div>
+    <div class="card"><div class="sec" style="margin-top:0"><h2>🤝 Afiliados da minha loja</h2></div><div id="afiliadosLoja"></div></div>
     <div class="card">
       <div class="sec" style="margin-top:0"><h2>🎟️ Cupons da loja</h2></div>
       <p class="sub" style="margin-bottom:10px">Cadastre cupons com <b>código e texto que você escolher</b>. Na live, toque em 🎟️ e envie um para a tela de quem assiste: a pessoa toca, copia o código e a compra já abre com ele preenchido.</p>
@@ -548,6 +590,8 @@ body.paying .chat p:nth-last-child(n+3){display:none}
 
   <section class="view" id="v-atividade"><div class="page">
     <h1>Atividade</h1><p class="sub">Seus pedidos, avisos e lojas que você segue.</p>
+    <div class="sec"><h2>❤️ Meus favoritos</h2><span class="teste" id="favQtd"></span></div>
+    <div id="favList"></div>
     <div class="sec"><h2>Meus pedidos</h2></div>
     <div id="orderList"></div>
     <div class="sec"><h2>Avisos</h2></div>
@@ -559,10 +603,14 @@ body.paying .chat p:nth-last-child(n+3){display:none}
       <span class="av" style="background:#3a2c07">👤</span>
       <div><b id="perfilNome" style="font-size:18px">Minha conta</b><br><span style="color:var(--mut);font-size:13px" id="perfilEmail">Complete seus dados abaixo</span></div>
     </div>
+    <button class="menurow" onclick="abrirAfiliado()"><div>🤝 Ser afiliado<span>Vender em live sem estoque e sem seguidores</span></div>›</button>
+    <button class="menurow" onclick="go('atividade')"><div>❤️ Meus favoritos<span>Produtos salvos para comprar depois</span></div>›</button>
     <button class="menurow" onclick="go('atividade')"><div>🧾 Meus pedidos<span>Compras feitas nas lives</span></div>›</button>
     <button class="menurow" onclick="verSeguindo()"><div>❤️ Lojas que sigo<span id="seguindoQtd">Nenhuma ainda</span></div>›</button>
     <button class="menurow" onclick="abrirVender()"><div>🔴 Vender ao vivo<span>Abra a live da sua loja</span></div>›</button>
     <button class="menurow" onclick="abrirPainelDono()"><div>🛡️ Painel do dono<span>Verificar vendedores: documento e foto do rosto</span></div>›</button>
+    <div class="sec"><h2>🔗 Indique e ganhe</h2></div>
+    <div class="card"><div id="indicacaoBox"></div></div>
     <div class="sec"><h2>💰 Saldo LiveLoja</h2></div>
     <div class="card">
       <div class="row"><span>Saldo reservado na conta</span><b id="saldoValor">R$ 0,00</b></div>
@@ -578,7 +626,7 @@ body.paying .chat p:nth-last-child(n+3){display:none}
         <option value="Pix">◆ Pix</option>
         <option value="Cartão">💳 Cartão</option>
       </select>
-      <p class="note">O cartão <b>nunca fica guardado</b> aqui: se escolher cartão, você digita na hora da compra e o número não é salvo. Na versão final, o pagamento cai na LiveLoja e só é liberado à loja depois do envio.</p>
+      <p class="note">Nesta versão de teste, se você salvar o cartão, guardamos <b>só os últimos 4 dígitos</b> para a próxima compra ser em um toque — nunca o número completo. Na versão final, o pagamento cai na LiveLoja e só é liberado à loja depois do envio.</p>
     </div>
     <div class="sec"><h2>Dados para comprar em um toque</h2></div>
     <div class="card">
@@ -589,7 +637,7 @@ body.paying .chat p:nth-last-child(n+3){display:none}
       <label>Cidade / UF</label><input id="aCity" placeholder="Cidade - UF">
       <label>CEP</label><input id="aCep" inputmode="numeric" placeholder="00000-000">
       <button class="cta gold" onclick="saveAccount()">Salvar meus dados</button>
-      <p class="note">Nesta versão de teste, seus dados ficam salvos só neste aparelho, para a compra na live ser em um toque. Nenhum dado de cartão é guardado.</p>
+      <p class="note">Nesta versão de teste, seus dados ficam salvos só neste aparelho, para a compra na live ser em um toque. Do cartão de teste, só os últimos 4 dígitos podem ficar salvos, se você marcar a opção na compra.</p>
     </div>
     <button class="ghost" onclick="sair()">Sair e ver a tela de entrada</button>
   </div></section>
@@ -813,12 +861,13 @@ function toggleInteresse(id){
 function renderTiles(){
  const tiles=[{id:'para-voce',name:'Para você'},
   {id:'seguindo',name:'Seguindo'},
+  {id:'favoritos',name:'❤️ Favoritos'},
   ...CATS.slice(0,4).map(c=>({id:c.id,name:c.name.split(' ')[0]})),
   {id:'todas',name:'Ver todas ›',light:true}];
  $('tiles').innerHTML=tiles.map(t=>
   `<button class="tile ${filtro===t.id?'sel':''} ${t.light?'light':''}" onclick="setFiltro('${t.id}')" aria-pressed="${filtro===t.id}">${t.name}</button>`).join('');
 }
-function setFiltro(id){if(id==='todas'){go('categorias');return;}filtro=id;renderTiles();renderHome();}
+function setFiltro(id){if(id==='todas'){go('categorias');return;}if(id==='favoritos'){go('atividade');return;}filtro=id;renderTiles();renderHome();}
 function storeOf(l){return stores.find(s=>s.id===l.store)}
 function renderHome(){
  renderLiveSummary();renderReal();
@@ -1573,11 +1622,11 @@ function adicionarProduto(){
  if(!name||!price){toast('Escreva o nome e o preço do produto 🙂');return;}
  const emojis=['🛍️','✨','🌸','🎁','💦','🏆'],bgs=['#3a0714','#3a2c07','#07303a','#2c073a','#073a1e','#332407'];
  const n=minhaLoja.products.length;
- const stockRaw=parseInt(($('newProdStock')||{}).value,10);minhaLoja.products.push({id:'p'+Date.now(),name,price,emoji:emojis[n%emojis.length],bg:bgs[n%bgs.length],...(Number.isFinite(stockRaw)&&stockRaw>0?{stock:stockRaw}:{}),...(prodImgDraft?{img:prodImgDraft}:{})});
+ const stockRaw=parseInt(($('newProdStock')||{}).value,10);minhaLoja.products.push({id:'p'+Date.now(),name,price,emoji:emojis[n%emojis.length],bg:bgs[n%bgs.length],tipo:($('newProdTipo')||{}).value?$('newProdTipo').value.trim().slice(0,60):'',variacoes:($('newProdVar')||{}).value?$('newProdVar').value.trim().slice(0,90):'',palavras:($('newProdDesc')||{}).value?$('newProdDesc').value.trim().slice(0,160):'',...(Number.isFinite(stockRaw)&&stockRaw>0?{stock:stockRaw}:{}),...(prodImgDraft?{img:prodImgDraft}:{})});
  prodImgDraft=null;if($('newProdImg'))$('newProdImg').value='';
  save('liveloja-minha-loja',minhaLoja);
  lojaSelId=minhaLoja.id;save('liveloja-loja-sel',lojaSelId);
- $('newProdName').value='';$('newProdPrice').value='';if($('newProdStock'))$('newProdStock').value='';
+ $('newProdName').value='';$('newProdPrice').value='';if($('newProdStock'))$('newProdStock').value='';['newProdTipo','newProdVar','newProdDesc'].forEach(id=>{if($(id))$(id).value='';});
  renderVender();toast('Produto cadastrado ✅ Ele já entra na seleção da live.');
 }
 function excluirProduto(id){
@@ -2364,13 +2413,16 @@ const hexOk=c=>/^#[0-9a-f]{6}$/i.test(c||'')?c:'#d4af37';
 const imgOk=v=>(typeof v==='string'&&v.startsWith('data:image/')&&v.length<42000)?v:'';
 function cleanProduct(p){const img=imgOk(p&&p.img);return{id:String(p&&p.id||'').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,30),name:String(p&&p.name||'Produto').slice(0,90),
  price:Math.min(100000,Math.max(0,+p.price||0)),emoji:[...String(p&&p.emoji||'🛍️')].slice(0,2).join(''),
- bg:hexOk(p&&p.bg),...(p&&Number.isFinite(+p.stock)&&p.stock!=null?{stock:Math.min(100000,Math.max(0,+p.stock|0))}:{}),...(img?{img}:{})};}
+ bg:hexOk(p&&p.bg),...(p&&Number.isFinite(+p.stock)&&p.stock!=null?{stock:Math.min(100000,Math.max(0,+p.stock|0))}:{}),...(img?{img}:{}),
+ tipo:String(p&&p.tipo||'').slice(0,60),variacoes:String(p&&p.variacoes||'').slice(0,90),palavras:String(p&&p.palavras||'').slice(0,160),
+ ...(p&&p.lojaOrigem?{lojaOrigem:String(p.lojaOrigem).slice(0,60),comissao:Math.min(90,Math.max(0,+p.comissao||0)),temProduto:!!p.temProduto}:{})};}
 function cleanInfo(m,code){
  if(!/^[A-Z0-9]{4,8}$/.test(code||''))return null;
  const st=m.store||{};
  const products=(Array.isArray(st.products)?st.products:[]).slice(0,60).map(cleanProduct);
  if(!products.length)products.push(cleanProduct({}));
  return{code,title:String(m.title||'Live ao vivo').slice(0,90),fmt:'Comprar agora',
+  afiliado:(m.afiliado&&m.afiliado.nome?{nome:String(m.afiliado.nome).slice(0,40)}:null),
   prod:Math.min(products.length-1,Math.max(0,+m.prod||0)),viewers:Math.max(0,+m.viewers||0),
   likes:Math.max(0,+m.likes||0),
   prev:(m.prev&&Number.isFinite(+m.prev.expiresAt)&&products[+m.prev.idx]?{idx:+m.prev.idx,expiresAt:+m.prev.expiresAt}:null),
@@ -2380,7 +2432,7 @@ function cleanInfo(m,code){
   soldCounts:(()=>{const o={};const src=(m.soldCounts&&typeof m.soldCounts==='object')?m.soldCounts:{};for(const k of Object.keys(src).slice(0,60))o[String(k).slice(0,90)]=Math.min(100000,Math.max(0,+src[k]|0));return o;})(),
   store:{id:String(st.id||('real-'+code)).replace(/[^a-zA-Z0-9_-]/g,'').slice(0,40)||('real-'+code),
    name:String(st.name||'Loja').slice(0,60),cat:CATS.some(c=>c.id===st.cat)?st.cat:'beleza',
-   emoji:[...String(st.emoji||'🛍️')].slice(0,2).join(''),color:hexOk(st.color),demo:false,...(imgOk(st.logo)?{logo:imgOk(st.logo)}:{}),products}};
+   emoji:[...String(st.emoji||'🛍️')].slice(0,2).join(''),color:hexOk(st.color),demo:false,afiliado:!!st.afiliado,...(imgOk(st.logo)?{logo:imgOk(st.logo)}:{}),products}};
 }
 function pruneReal(){const now=Date.now();for(const[k,v]of realLives)if(now-v.seen>16000)realLives.delete(k);}
 function renderReal(){
@@ -2676,9 +2728,9 @@ async function startHostLive(store,title,facing){
 }
 function hostInfo(){
  const s=storeOf(curLive);
- return{code:host.code,ts:Date.now(),title:host.title,prod:curLive.prod,viewers:curLive.viewers,likes:host.likes,prev:(curLive.prev&&graceActive(curLive.prev,Date.now())?{idx:curLive.prev.idx,expiresAt:curLive.prev.expiresAt}:null),liveCoupon:host.liveCoupon||null,flash:(host.flash&&host.flash.endsAt>Date.now())?host.flash:null,pinned:host.pinned||null,soldCounts:curLive.soldCounts||{},
-  store:{id:s.id,name:s.name,cat:s.cat,emoji:s.emoji,color:s.color,
-   ...(imgOk(s.logo)?{logo:s.logo}:{}),products:s.products.map(p=>({id:p.id||'',name:p.name,price:p.price,emoji:p.emoji,bg:p.bg,...(p.stock!=null?{stock:+p.stock|0}:{}),...(imgOk(p.img)?{img:p.img}:{})}))}};
+ return{code:host.code,ts:Date.now(),title:host.title,prod:curLive.prod,viewers:curLive.viewers,likes:host.likes,afiliado:host.afiliado||null,prev:(curLive.prev&&graceActive(curLive.prev,Date.now())?{idx:curLive.prev.idx,expiresAt:curLive.prev.expiresAt}:null),liveCoupon:host.liveCoupon||null,flash:(host.flash&&host.flash.endsAt>Date.now())?host.flash:null,pinned:host.pinned||null,soldCounts:curLive.soldCounts||{},
+  store:{id:s.id,name:s.name,cat:s.cat,emoji:s.emoji,color:s.color,afiliado:!!s.afiliado,
+   ...(imgOk(s.logo)?{logo:s.logo}:{}),products:s.products.map(p=>({id:p.id||'',name:p.name,price:p.price,emoji:p.emoji,bg:p.bg,tipo:p.tipo||'',variacoes:p.variacoes||'',palavras:p.palavras||'',...(p.lojaOrigem?{lojaOrigem:p.lojaOrigem,comissao:p.comissao||0,temProduto:!!p.temProduto}:{}),...(p.stock!=null?{stock:+p.stock|0}:{}),...(imgOk(p.img)?{img:p.img}:{})}))}};
 }
 function announceLive(){if(!host)return;const info=hostInfo();
  mqPub(TOPIC+'/directory/'+host.code,info,true);mqPub(TOPIC+'/state/'+host.code,info);}
@@ -3150,6 +3202,580 @@ function wirePullRefresh(page){
 }
 function initPullRefresh(){document.querySelectorAll('.page').forEach(wirePullRefresh);}
 /* ===== FIM puxar para recarregar ===== */
+
+
+/* ===== Visão LiveLoja (15/12/2026): afiliado sem estoque, indicação,
+   busca com live primeiro + loja fora de live, favoritos e compra em
+   um toque. Modo de teste: nada é cobrado de verdade, comissões e
+   ganhos abaixo são de teste e ficam só neste aparelho. ===== */
+const TAXAS_AFILIADO=[5,10,15,20,25,30];
+const PCT_INDICACAO=5; /* % de teste para quem indica pelo link */
+function cfgAfiliadosLoja(){const a=store('liveloja-afiliados-lojas',{});return a&&typeof a==='object'?a:{};}
+function aplicarCfgAfiliado(s){
+ const cfg=cfgAfiliadosLoja()[s.id];
+ if(cfg){s.aceitaAfiliados=!!cfg.aceita;s.comissaoAfiliado=TAXAS_AFILIADO.includes(+cfg.pct)?+cfg.pct:10;}
+ return s;
+}
+/* Lojas/produtos de demonstração completos para a busca achar
+   (relógio, roupa, calçado...) e para o afiliado escolher. */
+(function enriquecerCatalogo(){
+ const meta={
+  vivarth:{aceitaAfiliados:true,comissaoAfiliado:15},
+  'loja-teste-100':{aceitaAfiliados:true,comissaoAfiliado:10},
+  demo1:{aceitaAfiliados:true,comissaoAfiliado:20},
+  demo2:{aceitaAfiliados:true,comissaoAfiliado:10},
+  demo3:{aceitaAfiliados:false,comissaoAfiliado:10}};
+ const pmeta={
+  v1:{tipo:'Perfume',variacoes:'50 ml',palavras:'perfume parfum fragrancia cheiro autoral'},
+  v2:{tipo:'Body splash',variacoes:'200 ml',palavras:'body splash perfume banho cheiro'},
+  v3:{tipo:'Perfume',variacoes:'100 ml · nº 00 a 99',palavras:'perfume linha gold numero fragrancia'},
+  d1:{name:'Camiseta de demonstração',tipo:'Roupa',variacoes:'Tamanhos P · M · G · GG',palavras:'roupa camiseta camisa blusa moda tamanho'},
+  d2:{name:'Panela de demonstração',tipo:'Cozinha',variacoes:'Antiaderente · com tampa',palavras:'panela cozinha casa utilidade'},
+  };
+ stores.forEach(s=>{Object.assign(s,meta[s.id]||{aceitaAfiliados:false,comissaoAfiliado:10});
+  s.products.forEach(p=>{if(pmeta[p.id])Object.assign(p,pmeta[p.id]);
+   if(!p.tipo)p.tipo=catName(s.cat);if(!p.palavras)p.palavras=p.name;});
+  aplicarCfgAfiliado(s);});
+ const extras=[
+  {id:'demo-relogios',name:'Loja Exemplo — Relógios',cat:'moda',emoji:'⌚',color:'#d4af37',demo:true,aceitaAfiliados:true,comissaoAfiliado:10,products:[
+   {id:'r1',name:'Relógio de pulso de demonstração',price:149.90,emoji:'⌚',bg:'#3a3207',stock:12,tipo:'Relógio',variacoes:'Pulseira de aço · couro · silicone',palavras:'relogio pulso hora acessorio masculino feminino'},
+   {id:'r2',name:'Relógio esportivo de demonstração',price:99.90,emoji:'⏱️',bg:'#07303a',stock:20,tipo:'Relógio esportivo',variacoes:'Preto · azul · vermelho',palavras:'relogio esporte corrida digital'}]},
+  {id:'demo-calcados',name:'Loja Exemplo — Calçados',cat:'moda',emoji:'👟',color:'#ff2e4d',demo:true,aceitaAfiliados:true,comissaoAfiliado:15,products:[
+   {id:'c1',name:'Tênis de demonstração',price:179.90,emoji:'👟',bg:'#3a0714',stock:18,tipo:'Calçado',variacoes:'Tamanhos 34 a 42',palavras:'tenis calcado sapato corrida tamanho pe'}]}];
+ extras.forEach(s=>{if(!stores.some(x=>x.id===s.id))stores.push(aplicarCfgAfiliado(s));});
+})();
+
+/* ---------- Favoritos (coraçãozinho) ---------- */
+function favoritos(){const f=store('liveloja-favoritos',[]);return Array.isArray(f)?f:[];}
+function isFav(sid,pid){return favoritos().some(f=>f.storeId===sid&&String(f.prodId)===String(pid));}
+function toggleFav(sid,pid,ev){
+ if(ev){ev.stopPropagation();ev.preventDefault();}
+ const s=stores.find(x=>x.id===sid);const p=s&&s.products.find(x=>String(x.id)===String(pid));
+ let f=favoritos();
+ if(isFav(sid,pid)){f=f.filter(x=>!(x.storeId===sid&&String(x.prodId)===String(pid)));toast('Removido dos favoritos 🤍');}
+ else if(s&&p){f.unshift({storeId:sid,prodId:p.id,storeName:s.name,name:p.name,price:p.price,emoji:p.emoji,bg:p.bg,...(p.img?{img:p.img}:{})});toast('❤️ Salvo nos favoritos! Compre depois em Atividade.');}
+ save('liveloja-favoritos',f);renderFavoritos();
+ if(curLive)renderPin();
+ if($('v-inicio').classList.contains('on'))renderHome();
+}
+function favBtnHTML(sid,pid,cls){
+ const on=isFav(sid,pid);
+ return `<button type="button" class="favbtn ${cls||''} ${on?'on':''}" onclick="toggleFav('${sid}','${pid}',event)" aria-label="${on?'Remover dos favoritos':'Salvar nos favoritos'}">${on?'❤️':'🤍'}</button>`;
+}
+function renderFavoritos(){
+ const box=$('favList');if(!box)return;
+ const f=favoritos();
+ box.innerHTML=f.length?f.map((x,i)=>`
+  <div class="card prod"><div class="thumb" style="background:${x.bg||'#222'}">${x.img?`<img src="${x.img}" alt="">`:esc(x.emoji||'🛍️')}</div>
+   <div><b>${esc(x.name)}</b><span>${esc(x.storeName)} · salvo para comprar depois</span></div>
+   <div class="pr"><b>${BRL(x.price)}</b><br><button class="mini" onclick="comprarFavorito(${i})">Comprar</button>
+   <button class="favbtn" onclick="toggleFav('${x.storeId}','${x.prodId}',event)" aria-label="Remover dos favoritos">❤️</button></div></div>`).join('')
+ :'<div class="empty" style="padding:26px 14px"><span class="big">🤍</span>Nenhum favorito ainda.<br>Toque no <b>coraçãozinho</b> de um produto na live ou na loja para salvar e comprar depois.</div>';
+ const q=$('favQtd');if(q)q.textContent=f.length?f.length+' produto(s) salvo(s)':'Nenhum ainda';
+}
+function comprarFavorito(i){
+ const f=favoritos()[i];if(!f)return;
+ comprarDaLoja(f.storeId,f.prodId);
+}
+
+/* ---------- Busca: live primeiro, loja fora de live também ---------- */
+function matchQ(texto,q){
+ if(!q)return true;
+ const t=normText(texto);
+ return normText(q).split(/\s+/).filter(Boolean).every(w=>t.includes(w));
+}
+function textoProduto(p){return [p.name,p.tipo,p.variacoes,p.palavras,p.desc].filter(Boolean).join(' ');}
+function textoLoja(s){return s.name+' '+catName(s.cat)+' '+s.products.map(textoProduto).join(' ');}
+function lojasAoVivoIds(){
+ const ids=new Set(lives.map(l=>l.store));
+ realLives.forEach(info=>ids.add(info.store.id));
+ return ids;
+}
+function liveCardHTML(l,real){
+ const s=real?l.store:storeOf(l),p=s.products[l.prod]||s.products[0];
+ const afiliado=l.afiliado||s.afiliado;
+ return `<div class="livecard" role="button" tabindex="0" onclick="${real?`abrirLiveReal('${l.code}')`:`abrirLive(${l.id})`}">
+  <span class="who"><span class="av" style="background:${p.bg}">${avatarHTML(s)}</span>${esc(s.name)}${s.demo?' <span class="teste">EXEMPLO</span>':''}${real?' <span class="realbadge">DE VERDADE</span>':''}</span>
+  <span class="thumbLive" style="background:radial-gradient(120% 95% at 50% 18%,${p.bg},#000 78%)">
+    <span class="glow" style="background:${s.color}"></span><span class="big">${p.img?`<img src="${p.img}" alt="" style="width:78%;height:78%;object-fit:contain;border-radius:14px;background:#fff">`:esc(p.emoji||'▶')}</span>
+    <span class="viewers">👁 ${(l.viewers||0).toLocaleString('pt-BR')}</span>
+    <span class="fmt">${afiliado?'🤝 Afiliado · comissão':l.fmt==='Leilão ao vivo'?'Leilão':l.flash?'Oferta agora':'Comprar agora'}</span>
+    ${favBtnHTML(s.id,p.id,'favcard')}
+  </span>
+  <h3>${esc(l.title)}</h3>
+  <p><b>${esc(catName(s.cat))}</b>${seguindo.includes(s.id)?' · seguindo':''} · ${esc(p.name)}${p.variacoes?' · '+esc(p.variacoes):''} · ${BRL(p.price)}</p>
+ </div>`;
+}
+const _renderRealOrig=renderReal;
+renderReal=function(){
+ const g=$('gridReal');if(!g)return;pruneReal();
+ const q=($('busca')&&$('busca').value||'').trim();
+ const list=[...realLives.values()]
+  .filter(info=>(filtro==='seguindo'?seguindo.includes(info.store.id):true)
+   &&(!CATS.some(c=>c.id===filtro)||info.store.cat===filtro)
+   &&matchQ(info.title+' '+textoLoja(info.store),q))
+  .sort((a,b)=>(b.viewers||0)-(a.viewers||0)||b.seen-a.seen);
+ g.innerHTML=list.map(info=>liveCardHTML(info,true)).join('');
+ $('semReal').innerHTML=list.length?'':'<div class="empty" style="padding:20px 16px 8px">Nenhuma live de verdade agora'+(q?' para essa busca':'')+'.<br>Quando uma loja ou afiliado abrir uma live, ela aparece aqui sozinha — sem código, é só tocar e assistir.</div>';
+};
+renderHome=function(){
+ renderLiveSummary();renderReal();renderFavoritos();
+ const q=($('busca').value||'').trim();
+ const list=lives.filter(l=>{
+  const s=storeOf(l);if(!s)return false;
+  if(filtro==='seguindo'&&!seguindo.includes(s.id))return false;
+  if(CATS.some(c=>c.id===filtro)&&s.cat!==filtro)return false;
+  return matchQ(l.title+' '+textoLoja(s),q);
+ }).sort((a,b)=>(b.viewers||0)-(a.viewers||0));
+ $('grid').innerHTML=list.map(l=>liveCardHTML(l,false)).join('');
+ $('semResultado').innerHTML=list.length?'':`<div class="empty">${filtro==='seguindo'?'Você ainda não segue nenhuma loja.<br>Entre numa live e toque em <b>Seguir</b>.':'Nenhuma live encontrada aqui.<br>Veja as <b>lojas abaixo</b> ou tente outra busca.'}</div>`;
+ /* Lojas: quem está em live primeiro, depois quem está fora de live.
+    Assim ninguém perde venda: dá para comprar na loja fora da live. */
+ const aoVivo=lojasAoVivoIds();
+ const lojas=stores.filter(s=>s.products&&s.products.length)
+  .filter(s=>(filtro==='seguindo'?seguindo.includes(s.id):true)
+   &&(!CATS.some(c=>c.id===filtro)||s.cat===filtro)
+   &&matchQ(textoLoja(s),q))
+  .sort((a,b)=>(aoVivo.has(b.id)?1:0)-(aoVivo.has(a.id)?1:0));
+ const lg=$('lojasGrid');
+ if(lg)lg.innerHTML=lojas.length?lojas.map(s=>{
+  const live=aoVivo.has(s.id),p=s.products[0];
+  const min=Math.min(...s.products.map(x=>x.price));
+  return `<div class="lojacard">
+   <button class="lojacardmain" onclick="abrirLojaForaLive('${s.id}')">
+    <span class="av" style="background:${p.bg}">${avatarHTML(s)}</span>
+    <span class="lojainfo"><b>${esc(s.name)}${s.demo?' <span class="teste">EXEMPLO</span>':''}</b>
+    <span>${live?'<b style="color:#ff5c7a">🔴 AO VIVO agora</b>':'Fora de live · compre na loja'} · ${esc(catName(s.cat))}</span>
+    <span>${s.products.length} produto(s) · a partir de ${BRL(min)}${s.aceitaAfiliados?' · 🤝 aceita afiliados ('+s.comissaoAfiliado+'%)':''}</span></span>
+    <span class="lojachev">›</span>
+   </button>
+   ${favBtnHTML(s.id,p.id,'favloja')}
+  </div>`;}).join('')
+  :'<div class="empty" style="padding:22px 14px">Nenhuma loja encontrada para essa busca.</div>';
+ $('soon').innerHTML=soon.map(x=>{const s=stores.find(y=>y.id===x.store);if(!s)return '';return `
+  <div class="sooncard"><span>${s.emoji} ${esc(s.name)}${s.demo?' · exemplo':''}</span>
+   <b>${esc(x.title)}</b><span>${esc(x.when)}</span>
+   <button onclick="toast('Pronto! A gente te avisa antes de começar')">Lembrar-me</button></div>`}).join('');
+};
+
+/* ---------- Loja fora da live / dentro da live ---------- */
+function abrirLojaSheet(s,dentroLive){
+ const aoVivo=lojasAoVivoIds().has(s.id);
+ $('sheetBody').innerHTML=`<h3>🛍️ ${esc(s.name)}${s.demo?' <span class="teste">EXEMPLO</span>':''}</h3>
+  <p style="color:var(--mut);font-size:14px;margin-bottom:6px">${esc(catName(s.cat))} · ${aoVivo?'<b style="color:#ff5c7a">🔴 em live agora</b>':'fora de live agora — compre aqui mesmo'}${s.aceitaAfiliados?' · 🤝 aceita afiliados: <b style="color:#ffe9a8">'+s.comissaoAfiliado+'% de comissão</b>':''}</p>
+  <p style="color:var(--mut);font-size:13px;margin-bottom:14px">Toque no 🤍 para salvar nos favoritos e comprar depois. Vendido e enviado por <b style="color:#fff">${esc(s.name)}</b>.</p>
+  ${s.products.map((p,i)=>`<div class="card prod"><div class="thumb" style="background:${p.img?'#fff':p.bg}">${thumbHTML(p)}</div>
+    <div><b>${esc(p.name)}</b><span>${esc(p.tipo||catName(s.cat))}${p.variacoes?' · '+esc(p.variacoes):''}${estoqueRestante(p,curLive&&storeOf(curLive)&&storeOf(curLive).id===s.id?vendidosDe(p):0)!=null?' · restam '+estoqueRestante(p,curLive&&storeOf(curLive)&&storeOf(curLive).id===s.id?vendidosDe(p):0):''}</span>
+    ${s.aceitaAfiliados?`<span style="color:#ffe9a8">🤝 Afiliado ganha ${BRL(p.price*s.comissaoAfiliado/100)} por venda</span>`:''}</div>
+    <div class="pr"><b>${BRL(p.price)}</b><br><button class="mini" onclick="comprarDaLoja('${s.id}','${p.id}')">Comprar</button> ${favBtnHTML(s.id,p.id)}</div></div>`).join('')}
+  ${s.aceitaAfiliados?`<button class="cta gold" onclick="abrirAfiliado('${s.id}')">🤝 Quero vender como afiliado (sem estoque)</button>`:''}
+  <button class="ghost" onclick="closeSheet()">${dentroLive?'Voltar para a live':'Voltar'}</button>`;
+ $('sheetWrap').classList.add('on','paying');document.body.classList.add('paying');
+}
+function abrirLojaForaLive(sid){const s=stores.find(x=>x.id===sid);if(s)abrirLojaSheet(s,false);}
+abrirLoja=function(){
+ if(curLive&&curLive.host){abrirAddProdutos();return;}
+ const s=storeOf(curLive);if(s)abrirLojaSheet(s,true);
+};
+function comprarDaLoja(sid,pid){
+ const s=stores.find(x=>x.id===sid);if(!s)return;
+ const p=s.products.find(x=>String(x.id)===String(pid))||s.products[0];if(!p)return;
+ const dentroLive=!!(curLive&&storeOf(curLive)&&storeOf(curLive).id===sid);
+ current={store:s,product:{...p,price:dentroLive?precoEfetivo(p):p.price,origPrice:p.price},
+  foraLive:!dentroLive,
+  afiliadoComissao:curLive&&curLive.afiliado&&p.lojaOrigem?s.comissaoAfiliado||0:0};
+ buyDraft={};payMethod=defaultPay();showSheet();
+}
+
+/* ---------- Afiliado: vender sem estoque e sem seguidores ---------- */
+function afiliadoState(){const a=store('liveloja-afiliado',null);return a&&typeof a==='object'?a:{nome:'',escolhas:[],ganhos:[]};}
+function salvarAfiliado(a){save('liveloja-afiliado',a);}
+function escolhaAfiliado(sid,pid){return afiliadoState().escolhas.find(e=>e.storeId===sid&&String(e.prodId)===String(pid));}
+function abrirAfiliado(lojaFoco){
+ const a=afiliadoState();
+ const catalogo=[];
+ stores.filter(s=>s.aceitaAfiliados&&(!minhaLoja||s.id!==minhaLoja.id))
+  .forEach(s=>s.products.forEach(p=>catalogo.push({s,p})));
+ const escolhidos=a.escolhas.length;
+ const ganhos=a.ganhos.reduce((t,g)=>t+(+g.valor||0),0);
+ $('sheetBody').innerHTML=`<h3>🤝 Ser afiliado LiveLoja</h3>
+  <p style="color:var(--mut);font-size:14px;line-height:1.55;margin-bottom:10px">Trabalhe <b style="color:#fff">de casa, sem investir nada</b>: você <b style="color:#fff">não precisa de seguidores nem de estoque</b>. Escolha produtos das lojas, abra sua live falando e apresentando, e ganhe <b style="color:#ffe9a8">comissão por venda</b>. Quem embala e envia é a loja.</p>
+  <div class="card"><div class="row"><span>Produtos escolhidos</span><b>${escolhidos}</b></div>
+  <div class="row" style="border:0"><span>Comissões de teste acumuladas</span><b style="color:#7ee787">${BRL(ganhos)}</b></div>
+  ${a.ganhos.length?'<div style="font-size:12.5px;color:var(--mut);line-height:1.6;margin-top:6px">'+a.ganhos.slice(0,5).map(g=>esc(g.texto)+' · <b style="color:#7ee787">'+BRL(g.valor)+'</b>').join('<br>')+'</div>':''}</div>
+  <label>Seu nome de afiliado (aparece na live)</label>
+  <input id="afNome" placeholder="Ex.: Ana indica" value="${esc(a.nome||(account().name||'').split(' ')[0]||'')}" oninput="salvarNomeAfiliado(this.value)">
+  <p style="font-size:13px;color:var(--mut);line-height:1.5;margin:4px 0 10px">Para cada produto, diga se você <b style="color:#fff">tem o produto na mão</b> (amostra) ou <b style="color:#fff">não tem</b>: sem o produto, as imagens dele passam na tela enquanto você fala, com o selo <b style="color:#fff">“Apresentação pela loja”</b> — sem fingir que testou.</p>
+  ${catalogo.map(({s,p})=>{
+   const e=escolhaAfiliado(s.id,p.id),on=!!e;
+   return `<div class="card prod" ${lojaFoco===s.id?'style="border-color:#d4af37"':''}>
+    <div class="thumb" style="background:${p.img?'#fff':p.bg}">${thumbHTML(p)}</div>
+    <div><b>${esc(p.name)}</b><span>${esc(s.name)} · ${esc(p.tipo||catName(s.cat))}${p.variacoes?' · '+esc(p.variacoes):''}</span>
+    <span style="color:#ffe9a8">🤝 Você ganha <b>${BRL(p.price*s.comissaoAfiliado/100)}</b> por venda (${s.comissaoAfiliado}%)</span>
+    ${on?`<div class="segmini">
+      <button class="${e.temProduto?'sel':''}" onclick="setTemProduto('${s.id}','${p.id}',true)">✅ Tenho o produto</button>
+      <button class="${!e.temProduto?'sel':''}" onclick="setTemProduto('${s.id}','${p.id}',false)">🖼️ Não tenho</button></div>`:''}
+    </div>
+    <div class="pr"><b>${BRL(p.price)}</b><br><button class="mini" onclick="toggleAfiliadoProd('${s.id}','${p.id}')">${on?'Tirar':'Quero vender'}</button></div></div>`;}).join('')}
+  <button class="cta gold" onclick="abrirLiveAfiliado(false)">🔴 Abrir minha live de afiliado (teste)</button>
+  <button class="ghost" onclick="abrirLiveAfiliado(true)">🎥 Abrir live de afiliado com câmera</button>
+  <p class="note">Versão de teste: comissão de teste, nenhum dinheiro de verdade. Na versão final, a comissão libera depois da entrega e cai na sua conta/Pix no mesmo CPF. Maior de 18 anos.</p>
+  <button class="ghost" onclick="closeSheet()">Voltar</button>`;
+ $('sheetWrap').classList.add('on');
+}
+function salvarNomeAfiliado(v){const a=afiliadoState();a.nome=String(v||'').slice(0,40);salvarAfiliado(a);}
+function toggleAfiliadoProd(sid,pid){
+ const a=afiliadoState();
+ if(escolhaAfiliado(sid,pid))a.escolhas=a.escolhas.filter(e=>!(e.storeId===sid&&String(e.prodId)===String(pid)));
+ else a.escolhas.push({storeId:sid,prodId:pid,temProduto:false});
+ salvarAfiliado(a);abrirAfiliado(sid);
+}
+function setTemProduto(sid,pid,v){
+ const a=afiliadoState();const e=a.escolhas.find(x=>x.storeId===sid&&String(x.prodId)===String(pid));
+ if(e)e.temProduto=!!v;salvarAfiliado(a);abrirAfiliado(sid);
+ toast(v?'✅ Selo “Produto na mão” na sua live.':'🖼️ As imagens do produto vão passar na tela enquanto você fala.');
+}
+function produtosAfiliado(){
+ const a=afiliadoState();const out=[];
+ a.escolhas.forEach(e=>{
+  const s=stores.find(x=>x.id===e.storeId);const p=s&&s.products.find(x=>String(x.id)===String(e.prodId));
+  if(s&&p)out.push({...p,id:'af-'+s.id+'-'+p.id,lojaOrigem:s.name,lojaOrigemId:s.id,comissao:s.comissaoAfiliado,temProduto:!!e.temProduto});
+ });
+ return out;
+}
+async function abrirLiveAfiliado(comCamera){
+ const produtos=produtosAfiliado();
+ if(!produtos.length){toast('Escolha pelo menos 1 produto para vender como afiliado 🤝');return;}
+ const a=afiliadoState();const nome=(a.nome||'Afiliado').trim()||'Afiliado';
+ closeSheet();
+ if(comCamera){
+  const loja={id:'afiliado-live',name:nome+' · afiliado',cat:'beleza',emoji:'🤝',color:'#ffd60a',demo:false,afiliado:true,aceitaAfiliados:false,comissaoAfiliado:0,products:produtos,catalog:produtos};
+  await startHostLive(loja,nome+' ao vivo · achados das lojas 🤝',camFacing);
+  if(host&&curLive){curLive.afiliado={nome};host.afiliado={nome};announceLive();renderPin();}
+  return;
+ }
+ let loja=stores.find(x=>x.id==='afiliado-demo');
+ const nova={id:'afiliado-demo',name:nome+' · afiliado',cat:'beleza',emoji:'🤝',color:'#ffd60a',demo:true,afiliado:true,aceitaAfiliados:false,comissaoAfiliado:0,products:produtos};
+ if(loja)Object.assign(loja,nova);else{loja=nova;stores.unshift(loja);}
+ let live=lives.find(l=>l.id===901);
+ if(live)Object.assign(live,{store:loja.id,title:nome+' ao vivo · achados das lojas 🤝',prod:0,viewers:321,fmt:'Comprar agora',afiliado:{nome}});
+ else{lives.unshift({id:901,store:loja.id,title:nome+' ao vivo · achados das lojas 🤝',viewers:321,prod:0,fmt:'Comprar agora',afiliado:{nome}});}
+ abrirLive(901);
+ if(curLive)curLive.afiliado={nome};
+ renderLiveRoom();
+ toast('🔴 Sua live de afiliado começou (teste)! Sem estoque: a loja envia.');
+}
+/* Loja escolhe se aceita afiliados e a taxa pré-programada */
+function renderAfiliadosLoja(){
+ const box=$('afiliadosLoja');if(!box)return;
+ const s=lojaAtual();
+ box.innerHTML=`
+  <label>Aceitar afiliados vendendo meus produtos?</label>
+  <select id="afAceita"><option value="sim" ${s.aceitaAfiliados?'selected':''}>🤝 Sim, aceito afiliados</option><option value="nao" ${!s.aceitaAfiliados?'selected':''}>Não, só eu vendo</option></select>
+  <label>Comissão do afiliado por venda</label>
+  <select id="afTaxa">${TAXAS_AFILIADO.map(t=>`<option value="${t}" ${s.comissaoAfiliado===t?'selected':''}>${t}% por venda</option>`).join('')}</select>
+  <button class="cta gold" onclick="salvarAfiliadosLoja()">Salvar afiliados da loja</button>
+  <p class="note">O afiliado faz a live de casa, sem estoque e sem seguidores, e ganha essa comissão. Você continua dono da loja: embala e envia. A maior parte da venda fica com a loja.</p>`;
+}
+function salvarAfiliadosLoja(){
+ const s=lojaAtual();
+ s.aceitaAfiliados=$('afAceita').value==='sim';
+ s.comissaoAfiliado=+$('afTaxa').value||10;
+ const all=cfgAfiliadosLoja();all[s.id]={aceita:s.aceitaAfiliados,pct:s.comissaoAfiliado};
+ save('liveloja-afiliados-lojas',all);
+ if(minhaLoja&&s.id===minhaLoja.id){minhaLoja.aceitaAfiliados=s.aceitaAfiliados;minhaLoja.comissaoAfiliado=s.comissaoAfiliado;save('liveloja-minha-loja',minhaLoja);}
+ toast(s.aceitaAfiliados?'🤝 Afiliados ligados: '+s.comissaoAfiliado+'% de comissão por venda.':'Afiliados desligados nesta loja.');
+ renderHome();
+}
+
+/* ---------- Link de indicação: quem indica ganha % da compra ---------- */
+function meuCodigoIndicacao(){
+ let c=store('liveloja-meu-codigo','');
+ if(!c){c='LL'+Math.random().toString(36).slice(2,8).toUpperCase();save('liveloja-meu-codigo',c);}
+ return c;
+}
+function linkIndicacao(){return location.origin+location.pathname+'?ref='+meuCodigoIndicacao();}
+function indicadoPor(){return store('liveloja-indicado-por','')||'';}
+(function capturarIndicacao(){
+ try{
+  const ref=(new URLSearchParams(location.search).get('ref')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12);
+  if(ref&&ref!==meuCodigoIndicacao())save('liveloja-indicado-por',ref);
+ }catch(e){}
+})();
+function renderIndicacao(){
+ const box=$('indicacaoBox');if(!box)return;
+ const ganhos=store('liveloja-ganhos-indicacao',[]);
+ const total=ganhos.reduce((t,g)=>t+(+g.valor||0),0);
+ box.innerHTML=`
+  <div class="row"><span>Seu link de indicação</span><b>${esc(meuCodigoIndicacao())}</b></div>
+  <p style="color:var(--mut);font-size:13.5px;line-height:1.5;margin:8px 0">Envie seu link: quando a pessoa entrar por ele e comprar, você ganha <b style="color:#ffe9a8">${PCT_INDICACAO}% da compra</b> (teste). Sem precisar fazer live.</p>
+  <input readonly value="${esc(linkIndicacao())}" onclick="this.select()" style="font-size:13px">
+  <div class="addsaldo"><button onclick="copiarIndicacao()">📋 Copiar link</button><button onclick="compartilharIndicacao()">⬆️ Compartilhar</button></div>
+  <div class="row" style="border:0;margin-top:8px"><span>Ganhos de indicação (teste)</span><b style="color:#7ee787">${BRL(total)}</b></div>
+  ${ganhos.length?'<div style="font-size:12.5px;color:var(--mut);line-height:1.6">'+ganhos.slice(0,5).map(g=>esc(g.texto)+' · <b style="color:#7ee787">'+BRL(g.valor)+'</b>').join('<br>')+'</div>':''}
+  ${indicadoPor()?'<p class="note">Você entrou pelo link de indicação <b>'+esc(indicadoPor())+'</b>: quem te indicou ganha '+PCT_INDICACAO+'% das suas compras (teste).</p>':''}`;
+}
+function copiarIndicacao(){copiarTexto(linkIndicacao()).then(ok=>toast(ok?'📋 Link de indicação copiado!':'Seu link: '+linkIndicacao()));}
+function compartilharIndicacao(){
+ const t='Entre na LiveLoja pelo meu link, assista às lives e compre ao vivo: '+linkIndicacao();
+ if(navigator.share)navigator.share({title:'LiveLoja',text:t}).catch(()=>{});
+ else copiarIndicacao();
+}
+
+/* ---------- Compra em um toque: QR Pix, cartão salvo, dados prontos ---------- */
+function desenharQrTeste(canvas,texto){
+ if(!canvas||!canvas.getContext)return;
+ const ctx=canvas.getContext('2d');if(!ctx)return;
+ const n=25,cell=canvas.width/n;
+ ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+ let h=2166136261;const rnd=()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return ((h>>>0)%1000)/1000;};
+ for(let i=0;i<texto.length;i++)h=(h*33+texto.charCodeAt(i))>>>0;
+ ctx.fillStyle='#000';
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(rnd()>.52)ctx.fillRect(x*cell,y*cell,Math.ceil(cell),Math.ceil(cell));
+ const finder=(fx,fy)=>{ctx.fillStyle='#000';ctx.fillRect(fx*cell,fy*cell,7*cell,7*cell);
+  ctx.fillStyle='#fff';ctx.fillRect((fx+1)*cell,(fy+1)*cell,5*cell,5*cell);
+  ctx.fillStyle='#000';ctx.fillRect((fx+2)*cell,(fy+2)*cell,3*cell,3*cell);};
+ finder(0,0);finder(n-7,0);finder(0,n-7);
+}
+function cartaoSalvo(){const c=store('liveloja-cartao-teste',null);return c&&c.last4?c:null;}
+const _openBuyOrig=openBuy,_buyProductOrig=buyProduct;
+function marcarComissaoAtual(){
+ if(!current)return;
+ const p=current.product,s=current.store;
+ current.afiliadoComissao=(curLive&&curLive.afiliado&&p.lojaOrigem)?(p.comissao||0):0;
+ current.foraLive=false;
+}
+openBuy=function(couponCode){_openBuyOrig(couponCode);marcarComissaoAtual();showSheet();};
+buyProduct=function(i,couponCode){_buyProductOrig(i,couponCode);marcarComissaoAtual();showSheet();};
+const _showSheetOrig=showSheet;
+showSheet=function(){
+ _showSheetOrig();
+ if(!current)return;
+ const s=current.store,p=current.product;
+ const mini=document.querySelector('#sheetBody .minilive');
+ if(mini&&current.foraLive)mini.innerHTML='<span class="dot" style="background:#ffd60a"></span>🛍️ Compra na loja '+esc(s.name)+' · fora de live, sem perder a venda';
+ /* Dados pré-salvos de teste: um toque e confirma (dá para editar) */
+ const bn=$('buyName'),ba=$('buyAddr'),bc=$('buyCity');
+ if(bn&&!bn.value)bn.value='Cliente de teste';
+ if(ba&&!ba.value)ba.value='Rua de teste, 123 — Centro';
+ if(bc&&!bc.value)bc.value='Cidade - UF · 00000-000';
+ /* Pix: QR Code de teste + copia e cola */
+ if(payMethod==='Pix'){
+  const code=$('pixCode');
+  if(code&&!$('pixQr')){
+   const wrap=document.createElement('div');wrap.className='qrbox';
+   wrap.innerHTML='<canvas id="pixQr" width="180" height="180" aria-label="QR Code Pix de teste"></canvas><span>QR Code Pix de teste<br>ou copie o código abaixo</span>';
+   code.parentNode.insertBefore(wrap,code);
+   desenharQrTeste($('pixQr'),code.value);
+  }
+ }
+ /* Cartão salvo de teste (só últimos 4 dígitos) */
+ if(payMethod==='Cartão'){
+  const salvo=cartaoSalvo();
+  const panel=document.querySelector('#sheetBody .paypanel');
+  if(panel&&!$('cardSavedBox')){
+   const box=document.createElement('div');box.id='cardSavedBox';
+   if(salvo){
+    box.innerHTML=`<label class="sfaccept" style="margin:4px 0 10px"><input type="checkbox" id="useSavedCard" checked>
+     <span>💳 <b>Cartão salvo •••• ${esc(salvo.last4)}</b> (teste) — pagar em um toque, sem digitar de novo.</span></label>
+     <p style="color:var(--mut);font-size:12.5px">Desmarque para digitar outro cartão. <button type="button" style="color:#ff8fa3;font-weight:800" onclick="apagarCartaoSalvo()">Apagar cartão salvo</button></p>`;
+   }else{
+    box.innerHTML=`<label class="sfaccept" style="margin:10px 0 2px"><input type="checkbox" id="saveCard">
+     <span>Salvar este cartão para comprar em um toque depois (teste: guardamos só os últimos 4 dígitos).</span></label>`;
+   }
+   panel.appendChild(box);
+  }
+ }
+ /* Comissão do afiliado / indicação visíveis, sem surpresa */
+ const note=document.querySelector('#sheetBody .note');
+ if(note&&!$('comissaoInfo')){
+  const linhas=[];
+  if(current.afiliadoComissao>0)linhas.push('🤝 <b>Publicidade:</b> o afiliado ganha comissão nesta venda ('+current.afiliadoComissao+'% = '+BRL(p.price*current.afiliadoComissao/100)+'). Vendido e enviado por <b>'+esc(p.lojaOrigem||s.name)+'</b>.');
+  if(indicadoPor())linhas.push('🔗 Compra pelo link de indicação <b>'+esc(indicadoPor())+'</b>: quem indicou ganha '+PCT_INDICACAO+'% ('+BRL(p.price*PCT_INDICACAO/100)+', teste).');
+  if(linhas.length){
+   const d=document.createElement('div');d.id='comissaoInfo';d.className='note';d.innerHTML=linhas.join('<br>');
+   note.parentNode.insertBefore(d,note);
+  }
+ }
+ const ghostBtn=document.querySelector('#sheetBody .sheetCta .ghost');
+ if(ghostBtn&&current.foraLive)ghostBtn.textContent='Voltar';
+};
+function apagarCartaoSalvo(){localStorage.removeItem('liveloja-cartao-teste');showSheet();toast('Cartão salvo apagado.');}
+const _confirmBuyOrig=confirmBuy;
+confirmBuy=function(){
+ const antes=store('liveloja-pedidos',[]).length;
+ const salvo=cartaoSalvo();
+ const usarSalvo=payMethod==='Cartão'&&salvo&&$('useSavedCard')&&$('useSavedCard').checked;
+ if(usarSalvo){
+  if($('cardNum'))$('cardNum').value='4242 4242 4242 '+salvo.last4;
+  if($('cardExp')&&!$('cardExp').value)$('cardExp').value=salvo.exp||'12/30';
+  if($('cardCvv')&&!$('cardCvv').value)$('cardCvv').value='123';
+ }
+ const querSalvar=payMethod==='Cartão'&&$('saveCard')&&$('saveCard').checked;
+ const numDigitado=($('cardNum')||{}).value?$('cardNum').value.replace(/\D/g,''):'';
+ const expDigitado=($('cardExp')||{}).value||'';
+ const compra=current?{...current}:null;
+ _confirmBuyOrig();
+ const depois=store('liveloja-pedidos',[]).length;
+ if(depois<=antes||!compra)return; /* não confirmou (faltou algo) */
+ if(querSalvar&&numDigitado.length>=4){
+  save('liveloja-cartao-teste',{last4:numDigitado.slice(-4),exp:expDigitado});
+  setTimeout(()=>toast('💳 Cartão salvo (teste): •••• '+numDigitado.slice(-4)+' — próxima compra em um toque.'),3400);
+ }
+ if(compra.afiliadoComissao>0){
+  const valor=Math.round(compra.product.price*compra.afiliadoComissao)/100;
+  const a=afiliadoState();
+  a.ganhos.unshift({valor,texto:'Comissão de afiliado · '+compra.product.name,date:new Date().toLocaleString('pt-BR')});
+  salvarAfiliado(a);
+  setTimeout(()=>toast('🤝 Comissão do afiliado (teste): '+BRL(valor)+' · a loja envia o produto.'),3400);
+ }
+ if(indicadoPor()){
+  const valor=Math.round(compra.product.price*PCT_INDICACAO)/100;
+  const g=store('liveloja-ganhos-indicacao',[]);
+  g.unshift({valor,texto:'Indicação '+indicadoPor()+' · '+compra.product.name,date:new Date().toLocaleString('pt-BR')});
+  save('liveloja-ganhos-indicacao',g);
+  setTimeout(()=>toast('🔗 Quem te indicou ganhou '+BRL(valor)+' nesta compra (teste).'),3400);
+ }
+ renderFavoritos();renderIndicacao();
+};
+
+/* ---------- Live de afiliado: imagens passando / produto na mão ---------- */
+let showcaseTimer=null;
+function pararShowcase(){clearInterval(showcaseTimer);showcaseTimer=null;}
+const _renderLiveRoomOrig=renderLiveRoom;
+renderLiveRoom=function(){
+ _renderLiveRoomOrig();
+ pararShowcase();
+ if(!curLive||!curLive.afiliado||curLive.real)return;
+ const s=storeOf(curLive),p=s.products[curLive.prod];
+ const selo=p.temProduto?'✅ Produto na mão':'🖼️ Apresentação pela loja';
+ $('stage').innerHTML=`<div class="showcase">
+   <div class="showcard">${p.img?`<img src="${p.img}" alt="">`:`<span class="showemoji">${esc(p.emoji||'🛍️')}</span>`}</div>
+   <div class="showname">${esc(p.name)}</div>
+   <div class="showselo">${selo} · vendido e enviado por ${esc(p.lojaOrigem||s.name)}</div>
+   <div class="showfala">🎙️ ${esc(curLive.afiliado.nome)} apresentando ao vivo · publicidade: ganho comissão nesta venda</div>
+  </div>`;
+ let zoom=false;
+ showcaseTimer=setInterval(()=>{
+  const card=document.querySelector('#stage .showcard');
+  if(!card){pararShowcase();return;}
+  zoom=!zoom;card.style.transform=zoom?'scale(1.07) rotate(-1deg)':'scale(1)';
+ },2800);
+};
+const _fecharLiveOrig=fecharLive;
+fecharLive=function(){pararShowcase();_fecharLiveOrig();};
+const _renderPinOrig=renderPin;
+renderPin=function(){
+ _renderPinOrig();
+ if(!curLive)return;
+ const s=storeOf(curLive),p=s.products[curLive.prod];if(!p)return;
+ const pin=$('pin');
+ const actions=pin.querySelector('.actions');
+ if(actions&&!pin.querySelector('.favpin')){
+  const b=document.createElement('button');
+  b.type='button';b.className='ctl favpin';b.innerHTML=isFav(s.id,p.id)?'❤️':'🤍';
+  b.title='Salvar nos favoritos para comprar depois';
+  b.onclick=e=>toggleFav(s.id,p.id,e);
+  actions.appendChild(b);
+ }
+ const pt=pin.querySelector('.pt span');
+ if(pt&&(p.tipo||p.variacoes)&&!pt.dataset.meta){
+  pt.dataset.meta='1';
+  pt.innerHTML+=`<br><span style="color:#ffe9a8">${esc(p.tipo||'')}${p.variacoes?' · '+esc(p.variacoes):''}</span>`;
+ }
+ if(curLive.afiliado&&p.lojaOrigem&&!pin.querySelector('.affbanner')){
+  const d=document.createElement('div');d.className='affbanner';
+  d.innerHTML='🤝 <b>Publicidade</b> · afiliado ganha '+(p.comissao||0)+'% ('+BRL(p.price*(p.comissao||0)/100)+') · '+(p.temProduto?'✅ produto na mão':'🖼️ apresentação pela loja')+' · vendido e enviado por <b>'+esc(p.lojaOrigem)+'</b>';
+  const act=pin.querySelector('.actions');
+  if(act)pin.insertBefore(d,act);else pin.appendChild(d);
+ }
+};
+
+/* ---------- Passar o dedo para cima/baixo pula de live ---------- */
+function pularLive(dir){
+ if(!curLive||curLive.host)return;
+ const reais=[...realLives.values()].map(x=>({real:true,code:x.code}));
+ const demos=lives.map(l=>({real:false,id:l.id}));
+ const lista=[...reais,...demos];
+ if(lista.length<2)return;
+ const atual=curLive.real?lista.findIndex(x=>x.real&&x.code===curLive.code):lista.findIndex(x=>!x.real&&x.id===curLive.id);
+ const prox=lista[((atual<0?0:atual)+dir+lista.length)%lista.length];
+ pararShowcase();closeSheet();
+ if(viewer)leaveViewer();
+ clearInterval(chatTimer);clearInterval(auctionTimer);auction=null;
+ if(prox.real)abrirLiveReal(prox.code);else abrirLive(prox.id);
+ toast(dir>0?'⬆️ Próxima live':'⬇️ Live anterior');
+}
+(function swipeLives(){
+ const el=$('v-live');if(!el)return;
+ let y0=null,x0=null;
+ el.addEventListener('touchstart',e=>{
+  if(!curLive||curLive.host||$('sheetWrap').classList.contains('on')){y0=null;return;}
+  if(e.target.closest('button,input,.pin,.chatbar,.side,.hostbar,.couponBanner')){y0=null;return;}
+  y0=e.changedTouches[0].clientY;x0=e.changedTouches[0].clientX;
+ },{passive:true});
+ el.addEventListener('touchend',e=>{
+  if(y0===null)return;
+  const dy=e.changedTouches[0].clientY-y0,dx=e.changedTouches[0].clientX-x0;
+  y0=null;
+  if(Math.abs(dy)>72&&Math.abs(dy)>Math.abs(dx)*1.4)pularLive(dy<0?1:-1);
+ },{passive:true});
+})();
+
+/* ---------- Ligações com as telas que já existem ---------- */
+const _goOrig=go;
+go=function(v){
+ _goOrig(v);
+ if(v==='atividade')renderFavoritos();
+ if(v==='conta'){renderFavoritos();renderIndicacao();}
+ if(v==='vender')renderAfiliadosLoja();
+};
+const _renderVenderOrig=renderVender;
+renderVender=function(){_renderVenderOrig();renderAfiliadosLoja();};
+const _salvarMinhaLojaOrig=salvarMinhaLoja;
+salvarMinhaLoja=function(){
+ _salvarMinhaLojaOrig();
+ if(minhaLoja)aplicarCfgAfiliado(minhaLoja);
+ renderAfiliadosLoja();
+};
+const _abrirFolhaVenderOrig=abrirFolhaVender;
+abrirFolhaVender=function(){
+ _abrirFolhaVenderOrig();
+ const btns=document.querySelector('#sheetBody .sibtns');
+ if(btns&&!$('btnAfiliadoFolha')){
+  const b=document.createElement('button');
+  b.id='btnAfiliadoFolha';b.className='cta gold';b.style.marginTop='12px';
+  b.textContent='🤝 Não tenho loja: quero ser afiliado (sem estoque)';
+  b.onclick=()=>abrirAfiliado();
+  btns.parentNode.insertBefore(b,btns.nextSibling);
+ }
+};
+shareLive=function(){
+ const base=curLive&&curLive.real?liveLink(curLive.code):location.origin+location.pathname;
+ const sep=base.includes('?')?'&':'?';
+ const t='Assista à live da '+storeOf(curLive).name+' na LiveLoja: '+base+sep+'ref='+meuCodigoIndicacao();
+ if(navigator.share)navigator.share({title:'LiveLoja',text:t}).catch(()=>{});
+ else copiarTexto(t).then(ok=>toast(ok?'Link copiado para enviar 📩 (com seu código de indicação)':t));
+};
+/* Foto do produto em fundo branco, qualidade boa para a busca/vitrine */
+lerFotoProduto=function(input){
+ const f=input.files&&input.files[0];if(!f)return;
+ const img=new Image();const url=URL.createObjectURL(f);
+ img.onload=()=>{try{
+   const c=document.createElement('canvas');c.width=640;c.height=640;
+   const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,640,640);
+   const esc2=Math.min(600/img.width,600/img.height);
+   const w=img.width*esc2,h=img.height*esc2;
+   ctx.drawImage(img,(640-w)/2,(640-h)/2,w,h);
+   prodImgDraft=c.toDataURL('image/jpeg',0.88);
+   toast('Foto do produto escolhida ✅ Fundo branco, pronta para a vitrine.');
+  }catch(e){toast('Não consegui ler essa foto 🙂');}
+  URL.revokeObjectURL(url);};
+ img.onerror=()=>{toast('Não consegui ler essa foto 🙂');URL.revokeObjectURL(url);};
+ img.src=url;
+};
+renderFavoritos();renderIndicacao();
+
 
 renderInteresses();
 initPullRefresh();
