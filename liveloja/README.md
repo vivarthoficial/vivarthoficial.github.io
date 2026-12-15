@@ -3,6 +3,10 @@
 Aplicativo brasileiro de vendas só por live, em teste. Abre no celular igual aplicativo.
 Endereço: https://vivarthoficial.github.io/liveloja/
 
+- **Logo nova (14/12/2026):** "LIVE LOJA" amarelo no preto, com play no i,
+  na entrada, no ícone da aba e no ícone do aplicativo (`icon.svg` +
+  manifest), a partir do arquivo original enviado, sem recompressão.
+
 ## Live de verdade (novo)
 
 A live agora funciona entre aparelhos de verdade, sem conta paga:
