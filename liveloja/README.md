@@ -650,3 +650,42 @@ dias" simulam os prazos e há um pedido **EXEMPLO** para testar tudo.
   Honesto: no lançamento, o placar deve ser calculado no servidor
   (banco), com limite anti-spam de corações por pessoa; aqui ele
   já roda igual no aparelho, com os números anunciados pela live.
+
+## Auditoria e melhorias (15/12/2026)
+
+- Conferência parte por parte: entrada, início/feed, busca,
+  categorias, live, contagem, corações/ranking, compra, vender,
+  cadastros, afiliado, conta, atividade, favoritos, patrocinado e
+  métricas. Sintaxe do JavaScript e das imagens conferida, lógica
+  pura testada em Node e página servida localmente com resposta 200
+  para página, imagens e manifest.
+- **Entrada honesta:** saíram os botões que fingiam login com
+  Google/Facebook antes das contas oficiais existirem; agora são
+  "Criar conta grátis", "Conhecer as lives" e "Entrar com e-mail",
+  com Termos e Privacidade clicáveis abrindo o resumo legal.
+- **Mais rápido no celular:** imagens 3D das categorias otimizadas
+  de 582 KB para 435 KB (`catimg.js` versionado para furar cache) e
+  MQTT carregando sob demanda, com versão fixa e reserva, sem
+  bloquear a primeira tela.
+- **Não quebra fácil:** salvar no aparelho não derruba o fluxo se o
+  armazenamento encher, preço inválido não quebra a tela, listas
+  salvas corrompidas são descartadas com segurança e foto gigante
+  ou que não é imagem é recusada com aviso.
+- **Acessibilidade e toque:** campos com rótulo associado e
+  autocomplete, foco visível na busca, Escape fecha camadas no
+  computador, foco entra na folha e volta ao fechar, alvos de toque
+  maiores, contraste do botão principal reforçado, respiro inferior
+  com safe-area e fonte dos campos em 16 px para o iPhone não dar
+  zoom sozinho.
+- **Textos no padrão de verdade:** selos vazios não aparecem mais,
+  chamada de afiliado diz "comissão por venda confirmada, sem ganho
+  garantido" e a compra protegida é descrita como operação oficial,
+  sem fingir pagamento já ativo. Pix fictício antigo foi neutralizado
+  para nunca voltar a ser gerado.
+- **PWA/compartilhamento:** manifest completo em pt-BR e metadados
+  de compartilhamento; domínio canônico e imagem absoluta ficam para
+  quando o domínio próprio existir. Sem service worker por enquanto,
+  para ninguém ficar preso em versão velha.
+- Continua pendente do dono/backend, sem fingir: ligar Supabase,
+  gateway com split/escrow, login oficial, push com app fechado,
+  servidor de live em escala e percentuais finais.
