@@ -550,6 +550,12 @@ body.paying .chat p:nth-last-child(n+3){display:none}
 .sfcat .catimg{width:66px;height:66px}
 .interesses button{display:inline-flex;align-items:center;gap:7px}
 .interesses button svg{width:23px;height:23px}
+/* Lives de vitrine no feed: capas no padrão novo de imagens, sem emoji */
+.thumbLive .coverimg{width:74%;height:74%;z-index:1;filter:drop-shadow(0 16px 26px #000a)}
+.livecard .who .av .catimg,.pin .thumb .catimg,.prod .thumb .catimg,.feedcard .thumb .catimg{width:100%;height:100%}
+.stage .coverimg{width:min(64vw,310px);height:auto;z-index:1;filter:drop-shadow(0 20px 38px #000a);animation:float 3.5s ease-in-out infinite}
+#liveAv .catimg{width:100%;height:100%}
+.profhead .profav .catimg{width:100%;height:100%}
 </style>
 </head>
 <body>
@@ -592,7 +598,7 @@ body.paying .chat p:nth-last-child(n+3){display:none}
     <div class="sec"><h2><span class="livedot"></span>Ao vivo agora</h2></div>
     <div class="grid" id="gridReal"></div>
     <div id="semReal"></div>
-    <div id="grid" style="display:none"></div>
+    <div class="grid" id="grid"></div>
     <div id="semResultado"></div>
     <div class="sec"><h2>Lojas para comprar</h2><span class="teste">AO VIVO PRIMEIRO</span></div>
     <div id="lojasGrid" class="lojagrid"></div>
@@ -5098,7 +5104,16 @@ renderHome=function(){
    <b>${esc(x.title)}</b><span>${esc(llFmtQuando(x.when))}</span>
    <button onclick="toggleLembrete('${x.id}')">${lembretes.includes(x.id)?'🔔 Lembrete salvo':'Lembrar-me'}</button></div>`).join('')
   :'<div class="empty" style="padding:22px 14px">Nenhuma live agendada agora.<br>Siga uma loja para saber quando ela entrar ao vivo.</div>';
- const grid=$('grid');if(grid)grid.style.display='none';
+ const grid=$('grid'),gridReal=$('gridReal');
+ if(grid){
+  grid.style.display=grid.children.length?'grid':'none';
+  grid.style.marginTop=(grid.children.length&&gridReal&&gridReal.children.length)?'20px':'0';
+ }
+ /* Com live no feed (de verdade ou de vitrine), some o aviso de vazio. */
+ if((grid&&grid.children.length)||(gridReal&&gridReal.children.length)){
+  if($('semReal'))$('semReal').innerHTML='';
+  if($('semResultado'))$('semResultado').innerHTML='';
+ }else if($('semReal'))$('semReal').innerHTML='';
 };
 const _renderAvisosProd=renderAvisos;
 renderAvisos=function(){
@@ -5135,6 +5150,174 @@ window.addEventListener('popstate',()=>{
  llExitArmed=true;
  try{history.back();}catch(e){}
 });
+/* ===== Lives de vitrine no feed (15/12/2026) =====
+   A pedido do Maicon: o feed sempre tem lives rolando, para dar a
+   ideia de como vai ficar de verdade. São lojas de vitrine isoladas:
+   aparecem só no feed (e na sala da live ao tocar), com capas no
+   padrão novo de imagens, sem emoji e sem contagem inventada de
+   espectadores. Não entram em "Lojas para comprar", em Vender nem no
+   catálogo de afiliados, e não registram pedido: a venda abre junto
+   com o pagamento oficial. O resto segue em padrão de verdade. */
+const VITRINE_STORES=[
+ {id:'vitrine-beleza',name:'Beleza ao Vivo',cat:'beleza',color:'#e5487c',vitrine:true,aceitaAfiliados:false,comissaoAfiliado:0,bio:'Skincare, maquiagem e perfumes apresentados ao vivo.',products:[
+  {id:'vb1',name:'Kit skincare completo',price:149.90,bg:'#3a0714',tipo:'Skincare',variacoes:'Kit completo',palavras:'skincare pele creme kit beleza'},
+  {id:'vb2',name:'Batom matte longa duração',price:39.90,bg:'#3a0714',tipo:'Maquiagem',variacoes:'Várias cores',palavras:'batom maquiagem boca matte'},
+  {id:'vb3',name:'Perfume floral 50 ml',price:119.90,bg:'#2c073a',tipo:'Perfume',variacoes:'50 ml',palavras:'perfume fragrancia floral cheiro'}]},
+ {id:'vitrine-tenis',name:'Tênis & Estilo',cat:'tenis',color:'#e8112d',vitrine:true,aceitaAfiliados:false,comissaoAfiliado:0,bio:'Tênis de corrida e casual, com numeração completa.',products:[
+  {id:'vt1',name:'Tênis de corrida leve',price:299.90,bg:'#2c0a10',tipo:'Tênis',variacoes:'34 a 43',palavras:'tenis calcado corrida esporte sapato'},
+  {id:'vt2',name:'Tênis casual branco',price:249.90,bg:'#10202c',tipo:'Tênis',variacoes:'34 a 43',palavras:'tenis calcado casual branco sapato'}]},
+ {id:'vitrine-casa',name:'Casa Viva',cat:'casa',color:'#37b868',vitrine:true,aceitaAfiliados:false,comissaoAfiliado:0,bio:'Plantas, decoração e utilidades para a casa.',products:[
+  {id:'vc1',name:'Planta decorativa com vaso',price:79.90,bg:'#073a1e',tipo:'Casa e jardim',variacoes:'Vaso incluso',palavras:'planta vaso casa jardim decoracao'},
+  {id:'vc2',name:'Kit de jardinagem completo',price:99.90,bg:'#0d2c2c',tipo:'Casa e jardim',variacoes:'5 peças',palavras:'jardinagem jardim planta casa'}]},
+ {id:'vitrine-relogios',name:'Relógios Prime',cat:'relogios',color:'#d4af37',vitrine:true,aceitaAfiliados:false,comissaoAfiliado:0,bio:'Relógios clássicos e esportivos ao vivo.',products:[
+  {id:'vr1',name:'Relógio de pulso clássico',price:399.90,bg:'#3a3207',tipo:'Relógio',variacoes:'Pulseira de couro',palavras:'relogio pulso classico couro'},
+  {id:'vr2',name:'Relógio esportivo digital',price:279.90,bg:'#07263a',tipo:'Relógio',variacoes:'À prova de água',palavras:'relogio esportivo digital pulso'}]},
+ {id:'vitrine-games',name:'Games Brasil',cat:'games',color:'#7c4dff',vitrine:true,aceitaAfiliados:false,comissaoAfiliado:0,bio:'Controles, fones e acessórios gamer.',products:[
+  {id:'vg1',name:'Controle sem fio',price:349.90,bg:'#1d1038',tipo:'Videogame',variacoes:'Sem fio',palavras:'controle videogame game joystick'},
+  {id:'vg2',name:'Fone gamer com microfone',price:199.90,bg:'#101828',imgCat:'eletronicos',tipo:'Fone',variacoes:'Com microfone',palavras:'fone headset gamer microfone eletronico'}]},
+ {id:'vitrine-moda',name:'Moda em Live',cat:'moda',color:'#ff7aa8',vitrine:true,aceitaAfiliados:false,comissaoAfiliado:0,bio:'Roupas e bolsas com provador ao vivo.',products:[
+  {id:'vm1',name:'Vestido midi estampado',price:179.90,bg:'#38101f',tipo:'Roupa',variacoes:'P, M e G',palavras:'vestido roupa moda feminina midi'},
+  {id:'vm2',name:'Bolsa transversal',price:159.90,bg:'#10202c',imgCat:'bolsas',tipo:'Bolsa',variacoes:'Alça regulável',palavras:'bolsa transversal moda acessorio'}]},
+ {id:'vitrine-pet',name:'Pet Feliz',cat:'pet',color:'#9b5de5',vitrine:true,aceitaAfiliados:false,comissaoAfiliado:0,bio:'Ração, brinquedos e cuidados para o seu pet.',products:[
+  {id:'vp1',name:'Ração premium 10 kg',price:189.90,bg:'#241038',tipo:'Pet',variacoes:'10 kg',palavras:'racao pet cachorro gato comida'},
+  {id:'vp2',name:'Brinquedo interativo pet',price:49.90,bg:'#2c1a07',tipo:'Pet',variacoes:'Para cães e gatos',palavras:'brinquedo pet cachorro gato'}]},
+ {id:'vitrine-joias',name:'Joias & Brilho',cat:'joias',color:'#d4af37',vitrine:true,aceitaAfiliados:false,comissaoAfiliado:0,bio:'Anéis, colares e brincos apresentados de perto.',products:[
+  {id:'vj1',name:'Anel dourado com pedra',price:229.90,bg:'#2c2107',tipo:'Joia',variacoes:'Numeração 14 a 24',palavras:'anel joia dourado pedra'},
+  {id:'vj2',name:'Colar ponto de luz',price:149.90,bg:'#1c1030',tipo:'Joia',variacoes:'Corrente 45 cm',palavras:'colar joia ponto de luz corrente'}]}];
+const VITRINE_LIVES=[
+ {id:801,store:'vitrine-beleza',title:'Skincare e maquiagem ao vivo, tirando dúvidas',viewers:0,prod:0,fmt:'Comprar agora',vitrine:true},
+ {id:802,store:'vitrine-tenis',title:'Tênis de corrida: qual numeração escolher',viewers:0,prod:0,fmt:'Comprar agora',vitrine:true},
+ {id:803,store:'vitrine-casa',title:'Plantas e decoração para deixar a casa viva',viewers:0,prod:0,fmt:'Comprar agora',vitrine:true},
+ {id:804,store:'vitrine-relogios',title:'Relógios clássicos de perto, detalhe por detalhe',viewers:0,prod:0,fmt:'Comprar agora',vitrine:true},
+ {id:805,store:'vitrine-games',title:'Controle e fone gamer ao vivo, som de perto',viewers:0,prod:0,fmt:'Comprar agora',vitrine:true},
+ {id:806,store:'vitrine-moda',title:'Provador ao vivo: vestido midi e bolsa',viewers:0,prod:0,fmt:'Comprar agora',vitrine:true},
+ {id:807,store:'vitrine-pet',title:'Cuidados com o pet: ração e brinquedos',viewers:0,prod:0,fmt:'Comprar agora',vitrine:true},
+ {id:808,store:'vitrine-joias',title:'Joias de perto: anel e colar ponto de luz',viewers:0,prod:0,fmt:'Comprar agora',vitrine:true}];
+function vitrineStore(id){return VITRINE_STORES.find(s=>s.id===id);}
+const _storeOfVitrine=storeOf;
+storeOf=function(l){return _storeOfVitrine(l)||vitrineStore(l&&l.store);};
+lives.push(...VITRINE_LIVES);
+function vitrineCardHTML(l){
+ const s=vitrineStore(l.store),p=s.products[l.prod]||s.products[0];
+ return `<div class="livecard" role="button" tabindex="0" onclick="abrirLive(${l.id})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirLive(${l.id})}">
+  <span class="who"><span class="av" style="background:#fff">${catImg(s.cat)}</span>${esc(s.name)}</span>
+  <span class="thumbLive" style="background:radial-gradient(120% 95% at 50% 18%,${p.bg},#000 78%)">
+    <span class="glow" style="background:${s.color}"></span>${catImg(p.imgCat||s.cat,'catimg coverimg')}
+    <span class="viewers">● AO VIVO</span>
+    <span class="fmt">Comprar agora</span>
+  </span>
+  <h3>${esc(l.title)}</h3>
+  <p><b>${esc(catName(s.cat))}</b>${seguindo.includes(s.id)?' · seguindo':''} · ${esc(p.name)}${p.variacoes?' · '+esc(p.variacoes):''} · ${BRL(p.price)}</p>
+ </div>`;
+}
+const _liveCardHTMLVitrine=liveCardHTML;
+liveCardHTML=function(l,real){return l&&l.vitrine?vitrineCardHTML(l):_liveCardHTMLVitrine(l,real);};
+const _renderRealVitrine=renderReal;
+renderReal=function(){
+ _renderRealVitrine();
+ const g=$('grid');
+ if(((g&&g.children.length)||($('semResultado')&&$('semResultado').innerHTML))&&$('semReal'))
+  $('semReal').innerHTML='';
+};
+const _renderCatsVitrine=renderCats;
+renderCats=function(){
+ _renderCatsVitrine();
+ document.querySelectorAll('#catgrid .catcard').forEach((card,i)=>{
+  const c=CATS[i];if(!c)return;
+  const tem=VITRINE_LIVES.some(l=>{const s=vitrineStore(l.store);return s&&s.cat===c.id;});
+  const v=card.querySelector('.catview');
+  if(tem&&v&&!v.classList.contains('on')){
+   v.classList.add('on');v.innerHTML='<span class="dot"></span>Live no feed';
+  }
+ });
+};
+const _startChatVitrine=startChat;
+startChat=function(){
+ if(curLive&&(curLive.vitrine||!chats.length)){
+  clearInterval(chatTimer);$('chat').innerHTML='';
+  pushChat('LiveLoja','Bem-vindo à live! Pergunte sobre o produto em destaque.');
+  return;
+ }
+ _startChatVitrine();
+};
+function vitrineComprar(){
+ toast('🛍️ As vendas abrem junto com o pagamento oficial. Por enquanto, assista e conheça os produtos.');
+}
+const _openBuyVitrine=openBuy;
+openBuy=function(couponCode){
+ if(curLive&&curLive.vitrine){vitrineComprar();return;}
+ _openBuyVitrine(couponCode);
+};
+const _buyProductVitrine=buyProduct;
+buyProduct=function(i,couponCode){
+ if(curLive&&curLive.vitrine){vitrineComprar();return;}
+ _buyProductVitrine(i,couponCode);
+};
+const _comprarDaLojaVitrine=comprarDaLoja;
+comprarDaLoja=function(sid,pid){
+ if(vitrineStore(sid)){vitrineComprar();return;}
+ _comprarDaLojaVitrine(sid,pid);
+};
+const _renderLiveRoomVitrine=renderLiveRoom;
+renderLiveRoom=function(){
+ _renderLiveRoomVitrine();
+ if(!curLive||!curLive.vitrine)return;
+ const s=vitrineStore(curLive.store),p=s.products[curLive.prod];
+ $('stage').style.background=`radial-gradient(120% 90% at 50% 20%,${p.bg},#000 78%)`;
+ $('stage').innerHTML=`<div class="glow" style="background:${s.color}"></div><div class="ring"></div>${catImg(p.imgCat||s.cat,'catimg coverimg')}`;
+ $('liveAv').innerHTML=catImg(s.cat);$('liveAv').style.background='#fff';
+ $('liveStore').textContent=s.name;
+ $('liveViewers').textContent='● AO VIVO';
+ if(!curLive._entrou){curLive._entrou=true;$('likes').textContent='0';}
+};
+const _renderPinVitrine=renderPin;
+renderPin=function(){
+ _renderPinVitrine();
+ if(!curLive||!curLive.vitrine)return;
+ const s=vitrineStore(curLive.store),p=s.products[curLive.prod];
+ const thumb=document.querySelector('#pin .thumb');
+ if(thumb){thumb.innerHTML=catImg(p.imgCat||s.cat);thumb.style.background='#fff';}
+ const fav=document.querySelector('#pin .favpin');if(fav)fav.remove();
+ const buy=document.querySelector('#pin .buy');
+ if(buy)buy.onclick=vitrineComprar;
+};
+function vitrineSeguir(sid){
+ const s=vitrineStore(sid);if(!s)return;
+ seguindo=seguindo.includes(sid)?seguindo.filter(x=>x!==sid):[...seguindo,sid];
+ save('liveloja-seguindo',seguindo);
+ toast(seguindo.includes(sid)?'Você está seguindo '+s.name+' ❤️':'Você deixou de seguir '+s.name);
+ renderHome();renderAvisos();loadAccount();
+ if($('sheetWrap').classList.contains('on'))abrirPerfilLoja(sid);
+ else if(curLive&&curLive.vitrine)renderLiveRoom();
+}
+const _abrirPerfilLojaVitrine=abrirPerfilLoja;
+abrirPerfilLoja=function(sid){
+ const s=vitrineStore(sid);
+ if(!s){_abrirPerfilLojaVitrine(sid);return;}
+ const live=VITRINE_LIVES.find(l=>l.store===sid);
+ $('sheetBody').innerHTML=`
+  <div class="profhead">
+   <span class="profav" style="background:#fff">${catImg(s.cat)}</span>
+   <div style="min-width:0"><h3 style="margin:0">${esc(s.name)}</h3>
+   <p style="color:var(--mut);font-size:13px;margin:3px 0">${esc(catName(s.cat))} · <b style="color:#ff5c7a">● em live agora</b></p>
+   <p style="font-size:13.5px;line-height:1.5">${esc(s.bio||'')}</p></div>
+  </div>
+  <button class="cta gold" onclick="vitrineSeguir('${s.id}')">${seguindo.includes(s.id)?'Seguindo ✓':'❤️ Seguir loja'}</button>
+  ${live?`<button class="cta" onclick="closeSheet();abrirLive(${live.id})">🔴 Assistir à live agora</button>`:''}
+  <div class="sec"><h2>🛍️ Produtos da live</h2></div>
+  <div class="feedgrid">${s.products.map(p=>`
+   <div class="feedcard">
+    <div class="thumb" style="background:#fff">${catImg(p.imgCat||s.cat)}</div>
+    <b>${esc(p.name)}</b>
+    <span>${esc(p.tipo||catName(s.cat))}${p.variacoes?' · '+esc(p.variacoes):''}</span>
+    <b style="margin-top:4px">${BRL(p.price)}</b>
+   </div>`).join('')}</div>
+  <p class="note">As vendas desta loja abrem junto com o pagamento oficial da LiveLoja.</p>
+  <button class="ghost" onclick="closeSheet()">${curLive?'Voltar para a live':'Voltar'}</button>`;
+ $('sheetWrap').classList.add('on');
+ if(curLive){$('sheetWrap').classList.add('paying');document.body.classList.add('paying');}
+};
+renderCats();
 renderHome();renderAvisos();
 </script>
 </body>

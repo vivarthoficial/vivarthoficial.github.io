@@ -1,6 +1,6 @@
 # LiveLoja
 
-Aplicativo brasileiro de vendas só por live. Abre no celular igual aplicativo, em padrão de verdade: sem lojas, lives, seguidores ou cobranças inventadas.
+Aplicativo brasileiro de vendas só por live. Abre no celular igual aplicativo, em padrão de verdade: sem seguidores ou cobranças inventadas, com lives de vitrine só no feed para mostrar como vai ficar.
 Endereço: https://vivarthoficial.github.io/liveloja/
 
 - **Logo nova (14/12/2026):** "LIVE LOJA" amarelo no preto, com play no i,
@@ -400,9 +400,11 @@ dias" simulam os prazos e há um pedido **EXEMPLO** para testar tudo.
 ## Padrão de verdade e o que falta ligar (15/12/2026)
 
 - Interface sem selos ou textos de "teste/exemplo/demonstração".
-  Só aparecem a Vivarth (produtos e preços reais), a loja cadastrada
-  pelo usuário, lives reais abertas no aparelho e lives agendadas
-  pelo usuário. Nada de loja, live, seguidor ou venda inventada.
+  Nas telas de verdade só aparecem a Vivarth (produtos e preços
+  reais), a loja cadastrada pelo usuário, lives reais abertas no
+  aparelho e lives agendadas pelo usuário. Nada de seguidor ou
+  venda inventada. Exceção pedida pelo Maicon: lives de vitrine
+  rolando no feed, isoladas do resto (ver seção própria abaixo).
 - **Botão voltar do celular:** fecha folha/cadastro, sai da live,
   volta ao início e só sai do aplicativo na tela inicial. Quem está
   ao vivo recebe aviso antes de encerrar sem querer.
@@ -449,3 +451,18 @@ dias" simulam os prazos e há um pedido **EXEMPLO** para testar tudo.
   cores vivas) — sem emoji e sem copiar imagens de outro aplicativo.
   O mesmo padrão aparece na grade de categorias, no carrossel da folha
   "Você quer vender?", no cadastro de vendedor e nos interesses.
+
+## Lives de vitrine no feed (15/12/2026)
+
+- A pedido do Maicon, o feed volta a ter lives rolando, para sempre
+  dar a ideia de como vai ficar de verdade: 8 lives de vitrine
+  (beleza, tênis, casa, relógios, games, moda, pet e joias), com
+  capas e produtos no padrão novo de imagens próprias, sem emoji.
+- Tocar numa live de vitrine abre a sala da live com produto em
+  destaque, chat de boas-vindas e perfil da loja de vitrine.
+- Isolamento: as lojas de vitrine não entram em "Lojas para
+  comprar", em Vender nem no catálogo de afiliados; não têm
+  contagem inventada de espectadores (só o selo "AO VIVO") e não
+  registram pedido — tocar em Comprar avisa que as vendas abrem
+  junto com o pagamento oficial. O resto segue em padrão de
+  verdade, sem "teste/exemplo" escrito nas outras telas.
