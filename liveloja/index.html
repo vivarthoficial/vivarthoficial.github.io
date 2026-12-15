@@ -10,7 +10,7 @@
 <link rel="icon" id="favicon" href="">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-:root{--red:#ff2e4d;--gold:#d4af37;--card:#171717;--line:#262626;--mut:#a8a8a8}
+:root{--red:#ff2e4d;--gold:#ffd60a;--card:#171717;--line:#262626;--mut:#a8a8a8}
 html,body{height:100%;overflow:hidden;background:#000;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
 input,select{font:inherit;width:100%;padding:13px 14px;border-radius:12px;border:1px solid #333;background:#1c1c1c;color:#fff;margin:6px 0 14px}
@@ -54,31 +54,31 @@ h1{font-size:26px;margin:8px 0 4px}.sub{color:var(--mut);font-size:14px;margin-b
 .interesses{display:flex;flex-wrap:wrap;gap:9px;margin:8px 0 20px}
 .interesses button{background:#1e1e1e;border:1.5px solid #333;color:#fff;border-radius:99px;padding:11px 16px;font-weight:700}
 .interesses button.sel{background:#fff;color:#000;border-color:#fff}
-.topbar{display:flex;gap:9px;align-items:center;margin-bottom:14px}
-.search{flex:1;display:flex;align-items:center;gap:8px;background:#191919;border:1px solid #2b2b2b;border-radius:99px;padding:0 15px}
-.search input{border:0;background:none;margin:0;padding:12px 0;font-size:15px}
+.topbar{display:flex;gap:10px;align-items:center;margin-bottom:16px}
+.search{flex:1;display:flex;align-items:center;gap:9px;background:#111;border:1.5px solid #3d3d3d;border-radius:99px;padding:0 17px;min-height:52px}
+.search input{border:0;background:none;margin:0;padding:14px 0;font-size:16px}
 .search input:focus{outline:none}
-.iconbtn{width:42px;height:42px;flex:none;border-radius:50%;background:#191919;border:1px solid #2b2b2b;display:grid;place-items:center;font-size:19px;position:relative}
-.iconbtn .dot{position:absolute;top:7px;right:8px;width:9px;height:9px;background:var(--red);border-radius:50%}
-.iconbtn.gold{background:var(--gold);border-color:var(--gold)}
+.iconbtn{width:44px;height:44px;flex:none;border-radius:50%;background:transparent;border:0;display:grid;place-items:center;font-size:24px;position:relative;color:#fff}
+.iconbtn .dot{position:absolute;top:5px;right:6px;width:10px;height:10px;background:#ff5c8a;border-radius:50%;border:2px solid #000}
+.iconbtn.gold{background:var(--gold);color:#000;font-size:22px}
 .tiles{display:flex;gap:10px;overflow-x:auto;touch-action:pan-x pan-y;margin:2px -16px 14px;padding:0 16px 6px;scrollbar-width:none}
 .tiles::-webkit-scrollbar{display:none}
-.tile{flex:none;width:104px;height:118px;border-radius:16px;background:#171717;border:1.5px solid #2b2b2b;color:#fff;padding:11px 9px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-size:13px;font-weight:700;text-align:center}
-.tile .em{font-size:40px}
-.tile.sel{border-color:#fff;background:#202020}
-.tile.light{background:#e8e8e8;color:#000}
+.tile{flex:none;width:112px;height:130px;border-radius:18px;background:#1b1b1b;border:1.5px solid #2b2b2b;color:#fff;padding:13px 9px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-size:13.5px;font-weight:700;text-align:center;line-height:1.25}
+.tile .em{font-size:48px;line-height:1.1}
+.tile.sel{border:2.5px solid #fff;background:#232323}
+.tile.light{background:#f2f2f2;color:#000}
 .sec{display:flex;align-items:center;justify-content:space-between;margin:16px 0 11px}
 .sec h2{font-size:19px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px}
 .livecard{text-align:left;color:#fff;padding:0;min-width:0}
-.livecard .who{display:flex;align-items:center;gap:7px;margin-bottom:7px;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden}
+.livecard .who{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden}
 .av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:14px;flex:none;border:2px solid var(--red)}
-.thumbLive{position:relative;border-radius:16px;aspect-ratio:4/5;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.thumbLive{position:relative;border-radius:18px;aspect-ratio:4/5;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#1b1b1b}
 .thumbLive .glow{position:absolute;width:130%;height:65%;border-radius:50%;filter:blur(46px);opacity:.55}
 .thumbLive .big{font-size:76px;z-index:1;filter:drop-shadow(0 14px 28px #000a)}
-.viewers{position:absolute;top:9px;left:9px;z-index:2;background:var(--red);color:#fff;font-size:12px;font-weight:800;border-radius:7px;padding:4px 8px}
+.viewers{position:absolute;top:10px;left:10px;z-index:2;background:#e8112d;color:#fff;font-size:13px;font-weight:900;border-radius:8px;padding:5px 9px;letter-spacing:.2px}
 .fmt{position:absolute;left:9px;bottom:9px;z-index:2;background:#000b;font-size:11px;font-weight:800;border-radius:7px;padding:4px 8px}
-.livecard h3{font-size:15px;line-height:1.3;margin:8px 0 3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.livecard h3{font-size:14.5px;font-weight:800;text-transform:uppercase;line-height:1.3;margin:9px 0 3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .livecard p{font-size:12.5px;color:var(--mut);line-height:1.4}
 .livecard p b{color:#7ab8ff;font-weight:600}
 .soon{display:flex;gap:12px;overflow-x:auto;touch-action:pan-x pan-y;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
@@ -101,58 +101,60 @@ h1{font-size:26px;margin:8px 0 4px}.sub{color:var(--mut);font-size:14px;margin-b
 .stage .ring{position:absolute;width:260px;height:260px;border:2px solid #ffffff33;border-radius:50%;animation:pulse 4s ease-in-out infinite}
 .liveTop{position:absolute;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;gap:9px;padding:calc(12px + env(safe-area-inset-top)) 14px 22px;background:linear-gradient(#000d,transparent)}
 .liveTop .who{flex:1;min-width:0}
-.liveTop .who b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.liveTop .who b{display:block;font-size:17px;font-weight:800;text-shadow:0 1px 6px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .liveTop .who span{font-size:12px;color:#ddd}
-.follow{background:var(--red);color:#fff;font-weight:800;border-radius:99px;padding:9px 15px;font-size:13px}
-.follow.on{background:#ffffff33}
-.closeLive{width:38px;height:38px;border-radius:50%;background:#0009;font-size:18px;display:grid;place-items:center}
+.follow{background:var(--gold);color:#000;font-weight:900;border-radius:99px;padding:10px 18px;font-size:14px;flex:none}
+.follow.on{background:#ffffff40;color:#fff}
+.closeLive{width:38px;height:38px;border-radius:50%;background:transparent;font-size:20px;display:grid;place-items:center;flex:none;text-shadow:0 1px 6px #000}
 .aovivo{background:var(--red);font-weight:800;font-size:12px;letter-spacing:1px;padding:5px 10px;border-radius:7px;display:inline-flex;gap:6px;align-items:center}
 .aovivo i{width:8px;height:8px;background:#fff;border-radius:50%;animation:blink 1.2s infinite}
 @keyframes blink{50%{opacity:.25}}
 .badge{position:absolute;top:calc(76px + env(safe-area-inset-top));left:14px;z-index:5;display:flex;gap:8px;align-items:center}
-.viewers2{background:#0009;padding:5px 10px;border-radius:7px;font-size:12px;font-weight:700}
-.side{position:absolute;right:8px;bottom:calc(var(--pinH,104px) + 70px);z-index:6;display:flex;flex-direction:column;gap:14px;align-items:center}
-.side button{color:#fff;font-size:26px;display:flex;flex-direction:column;align-items:center;gap:2px;text-shadow:0 2px 8px #000}
-.side small{font-size:11px;font-weight:700}
-.chat{position:absolute;left:12px;right:78px;bottom:calc(var(--pinH,104px) + 66px);z-index:5;display:flex;flex-direction:column;gap:5px;pointer-events:none;max-height:32dvh;overflow:hidden;justify-content:flex-end}
-.chat p{font-size:13.5px;text-shadow:0 1px 4px #000,0 0 10px #000a;animation:chatin .35s ease-out;line-height:1.35;width:fit-content;max-width:100%;overflow-wrap:anywhere}
+.viewers2{background:#e8112d;color:#fff;padding:6px 10px;border-radius:8px;font-size:13px;font-weight:900;flex:none}
+.side{position:absolute;right:7px;bottom:calc(var(--pinH,104px) + 92px);z-index:6;display:flex;flex-direction:column;gap:16px;align-items:center}
+.side button{color:#fff;font-size:28px;display:flex;flex-direction:column;align-items:center;gap:2px;text-shadow:0 2px 8px #000}
+.side small{font-size:11.5px;font-weight:700}
+.chat{position:absolute;left:12px;right:84px;bottom:calc(var(--pinH,104px) + 88px);z-index:5;display:flex;flex-direction:column;gap:5px;pointer-events:none;max-height:32dvh;overflow:hidden;justify-content:flex-end}
+.chat p{font-size:14px;font-weight:600;text-shadow:0 1px 4px #000,0 0 10px #000a;animation:chatin .35s ease-out;line-height:1.35;width:fit-content;max-width:100%;overflow-wrap:anywhere;display:flex;gap:8px;align-items:flex-start}
 .chat p:nth-last-child(n+4){opacity:.62}.chat p:nth-last-child(n+6){opacity:.34}
 @keyframes chatin{from{opacity:0;transform:translateY(14px)}}
-.chat b{color:#e8e8e8;font-weight:700;margin-right:2px}
+.chat b{color:#d8d8d8;font-weight:700;font-size:12.5px;display:block}
+.chat .chatav{width:34px;height:34px;border-radius:50%;background:#ffd60a;color:#000;font-weight:900;font-size:15px;display:grid;place-items:center;flex:none;text-shadow:none}
+.chat .cbody{min-width:0}
 @keyframes in{from{opacity:0;transform:translateY(8px)}}
 .liveInfo{display:none}
 .liveInfo h2{font-size:18px;text-shadow:0 2px 10px #000}
-.pin{position:absolute;left:10px;width:min(322px,calc(100% - 84px));bottom:calc(62px + env(safe-area-inset-bottom));z-index:7;background:#fffffff2;color:#000;border-radius:15px;padding:9px;box-shadow:0 10px 28px #0008;animation:pinin .3s ease-out}
+.pin{position:absolute;left:0;right:0;bottom:0;z-index:7;background:linear-gradient(transparent,#000d 26%);color:#fff;padding:26px 14px calc(12px + env(safe-area-inset-bottom));animation:pinin .3s ease-out}
 @keyframes pinin{from{opacity:0;transform:translateY(10px)}}
 .pin .toprow{display:flex;gap:11px;align-items:center}
-.pin .thumb{width:58px;height:58px;border-radius:11px;display:grid;place-items:center;font-size:30px;flex:none;overflow:hidden}
+.pin .thumb{width:74px;height:74px;border-radius:13px;display:grid;place-items:center;font-size:38px;flex:none;overflow:hidden;background:#fff}
 .thumb img,.av img{width:100%;height:100%;object-fit:cover;display:block}
 .av{overflow:hidden}
 .pin .pt{flex:1;min-width:0}
-.pin .pt b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13.5px;line-height:1.25}
-.pin .pt span{font-size:12px;color:#555}
-.pin .price{font-weight:900;font-size:17px;color:#c40f31;display:inline-block;margin-right:7px}
-.pin .count{font-size:11px;font-weight:800;color:#666;background:#eee;border-radius:99px;padding:2px 8px;vertical-align:2px}
-.pin .actions{display:flex;gap:7px;margin-top:8px;align-items:stretch}
-.pin .ctl{flex:none;width:40px;background:#111;color:#fff;font-weight:900;font-size:17px;border-radius:11px;display:grid;place-items:center;padding:0}
+.pin .pt b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:16.5px;font-weight:800;line-height:1.25;text-shadow:0 1px 6px #000}
+.pin .pt span{font-size:12.5px;color:#e5e5e5}
+.pin .price{font-weight:900;font-size:19px;color:#fff;display:inline-block;margin-right:7px;text-shadow:0 1px 6px #000}
+.pin .count{font-size:11px;font-weight:800;color:#fff;background:#ffffff2e;border-radius:99px;padding:2px 8px;vertical-align:2px}
+.pin .actions{display:flex;gap:8px;margin-top:11px;align-items:stretch}
+.pin .ctl{flex:none;width:46px;background:#ffffff2e;color:#fff;font-weight:900;font-size:18px;border-radius:99px;display:grid;place-items:center;padding:0}
 .pin .ctl:active{background:#333}
 .pin .ctl.add{width:auto;padding:0 11px;font-size:13px}
-.pin .buy{flex:1;background:var(--red);color:#fff;font-weight:800;border-radius:11px;padding:11px 8px;font-size:14.5px;white-space:nowrap;overflow:hidden}
-.pin .bid{flex:1;background:#000;color:#fff;font-weight:800;border-radius:12px;padding:13px 10px;font-size:15px}
+.pin .buy{flex:1;background:var(--gold);color:#000;font-weight:900;border-radius:99px;padding:16px 10px;font-size:16.5px;white-space:nowrap;overflow:hidden;box-shadow:0 8px 24px #0009}
+.pin .bid{flex:1;background:var(--gold);color:#000;font-weight:900;border-radius:99px;padding:16px 10px;font-size:16px}
 .pin .swap{background:#eee;color:#000;font-weight:800;border-radius:12px;padding:13px 14px}
 .auction{display:flex;justify-content:space-between;align-items:center;background:#000;color:#fff;border-radius:12px;padding:9px 12px;margin-top:10px;font-size:13px}
 .auction b{font-size:17px}
 .auction .timer{color:#ffd76a;font-weight:900;font-size:17px}
-.chatbar{position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:7;display:flex;gap:8px}
-.chatbar input{flex:1;margin:0;border-radius:99px;background:#000a;border-color:#ffffff44;padding:12px 16px}
-.chatbar button{background:#fff;color:#000;font-weight:800;border-radius:99px;padding:0 18px}
+.chatbar{position:absolute;left:12px;right:84px;bottom:calc(var(--pinH,104px) + 20px);z-index:7;display:flex;gap:8px}
+.chatbar input{flex:1;margin:0;border-radius:99px;background:#00000059;border:1.5px solid #ffffff8c;padding:13px 17px;color:#fff}
+.chatbar button{background:var(--gold);color:#000;font-weight:900;border-radius:50%;width:48px;height:48px;flex:none;font-size:19px;display:grid;place-items:center}
 .heart{position:absolute;z-index:8;font-size:26px;pointer-events:none;animation:rise 1.6s ease-out forwards}
 @keyframes rise{to{transform:translateY(-240px) rotate(14deg);opacity:0}}
 nav{position:absolute;left:0;right:0;bottom:0;z-index:30;display:flex;background:#000;border-top:1px solid #222;padding-bottom:env(safe-area-inset-bottom)}
 nav button{flex:1;color:#999;padding:9px 0 7px;font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px}
-nav button i{font-style:normal;font-size:21px;line-height:1}
-nav button.sel{color:#fff}
-nav .plus i{background:var(--red);color:#fff;width:42px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:20px}
+nav button i{font-style:normal;font-size:24px;line-height:1.1}
+nav button.sel{color:#fff}nav .plus.sel i{border-color:var(--gold);color:var(--gold)}
+nav .plus i{background:transparent;color:#fff;width:34px;height:34px;border:2.5px solid #fff;border-radius:50%;display:grid;place-items:center;font-size:21px;font-weight:800}
 body.inlive nav{display:none!important}
 #sheetWrap{position:absolute;inset:0;z-index:60;display:none}
 #sheetWrap.on{display:block}
@@ -278,7 +280,7 @@ body.paying .chat p:nth-last-child(n+3){display:none}
 #pullInd.spin .arr{animation:ptrspin .7s linear infinite}
 @keyframes ptrspin{to{transform:rotate(360deg)}}
 /* Cupom na live + produto anterior + moderação + alerta de parado (14/12/2026) */
-.couponBanner{position:absolute;left:10px;width:min(322px,calc(100% - 84px));bottom:calc(var(--pinH,104px) + 74px);z-index:7;display:none;align-items:center;gap:9px;background:#d4af37;color:#000;border:2px dashed #00000055;border-radius:14px;padding:10px 12px;text-align:left;box-shadow:0 10px 28px #0008;animation:pinin .3s ease-out}
+.couponBanner{position:absolute;right:10px;left:auto;max-width:min(300px,72vw);top:calc(122px + env(safe-area-inset-top));z-index:7;display:none;align-items:center;gap:9px;background:#d4af37;color:#000;border:2px dashed #00000055;border-radius:14px;padding:10px 12px;text-align:left;box-shadow:0 10px 28px #0008;animation:pinin .3s ease-out}
 .couponBanner .cbCode{font-weight:900;font-size:16px;letter-spacing:1px;white-space:nowrap}
 .couponBanner .cbDesc{flex:1;font-size:12.5px;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .couponBanner .cbTap{background:#000;color:#ffe9a8;font-size:11px;font-weight:800;border-radius:99px;padding:5px 10px;white-space:nowrap}
@@ -296,12 +298,12 @@ body.paying .chat p:nth-last-child(n+3){display:none}
 .couponbox2{background:#d4af3722;border:1px dashed #d4af3788;border-radius:12px;padding:11px 13px;margin-top:12px;font-size:13px}
 .couponbox2 input{text-transform:uppercase;font-weight:800;letter-spacing:1px}
 .couponbox2 small{color:var(--mut);display:block;margin-top:2px}
-.pin .oldprice{font-size:13px;color:#888;text-decoration:line-through;margin-right:6px;font-weight:700}
+.pin .oldprice{font-size:13px;color:#cfcfcf;text-decoration:line-through;margin-right:6px;font-weight:700}
 .flashbadge{display:flex;justify-content:space-between;gap:8px;background:#c40f31;color:#fff;font-weight:900;font-size:12.5px;border-radius:10px;padding:7px 10px;margin-top:8px}
-.stockline{font-size:12px;font-weight:800;color:#555;margin-top:7px}
-.stockbar{height:6px;background:#eee;border-radius:99px;overflow:hidden;margin-top:4px}
+.stockline{font-size:12px;font-weight:800;color:#eee;margin-top:7px}
+.stockbar{height:6px;background:#ffffff33;border-radius:99px;overflow:hidden;margin-top:4px}
 .stockbar i{display:block;height:100%;background:linear-gradient(90deg,#d4af37,#c40f31);border-radius:99px;transition:width .4s}
-.nextprod{font-size:12px;color:#666;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nextprod{font-size:12px;color:#ddd;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pinnedMsg{position:absolute;z-index:7;left:10px;right:64px;top:calc(148px + env(safe-area-inset-top));display:none;background:#000c;border:1px solid #d4af3799;border-radius:13px;padding:9px 12px;font-size:13px;line-height:1.4;backdrop-filter:blur(3px)}
 .pinnedMsg b{color:#ffe9a8}.pinnedMsg button{float:right;color:#fff;font-size:14px;padding:0 2px}
 .chat .pinbtn{pointer-events:auto;background:#000a;color:#fff;font-size:11px;border-radius:99px;padding:2px 7px;margin-left:7px;vertical-align:1px}
@@ -473,9 +475,10 @@ body.paying .chat p:nth-last-child(n+3){display:none}
       <span class="av" id="liveAv">✨</span>
       <div class="who"><b id="liveStore"></b><span id="liveCat"></span></div>
       <button class="follow" id="followBtn" onclick="toggleFollow()">Seguir</button>
-      <button class="closeLive" onclick="fecharLive()" aria-label="Fechar live">✕</button>
+      <span class="viewers2" id="liveViewers"></span>
+      <button class="closeLive" onclick="fecharLive()" aria-label="Fechar live">⌄</button>
     </div>
-    <div class="badge"><span class="aovivo"><i></i>AO VIVO</span><span class="viewers2" id="liveViewers"></span></div>
+    <div class="badge"><span class="aovivo"><i></i>AO VIVO</span></div>
     <div class="liveStatus" id="liveStatus"></div>
     <div class="idleWarn" id="idleWarn" role="alert"></div>
     <button class="miniStats" id="miniStats" onclick="togglePainel()" aria-label="Painel de vendas"></button>
@@ -484,8 +487,9 @@ body.paying .chat p:nth-last-child(n+3){display:none}
     <button class="soundbtn" id="soundBtn" onclick="ativarSom()">🔊 Ativar som</button>
     <div class="side">
       <button onclick="heart()">❤️<small id="likes">0</small></button>
+      <button onclick="shareLive()">⬆️<small>Compartilhar</small></button>
+      <button onclick="abrirCarteira()">👛<small>Carteira</small></button>
       <button onclick="abrirLoja()">🛍️<small>Loja</small></button>
-      <button onclick="shareLive()">↗️<small>Enviar</small></button>
     </div>
     <div class="pinnedMsg" id="pinnedMsg"></div>
     <div class="chat" id="chat"></div>
@@ -493,8 +497,8 @@ body.paying .chat p:nth-last-child(n+3){display:none}
     <button class="couponBanner" id="couponBanner" type="button"></button>
     <div class="pin" id="pin"></div>
     <div class="chatbar">
-      <input id="chatInput" placeholder="Escreva no chat…" onkeydown="if(event.key==='Enter')sendChat()">
-      <button onclick="sendChat()">Enviar</button>
+      <input id="chatInput" placeholder="Diga alguma coisa…" onkeydown="if(event.key==='Enter')sendChat()">
+      <button onclick="sendChat()" aria-label="Enviar comentário">➤</button>
     </div>
   </section>
 
@@ -811,7 +815,8 @@ function renderPin(){
   <div class="toprow">
    <div class="thumb" style="background:${p.bg}">${thumbHTML(p)}</div>
    <div class="pt"><b>${esc(p.name)}</b>
-   <div>${emFlash?`<span class="oldprice">${BRL(p.price)}</span>`:''}<span class="price">${BRL(leilao&&auction?auction.bid:eff)}</span>${s.products.length>1?`<span class="count">#${String(l.prod+1).padStart(2,'0')} · ${l.prod+1} de ${s.products.length}</span>`:''}</div></div>
+   <span>${leilao?'Leilão ao vivo':'Produto em destaque'}${s.products.length>1?` · <span class="count">#${String(l.prod+1).padStart(2,'0')} · ${l.prod+1} de ${s.products.length}</span>`:''}</span></div>
+   <div style="text-align:right;flex:none">${emFlash?`<span class="oldprice">${BRL(p.price)}</span><br>`:''}<span class="price">${BRL(leilao&&auction?auction.bid:eff)}</span></div>
   </div>
   ${emFlash?`<div class="flashbadge"><span>⚡ Oferta da live −${curLive.flash.pct}%</span><span>termina em <b id="flashCount">${fmtCountdown(curLive.flash.endsAt-Date.now())}</b></span></div>`:''}
   ${restam!=null?`<div class="stockline">${esgotado?'🔴 Esgotado nesta live':'Restam <b>'+restam+'</b>'}${vendidos?' · '+vendidos+' vendido(s) nesta live':''}</div><div class="stockbar"><i style="width:${p.stock?Math.round(restam/p.stock*100):0}%"></i></div>`
@@ -825,7 +830,7 @@ function renderPin(){
             <button class="buy" onclick="openBuy()">Comprar agora</button>`
           :l.host?`<button class="buy" onclick="toast('Este é o produto em destaque para quem assiste 🛍️')">🛍️ Em destaque</button>${ctl}`
           :esgotado?`<button class="buy" style="background:#555" onclick="toast('Este produto esgotou nesta live. Fique para o próximo! 👀')">Esgotado nesta live</button>`
-          :`<button class="buy" onclick="openBuy()">Comprar agora · ${BRL(eff)}</button>`}
+          :`<button class="buy" onclick="openBuy()">Comprar agora &nbsp;»</button>`}
   </div>`;
  requestAnimationFrame(()=>{const pin=$('pin');if(pin)$('v-live').style.setProperty('--pinH',pin.offsetHeight+'px');});
 }
@@ -907,7 +912,7 @@ function pushChat(n,m){
   }
   return;
  }
- const p=document.createElement('p');p.innerHTML='<b>'+esc(nome)+'</b> '+esc(m);
+ const p=document.createElement('p');p.innerHTML='<span class="chatav">'+esc((nome.trim()[0]||'?').toUpperCase())+'</span><span class="cbody"><b>'+esc(nome)+'</b>'+esc(m)+'</span>';
  if(host&&nome!=='LiveLoja'){appendBlockBtn(p,nome);const pb=document.createElement('button');pb.className='pinbtn';pb.type='button';pb.textContent='📌';pb.title='Fixar no topo da live';pb.onclick=()=>fixarMensagem(nome,m);p.appendChild(pb);}
  box.appendChild(p);while(box.children.length>6)box.firstChild.remove();
 }
@@ -958,6 +963,14 @@ function darLance(){
  if(auction.secs<10)auction.secs=10;
  pushChat('LiveLoja','🔨 Seu lance: '+BRL(auction.bid));
  renderPin();
+}
+function abrirCarteira(){
+ $('sheetBody').innerHTML=`<h3>👛 Carteira LiveLoja</h3>
+  <p style="color:var(--mut);font-size:14px;margin-bottom:12px">Saldo reservado para comprar na live com <b style="color:#fff">um toque</b>. Nesta versão é <b style="color:#ffe9a8">saldo de teste</b>: nenhum dinheiro de verdade entra ou sai.</p>
+  <div class="card"><div class="row"><span>Saldo reservado</span><b>${BRL(saldo())}</b></div>
+  <div class="addsaldo"><button onclick="addSaldo(50);abrirCarteira()">+ R$ 50</button><button onclick="addSaldo(100);abrirCarteira()">+ R$ 100</button><button onclick="addSaldo(200);abrirCarteira()">+ R$ 200</button></div></div>
+  <button class="ghost" onclick="closeSheet()">Voltar para a live</button>`;
+ $('sheetWrap').classList.add('on','paying');document.body.classList.add('paying');
 }
 function abrirLoja(){
  if(curLive&&curLive.host){abrirAddProdutos();return;}

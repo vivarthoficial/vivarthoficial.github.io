@@ -153,3 +153,23 @@ pré-cadastrado. Menu de baixo: Início, Categorias, Vender, Atividade e Conta.
   ficar com faixas desfocadas lavadas; pede primeiro o formato 9:16,
   compensa a exposição e aplica contraste/saturação leves para a imagem
   não ficar lavada. Botão 🖼️/⛶ alterna ver inteiro / tela cheia.
+
+## Interface parecida com a referência (14/12/2026, noite)
+
+- **Tela inicial:** busca arredondada em cima ("Pesquisar na LiveLoja"),
+  ícones de mensagens, avisos (com pontinho) e brindes (círculo amarelo),
+  fileira de categorias em cartões grandes (Para você, Seguindo,
+  categorias e "Ver todas as categorias" em cartão claro), grade de lives
+  em 2 colunas com loja acima da foto, selo vermelho de espectadores,
+  título em caixa alta, categoria e preço, e menu embaixo
+  Início · Categorias · Vender (＋ em círculo) · Atividade · Conta.
+- **Tela de quem assiste:** loja e botão **Seguir** amarelo em cima,
+  espectadores em selo vermelho no canto superior, comentários subindo à
+  esquerda com foto inicial e nome, campo "Diga alguma coisa…" acima do
+  produto, produto embaixo sobre a live com foto, nome, preço à direita e
+  botão grande amarelo **Comprar agora »**, e botões laterais
+  (curtir, Compartilhar, Carteira e Loja). A **Carteira** abre o saldo
+  reservado de teste sem sair da live. Cupom enviado aparece como cartão
+  no canto superior direito.
+- Logo LiveLoja e cores **preto/amarelo** mantidos; nenhuma marca, texto
+  ou imagem do aplicativo de referência foi copiada.
