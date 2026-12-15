@@ -185,3 +185,15 @@ pré-cadastrado. Menu de baixo: Início, Categorias, Vender, Atividade e Conta.
   pequenininha e fixa ao lado do campo de pesquisar, sempre visível
   (a barra do topo acompanha a rolagem). **Tocar na logo** volta ao
   início, limpa a busca e atualiza as lives, igual puxar para recarregar.
+
+## Logo transparente e puxar que recarrega de verdade (14/12/2026, noite)
+
+- **Logo do topo recortada, sem quadrado:** a logo que o Maicon mandou
+  recortada (fundo transparente) fica menorzinha e fixa ao lado do
+  pesquisar, sem quadrado nem redondinho em volta — só as letras
+  amarelas sobre o preto. Tocar nela recarrega.
+- **Puxar para baixo atualiza tudo:** na tela inicial, puxar e soltar
+  recarrega a página de verdade, buscando a versão nova no servidor
+  (marca de tempo no endereço fura o cache do celular), igual ao site
+  da Vivarth — nada de tela antiga guardada. Ao voltar, avisa
+  "Lives atualizadas".
