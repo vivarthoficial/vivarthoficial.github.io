@@ -689,3 +689,21 @@ dias" simulam os prazos e há um pedido **EXEMPLO** para testar tudo.
 - Continua pendente do dono/backend, sem fingir: ligar Supabase,
   gateway com split/escrow, login oficial, push com app fechado,
   servidor de live em escala e percentuais finais.
+
+### Auditoria funcional — correções de segurança e confiança (15/12/2026)
+
+Segunda auditoria (fluxos JavaScript) aplicada no mesmo dia:
+
+- **XSS fechado:** imagens remotas (produto, logo, foto do afiliado) agora passam por escape em todo `src` e validação estrita de data URL (png/jpeg/webp/gif em base64). Payload com `onerror` é recusado.
+- **Forja pelo diretório público:** live remota não pode usar os IDs reservados (`vivarth`, `minha-loja`, `vitrine-*`) — vira "live externa" e não substitui a loja local. Números remotos (espectadores, curtidas, comentários, seguidores) têm teto. Patrocinado anunciado pela própria live não é confiável sem backend e não entra mais no ranking de quem assiste.
+- **Ninguém vende como outra loja:** abrir live, aprovar afiliado e impulsionar exigem a loja do próprio usuário cadastrada. A live da Vivarth abre com o login da loja oficial. Preço de plano patrocinado não é mais editável na tela pública e ativação grátis foi bloqueada (valores a definir + pagamento oficial).
+- **Confiança honesta:** pedido aguardando pagamento não aparece mais como "pago e retido", não gera punição por atraso e não tem botão de simular tempo nem zerar punições na tela final.
+- **Checkout:** cupom da live aparece no fechamento e fica gravado no pedido; estoque esgotado bloqueia a compra em qualquer caminho; trava contra clique duplo; número do pedido único (não repete).
+- **Favoritos/live inválida:** favoritar produto de live real no feed funciona; favorito de produto removido avisa em vez de comprar outro; live de afiliado encerrada sai do feed; produto placeholder de live ainda não anunciada não é comprável.
+- **Chat:** mensagem filtrada não é mais publicada para os outros aparelhos; nome "LiveLoja" é reservado ao sistema (vira "Visitante").
+- **Cadastros:** nome da loja obrigatório e CPF/CNPJ conferidos com as validações existentes; arquivo do comprador conferido por tipo/tamanho (documento foto ou PDF, rosto só imagem, até 12 MB); afiliado precisa de nome, nascimento 18+ e CPF conferido (privado, não exibido) para abrir live.
+- **Preço:** "99.90" não vira mais R$ 9.990; preço negativo/zero é recusado.
+- **Busca recente e cupom:** sem código executável montado com texto do usuário (apóstrofo não quebra nem injeta); código de cupom só aceita letras, números e hífen.
+- **Dados salvos:** tipo errado no armazenamento local não derruba mais pedaços do app; métricas fecham sessão aberta antiga e têm teto de 12h por sessão.
+
+Limite que continua: sem backend com autenticação, o diretório de lives ainda é público — as travas acima são interinas. Antes de divulgar para todo mundo, ligar o Supabase (contas oficiais, conferência e patrocinado confirmado pelo servidor).

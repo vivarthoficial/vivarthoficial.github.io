@@ -994,7 +994,7 @@ document.getElementById('favicon').href=LOGO;
 const BRL=v=>{const n=Number(v);return (Number.isFinite(n)?n:0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const store=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const store=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));if(v==null)return d;if(Array.isArray(d))return Array.isArray(v)?v:d;if(d&&typeof d==='object')return (v&&typeof v==='object'&&!Array.isArray(v))?v:d;return v}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
 /*PURE-START*/
 /* ===== Lógica pura das novidades de 14/12/2026 (sem DOM, sem localStorage) =====
@@ -1018,7 +1018,7 @@ function addBlockedName(list,name){
 function graceLeftMs(prev,now){if(!prev||!Number.isFinite(+prev.expiresAt))return 0;return Math.max(0,+prev.expiresAt-now);}
 function graceActive(prev,now){return graceLeftMs(prev,now)>0;}
 function fmtCountdown(ms){const s=Math.ceil(Math.max(0,+ms||0)/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
-function couponPayload(c){return{code:String((c&&c.code)||'').trim().toUpperCase().replace(/\s+/g,'').slice(0,24),desc:String((c&&c.desc)||'').slice(0,80)};}
+function couponPayload(c){return{code:String((c&&c.code)||'').trim().toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,24),desc:String((c&&c.desc)||'').slice(0,80)};}
 const IDLE_CFG={windowMs:60000,maxWarnings:5};
 function idleStep(state,now,active){
  const st={warnings:Math.max(0,(state&&state.warnings|0)||0),lastActiveAt:state?state.lastActiveAt:now};
@@ -1195,12 +1195,13 @@ function renderCats(){
 function abrirLive(id){
  setLiveStatus('');$('hostbar').style.display='none';$('soundBtn').style.display='none';
  curLive=lives.find(l=>l.id===id);
+ if(!curLive){toast('Live não encontrada.');return;}
  document.body.classList.add('inlive');
  go('live');renderLiveRoom();startChat();
 }
 function fecharLive(){
  if(host){endHost();return;}
- if(curLive&&curLive.id===901&&curLive.phase==='contagem'){
+ if(curLive&&curLive.id===901){
   const i=lives.findIndex(l=>l.id===901);if(i>=0)lives.splice(i,1);
  }
  esconderContagem();
@@ -1433,9 +1434,10 @@ function sendChat(){
   $('chatInput').value='';return;
  }
  const filtrada=filtroOn()&&isProfane(v)&&!(curLive&&curLive.host);
- pushChat(nome,v);
- if(filtrada)pushChat('LiveLoja','🚫 Sua mensagem foi filtrada pelo filtro de comentários.');
- if(curLive&&curLive.real)mqPub(TOPIC+'/chat/'+curLive.code,{from:myId,name:nome,msg:v.slice(0,240)});
+ const nomeSeguro=normText(nome)==='liveloja'?'Visitante':nome;
+ if(filtrada){pushChat('LiveLoja','🚫 Sua mensagem foi filtrada e não foi enviada.');$('chatInput').value='';return;}
+ pushChat(nomeSeguro,v);
+  if(curLive&&curLive.real)mqPub(TOPIC+'/chat/'+curLive.code,{from:myId,name:nomeSeguro,msg:v.slice(0,240)});
  $('chatInput').value='';
 }
 function startAuction(p){
@@ -1485,7 +1487,7 @@ function abrirLoja(){
   <button class="ghost" onclick="closeSheet()">Voltar para a live</button>`;
  $('sheetWrap').classList.add('on','paying');document.body.classList.add('paying');
 }
-function account(){return store('liveloja-conta',{})}
+function account(){const a=store('liveloja-conta',{});['name','email','phone','addr','city','cep'].forEach(k=>{if(a[k]!=null&&typeof a[k]!=='string')a[k]=String(a[k]);});return a;}
 function saveAccount(){
  const a={...account(),name:$('aName').value.trim(),email:$('aEmail').value.trim(),phone:$('aPhone').value.trim(),
   addr:$('aAddr').value.trim(),city:$('aCity').value.trim(),cep:$('aCep').value.trim(),
@@ -1881,7 +1883,7 @@ function selecaoAtual(){
 function salvarSelecao(){save('liveloja-selecoes',selecoes);}
 function renderVender(){
  const sel=$('storeSel');if(!sel)return;
- sel.innerHTML=stores.filter(x=>!x.afiliado).map(x=>
+ sel.innerHTML=(minhaLoja?[minhaLoja]:[]).map(x=>
   `<option value="${x.id}" ${x.id===lojaSelId?'selected':''}>${x.emoji} ${esc(x.name)} (${x.products.length} produto${x.products.length===1?'':'s'})</option>`).join('');
  const s=lojaAtual();
  $('storeInfo').innerHTML=`<p class="note" style="margin-top:2px">${s.emoji} <b>${esc(s.name)}</b> · ${esc(catName(s.cat))} · <b>${s.products.length} produto(s) cadastrado(s)</b>${s.id==='loja-teste-100'?' · loja  para você ver como fica com muitos produtos':''}${minhaLoja&&s.id===minhaLoja.id?' · sua loja, salva neste aparelho':''}</p>`;
@@ -1895,7 +1897,11 @@ function toggleCadastro(){const el=$('cadastroLoja');el.style.display=el.style.d
 function toggleGerenciar(){gerenciando=!gerenciando;$('gerenciar').style.display=gerenciando?'block':'none';
  $('btnGerenciar').textContent=gerenciando?'✏️ Gerenciar produtos (ligado)':'✏️ Gerenciar produtos';renderPick();}
 function salvarMinhaLoja(){
- const name=$('myStoreName').value.trim()||'Minha loja ';$('myStoreName').value=name;
+ const name=$('myStoreName').value.trim();
+ if(name.length<2){toast('Escreva o nome da sua loja 🏪');return;}
+ const docLoja=(($('myStoreDoc')||{}).value||'').trim();
+ if(docLoja){const dig=soDigitos(docLoja);const okDoc=dig.length===11?cpfValido(dig):dig.length===14?cnpjValido(dig):false;
+  if(!okDoc){toast('Confira o CPF/CNPJ da loja: número inválido.');return;}}
  if(!minhaLoja)minhaLoja={id:'minha-loja',name,cat:$('myStoreCat').value,emoji:$('myStoreEmoji').value,color:'#ff2e4d',demo:false,products:[]};
  else{minhaLoja.name=name;minhaLoja.cat=$('myStoreCat').value;minhaLoja.emoji=$('myStoreEmoji').value;}
  if(logoDraft)minhaLoja.logo=logoDraft;
@@ -1911,11 +1917,12 @@ function salvarMinhaLoja(){
  $('cadastroLoja').style.display='none';renderVender();
  toast('Loja salva ✅ Agora cadastre os produtos uma vez e use em toda live.');
 }
+function parsePrecoBR(v){let t=String(v||'').trim().replace(/R\$/gi,'').replace(/\s/g,'');if(!t)return NaN;if(t.includes(','))t=t.replace(/\./g,'').replace(',','.');else if(!/^\d+\.\d{1,2}$/.test(t))t=t.replace(/\./g,'');const n=parseFloat(t);return Number.isFinite(n)?Math.round(n*100)/100:NaN;}
 function adicionarProduto(){
  if(!minhaLoja){toast('Primeiro cadastre sua loja 🏪');$('cadastroLoja').style.display='block';return;}
  const name=$('newProdName').value.trim();
- const price=parseFloat(($('newProdPrice').value||'').replace(/\./g,'').replace(',','.'));
- if(!name||!price){toast('Escreva o nome e o preço do produto 🙂');return;}
+ const price=parsePrecoBR($('newProdPrice').value);
+ if(!name||!(price>0)||price>100000){toast('Escreva o nome e um preço válido do produto 🙂');return;}
  const emojis=['🛍️','✨','🌸','🎁','💦','🏆'],bgs=['#3a0714','#3a2c07','#07303a','#2c073a','#073a1e','#332407'];
  const n=minhaLoja.products.length;
  const stockRaw=parseInt(($('newProdStock')||{}).value,10);minhaLoja.products.push({id:'p'+Date.now(),name,price,emoji:emojis[n%emojis.length],bg:bgs[n%bgs.length],tipo:($('newProdTipo')||{}).value?$('newProdTipo').value.trim().slice(0,60):'',variacoes:($('newProdVar')||{}).value?$('newProdVar').value.trim().slice(0,90):'',palavras:($('newProdDesc')||{}).value?$('newProdDesc').value.trim().slice(0,160):'',notas:($('newProdNotas')||{}).value?$('newProdNotas').value.trim().slice(0,180):'',video:/^https:\/\/[^\s"']+\.mp4(\?[^\s"']*)?$/i.test((($('newProdVideo')||{}).value||'').trim())?$('newProdVideo').value.trim().slice(0,300):'',...(Number.isFinite(stockRaw)&&stockRaw>0?{stock:stockRaw}:{}),...(prodImgDraft?{img:prodImgDraft}:{})});
@@ -1973,6 +1980,7 @@ function setCamFacing(f,silent){
  if(!silent)toast(camFacing==='environment'?'📷 Câmera de trás (melhor qualidade)':'🤳 Câmera da frente');
 }
 async function abrirLiveLoja(){
+ if(!minhaLoja||lojaSelId!==minhaLoja.id){toast('Cadastre sua loja para vender na sua live 🏪');const c=$('cadastroLoja');if(c)c.style.display='block';return;}
  const s=lojaAtual(),sel=selecaoAtual();
  const produtos=s.products.filter(p=>sel.includes(p.id));
  if(!produtos.length){toast('Escolha pelo menos 1 produto para a live 🙂');return;}
@@ -1982,8 +1990,8 @@ async function abrirLiveLoja(){
 }
 async function createLive(){await abrirLiveLoja();}
 async function liveVivarth(){
- lojaSelId='vivarth';save('liveloja-loja-sel','vivarth');renderVender();
- await abrirLiveLoja();
+ toast('A live da Vivarth abre com o login da loja oficial. Cadastre sua loja para testar a sua live.');
+ const c=$('cadastroLoja');if(c)c.style.display='block';
 }
 
 /* ===== Fluxo de vender: folha inicial + cadastro de vendedor =====
@@ -2182,7 +2190,7 @@ function sfRender(){
  }else if(sfStep===7){
   const emp=sfDraft.tipo==='empresa';
   const foto=(chave,titulo,desc,cam)=>`<div class="sfdoc"><b>${titulo}</b><p>${desc}</p>
-   ${sfDocs[chave]?`<img src="${sfDocs[chave]}" alt="${titulo}">`:''}
+   ${sfDocs[chave]?`<img src="${esc(sfDocs[chave])}" alt="${titulo}">`:''}
    <label class="btn">${sfDocs[chave]?'Trocar foto':'📷 Tirar ou escolher foto'}<input type="file" ${SF_MODO_TESTE?'accept="*/*"':`accept="image/*" capture="${cam}"`} onchange="sfFoto('${chave}',this)"></label>
    ${sfDocs[chave]?'<div class="ok">✓ Foto recebida</div>':''}</div>`;
   h=`<h2>Verificação de identidade</h2><p class="sfsub">${SF_MODO_TESTE?'Nesta etapa , <b style="color:#fff">tudo aqui é opcional</b>: pode escrever qualquer dado, mandar qualquer foto ou deixar em branco e tocar em <b style="color:#fff">Enviar cadastro </b>.':'Para vender na LiveLoja, a gente confere se você é uma pessoa de verdade e maior de idade. A foto do rosto precisa <b style="color:#fff">bater com a foto do documento</b> — assim ninguém abre loja com documento de outra pessoa.'}</p>
@@ -2410,9 +2418,9 @@ function dpCard(e,imgs){
    ${esc(e.endereco||'Endereço ')}<br>Enviado em ${esc(new Date(e.criadoEm||Date.now()).toLocaleString('pt-BR'))}
   </div>
   <div class="imgs">
-   <figure><img src="${foto(imgs.frente,'Documento — frente')}" alt="Frente do documento" onclick="window.open(this.src)"><figcaption>Documento — frente</figcaption></figure>
-   <figure><img src="${foto(imgs.verso,'Documento — verso')}" alt="Verso do documento" onclick="window.open(this.src)"><figcaption>Documento — verso</figcaption></figure>
-   <figure><img src="${foto(imgs.selfie,'Foto do rosto')}" alt="Foto do rosto" onclick="window.open(this.src)"><figcaption>Foto do rosto</figcaption></figure>
+   <figure><img src="${esc(foto(imgs.frente,'Documento — frente'))}" alt="Frente do documento" onclick="window.open(this.src)"><figcaption>Documento — frente</figcaption></figure>
+   <figure><img src="${esc(foto(imgs.verso,'Documento — verso'))}" alt="Verso do documento" onclick="window.open(this.src)"><figcaption>Documento — verso</figcaption></figure>
+   <figure><img src="${esc(foto(imgs.selfie,'Foto do rosto'))}" alt="Foto do rosto" onclick="window.open(this.src)"><figcaption>Foto do rosto</figcaption></figure>
   </div>
   <p class="note">${e.teste?'':'Confira: a foto do rosto bate com a foto do documento? Nome, CPF e nascimento batem? Documento legível e sem sinais de montagem?'}</p>
   ${st==='pendente'?`<div class="dpbtns">
@@ -2683,7 +2691,7 @@ function mqRoute(topic,m){
    if(m.from!==myId){curLive.liveCoupon={code:String(m.coupon.code).slice(0,24),desc:String(m.coupon.desc||'').slice(0,80)};renderCouponBanner();pushChatCoupon(curLive.liveCoupon.code,curLive.liveCoupon.desc);}
    return;
   }
-  if(m.from!==myId)pushChat(String(m.name||'Visitante').slice(0,30),String(m.msg||'').slice(0,240));return;}
+  if(m.from!==myId){const nm=String(m.name||'Visitante').slice(0,30);pushChat(normText(nm)==='liveloja'?'Visitante':nm,String(m.msg||'').slice(0,240));}return;}
  if(kind==='state'){
   if(m.ended&&viewer){liveAcabouViewer('A live foi encerrada pela loja.');}
   else if(viewer){viewer.lastSeen=Date.now();applyRemoteInfo(m);}
@@ -2709,7 +2717,7 @@ function mqRoute(topic,m){
  }
 }
 const hexOk=c=>/^#[0-9a-f]{6}$/i.test(c||'')?c:'#d4af37';
-const imgOk=v=>(typeof v==='string'&&v.startsWith('data:image/')&&v.length<42000)?v:'';
+const imgOk=v=>(typeof v==='string'&&v.length<42000&&/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(v))?v:'';
 function cleanProduct(p){const img=imgOk(p&&p.img);return{id:String(p&&p.id||'').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,30),name:String(p&&p.name||'Produto').slice(0,90),
  price:Math.min(100000,Math.max(0,+p.price||0)),emoji:[...String(p&&p.emoji||'🛍️')].slice(0,2).join(''),
  bg:hexOk(p&&p.bg),...(p&&Number.isFinite(+p.stock)&&p.stock!=null?{stock:Math.min(100000,Math.max(0,+p.stock|0))}:{}),...(img?{img}:{}),
@@ -2728,15 +2736,15 @@ function cleanInfo(m,code){
   startsAt:phase==='contagem'?startsAt:0,liveStartedAt:Math.max(0,+m.liveStartedAt||0),
   sessionId:String(m.sessionId||'').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,60),
   afiliado:(m.afiliado&&m.afiliado.nome?{id:String(m.afiliado.id||'').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,40),nome:String(m.afiliado.nome).slice(0,40),...(imgOk(m.afiliado.foto)?{foto:imgOk(m.afiliado.foto)}:{})}:null),
-  prod:Math.min(products.length-1,Math.max(0,+m.prod||0)),viewers:Math.max(0,+m.viewers||0),
-  likes:Math.max(0,+m.likes||0),
+  prod:Math.min(products.length-1,Math.max(0,+m.prod||0)),viewers:Math.min(1000000,Math.max(0,+m.viewers||0)),
+  likes:Math.min(10000000,Math.max(0,+m.likes||0)),
   prev:(m.prev&&Number.isFinite(+m.prev.expiresAt)&&products[+m.prev.idx]?{idx:+m.prev.idx,expiresAt:+m.prev.expiresAt}:null),
   liveCoupon:(m.liveCoupon&&m.liveCoupon.code?{code:String(m.liveCoupon.code).slice(0,24),desc:String(m.liveCoupon.desc||'').slice(0,80)}:null),
   flash:(m.flash&&+m.flash.endsAt>Date.now()&&+m.flash.endsAt<Date.now()+1800000&&+m.flash.pct>0?{pct:Math.min(90,Math.max(1,+m.flash.pct|0)),endsAt:+m.flash.endsAt,productId:String(m.flash.productId||'').slice(0,90)}:null),
   pinned:(m.pinned&&m.pinned.msg?{name:String(m.pinned.name||'Visitante').slice(0,30),msg:String(m.pinned.msg).slice(0,240)}:null),
   soldCounts:(()=>{const o={};const src=(m.soldCounts&&typeof m.soldCounts==='object')?m.soldCounts:{};for(const k of Object.keys(src).slice(0,60))o[String(k).slice(0,90)]=Math.min(100000,Math.max(0,+src[k]|0));return o;})(),
-  store:{id:String(st.id||('real-'+code)).replace(/[^a-zA-Z0-9_-]/g,'').slice(0,40)||('real-'+code),
-   name:String(st.name||'Loja').slice(0,60),cat:CATS.some(c=>c.id===st.cat)?st.cat:'beleza',
+  store:{id:(()=>{const id=String(st.id||('real-'+code)).replace(/[^a-zA-Z0-9_-]/g,'').slice(0,40)||('real-'+code);return (id==='vivarth'||id==='minha-loja'||id.startsWith('vitrine-'))?('real-'+code):id;})(),
+   name:String(st.name||'Loja').slice(0,60)+((String(st.id||'')==='vivarth'||String(st.id||'')==='minha-loja'||String(st.id||'').startsWith('vitrine-'))?' · live externa':''),cat:CATS.some(c=>c.id===st.cat)?st.cat:'beleza',
    emoji:[...String(st.emoji||'🛍️')].slice(0,2).join(''),color:hexOk(st.color),demo:false,afiliado:!!st.afiliado,...(imgOk(st.logo)?{logo:imgOk(st.logo)}:{}),products}};
 }
 function pruneReal(){const now=Date.now();for(const[k,v]of realLives)if(now-v.seen>16000)realLives.delete(k);}
@@ -3267,7 +3275,7 @@ function abrirLiveReal(code){
  const info=realLives.get(code);
  let st;
  if(info){st=info.store;const i=stores.findIndex(x=>x.id===st.id);if(i>=0)stores[i]=st;else stores.unshift(st);}
- else{st={id:'real-'+code,name:'Live '+code,cat:'beleza',emoji:'📹',color:'#d4af37',demo:false,
+ else{st={id:'real-'+code,name:'Live '+code,cat:'beleza',emoji:'📹',color:'#d4af37',demo:false,placeholder:true,
   products:[{name:'Produto da live',price:0,emoji:'🛍️',bg:'#3a2c07'}]};stores.unshift(st);}
  curLive={id:'real-'+code,store:st.id,title:info?info.title:'Live '+code,
   viewers:info?info.viewers:0,prod:info?info.prod:0,fmt:'Comprar agora',real:true,code,host:false,phase:info?info.phase:'live',startsAt:info?info.startsAt:0,liveStartedAt:info?info.liveStartedAt:0,sessionId:info?info.sessionId:'',prev:info?info.prev:null,liveCoupon:info?info.liveCoupon:null,flash:info?info.flash:null,pinned:info?info.pinned:null,soldCounts:info?info.soldCounts||{}:{},afiliado:info?info.afiliado:null};
@@ -3547,7 +3555,9 @@ function favoritos(){const f=store('liveloja-favoritos',[]);return Array.isArray
 function isFav(sid,pid){return favoritos().some(f=>f.storeId===sid&&String(f.prodId)===String(pid));}
 function toggleFav(sid,pid,ev){
  if(ev){ev.stopPropagation();ev.preventDefault();}
- const s=stores.find(x=>x.id===sid);const p=s&&s.products.find(x=>String(x.id)===String(pid));
+ let s=stores.find(x=>x.id===sid);
+ if(!s){const info=[...realLives.values()].find(x=>x.store&&x.store.id===sid);if(info)s=info.store;}
+ const p=s&&s.products.find(x=>String(x.id)===String(pid));
  let f=favoritos();
  if(isFav(sid,pid)){f=f.filter(x=>!(x.storeId===sid&&String(x.prodId)===String(pid)));toast('Removido dos favoritos 🤍');}
  else if(s&&p){f.unshift({storeId:sid,prodId:p.id,storeName:s.name,name:p.name,price:p.price,emoji:p.emoji,bg:p.bg,...(p.img?{img:p.img}:{})});aoSeguirLoja(sid);toast('Salvo nos favoritos! Avisamos quando '+s.name+' entrar ao vivo.');}
@@ -3563,7 +3573,7 @@ function renderFavoritos(){
  const box=$('favList');if(!box)return;
  const f=favoritos();
  box.innerHTML=f.length?f.map((x,i)=>`
-  <div class="card prod"><div class="thumb" style="background:${x.bg||'#222'}">${x.img?`<img src="${x.img}" alt="">`:esc(x.emoji||'🛍️')}</div>
+  <div class="card prod"><div class="thumb" style="background:${x.bg||'#222'}">${x.img?`<img src="${esc(x.img)}" alt="">`:esc(x.emoji||'🛍️')}</div>
    <div><b>${esc(x.name)}</b><span>${esc(x.storeName)} · salvo para comprar depois</span></div>
    <div class="pr"><b>${BRL(x.price)}</b><br><button class="mini" onclick="comprarFavorito(${i})">Comprar</button>
    <button class="favbtn" onclick="toggleFav('${x.storeId}','${x.prodId}',event)" aria-label="Remover dos favoritos">❤️</button></div></div>`).join('')
@@ -3595,7 +3605,7 @@ function liveCardHTML(l,real){
  return `<div class="livecard${contagem?' countdown':''}" role="button" tabindex="0" onclick="${real?`abrirLiveReal('${l.code}')`:`abrirLive(${l.id})`}">
   <span class="who"><span class="av" style="background:${p.bg}">${avatarHTML(s)}</span>${esc(s.name)}${s.demo?' <span class="teste"></span>':''}${real?' <span class="realbadge"></span>':''}</span>
   <span class="thumbLive" style="background:radial-gradient(120% 95% at 50% 18%,${p.bg},#000 78%)">
-    <span class="glow" style="background:${s.color}"></span><span class="big">${p.img?`<img src="${p.img}" alt="" style="width:78%;height:78%;object-fit:contain;border-radius:14px;background:#fff">`:esc(p.emoji||'▶')}</span>
+    <span class="glow" style="background:${s.color}"></span><span class="big">${p.img?`<img src="${esc(p.img)}" alt="" style="width:78%;height:78%;object-fit:contain;border-radius:14px;background:#fff">`:esc(p.emoji||'▶')}</span>
     ${contagem?`<span class="countdownBadge"><small>Começa em</small><b data-ll-countdown="${l.startsAt}">${fmtContagem(l.startsAt-Date.now())}</b></span>`:''}
     <span class="viewers">${contagem?`Começa em <b data-ll-countdown="${l.startsAt}">${fmtContagem(l.startsAt-Date.now())}</b> · 👁 ${(l.viewers||0).toLocaleString('pt-BR')} esperando`:'👁 '+(l.viewers||0).toLocaleString('pt-BR')}</span>
     <span class="fmt">${contagem?'Preparando a live':afiliado?'🤝 Afiliado · comissão':l.fmt==='Leilão ao vivo'?'Leilão':l.flash?'Oferta agora':'Comprar agora'}</span>
@@ -3678,7 +3688,7 @@ abrirLoja=function(){
 };
 function comprarDaLoja(sid,pid){
  const s=stores.find(x=>x.id===sid);if(!s)return;
- const p=s.products.find(x=>String(x.id)===String(pid))||s.products[0];if(!p)return;
+ const p=s.products.find(x=>String(x.id)===String(pid));if(!p){toast('Este produto não está mais disponível.');return;}
  const dentroLive=!!(curLive&&storeOf(curLive)&&storeOf(curLive).id===sid);
  current={store:s,product:{...p,price:dentroLive?precoEfetivo(p):p.price,origPrice:p.price},
   foraLive:!dentroLive,
@@ -3687,7 +3697,7 @@ function comprarDaLoja(sid,pid){
 }
 
 /* ---------- Afiliado: vender sem estoque e sem seguidores ---------- */
-function afiliadoState(){const a=store('liveloja-afiliado',null);return a&&typeof a==='object'?a:{nome:'',escolhas:[],ganhos:[]};}
+function afiliadoState(){const a=store('liveloja-afiliado',null);if(!a||typeof a!=='object'||Array.isArray(a))return{nome:'',escolhas:[],ganhos:[]};if(!Array.isArray(a.escolhas))a.escolhas=[];if(!Array.isArray(a.ganhos))a.ganhos=[];if(typeof a.nome!=='string')a.nome='';return a;}
 function salvarAfiliado(a){save('liveloja-afiliado',a);}
 function escolhaAfiliado(sid,pid){return afiliadoState().escolhas.find(e=>e.storeId===sid&&String(e.prodId)===String(pid));}
 function abrirAfiliado(lojaFoco){
@@ -3750,6 +3760,7 @@ function seloVerificadoHTML(){
   :'🛡️ Documentos ainda não conferidos — complete o cadastro de comprador ou de vendedor para ganhar o selo verificado.';
 }
 function decidirAfiliado(sid,pid,decisao){
+ if(!minhaLoja||sid!==minhaLoja.id){toast('Só a loja dona do produto pode aprovar afiliados.');return;}
  const a=afiliadoState();const e=a.escolhas.find(x=>x.storeId===sid&&String(x.prodId)===String(pid));
  if(!e)return;e.status=decisao;e.decididoEm=new Date().toISOString();salvarAfiliado(a);
  toast(decisao==='aprovado'?'✅ Loja aprovou! O afiliado já pode vender este produto na live.':'🚫 Loja recusou este afiliado neste produto.');
@@ -3769,6 +3780,8 @@ function produtosAfiliado(){
  return out;
 }
 async function abrirLiveAfiliado(comCamera){
+ const afGate=afiliadoState();
+ if(!(afGate.nome||'').trim()||!afGate.nascimento||!maiorDeIdade(afGate.nascimento)||!afGate.documentoOk){toast('Complete seu perfil de afiliado: nome, nascimento (18+) e CPF conferido.');editarPerfilAfiliado();return;}
  const produtos=produtosAfiliado();
  if(!produtos.length){toast(afiliadoState().escolhas.some(e=>e.status==='pendente')?'⏳ Aguardando a loja aprovar seu pedido — assim que aprovar, você abre a live.':'Peça autorização de pelo menos 1 produto para vender como afiliado 🤝');return;}
  const a=afiliadoState();const nome=(a.nome||'Afiliado').trim()||'Afiliado';
@@ -3977,7 +3990,7 @@ renderLiveRoom=function(){
  const s=storeOf(curLive),p=s.products[curLive.prod];
  const selo=p.temProduto?'✅ Produto na mão':'🖼️ Apresentação pela loja';
  $('stage').innerHTML=`<div class="showcase">
-   <div class="showcard">${p.img?`<img src="${p.img}" alt="">`:`<span class="showemoji">${esc(p.emoji||'🛍️')}</span>`}</div>
+   <div class="showcard">${p.img?`<img src="${esc(p.img)}" alt="">`:`<span class="showemoji">${esc(p.emoji||'🛍️')}</span>`}</div>
    <div class="showname">${esc(p.name)}</div>
    <div class="showselo">${selo} · vendido e enviado por ${esc(p.lojaOrigem||s.name)}</div>
    <div class="showfala">🎙️ ${esc(curLive.afiliado.nome)} apresentando ao vivo · publicidade: ganho comissão nesta venda</div>
@@ -4194,7 +4207,7 @@ function abrirPerfilAfiliado(id){
  const reg=perfil.meu?registroVendas().filter(r=>r.afiliadoId==='meu-perfil').slice(0,5):[];
  $('sheetBody').innerHTML=`
   <div class="profhead">
-   <span class="profav">${perfil.foto?`<img src="${perfil.foto}" alt="">`:esc((perfil.nome.trim()[0]||'🎙️').toUpperCase())}</span>
+   <span class="profav">${perfil.foto?`<img src="${esc(perfil.foto)}" alt="">`:esc((perfil.nome.trim()[0]||'🎙️').toUpperCase())}</span>
    <div style="min-width:0"><h3 style="margin:0">${esc(perfil.nome)}${perfil.demo?' <span class="teste"></span>':''}</h3>
    <p style="color:var(--mut);font-size:13px;margin:3px 0">🎙️ Afiliado LiveLoja${perfil.codigo?' · @'+esc(perfil.codigo):''} · vende em live sem estoque</p>
    ${perfil.bio?`<p style="font-size:13.5px;line-height:1.5">${esc(perfil.bio)}</p>`:'<p style="color:var(--mut);font-size:13px">Conte quem você é: toque em Editar meu perfil.</p>'}</div>
@@ -4239,6 +4252,9 @@ function editarPerfilAfiliado(){
   <p style="color:var(--mut);font-size:14px;line-height:1.55;margin-bottom:10px">É esse perfil que quem assiste vê: sua <b style="color:#fff">foto</b>, seus <b style="color:#fff">seguidores</b>, suas <b style="color:#fff">redes sociais</b> e as <b style="color:#fff">lojas e produtos que você representa</b>. Pode ser afiliado de muitas lojas.</p>
   <label>Seu nome de apresentador</label><input id="afpNome" placeholder="Ex.: Ana indica" value="${esc(a.nome||'')}">
   <label>Sua foto (rosto)</label><input type="file" accept="image/*" onchange="lerFotoAfiliado(this)">
+  <label>Data de nascimento (privada, só para conferir 18+)</label><input id="afpNasc" type="date" value="${esc(a.nascimento||'')}">
+  <label>CPF (privado, conferido e não exibido)</label><input id="afpCpf" inputmode="numeric" placeholder="000.000.000-00" value="">
+  ${a.documentoOk?'<p class="note">✅ Documento já conferido neste aparelho.</p>':''}
   <label>Sobre você (bio)</label><input id="afpBio" placeholder="Ex.: Apresento perfumes ao vivo, de casa" value="${esc(a.bio||'')}">
   <label>Instagram</label><input id="afpInsta" placeholder="@seuinstagram" value="${esc(soc.instagram||'')}">
   <label>TikTok</label><input id="afpTik" placeholder="@seutiktok" value="${esc(soc.tiktok||'')}">
@@ -4250,6 +4266,10 @@ function editarPerfilAfiliado(){
 }
 function salvarPerfilAfiliado(){
  const a=afiliadoState();
+ const nasc=($('afpNasc')||{}).value||'';
+ if(nasc){if(!maiorDeIdade(nasc)){toast('Afiliado precisa ter 18 anos ou mais.');return;}a.nascimento=nasc;}
+ const cpfAf=(($('afpCpf')||{}).value||'').trim();
+ if(cpfAf){if(!cpfValido(cpfAf)){toast('Confira o CPF: número inválido.');return;}a.documentoOk=true;}
  a.nome=$('afpNome').value.trim().slice(0,40);
  a.bio=$('afpBio').value.trim().slice(0,180);
  a.social={instagram:$('afpInsta').value.trim().slice(0,60),tiktok:$('afpTik').value.trim().slice(0,60),
@@ -4352,7 +4372,7 @@ function slidesProduto(p){
 }
 function slideHTML(sl,p){
  if(sl.video)return `<video src="${esc(sl.video)}" autoplay muted loop playsinline preload="metadata"></video>`;
- if(sl.img)return `<img src="${sl.img}" alt="">`;
+ if(sl.img)return `<img src="${esc(sl.img)}" alt="">`;
  if(sl.emoji)return `<span class="affemoji">${esc(sl.emoji)}</span>`;
  return `<span style="padding:12px;font-weight:800;font-size:14px;line-height:1.45;text-align:center;color:#111">${esc(sl.texto)}</span>`;
 }
@@ -4385,7 +4405,7 @@ function renderAffHeader(){
   const nome=curLive.afiliado.nome||'Afiliado';
   $('liveStore').innerHTML='🎙️ '+esc(nome)+' <span class="teste">AFILIADO</span>';
   $('liveCat').textContent='Publicidade · ganho comissão · '+(curLive.title||'ao vivo');
-  if(curLive.afiliado.foto)$('liveAv').innerHTML=`<img src="${curLive.afiliado.foto}" alt="">`;
+  if(curLive.afiliado.foto)$('liveAv').innerHTML=`<img src="${esc(curLive.afiliado.foto)}" alt="">`;
   const on=segueApresentador(curLive.afiliado.id||'');
   if(fb){fb.textContent=on?'Seguindo ✓':'Seguir apresentador';fb.classList.toggle('on',on);}
   $('liveAv').onclick=()=>abrirPerfilAfiliado(curLive.afiliado.id||'meu-perfil');
@@ -4408,7 +4428,7 @@ renderLiveRoom=function(){
   const perfil=perfilAfiliadoPorId(curLive.afiliado.id||'meu-perfil');
   const foto=curLive.afiliado.foto||(perfil&&perfil.foto)||'';
   $('stage').innerHTML=`<div class="affstage">
-    <div class="affface">${foto?`<img src="${foto}" alt="">`:esc((curLive.afiliado.nome.trim()[0]||'🎙️').toUpperCase())}</div>
+    <div class="affface">${foto?`<img src="${esc(foto)}" alt="">`:esc((curLive.afiliado.nome.trim()[0]||'🎙️').toUpperCase())}</div>
     <div class="affnome">🎙️ ${esc(curLive.afiliado.nome)}</div>
     <div class="affbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="afffala">“${esc(falaDoProduto(p,s))}”</div>
@@ -4594,6 +4614,10 @@ function renderTresCadastros(){
 }
 function compArquivo(input,qual){
  const f=input.files&&input.files[0];if(!f)return;
+ const ehImagem=/^image\//.test(f.type||''),ehPdf=/pdf/i.test(f.type||'')||/\.pdf$/i.test(f.name||'');
+ if(f.size>12*1024*1024){toast('Arquivo muito grande (máximo 12 MB).');input.value='';return;}
+ if(qual==='selfie'&&!ehImagem){toast('A foto do rosto precisa ser uma imagem.');input.value='';return;}
+ if(qual==='doc'&&!ehImagem&&!ehPdf){toast('Envie foto do documento ou o PDF do documento digital.');input.value='';return;}
  const info={nome:f.name,tipo:f.type||'',tamanho:f.size||0};
  if(qual==='doc')compDocInfo=info;else compSelfieInfo=info;
  const el=$(qual==='doc'?'compDocOk':'compSelfieOk');
@@ -4705,13 +4729,15 @@ function trustInfo(o,agora){
  const liberacaoEm=confirmadaEm?confirmadaEm+7*TRUST_DIA:null;
  const liberado=!!(liberacaoEm&&agora>=liberacaoEm);
  let status,cor='#ffe9a8';
+ const aguardandoPagamento=typeof LL_PAGAMENTO_ATIVO!=='undefined'&&!LL_PAGAMENTO_ATIVO&&!o.demo;
  if(liberado){status='✅ Pagamento liberado  para loja'+(o.afiliadoNome?' e afiliado':'');cor='#7ee787';}
  else if(confirmadaEm)status='🔒 Entrega confirmada — dinheiro retido, libera em '+trustFmtData(liberacaoEm)+' (7 dias depois)';
  else if(entregueEm)status='⭐ Entregue — cliente tem até '+trustFmtData(prazoAvaliacao)+' (48h) para avaliar';
  else if(o.enviadoEm)status='🚚 Enviado'+(o.prova?' com prova de envio':'')+' — aguardando entrega';
  else if(agora>prazoEnvio){status='⚠️ Loja atrasou o envio (prazo era '+trustFmtData(prazoEnvio)+') — punição aplicada';cor='#ff8fa3';}
+ else if(aguardandoPagamento)status='⏳ Aguardando ativação do pagamento · nenhum valor cobrado — os prazos começam após o pagamento oficial';
  else status='📦 Pago e retido — loja tem até '+trustFmtData(prazoEnvio)+' (2 dias úteis) para enviar com prova';
- return {prazoEnvio,entregueEm,prazoAvaliacao,confirmadaEm,liberacaoEm,liberado,status,cor};
+ return {prazoEnvio,entregueEm,prazoAvaliacao,confirmadaEm,liberacaoEm,liberado,status,cor,aguardandoPagamento};
 }
 function trustAtualizar(id,mudanca){
  const t=trustState();const atual=trustPedidos().find(o=>o.id===id)||{id};
@@ -4722,7 +4748,7 @@ function trustTimelineHTML(o){
  const i=trustInfo(o),agora=Date.now();
  const passo=(ok,rotulo,detalhe)=>`<div class="truststep ${ok?'ok':''}"><span>${ok?'✅':'⏳'}</span><div><b>${rotulo}</b><small>${detalhe}</small></div></div>`;
  return `<div class="truststeps">
-  ${passo(true,'Pago · dinheiro retido','A LiveLoja guarda o valor. Ninguém recebe antes da entrega.')}
+  ${i.aguardandoPagamento?passo(false,'Pagamento oficial','Aguardando ativação do pagamento · nenhum valor cobrado ainda.'):passo(true,'Pago · dinheiro retido','A LiveLoja guarda o valor. Ninguém recebe antes da entrega.')}
   ${passo(!!o.enviadoEm,'Prova de envio + postagem',o.enviadoEm?('Enviado em '+trustFmtData(o.enviadoEm)+(o.prova?' · prova salva 📸':'')):('Loja envia foto/vídeo embalando e posta até '+trustFmtData(i.prazoEnvio)))}
   ${passo(!!i.entregueEm,'Entrega',i.entregueEm?('Entregue em '+trustFmtData(i.entregueEm)):'Aguardando o produto chegar ao cliente')}
   ${passo(!!i.confirmadaEm,'Avaliação do cliente (48h)',o.avaliacao?('Avaliado em '+trustFmtData(o.avaliacao.em)):i.entregueEm?(i.confirmadaEm?'Sem avaliação em 48h: conta como entregue e tudo certo':'Avaliar até '+trustFmtData(i.prazoAvaliacao)):'Foto, estrelinhas e descrição, igual à Shopee')}
@@ -4734,7 +4760,7 @@ function trustAvaliacaoHTML(o){
  const a=o.avaliacao;
  return `<div class="trustreview"><b>${'⭐'.repeat(Math.max(1,Math.min(5,a.estrelas||5)))}</b>
   <span>${esc(a.texto||'Cliente confirmou: está tudo certo com a compra.')}</span>
-  ${a.foto?`<img src="${a.foto}" alt="Foto da avaliação do cliente">`:a.fotoNome?`<small>📷 Foto enviada: ${esc(a.fotoNome)}</small>`:''}
+  ${a.foto?`<img src="${esc(a.foto)}" alt="Foto da avaliação do cliente">`:a.fotoNome?`<small>📷 Foto enviada: ${esc(a.fotoNome)}</small>`:''}
   <small>Avaliação do cliente · ${trustFmtData(a.em)}</small></div>`;
 }
 function trustCardHTML(o,contexto){
@@ -4750,7 +4776,7 @@ function trustCardHTML(o,contexto){
   if(o.enviadoEm&&!o.entregueEm)botoes.push(`<button class="mini" onclick="trustMarcarEntregue(${idq})">📬 Recebi o produto</button>`);
   if(o.entregueEm&&!o.avaliacao)botoes.push(`<button class="mini" onclick="trustAbrirAvaliacao(${idq})">⭐ Avaliar com foto</button>`);
  }
- botoes.push(`<button class="mini" onclick="trustPassarTempo(${idq},7)">⏩  passar 7 dias</button>`);
+ if(o.demo)botoes.push(`<button class="mini" onclick="trustPassarTempo(${idq},7)">⏩  passar 7 dias</button>`);
  return `<div class="card trustcard">
   <div class="row"><span><b>${esc(o.id)}</b>${o.demo?' <span class="teste"></span>':''} · ${esc(o.produto)}</span><b>${BRL(o.total||0)}</b></div>
   <div class="ledgerrow">🏪 Loja: <b style="color:#fff">${esc(o.loja)}</b>${o.afiliadoNome?' · 🤝 Afiliado: <b style="color:#fff">'+esc(o.afiliadoNome)+'</b> (comissão '+BRL(o.afiliadoValor||0)+' retida junto)':''}<br>
@@ -4812,6 +4838,7 @@ function trustAplicarPunicao(o){
  return texto;
 }
 function trustChecarPunicoes(){
+ if(typeof LL_PAGAMENTO_ATIVO!=='undefined'&&!LL_PAGAMENTO_ATIVO)return false;
  let mudou=false;
  trustPedidos().forEach(o=>{
   if(!o.enviadoEm&&!o.punicao&&Date.now()>trustInfo(o).prazoEnvio){trustAplicarPunicao(o);mudou=true;}
@@ -4905,8 +4932,8 @@ async function trustRenderProvas(){
   if(!p||!p.blob){media.innerHTML='<small>Prova registrada neste aparelho (arquivo ).</small>';return;}
   if(!trustUrlsProva[p.id])trustUrlsProva[p.id]=URL.createObjectURL(p.blob);
   media.innerHTML=p.tipo==='video'
-   ?`<video src="${trustUrlsProva[p.id]}" controls playsinline preload="metadata"></video>`
-   :`<img src="${trustUrlsProva[p.id]}" alt="Prova de envio">`;
+   ?`<video src="${esc(trustUrlsProva[p.id])}" controls playsinline preload="metadata"></video>`
+   :`<img src="${esc(trustUrlsProva[p.id])}" alt="Prova de envio">`;
  });
  const hist=$('trustHistoricoEnvios');
  if(hist){
@@ -4926,8 +4953,8 @@ function trustRenderProvasMedia(provas){
   if(!p||!media||!p.blob)return;
   if(!trustUrlsProva[p.id])trustUrlsProva[p.id]=URL.createObjectURL(p.blob);
   media.innerHTML=p.tipo==='video'
-   ?`<video src="${trustUrlsProva[p.id]}" controls playsinline preload="metadata"></video>`
-   :`<img src="${trustUrlsProva[p.id]}" alt="Prova de envio">`;
+   ?`<video src="${esc(trustUrlsProva[p.id])}" controls playsinline preload="metadata"></video>`
+   :`<img src="${esc(trustUrlsProva[p.id])}" alt="Prova de envio">`;
  });
 }
 async function trustRegistrarProva(pedidoId,blob,nome,tipo){
@@ -5024,7 +5051,7 @@ function renderConfianca(){
    +`<div class="card"><b>📸 Prova de envio obrigatória</b>
      <p style="color:var(--mut);font-size:13.5px;line-height:1.55;margin:6px 0">Ao vender, tire <b style="color:#fff">foto</b> ou grave <b style="color:#fff">vídeo curto (30s)</b> embalando/enviando o produto. Fica salvo no <b style="color:#fff">banco da LiveLoja</b> e no histórico da sua loja — prova contra “não recebi” e produto trocado. A loja é <b style="color:#fff">obrigada a enviar</b> também o que o afiliado vendeu: não enviou, punição (advertência → menor alcance → suspensão) e o afiliado não trabalha de graça.</p>
      <div id="trustHistoricoEnvios"></div>
-     ${linhasPun?'<div style="margin-top:10px">'+linhasPun+'</div><button class="ghost" onclick="trustResetPunicoes()">Zerar punições </button>':''}
+     ${linhasPun?'<div style="margin-top:10px">'+linhasPun+'</div>':''}
     </div>`
    +trustTitularHTML()
    +pedidos.slice(0,10).map(o=>trustCardHTML(o,'vender')).join('');
@@ -5148,6 +5175,7 @@ showSheet=function(){
   <label>Nome completo</label><input id="buyName" autocomplete="name" placeholder="Seu nome" value="${esc(a.name||'')}">
   <label>Endereço de entrega</label><input id="buyAddr" autocomplete="street-address" placeholder="Rua, número, bairro" value="${esc(a.addr||'')}">
   <label>Cidade / UF</label><input id="buyCity" autocomplete="address-level2" placeholder="Cidade - UF" value="${esc(a.city||'')}">
+  ${buyDraft.coupon?`<label>Cupom da live</label><input id="buyCoupon" value="${esc(buyDraft.coupon)}" placeholder="Código do cupom"><p class="note">🎟️ Cupom registrado no pedido; o desconto é conferido no pagamento oficial.</p>`:''}
   <label>CEP</label><input id="buyCep" autocomplete="postal-code" inputmode="numeric" placeholder="00000-000" value="${esc(a.cep||'')}">
   <div class="row"><span>Produto</span><b>${BRL(p.price)}</b></div>
   <div class="row"><span>Frete</span><b>calculado no pagamento oficial</b></div>
@@ -5160,8 +5188,9 @@ showSheet=function(){
   </div>`;
  $('sheetWrap').classList.add('on','paying');document.body.classList.add('paying');
 };
+let llComprando=false;
 confirmBuy=function(){
- if(!current)return;
+ if(!current||llComprando)return;
  const nome=($('buyName')||{}).value?.trim()||'',addr=($('buyAddr')||{}).value?.trim()||'';
  const city=($('buyCity')||{}).value?.trim()||'',cep=($('buyCep')||{}).value?.trim()||'';
  if(nome.split(/\s+/).filter(Boolean).length<2){toast('Escreva seu nome completo.');return;}
@@ -5169,9 +5198,13 @@ confirmBuy=function(){
  if(soDigitos(cep).length!==8){toast('Confira o CEP (8 números).');return;}
  save('liveloja-conta',{...account(),name:nome,addr,city,cep});
  const compra={...current},p=compra.product;
- const orders=store('liveloja-pedidos',[]);
- const numero='LL-'+(1001+orders.length);
- orders.unshift({n:numero,store:p.lojaOrigem||compra.store.name,product:p.name,price:p.price,
+ const restam=estoqueRestante(p,vendidosDe(p));
+ if(restam!=null&&restam<=0){toast('Este produto esgotou nesta live.');return;}
+ llComprando=true;setTimeout(()=>{llComprando=false;},3000);
+ const cupom=couponPayload({code:(($('buyCoupon')||{}).value||buyDraft.coupon||'')}).code;
+ const ordersRaw=store('liveloja-pedidos',[]);const orders=Array.isArray(ordersRaw)?ordersRaw:[];
+ const numero='LL-'+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,5).toUpperCase();
+ orders.unshift({n:numero,store:p.lojaOrigem||compra.store.name,product:p.name,price:p.price,...(cupom?{coupon:cupom}:{}),
   pay:'Aguardando pagamento oficial',date:new Date().toLocaleString('pt-BR'),
   status:'Aguardando ativação do pagamento · nenhum valor cobrado'});
  save('liveloja-pedidos',orders);
@@ -5179,9 +5212,10 @@ confirmBuy=function(){
  if(reg){const todos=registroVendas();const item=todos.find(r=>r.id===numero);
   if(item){item.status='Aguardando pagamento · comissão prevista, libera após a entrega';save('liveloja-registro-vendas',todos);}}
  if(curLive&&curLive.real&&!curLive.host)
-  mqPub(TOPIC+'/orders/'+curLive.code,{from:myId,buyer:nome.split(' ')[0],product:p.name,productId:prodKey(p),price:p.price,afiliado:curLive.afiliado?curLive.afiliado.nome:'',comissaoAfiliado:p.lojaOrigem?(p.comissao||0):0,lojaOrigem:p.lojaOrigem||''});
+  mqPub(TOPIC+'/orders/'+curLive.code,{from:myId,buyer:nome.split(' ')[0],product:p.name,productId:prodKey(p),price:p.price,coupon:cupom,afiliado:curLive.afiliado?curLive.afiliado.nome:'',comissaoAfiliado:p.lojaOrigem?(p.comissao||0):0,lojaOrigem:p.lojaOrigem||''});
+ if(curLive){curLive.soldCounts=curLive.soldCounts||{};curLive.soldCounts[prodKey(p)]=vendidosDe(p)+1;renderPin();}
  closeSheet();renderOrders();renderAvisos();
- toast('✅ Pedido '+numero+' registrado. Nenhum valor foi cobrado.');
+ toast('✅ Pedido '+numero+' registrado'+(cupom?' com cupom '+cupom:'')+'. Nenhum valor foi cobrado.');
  if(curLive)pushChat('LiveLoja','🧾 Pedido '+numero+' registrado · aguardando pagamento oficial.');
 };
 
@@ -5299,7 +5333,8 @@ window.addEventListener('popstate',()=>{
   }
   fecharLive();llPushGuard();return;
  }
- if(view!=='inicio'&&view!=='entrada'){go('inicio');llPushGuard();return;}
+ if(view==='pais'){go('entrada');llPushGuard();return;}
+ if(view!=='inicio'&&view!=='entrada'){go(store('liveloja-entrou',false)?'inicio':'entrada');llPushGuard();return;}
  llExitArmed=true;
  try{history.back();}catch(e){}
 });
@@ -5489,14 +5524,14 @@ function contaIr(id){
  el.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function contaTotalIndicacao(){
- return store('liveloja-ganhos-indicacao',[]).reduce((t,g)=>t+(+g.valor||0),0);
+ return store('liveloja-ganhos-indicacao',[]).reduce((t,g)=>t+(+(g&&g.valor)||0),0);
 }
 function renderContaNova(){
  const a=account(),af=afiliadoState();
  const nome=(a.name||af.nome||'').trim();
  const av=$('contaAvatar');
  if(av){
-  if(af.foto)av.innerHTML='<img src="'+af.foto+'" alt="">';
+  if(af.foto)av.innerHTML='<img src="'+esc(af.foto)+'" alt="">';
   else if(nome)av.textContent=nome[0].toUpperCase();
  }
  if(nome&&$('perfilNome'))$('perfilNome').textContent=nome;
@@ -5515,7 +5550,7 @@ function abrirCuponsConta(){
   <p style="color:var(--mut);font-size:14px;line-height:1.55;margin-bottom:12px">Cupões cadastrados nas suas lojas, para enviar durante a live. Recompensas e cupões de compra da LiveLoja chegam junto com o pagamento oficial.</p>
   ${lista.length?lista.map(c=>`<div class="card prod"><span class="thumb" style="background:#3a2c07">🎟️</span>
     <div><b>${esc(c.code)}</b><span>${esc(c.desc||'Sem descrição')}</span></div>
-    <div class="pr"><button class="mini" onclick="copiarTexto('${esc(c.code)}').then(ok=>toast(ok?'Cupom copiado!':'Cupom: ${esc(c.code)}'))">Copiar</button></div></div>`).join('')
+    <div class="pr"><button class="mini" data-copiar-cupom="${esc(c.code)}">Copiar</button></div></div>`).join('')
    :'<div class="empty" style="padding:22px 14px">Nenhum cupão ainda.<br>Cadastre o primeiro na sua loja, em Vender.</div>'}
   <button class="cta gold" onclick="closeSheet();go('vender')">Cadastrar cupom na minha loja</button>`);
 }
@@ -5646,6 +5681,7 @@ function metSalvarSessoes(l){save('liveloja-live-sessoes',l.slice(0,300));}
 })();
 let metSessaoAbertaId=null;
 function metIniciarSessao(tipo,loja){
+ if(metSessaoAbertaId)metFinalizarSessao();
  const inicio=(host&&host.startedAt)||Date.now();
  const id='live-'+inicio+'-'+Math.random().toString(36).slice(2,7);
  const l=metSessoes();
@@ -5672,7 +5708,7 @@ function metInicioSemana(agora){
 function metHoras(tipo,desde,ate){
  ate=ate||Date.now();
  return metSessoes().filter(s=>s.tipo===tipo).reduce((t,s)=>{
-  const ini=Math.max(s.inicio,desde),fim=Math.min(s.fim||ate,ate);
+  const ini=Math.max(s.inicio,desde),fim=Math.min(s.fim||ate,ate,(+s.inicio||0)+12*3600000);
   return t+Math.max(0,fim-ini);
  },0);
 }
@@ -6000,18 +6036,20 @@ function abrirPatrocinio(){
     <b>${esc(p.nome)}</b><span>${esc(p.desc)}</span>
     <span class="preco">${p.preco!=null?BRL(p.preco):'Valor a definir'}</span>
    </button>
-   <div class="patropreco"><span>Valor do plano (a definir pelo dono):</span>
-    <input type="number" min="0" step="0.01" inputmode="decimal" placeholder="a definir" value="${p.preco!=null?p.preco:''}" onchange="patroSalvarPreco('${p.id}',this.value)" aria-label="Valor do plano ${esc(p.nome)}"></div>`).join('')}
+   `).join('')}
   <label>Período do impulsionamento</label>
   <div class="seg">${PATRO_PERIODOS.map(p=>`<button type="button" class="${patroDiasSel===p.dias?'sel':''}" onclick="patroDiasSel=${p.dias};abrirPatrocinio()">${p.nome}</button>`).join('')}</div>
   <button class="cta gold" onclick="patroAtivar()">📣 Ativar impulsionamento</button>
-  <p class="note">A cobrança entra junto com o pagamento oficial da LiveLoja. Até lá, ativar aqui mostra sua loja na frente com o selo “Patrocinado” e <b>nenhum valor é cobrado</b>. Você pode pausar ou encerrar quando quiser no painel da loja.</p>
+  <p class="note">A ativação abre junto com o pagamento oficial da LiveLoja, com os valores definidos pelo dono. Até lá, nenhum impulsionamento é ativado e <b>nenhum valor é cobrado</b>.</p>
   <button class="ghost" onclick="closeSheet()">Voltar</button>`;
  $('sheetWrap').classList.add('on');
  const sh=$('sheet');if(sh)sh.scrollTop=0;
 }
 function patroAtivar(){
  const s=lojaAtual();if(!s)return;
+ if(!minhaLoja||s.id!==minhaLoja.id){toast('Cadastre sua loja para impulsionar.');return;}
+ const planoSel=patroPlanos().find(p=>p.id===patroPlanoSel);
+ if(!planoSel||planoSel.preco==null){toast('Os valores do patrocinado ainda estão a definir. A ativação abre com o pagamento oficial.');return;}
  const plano=patroPlanos().find(p=>p.id===patroPlanoSel)||patroPlanos()[0];
  const agora=Date.now();
  const lista=patroCampanhas().map(c=>c.storeId===s.id&&c.status!=='encerrado'?{...c,status:'encerrado'}:c);
@@ -6072,7 +6110,8 @@ function renderBuscasRecentes(){
  const box=$('buscasRecentes');if(!box)return;
  const lista=buscasRecentes(),busca=($('busca')||{}).value||'';
  box.classList.toggle('on',!!lista.length&&!busca.trim());
- box.innerHTML=lista.length?'<span class="rlab">Recentes:</span>'+lista.map(q=>`<button type="button" onclick="usarBuscaRecente('${esc(q).replace(/'/g,"\\'")}')">${esc(q)}</button>`).join(''):'';
+ box.innerHTML=lista.length?'<span class="rlab">Recentes:</span>'+lista.map(q=>`<button type="button" data-busca="${esc(q)}">${esc(q)}</button>`).join(''):'';
+ box.querySelectorAll('[data-busca]').forEach(b=>b.onclick=()=>usarBuscaRecente(b.dataset.busca));
  const wrap=document.querySelector('.search');if(wrap)wrap.classList.toggle('temtexto',!!busca.trim());
 }
 function salvarBuscaRecente(q){
@@ -6454,13 +6493,10 @@ const _cleanInfoRanking=cleanInfo;
 cleanInfo=function(m,code){
  const info=_cleanInfoRanking(m,code);
  if(!info)return info;
- info.comments=llNum(m&&m.comments);
- if(info.store)info.store.seguidores=llNum(m&&m.store&&m.store.seguidores);
+ info.comments=Math.min(1000000,llNum(m&&m.comments));
+ if(info.store)info.store.seguidores=Math.min(10000000,llNum(m&&m.store&&m.store.seguidores));
  const p=m&&m.patrocinio;
- info.patrocinio=(p&&typeof p==='object')
-  ?{investimento:(p.investimento==null||!isFinite(+p.investimento))?null:Math.max(0,+p.investimento),
-    planoId:String(p.planoId||'').slice(0,20),planoNome:String(p.planoNome||'').slice(0,40)}
-  :null;
+ info.patrocinio=null; /* sem backend, patrocinado anunciado pela live não é confiável */
  return info;
 };
 const _applyRemoteRanking=applyRemoteInfo;
@@ -6640,6 +6676,11 @@ document.addEventListener('keydown',e=>{
  if(llViewAtual()==='live'&&!host)fecharLive();
 });
 try{pixTeste=function(){return '';};}catch(e){}
+/* Produto placeholder de live ainda não anunciada nunca é comprável */
+const _openBuyAudit=openBuy,_buyProductAudit=buyProduct;
+openBuy=function(c){if(!curLive||!storeOf(curLive)||storeOf(curLive).placeholder){toast('Aguarde a live abrir para comprar.');return;}_openBuyAudit(c);};
+buyProduct=function(i,c){if(!curLive||!storeOf(curLive)||storeOf(curLive).placeholder){toast('Aguarde a live abrir para comprar.');return;}_buyProductAudit(i,c);};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-copiar-cupom]');if(b){const code=b.dataset.copiarCupom;copiarTexto(code).then(ok=>toast(ok?'Cupom copiado!':'Cupom: '+code));}});
 window.addEventListener('offline',()=>toast('Sem internet agora. As lives ao vivo podem pausar até a conexão voltar.'));
 window.addEventListener('online',()=>{toast('Internet voltou. Atualizando as lives.');try{mqConnect();renderHome();}catch(e){}});
 
