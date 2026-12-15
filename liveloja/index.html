@@ -111,14 +111,14 @@ h1{font-size:26px;margin:8px 0 4px}.sub{color:var(--mut);font-size:14px;margin-b
 @keyframes blink{50%{opacity:.25}}
 .badge{position:absolute;top:calc(76px + env(safe-area-inset-top));left:14px;z-index:5;display:flex;gap:8px;align-items:center}
 .viewers2{background:#0009;padding:5px 10px;border-radius:7px;font-size:12px;font-weight:700}
-.side{position:absolute;right:10px;bottom:356px;z-index:6;display:flex;flex-direction:column;gap:17px;align-items:center}
+.side{position:absolute;right:10px;bottom:calc(var(--pinH,190px) + 96px);z-index:6;display:flex;flex-direction:column;gap:17px;align-items:center}
 .side button{color:#fff;font-size:29px;display:flex;flex-direction:column;align-items:center;gap:2px;text-shadow:0 2px 8px #000}
 .side small{font-size:11px;font-weight:700}
-.chat{position:absolute;left:14px;right:84px;bottom:348px;z-index:5;display:flex;flex-direction:column;gap:6px;pointer-events:none}
-.chat p{font-size:13px;text-shadow:0 1px 6px #000;animation:in .3s;line-height:1.35}
+.chat{position:absolute;left:14px;right:84px;bottom:calc(var(--pinH,190px) + 96px);z-index:5;display:flex;flex-direction:column;gap:6px;pointer-events:none;max-height:34dvh;overflow:hidden;justify-content:flex-end}
+.chat p{font-size:13px;text-shadow:0 1px 6px #000;animation:in .3s;line-height:1.35;background:#00000073;border-radius:10px;padding:5px 9px;width:fit-content;max-width:100%}
 .chat b{color:#ffd76a}
 @keyframes in{from{opacity:0;transform:translateY(8px)}}
-.liveInfo{position:absolute;left:14px;right:84px;bottom:306px;z-index:5}
+.liveInfo{position:absolute;left:14px;right:84px;bottom:calc(var(--pinH,190px) + 76px);z-index:5}
 .liveInfo h2{font-size:18px;text-shadow:0 2px 10px #000}
 .pin{position:absolute;left:12px;right:12px;bottom:calc(66px + env(safe-area-inset-bottom));z-index:7;background:#fffffff4;color:#000;border-radius:17px;padding:11px;box-shadow:0 12px 34px #0009}
 .pin .toprow{display:flex;gap:11px;align-items:center}
@@ -222,6 +222,29 @@ body.inlive nav{display:none!important}
 .spbuyers{margin-top:9px;font-size:12px;line-height:1.5;color:#eee;max-height:104px;overflow-y:auto;scrollbar-width:thin}
 .spbuyers b{color:#7ee787}
 .spbuyers .none{color:#aaa}
+.stage{transition:height .3s ease}
+.pin,.chatbar,.side,.liveInfo{transition:opacity .25s}
+body.paying .stage{height:37dvh;bottom:auto}
+body.paying .stage video{object-fit:cover}
+body.paying .pin,body.paying .chatbar,body.paying .side,body.paying .liveInfo{opacity:0;pointer-events:none}
+body.paying .chat{bottom:calc(63dvh + 10px);right:14px}
+body.paying .chat p:nth-last-child(n+3){display:none}
+#sheetWrap.paying .back{background:linear-gradient(transparent 32%,#000c 60%)}
+#sheetWrap.paying #sheet{max-height:64dvh}
+.minilive{display:flex;gap:8px;align-items:center;background:#1e1e1e;border:1px solid #d4af3766;color:#ffe9a8;border-radius:12px;padding:9px 12px;font-size:13px;font-weight:700;margin-bottom:12px}
+.minilive .dot{width:9px;height:9px;border-radius:50%;background:var(--red);flex:none;animation:blink 1.2s infinite}
+.pay3{display:flex;gap:8px;margin:14px 0 2px}
+.pay3 button{flex:1;background:#1e1e1e;color:#fff;border:2px solid #333;border-radius:14px;padding:12px 6px;font-weight:800;font-size:14px;line-height:1.25}
+.pay3 button small{display:block;font-size:11px;color:var(--mut);font-weight:600;margin-top:3px}
+.pay3 button.sel{border-color:var(--gold);background:#d4af3726;color:#ffe9a8}
+.paypanel{background:#1a1a1a;border:1px solid var(--line);border-radius:14px;padding:13px;margin-top:10px;font-size:14px;line-height:1.5}
+.pixcode{width:100%;font-family:ui-monospace,monospace;font-size:11.5px;word-break:break-all;background:#000;border:1px dashed #d4af3788;border-radius:10px;padding:10px;color:#ffe9a8;margin:8px 0}
+.addsaldo{display:flex;gap:8px;margin-top:10px}
+.addsaldo button{flex:1;background:#262626;color:#fff;border:1px solid #3a3a3a;border-radius:11px;padding:11px 6px;font-weight:800;font-size:13.5px}
+.addsaldo button:active{background:#3a3a3a}
+.cardgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.cardgrid input{margin:4px 0 10px}
+.sheetCta{position:sticky;bottom:-1px;background:#141414;padding:10px 0 4px;margin-top:12px}
 #toast{position:absolute;left:50%;bottom:100px;transform:translateX(-50%) translateY(20px);background:#fff;color:#000;font-weight:700;font-size:14px;padding:13px 18px;border-radius:14px;z-index:90;opacity:0;pointer-events:none;transition:.25s;max-width:88%;text-align:center}
 #toast.on{opacity:1;transform:translateX(-50%)}
 </style>
@@ -341,6 +364,23 @@ body.inlive nav{display:none!important}
     <button class="menurow" onclick="go('atividade')"><div>🧾 Meus pedidos<span>Compras feitas nas lives</span></div>›</button>
     <button class="menurow" onclick="verSeguindo()"><div>❤️ Lojas que sigo<span id="seguindoQtd">Nenhuma ainda</span></div>›</button>
     <button class="menurow" onclick="go('vender')"><div>🔴 Vender ao vivo<span>Abra a live da sua loja</span></div>›</button>
+    <div class="sec"><h2>💰 Saldo LiveLoja</h2></div>
+    <div class="card">
+      <div class="row"><span>Saldo reservado na conta</span><b id="saldoValor">R$ 0,00</b></div>
+      <p style="color:var(--mut);font-size:13.5px;line-height:1.5;margin-top:8px">Deixe um saldo reservado e compre na live com <b style="color:#fff">um toque</b>, sem digitar nada na hora. Nesta versão é <b style="color:#ffe9a8">saldo de teste</b>: nenhum dinheiro de verdade entra ou sai.</p>
+      <div class="addsaldo">
+        <button onclick="addSaldo(50)">+ R$ 50</button>
+        <button onclick="addSaldo(100)">+ R$ 100</button>
+        <button onclick="addSaldo(200)">+ R$ 200</button>
+      </div>
+      <label style="display:block;margin-top:16px">Forma de pagamento preferida</label>
+      <select id="aPayPref">
+        <option value="Saldo">💰 Saldo LiveLoja (um toque)</option>
+        <option value="Pix">◆ Pix</option>
+        <option value="Cartão">💳 Cartão</option>
+      </select>
+      <p class="note">O cartão <b>nunca fica guardado</b> aqui: se escolher cartão, você digita na hora da compra e o número não é salvo. Na versão final, o pagamento cai na LiveLoja e só é liberado à loja depois do envio.</p>
+    </div>
     <div class="sec"><h2>Dados para comprar em um toque</h2></div>
     <div class="card">
       <label>Nome completo</label><input id="aName" placeholder="Seu nome">
@@ -350,7 +390,7 @@ body.inlive nav{display:none!important}
       <label>Cidade / UF</label><input id="aCity" placeholder="Cidade - UF">
       <label>CEP</label><input id="aCep" inputmode="numeric" placeholder="00000-000">
       <button class="cta gold" onclick="saveAccount()">Salvar meus dados</button>
-      <p class="note">Nesta versão de teste, seus dados ficam salvos só neste aparelho. Nenhum cartão é pedido aqui.</p>
+      <p class="note">Nesta versão de teste, seus dados ficam salvos só neste aparelho, para a compra na live ser em um toque. Nenhum dado de cartão é guardado.</p>
     </div>
     <button class="ghost" onclick="sair()">Sair e ver a tela de entrada</button>
   </div></section>
@@ -446,7 +486,7 @@ const soon=[
  {store:'vivarth',title:'Viva Art: bastidores e fragrâncias',when:'Hoje, às 20h'},
  {store:'demo1',title:'Live de demonstração agendada',when:'Amanhã, às 19h'}];
 const chats=[['Ana','que lindo! 😍'],['Carlos','entrega para todo o Brasil?'],['Juliana','acabei de comprar 🙌'],['Pedro','qual o prazo de envio?'],['Maria','esse é o meu favorito'],['Lucas','cheguei agora, boa noite!']];
-let filtro='para-voce',curLive=null,current=null,payMethod='Pix';
+let filtro='para-voce',curLive=null,current=null,payMethod='Pix',buyDraft={};
 let chatTimer=null,auctionTimer=null,auction=null;
 let seguindo=store('liveloja-seguindo',[]);
 let interessesSel=store('liveloja-interesses',[]);
@@ -579,6 +619,7 @@ function renderPin(){
           :`<button class="buy" onclick="openBuy()">Comprar agora · ${BRL(p.price)}</button>`}
   </div>`;
  const tr=$('tray');if(tr&&tr.children[l.prod])tr.children[l.prod].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
+ requestAnimationFrame(()=>{const pin=$('pin');if(pin)$('v-live').style.setProperty('--pinH',pin.offsetHeight+'px');});
 }
 function setProd(i){
  if(!curLive||!curLive.host)return;
@@ -617,7 +658,7 @@ function shareLive(){
 function pushChat(n,m){
  const box=$('chat');if(!box)return;
  const p=document.createElement('p');p.innerHTML='<b>'+esc(n)+'</b> '+esc(m);
- box.appendChild(p);while(box.children.length>4)box.firstChild.remove();
+ box.appendChild(p);while(box.children.length>5)box.firstChild.remove();
 }
 function startChat(){
  clearInterval(chatTimer);$('chat').innerHTML='';
@@ -669,14 +710,23 @@ function abrirLoja(){
     <div><b>${esc(p.name)}</b><span>${esc(s.name)}</span></div>
     <div class="pr"><b>${BRL(p.price)}</b><br><button class="mini" onclick="buyProduct(${i})">Comprar</button></div></div>`).join('')}
   <button class="ghost" onclick="closeSheet()">Voltar para a live</button>`;
- $('sheetWrap').classList.add('on');
+ $('sheetWrap').classList.add('on','paying');document.body.classList.add('paying');
 }
 function account(){return store('liveloja-conta',{})}
 function saveAccount(){
- const a={name:$('aName').value.trim(),email:$('aEmail').value.trim(),phone:$('aPhone').value.trim(),
-  addr:$('aAddr').value.trim(),city:$('aCity').value.trim(),cep:$('aCep').value.trim()};
+ const a={...account(),name:$('aName').value.trim(),email:$('aEmail').value.trim(),phone:$('aPhone').value.trim(),
+  addr:$('aAddr').value.trim(),city:$('aCity').value.trim(),cep:$('aCep').value.trim(),
+  payPref:$('aPayPref').value};
  save('liveloja-conta',a);loadAccount();
  toast('Dados salvos ✅ Comprar na live ficou rápido.');
+}
+function saldo(){return Math.max(0,+store('liveloja-saldo',0)||0)}
+function setSaldo(v){save('liveloja-saldo',Math.round(v*100)/100);renderSaldo();}
+function renderSaldo(){const el=$('saldoValor');if(el)el.textContent=BRL(saldo());}
+function addSaldo(v){
+ setSaldo(saldo()+v);
+ toast('💰 Saldo de teste adicionado: '+BRL(v)+' · total '+BRL(saldo()));
+ if(current&&$('sheetWrap').classList.contains('on'))showSheet();
 }
 function loadAccount(){
  const a=account();
@@ -685,52 +735,123 @@ function loadAccount(){
  $('perfilNome').textContent=a.name||'Minha conta';
  $('perfilEmail').textContent=a.email||'Complete seus dados abaixo';
  $('seguindoQtd').textContent=seguindo.length?seguindo.length+' loja(s)':'Nenhuma ainda';
+ if($('aPayPref'))$('aPayPref').value=a.payPref||'Saldo';
+ renderSaldo();
 }
-function openBuy(){const s=storeOf(curLive);current={store:s,product:s.products[curLive.prod]};showSheet();}
-function buyProduct(i){const s=storeOf(curLive);current={store:s,product:s.products[i]};showSheet();}
+function defaultPay(){
+ const pref=account().payPref;
+ if(pref==='Saldo'&&current&&saldo()>=current.product.price)return 'Saldo';
+ if(pref)return pref;
+ return current&&saldo()>=current.product.price?'Saldo':'Pix';
+}
+function openBuy(){const s=storeOf(curLive);current={store:s,product:s.products[curLive.prod]};buyDraft={};payMethod=defaultPay();showSheet();}
+function buyProduct(i){const s=storeOf(curLive);current={store:s,product:s.products[i]};buyDraft={};payMethod=defaultPay();showSheet();}
+function captureBuyDraft(){
+ ['buyName','buyAddr','buyCity'].forEach(id=>{const el=$(id);if(el)buyDraft[id]=el.value;});
+}
+function pixTeste(){
+ if(!buyDraft.pix)buyDraft.pix='000201-LIVELOJA-TESTE-SEM-VALOR-'+Math.random().toString(36).slice(2,10).toUpperCase()+'-'+current.product.price.toFixed(2);
+ return buyDraft.pix;
+}
+function copiarPix(){
+ const el=$('pixCode');if(!el)return;
+ el.select();el.setSelectionRange(0,99999);
+ const done=()=>toast('📋 Código Pix de teste copiado. A live continua aqui 🎥');
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(el.value).then(done).catch(()=>{document.execCommand('copy');done();});
+ else{document.execCommand('copy');done();}
+}
 function showSheet(){
- const{store:s,product:p}=current,a=account();
+ const{store:s,product:p}=current,a=account(),sal=saldo(),temSaldo=sal>=p.price;
+ const painelSaldo=`
+  <div class="paypanel">
+   <div class="row" style="border:0;padding:0"><span>💰 Seu saldo reservado</span><b>${BRL(sal)}</b></div>
+   ${temSaldo?`<p style="margin-top:8px;color:#7ee787;font-weight:700">Um toque e pronto ✅ Depois da compra sobram ${BRL(sal-p.price)}.</p>`
+   :`<p style="margin-top:8px;color:#ffb3c0;font-weight:700">Faltam ${BRL(p.price-sal)} para comprar com saldo. Adicione saldo de teste ou pague no Pix/cartão:</p>
+     <div class="addsaldo"><button onclick="addSaldo(50)">+ R$ 50</button><button onclick="addSaldo(100)">+ R$ 100</button><button onclick="addSaldo(200)">+ R$ 200</button></div>`}
+  </div>`;
+ const painelPix=`
+  <div class="paypanel">
+   <b>◆ Pix copia e cola</b>
+   <p style="color:var(--mut);margin-top:4px">Copie o código, pague no aplicativo do seu banco e volte: <b style="color:#fff">a live continua rodando aqui atrás</b>. Nesta versão o código é de <b style="color:#ffe9a8">teste, sem valor de verdade</b>.</p>
+   <textarea class="pixcode" id="pixCode" rows="2" readonly>${pixTeste()}</textarea>
+   <button class="mini" style="width:100%" onclick="copiarPix()">📋 Copiar código Pix</button>
+  </div>`;
+ const painelCartao=`
+  <div class="paypanel">
+   <b>💳 Cartão</b>
+   <p style="color:var(--mut);margin:4px 0 8px">Digite só agora, na hora da compra. <b style="color:#fff">O número nunca fica guardado</b> — nem neste aparelho. Teste com 4242 4242 4242 4242.</p>
+   <label>Número do cartão</label>
+   <input id="cardNum" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000" maxlength="23" oninput="this.value=this.value.replace(/[^0-9]/g,'').replace(/(.{4})/g,'$1 ').trim()">
+   <div class="cardgrid">
+    <div><label>Validade</label><input id="cardExp" inputmode="numeric" autocomplete="off" placeholder="MM/AA" maxlength="5" oninput="let v=this.value.replace(/[^0-9]/g,'');this.value=v.length>2?v.slice(0,2)+'/'+v.slice(2,4):v"></div>
+    <div><label>CVV</label><input id="cardCvv" inputmode="numeric" autocomplete="off" placeholder="123" maxlength="4" oninput="this.value=this.value.replace(/[^0-9]/g,'')"></div>
+   </div>
+   <label>Nome impresso no cartão</label>
+   <input id="cardName" autocomplete="off" placeholder="Como está no cartão" style="margin-bottom:2px">
+  </div>`;
  $('sheetBody').innerHTML=`
+  <div class="minilive"><span class="dot"></span>AO VIVO · ${esc(s.name)} · a live continua atrás desta folha 🎥</div>
   <h3>Confirmar compra</h3>
-  <p style="color:var(--mut);font-size:14px">Loja: ${esc(s.name)}</p>
-  <div style="margin-top:14px">
-    <div class="row"><span>${esc(p.name)}</span><b>${BRL(p.price)}</b></div>
+  <div style="margin-top:10px">
+    <div class="row"><span>${esc(p.emoji)} ${esc(p.name)}</span><b>${BRL(p.price)}</b></div>
     <div class="row"><span>Entrega</span><b>a combinar com a loja</b></div>
     <div class="row"><span>Total</span><b>${BRL(p.price)}</b></div>
   </div>
-  ${a.addr?`<p style="margin-top:16px;font-size:14px">📍 <b>${esc(a.addr+(a.city?' — '+a.city:'')+(a.cep?' · CEP '+a.cep:''))}</b></p>`
-  :`<p style="margin-top:16px;font-size:14px">📍 <b>Seu endereço (fica salvo para comprar em um toque)</b></p>
-    <input id="buyName" placeholder="Seu nome" value="${esc(a.name||'')}">
-    <input id="buyAddr" placeholder="Rua, número, bairro">
-    <input id="buyCity" placeholder="Cidade - UF · CEP">`}
-  <div class="pay">
-    <button class="${payMethod==='Pix'?'sel':''}" onclick="setPay('Pix')">◆ Pix</button>
-    <button class="${payMethod==='Cartão'?'sel':''}" onclick="setPay('Cartão')">💳 Cartão</button>
+  ${a.addr?`<p style="margin-top:14px;font-size:14px">📍 <b>${esc(a.name?a.name+' · ':'')}${esc(a.addr+(a.city?' — '+a.city:'')+(a.cep?' · CEP '+a.cep:''))}</b></p>`
+  :`<p style="margin-top:14px;font-size:14px">📍 <b>Seu endereço (fica salvo para comprar em um toque)</b></p>
+    <input id="buyName" placeholder="Seu nome" value="${esc(buyDraft.buyName??a.name??'')}">
+    <input id="buyAddr" placeholder="Rua, número, bairro" value="${esc(buyDraft.buyAddr||'')}">
+    <input id="buyCity" placeholder="Cidade - UF · CEP" value="${esc(buyDraft.buyCity||'')}">`}
+  <div class="pay3">
+    <button class="${payMethod==='Saldo'?'sel':''}" onclick="setPay('Saldo')">💰 Saldo<small>${BRL(sal)} reservado</small></button>
+    <button class="${payMethod==='Pix'?'sel':''}" onclick="setPay('Pix')">◆ Pix<small>copia e cola</small></button>
+    <button class="${payMethod==='Cartão'?'sel':''}" onclick="setPay('Cartão')">💳 Cartão<small>digitar agora</small></button>
   </div>
-  <p class="note">Versão de teste: nenhum valor será cobrado. Na versão final, o pagamento cai na LiveLoja e só é liberado à loja depois do envio.</p>
-  <button class="cta" onclick="confirmBuy()">Confirmar compra ${payMethod==='Pix'?'no Pix':'no cartão'}</button>
-  <button class="ghost" onclick="closeSheet()">Voltar para a live</button>`;
- $('sheetWrap').classList.add('on');
+  ${payMethod==='Saldo'?painelSaldo:payMethod==='Pix'?painelPix:painelCartao}
+  <p class="note">Versão de teste: nenhum valor de verdade é cobrado. Na versão final, o pagamento cai na LiveLoja e só é liberado à loja depois do envio.</p>
+  <div class="sheetCta">
+   <button class="cta" style="margin-top:0" onclick="confirmBuy()">${payMethod==='Saldo'?(temSaldo?'💰 Comprar com um toque · '+BRL(p.price):'Saldo insuficiente — adicione saldo acima'):payMethod==='Pix'?'✅ Já paguei no Pix (teste)':'💳 Pagar no cartão · '+BRL(p.price)}</button>
+   <button class="ghost" onclick="closeSheet()">Voltar para a live</button>
+  </div>`;
+ $('sheetWrap').classList.add('on','paying');document.body.classList.add('paying');
 }
-function closeSheet(){$('sheetWrap').classList.remove('on')}
-function setPay(m){payMethod=m;showSheet();}
+function closeSheet(){
+ $('sheetWrap').classList.remove('on','paying');document.body.classList.remove('paying');
+ buyDraft={};
+}
+function setPay(m){captureBuyDraft();payMethod=m;showSheet();}
 function confirmBuy(){
+ captureBuyDraft();
  let a=account();
  if(!a.addr){
-  const addr=($('buyAddr')||{}).value?.trim();
+  const addr=(buyDraft.buyAddr||'').trim();
   if(!addr){toast('Escreva seu endereço para confirmar 📍');return;}
-  a={...a,name:($('buyName').value||'').trim()||a.name,addr,city:($('buyCity').value||'').trim()};
+  a={...a,name:(buyDraft.buyName||'').trim()||a.name,addr,city:(buyDraft.buyCity||'').trim()};
   save('liveloja-conta',a);loadAccount();
  }
+ const preco=current.product.price;
+ if(payMethod==='Saldo'){
+  if(saldo()<preco){toast('Saldo insuficiente 💰 Adicione saldo de teste ou pague no Pix.');return;}
+  setSaldo(saldo()-preco);
+ }else if(payMethod==='Cartão'){
+  const num=($('cardNum')||{}).value?.replace(/\D/g,'')||'';
+  const exp=($('cardExp')||{}).value||'',cvv=($('cardCvv')||{}).value||'';
+  if(num.length<13||num.length>19){toast('Confira o número do cartão 💳');return;}
+  if(!/^(0[1-9]|1[0-2])\/\d{2}$/.test(exp)){toast('Confira a validade do cartão (MM/AA) 💳');return;}
+  if(cvv.length<3){toast('Confira o CVV do cartão 💳');return;}
+ }
+ const payLabel=payMethod==='Saldo'?'Saldo LiveLoja':payMethod==='Pix'?'Pix (teste)':'Cartão (teste)';
  const orders=store('liveloja-pedidos',[]);
  orders.unshift({n:'LL-'+(1001+orders.length),store:current.store.name,product:current.product.name,
-  price:current.product.price,pay:payMethod,date:new Date().toLocaleString('pt-BR'),
+  price:preco,pay:payLabel,date:new Date().toLocaleString('pt-BR'),
   status:'Pedido de teste confirmado'});
  save('liveloja-pedidos',orders);
  if(curLive&&curLive.real&&!curLive.host)
-  mqPub(TOPIC+'/orders/'+curLive.code,{from:myId,buyer:(a.name||'Cliente').split(' ')[0],product:current.product.name,price:current.product.price});
- closeSheet();renderOrders();renderAvisos();
- toast('✅ Compra de teste confirmada! Você voltou para a live.');
+  mqPub(TOPIC+'/orders/'+curLive.code,{from:myId,buyer:(a.name||'Cliente').split(' ')[0],product:current.product.name,price:preco});
+ const nomeProd=current.product.name;
+ closeSheet();renderOrders();renderAvisos();renderSaldo();
+ pushChat('LiveLoja','✅ Você comprou '+nomeProd+' · '+BRL(preco)+(payMethod==='Saldo'?' · saldo restante '+BRL(saldo()):''));
+ toast('✅ Compra de teste confirmada! Você voltou para a live.'+(payMethod==='Saldo'?' Saldo restante: '+BRL(saldo()):''));
 }
 function renderOrders(){
  const o=store('liveloja-pedidos',[]);

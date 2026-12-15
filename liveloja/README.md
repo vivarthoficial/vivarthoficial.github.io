@@ -85,3 +85,23 @@ pré-cadastrado. Menu de baixo: Início, Categorias, Vender, Atividade e Conta.
   resolução (`maintain-resolution`), prioridade alta e codec moderno
   (H264/VP9) quando disponível — antes o WebRTC começava com bitrate
   baixo e a imagem chegava borrada para quem assiste.
+
+## Compra na live: saldo, Pix e cartão (14/12/2026, noite)
+
+- **Produto e comentários sempre visíveis:** o cartão do produto em destaque
+  fica fixo embaixo e os comentários (com fundo escuro atrás do texto) ficam
+  logo acima dele, acompanhando a altura do cartão — inclusive quando a
+  bandeja de produtos está aberta.
+- **Conta do comprador pronta:** nome, e-mail, WhatsApp e endereço
+  pré-cadastrados na aba **Conta**, com **forma de pagamento preferida**
+  (saldo, Pix ou cartão) e **saldo reservado LiveLoja** (de teste nesta
+  versão: botões +R$ 50/100/200, sem dinheiro de verdade).
+- **Pagamento em folha sobre a live:** ao tocar em Comprar, a folha sobe
+  sobre a live, que continua rodando minimizada no topo, com os últimos
+  comentários visíveis acima da folha. Formas de pagar: **saldo** (um toque,
+  debita e mostra o restante; se faltar, dá para adicionar saldo de teste
+  ali mesmo), **Pix copia e cola** (código de teste com botão Copiar, para
+  pagar no app do banco e voltar) e **cartão** (digitado só na hora, com
+  validação de formato; o número **nunca é guardado**, nem neste aparelho).
+  Ao confirmar, a folha fecha e a pessoa volta para a live, com o aviso da
+  compra no chat e o pedido em Atividade.
