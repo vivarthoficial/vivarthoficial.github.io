@@ -7,6 +7,18 @@ Endereço: https://vivarthoficial.github.io/liveloja/
   na entrada, no ícone da aba e no ícone do aplicativo (`icon.svg` +
   manifest), a partir do arquivo original enviado, sem recompressão.
 
+- **Página de vender (14/12/2026):** tocar em **Vender** abre a folha
+  "Você quer vender?" (vantagens honestas, **Perguntas frequentes** e
+  **Começar**). O cadastro de vendedor tem 7 passos com barra de progresso:
+  regras com aceite (comissão **a definir**, comprador paga o frete e a
+  etiqueta sai pronta, honrar vendas, integridade, maior de idade/CNPJ),
+  categoria em grade de cartões amarelos, subcategoria em pílulas, pessoa
+  física ou empresa, faturamento mensal, horas de live por semana e
+  endereço de coleta/devolução. Ao concluir, cai na página Vender com o
+  cadastro da loja pré-preenchido (nome e categoria). Quem já concluiu vai
+  direto para Vender; dá para refazer pelo botão **Cadastro de vendedor**.
+  Tudo salvo só neste aparelho nesta versão de teste.
+
 ## Live de verdade (novo)
 
 A live agora funciona entre aparelhos de verdade, sem conta paga:

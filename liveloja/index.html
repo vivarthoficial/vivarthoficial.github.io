@@ -283,6 +283,64 @@ body.paying .chat p:nth-last-child(n+3){display:none}
 .cardgrid input{margin:4px 0 10px}
 .sheetCta{position:sticky;bottom:-1px;background:#141414;padding:10px 0 4px;margin-top:12px}
 .miniStats{position:absolute;z-index:8;left:12px;top:calc(110px + env(safe-area-inset-top));display:none;background:#0008;backdrop-filter:blur(3px);color:#fff;font-size:12px;font-weight:800;border-radius:99px;padding:6px 11px;text-shadow:0 1px 4px #000}
+
+/* Fluxo de vender: folha inicial + cadastro de vendedor (14/12/2026) */
+.sellintro{text-align:center}
+.sellintro .silogo{height:54px;width:auto;margin:2px auto 6px;display:block}
+.sellintro .sirow{display:flex;justify-content:center;gap:10px;margin:10px 0 4px}
+.sellintro .sirow span{width:62px;height:62px;border-radius:16px;background:linear-gradient(160deg,#ffe45c,#e6b800);display:grid;place-items:center;font-size:32px}
+.sellintro h3{font-size:26px;margin:14px 0 6px}
+.sibenefit{display:flex;gap:14px;text-align:left;padding:13px 2px;border-bottom:1px solid var(--line)}
+.sibenefit:last-of-type{border-bottom:0}
+.sibenefit .ic{width:46px;height:46px;flex:none;border-radius:50%;background:#262626;display:grid;place-items:center;font-size:21px}
+.sibenefit b{display:block;font-size:15.5px;margin-bottom:3px}
+.sibenefit p{color:var(--mut);font-size:13.5px;line-height:1.45}
+.sibtns{display:flex;gap:10px;margin-top:16px}
+.sibtns .faq{flex:1;background:#2c2c2c;color:#fff;font-weight:800;border-radius:99px;padding:16px 8px;font-size:15px}
+.sibtns .start{flex:1;background:var(--gold);color:#000;font-weight:900;border-radius:99px;padding:16px 8px;font-size:16px}
+.sifaq{text-align:left}
+.sifaq h3{text-align:center;font-size:23px;margin-bottom:8px}
+.sifaq .q{padding:12px 2px;border-bottom:1px solid var(--line)}
+.sifaq .q b{display:block;font-size:15px;margin-bottom:3px}
+.sifaq .q p{color:var(--mut);font-size:13.5px;line-height:1.5}
+#sellFlow{position:absolute;inset:0;z-index:70;background:#0a0a0a;display:none;flex-direction:column}
+#sellFlow.on{display:flex}
+.sfhead{display:flex;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 16px 6px}
+.sfhead button{font-size:26px;line-height:1;color:#fff;width:42px;height:42px;display:grid;place-items:center}
+.sfhead img{height:34px;width:auto}
+.sfbody{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 20px 24px}
+.sfbody h2{font-size:27px;line-height:1.2;margin:10px 0 8px}
+.sfbody .sfsub{color:var(--mut);font-size:14.5px;line-height:1.5;margin-bottom:18px}
+.sfrule{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.sfrule .ic{width:48px;height:48px;flex:none;border-radius:50%;background:#1e1e1e;display:grid;place-items:center;font-size:22px}
+.sfrule b{display:block;font-size:16px;margin-bottom:3px}
+.sfrule p{color:var(--mut);font-size:13.5px;line-height:1.5}
+.sfaccept{display:flex;gap:12px;align-items:flex-start;margin-top:20px;font-size:14px;line-height:1.5;color:#ddd;cursor:pointer}
+.sfaccept input{width:24px;height:24px;flex:none;margin:0;accent-color:var(--gold)}
+.sfcatgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sfcat{position:relative;border-radius:14px;background:linear-gradient(165deg,#ffe45c,#d9a900);color:#000;min-height:118px;padding:12px 10px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;border:3px solid transparent}
+.sfcat .em{font-size:42px;line-height:1}
+.sfcat b{font-size:13.5px;line-height:1.25}
+.sfcat.sel{border-color:#fff;box-shadow:0 0 0 2px #000 inset}
+.sfcat.sel::after{content:'✓';position:absolute;top:7px;right:7px;width:24px;height:24px;border-radius:50%;background:#000;color:var(--gold);display:grid;place-items:center;font-weight:900;font-size:14px}
+.sfpills{display:flex;flex-wrap:wrap;gap:9px}
+.sfpills button{background:#2a2a2a;color:#fff;border:1.5px solid #3a3a3a;border-radius:99px;padding:12px 17px;font-weight:700;font-size:14.5px}
+.sfpills button.sel{background:var(--gold);color:#000;border-color:var(--gold)}
+.sfopt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#141414;border:1.5px solid #333;border-radius:16px;padding:17px 16px;margin-bottom:11px;color:#fff}
+.sfopt b{display:block;font-size:16px}
+.sfopt span{display:block;color:var(--mut);font-size:13px;line-height:1.45;margin-top:2px}
+.sfopt .radio{margin-left:auto;width:25px;height:25px;flex:none;border-radius:50%;border:2px solid #777;display:grid;place-items:center}
+.sfopt.sel{border-color:var(--gold)}
+.sfopt.sel .radio{border-color:var(--gold)}
+.sfopt.sel .radio::after{content:'';width:13px;height:13px;border-radius:50%;background:var(--gold)}
+.sfgrid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.sffoot{flex:none;padding:10px 20px calc(16px + env(safe-area-inset-bottom));background:#111;border-top:1px solid var(--line)}
+.sfbar{height:5px;border-radius:99px;background:#2c2c2c;margin:-10px -20px 14px;overflow:hidden}
+.sfbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#ff9500);border-radius:99px;transition:width .3s}
+.sffootrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sffootrow .sfstep{color:var(--mut);font-size:13px;font-weight:700}
+.sfnext{background:var(--gold);color:#000;font-weight:900;font-size:16px;border-radius:99px;padding:15px 34px}
+.sfnext:disabled{background:#4a420f;color:#8f8548;cursor:not-allowed}
 #toast{position:absolute;left:50%;bottom:100px;transform:translateX(-50%) translateY(20px);background:#fff;color:#000;font-weight:700;font-size:14px;padding:13px 18px;border-radius:14px;z-index:90;opacity:0;pointer-events:none;transition:.25s;max-width:88%;text-align:center}
 #toast.on{opacity:1;transform:translateX(-50%)}
 /* Puxar para recarregar: indicador discreto no topo (só aparece no gesto) */
@@ -384,6 +442,7 @@ body.paying .chat p:nth-last-child(n+3){display:none}
       <div class="chips">
         <button onclick="toggleCadastro()">🏪 Cadastrar / editar minha loja</button>
         <button onclick="toggleGerenciar()" id="btnGerenciar">✏️ Gerenciar produtos</button>
+        <button onclick="abrirFolhaVender()">🧾 Cadastro de vendedor</button>
       </div>
       <div id="cadastroLoja" style="display:none">
         <label>Nome da minha loja</label><input id="myStoreName" placeholder="Ex.: Minha Loja">
@@ -451,7 +510,7 @@ body.paying .chat p:nth-last-child(n+3){display:none}
     </div>
     <button class="menurow" onclick="go('atividade')"><div>🧾 Meus pedidos<span>Compras feitas nas lives</span></div>›</button>
     <button class="menurow" onclick="verSeguindo()"><div>❤️ Lojas que sigo<span id="seguindoQtd">Nenhuma ainda</span></div>›</button>
-    <button class="menurow" onclick="go('vender')"><div>🔴 Vender ao vivo<span>Abra a live da sua loja</span></div>›</button>
+    <button class="menurow" onclick="abrirVender()"><div>🔴 Vender ao vivo<span>Abra a live da sua loja</span></div>›</button>
     <div class="sec"><h2>💰 Saldo LiveLoja</h2></div>
     <div class="card">
       <div class="row"><span>Saldo reservado na conta</span><b id="saldoValor">R$ 0,00</b></div>
@@ -516,6 +575,22 @@ body.paying .chat p:nth-last-child(n+3){display:none}
     </div>
   </section>
 
+
+  <div id="sellFlow" role="dialog" aria-label="Cadastro de vendedor">
+    <div class="sfhead">
+      <button id="sfBack" onclick="sfVoltar()" aria-label="Voltar">‹</button>
+      <img class="logoimg-t" alt="LiveLoja">
+      <button onclick="fecharFluxoVender()" aria-label="Fechar">✕</button>
+    </div>
+    <div class="sfbody" id="sfBody"></div>
+    <div class="sffoot">
+      <div class="sfbar"><i id="sfBarFill" style="width:10%"></i></div>
+      <div class="sffootrow">
+        <span class="sfstep" id="sfStepLabel"></span>
+        <button class="sfnext" id="sfNext" onclick="sfAvancar()">Próximo</button>
+      </div>
+    </div>
+  </div>
   <div id="sheetWrap">
     <div class="back" onclick="closeSheet()"></div>
     <div id="sheet"><div class="grab"></div><div id="sheetBody"></div></div>
@@ -526,7 +601,7 @@ body.paying .chat p:nth-last-child(n+3){display:none}
   <nav id="nav" style="display:none">
     <button class="sel" data-nav="inicio" onclick="go('inicio')"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></i>Início</button>
     <button data-nav="categorias" onclick="go('categorias')"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg></i>Categorias</button>
-    <button data-nav="vender" onclick="go('vender')"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8.5v7M8.5 12h7"/></svg></i>Vender</button>
+    <button data-nav="vender" onclick="abrirVender()"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8.5v7M8.5 12h7"/></svg></i>Vender</button>
     <button data-nav="atividade" onclick="go('atividade')"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12.6 12 21l-8.5-8.4A5.2 5.2 0 0 1 12 6.2a5.2 5.2 0 0 1 8.5 6.4Z"/></svg></i>Atividade</button>
     <button data-nav="conta" onclick="go('conta')"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3.2"/><path d="M5.6 19.2a7.4 7.4 0 0 1 12.8 0"/></svg></i>Conta</button>
   </nav>
@@ -588,7 +663,13 @@ const CATS=[
  {id:'casa',name:'Casa e cozinha',emoji:'🏠'},
  {id:'eletronicos',name:'Eletrônicos',emoji:'🎧'},
  {id:'colecionaveis',name:'Colecionáveis',emoji:'🃏'},
- {id:'esporte',name:'Esporte',emoji:'⚽'}];
+ {id:'esporte',name:'Esporte',emoji:'⚽'},
+ {id:'brinquedos',name:'Brinquedos e hobbies',emoji:'🧸'},
+ {id:'bebe',name:'Bebê e crianças',emoji:'👶'},
+ {id:'alimentos',name:'Alimentos e bebidas',emoji:'🍫'},
+ {id:'pet',name:'Pet',emoji:'🐾'},
+ {id:'livros',name:'Livros e filmes',emoji:'📚'},
+ {id:'artesanato',name:'Artesanato',emoji:'🧶'}];
 const catName=id=>(CATS.find(c=>c.id===id)||{}).name||id;
 const thumbHTML=p=>p&&p.img?`<img src="${p.img}" alt="">`:esc((p&&p.emoji)||'🛍️');
 const avatarHTML=s=>s&&s.logo?`<img src="${s.logo}" alt="">`:esc((s&&s.emoji)||'🛍️');
@@ -1494,6 +1575,164 @@ async function liveVivarth(){
  lojaSelId='vivarth';save('liveloja-loja-sel','vivarth');renderVender();
  await abrirLiveLoja();
 }
+
+/* ===== Fluxo de vender: folha inicial + cadastro de vendedor =====
+   Sem taxa/prêmio inventado: comissão aparece como "a definir" e só
+   vale o que for anunciado antes do lançamento. */
+const SF_SUBS={
+ beleza:['Perfumes e colônias','Maquiagem','Cuidados com a pele','Banho e corpo','Cabelo','Unhas','Cuidados masculinos','Outros de beleza'],
+ moda:['Moda feminina','Moda masculina','Calçados','Bolsas e acessórios','Relógios','Joias e bijuterias','Outros de moda'],
+ casa:['Cozinha','Decoração','Cama, mesa e banho','Utilidades','Ferramentas','Jardim','Outros de casa'],
+ eletronicos:['Celulares e acessórios','Áudio e fones','Games','Informática','TV e vídeo','Outros eletrônicos'],
+ colecionaveis:['Cartas colecionáveis','Moedas e cédulas','Figurinhas','Bonecos e figures','Antiguidades','Outros colecionáveis'],
+ esporte:['Roupas esportivas','Calçados esportivos','Bicicletas','Musculação','Futebol','Outros de esporte'],
+ brinquedos:['Brinquedos','Jogos de tabuleiro','Quebra-cabeças','Hobbies','Outros brinquedos'],
+ bebe:['Roupas de bebê','Roupas infantis','Brinquedos infantis','Higiene do bebê','Outros infantis'],
+ alimentos:['Doces e chocolates','Bebidas','Suplementos','Produtos naturais','Outros alimentos'],
+ pet:['Ração e petiscos','Brinquedos pet','Higiene pet','Acessórios pet','Outros pet'],
+ livros:['Livros','Mangás e quadrinhos','Filmes e séries','Música','Outros livros'],
+ artesanato:['Feito à mão','Costura e tricô','Papelaria','Velas e sabonetes','Outros artesanais']};
+const SF_FAT=['Estou começando agora','Até R$ 1.000 por mês','R$ 1.000 a R$ 5.000','R$ 5.000 a R$ 20.000','R$ 20.000 a R$ 50.000','R$ 50.000 a R$ 100.000','Mais de R$ 100.000'];
+const SF_HORAS=['1 a 2 horas','3 a 10 horas','11 a 20 horas','21 a 40 horas','Mais de 40 horas'];
+const SF_UFS=['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'];
+let sfStep=0,sfDraft=null;
+const SF_TOTAL=7;
+function sfNovoDraft(){
+ const salvo=store('liveloja-vendedor',null)||{};
+ return {aceitou:!!salvo.aceitou,cat:salvo.cat||'',sub:salvo.sub||'',tipo:salvo.tipo||'',
+  faturamento:salvo.faturamento||'',horas:salvo.horas||'',
+  nome:salvo.nome||'',cep:salvo.cep||'',endereco:salvo.endereco||'',
+  complemento:salvo.complemento||'',cidade:salvo.cidade||'',uf:salvo.uf||''};
+}
+function abrirVender(){
+ if(store('liveloja-vendedor',null)&&store('liveloja-vendedor',null).concluido){go('vender');return;}
+ abrirFolhaVender();
+}
+function abrirFolhaVender(){
+ $('sheetBody').innerHTML=`<div class="sellintro">
+  <img class="silogo logoimg-t" alt="LiveLoja">
+  <div class="sirow" aria-hidden="true"><span>💄</span><span>👟</span><span>🎧</span><span>🧸</span></div>
+  <h3>Você quer vender?</h3>
+  <div class="sibenefit"><div class="ic">⏱️</div><div><b>Venda ao vivo, sem esperar dias</b>
+   <p>Você cadastra sua loja e seus produtos uma vez. Na hora da live, escolhe o que vai vender e abre a câmera: quem entra no aplicativo já vê sua live.</p></div></div>
+  <div class="sibenefit"><div class="ic">🏷️</div><div><b>Comissão simples e anunciada antes</b>
+   <p>A comissão da LiveLoja ainda está <b style="color:#ffe9a8">a definir</b> e será anunciada com clareza antes do lançamento. Nada é cobrado de surpresa.</p></div></div>
+  <div class="sibenefit"><div class="ic">📦</div><div><b>Envio com etiqueta gerada</b>
+   <p>O comprador paga o frete junto na compra. A etiqueta sai pronta: você embala, cola e posta no correio ou ponto de coleta, sem pagar no balcão.</p></div></div>
+  <div class="sibtns">
+   <button class="faq" onclick="abrirFaqVender()">Perguntas frequentes</button>
+   <button class="start" onclick="abrirFluxoVender()">Começar</button>
+  </div>
+  <p class="note" style="text-align:left">Versão de teste: o cadastro fica salvo neste aparelho e nenhuma venda de verdade é cobrada ainda.</p>
+ </div>`;
+ document.querySelectorAll('#sheetBody .logoimg-t').forEach(i=>i.src=LOGO_T);
+ $('sheetWrap').classList.add('on');
+}
+function abrirFaqVender(){
+ const qs=[
+  ['Preciso pagar para cadastrar minha loja?','Não. Cadastrar a loja e os produtos é grátis. A comissão sobre as vendas ainda está a definir e será anunciada antes do lançamento.'],
+  ['Como recebo o dinheiro das vendas?','Na versão final, o pagamento cai na LiveLoja e é liberado para você depois do envio do produto, já descontada a comissão. Nesta versão de teste, nenhum valor de verdade entra ou sai.'],
+  ['Quem paga o frete?','O comprador paga o frete junto na compra. A etiqueta é gerada pronta: você embala, cola e posta no correio ou ponto de coleta, sem pagar nada no balcão.'],
+  ['Preciso ter CNPJ?','Para vender de verdade, a loja precisa estar regularizada: empresa com CNPJ ou pessoa física maior de idade, conforme as regras que serão anunciadas no lançamento.'],
+  ['O que não posso vender?','Produto falsificado, proibido por lei ou diferente do que foi mostrado na live. Venda cancelada sem motivo e promessa enganosa também não são aceitas.']];
+ $('sheetBody').innerHTML=`<div class="sifaq">
+  <img class="silogo logoimg-t" alt="LiveLoja" style="height:48px;display:block;margin:0 auto 4px">
+  <h3>Perguntas frequentes</h3>
+  ${qs.map(q=>`<div class="q"><b>${q[0]}</b><p>${q[1]}</p></div>`).join('')}
+  <div class="sibtns">
+   <button class="faq" onclick="abrirFolhaVender()">Voltar</button>
+   <button class="start" onclick="abrirFluxoVender()">Começar</button>
+  </div></div>`;
+ document.querySelectorAll('#sheetBody .logoimg-t').forEach(i=>i.src=LOGO_T);
+ $('sheetWrap').classList.add('on');
+}
+function abrirFluxoVender(){
+ closeSheet();
+ sfDraft=sfNovoDraft();sfStep=0;
+ $('sellFlow').classList.add('on');
+ document.querySelectorAll('#sellFlow .logoimg-t').forEach(i=>i.src=LOGO_T);
+ sfRender();
+}
+function fecharFluxoVender(){$('sellFlow').classList.remove('on');}
+function sfVoltar(){if(sfStep===0){fecharFluxoVender();abrirFolhaVender();return;}sfStep--;sfRender();}
+function sfValido(){
+ if(!sfDraft)return false;
+ if(sfStep===0)return !!sfDraft.aceitou;
+ if(sfStep===1)return !!sfDraft.cat;
+ if(sfStep===2)return !!sfDraft.sub;
+ if(sfStep===3)return !!sfDraft.tipo;
+ if(sfStep===4)return !!sfDraft.faturamento;
+ if(sfStep===5)return !!sfDraft.horas;
+ if(sfStep===6)return !!(sfDraft.nome.trim()&&sfDraft.endereco.trim()&&sfDraft.cidade.trim()&&sfDraft.uf);
+ return false;
+}
+function sfAtualizaBotao(){
+ $('sfNext').disabled=!sfValido();
+ $('sfNext').textContent=sfStep===SF_TOTAL-1?'Concluir cadastro':'Próximo';
+ $('sfStepLabel').textContent='Passo '+(sfStep+1)+' de '+SF_TOTAL;
+ $('sfBarFill').style.width=Math.round(((sfStep+1)/SF_TOTAL)*100)+'%';
+ $('sfBack').style.visibility='visible';
+}
+function sfEscolher(campo,valor){sfDraft[campo]=valor;if(campo==='cat')sfDraft.sub='';sfRender();}
+function sfCampo(campo,valor){sfDraft[campo]=valor;sfAtualizaBotao();}
+function sfRender(){
+ const b=$('sfBody');let h='';
+ if(sfStep===0){
+  const regras=[
+   ['🏷️','Comissão anunciada antes de valer','A comissão da LiveLoja ainda está a definir. Quando for anunciada, você saberá exatamente quanto fica de cada venda, sem surpresa.'],
+   ['📦','O comprador paga o frete','A etiqueta de envio é gerada pronta e já paga com o frete da compra. Você embala, cola e posta em até 2 dias úteis no correio ou ponto de coleta.'],
+   ['🤝','Honre suas vendas','Não cancele venda fechada sem motivo. Cumprir o combinado é o que faz o comprador voltar e confiar na sua loja.'],
+   ['🛡️','Venda com integridade','Nada de produto falsificado, proibido ou diferente do mostrado na live. Preço falado na live é o preço que vale.'],
+   ['🧾','Maior de idade e loja regularizada','Para vender de verdade, você precisa ser maior de idade e ter a loja regularizada, com CNPJ ou como pessoa física, conforme as regras do lançamento.']];
+  h=`<h2>Pronto para vender?</h2><p class="sfsub">Antes de começar, o que você precisa saber:</p>
+   ${regras.map(r=>`<div class="sfrule"><div class="ic">${r[0]}</div><div><b>${r[1]}</b><p>${r[2]}</p></div></div>`).join('')}
+   <label class="sfaccept"><input type="checkbox" ${sfDraft.aceitou?'checked':''} onchange="sfDraft.aceitou=this.checked;sfAtualizaBotao()">
+   <span>Li e concordo com as regras de venda da LiveLoja e confirmo que sou maior de idade.</span></label>`;
+ }else if(sfStep===1){
+  h=`<h2>Em qual categoria você vai vender mais?</h2><p class="sfsub">Você pode adicionar outras depois.</p>
+   <div class="sfcatgrid">${CATS.map(c=>`<button class="sfcat ${sfDraft.cat===c.id?'sel':''}" onclick="sfEscolher('cat','${c.id}')"><span class="em">${c.emoji}</span><b>${esc(c.name)}</b></button>`).join('')}</div>`;
+ }else if(sfStep===2){
+  const subs=SF_SUBS[sfDraft.cat]||['Outros'];
+  h=`<h2>E dentro de ${esc(catName(sfDraft.cat))}, o que você vende mais?</h2><p class="sfsub">Você pode adicionar outras depois.</p>
+   <div class="sfpills">${subs.map(x=>`<button class="${sfDraft.sub===x?'sel':''}" onclick="sfEscolher('sub',${JSON.stringify(x).replace(/"/g,'&quot;')})">${esc(x)}</button>`).join('')}</div>`;
+ }else if(sfStep===3){
+  h=`<h2>O que melhor descreve você?</h2><p class="sfsub">Isso ajuda a preparar o cadastro da sua loja.</p>
+   <button class="sfopt ${sfDraft.tipo==='pessoa-fisica'?'sel':''}" onclick="sfEscolher('tipo','pessoa-fisica')"><div><b>Sou pessoa física</b><span>Vendo no meu nome, maior de idade, sem empresa registrada.</span></div><span class="radio"></span></button>
+   <button class="sfopt ${sfDraft.tipo==='empresa'?'sel':''}" onclick="sfEscolher('tipo','empresa')"><div><b>Tenho uma empresa (CNPJ)</b><span>Sou dono ou trabalho em uma empresa registrada.</span></div><span class="radio"></span></button>`;
+ }else if(sfStep===4){
+  h=`<h2>Quanto você vende por mês, em média?</h2><p class="sfsub">Somando todas as suas vendas de um mês normal. Serve só para a gente preparar o melhor suporte para o seu tamanho.</p>
+   ${SF_FAT.map(x=>`<button class="sfopt ${sfDraft.faturamento===x?'sel':''}" onclick="sfEscolher('faturamento',${JSON.stringify(x).replace(/"/g,'&quot;')})"><div><b>${esc(x)}</b></div><span class="radio"></span></button>`).join('')}`;
+ }else if(sfStep===5){
+  h=`<h2>Quantas horas de live por semana você consegue fazer?</h2><p class="sfsub">Você sozinho ou com sua equipe. Seja uma vez ou todo dia, a LiveLoja acompanha seu ritmo.</p>
+   ${SF_HORAS.map(x=>`<button class="sfopt ${sfDraft.horas===x?'sel':''}" onclick="sfEscolher('horas',${JSON.stringify(x).replace(/"/g,'&quot;')})"><div><b>${esc(x)}</b></div><span class="radio"></span></button>`).join('')}`;
+ }else if(sfStep===6){
+  h=`<h2>Qual é o endereço da sua loja?</h2><p class="sfsub">É o endereço de coleta e devolução. A distância até o comprador ajuda a calcular o frete que ele paga.</p>
+   <label>Nome completo ou nome da loja</label><input value="${esc(sfDraft.nome)}" placeholder="Ex.: Minha Loja" oninput="sfCampo('nome',this.value)">
+   <label>CEP</label><input value="${esc(sfDraft.cep)}" placeholder="Ex.: 90010-191" inputmode="numeric" oninput="sfCampo('cep',this.value)">
+   <label>Rua, número e bairro</label><input value="${esc(sfDraft.endereco)}" placeholder="Ex.: Rua das Flores, 123 — Centro" oninput="sfCampo('endereco',this.value)">
+   <label>Complemento (opcional)</label><input value="${esc(sfDraft.complemento)}" placeholder="Ex.: Sala 2" oninput="sfCampo('complemento',this.value)">
+   <div class="sfgrid2"><div><label>Cidade</label><input value="${esc(sfDraft.cidade)}" placeholder="Ex.: Porto Alegre" oninput="sfCampo('cidade',this.value)"></div>
+   <div><label>Estado (UF)</label><select onchange="sfCampo('uf',this.value)"><option value="">Escolha</option>${SF_UFS.map(u=>`<option ${sfDraft.uf===u?'selected':''}>${u}</option>`).join('')}</select></div></div>
+   <p class="note">Nesta versão de teste, o endereço fica salvo só neste aparelho. Não mostre documentos nem dados pessoais na live.</p>`;
+ }
+ b.innerHTML=h;b.scrollTop=0;sfAtualizaBotao();
+}
+function sfAvancar(){
+ if(!sfValido())return;
+ if(sfStep<SF_TOTAL-1){sfStep++;sfRender();return;}
+ const perfil={...sfDraft,concluido:true,concluidoEm:new Date().toISOString()};
+ save('liveloja-vendedor',perfil);
+ fecharFluxoVender();
+ go('vender');
+ /* Liga ao cadastro de loja já existente: categoria e nome pré-preenchidos */
+ if(minhaLoja){minhaLoja.cat=perfil.cat;save('liveloja-minha-loja',minhaLoja);renderVender();}
+ $('cadastroLoja').style.display='block';
+ if(!$('myStoreName').value.trim())$('myStoreName').value=perfil.nome;
+ $('myStoreCat').value=perfil.cat;
+ toast('Cadastro de vendedor pronto ✅ Agora confirme o nome e a logo da sua loja.');
+ const el=$('cadastroLoja');if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
 function go(v){
  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
  const pg=document.querySelector('#v-'+v+' .page,#v-'+v+' .entrada');
