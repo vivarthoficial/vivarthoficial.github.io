@@ -161,14 +161,16 @@ pré-cadastrado. Menu de baixo: Início, Categorias, Vender, Atividade e Conta.
 ## Interface parecida com a referência (14/12/2026, noite)
 
 - **Tela inicial compacta e profissional:** busca arredondada pequena em
-  cima ("Pesquisar na LiveLoja"), ícones desenhados de mensagens, avisos
-  (com pontinho) e brindes (caixinha no círculo amarelo); categorias em
-  **pílulas pequenas** que deslizam para o lado (Para você, Seguindo,
+  cima ("Pesquisar", sem texto cortado), ícones desenhados de mensagens,
+  avisos (com pontinho) e brindes (caixinha no círculo amarelo, no mesmo
+  peso dos outros ícones); categorias em **pílulas pequenas só com texto**
+  (sem emoji colorido) que deslizam para o lado (Para você, Seguindo,
   categorias e "Ver todas ›", selecionada em branco) — nada de cartões
   grandes ocupando a tela. Grade de lives em 2 colunas com loja acima da
-  foto, selo vermelho de espectadores, título em caixa alta, categoria e
-  preço, e menu embaixo Início · Categorias · Vender (＋ em círculo) ·
-  Atividade · Conta, com ícones desenhados.
+  foto, selo vermelho de espectadores com barrinhas desenhadas, título em
+  caixa alta alinhado em duas linhas, categoria e preço, e menu embaixo
+  Início · Categorias · Vender · Atividade · Conta, com ícones de contorno
+  uniformes (mesmo tamanho e traço).
 - **Tela de quem assiste:** loja e botão **Seguir** amarelo em cima,
   espectadores em selo vermelho no canto superior, comentários subindo à
   esquerda com foto inicial e nome, campo "Diga alguma coisa…" acima do
