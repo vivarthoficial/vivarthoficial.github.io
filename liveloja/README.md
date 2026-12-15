@@ -25,6 +25,16 @@ A live agora funciona entre aparelhos de verdade, sem conta paga:
   (criptografado), com STUN gratuito e TURN público de teste para redes
   diferentes. Sinalização, lista de lives, chat e avisos por broker MQTT
   público gratuito (EMQX/HiveMQ), sem cadastro.
+- **Reconexão automática:** se o vídeo cair, quem assiste reconecta
+  sozinho (com espera crescente), sem precisar tocar em Reconectar; a
+  sinalização espera os candidatos ICE e vai com QoS 1 para não se perder.
+  Quando a live acaba ou some de vez, quem assistia volta sozinho para a
+  tela inicial ou entra em outra live ao vivo, se houver.
+- **Novidades:** cupom que a loja cadastra e envia na live (quem assiste
+  toca, copia e já compra com ele), produto anterior comprável por 1
+  minuto depois da troca, moderação de comentários (filtro de palavrão e
+  bloquear quem comenta) e alerta de vendedor parado/em silêncio (a live
+  encerra sozinha no 5º aviso).
 - **Limites do teste:** canal público — qualquer pessoa que entrar pode assistir
   e falar no chat; não mostrar documentos/dados pessoais. Cada espectador é
   uma conexão separada com o celular da loja, então o teste vai melhor com
