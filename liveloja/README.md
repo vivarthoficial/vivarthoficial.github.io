@@ -25,19 +25,23 @@ Endereço: https://vivarthoficial.github.io/liveloja/
 
 - **Verificação de vendedores (14/12/2026):** o cadastro de vendedor
   ganhou o passo de **documentos** (8 passos): pessoa física informa
-  nome, CPF (com dígito conferido) e nascimento (maior de idade) e envia
-  foto da frente e do verso do RG/CNH e foto do rosto; empresa informa
-  CNPJ (dígito conferido) e razão social, mais documento e rosto do
-  dono. Consentimento LGPD explícito (uso só para verificar identidade,
-  nada público). **Painel do dono** (aba Conta): vê documento e rosto de
-  cada vendedor e aprova/recusa manualmente. Banco forte e gratuito
-  preparado: Supabase Free com bucket privado + RLS
-  (`supabase/verificacao-vendedores.sql`, passo a passo em
-  `verificacao-passo-a-passo.md`) — falta o dono criar o projeto grátis
-  e passar a URL + chave anon (pública) para ligar; nunca service_role
-  nem senha no chat. Enquanto não liga, o envio fica só no aparelho
-  (IndexedDB) para testar a conferência. Depois, com volume, entra a
-  verificação automática (prova de vida + comparação facial).
+  nome, CPF e nascimento e envia foto da frente e do verso do RG/CNH e
+  foto do rosto; empresa informa CNPJ e razão social, mais documento e
+  rosto do dono. **Modo de teste ligado (`SF_MODO_TESTE=true`): qualquer
+  dado escrito e qualquer foto passam** — dado fictício, CPF/CNPJ
+  inválido, idade fora da regra, foto em qualquer formato ou nenhuma
+  foto — para ver o fluxo inteiro (documentos, confetes e **Painel do
+  dono** na aba Conta, com aprovar/recusar). Campos vazios ganham valores
+  de teste e fotos faltando/ilegíveis ganham imagem de teste; o envio de
+  teste fica só no aparelho (IndexedDB, com reserva local) e nunca vai
+  para o banco de verdade. As validações reais (dígito do CPF/CNPJ,
+  maior de idade, fotos obrigatórias, consentimento LGPD e Supabase Free
+  com bucket privado + RLS em `supabase/verificacao-vendedores.sql`,
+  passo a passo em `verificacao-passo-a-passo.md`) continuam prontas no
+  código: para ligar a validação/antifraude de verdade, trocar
+  `SF_MODO_TESTE` para `false` e conectar o banco com URL + chave anon
+  (pública); nunca service_role nem senha no chat. Depois, com volume,
+  entra a verificação automática (prova de vida + comparação facial).
 
 ## Live de verdade (novo)
 

@@ -310,6 +310,7 @@ body.paying .chat p:nth-last-child(n+3){display:none}
 .sfhead img{height:34px;width:auto}
 .sfbody{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 20px 24px}
 .sfbody h2{font-size:27px;line-height:1.2;margin:10px 0 8px}
+.sftest{background:#2a2303;border:1.5px dashed #d4af37;color:#ffe9a8;border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.45;margin:4px 0 16px}
 .sfbody .sfsub{color:var(--mut);font-size:14.5px;line-height:1.5;margin-bottom:18px}
 .sfrule{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
 .sfrule .ic{width:48px;height:48px;flex:none;border-radius:50%;background:#1e1e1e;display:grid;place-items:center;font-size:22px}
@@ -1661,6 +1662,52 @@ const SF_HORAS=['1 a 2 horas','3 a 10 horas','11 a 20 horas','21 a 40 horas','Ma
 const SF_UFS=['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'];
 let sfStep=0,sfDraft=null;
 const SF_TOTAL=8;
+/* MODO DE TESTE do cadastro de vendedor (pedido do Maicon em 14/12/2026):
+   qualquer dado escrito e qualquer foto passam — inclusive dado fictício,
+   CPF/CNPJ inválido, menor de idade no campo, foto em qualquer formato ou
+   nenhuma foto — para ver o fluxo inteiro funcionando (documentos,
+   confetes e Painel do dono). As validações de verdade (cpfValido,
+   cnpjValido, maiorDeIdade, fotos obrigatórias e banco) continuam no
+   código: para ligar a validação real/antifraude depois, basta trocar
+   esta chave para false. */
+const SF_MODO_TESTE=true;
+function sfFotoTeste(texto){
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420"><rect width="100%" height="100%" fill="#171717"/><rect x="24" y="24" width="592" height="372" rx="28" fill="none" stroke="#d4af37" stroke-width="6" stroke-dasharray="18 14"/><text x="50%" y="47%" fill="#ffd60a" font-family="Arial,sans-serif" font-size="42" font-weight="bold" text-anchor="middle">LiveLoja</text><text x="50%" y="59%" fill="#ffffff" font-family="Arial,sans-serif" font-size="30" text-anchor="middle">${texto}</text></svg>`;
+ return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+}
+function sfCompletarTeste(final){
+ if(!SF_MODO_TESTE||!sfDraft)return;
+ const passo=final?SF_TOTAL-1:sfStep;
+ const txt=v=>String(v??'').trim();
+ if(final||passo===0)sfDraft.aceitou=true;
+ if(final||passo>=1){if(!CATS.some(c=>c.id===sfDraft.cat))sfDraft.cat=CATS[0].id;}
+ if(final||passo>=2){if(!txt(sfDraft.sub))sfDraft.sub=(SF_SUBS[sfDraft.cat]||['Outros'])[0];}
+ if(final||passo>=3){if(!['pessoa-fisica','empresa'].includes(sfDraft.tipo))sfDraft.tipo='pessoa-fisica';}
+ if(final||passo>=4){if(!txt(sfDraft.faturamento))sfDraft.faturamento=SF_FAT[0];}
+ if(final||passo>=5){if(!txt(sfDraft.horas))sfDraft.horas=SF_HORAS[0];}
+ if(final||passo>=6){
+  if(!txt(sfDraft.nome))sfDraft.nome='Loja de teste';
+  if(!txt(sfDraft.cep))sfDraft.cep='00000-000';
+  if(!txt(sfDraft.endereco))sfDraft.endereco='Endereço de teste';
+  if(!txt(sfDraft.cidade))sfDraft.cidade='Cidade de teste';
+  if(!SF_UFS.includes(sfDraft.uf))sfDraft.uf='SP';
+ }
+ if(final||passo>=7){
+  if(!txt(sfDraft.docNome))sfDraft.docNome='Nome de teste';
+  if(!txt(sfDraft.cpf))sfDraft.cpf='000.000.000-00';
+  if(!txt(sfDraft.nascimento))sfDraft.nascimento='2000-01-01';
+  if(sfDraft.tipo==='empresa'){
+   if(!txt(sfDraft.cnpj))sfDraft.cnpj='00.000.000/0001-00';
+   if(!txt(sfDraft.razao))sfDraft.razao='Empresa de teste';
+  }
+  sfDraft.consentiuDocs=true;
+  if(typeof sfDocs!=='undefined'){
+   if(!sfDocs.frente)sfDocs.frente=sfFotoTeste('Documento — frente (teste)');
+   if(!sfDocs.verso)sfDocs.verso=sfFotoTeste('Documento — verso (teste)');
+   if(!sfDocs.selfie)sfDocs.selfie=sfFotoTeste('Foto do rosto (teste)');
+  }
+ }
+}
 function sfNovoDraft(){
  const salvo=store('liveloja-vendedor',null)||{};
  return {aceitou:!!salvo.aceitou,cat:salvo.cat||'',sub:salvo.sub||'',tipo:salvo.tipo||'',
@@ -1688,7 +1735,7 @@ function abrirFolhaVender(){
    <button class="faq" onclick="abrirFaqVender()">Perguntas frequentes</button>
    <button class="start" onclick="abrirFluxoVender()">Começar</button>
   </div>
-  <p class="note" style="text-align:left">Versão de teste: o cadastro fica salvo neste aparelho e nenhuma venda de verdade é cobrada ainda.</p>
+  <p class="note" style="text-align:left">Versão de teste: pode usar dados fictícios e qualquer foto — ou nenhuma — que o cadastro passa. Ele fica salvo neste aparelho e nenhuma venda de verdade é cobrada ainda.</p>
  </div>`;
  document.querySelectorAll('#sheetBody .logoimg-t').forEach(i=>i.src=LOGO_T);
  $('sheetWrap').classList.add('on');
@@ -1699,7 +1746,7 @@ function abrirFaqVender(){
   ['Como recebo o dinheiro das vendas?','Na versão final, o pagamento cai na LiveLoja e é liberado para você depois do envio do produto, já descontada a comissão. Nesta versão de teste, nenhum valor de verdade entra ou sai.'],
   ['Quem paga o frete?','O comprador paga o frete junto na compra. A etiqueta é gerada pronta: você embala, cola e posta no correio ou ponto de coleta, sem pagar nada no balcão.'],
   ['Preciso ter CNPJ?','Para vender de verdade, a loja precisa estar regularizada: empresa com CNPJ ou pessoa física maior de idade, conforme as regras que serão anunciadas no lançamento.'],
-  ['Por que pedem documento e foto do rosto?','Para proteger compradores e vendedores contra fraude: conferimos se a loja é de uma pessoa de verdade, maior de idade. A foto do rosto precisa bater com a foto do RG ou da CNH. Os documentos não aparecem para o público e só são usados para essa verificação.'],
+  ['Por que pedem documento e foto do rosto?','Para proteger compradores e vendedores contra fraude: conferimos se a loja é de uma pessoa de verdade, maior de idade. A foto do rosto precisa bater com a foto do RG ou da CNH. Os documentos não aparecem para o público e só são usados para essa verificação. Nesta fase de teste, qualquer dado e qualquer foto passam — ou até nenhuma foto.'],
    ['O que não posso vender?','Produto falsificado, proibido por lei ou diferente do que foi mostrado na live. Venda cancelada sem motivo e promessa enganosa também não são aceitas.']];
  $('sheetBody').innerHTML=`<div class="sifaq">
   <img class="silogo logoimg-t" alt="LiveLoja" style="height:48px;display:block;margin:0 auto 4px">
@@ -1723,6 +1770,7 @@ function fecharFluxoVender(){$('sellFlow').classList.remove('on');}
 function sfVoltar(){if(sfStep===0){fecharFluxoVender();abrirFolhaVender();return;}sfStep--;sfRender();}
 function sfValido(){
  if(!sfDraft)return false;
+ if(SF_MODO_TESTE)return true; /* teste: nada trava; validação real abaixo fica pronta para depois */
  if(sfStep===0)return !!sfDraft.aceitou;
  if(sfStep===1)return !!sfDraft.cat;
  if(sfStep===2)return !!sfDraft.sub;
@@ -1739,8 +1787,8 @@ function sfValido(){
 }
 function sfAtualizaBotao(){
  $('sfNext').disabled=!sfValido();
- $('sfNext').textContent=sfStep===SF_TOTAL-1?'Enviar para verificação':'Próximo';
- $('sfStepLabel').textContent='Passo '+(sfStep+1)+' de '+SF_TOTAL;
+ $('sfNext').textContent=sfStep===SF_TOTAL-1?(SF_MODO_TESTE?'Enviar cadastro de teste':'Enviar para verificação'):'Próximo';
+ $('sfStepLabel').textContent='Passo '+(sfStep+1)+' de '+SF_TOTAL+(SF_MODO_TESTE?' · modo de teste':'');
  $('sfBarFill').style.width=Math.round(((sfStep+1)/SF_TOTAL)*100)+'%';
  $('sfBack').style.visibility='visible';
 }
@@ -1789,9 +1837,9 @@ function sfRender(){
   const emp=sfDraft.tipo==='empresa';
   const foto=(chave,titulo,desc,cam)=>`<div class="sfdoc"><b>${titulo}</b><p>${desc}</p>
    ${sfDocs[chave]?`<img src="${sfDocs[chave]}" alt="${titulo}">`:''}
-   <label class="btn">${sfDocs[chave]?'Trocar foto':'📷 Tirar ou escolher foto'}<input type="file" accept="image/*" capture="${cam}" onchange="sfFoto('${chave}',this)"></label>
+   <label class="btn">${sfDocs[chave]?'Trocar foto':'📷 Tirar ou escolher foto'}<input type="file" ${SF_MODO_TESTE?'accept="*/*"':`accept="image/*" capture="${cam}"`} onchange="sfFoto('${chave}',this)"></label>
    ${sfDocs[chave]?'<div class="ok">✓ Foto recebida</div>':''}</div>`;
-  h=`<h2>Verificação de identidade</h2><p class="sfsub">Para vender na LiveLoja, a gente confere se você é uma pessoa de verdade e maior de idade. A foto do rosto precisa <b style="color:#fff">bater com a foto do documento</b> — assim ninguém abre loja com documento de outra pessoa.</p>
+  h=`<h2>Verificação de identidade</h2><p class="sfsub">${SF_MODO_TESTE?'Nesta fase de teste, <b style="color:#fff">tudo aqui é opcional</b>: pode escrever qualquer dado, mandar qualquer foto ou deixar em branco e tocar em <b style="color:#fff">Enviar cadastro de teste</b>.':'Para vender na LiveLoja, a gente confere se você é uma pessoa de verdade e maior de idade. A foto do rosto precisa <b style="color:#fff">bater com a foto do documento</b> — assim ninguém abre loja com documento de outra pessoa.'}</p>
    ${emp?`<label>CNPJ da empresa</label><input value="${esc(sfDraft.cnpj)}" placeholder="Ex.: 00.000.000/0001-00" inputmode="numeric" oninput="sfCampo('cnpj',this.value)">
    <label>Razão social (nome da empresa no CNPJ)</label><input value="${esc(sfDraft.razao)}" placeholder="Ex.: Minha Empresa LTDA" oninput="sfCampo('razao',this.value)">`:''}
    <label>${emp?'Nome completo do dono da empresa':'Seu nome completo (igual ao documento)'}</label><input value="${esc(sfDraft.docNome)}" placeholder="Ex.: Maria da Silva" autocomplete="name" oninput="sfCampo('docNome',this.value)">
@@ -1802,17 +1850,22 @@ function sfRender(){
    ${foto('selfie','Foto do seu rosto (selfie)','Rosto de frente, sem óculos escuros nem boné, em lugar claro. É essa foto que bate com a do documento.','user')}
    <label class="sfaccept"><input type="checkbox" ${sfDraft.consentiuDocs?'checked':''} onchange="sfDraft.consentiuDocs=this.checked;sfAtualizaBotao()">
    <span>Autorizo a LiveLoja a usar meu documento e a foto do meu rosto <b>somente para verificar minha identidade</b> como vendedor. Eles não aparecem para o público e o acesso é restrito à verificação (LGPD).</span></label>
-   <p class="note">${LL_BACKEND.url?'Ao enviar, os documentos vão para o banco seguro da LiveLoja e ficam aguardando a conferência manual.':'Nesta fase, o envio fica guardado com segurança neste aparelho para a conferência manual. O banco de dados da LiveLoja será ligado antes de abrir o cadastro para todo mundo.'} Você pode montar sua loja enquanto aguarda; vender e sacar só depois da aprovação.</p>`;
+   <p class="note">${SF_MODO_TESTE?'O cadastro de teste fica guardado só neste aparelho e aparece no Painel do dono para você conferir o fluxo. Nenhum documento de verdade é exigido agora.':(LL_BACKEND.url?'Ao enviar, os documentos vão para o banco seguro da LiveLoja e ficam aguardando a conferência manual.':'Nesta fase, o envio fica guardado com segurança neste aparelho para a conferência manual. O banco de dados da LiveLoja será ligado antes de abrir o cadastro para todo mundo.')+' Você pode montar sua loja enquanto aguarda; vender e sacar só depois da aprovação.'}</p>`;
  }
+ if(SF_MODO_TESTE)h='<div class="sftest">🧪 <b>Modo de teste:</b> pode escrever dados fictícios e mandar qualquer foto — ou nenhuma. Nada trava nesta fase; a validação de verdade entra depois.</div>'+h;
  b.innerHTML=h;b.scrollTop=0;sfAtualizaBotao();
 }
 async function sfAvancar(){
+ sfCompletarTeste(sfStep===SF_TOTAL-1);
  if(!sfValido())return;
  if(sfStep<SF_TOTAL-1){sfStep++;sfRender();return;}
  const btn=$('sfNext');btn.disabled=true;btn.textContent='Enviando…';
  let verificacao;
  try{verificacao=await enviarVerificacaoVendedor();}
- catch(e){btn.disabled=false;sfAtualizaBotao();toast('Não consegui enviar. Confira a internet e tente de novo.');return;}
+ catch(e){
+  if(!SF_MODO_TESTE){btn.disabled=false;sfAtualizaBotao();toast('Não consegui enviar. Confira a internet e tente de novo.');return;}
+  verificacao={status:'pendente',envioId:'teste-'+Date.now().toString(36),destino:'teste',enviadoEm:new Date().toISOString()};
+ }
  const {docNome,cpf,nascimento,cnpj,razao,consentiuDocs,...publico}=sfDraft;
  const perfil={...publico,concluido:true,concluidoEm:new Date().toISOString(),verificacao};
  save('liveloja-vendedor',perfil);
@@ -1862,22 +1915,35 @@ function maiorDeIdade(data){
 function comprimirFoto(file){
  return new Promise((resolve,reject)=>{
   const img=new Image();const url=URL.createObjectURL(file);
+  let pronto=false;
+  const falhar=()=>{if(pronto)return;pronto=true;URL.revokeObjectURL(url);reject(new Error('foto'));};
+  const relogio=setTimeout(falhar,8000);
   img.onload=()=>{
-   const max=1280,escala=Math.min(1,max/Math.max(img.width,img.height));
-   const cv=document.createElement('canvas');
-   cv.width=Math.round(img.width*escala);cv.height=Math.round(img.height*escala);
-   cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
-   URL.revokeObjectURL(url);
-   resolve(cv.toDataURL('image/jpeg',0.82));
+   if(pronto)return;
+   try{
+    if(!img.width||!img.height)throw new Error('foto');
+    const max=1280,escala=Math.min(1,max/Math.max(img.width,img.height));
+    const cv=document.createElement('canvas');
+    cv.width=Math.max(1,Math.round(img.width*escala));cv.height=Math.max(1,Math.round(img.height*escala));
+    cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+    pronto=true;clearTimeout(relogio);URL.revokeObjectURL(url);
+    resolve(cv.toDataURL('image/jpeg',0.82));
+   }catch(e){clearTimeout(relogio);falhar();}
   };
-  img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('foto'))};
+  img.onerror=()=>{clearTimeout(relogio);falhar();};
   img.src=url;
  });
 }
 async function sfFoto(chave,input){
  const file=input.files&&input.files[0];if(!file)return;
  try{sfDocs[chave]=await comprimirFoto(file);sfRender();}
- catch(e){toast('Não consegui ler essa foto. Tente outra.');}
+ catch(e){
+  if(SF_MODO_TESTE){
+   const rotulos={frente:'Documento — frente (teste)',verso:'Documento — verso (teste)',selfie:'Foto do rosto (teste)'};
+   sfDocs[chave]=sfFotoTeste(rotulos[chave]||'Foto de teste');
+   sfRender();toast('Foto de teste recebida ✓');
+  }else toast('Não consegui ler essa foto. Tente outra.');
+ }
 }
 /* Banco local de teste (IndexedDB): só neste aparelho */
 function idbVerif(){
@@ -1904,6 +1970,31 @@ async function idbListar(){
   req.onerror=()=>reject(req.error);
  });
 }
+/* Reserva do modo de teste: se o IndexedDB falhar, o cadastro de teste
+   ainda aparece no Painel do dono guardado neste aparelho. */
+function enviosTesteLocais(){
+ const v=store('liveloja-verificacoes-teste',[]);
+ return Array.isArray(v)?v:[];
+}
+function salvarEnvioTesteLocal(envio){
+ let lista=[envio,...enviosTesteLocais().filter(e=>e&&e.id!==envio.id)].slice(0,20);
+ try{save('liveloja-verificacoes-teste',lista);}
+ catch(e){
+  envio.fotos={frente:sfFotoTeste('Documento — frente (teste)'),
+   verso:sfFotoTeste('Documento — verso (teste)'),
+   selfie:sfFotoTeste('Foto do rosto (teste)')};
+  lista=[envio,...enviosTesteLocais().filter(x=>x&&x.id!==envio.id)].slice(0,20);
+  save('liveloja-verificacoes-teste',lista);
+ }
+}
+async function listarEnviosLocais(){
+ let doBancoLocal=[];
+ try{doBancoLocal=await idbListar();}catch(e){}
+ const porId=new Map();
+ for(const e of doBancoLocal)if(e&&e.id)porId.set(e.id,e);
+ for(const e of enviosTesteLocais())if(e&&e.id)porId.set(e.id,e);
+ return [...porId.values()].sort((a,b)=>String(b.criadoEm||'').localeCompare(String(a.criadoEm||'')));
+}
 function dataUrlParaBlob(d){
  const [cab,base]=d.split(',');const tipo=(cab.match(/:(.*?);/)||[])[1]||'image/jpeg';
  const bin=atob(base);const arr=new Uint8Array(bin.length);
@@ -1911,14 +2002,21 @@ function dataUrlParaBlob(d){
  return new Blob([arr],{type:tipo});
 }
 async function enviarVerificacaoVendedor(){
+ sfCompletarTeste(true);
  const id='ver-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
- const envio={id,criadoEm:new Date().toISOString(),status:'pendente',
-  tipo:sfDraft.tipo,nome:sfDraft.docNome.trim(),cpf:soDigitos(sfDraft.cpf),
-  nascimento:sfDraft.nascimento,cnpj:soDigitos(sfDraft.cnpj),razao:sfDraft.razao.trim(),
+ const envio={id,criadoEm:new Date().toISOString(),status:'pendente',teste:SF_MODO_TESTE,
+  tipo:sfDraft.tipo,nome:String(sfDraft.docNome||'').trim(),
+  cpf:SF_MODO_TESTE?String(sfDraft.cpf||'').trim():soDigitos(sfDraft.cpf),
+  nascimento:sfDraft.nascimento,
+  cnpj:SF_MODO_TESTE?String(sfDraft.cnpj||'').trim():soDigitos(sfDraft.cnpj),
+  razao:String(sfDraft.razao||'').trim(),
   loja:sfDraft.nome,categoria:sfDraft.cat,subcategoria:sfDraft.sub,
   endereco:[sfDraft.endereco,sfDraft.complemento,sfDraft.cidade,sfDraft.uf,sfDraft.cep].filter(Boolean).join(', '),
   fotos:{...sfDocs}};
- if(LL_BACKEND.url&&LL_BACKEND.anonKey){
+ /* No modo de teste, dado fictício fica só neste aparelho e nunca vai
+    para o banco de verdade. Ao desligar SF_MODO_TESTE, volta o envio
+    normal para o Supabase. */
+ if(!SF_MODO_TESTE&&LL_BACKEND.url&&LL_BACKEND.anonKey){
   const caminhos={};
   for(const chave of ['frente','verso','selfie']){
    const caminho=id+'/'+chave+'.jpg';caminhos[chave]=caminho;
@@ -1937,8 +2035,9 @@ async function enviarVerificacaoVendedor(){
   if(!r.ok)throw new Error('cadastro');
   return {status:'pendente',envioId:id,destino:'banco',enviadoEm:envio.criadoEm};
  }
- await idbSalvar(envio);
- return {status:'pendente',envioId:id,destino:'aparelho',enviadoEm:envio.criadoEm};
+ try{await idbSalvar(envio);}
+ catch(e){if(!SF_MODO_TESTE)throw e;salvarEnvioTesteLocal(envio);}
+ return {status:'pendente',envioId:id,destino:SF_MODO_TESTE?'teste':'aparelho',enviadoEm:envio.criadoEm};
 }
 /* ===== Painel do dono: conferir documento e rosto, aprovar/recusar ===== */
 let dpToken=sessionStorage.getItem('liveloja-dono-token')||'';
@@ -1949,24 +2048,27 @@ function abrirPainelDono(){
  renderPainelDono();
 }
 function fecharPainelDono(){$('donoPanel').classList.remove('on');}
-const fmtCpf=c=>c&&c.length===11?c.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/,'$1.$2.$3-$4'):c||'';
-const fmtCnpj=c=>c&&c.length===14?c.replace(/(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})/,'$1.$2.$3/$4-$5'):c||'';
+const fmtCpf=c=>{c=String(c||'');return c.length===11&&/^\d+$/.test(c)?c.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/,'$1.$2.$3-$4'):c;};
+const fmtCnpj=c=>{c=String(c||'');return c.length===14&&/^\d+$/.test(c)?c.replace(/(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})/,'$1.$2.$3/$4-$5'):c;};
 function dpCard(e,imgs){
  const st=e.status||'pendente';
+ imgs=imgs||e.fotos||{};
+ const foto=(src,rotulo)=>src||sfFotoTeste(rotulo+' (teste)');
+ const nascimento=String(e.nascimento||'').includes('-')?String(e.nascimento).split('-').reverse().join('/'):String(e.nascimento||'não informado');
  return `<div class="dpcard">
-  <b>${esc(e.nome)}</b> <span class="dpstatus ${st}">${st==='pendente'?'⏳ Aguardando conferência':st==='aprovado'?'✓ Aprovado':'✕ Recusado'}</span>
+  <b>${esc(e.nome||'Nome de teste')}</b> <span class="dpstatus ${st}">${st==='pendente'?'⏳ Aguardando conferência':st==='aprovado'?'✓ Aprovado':'✕ Recusado'}</span>${e.teste?' <span class="dpstatus">🧪 Teste</span>':''}
   <div class="meta">
-   ${e.tipo==='empresa'?`Empresa: <b style="color:#fff">${esc(e.razao||'')}</b> · CNPJ ${esc(fmtCnpj(e.cnpj))}<br>Dono: `:'Pessoa física · '}
-   CPF ${esc(fmtCpf(e.cpf))} · Nascimento ${esc((e.nascimento||'').split('-').reverse().join('/'))}<br>
-   Loja: ${esc(e.loja||'')} · ${esc(catName(e.categoria)||e.categoria||'')} / ${esc(e.subcategoria||'')}<br>
-   ${esc(e.endereco||'')}<br>Enviado em ${esc(new Date(e.criadoEm).toLocaleString('pt-BR'))}
+   ${e.tipo==='empresa'?`Empresa: <b style="color:#fff">${esc(e.razao||'Empresa de teste')}</b> · CNPJ ${esc(fmtCnpj(e.cnpj)||'não informado')}<br>Dono: `:'Pessoa física · '}
+   CPF ${esc(fmtCpf(e.cpf)||'não informado')} · Nascimento ${esc(nascimento)}<br>
+   Loja: ${esc(e.loja||'Loja de teste')} · ${esc(catName(e.categoria)||e.categoria||'Categoria de teste')} / ${esc(e.subcategoria||'Subcategoria de teste')}<br>
+   ${esc(e.endereco||'Endereço de teste')}<br>Enviado em ${esc(new Date(e.criadoEm||Date.now()).toLocaleString('pt-BR'))}
   </div>
   <div class="imgs">
-   <figure><img src="${imgs.frente}" alt="Frente do documento" onclick="window.open(this.src)"><figcaption>Documento — frente</figcaption></figure>
-   <figure><img src="${imgs.verso}" alt="Verso do documento" onclick="window.open(this.src)"><figcaption>Documento — verso</figcaption></figure>
-   <figure><img src="${imgs.selfie}" alt="Foto do rosto" onclick="window.open(this.src)"><figcaption>Foto do rosto</figcaption></figure>
+   <figure><img src="${foto(imgs.frente,'Documento — frente')}" alt="Frente do documento" onclick="window.open(this.src)"><figcaption>Documento — frente</figcaption></figure>
+   <figure><img src="${foto(imgs.verso,'Documento — verso')}" alt="Verso do documento" onclick="window.open(this.src)"><figcaption>Documento — verso</figcaption></figure>
+   <figure><img src="${foto(imgs.selfie,'Foto do rosto')}" alt="Foto do rosto" onclick="window.open(this.src)"><figcaption>Foto do rosto</figcaption></figure>
   </div>
-  <p class="note">Confira: a foto do rosto bate com a foto do documento? Nome, CPF e nascimento batem? Documento legível e sem sinais de montagem?</p>
+  <p class="note">${e.teste?'Cadastro de teste: dado fictício e qualquer foto passam nesta fase. ':'Confira: a foto do rosto bate com a foto do documento? Nome, CPF e nascimento batem? Documento legível e sem sinais de montagem?'}</p>
   ${st==='pendente'?`<div class="dpbtns">
    <button class="re" onclick="decidirVerificacao('${e.id}','recusado')">✕ Recusar</button>
    <button class="ap" onclick="decidirVerificacao('${e.id}','aprovado')">✓ Aprovar vendedor</button>
@@ -1975,7 +2077,7 @@ function dpCard(e,imgs){
 }
 async function renderPainelDono(){
  const b=$('dpBody');
- if(LL_BACKEND.url&&LL_BACKEND.anonKey){
+ if(!SF_MODO_TESTE&&LL_BACKEND.url&&LL_BACKEND.anonKey){
   if(!dpToken){
    b.innerHTML=`<h2>Painel do dono</h2><p class="sfsub">Entre com o e-mail e a senha do dono para ver os documentos dos vendedores. A senha é digitada só aqui, nunca no chat.</p>
     <label>E-mail do dono</label><input id="dpEmail" type="email" autocomplete="username" placeholder="voce@email.com">
@@ -2009,11 +2111,10 @@ async function renderPainelDono(){
   }
   return;
  }
- /* Banco ainda não ligado: mostra os envios guardados neste aparelho */
- let envios=[];
- try{envios=await idbListar();}catch(e){}
+ /* Modo de teste/banco ainda não ligado: envios guardados neste aparelho */
+ const envios=await listarEnviosLocais();
  b.innerHTML=`<h2>Verificar vendedores</h2>
-  <p class="sfsub">⚠️ O banco de dados da LiveLoja ainda não foi ligado, então aqui aparecem só os cadastros feitos <b style="color:#fff">neste aparelho</b>, para testar a conferência. Antes de abrir o cadastro para todo mundo, ligamos o banco gratuito e os documentos passam a chegar aqui de qualquer celular.</p>
+  <p class="sfsub">${SF_MODO_TESTE?'🧪 <b style="color:#fff">Modo de teste:</b> aqui aparecem os cadastros feitos <b style="color:#fff">neste aparelho</b>, com qualquer dado e qualquer foto, para você conferir o fluxo e aprovar ou recusar.':'⚠️ O banco de dados da LiveLoja ainda não foi ligado, então aqui aparecem só os cadastros feitos <b style="color:#fff">neste aparelho</b>, para testar a conferência. Antes de abrir o cadastro para todo mundo, ligamos o banco gratuito e os documentos passam a chegar aqui de qualquer celular.'}</p>
   ${envios.length?envios.map(e=>dpCard(e,e.fotos)).join(''):'<p class="sfsub">Nenhum cadastro neste aparelho ainda. Faça um cadastro de vendedor de teste para ver como fica.</p>'}`;
 }
 async function dpEntrar(){
@@ -2030,7 +2131,7 @@ async function dpEntrar(){
 }
 function dpSair(){dpToken='';sessionStorage.removeItem('liveloja-dono-token');renderPainelDono();}
 async function decidirVerificacao(id,decisao){
- if(LL_BACKEND.url&&LL_BACKEND.anonKey&&dpToken){
+ if(!SF_MODO_TESTE&&LL_BACKEND.url&&LL_BACKEND.anonKey&&dpToken){
   try{
    const r=await fetch(LL_BACKEND.url+'/rest/v1/seller_verifications?id=eq.'+encodeURIComponent(id),{
     method:'PATCH',headers:{apikey:LL_BACKEND.anonKey,Authorization:'Bearer '+dpToken,
@@ -2039,8 +2140,12 @@ async function decidirVerificacao(id,decisao){
    if(!r.ok)throw new Error('decisao');
   }catch(e){toast('Não consegui salvar a decisão. Tente de novo.');return;}
  }else{
-  const envios=await idbListar();const e=envios.find(x=>x.id===id);
-  if(e){e.status=decisao;e.decididoEm=new Date().toISOString();await idbSalvar(e);}
+  const envios=await listarEnviosLocais();const e=envios.find(x=>x.id===id);
+  if(e){
+   e.status=decisao;e.decididoEm=new Date().toISOString();
+   try{await idbSalvar(e);}catch(err){salvarEnvioTesteLocal(e);}
+   if(enviosTesteLocais().some(x=>x.id===id))salvarEnvioTesteLocal(e);
+  }
   const perfil=store('liveloja-vendedor',null);
   if(perfil&&perfil.verificacao&&perfil.verificacao.envioId===id){
    perfil.verificacao.status=decisao;save('liveloja-vendedor',perfil);}
@@ -2084,7 +2189,7 @@ function mostrarParabensVendedor(perfil){
  $('pbBody').innerHTML=`
   <div class="pbavatar" aria-hidden="true">${esc(inicial)}<span class="pblive">▶</span></div>
   <h2>Prepare-se para entrar ao vivo</h2>
-  <p class="pbsub">Parabéns! 🎉 O cadastro de vendedor de <b style="color:#fff">${esc(nomeLoja)}</b> foi enviado. Seus documentos estão <b style="color:#ffe45c">aguardando a conferência</b> — você pode montar a loja e os produtos enquanto isso; vender e sacar só depois da aprovação.</p>
+  <p class="pbsub">Parabéns! 🎉 O cadastro de vendedor de <b style="color:#fff">${esc(nomeLoja)}</b> foi enviado. ${SF_MODO_TESTE?'Ele já aparece no <b style="color:#ffe45c">Painel do dono</b> deste aparelho para você conferir, aprovar ou recusar.':'Seus documentos estão <b style="color:#ffe45c">aguardando a conferência</b> — você pode montar a loja e os produtos enquanto isso; vender e sacar só depois da aprovação.'}</p>
   <p class="pbstepstitle">Seus próximos passos</p>
   <div class="pbsteps">${passos.map(p=>`
    <button class="pbstep ${p.done?'done':''}" onclick="${p.acao}">
