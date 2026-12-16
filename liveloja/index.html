@@ -768,6 +768,80 @@ html[data-theme="dark"] .catcard{background:var(--card);color:#fff}
 html[data-theme="dark"] .catcard:active{background:#222}
 html[data-theme="dark"] .catcard b{color:#fff}
 html[data-theme="dark"] .catcard .catview.on{color:#fff}
+
+/* ===== Padrão do vídeo de referência (16/12/2026): branco, compacto, organizado ===== */
+.ll-search{display:flex;align-items:center;gap:8px;background:#f1f1f1;border-radius:99px;padding:0 14px;min-height:42px;color:#555;margin:2px 0 14px}
+.ll-search svg{width:17px;height:17px;flex:none}
+.ll-search input{border:0;background:none;margin:0;padding:11px 0;font-size:15px;color:#111;min-width:0}
+.ll-search input:focus{outline:none}
+.ll-search:focus-within{outline:2px solid #111;outline-offset:2px}
+html[data-theme="dark"] .ll-search{background:#1c1c1c;color:#aaa}
+html[data-theme="dark"] .ll-search input{color:#fff}
+.ll-sec-row{display:flex;align-items:center;justify-content:space-between;margin:4px 0 10px}
+.ll-sec-row h2{font-size:16px;font-weight:800}
+.ll-sec-row button{font-size:12.5px;font-weight:700;color:var(--mut)}
+.ll-trends{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 16px;padding:0 16px 4px;scrollbar-width:none}
+.ll-trends::-webkit-scrollbar{display:none}
+.ll-trend{flex:none;display:flex;align-items:center;gap:9px;background:#f4f4f4;border-radius:13px;padding:8px 13px 8px 8px;text-align:left;color:#111}
+.ll-trend img{width:34px;height:34px;object-fit:contain}
+.ll-trend b{display:block;font-size:13px;line-height:1.2}
+.ll-trend span{display:flex;align-items:center;gap:4px;font-size:11px;color:#777;margin-top:2px}
+.ll-trend span i{width:6px;height:6px;border-radius:50%;background:#e8112d;flex:none}
+html[data-theme="dark"] .ll-trend{background:#1c1c1c;color:#fff}
+.ll-tabs{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin:0 -16px 14px;padding:0 16px}
+.ll-tabs::-webkit-scrollbar{display:none}
+.ll-tabs button{flex:none;padding:10px 1px;font-size:14.5px;font-weight:600;color:var(--mut);border-bottom:2.5px solid transparent;margin-bottom:-1px}
+.ll-tabs button.sel{color:inherit;font-weight:800;border-bottom-color:currentColor}
+.ll-pills{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:14px;padding-bottom:2px}
+.ll-pills::-webkit-scrollbar{display:none}
+.ll-pills button{flex:none;background:#f1f1f1;color:#111;border-radius:99px;padding:8px 14px;font-size:13px;font-weight:700}
+.ll-pills button.sel{background:#111;color:#fff}
+html[data-theme="dark"] .ll-pills button{background:#222;color:#ddd}
+html[data-theme="dark"] .ll-pills button.sel{background:#fff;color:#000}
+#v-categorias h1{font-size:17px;margin:2px 0 10px}
+#v-atividade h1{font-size:22px;margin:2px 0 2px}
+#v-atividade .sub{margin-bottom:8px}
+/* Conta compacta: avatar, nome, Ver perfil, linhas pequenas */
+.conta-head{gap:13px;padding:6px 0 16px}
+.conta-av{width:58px;height:58px;font-size:24px}
+html[data-theme="light"] .conta-av{background:#e9e9e9;color:#555}
+.conta-av svg{width:30px;height:30px}
+.conta-head b{font-size:19px}
+.verperfil{font-size:12px;padding:5px 12px;margin-top:5px}
+.conta-email{font-size:12px;margin-top:5px}
+.conta-h2{font-size:16px;margin:14px 0 8px}
+.conta-cards{gap:9px;margin-bottom:10px}
+.conta-card{min-height:0;border-radius:13px;padding:11px 13px;display:flex;align-items:center;gap:10px}
+.conta-card svg{width:21px;height:21px;margin:0;flex:none;color:inherit}
+.conta-card b{font-size:13.5px}
+.conta-card span{font-size:12px;margin-top:1px}
+.conta-list{margin-bottom:8px}
+.conta-row{gap:11px;padding:9px 0}
+.conta-ico{width:35px;height:35px;border:0}
+.conta-ico svg{width:18px;height:18px}
+.conta-row .tx b{font-size:14.5px;font-weight:600}
+.conta-row .tx span{font-size:12px}
+.conta-row .chev{font-size:18px;color:#aaa}
+html[data-theme="light"] .sairbtn{background:#111;color:#fff}
+.sairbtn{padding:15px;font-size:15px}
+/* Folhas de Conta: voltar + título centralizado, seções e interruptores */
+.ll-sheethead{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;margin:-4px 0 14px}
+.ll-sheethead button{width:40px;height:40px;font-size:26px;line-height:1;text-align:left}
+.ll-sheethead h3{text-align:center;font-size:16px;margin:0}
+.ll-group{font-size:16px;font-weight:800;margin:18px 0 2px}
+.ll-group-sub{color:var(--mut);font-size:12.5px;margin-bottom:6px}
+.conta-toggle{padding:11px 0}
+.conta-toggle input{appearance:none;-webkit-appearance:none;width:48px;height:28px;border-radius:99px;background:#d8d8d8;position:relative;cursor:pointer;transition:background .2s;border:0}
+.conta-toggle input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0003;transition:left .2s}
+.conta-toggle input:checked{background:#22b573;accent-color:auto}
+.conta-toggle input:checked::after{left:23px}
+html[data-theme="dark"] .conta-toggle input{background:#444}
+.ll-seg{display:flex;background:#f1f1f1;border-radius:99px;padding:4px;margin:8px 0 14px}
+.ll-seg button{flex:1;border-radius:99px;padding:10px;font-weight:700;font-size:14px;color:#555}
+.ll-seg button.sel{background:#111;color:#fff}
+html[data-theme="dark"] .ll-seg{background:#222}
+html[data-theme="dark"] .ll-seg button{color:#aaa}
+html[data-theme="dark"] .ll-seg button.sel{background:#fff;color:#000}
 </style>
 </head>
 <body>
@@ -821,8 +895,17 @@ html[data-theme="dark"] .catcard .catview.on{color:#fff}
   </div></section>
 
   <section class="view" id="v-categorias"><div class="page">
-    <h1>Categorias</h1><p class="sub">Toque numa categoria para ver as lives dela.</p>
+    <div class="ll-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="catBusca" placeholder="Pesquisar na LiveLoja" aria-label="Pesquisar categoria" oninput="renderCats()"></div>
+    <div class="ll-sec-row"><h2>Tendências de hoje</h2><button onclick="llCatOrdem('popular')">Mostrar tudo ›</button></div>
+    <div class="ll-trends" id="catTendencias"></div>
+    <h1>Categorias</h1>
+    <div class="ll-pills" id="catOrdem" role="tablist" aria-label="Ordenar categorias">
+      <button data-ordem="recomendado" class="sel" onclick="llCatOrdem('recomendado')">Recomendado</button>
+      <button data-ordem="popular" onclick="llCatOrdem('popular')">Popular</button>
+      <button data-ordem="az" onclick="llCatOrdem('az')">A–Z</button>
+    </div>
     <div class="catgrid" id="catgrid"></div>
+    <div id="catVazio"></div>
   </div></section>
 
   <section class="view" id="v-vender"><div class="page">
@@ -909,15 +992,33 @@ html[data-theme="dark"] .catcard .catview.on{color:#fff}
   </div></section>
 
   <section class="view" id="v-atividade"><div class="page">
-    <h1>Atividade</h1><p class="sub">Seus pedidos, avisos e lojas que você segue.</p>
-    <div class="sec"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12.6 12 21l-8.5-8.4A5.2 5.2 0 0 1 12 6.2a5.2 5.2 0 0 1 8.5 6.4Z"/></svg>Meus favoritos</h2><span class="teste" id="favQtd"></span></div>
-    <div id="favList"></div>
-    <div class="sec"><h2>Meus pedidos</h2></div>
-    <div id="orderList"></div>
-    <div class="sec"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-2-1.6L14 21l-2-1.6L10 21l-2-1.6L6 21Z"/><path d="M9 8h6M9 12h6"/></svg>Registro rastreado de vendas</h2></div>
-    <div id="registroList"></div>
-    <div class="sec"><h2>Avisos</h2></div>
-    <div id="avisos"></div>
+    <h1>Atividade</h1><p class="sub">Seus pedidos, vendas, guardados e avisos.</p>
+    <div class="ll-tabs" id="atvTabs" role="tablist" aria-label="Atividade">
+      <button data-atv="compras" class="sel" onclick="llAtividade('compras')">Compras</button>
+      <button data-atv="vendas" onclick="llAtividade('vendas')">Vendas</button>
+      <button data-atv="guardados" onclick="llAtividade('guardados')">Guardados</button>
+      <button data-atv="avisos" onclick="llAtividade('avisos')">Avisos</button>
+    </div>
+    <div data-atv-painel="compras">
+      <div class="ll-pills" id="pedidoFiltro">
+        <button data-pf="todos" class="sel" onclick="llFiltroPedidos('todos')">Todos</button>
+        <button data-pf="curso" onclick="llFiltroPedidos('curso')">Em curso</button>
+        <button data-pf="concluidos" onclick="llFiltroPedidos('concluidos')">Concluídos</button>
+      </div>
+      <div id="orderList"></div>
+    </div>
+    <div data-atv-painel="vendas" style="display:none">
+      <div class="sec"><h2>Registro rastreado de vendas</h2></div>
+      <div id="registroList"></div>
+    </div>
+    <div data-atv-painel="guardados" style="display:none">
+      <div class="sec"><h2>Meus favoritos</h2><span class="teste" id="favQtd"></span></div>
+      <div id="favList"></div>
+    </div>
+    <div data-atv-painel="avisos" style="display:none">
+      <div class="sec"><h2>Avisos</h2></div>
+      <div id="avisos"></div>
+    </div>
   </div></section>
 
   <section class="view" id="v-conta"><div class="page">
@@ -996,7 +1097,7 @@ html[data-theme="dark"] .catcard .catview.on{color:#fff}
       <button class="cta gold" onclick="saveAccount()">Salvar meus dados</button>
       <p class="note">Seus dados de entrega ficam salvos para a compra na live ser em um toque. Nunca digite senha ou número completo de cartão fora da tela oficial de pagamento.</p>
     </div>
-    <button class="sairbtn" onclick="sair()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h5v16h-5"/><path d="m10.5 8-4 4 4 4M6.5 12H17"/></svg>Sair</button>
+    <button class="sairbtn" onclick="sair()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h5v16h-5"/><path d="m10.5 8-4 4 4 4M6.5 12H17"/></svg>Sair da conta</button>
   </div></section>
 
   <section class="view" id="v-live">
@@ -5192,8 +5293,8 @@ function trustGarantirSecoes(){
  const atividade=document.querySelector('#v-atividade .page');
  if(atividade&&!$('trustAtividade')){
   const d=document.createElement('div');d.id='trustAtividade';
-  const registro=$('registroList');
-  if(registro&&registro.parentNode===atividade)atividade.insertBefore(d,registro);
+  const compras=atividade.querySelector('[data-atv-painel="compras"]');
+  if(compras)compras.appendChild(d);
   else atividade.appendChild(d);
  }
  const vender=document.querySelector('#v-vender .page');
@@ -6924,6 +7025,101 @@ try{
 if('serviceWorker' in navigator&&location.protocol==='https:'){
  window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});
 }
+
+/* ===== Organização do vídeo de referência (16/12/2026) =====
+   Categorias com busca, tendências e ordenação; Atividade em abas;
+   folhas de Conta com voltar + título e notificações agrupadas.
+   Só organização/visual: nenhuma função existente foi removida. */
+let llCatOrdemAtual='recomendado';
+function llCatEspectadores(id){
+ let esp=0,tem=false;
+ try{lives.forEach(l=>{const st=storeOf(l);if(st&&st.cat===id){tem=true;esp+=Math.max(0,+l.viewers||0);}});}catch(e){}
+ try{realLives.forEach(info=>{if(info.store&&info.store.cat===id){tem=true;esp+=Math.max(0,+info.viewers||0);}});}catch(e){}
+ return{esp,tem};
+}
+function llCatOrdem(o){llCatOrdemAtual=o;renderCats();}
+renderCats=function(){
+ document.querySelectorAll('#catOrdem button').forEach(b=>b.classList.toggle('sel',b.dataset.ordem===llCatOrdemAtual));
+ const dados=CATS.map((c,i)=>({...c,i,...llCatEspectadores(c.id)}));
+ const tend=[...dados].sort((a,b)=>b.esp-a.esp).slice(0,8);
+ const tb=$('catTendencias');
+ if(tb)tb.innerHTML=tend.map(c=>`<button class="ll-trend" onclick="filtro='${c.id}';renderTiles();renderHome();go('inicio')">${catImg(c.id)}<span style="display:block"><b>${esc(c.curto||c.name)}</b><span>${c.tem?'<i></i>'+c.esp.toLocaleString('pt-BR')+' espectador'+(c.esp===1?'':'es'):'Sem live agora'}</span></span></button>`).join('');
+ const q=(($('catBusca')||{}).value||'').trim().toLowerCase();
+ let lista=dados.filter(c=>!q||c.name.toLowerCase().includes(q)||(c.curto||'').toLowerCase().includes(q));
+ if(llCatOrdemAtual==='popular')lista.sort((a,b)=>b.esp-a.esp||a.i-b.i);
+ else if(llCatOrdemAtual==='az')lista.sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
+ else lista.sort((a,b)=>(b.tem-a.tem)||a.i-b.i);
+ $('catgrid').innerHTML=lista.map(c=>`<button class="catcard" onclick="filtro='${c.id}';renderTiles();renderHome();go('inicio')">
+   <b>${esc(c.name)}</b>${catImg(c.id)}
+   <span class="catview ${c.tem?'on':''}">${c.tem?'<span class="dot"></span>'+c.esp.toLocaleString('pt-BR')+' espectador'+(c.esp===1?'':'es'):'Sem live agora'}</span></button>`).join('');
+ const v=$('catVazio');if(v)v.innerHTML=lista.length?'':'<div class="empty">Nenhuma categoria com esse nome.<br>Tente outra palavra.</div>';
+ const sc=$('sCat');if(sc&&!sc.options.length)sc.innerHTML=CATS.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+};
+let llAtvAtual='compras',llPedidoFiltro='todos';
+function llAtividade(aba){
+ llAtvAtual=aba;
+ document.querySelectorAll('#atvTabs button').forEach(b=>b.classList.toggle('sel',b.dataset.atv===aba));
+ document.querySelectorAll('[data-atv-painel]').forEach(p=>p.style.display=p.dataset.atvPainel===aba?'':'none');
+ const tc=$('trustAtividade');if(tc)tc.style.display=aba==='compras'?'':'none';
+ if(aba==='guardados')renderFavoritos();
+ if(aba==='vendas')renderRegistro();
+ if(aba==='avisos')renderAvisos();
+ if(aba==='compras'){renderOrders();llFiltroPedidos(llPedidoFiltro);}
+}
+function llFiltroPedidos(f){
+ llPedidoFiltro=f;
+ document.querySelectorAll('#pedidoFiltro button').forEach(b=>b.classList.toggle('sel',b.dataset.pf===f));
+ let visiveis=0;
+ document.querySelectorAll('#orderList .card').forEach(card=>{
+  const t=card.textContent.toLowerCase();
+  const concluido=/conclu|entregue|liberado/.test(t);
+  const mostrar=f==='todos'||(f==='concluidos'?concluido:!concluido);
+  card.style.display=mostrar?'':'none';if(mostrar)visiveis++;
+ });
+ let vazio=$('pedidoFiltroVazio');
+ if(f!=='todos'&&!visiveis&&document.querySelector('#orderList .card')){
+  if(!vazio){vazio=document.createElement('div');vazio.id='pedidoFiltroVazio';vazio.className='empty';$('orderList').appendChild(vazio);}
+  vazio.textContent=f==='concluidos'?'Nenhum pedido concluído ainda.':'Nenhum pedido em curso agora.';
+  vazio.style.display='';
+ }else if(vazio)vazio.style.display='none';
+}
+/* Folhas de Conta: cabeçalho voltar + título centralizado */
+function llSheetTitulo(){
+ const h=document.querySelector('#sheetBody > h3');
+ if(!h||h.closest('.ll-sheethead'))return;
+ const head=document.createElement('div');head.className='ll-sheethead';
+ head.innerHTML='<button onclick="closeSheet()" aria-label="Voltar">‹</button><span></span>';
+ h.replaceWith(head);head.insertBefore(h,head.lastChild);
+}
+const _abrirNotifRef=abrirNotificacoesConta;
+abrirNotificacoesConta=function(){
+ _abrirNotifRef();llSheetTitulo();
+ const body=$('sheetBody');
+ const toggles=[...body.querySelectorAll('.conta-toggle')];
+ if(toggles.length>=3&&!body.querySelector('.ll-group')){
+  const g1=document.createElement('div');
+  g1.innerHTML='<div class="ll-group">Notificações de compras</div><p class="ll-group-sub">Avisos sobre lives e compras da sua atividade.</p>';
+  toggles[0].before(g1);
+  const g2=document.createElement('div');
+  g2.innerHTML='<div class="ll-group">Notificações gerais</div><p class="ll-group-sub">Novidades e campanhas da LiveLoja.</p>';
+  toggles[2].before(g2);
+ }
+};
+const _abrirPrefRef=abrirPreferenciasConta;
+abrirPreferenciasConta=function(){
+ _abrirPrefRef();llSheetTitulo();
+ const body=$('sheetBody'),preto=document.documentElement.dataset.theme==='dark';
+ const seg=document.createElement('div');
+ seg.innerHTML='<div class="ll-group">Aparência</div><p class="ll-group-sub">O padrão ao baixar é o fundo branco (claro). O preto (escuro) é só para quem quiser.</p>'
+  +'<div class="ll-seg"><button class="'+(preto?'':'sel')+'" onclick="aplicarTema(false);abrirPreferenciasConta()">Branco (claro)</button>'
+  +'<button class="'+(preto?'sel':'')+'" onclick="aplicarTema(true);abrirPreferenciasConta()">Preto (escuro)</button></div>';
+ const primeiro=body.querySelector('.conta-toggle');
+ if(primeiro)primeiro.before(seg);else body.appendChild(seg);
+};
+const _abrirAjudaRef=abrirAjudaConta;
+abrirAjudaConta=function(tipo){_abrirAjudaRef(tipo);llSheetTitulo();};
+try{renderCats();llAtividade('compras');}catch(e){}
+
 </script>
 </body>
 </html>
