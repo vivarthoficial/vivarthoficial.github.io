@@ -193,6 +193,15 @@ h1{font-size:26px;margin:8px 0 4px}.sub{color:var(--mut);font-size:14px;margin-b
 #nav button i{font-style:normal;line-height:1;display:grid;place-items:center;height:25px}
 #nav button i svg{width:23px;height:23px;display:block}
 #nav button.sel{color:#fff;font-weight:700}
+#nav button.sel i svg{fill:currentColor}
+html[data-theme="light"] #nav button.sel{color:#000}
+#nav button{position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent;transition:background .25s ease,color .15s ease}
+#nav button i{transition:transform .15s ease}
+#nav button:active i,#nav button.tap i{transform:scale(.85)}
+#nav button:active,#nav button.tap{background:radial-gradient(circle at center,rgba(0,0,0,.10) 0%,rgba(255,193,7,.16) 55%,transparent 78%)}
+#nav button::after{content:"";position:absolute;left:50%;top:42%;width:14px;height:14px;border-radius:50%;background:rgba(0,0,0,.14);transform:translate(-50%,-50%) scale(0);opacity:0;pointer-events:none}
+#nav button.tap::after{animation:llNavTap .45s ease-out}
+@keyframes llNavTap{0%{transform:translate(-50%,-50%) scale(0);opacity:.9}100%{transform:translate(-50%,-50%) scale(6);opacity:0}}
 body.inlive #nav{display:none!important}
 #sheetWrap{position:absolute;inset:0;z-index:60;display:none}
 #sheetWrap.on{display:block}
@@ -7119,7 +7128,14 @@ abrirPreferenciasConta=function(){
 const _abrirAjudaRef=abrirAjudaConta;
 abrirAjudaConta=function(tipo){_abrirAjudaRef(tipo);llSheetTitulo();};
 try{renderCats();llAtividade('compras');}catch(e){}
-
+</script>
+<script>
+document.querySelectorAll('#nav button').forEach(function(b){
+ b.addEventListener('pointerdown',function(){
+  b.classList.remove('tap');void b.offsetWidth;b.classList.add('tap');
+  setTimeout(function(){b.classList.remove('tap')},460);
+ });
+});
 </script>
 </body>
 </html>
