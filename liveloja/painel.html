@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LiveLoja — Painel da live</title>
+<link rel="icon" href="logo.jpg">
 <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f0f12;color:#fff}
@@ -30,6 +31,7 @@ video{width:100%;aspect-ratio:9/16;max-height:70vh;background:#000;border-radius
 </head>
 <body>
 <header>
+  <img src="logo.jpg" alt="LiveLoja" style="width:54px;height:54px;border-radius:14px;object-fit:cover">
   <div><h1>LiveLoja · Painel da live</h1><div class="sub">Acompanhe sua live no computador ou na TV: vídeo, métricas, produtos, vendas e comentários.</div></div>
   <div class="codebox"><input id="code" placeholder="Código" maxlength="6"><button onclick="conectar()">Conectar</button></div>
 </header>
