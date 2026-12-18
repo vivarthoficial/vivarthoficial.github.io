@@ -202,6 +202,12 @@ html[data-theme="light"] #nav button.sel{color:#000}
 #nav button::after{content:"";position:absolute;left:50%;top:42%;width:14px;height:14px;border-radius:50%;background:rgba(0,0,0,.14);transform:translate(-50%,-50%) scale(0);opacity:0;pointer-events:none}
 #nav button.tap::after{animation:llNavTap .45s ease-out}
 @keyframes llNavTap{0%{transform:translate(-50%,-50%) scale(0);opacity:.9}100%{transform:translate(-50%,-50%) scale(6);opacity:0}}
+/* Toque profissional em toda a LiveLoja: resposta curta, sem exagero */
+button:not(:disabled),a,.conta-row,.menurow,.catcard,.livecard,.feedcard,.sfopt{transition:transform .12s ease,filter .12s ease}
+button:not(:disabled):active,a:active,.conta-row:active,.menurow:active,.catcard:active,.livecard:active,.feedcard:active,.sfopt:active{transform:scale(.98);filter:brightness(.96)}
+html[data-theme="dark"] button:not(:disabled):active,html[data-theme="dark"] a:active,html[data-theme="dark"] .conta-row:active,html[data-theme="dark"] .menurow:active,html[data-theme="dark"] .catcard:active,html[data-theme="dark"] .livecard:active,html[data-theme="dark"] .feedcard:active,html[data-theme="dark"] .sfopt:active{filter:brightness(1.18)}
+#nav button:active{transform:none;filter:none}
+@media (prefers-reduced-motion:reduce){button:not(:disabled),a,.conta-row,.menurow,.catcard,.livecard,.feedcard,.sfopt{transition:none}button:not(:disabled):active,a:active,.conta-row:active,.menurow:active,.catcard:active,.livecard:active,.feedcard:active,.sfopt:active{transform:none}}
 body.inlive #nav{display:none!important}
 #sheetWrap{position:absolute;inset:0;z-index:60;display:none}
 #sheetWrap.on{display:block}
