@@ -3028,7 +3028,7 @@ function cleanInfo(m,code){
 function pruneReal(){const now=Date.now();for(const[k,v]of realLives)if(now-v.seen>16000)realLives.delete(k);}
 function renderReal(){
  const g=$('gridReal');if(!g)return;pruneReal();
- const list=[...realLives.values()].filter(info=>alcFiltro==='todas'||((info.store.alcance&&info.store.alcance.tipo)||'brasil')===alcFiltro).sort((a,b)=>b.seen-a.seen);
+ const list=[...realLives.values()].filter(info=>{const a=info.store.alcance||{tipo:'brasil'};if(alcFiltro==='todas')return true;if(alcFiltro==='brasil')return a.tipo==='brasil';if(alcFiltro==='estado')return a.tipo==='estado'&&(!alcanceLive.uf||!a.uf||a.uf===alcanceLive.uf);return a.tipo==='cidade'&&(!alcanceLive.cidade||!a.cidade||a.cidade.toLowerCase()===alcanceLive.cidade.toLowerCase());}).sort((a,b)=>b.seen-a.seen);
  g.innerHTML=list.map(info=>{const s=info.store,p=s.products[info.prod];return `
   <button class="livecard" onclick="abrirLiveReal('${info.code}')">
    <span class="who"><span class="av" style="background:${p.bg}">${avatarHTML(s)}</span>${esc(s.name)} <span class="realbadge"></span></span>
@@ -7145,6 +7145,23 @@ abrirNotificacoesConta=function(){
   toggles[2].before(g2);
  }
 };
+function llLocModo(){return store('liveloja-localizacao',{modo:'off'}).modo||'off';}
+function llLocalizacao(modo){
+ if(modo==='off'){save('liveloja-localizacao',{modo:'off'});toast('Localização desativada na LiveLoja.');abrirPreferenciasConta();return;}
+ if(!navigator.geolocation){toast('Este aparelho não oferece localização.');return;}
+ toast('Pedindo permissão de localização…');
+ navigator.geolocation.getCurrentPosition(async pos=>{
+  save('liveloja-localizacao',{modo,lat:pos.coords.latitude,lng:pos.coords.longitude,ts:Date.now()});
+  try{
+   const r=await fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+pos.coords.latitude+'&longitude='+pos.coords.longitude+'&localityLanguage=pt');
+   const j=await r.json();
+   const cidade=j.city||j.locality||'',uf=(j.principalSubdivisionCode||'').split('-').pop()||'';
+   if(cidade){alcanceLive.cidade=cidade;alcanceLive.uf=uf;const c=$('sCidade'),u=$('sUf');if(c)c.value=cidade;if(u)u.value=uf;salvarAlcance();}
+   toast('📍 Você está em '+(cidade||'sua região')+(uf?'/'+uf:'')+'.');
+  }catch(e){toast('📍 Localização ativada.');}
+  abrirPreferenciasConta();
+ },()=>{toast('Permissão de localização negada. Você pode ativar nas configurações do aparelho.');},{timeout:12000});
+}
 const _abrirPrefRef=abrirPreferenciasConta;
 abrirPreferenciasConta=function(){
  _abrirPrefRef();llSheetTitulo();
@@ -7153,8 +7170,14 @@ abrirPreferenciasConta=function(){
  seg.innerHTML='<div class="ll-group">Aparência</div><p class="ll-group-sub">O padrão ao baixar é o fundo branco (claro). O preto (escuro) é só para quem quiser.</p>'
   +'<div class="ll-seg"><button class="'+(preto?'':'sel')+'" onclick="aplicarTema(false);abrirPreferenciasConta()">Branco (claro)</button>'
   +'<button class="'+(preto?'sel':'')+'" onclick="aplicarTema(true);abrirPreferenciasConta()">Preto (escuro)</button></div>';
+ const loc=document.createElement('div');
+ const lm=llLocModo();
+ loc.innerHTML='<div class="ll-group">Localização</div><p class="ll-group-sub">Para mostrar lives da sua cidade e do seu estado, e para você escolher o alcance da sua live. '+(alcanceLive.cidade?('Sua região: <b>'+esc(alcanceLive.cidade)+(alcanceLive.uf?'/'+esc(alcanceLive.uf):'')+'</b>.'):'')+'</p>'
+  +'<div class="ll-seg"><button class="'+(lm==='sempre'?'sel':'')+'" onclick="llLocalizacao(\'sempre\')">Sempre ativa</button>'
+  +'<button class="'+(lm==='usando'?'sel':'')+'" onclick="llLocalizacao(\'usando\')">Só usando o app</button>'
+  +'<button class="'+(lm==='off'?'sel':'')+'" onclick="llLocalizacao(\'off\')">Desativada</button></div>';
  const primeiro=body.querySelector('.conta-toggle');
- if(primeiro)primeiro.before(seg);else body.appendChild(seg);
+ if(primeiro)primeiro.before(seg,loc);else{body.appendChild(seg);body.appendChild(loc);}
 };
 const _abrirAjudaRef=abrirAjudaConta;
 abrirAjudaConta=function(tipo){_abrirAjudaRef(tipo);llSheetTitulo();};
