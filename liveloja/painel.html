@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LiveLoja — Painel da live</title>
+<script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f0f12;color:#fff}
+header{display:flex;align-items:center;gap:14px;padding:16px 22px;background:#17171d;border-bottom:1px solid #26262f;flex-wrap:wrap}
+header h1{font-size:22px;margin:0}header .sub{color:#aaa;font-size:13px}
+.codebox{margin-left:auto;display:flex;gap:8px}
+input{background:#22222b;border:1px solid #33333f;color:#fff;border-radius:10px;padding:11px 14px;font-size:16px;text-transform:uppercase;width:150px}
+button{background:#ffd500;border:0;border-radius:10px;padding:11px 18px;font-weight:800;font-size:15px;cursor:pointer}
+button:active{transform:scale(.97)}
+main{display:grid;grid-template-columns:360px 1fr 340px;gap:16px;padding:16px;max-width:1600px;margin:auto}
+@media(max-width:1000px){main{grid-template-columns:1fr}}
+.card{background:#17171d;border:1px solid #26262f;border-radius:16px;padding:16px}
+.card h2{margin:0 0 12px;font-size:16px}
+video{width:100%;aspect-ratio:9/16;max-height:70vh;background:#000;border-radius:12px;object-fit:cover}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.metric{background:#1e1e26;border-radius:12px;padding:14px}.metric b{display:block;font-size:26px}.metric span{color:#aaa;font-size:12.5px}
+.prod{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #26262f}
+.prod small{color:#aaa;display:block}
+#chat{height:52vh;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.msg{background:#1e1e26;border-radius:10px;padding:8px 11px;font-size:14px}.msg b{color:#ffd500}
+.badge{display:inline-block;background:#e02424;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:800}
+.mut{color:#aaa;font-size:13.5px;line-height:1.5}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>LiveLoja · Painel da live</h1><div class="sub">Acompanhe sua live no computador ou na TV: vídeo, métricas, produtos, vendas e comentários.</div></div>
+  <div class="codebox"><input id="code" placeholder="Código" maxlength="6"><button onclick="conectar()">Conectar</button></div>
+</header>
+<main>
+  <section class="card"><h2>📹 Sua live <span class="badge" id="fase">aguardando</span></h2>
+    <video id="vid" autoplay playsinline muted></video>
+    <p class="mut" id="info">Abra a live no celular, copie o código da live e cole aqui em cima.</p>
+    <button onclick="document.getElementById('vid').muted=false">Ativar som</button>
+  </section>
+  <section>
+    <div class="card"><h2>📊 Métricas agora</h2><div class="metrics">
+      <div class="metric"><b id="mViewers">0</b><span>assistindo</span></div>
+      <div class="metric"><b id="mLikes">0</b><span>corações 💛</span></div>
+      <div class="metric"><b id="mOrders">0</b><span>pedidos</span></div>
+      <div class="metric"><b id="mSales">R$ 0</b><span>vendido na live</span></div>
+      <div class="metric"><b id="mTime">00:00</b><span>tempo de live</span></div>
+    </div></div>
+    <div class="card" style="margin-top:16px"><h2>🛍️ Produtos da live</h2><div id="prods"><p class="mut">Os produtos aparecem aqui quando a live conectar.</p></div></div>
+  </section>
+  <section class="card"><h2>💬 Comentários</h2><div id="chat"><p class="mut">Os comentários da live aparecem aqui em tempo real.</p></div></section>
+</main>
+<script>
+const TOPIC='liveloja-br-teste-7f3a/v1';
+const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+const myId='painel-'+Math.random().toString(36).slice(2,9);
+let code='',clients=[],pc=null,pending=[],orders=0,sales=0,startedAt=0,seen=new Set();
+const $=id=>document.getElementById(id);
+const BRL=v=>'R$ '+Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2});
+function pub(t,m){clients.forEach(c=>{try{c.publish(t,JSON.stringify(m))}catch(e){}});}
+function conectar(){
+  code=$('code').value.trim().toUpperCase();if(!code)return;
+  history.replaceState(null,'','?codigo='+code);
+  clients.forEach(c=>{try{c.end(true)}catch(e){}});clients=[];seen=new Set();
+  $('info').textContent='Conectando na live '+code+'…';
+  BROKERS.forEach(url=>{
+    const c=mqtt.connect(url,{clientId:myId+'-'+Math.random().toString(36).slice(2,7),clean:true,connectTimeout:8000});
+    c.on('connect',()=>{
+      [TOPIC+'/directory/'+code,TOPIC+'/state/'+code,TOPIC+'/chat/'+code,TOPIC+'/orders/'+code,TOPIC+'/likes/'+code,TOPIC+'/sig/'+code+'/'+myId,TOPIC+'/sig/'+code+'/all'].forEach(t=>c.subscribe(t));
+      pub(TOPIC+'/sig/'+code+'/host',{type:'join',from:myId});
+    });
+    c.on('message',(t,payload)=>{let m;try{m=JSON.parse(payload.toString())}catch(e){return}
+      const key=t+'|'+payload.toString().slice(0,180);if(seen.has(key))return;seen.add(key);if(seen.size>4000)seen.clear();
+      onMsg(t,m);});
+    clients.push(c);
+  });
+  setInterval(()=>{if(code)pub(TOPIC+'/sig/'+code+'/host',{type:'join',from:myId});},20000);
+}
+async function onMsg(t,m){
+  if(t.includes('/directory/')||t.includes('/state/')){
+    $('fase').textContent=m.phase==='contagem'?'começando':'AO VIVO';
+    $('mViewers').textContent=(m.viewers||0).toLocaleString('pt-BR');
+    $('mLikes').textContent=(m.likes||0).toLocaleString('pt-BR');
+    if(m.liveStartedAt)startedAt=m.liveStartedAt;
+    const s=m.store||{},a=s.alcance;
+    $('info').innerHTML='<b>'+(s.name||'Loja')+'</b> · '+(m.title||'')+(a?'<br>📍 Alcance: '+(a.tipo==='brasil'?'Brasil inteiro':a.tipo==='estado'?'Só '+(a.uf||'meu estado'):'Só '+(a.cidade||'minha cidade')+(a.uf?'/'+a.uf:'')):'');
+    const sold=m.soldCounts||{};
+    $('prods').innerHTML=(s.products||[]).map((p,i)=>'<div class="prod"><div>'+(p.emoji||'🛍️')+' <b>'+p.name+'</b>'+(i===m.prod?'<small>▶ produto em destaque agora</small>':'')+'<small>'+(sold[p.id]||0)+' vendido(s)</small></div><b>'+BRL(p.price)+'</b></div>').join('')||'<p class="mut">Sem produtos.</p>';
+  }
+  if(t.includes('/chat/')){
+    const d=document.createElement('div');d.className='msg';
+    d.innerHTML='<b></b> <span></span>';d.querySelector('b').textContent=m.name||m.from||'Visitante';d.querySelector('span').textContent=m.msg||m.text||'';
+    const chat=$('chat');if(chat.querySelector('.mut'))chat.innerHTML='';chat.appendChild(d);chat.scrollTop=chat.scrollHeight;
+  }
+  if(t.includes('/orders/')){orders++;sales+=Number(m.total||m.price||0);$('mOrders').textContent=orders;$('mSales').textContent=BRL(sales);}
+  if(t.includes('/likes/')){$('mLikes').textContent=(Number($('mLikes').textContent.replace(/\D/g,''))+1).toLocaleString('pt-BR');}
+  if(t.includes('/sig/')){
+    if(m.type==='offer'){
+      if(pc)try{pc.close()}catch(e){}
+      pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});pending=[];
+      pc.ontrack=e=>{const v=$('vid');v.srcObject=e.streams[0]||new MediaStream([e.track]);v.play().catch(()=>{});};
+      pc.onicecandidate=e=>{if(e.candidate)pub(TOPIC+'/sig/'+code+'/host',{type:'ice',from:myId,candidate:e.candidate});};
+      await pc.setRemoteDescription(m.sdp);
+      for(const c of pending)await pc.addIceCandidate(c).catch(()=>{});
+      const ans=await pc.createAnswer();await pc.setLocalDescription(ans);
+      pub(TOPIC+'/sig/'+code+'/host',{type:'answer',from:myId,sdp:pc.localDescription});
+    }else if(m.type==='ice'&&m.candidate){
+      if(pc&&pc.remoteDescription)pc.addIceCandidate(m.candidate).catch(()=>{});else pending.push(m.candidate);
+    }else if(m.type==='ended'){$('fase').textContent='encerrada';}
+  }
+}
+setInterval(()=>{if(!startedAt)return;const s=Math.max(0,Math.floor((Date.now()-startedAt)/1000));
+  $('mTime').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');},1000);
+const q=new URLSearchParams(location.search).get('codigo');
+if(q){$('code').value=q.toUpperCase();conectar();}
+</script>
+</body>
+</html>
