@@ -866,64 +866,141 @@ html[data-theme="light"] .page [style*="color:#ffb3c0"],html[data-theme="light"]
 #filtroAtivo{display:none;align-items:center;gap:8px;margin:0 0 10px;font-size:13.5px;font-weight:700}
 #filtroAtivo button{border:1px solid var(--line,#ddd);background:var(--card,#fff);color:inherit;border-radius:999px;padding:6px 12px;font-weight:800;cursor:pointer}
 
-/* Página da loja: capa, perfil, informações e abas (18/12/2026) */
+/* Página da loja: fidelidade ao vídeo de referência (18/12/2026) */
 #v-loja .page{padding:0 16px calc(100px + env(safe-area-inset-bottom))}
-.lpcapa{position:relative;margin:0 -16px;height:150px;overflow:hidden;display:grid;place-items:center}
-.lpcapaimg img{width:120px;height:120px;object-fit:contain;filter:drop-shadow(0 10px 24px #0008)}
-.lpcapabrand{position:absolute;right:14px;bottom:10px;background:#000c;color:#ffd60a;font-size:11px;font-weight:800;border-radius:99px;padding:5px 10px}
-.lpvoltar{position:absolute;left:12px;top:calc(10px + env(safe-area-inset-top));width:42px;height:42px;border-radius:50%;background:#000c;color:#fff;font-size:28px;line-height:1;display:grid;place-items:center;z-index:2}
-.lpvoltar:active{transform:scale(.95)}
-.lphead{display:flex;gap:14px;align-items:flex-end;margin-top:-38px;position:relative;z-index:1}
+.lpcapa{position:relative;margin:0 -16px;height:138px;overflow:hidden}
+.lpcapaimg{position:absolute;right:-6px;top:50%;transform:translateY(-50%);height:150px;width:62%;display:grid;place-items:center}
+.lpcapaimg img{height:150px;width:100%;object-fit:contain;filter:drop-shadow(0 12px 26px #0009)}
+.lpcapabrand{position:absolute;left:16px;top:calc(52px + env(safe-area-inset-top));color:#000;font-weight:900;font-size:21px;letter-spacing:-.3px;line-height:1.05;text-shadow:0 1px 0 #ffffff55}
+.lpcapabrand small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;opacity:.75}
+.lpcapabtn{position:absolute;top:calc(10px + env(safe-area-inset-top));width:38px;height:38px;border-radius:50%;background:#000000b8;color:#fff;display:grid;place-items:center;z-index:2}
+.lpcapabtn svg{width:19px;height:19px}
+.lpcapabtn:active{transform:scale(.93)}
+.lpvoltar{left:12px}
+.lpshare{right:12px}
+.lphead{display:flex;gap:13px;align-items:flex-start;margin-top:-42px;position:relative;z-index:1}
 .lpavwrap{position:relative;flex:none}
-.lpav{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-size:42px;overflow:hidden;border:4px solid var(--gold);background:#222}
+.lpav{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;font-size:40px;overflow:hidden;border:4px solid #fff;background:#222;box-shadow:0 4px 16px #0003}
+html[data-theme="dark"] .lpav{border-color:#000}
 .lpav img{width:100%;height:100%;object-fit:cover}
-.lpavlive{position:absolute;left:50%;transform:translateX(-50%);bottom:-9px;background:#e8112d;color:#fff;font-size:10px;font-weight:900;border-radius:6px;padding:3px 8px;white-space:nowrap}
-.lpheadinfo{min-width:0;padding-bottom:2px}
-.lpheadinfo h1{font-size:23px;margin:0;line-height:1.15}
-.lpverif{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:50%;background:var(--gold);color:#000;font-size:12px;font-weight:900;vertical-align:2px}
-.lpmut{color:var(--mut);font-size:13px;margin:3px 0}
-.lplive{color:#ff5c7a}
-.lpfollow{font-size:13.5px;margin:5px 0 0;color:var(--mut)}
-.lpfollow b{color:inherit}
-.lpbio{font-size:14.5px;line-height:1.55;margin:16px 0 4px}
-.lpacts{display:flex;gap:9px;margin-top:12px}
-.lpacts .cta,.lpacts .ghost{margin-top:0;flex:1;padding:13px 8px;font-size:14.5px}
-.lpacts .cta{flex:1.4}
-.lpinfo{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin:16px 0 4px}
-.lpinfo>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center}
-.lpinfo b{display:block;font-size:15px}
-.lpinfo span{color:var(--mut);font-size:11.5px;line-height:1.3;display:block;margin-top:2px}
-.lpabas{display:flex;gap:4px;margin:18px -16px 0;padding:0 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:inherit;z-index:5}
-.lpabas button{flex:1;padding:13px 4px;font-weight:800;font-size:15px;color:var(--mut);border-bottom:3px solid transparent}
-.lpabas button.sel{color:inherit;border-bottom-color:var(--gold)}
-.lpabas button:active{transform:scale(.97)}
+.lpavlive{position:absolute;left:50%;transform:translateX(-50%);bottom:-8px;background:#e8112d;color:#fff;font-size:9.5px;font-weight:900;letter-spacing:.4px;border-radius:5px;padding:3px 7px;white-space:nowrap;border:2px solid #fff}
+html[data-theme="dark"] .lpavlive{border-color:#000}
+.lpheadinfo{min-width:0;padding-top:48px}
+.lpheadinfo h1{font-size:21px;font-weight:900;margin:0;line-height:1.15;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.lpverif{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#1d9bf0;color:#fff;font-size:11px;font-weight:900;flex:none}
+.lpsub{color:var(--mut);font-size:13px;margin:2px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lppill{display:inline-flex;align-items:center;gap:5px;background:#111;color:#fff;font-size:11.5px;font-weight:800;border-radius:99px;padding:5px 10px;margin-top:7px}
+.lppill svg{width:13px;height:13px;color:var(--gold)}
+html[data-theme="dark"] .lppill{background:#2a2a2a}
+.lpbanner{display:flex;align-items:center;gap:7px;background:#0b5ed7;color:#fff;font-size:12.5px;font-weight:700;border-radius:10px;padding:9px 12px;margin:14px -4px 0}
+.lpbanner svg{width:15px;height:15px;flex:none}
+.lpinfo{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin:14px 0 0}
+.lpinfo>div{background:#f4f4f4;border-radius:14px;padding:12px 13px;text-align:left;min-width:0}
+html[data-theme="dark"] .lpinfo>div{background:#262626}
+.lpinfo svg{width:17px;height:17px;display:block;margin-bottom:7px}
+.lpinfo b{display:block;font-size:16px;font-weight:900;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lpinfo span{color:var(--mut);font-size:11px;line-height:1.3;display:block;margin-top:2px}
+.lpfollow{font-size:13.5px;margin:15px 0 0;color:var(--mut)}
+.lpfollow b{color:inherit;font-weight:900}
+.lpbio{font-size:13.5px;line-height:1.5;margin:7px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lpbio.aberta{-webkit-line-clamp:unset}
+.lpmais{font-size:13px;font-weight:700;color:var(--mut);padding:3px 0}
+.lpacts{display:flex;gap:8px;margin-top:13px}
+.lpacts button{border-radius:99px;padding:13px 10px;font-size:14px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.lpacts button:active{transform:scale(.97)}
+.lpacts svg{width:16px;height:16px;flex:none}
+.lpseguir{flex:1.5;background:#111;color:#fff}
+html[data-theme="dark"] .lpseguir{background:#3a3a3a;color:#fff}
+.lpmsg{flex:1.1;background:#fff;color:#111;border:1.5px solid #d9d9d9}
+html[data-theme="dark"] .lpmsg{background:#262626;color:#fff;border-color:#262626}
+.lpgorj{flex:.85;background:var(--gold);color:#000}
+.lplivebtn{width:100%;margin-top:9px;background:#e8112d;color:#fff;font-weight:900;font-size:15px;border-radius:99px;padding:14px}
+.lplivebtn:active{transform:scale(.98)}
+.lpafil{width:100%;margin-top:9px;background:#f4f4f4;color:#111;font-weight:800;font-size:14px;border-radius:99px;padding:13px}
+html[data-theme="dark"] .lpafil{background:#262626;color:#fff}
+.lpabas{display:flex;gap:24px;margin:20px -16px 0;padding:0 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:5}
+html[data-theme="dark"] .lpabas{background:#000}
+.lpabas button{padding:11px 1px;font-weight:600;font-size:14.5px;color:var(--mut);border-bottom:2.5px solid transparent;margin-bottom:-1px}
+.lpabas button.sel{color:inherit;font-weight:900;border-bottom-color:currentColor}
+.lpabas button:active{transform:scale(.96)}
 .lpcorpo{padding-top:14px}
-.lpsearch{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:0 14px;margin-bottom:10px}
-.lpsearch input{border:0;background:none;margin:0;padding:12px 0;font-size:16px;color:inherit;min-width:0}
+.lpsearch{display:flex;align-items:center;gap:8px;background:#f1f1f1;border-radius:99px;padding:0 15px;margin-bottom:11px;color:#777}
+html[data-theme="dark"] .lpsearch{background:#1c1c1c;color:#999}
+.lpsearch svg{width:17px;height:17px;flex:none}
+.lpsearch input{border:0;background:none;margin:0;padding:12px 0;font-size:15px;color:inherit;min-width:0}
 .lpsearch input:focus{outline:none}
-.lpchips{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.lpchips{display:flex;gap:7px;overflow-x:auto;padding-bottom:5px;scrollbar-width:none;margin:0 -16px;padding-left:16px;padding-right:16px}
 .lpchips::-webkit-scrollbar{display:none}
-.lpchips button{flex:none;border:1px solid var(--line);background:var(--card);color:inherit;border-radius:99px;padding:9px 14px;font-weight:700;font-size:13px}
-.lpchips button.sel{background:#111;color:#fff;border-color:#111}
-html[data-theme="dark"] .lpchips button.sel{background:#fff;color:#000;border-color:#fff}
-.lpselects{display:flex;gap:12px;margin:10px 0 14px;flex-wrap:wrap}
-.lpselects label{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:7px}
-.lpselects select{width:auto;margin:0;padding:9px 10px;font-size:14px}
-.lpprods{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px}
-.lpprod,.lpdireto{display:flex;flex-direction:column;gap:3px;min-width:0}
-.lpprod b,.lpdireto b{font-size:14.5px;line-height:1.35}
-.lpprod span,.lpdireto span{color:var(--mut);font-size:12.5px;line-height:1.4}
-.lpprodthumb{position:relative;border-radius:14px;aspect-ratio:1;overflow:hidden;display:grid;place-items:center;font-size:64px;border:1px solid var(--line);margin-bottom:5px}
-.lpprodthumb img{width:100%;height:100%;object-fit:cover}
-.lpselo{position:absolute;top:8px;left:8px;background:#e8112d;color:#fff!important;font-size:11px!important;font-weight:900;border-radius:6px;padding:4px 8px}
-.lpprice{font-size:16px!important;margin-top:3px}
-.lpprod .mini,.lpdireto .mini{margin-top:7px;align-self:flex-start}
-.lpsec{font-size:16px;margin:18px 0 10px}
-.lpsec:first-child{margin-top:0}
-.lpstars{color:#e6a817;letter-spacing:2px}
+.lpchips button,.lpchip{flex:none;border:0;background:#f1f1f1;color:#111;border-radius:9px;padding:9px 13px;font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+html[data-theme="dark"] .lpchips button,html[data-theme="dark"] .lpchip{background:#262626;color:#fff}
+.lpchips button.sel{background:#111;color:#fff}
+html[data-theme="dark"] .lpchips button.sel{background:#fff;color:#000}
+.lpchips svg{width:15px;height:15px}
+.lpchip select{width:auto;margin:0;padding:0;border:0;background:none;color:inherit;font-size:13px;font-weight:700;appearance:none;-webkit-appearance:none}
+.lpchip select:focus{outline:none}
+.lpchip select option{color:#111}
+.lpsubchips{margin-top:2px}
+.lpprodcount{font-size:16px;font-weight:900;margin:15px 0 4px}
+.lplist{display:flex;flex-direction:column}
+.lprow{display:flex;gap:13px;padding:13px 0;border-bottom:1px solid var(--line);text-align:left;width:100%;align-items:flex-start}
+.lprow:active{transform:scale(.99)}
+.lprowthumb{position:relative;flex:none;width:92px;height:92px;border-radius:13px;overflow:hidden;display:grid;place-items:center;font-size:44px;background:#f4f4f4}
+html[data-theme="dark"] .lprowthumb{background:#1c1c1c}
+.lprowthumb img{width:100%;height:100%;object-fit:cover}
+.lpselo{position:absolute;left:6px;bottom:6px;background:#e8112d;color:#fff;font-size:10px;font-weight:900;border-radius:5px;padding:3px 6px;white-space:nowrap}
+.lprowinfo{flex:1;min-width:0;display:flex;flex-direction:column;min-height:92px}
+.lprowinfo b.tit{font-size:14.5px;font-weight:700;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lprowinfo span{color:var(--mut);font-size:12.5px;line-height:1.45;margin-top:2px}
+.lprowfoot{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding-top:6px}
+.lpprice{font-size:16.5px;font-weight:900}
+.lpbuy{flex:none;background:#111;color:#fff;font-weight:800;font-size:13px;border-radius:99px;padding:9px 16px}
+html[data-theme="dark"] .lpbuy{background:#fff;color:#000}
+.lpbuy:active{transform:scale(.95)}
+.lpgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px 12px}
+.lpdireto{min-width:0;text-align:left;width:100%}
+.lpdireto:active{transform:scale(.98)}
+.lpdwho{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;margin-bottom:7px;white-space:nowrap;overflow:hidden}
+.lpdwho .lpminiav{width:22px;height:22px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-size:11px;flex:none;background:#333}
+.lpdwho .lpminiav img{width:100%;height:100%;object-fit:cover}
+.lpdcover{position:relative;border-radius:15px;aspect-ratio:3/4;overflow:hidden;display:grid;place-items:center;background:#161616}
+.lpdcover>img{width:100%;height:100%;object-fit:cover}
+.lpdcover .lpdimg{width:82%;height:82%;object-fit:contain;filter:drop-shadow(0 14px 28px #000a)}
+.lpdwhen{position:absolute;top:9px;left:9px;background:#000000c9;color:#fff;font-size:11.5px;font-weight:800;border-radius:7px;padding:5px 8px;line-height:1.25}
+.lpdwhen.live{background:#e8112d}
+.lpdsave{position:absolute;top:7px;right:7px;width:34px;height:34px;border-radius:50%;background:#00000090;color:#fff;display:grid;place-items:center;z-index:2}
+.lpdsave svg{width:17px;height:17px}
+.lpdsave.salvo{color:var(--gold)}
+.lpdireto b.tit{display:block;font-size:14px;font-weight:800;line-height:1.35;margin:9px 0 3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-transform:uppercase}
+.lpdireto span.sub{display:block;color:var(--mut);font-size:12.5px;line-height:1.45}
+.lpopresumo{display:flex;align-items:center;gap:14px;padding:6px 0 16px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.lpopresumo .nota{font-size:40px;font-weight:900;line-height:1}
+.lpopresumo .lpstars{font-size:17px}
+.lpopresumo span{color:var(--mut);font-size:13px;display:block;margin-top:3px}
+.lpop{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.lpopav{flex:none;width:40px;height:40px;border-radius:50%;background:#e8e8e8;color:#111;display:grid;place-items:center;font-weight:900;font-size:16px}
+html[data-theme="dark"] .lpopav{background:#333;color:#fff}
+.lpop b{font-size:14px}
+.lpop .meta{color:var(--mut);font-size:12.5px;margin-top:2px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.lpop p{font-size:14px;line-height:1.5;margin-top:6px}
+.lpstars{color:#e6a817;letter-spacing:2px;font-size:13px}
+.lpvazio{text-align:center;color:var(--mut);padding:64px 24px;font-size:15px;line-height:1.55}
+.lpvazio svg{width:52px;height:52px;display:block;margin:0 auto 14px;opacity:.55}
+.lpvazio b{color:inherit;display:block;font-size:16px;margin-bottom:4px}
 .lpquick{display:flex;gap:13px;align-items:center}
-.lpquickav{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:30px;overflow:hidden;flex:none;border:3px solid var(--gold)}
+.lpquickav{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:27px;overflow:hidden;flex:none;background:#222}
 .lpquickav img{width:100%;height:100%;object-fit:cover}
+.lpquick h3{font-size:17px;font-weight:900;display:flex;align-items:center;gap:6px}
+.lpquick .lpsub{margin-top:1px}
+.lpquick .lppill{margin-top:6px}
+.lpmenu{margin-top:16px;border-top:1px solid var(--line)}
+.lpmenu button{width:100%;display:flex;align-items:center;gap:14px;padding:15px 2px;border-bottom:1px solid var(--line);font-size:15px;font-weight:600;text-align:left}
+.lpmenu button:active{transform:scale(.99)}
+.lpmenu .ic{width:36px;height:36px;border-radius:50%;background:#f1f1f1;display:grid;place-items:center;flex:none}
+html[data-theme="dark"] .lpmenu .ic{background:#262626}
+.lpmenu .ic svg{width:18px;height:18px}
+.lpmenu .ic.perigo{background:#e8112d;color:#fff}
+.lpmenu .chev{margin-left:auto;color:var(--mut);font-size:19px}
+.lpmenu small{display:block;color:var(--mut);font-size:12.5px;font-weight:400;margin-top:1px}
 </style>
 </head>
 <body>
@@ -7283,7 +7360,7 @@ document.querySelectorAll('#nav button').forEach(function(b){
    com a cara da LiveLoja. Dados do protótipo/vitrine; onde não há dado
    real (avaliações, vendidos, seguidores de verdade), mostra estado
    honesto — nada inventado. */
-let lpSid=null,lpAba='loja',lpBusca='',lpFiltro='todos',lpOrdem='relevancia',lpComprarAgora=false,lpCategoria='todas';
+let lpSid=null,lpAba='loja',lpBusca='',lpFiltro='todos',lpOrdem='relevancia',lpComprarAgora=false,lpCategoria='todas',lpFiltroOpen=false,lpBioAberta=false;
 function lpLoja(sid){return stores.find(x=>x.id===sid)||(typeof vitrineStore==='function'?vitrineStore(sid):null);}
 function lpLiveAtual(s){
  const l=lives.find(x=>x.store===s.id);
@@ -7321,6 +7398,40 @@ function lpTipo(s){
 function lpAvatar(s,cls){
  const inner=s.vitrine?catImg(s.cat):avatarHTML(s);
  return '<span class="'+cls+'" style="background:'+(s.vitrine?'#fff':(s.color||'#222'))+'">'+inner+'</span>';
+}
+const LPICO={
+ voltar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>',
+ compartilhar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4m0 0L8.5 7.5M12 4l3.5 3.5"/><path d="M5 13v6a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6"/></svg>',
+ estrela:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9Z"/></svg>',
+ caminhao:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6h12v11h-12zM14.5 10h4l3 3.5V17h-7"/><circle cx="6.5" cy="17.8" r="1.9"/><circle cx="17.5" cy="17.8" r="1.9"/></svg>',
+ sacola:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8h13l-1 12.5h-11Z"/><path d="M9 10.5V7a3 3 0 0 1 6 0v3.5"/></svg>',
+ escudo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 5.5v5c0 4.6 3 8.4 7 10 4-1.6 7-5.4 7-10v-5Z"/><path d="m9 11.5 2.2 2.2L15.5 9.5"/></svg>',
+ coroa:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 8.5 7.5 12 12 5.5 16.5 12 21 8.5 19.6 18H4.4Z"/></svg>',
+ busca:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg>',
+ ajustes:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>',
+ mensagem:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H9l-5 4Z"/></svg>',
+ olho:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>',
+ mencionar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 12v1.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-3.5 7.4"/></svg>',
+ bloquear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.8 5.8 12.4 12.4"/></svg>',
+ alerta:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.8 20h18.4Z"/><path d="M12 10v4.5M12 17.4v.1"/></svg>',
+ salvar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h11V21L12 16.8 6.5 21Z"/></svg>',
+ clipe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10.5 9.5 5 2.5-5 2.5Z" fill="currentColor" stroke="none"/></svg>',
+ camera:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="13" height="10" rx="2.5"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg>'
+};
+function lpVerificada(s){return !!(s.verificada||s.id==='vivarth');}
+function lpInfoCards(s,st){
+ return '<div class="lpinfo">'
+ +'<div>'+LPICO.estrela+'<b>'+st.media+'</b><span>'+st.opinioes.toLocaleString('pt-BR')+' opiniões</span></div>'
+ +'<div>'+LPICO.caminhao+'<b>'+esc(st.envio.replace(/^até /,'< '))+'</b><span>Tempo médio de envio</span></div>'
+ +'<div>'+LPICO.sacola+'<b>'+(st.vendido?st.vendido.toLocaleString('pt-BR'):'—')+'</b><span>Vendido</span></div>'
+ +'</div>';
+}
+function lpCompartilhar(sid){
+ const s=lpLoja(sid);if(!s)return;
+ const url=location.href.split('#')[0];
+ if(navigator.share){navigator.share({title:s.name+' na LiveLoja',text:'Veja a loja '+s.name+' na LiveLoja',url:url}).catch(()=>{});return;}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(()=>toast('Link da LiveLoja copiado.')).catch(()=>toast(url));
+ else toast(url);
 }
 function lpSeguir(sid){
  const s=lpLoja(sid);if(!s)return;
@@ -7363,24 +7474,25 @@ function lpDenunciar(sid){
 function lpFolha(sid){
  const s=lpLoja(sid);if(!s)return;
  const st=lpStats(s),live=lpLiveAtual(s),seg=seguindo.includes(s.id);
+ const row=(ico,cls,titulo,sub,acao)=>'<button onclick="'+acao+'"><span class="ic'+(cls?' '+cls:'')+'">'+ico+'</span><span>'+titulo+(sub?'<small>'+sub+'</small>':'')+'</span><span class="chev">›</span></button>';
  $('sheetBody').innerHTML=
   '<div class="lpquick">'+lpAvatar(s,'lpquickav')
-  +'<div style="min-width:0"><h3 style="margin:0">'+esc(s.name)+(s.verificada||s.id==='vivarth'?' <span class="lpverif" title="Loja verificada">✓</span>':'')+'</h3>'
-  +'<p class="lpmut">'+esc(lpTipo(s))+' · '+esc(catName(s.cat))+(live?' · <b class="lplive">● ao vivo agora</b>':'')+'</p></div></div>'
-  +'<div class="lpinfo">'
-  +'<div><b>'+st.media+' ⭐</b><span>'+st.opinioes+' opiniões</span></div>'
-  +'<div><b>'+esc(st.envio)+'</b><span>tempo de envio</span></div>'
-  +'<div><b>'+(st.vendido?st.vendido.toLocaleString('pt-BR'):'—')+'</b><span>vendido</span></div>'
-  +'</div>'
+  +'<div style="min-width:0"><h3>'+esc(s.name)+(lpVerificada(s)?'<span class="lpverif" title="Loja verificada">✓</span>':'')+'</h3>'
+  +'<p class="lpsub">'+esc(catName(s.cat))+' · '+esc(lpTipo(s))+(live?' · <b style="color:#e8112d">● ao vivo agora</b>':'')+'</p>'
+  +'<span class="lppill">'+LPICO.coroa+esc(lpTipo(s))+'</span></div></div>'
+  +(lpVerificada(s)?'<div class="lpbanner">'+LPICO.escudo+'Loja verificada · você está comprando na loja oficial</div>':'')
+  +lpInfoCards(s,st)
   +'<div class="lpacts">'
-  +'<button class="cta gold" onclick="lpSeguir(\''+s.id+'\')">'+(seg?'Seguindo ✓':'Seguir')+'</button>'
-  +'<button class="ghost" onclick="lpGorjeta(\''+s.id+'\')">💛 Gorjeta</button>'
+  +'<button class="lpseguir" onclick="lpSeguir(\''+s.id+'\')">'+(seg?'Deixar de seguir':'Seguir')+'</button>'
+  +'<button class="lpgorj" onclick="lpGorjeta(\''+s.id+'\')">💛 Gorjeta</button>'
   +'</div>'
-  +'<button class="menurow" onclick="abrirPaginaLoja(\''+s.id+'\')"><div>Ver perfil da loja<span>Capa, produtos, diretos, opiniões e clipes</span></div>›</button>'
-  +'<button class="menurow" onclick="lpMensagem(\''+s.id+'\')"><div>Mensagem<span>Falar com a loja</span></div>›</button>'
-  +(curLive?'<button class="menurow" onclick="lpMencionar(\''+s.id+'\')"><div>Mencionar no chat<span>@'+esc(s.name.replace(/\s+/g,''))+'</span></div>›</button>':'')
-  +'<button class="menurow" onclick="lpBloquear(\''+s.id+'\')"><div>Bloquear<span>Não ver mais esta loja neste aparelho</span></div>›</button>'
-  +'<button class="menurow" onclick="lpDenunciar(\''+s.id+'\')"><div>Denunciar<span>A equipe confere o caso</span></div>›</button>'
+  +'<div class="lpmenu">'
+  +row(LPICO.olho,'','Ver perfil','Capa, produtos, diretos, opiniões e clipes','abrirPaginaLoja(\''+s.id+'\')')
+  +row(LPICO.mensagem,'','Mensagem','Falar com a loja','lpMensagem(\''+s.id+'\')')
+  +(curLive?row(LPICO.mencionar,'','Mencionar no chat','@'+esc(s.name.replace(/\s+/g,'')),'lpMencionar(\''+s.id+'\')'):'')
+  +row(LPICO.bloquear,'','Bloquear','Não ver mais esta loja neste aparelho','lpBloquear(\''+s.id+'\')')
+  +row(LPICO.alerta,'perigo','Denunciar','A equipe confere o caso','lpDenunciar(\''+s.id+'\')')
+  +'</div>'
   +'<button class="ghost" onclick="closeSheet()">'+(curLive?'Voltar para a live':'Voltar')+'</button>';
  $('sheetWrap').classList.add('on');
  if(curLive){$('sheetWrap').classList.add('paying');document.body.classList.add('paying');}
@@ -7388,7 +7500,7 @@ function lpFolha(sid){
 }
 function abrirPaginaLoja(sid,aba){
  const s=lpLoja(sid);if(!s){toast('Loja não encontrada.');return;}
- lpSid=sid;lpAba=aba||'loja';lpBusca='';lpFiltro='todos';lpOrdem='relevancia';lpComprarAgora=false;lpCategoria='todas';
+ lpSid=sid;lpAba=aba||'loja';lpBusca='';lpFiltro='todos';lpOrdem='relevancia';lpComprarAgora=false;lpCategoria='todas';lpFiltroOpen=false;lpBioAberta=false;
  closeSheet();
  renderPaginaLoja();
  go('loja');
@@ -7416,32 +7528,36 @@ function lpProdutosHTML(s,live){
  if(lpOrdem==='maior')prods.sort((a,b)=>b.price-a.price);
  if(lpOrdem==='nome')prods.sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
  const chip=(id,nome)=>'<button class="'+(lpFiltro===id?'sel':'')+'" onclick="lpSetFiltro(\''+id+'\')">'+nome+'</button>';
- let h='<div class="lpsearch"><span>🔎</span><input id="lpBusca" placeholder="Buscar na loja…" value="'+esc(lpBusca)+'" '
+ let h='<div class="lpsearch">'+LPICO.busca+'<input id="lpBusca" placeholder="Buscar na loja" value="'+esc(lpBusca)+'" '
   +'oninput="lpBusca=this.value;renderPaginaLoja(true)" aria-label="Buscar produto da loja"></div>'
-  +'<div class="lpchips">'+chip('todos','Filtro: todos')+chip('novos','Novos')+chip('usados','Usados')+chip('aovivo','Ao vivo')
-  +'<button class="'+(lpComprarAgora?'sel':'')+'" onclick="lpComprarAgora=!lpComprarAgora;renderPaginaLoja(true)">Comprar agora</button></div>'
-  +'<div class="lpselects"><label>Ordenar <select onchange="lpOrdem=this.value;renderPaginaLoja(true)">'
-  +[['relevancia','Relevância'],['menor','Menor preço'],['maior','Maior preço'],['nome','Nome A–Z']]
+  +'<div class="lpchips">'
+  +'<button class="'+(lpFiltro!=='todos'?'sel':'')+'" onclick="lpFiltroOpen=!lpFiltroOpen;renderPaginaLoja(true)" aria-expanded="'+lpFiltroOpen+'">'+LPICO.ajustes+'Filtro'+(lpFiltro!=='todos'?' · '+({novos:'Novos',usados:'Usados',aovivo:'Ao vivo'}[lpFiltro]||''):'')+'</button>'
+  +'<span class="lpchip"><select onchange="lpOrdem=this.value;renderPaginaLoja(true)" aria-label="Ordenar produtos">'
+  +[['relevancia','Ordenar'],['menor','Menor preço'],['maior','Maior preço'],['nome','Nome A–Z']]
     .map(o=>'<option value="'+o[0]+'"'+(lpOrdem===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')
-  +'</select></label>'
-  +'<label>Categoria <select onchange="lpCategoria=this.value;renderPaginaLoja(true)">'
-  +'<option value="todas"'+(lpCategoria==='todas'?' selected':'')+'>Todas</option>'
+  +'</select><span aria-hidden="true">▾</span></span>'
+  +'<button class="'+(lpComprarAgora?'sel':'')+'" onclick="lpComprarAgora=!lpComprarAgora;renderPaginaLoja(true)">Comprar agora</button>'
+  +'<span class="lpchip"><select onchange="lpCategoria=this.value;renderPaginaLoja(true)" aria-label="Categoria">'
+  +'<option value="todas"'+(lpCategoria==='todas'?' selected':'')+'>Categoria</option>'
   +tipos.map(t=>'<option value="'+esc(t)+'"'+(lpCategoria===t?' selected':'')+'>'+esc(t)+'</option>').join('')
-  +'</select></label></div>';
- if(!prods.length)return h+'<div class="empty">Nenhum produto aqui com esse filtro.<br>Limpe a busca para ver a loja toda.</div>';
- h+='<div class="lpprods">'+prods.map(p=>{
+  +'</select><span aria-hidden="true">▾</span></span></div>'
+  +(lpFiltroOpen?'<div class="lpchips lpsubchips">'+chip('todos','Todos')+chip('novos','Novos')+chip('usados','Usados')+chip('aovivo','● Ao vivo')+'</div>':'')
+  +'<h3 class="lpprodcount">Produtos ('+prods.length+')</h3>';
+ if(!prods.length)return h+'<div class="lpvazio">'+LPICO.busca+'<b>Nenhum produto aqui</b>Limpe a busca ou o filtro para ver a loja toda.</div>';
+ h+='<div class="lplist">'+prods.map(p=>{
   const naLive=live&&s.products[live.prod]&&s.products[live.prod].id===p.id;
   const interessados=+p.interessados||0,lances=+p.lances||0;
-  return '<div class="lpprod">'
-   +'<div class="lpprodthumb" style="background:'+(p.img||s.vitrine?'#fff':(p.bg||'#222'))+'">'
+  return '<div class="lprow">'
+   +'<div class="lprowthumb" style="background:'+(s.vitrine?'#fff':(p.bg||'#222'))+'">'
    +(s.vitrine?catImg(p.imgCat||s.cat):thumbHTML(p))
    +(naLive?'<span class="lpselo">● Ao vivo</span>':'')+'</div>'
-   +'<b>'+esc(p.name)+'</b>'
-   +'<span>'+esc(p.condicao||'Novo')+' · '+esc(p.tipo||catName(s.cat))+(p.variacoes?' · '+esc(p.variacoes):'')+'</span>'
-   +(lances?'<span>'+lances+' lance(s)</span>':interessados?'<span>'+interessados+' interessado(s)</span>':'')
-   +'<b class="lpprice">'+BRL(p.price)+'</b>'
-   +'<button class="mini" onclick="comprarDaLoja(\''+s.id+'\',\''+p.id+'\')">Comprar</button>'
-   +'</div>';
+   +'<div class="lprowinfo"><b class="tit">'+esc(p.name)+'</b>'
+   +'<span>'+esc(p.condicao||'Novo')+(p.variacoes?' · '+esc(p.variacoes):'')+'</span>'
+   +'<span>'+esc(p.tipo||catName(s.cat))+'</span>'
+   +(lances?'<span>'+lances+' lance(s)</span>':interessados?'<span>'+interessados+' interessado(s)</span>':'<span>0 lances</span>')
+   +'<div class="lprowfoot"><span class="lpprice">'+BRL(p.price)+'</span>'
+   +'<button class="lpbuy" onclick="comprarDaLoja(\''+s.id+'\',\''+p.id+'\')">Comprar</button></div>'
+   +'</div></div>';
  }).join('')+'</div>'
   +'<p class="note">Vendido e enviado por <b>'+esc(s.name)+'</b>. Frete pelo peso, envio em até 2 dias úteis com etiqueta.'
   +(s.vitrine?' As vendas desta loja de vitrine abrem junto com o pagamento oficial.':'')+'</p>';
@@ -7452,39 +7568,51 @@ function lpDiretosHTML(s,live){
   .sort((a,b)=>new Date(a.when)-new Date(b.when));
  const feitas=store('liveloja-lives-feitas',[]);
  const recentes=(Array.isArray(feitas)?feitas:[]).filter(x=>x&&x.storeId===s.id);
- const card=(titulo,quando,acao,selo,extra)=>'<div class="lpdireto">'
-  +'<div class="lpprodthumb" style="background:#fff">'+catImg(s.cat)+(selo?'<span class="lpselo">'+selo+'</span>':'')+'</div>'
-  +'<b>'+esc(titulo)+'</b><span>'+esc(quando)+'</span>'+(extra||'')
-  +(acao?'<button class="mini" onclick="'+acao+'">Assistir</button>':'')+'</div>';
- let h='';
- if(live)h+='<h3 class="lpsec">Ao vivo agora</h3><div class="lpprods">'
-  +card(live.titulo,'Começou agora — entra aí','closeSheet();'+live.acao,'● AO VIVO')+'</div>';
- if(agenda.length)h+='<h3 class="lpsec">Agendadas</h3><div class="lpprods">'
-  +agenda.map(x=>{
-    const salvo=llLembretes().includes(x.id);
-    return card(x.title,llFmtQuando(x.when),'','Agendada',
-     '<button class="mini" onclick="toggleLembrete(\''+x.id+'\');renderPaginaLoja(true)">'+(salvo?'🔔 Salvo':'Salvar / lembrar')+'</button>');
-   }).join('')+'</div>';
- if(recentes.length)h+='<h3 class="lpsec">Recentes</h3><div class="lpprods">'
-  +recentes.map(x=>card(x.title||'Live da loja',x.quando?llFmtQuando(x.quando):'','',null,
-     x.interessados?'<span>'+x.interessados+' interessado(s)</span>':'')).join('')+'</div>';
- if(!h)h='<div class="empty"><span class="big">🎥</span>Nenhuma live agendada ainda.<br>Siga a loja para ser avisado quando ela entrar ao vivo.</div>';
- return h;
+ const who='<div class="lpdwho"><span class="lpminiav" style="background:'+(s.vitrine?'#fff':(s.color||'#333'))+'">'
+  +(s.vitrine?catImg(s.cat):avatarHTML(s))+'</span>'+esc(s.name)
+  +(lpVerificada(s)?'<span class="lpverif" style="width:15px;height:15px;font-size:9px">✓</span>':'')+'</div>';
+ const card=(titulo,quando,acao,selo,seloLive,extra)=>'<div class="lpdireto">'+who
+  +'<div class="lpdcover" style="background:linear-gradient(160deg,'+(s.color||'#ffd60a')+'55,#141414 75%)">'
+  +catImg(s.cat,'lpdimg')
+  +(selo?'<span class="lpdwhen'+(seloLive?' live':'')+'">'+selo+'</span>':'')
+  +(extra||'')+'</div>'
+  +'<b class="tit">'+esc(titulo)+'</b>'
+  +'<span class="sub">'+esc(catName(s.cat))+(quando?' · '+esc(quando):'')+'</span>'
+  +(acao?'<button class="lpbuy" style="margin-top:9px" onclick="'+acao+'">Assistir</button>':'')
+  +'</div>';
+ let cards=[];
+ if(live)cards.push(card(live.titulo,'ao vivo agora','closeSheet();'+live.acao,'● AO VIVO',true,''));
+ agenda.forEach(x=>{
+  const salvo=llLembretes().includes(x.id);
+  cards.push(card(x.title,llFmtQuando(x.when),'',llFmtQuando(x.when),false,
+   '<button class="lpdsave'+(salvo?' salvo':'')+'" aria-label="'+(salvo?'Salvo, lembrar da live':'Salvar e lembrar da live')+'" onclick="toggleLembrete(\''+x.id+'\');renderPaginaLoja(true)">'+LPICO.salvar+'</button>'));
+ });
+ recentes.forEach(x=>cards.push(card(x.title||'Live da loja',
+  (x.quando?llFmtQuando(x.quando):'')+(x.interessados?' · '+x.interessados+' interessados':''),'','Recente',false,'')));
+ if(!cards.length)return '<div class="lpvazio">'+LPICO.camera+'<b>Nenhuma live agendada ainda</b>Siga a loja para ser avisado quando ela entrar ao vivo.</div>';
+ return '<div class="lpgrid">'+cards.join('')+'</div>';
 }
 function lpOpinioesHTML(s){
- const ops=lpOpinioes(s);
- if(!ops.length)return '<div class="empty"><span class="big">⭐</span>Nada por aqui ainda.<br>As opiniões de quem comprar aparecem aqui.</div>';
- return ops.map(o=>'<div class="card"><b>'+esc(o.nome||o.usuario||'Comprador')+'</b> '
-  +'<span class="lpstars">'+'★'.repeat(Math.max(1,Math.min(5,+o.estrelas||5)))+'</span>'
-  +(o.em?'<span class="lpmut"> · '+esc(new Date(o.em).toLocaleDateString('pt-BR'))+'</span>':'')
-  +(o.texto?'<p style="margin-top:6px;line-height:1.5">'+esc(o.texto)+'</p>':'')+'</div>').join('');
+ const ops=lpOpinioes(s),st=lpStats(s);
+ if(!ops.length)return '<div class="lpvazio">'+LPICO.estrela+'<b>Nada por aqui ainda</b>As opiniões de quem comprar aparecem aqui.</div>';
+ const estrelas=n=>'<span class="lpstars">'+'★'.repeat(Math.max(1,Math.min(5,Math.round(+n||5))))+'</span>';
+ return '<div class="lpopresumo"><span class="nota">'+st.media+'</span><div>'+estrelas(parseFloat(st.media.replace(',','.'))||5)
+  +'<span>'+st.opinioes.toLocaleString('pt-BR')+' opiniões de compradores</span></div></div>'
+  +ops.map(o=>{
+   const nome=o.nome||o.usuario||'Comprador';
+   return '<div class="lpop"><span class="lpopav">'+esc(nome.trim().charAt(0).toUpperCase()||'C')+'</span>'
+   +'<div style="min-width:0"><b>'+esc(nome)+'</b>'
+   +'<div class="meta"><span>'+(+o.estrelas||5).toFixed(1).replace('.',',')+'</span>'+estrelas(o.estrelas)
+   +(o.em?'<span>'+esc(new Date(o.em).toLocaleDateString('pt-BR'))+'</span>':'')+'</div>'
+   +(o.texto?'<p>'+esc(o.texto)+'</p>':'')+'</div></div>';
+  }).join('');
 }
 function lpClipesHTML(s){
  const clipes=Array.isArray(s.clipes)?s.clipes:[];
- if(!clipes.length)return '<div class="empty"><span class="big">🎬</span>Nada por aqui ainda — os clipes aparecem aqui.</div>';
- return '<div class="lpprods">'+clipes.map(c=>'<div class="lpdireto">'
-  +'<div class="lpprodthumb" style="background:#fff">'+catImg(s.cat)+'</div>'
-  +'<b>'+esc(c.titulo||'Clipe da live')+'</b></div>').join('')+'</div>';
+ if(!clipes.length)return '<div class="lpvazio">'+LPICO.clipe+'<b>Nada por aqui ainda</b>Os clipes das lives aparecem aqui.</div>';
+ return '<div class="lpgrid">'+clipes.map(c=>'<div class="lpdireto">'
+  +'<div class="lpdcover" style="background:linear-gradient(160deg,'+(s.color||'#ffd60a')+'55,#141414 75%)">'+catImg(s.cat,'lpdimg')+'</div>'
+  +'<b class="tit">'+esc(c.titulo||'Clipe da live')+'</b></div>').join('')+'</div>';
 }
 function renderPaginaLoja(manterScroll){
  const s=lpLoja(lpSid),box=$('lojaPagina');if(!s||!box)return;
@@ -7498,31 +7626,31 @@ function renderPaginaLoja(manterScroll){
  else if(lpAba==='opinioes')corpo=lpOpinioesHTML(s);
  else corpo=lpClipesHTML(s);
  box.innerHTML=
-  '<div class="lpcapa" style="background:linear-gradient(135deg,'+(s.color||'#ffd60a')+',#111 130%)">'
-  +'<button class="lpvoltar" onclick="lpVoltar()" aria-label="Voltar">‹</button>'
-  +'<span class="lpcapaimg">'+catImg(s.cat)+'</span>'
-  +'<span class="lpcapabrand">LiveLoja · lojas vendendo ao vivo</span></div>'
+  '<div class="lpcapa" style="background:linear-gradient(100deg,'+(s.color||'#ffd60a')+' 0%,'+(s.color||'#ffd60a')+'cc 55%,#111 135%)">'
+  +'<button class="lpcapabtn lpvoltar" onclick="lpVoltar()" aria-label="Voltar">'+LPICO.voltar+'</button>'
+  +'<button class="lpcapabtn lpshare" onclick="lpCompartilhar(\''+s.id+'\')" aria-label="Compartilhar loja">'+LPICO.compartilhar+'</button>'
+  +'<span class="lpcapabrand"><small>LiveLoja</small>'+esc(s.name)+'</span>'
+  +'<span class="lpcapaimg">'+catImg(s.cat)+'</span></div>'
   +'<div class="lphead"><span class="lpavwrap">'+lpAvatar(s,'lpav')
   +(live?'<span class="lpavlive">AO VIVO</span>':'')+'</span>'
   +'<div class="lpheadinfo"><h1>'+esc(s.name)
-  +(s.verificada||s.id==='vivarth'?' <span class="lpverif" title="Loja verificada">✓</span>':'')+'</h1>'
-  +'<p class="lpmut">'+esc(lpTipo(s))+' · '+esc(catName(s.cat))+'</p>'
-  +'<p class="lpfollow"><b>'+st.seguidores.toLocaleString('pt-BR')+'</b> seguidores · <b>'+st.seguindo.toLocaleString('pt-BR')+'</b> seguindo</p>'
+  +(lpVerificada(s)?'<span class="lpverif" title="Loja verificada">✓</span>':'')+'</h1>'
+  +'<p class="lpsub">'+esc(catName(s.cat))+' · lojas vendendo ao vivo</p>'
+  +'<span class="lppill">'+LPICO.coroa+esc(lpTipo(s))+'</span>'
   +'</div></div>'
-  +(s.bio?'<p class="lpbio">'+esc(s.bio)+'</p>':'')
+  +(lpVerificada(s)?'<div class="lpbanner">'+LPICO.escudo+'Loja verificada · você está comprando na loja oficial</div>':'')
+  +lpInfoCards(s,st)
+  +'<p class="lpfollow"><b>'+st.seguidores.toLocaleString('pt-BR')+'</b> seguidores · <b>'+st.seguindo.toLocaleString('pt-BR')+'</b> seguindo</p>'
+  +(s.bio?'<p class="lpbio'+(lpBioAberta?' aberta':'')+'">'+esc(s.bio)+'</p>'
+    +(s.bio.length>110?'<button class="lpmais" onclick="lpBioAberta=!lpBioAberta;renderPaginaLoja(true)">'+(lpBioAberta?'Mostrar menos':'Mostrar mais')+'</button>':''):'')
   +'<div class="lpacts">'
-  +'<button class="cta gold" onclick="lpSeguir(\''+s.id+'\')">'+(seg?'Seguindo ✓':'Seguir')+'</button>'
-  +'<button class="ghost" onclick="lpMensagem(\''+s.id+'\')">💬 Mensagem</button>'
-  +'<button class="ghost" onclick="lpGorjeta(\''+s.id+'\')">💛 Gorjeta</button>'
+  +'<button class="lpseguir" onclick="lpSeguir(\''+s.id+'\')">'+(seg?'Deixar de seguir':'Seguir')+'</button>'
+  +'<button class="lpmsg" onclick="lpMensagem(\''+s.id+'\')">'+LPICO.mensagem+'Mensagem</button>'
+  +'<button class="lpgorj" onclick="lpGorjeta(\''+s.id+'\')">💛 Gorjeta</button>'
   +'</div>'
-  +(live?'<button class="cta" onclick="closeSheet();'+live.acao+'">🔴 Assistir à live agora</button>':'')
-  +'<div class="lpinfo">'
-  +'<div><b>'+st.media+' ⭐</b><span>'+st.opinioes+' opiniões</span></div>'
-  +'<div><b>'+esc(st.envio)+'</b><span>tempo médio de envio</span></div>'
-  +'<div><b>'+(st.vendido?st.vendido.toLocaleString('pt-BR'):'—')+'</b><span>total vendido</span></div>'
-  +'</div>'
+  +(live?'<button class="lplivebtn" onclick="closeSheet();'+live.acao+'">● Assistir à live agora</button>':'')
   +(typeof socialLinksHTML==='function'?socialLinksHTML(s.social):'')
-  +(s.aceitaAfiliados?'<button class="cta gold" onclick="abrirAfiliado(\''+s.id+'\')">🤝 Quero vender como afiliado (sem estoque)</button>':'')
+  +(s.aceitaAfiliados?'<button class="lpafil" onclick="abrirAfiliado(\''+s.id+'\')">🤝 Quero vender como afiliado (sem estoque)</button>':'')
   +'<div class="lpabas" role="tablist">'+aba('loja','Loja')+aba('diretos','Diretos')+aba('opinioes','Opiniões')+aba('clipes','Clipes')+'</div>'
   +'<div class="lpcorpo">'+corpo+'</div>';
  if(pg)pg.scrollTop=scroll;
