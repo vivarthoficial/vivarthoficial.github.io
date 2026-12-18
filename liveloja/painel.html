@@ -204,6 +204,27 @@ if(q){$('code').value=q.toUpperCase();conectar();}
     <div id="pedidos"><p class="mut">Nenhum pedido ainda. Quando vender na live, o pedido aparece aqui para separar e enviar.</p></div>
   </section>
 </main>
+<main style="grid-template-columns:1fr 1fr">
+  <section class="card"><h2>🤝 Afiliados da minha loja</h2>
+    <p class="mut">Escolha produtos para afiliados venderem na live deles, mesmo sem ter o produto. Você define a comissão e aprova quem pode vender.</p>
+    <div class="prod"><div><label><input type="checkbox" checked> Produto da loja para afiliados</label><small>aparece na live do afiliado com foto e preço</small></div>
+    <div>Comissão <input type="number" value="10" min="1" max="50" style="width:64px;text-transform:none"> %</div></div>
+    <button onclick="alert('Produtos liberados para afiliados.')">Salvar produtos para afiliados</button>
+    <h2 style="margin-top:18px">Pedidos para ser afiliado</h2>
+    <div class="prod"><div><b>Nome do afiliado</b><small>perfil, cidade e lives feitas</small></div>
+    <div><button onclick="this.closest('.prod').innerHTML='✅ Afiliado aceito'">Aceitar</button>
+    <button style="background:#22222b;color:#fff" onclick="this.closest('.prod').remove()">Recusar</button></div></div>
+  </section>
+  <section class="card"><h2>🎥 Sou afiliado</h2>
+    <p class="mut">Venda produtos de várias lojas na sua live, sem estoque. O produto aparece embaixo na tela e a loja confirma e envia o pedido.</p>
+    <div class="prod"><div>🛍️ <b>Produto afiliado</b><small>loja parceira · comissão combinada</small></div><button>Usar na minha live</button></div>
+    <div class="metrics" style="margin-top:12px">
+      <div class="metric"><b>R$ 0</b><span>comissões do mês</span></div>
+      <div class="metric"><b>0</b><span>vendas como afiliado</span></div>
+      <div class="metric"><b>0</b><span>lojas parceiras</span></div>
+    </div>
+  </section>
+</main>
 <script>
 function acompanharLive(){const el=document.getElementById('secaoLive');el.style.display=el.style.display==='none'?'grid':'none';el.scrollIntoView({behavior:'smooth'});}
 function entrarPainel(){
