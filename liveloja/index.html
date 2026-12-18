@@ -1626,7 +1626,7 @@ function verSeguindo(){filtro='seguindo';renderTiles();renderHome();go('inicio')
 function heart(){
  const el=$('likes');el.textContent=+el.textContent+1;
  if(curLive&&curLive.real&&!curLive.host)mqPub(TOPIC+'/likes/'+curLive.code,{from:myId});
- const h=document.createElement('div');h.className='heart';h.textContent='❤️';
+ const h=document.createElement('div');h.className='heart';h.textContent='💛';
  h.style.right=(14+Math.random()*30)+'px';h.style.bottom='300px';
  $('v-live').appendChild(h);setTimeout(()=>h.remove(),1700);
 }
@@ -6879,7 +6879,7 @@ function llSpawnHeart(x,y,atraso){
  const antigos=tela.querySelectorAll('.heart');
  if(antigos.length>42)antigos[0].remove();
  const h=document.createElement('div');
- h.className='heart';h.textContent='❤️';h.setAttribute('aria-hidden','true');
+ h.className='heart';h.textContent='💛';h.setAttribute('aria-hidden','true');
  const r=tela.getBoundingClientRect();
  const px=(x==null?r.width-52:x-r.left)+(Math.random()*36-18);
  const py=(y==null?r.height-300:y-r.top)+(Math.random()*20-10);
@@ -6897,7 +6897,7 @@ function llHeartPop(x,y){
  const tela=$('v-live');if(!tela||x==null)return;
  const r=tela.getBoundingClientRect();
  const h=document.createElement('div');
- h.className='heartPop';h.textContent='❤️';h.setAttribute('aria-hidden','true');
+ h.className='heartPop';h.textContent='💛';h.setAttribute('aria-hidden','true');
  h.style.left=(x-r.left)+'px';h.style.top=(y-r.top)+'px';
  tela.appendChild(h);setTimeout(()=>h.remove(),700);
 }
@@ -6930,16 +6930,12 @@ heart=function(x,y){
   const duracao=Date.now()-inicio.t;
   inicio=null;
   if(moveu>14||duracao>380)return; /* foi arrasto (pular de live) */
-  const agora=Date.now();
-  const perto=Math.hypot(t.clientX-ultimo.x,t.clientY-ultimo.y)<90;
-  if(agora-ultimo.t<420&&perto){
-   ultimo={t:0,x:0,y:0};
-   heart(t.clientX,t.clientY);
-   llEsconderDicaCoracao();
-  }else ultimo={t:agora,x:t.clientX,y:t.clientY};
+  heart(t.clientX,t.clientY);
+  llEsconderDicaCoracao();
  },{passive:true});
- el.addEventListener('dblclick',e=>{
+ el.addEventListener('click',e=>{
   if(!curLive||interativo(e.target)||$('sheetWrap').classList.contains('on'))return;
+  if(!window.matchMedia('(hover:hover)').matches)return;
   heart(e.clientX,e.clientY);
   llEsconderDicaCoracao();
  });
@@ -6957,7 +6953,7 @@ renderLiveRoom=function(){
  let d=$('heartHint');
  if(!d){
   d=document.createElement('div');d.id='heartHint';d.className='heartHint';
-  d.textContent='❤️ Toque duas vezes para enviar corações';
+  d.textContent='💛 Toque na tela para enviar corações';
   $('v-live').appendChild(d);
  }
  d.classList.add('on');
