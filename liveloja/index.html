@@ -865,6 +865,65 @@ html[data-theme="light"] .page [style*="color:#7ee787"],html[data-theme="light"]
 html[data-theme="light"] .page [style*="color:#ffb3c0"],html[data-theme="light"] #sheetBody [style*="color:#ffb3c0"]{color:#b3261e!important}
 #filtroAtivo{display:none;align-items:center;gap:8px;margin:0 0 10px;font-size:13.5px;font-weight:700}
 #filtroAtivo button{border:1px solid var(--line,#ddd);background:var(--card,#fff);color:inherit;border-radius:999px;padding:6px 12px;font-weight:800;cursor:pointer}
+
+/* Página da loja: capa, perfil, informações e abas (18/12/2026) */
+#v-loja .page{padding:0 16px calc(100px + env(safe-area-inset-bottom))}
+.lpcapa{position:relative;margin:0 -16px;height:150px;overflow:hidden;display:grid;place-items:center}
+.lpcapaimg img{width:120px;height:120px;object-fit:contain;filter:drop-shadow(0 10px 24px #0008)}
+.lpcapabrand{position:absolute;right:14px;bottom:10px;background:#000c;color:#ffd60a;font-size:11px;font-weight:800;border-radius:99px;padding:5px 10px}
+.lpvoltar{position:absolute;left:12px;top:calc(10px + env(safe-area-inset-top));width:42px;height:42px;border-radius:50%;background:#000c;color:#fff;font-size:28px;line-height:1;display:grid;place-items:center;z-index:2}
+.lpvoltar:active{transform:scale(.95)}
+.lphead{display:flex;gap:14px;align-items:flex-end;margin-top:-38px;position:relative;z-index:1}
+.lpavwrap{position:relative;flex:none}
+.lpav{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-size:42px;overflow:hidden;border:4px solid var(--gold);background:#222}
+.lpav img{width:100%;height:100%;object-fit:cover}
+.lpavlive{position:absolute;left:50%;transform:translateX(-50%);bottom:-9px;background:#e8112d;color:#fff;font-size:10px;font-weight:900;border-radius:6px;padding:3px 8px;white-space:nowrap}
+.lpheadinfo{min-width:0;padding-bottom:2px}
+.lpheadinfo h1{font-size:23px;margin:0;line-height:1.15}
+.lpverif{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:50%;background:var(--gold);color:#000;font-size:12px;font-weight:900;vertical-align:2px}
+.lpmut{color:var(--mut);font-size:13px;margin:3px 0}
+.lplive{color:#ff5c7a}
+.lpfollow{font-size:13.5px;margin:5px 0 0;color:var(--mut)}
+.lpfollow b{color:inherit}
+.lpbio{font-size:14.5px;line-height:1.55;margin:16px 0 4px}
+.lpacts{display:flex;gap:9px;margin-top:12px}
+.lpacts .cta,.lpacts .ghost{margin-top:0;flex:1;padding:13px 8px;font-size:14.5px}
+.lpacts .cta{flex:1.4}
+.lpinfo{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin:16px 0 4px}
+.lpinfo>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center}
+.lpinfo b{display:block;font-size:15px}
+.lpinfo span{color:var(--mut);font-size:11.5px;line-height:1.3;display:block;margin-top:2px}
+.lpabas{display:flex;gap:4px;margin:18px -16px 0;padding:0 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:inherit;z-index:5}
+.lpabas button{flex:1;padding:13px 4px;font-weight:800;font-size:15px;color:var(--mut);border-bottom:3px solid transparent}
+.lpabas button.sel{color:inherit;border-bottom-color:var(--gold)}
+.lpabas button:active{transform:scale(.97)}
+.lpcorpo{padding-top:14px}
+.lpsearch{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:0 14px;margin-bottom:10px}
+.lpsearch input{border:0;background:none;margin:0;padding:12px 0;font-size:16px;color:inherit;min-width:0}
+.lpsearch input:focus{outline:none}
+.lpchips{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.lpchips::-webkit-scrollbar{display:none}
+.lpchips button{flex:none;border:1px solid var(--line);background:var(--card);color:inherit;border-radius:99px;padding:9px 14px;font-weight:700;font-size:13px}
+.lpchips button.sel{background:#111;color:#fff;border-color:#111}
+html[data-theme="dark"] .lpchips button.sel{background:#fff;color:#000;border-color:#fff}
+.lpselects{display:flex;gap:12px;margin:10px 0 14px;flex-wrap:wrap}
+.lpselects label{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:7px}
+.lpselects select{width:auto;margin:0;padding:9px 10px;font-size:14px}
+.lpprods{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px}
+.lpprod,.lpdireto{display:flex;flex-direction:column;gap:3px;min-width:0}
+.lpprod b,.lpdireto b{font-size:14.5px;line-height:1.35}
+.lpprod span,.lpdireto span{color:var(--mut);font-size:12.5px;line-height:1.4}
+.lpprodthumb{position:relative;border-radius:14px;aspect-ratio:1;overflow:hidden;display:grid;place-items:center;font-size:64px;border:1px solid var(--line);margin-bottom:5px}
+.lpprodthumb img{width:100%;height:100%;object-fit:cover}
+.lpselo{position:absolute;top:8px;left:8px;background:#e8112d;color:#fff!important;font-size:11px!important;font-weight:900;border-radius:6px;padding:4px 8px}
+.lpprice{font-size:16px!important;margin-top:3px}
+.lpprod .mini,.lpdireto .mini{margin-top:7px;align-self:flex-start}
+.lpsec{font-size:16px;margin:18px 0 10px}
+.lpsec:first-child{margin-top:0}
+.lpstars{color:#e6a817;letter-spacing:2px}
+.lpquick{display:flex;gap:13px;align-items:center}
+.lpquickav{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:30px;overflow:hidden;flex:none;border:3px solid var(--gold)}
+.lpquickav img{width:100%;height:100%;object-fit:cover}
 </style>
 </head>
 <body>
@@ -1141,6 +1200,8 @@ html[data-theme="light"] .page [style*="color:#ffb3c0"],html[data-theme="light"]
     </div>
     <button class="sairbtn" onclick="sair()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h5v16h-5"/><path d="m10.5 8-4 4 4 4M6.5 12H17"/></svg>Sair da conta</button>
   </div></section>
+
+  <section class="view" id="v-loja"><div class="page"><div id="lojaPagina"></div></div></section>
 
   <section class="view" id="v-live">
     <div class="stage" id="stage"></div>
@@ -7215,6 +7276,266 @@ document.querySelectorAll('#nav button').forEach(function(b){
     }).observe(sheet,{attributes:true,attributeFilter:['class']});
   }
 })();
+</script>
+<script>
+/* ===== Página da loja (18/12/2026, referência de estrutura do vídeo) =====
+   Capa, perfil, informações e abas Loja | Diretos | Opiniões | Clipes,
+   com a cara da LiveLoja. Dados do protótipo/vitrine; onde não há dado
+   real (avaliações, vendidos, seguidores de verdade), mostra estado
+   honesto — nada inventado. */
+let lpSid=null,lpAba='loja',lpBusca='',lpFiltro='todos',lpOrdem='relevancia',lpComprarAgora=false,lpCategoria='todas';
+function lpLoja(sid){return stores.find(x=>x.id===sid)||(typeof vitrineStore==='function'?vitrineStore(sid):null);}
+function lpLiveAtual(s){
+ const l=lives.find(x=>x.store===s.id);
+ if(l)return{titulo:l.title,acao:'abrirLive('+l.id+')',id:l.id,fmt:l.fmt,prod:l.prod};
+ try{for(const info of realLives.values())if(info.store&&info.store.id===s.id)
+  return{titulo:info.title||'Live agora',acao:"abrirLiveReal('"+info.code+"')",real:true,prod:info.prod};}catch(e){}
+ return null;
+}
+function lpOpinioes(s){
+ const locais=store('liveloja-opinioes',[]);
+ const lista=(Array.isArray(s.avaliacoes)?s.avaliacoes:[]).concat(
+  (Array.isArray(locais)?locais:[]).filter(o=>o&&o.lojaId===s.id));
+ return lista.filter(o=>o&&(o.texto||o.estrelas));
+}
+function lpStats(s){
+ const ops=lpOpinioes(s);
+ const media=ops.length?ops.reduce((t,o)=>t+Math.max(1,Math.min(5,+o.estrelas||5)),0)/ops.length:null;
+ const pedidos=store('liveloja-pedidos',[]);
+ const vendidosLocais=(Array.isArray(pedidos)?pedidos:[]).filter(o=>o&&(o.lojaId===s.id||o.storeId===s.id)).length;
+ return{
+  media:media?media.toFixed(1).replace('.',','):'—',
+  opinioes:ops.length,
+  envio:s.tempoEnvio||'até 2 dias úteis',
+  vendido:(+s.vendidos||0)+vendidosLocais,
+  seguidores:seguidoresDaLoja(s),
+  seguindo:Math.max(0,+s.seguindo||0)
+ };
+}
+function lpTipo(s){
+ if(s.tipoLoja)return s.tipoLoja;
+ if(s.vitrine)return'Loja de vitrine';
+ if(s.id==='vivarth')return'Loja oficial LiveLoja';
+ return'Loja LiveLoja';
+}
+function lpAvatar(s,cls){
+ const inner=s.vitrine?catImg(s.cat):avatarHTML(s);
+ return '<span class="'+cls+'" style="background:'+(s.vitrine?'#fff':(s.color||'#222'))+'">'+inner+'</span>';
+}
+function lpSeguir(sid){
+ const s=lpLoja(sid);if(!s)return;
+ seguindo=seguindo.includes(sid)?seguindo.filter(x=>x!==sid):[...seguindo,sid];
+ save('liveloja-seguindo',seguindo);
+ if(seguindo.includes(sid)&&typeof aoSeguirLoja==='function')aoSeguirLoja(sid);
+ toast(seguindo.includes(sid)?'Você está seguindo '+s.name+'. Avisamos quando entrar ao vivo.':'Você deixou de seguir '+s.name);
+ try{renderHome();renderAvisos();loadAccount();}catch(e){}
+ if($('sheetWrap').classList.contains('on'))lpFolha(sid);
+ else if(lpSid===sid)renderPaginaLoja();
+}
+function lpMensagem(sid){
+ const s=lpLoja(sid);if(!s)return;
+ toast('💬 As mensagens com '+s.name+' abrem junto com as contas oficiais da LiveLoja.');
+}
+function lpGorjeta(sid){
+ const s=lpLoja(sid);if(!s)return;
+ toast('💛 Gorjeta para '+s.name+' abre junto com o pagamento oficial. Nenhum valor é cobrado agora.');
+}
+function lpMencionar(sid){
+ const s=lpLoja(sid);if(!s)return;
+ closeSheet();
+ const inp=$('chatInput');
+ if(inp){inp.value='@'+s.name.replace(/\s+/g,'')+' ';inp.focus();}
+ toast('Mencionou '+s.name+' no chat.');
+}
+function lpBloquear(sid){
+ const s=lpLoja(sid);if(!s)return;
+ const bl=store('liveloja-lojas-bloqueadas',[]);
+ if(!bl.includes(sid)){bl.push(sid);save('liveloja-lojas-bloqueadas',bl);}
+ closeSheet();toast('🚫 '+s.name+' bloqueada neste aparelho.');
+}
+function lpDenunciar(sid){
+ const s=lpLoja(sid);if(!s)return;
+ const den=store('liveloja-denuncias',[]);
+ den.push({lojaId:sid,em:new Date().toISOString()});save('liveloja-denuncias',den);
+ closeSheet();toast('Denúncia registrada. A equipe LiveLoja confere antes de qualquer punição.');
+}
+/* Folha rápida ao tocar no nome/avatar da loja dentro da live */
+function lpFolha(sid){
+ const s=lpLoja(sid);if(!s)return;
+ const st=lpStats(s),live=lpLiveAtual(s),seg=seguindo.includes(s.id);
+ $('sheetBody').innerHTML=
+  '<div class="lpquick">'+lpAvatar(s,'lpquickav')
+  +'<div style="min-width:0"><h3 style="margin:0">'+esc(s.name)+(s.verificada||s.id==='vivarth'?' <span class="lpverif" title="Loja verificada">✓</span>':'')+'</h3>'
+  +'<p class="lpmut">'+esc(lpTipo(s))+' · '+esc(catName(s.cat))+(live?' · <b class="lplive">● ao vivo agora</b>':'')+'</p></div></div>'
+  +'<div class="lpinfo">'
+  +'<div><b>'+st.media+' ⭐</b><span>'+st.opinioes+' opiniões</span></div>'
+  +'<div><b>'+esc(st.envio)+'</b><span>tempo de envio</span></div>'
+  +'<div><b>'+(st.vendido?st.vendido.toLocaleString('pt-BR'):'—')+'</b><span>vendido</span></div>'
+  +'</div>'
+  +'<div class="lpacts">'
+  +'<button class="cta gold" onclick="lpSeguir(\''+s.id+'\')">'+(seg?'Seguindo ✓':'Seguir')+'</button>'
+  +'<button class="ghost" onclick="lpGorjeta(\''+s.id+'\')">💛 Gorjeta</button>'
+  +'</div>'
+  +'<button class="menurow" onclick="abrirPaginaLoja(\''+s.id+'\')"><div>Ver perfil da loja<span>Capa, produtos, diretos, opiniões e clipes</span></div>›</button>'
+  +'<button class="menurow" onclick="lpMensagem(\''+s.id+'\')"><div>Mensagem<span>Falar com a loja</span></div>›</button>'
+  +(curLive?'<button class="menurow" onclick="lpMencionar(\''+s.id+'\')"><div>Mencionar no chat<span>@'+esc(s.name.replace(/\s+/g,''))+'</span></div>›</button>':'')
+  +'<button class="menurow" onclick="lpBloquear(\''+s.id+'\')"><div>Bloquear<span>Não ver mais esta loja neste aparelho</span></div>›</button>'
+  +'<button class="menurow" onclick="lpDenunciar(\''+s.id+'\')"><div>Denunciar<span>A equipe confere o caso</span></div>›</button>'
+  +'<button class="ghost" onclick="closeSheet()">'+(curLive?'Voltar para a live':'Voltar')+'</button>';
+ $('sheetWrap').classList.add('on');
+ if(curLive){$('sheetWrap').classList.add('paying');document.body.classList.add('paying');}
+ const sh=$('sheet');if(sh)sh.scrollTop=0;
+}
+function abrirPaginaLoja(sid,aba){
+ const s=lpLoja(sid);if(!s){toast('Loja não encontrada.');return;}
+ lpSid=sid;lpAba=aba||'loja';lpBusca='';lpFiltro='todos';lpOrdem='relevancia';lpComprarAgora=false;lpCategoria='todas';
+ closeSheet();
+ renderPaginaLoja();
+ go('loja');
+ const pg=document.querySelector('#v-loja .page');if(pg)pg.scrollTop=0;
+}
+function lpVoltar(){
+ if(curLive){go('live');return;}
+ go('inicio');
+}
+function lpSetAba(aba){lpAba=aba;renderPaginaLoja();}
+function lpSetFiltro(f){lpFiltro=f;renderPaginaLoja(true);}
+function lpProdutosHTML(s,live){
+ let prods=(s.products||[]).slice();
+ const tipos=[...new Set(prods.map(p=>p.tipo||catName(s.cat)))];
+ prods=prods.filter(p=>{
+  if(lpBusca&&!(p.name+' '+(p.tipo||'')+' '+(p.palavras||'')).toLowerCase().includes(lpBusca.toLowerCase()))return false;
+  if(lpCategoria!=='todas'&&(p.tipo||catName(s.cat))!==lpCategoria)return false;
+  if(lpFiltro==='novos'&&(p.condicao||'Novo')!=='Novo')return false;
+  if(lpFiltro==='usados'&&(p.condicao||'Novo')!=='Usado')return false;
+  if(lpFiltro==='aovivo'&&!(live&&s.products[live.prod]&&s.products[live.prod].id===p.id))return false;
+  if(lpComprarAgora&&live&&live.fmt==='Leilão ao vivo')return false;
+  return true;
+ });
+ if(lpOrdem==='menor')prods.sort((a,b)=>a.price-b.price);
+ if(lpOrdem==='maior')prods.sort((a,b)=>b.price-a.price);
+ if(lpOrdem==='nome')prods.sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
+ const chip=(id,nome)=>'<button class="'+(lpFiltro===id?'sel':'')+'" onclick="lpSetFiltro(\''+id+'\')">'+nome+'</button>';
+ let h='<div class="lpsearch"><span>🔎</span><input id="lpBusca" placeholder="Buscar na loja…" value="'+esc(lpBusca)+'" '
+  +'oninput="lpBusca=this.value;renderPaginaLoja(true)" aria-label="Buscar produto da loja"></div>'
+  +'<div class="lpchips">'+chip('todos','Filtro: todos')+chip('novos','Novos')+chip('usados','Usados')+chip('aovivo','Ao vivo')
+  +'<button class="'+(lpComprarAgora?'sel':'')+'" onclick="lpComprarAgora=!lpComprarAgora;renderPaginaLoja(true)">Comprar agora</button></div>'
+  +'<div class="lpselects"><label>Ordenar <select onchange="lpOrdem=this.value;renderPaginaLoja(true)">'
+  +[['relevancia','Relevância'],['menor','Menor preço'],['maior','Maior preço'],['nome','Nome A–Z']]
+    .map(o=>'<option value="'+o[0]+'"'+(lpOrdem===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')
+  +'</select></label>'
+  +'<label>Categoria <select onchange="lpCategoria=this.value;renderPaginaLoja(true)">'
+  +'<option value="todas"'+(lpCategoria==='todas'?' selected':'')+'>Todas</option>'
+  +tipos.map(t=>'<option value="'+esc(t)+'"'+(lpCategoria===t?' selected':'')+'>'+esc(t)+'</option>').join('')
+  +'</select></label></div>';
+ if(!prods.length)return h+'<div class="empty">Nenhum produto aqui com esse filtro.<br>Limpe a busca para ver a loja toda.</div>';
+ h+='<div class="lpprods">'+prods.map(p=>{
+  const naLive=live&&s.products[live.prod]&&s.products[live.prod].id===p.id;
+  const interessados=+p.interessados||0,lances=+p.lances||0;
+  return '<div class="lpprod">'
+   +'<div class="lpprodthumb" style="background:'+(p.img||s.vitrine?'#fff':(p.bg||'#222'))+'">'
+   +(s.vitrine?catImg(p.imgCat||s.cat):thumbHTML(p))
+   +(naLive?'<span class="lpselo">● Ao vivo</span>':'')+'</div>'
+   +'<b>'+esc(p.name)+'</b>'
+   +'<span>'+esc(p.condicao||'Novo')+' · '+esc(p.tipo||catName(s.cat))+(p.variacoes?' · '+esc(p.variacoes):'')+'</span>'
+   +(lances?'<span>'+lances+' lance(s)</span>':interessados?'<span>'+interessados+' interessado(s)</span>':'')
+   +'<b class="lpprice">'+BRL(p.price)+'</b>'
+   +'<button class="mini" onclick="comprarDaLoja(\''+s.id+'\',\''+p.id+'\')">Comprar</button>'
+   +'</div>';
+ }).join('')+'</div>'
+  +'<p class="note">Vendido e enviado por <b>'+esc(s.name)+'</b>. Frete pelo peso, envio em até 2 dias úteis com etiqueta.'
+  +(s.vitrine?' As vendas desta loja de vitrine abrem junto com o pagamento oficial.':'')+'</p>';
+ return h;
+}
+function lpDiretosHTML(s,live){
+ const agenda=llAgenda().filter(x=>x.storeId===s.id&&new Date(x.when).getTime()>Date.now()-3600000)
+  .sort((a,b)=>new Date(a.when)-new Date(b.when));
+ const feitas=store('liveloja-lives-feitas',[]);
+ const recentes=(Array.isArray(feitas)?feitas:[]).filter(x=>x&&x.storeId===s.id);
+ const card=(titulo,quando,acao,selo,extra)=>'<div class="lpdireto">'
+  +'<div class="lpprodthumb" style="background:#fff">'+catImg(s.cat)+(selo?'<span class="lpselo">'+selo+'</span>':'')+'</div>'
+  +'<b>'+esc(titulo)+'</b><span>'+esc(quando)+'</span>'+(extra||'')
+  +(acao?'<button class="mini" onclick="'+acao+'">Assistir</button>':'')+'</div>';
+ let h='';
+ if(live)h+='<h3 class="lpsec">Ao vivo agora</h3><div class="lpprods">'
+  +card(live.titulo,'Começou agora — entra aí','closeSheet();'+live.acao,'● AO VIVO')+'</div>';
+ if(agenda.length)h+='<h3 class="lpsec">Agendadas</h3><div class="lpprods">'
+  +agenda.map(x=>{
+    const salvo=llLembretes().includes(x.id);
+    return card(x.title,llFmtQuando(x.when),'','Agendada',
+     '<button class="mini" onclick="toggleLembrete(\''+x.id+'\');renderPaginaLoja(true)">'+(salvo?'🔔 Salvo':'Salvar / lembrar')+'</button>');
+   }).join('')+'</div>';
+ if(recentes.length)h+='<h3 class="lpsec">Recentes</h3><div class="lpprods">'
+  +recentes.map(x=>card(x.title||'Live da loja',x.quando?llFmtQuando(x.quando):'','',null,
+     x.interessados?'<span>'+x.interessados+' interessado(s)</span>':'')).join('')+'</div>';
+ if(!h)h='<div class="empty"><span class="big">🎥</span>Nenhuma live agendada ainda.<br>Siga a loja para ser avisado quando ela entrar ao vivo.</div>';
+ return h;
+}
+function lpOpinioesHTML(s){
+ const ops=lpOpinioes(s);
+ if(!ops.length)return '<div class="empty"><span class="big">⭐</span>Nada por aqui ainda.<br>As opiniões de quem comprar aparecem aqui.</div>';
+ return ops.map(o=>'<div class="card"><b>'+esc(o.nome||o.usuario||'Comprador')+'</b> '
+  +'<span class="lpstars">'+'★'.repeat(Math.max(1,Math.min(5,+o.estrelas||5)))+'</span>'
+  +(o.em?'<span class="lpmut"> · '+esc(new Date(o.em).toLocaleDateString('pt-BR'))+'</span>':'')
+  +(o.texto?'<p style="margin-top:6px;line-height:1.5">'+esc(o.texto)+'</p>':'')+'</div>').join('');
+}
+function lpClipesHTML(s){
+ const clipes=Array.isArray(s.clipes)?s.clipes:[];
+ if(!clipes.length)return '<div class="empty"><span class="big">🎬</span>Nada por aqui ainda — os clipes aparecem aqui.</div>';
+ return '<div class="lpprods">'+clipes.map(c=>'<div class="lpdireto">'
+  +'<div class="lpprodthumb" style="background:#fff">'+catImg(s.cat)+'</div>'
+  +'<b>'+esc(c.titulo||'Clipe da live')+'</b></div>').join('')+'</div>';
+}
+function renderPaginaLoja(manterScroll){
+ const s=lpLoja(lpSid),box=$('lojaPagina');if(!s||!box)return;
+ const pg=document.querySelector('#v-loja .page');
+ const scroll=manterScroll&&pg?pg.scrollTop:0;
+ const st=lpStats(s),live=lpLiveAtual(s),seg=seguindo.includes(s.id);
+ const aba=(id,nome)=>'<button role="tab" aria-selected="'+(lpAba===id)+'" class="'+(lpAba===id?'sel':'')+'" onclick="lpSetAba(\''+id+'\')">'+nome+'</button>';
+ let corpo='';
+ if(lpAba==='loja')corpo=lpProdutosHTML(s,live);
+ else if(lpAba==='diretos')corpo=lpDiretosHTML(s,live);
+ else if(lpAba==='opinioes')corpo=lpOpinioesHTML(s);
+ else corpo=lpClipesHTML(s);
+ box.innerHTML=
+  '<div class="lpcapa" style="background:linear-gradient(135deg,'+(s.color||'#ffd60a')+',#111 130%)">'
+  +'<button class="lpvoltar" onclick="lpVoltar()" aria-label="Voltar">‹</button>'
+  +'<span class="lpcapaimg">'+catImg(s.cat)+'</span>'
+  +'<span class="lpcapabrand">LiveLoja · lojas vendendo ao vivo</span></div>'
+  +'<div class="lphead"><span class="lpavwrap">'+lpAvatar(s,'lpav')
+  +(live?'<span class="lpavlive">AO VIVO</span>':'')+'</span>'
+  +'<div class="lpheadinfo"><h1>'+esc(s.name)
+  +(s.verificada||s.id==='vivarth'?' <span class="lpverif" title="Loja verificada">✓</span>':'')+'</h1>'
+  +'<p class="lpmut">'+esc(lpTipo(s))+' · '+esc(catName(s.cat))+'</p>'
+  +'<p class="lpfollow"><b>'+st.seguidores.toLocaleString('pt-BR')+'</b> seguidores · <b>'+st.seguindo.toLocaleString('pt-BR')+'</b> seguindo</p>'
+  +'</div></div>'
+  +(s.bio?'<p class="lpbio">'+esc(s.bio)+'</p>':'')
+  +'<div class="lpacts">'
+  +'<button class="cta gold" onclick="lpSeguir(\''+s.id+'\')">'+(seg?'Seguindo ✓':'Seguir')+'</button>'
+  +'<button class="ghost" onclick="lpMensagem(\''+s.id+'\')">💬 Mensagem</button>'
+  +'<button class="ghost" onclick="lpGorjeta(\''+s.id+'\')">💛 Gorjeta</button>'
+  +'</div>'
+  +(live?'<button class="cta" onclick="closeSheet();'+live.acao+'">🔴 Assistir à live agora</button>':'')
+  +'<div class="lpinfo">'
+  +'<div><b>'+st.media+' ⭐</b><span>'+st.opinioes+' opiniões</span></div>'
+  +'<div><b>'+esc(st.envio)+'</b><span>tempo médio de envio</span></div>'
+  +'<div><b>'+(st.vendido?st.vendido.toLocaleString('pt-BR'):'—')+'</b><span>total vendido</span></div>'
+  +'</div>'
+  +(typeof socialLinksHTML==='function'?socialLinksHTML(s.social):'')
+  +(s.aceitaAfiliados?'<button class="cta gold" onclick="abrirAfiliado(\''+s.id+'\')">🤝 Quero vender como afiliado (sem estoque)</button>':'')
+  +'<div class="lpabas" role="tablist">'+aba('loja','Loja')+aba('diretos','Diretos')+aba('opinioes','Opiniões')+aba('clipes','Clipes')+'</div>'
+  +'<div class="lpcorpo">'+corpo+'</div>';
+ if(pg)pg.scrollTop=scroll;
+ const inp=$('lpBusca');
+ if(inp&&lpBusca&&document.activeElement!==inp){inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length);}
+}
+/* Tocar no nome/avatar da loja abre a folha rápida; fora da live,
+   os cartões de loja abrem a página completa. */
+abrirPerfilLoja=function(sid){
+ if(curLive){lpFolha(sid);return;}
+ abrirPaginaLoja(sid);
+};
+abrirLojaForaLive=function(sid){abrirPaginaLoja(sid);};
 </script>
 </body>
 </html>
