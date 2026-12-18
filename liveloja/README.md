@@ -707,3 +707,25 @@ Segunda auditoria (fluxos JavaScript) aplicada no mesmo dia:
 - **Dados salvos:** tipo errado no armazenamento local não derruba mais pedaços do app; métricas fecham sessão aberta antiga e têm teto de 12h por sessão.
 
 Limite que continua: sem backend com autenticação, o diretório de lives ainda é público — as travas acima são interinas. Antes de divulgar para todo mundo, ligar o Supabase (contas oficiais, conferência e patrocinado confirmado pelo servidor).
+
+## Banco de dados (Supabase) — ordem de execução
+
+Nada foi executado em conta real ainda. Quando o projeto Supabase da
+LiveLoja for criado (login do dono), rodar no SQL Editor **nesta ordem**:
+
+1. `supabase/00-base.sql` — usuários/papéis, lojas, produtos, lives,
+   pedidos e métricas, com RLS (vitrine pública lê; dono escreve;
+   pedido/métrica só o backend grava após pagamento confirmado).
+2. `supabase/verificacao-vendedores.sql` — documento + foto do rosto
+   (bucket privado; só o dono lê/aprova). Trocar o e-mail do dono na
+   linha indicada dentro do arquivo.
+3. `supabase/rastreio-vendas.sql` — afiliados, seguidores e registro de
+   vendas/comissões (usa `is_liveloja_admin()` do passo 2).
+4. `supabase/confianca-pedidos.sql` — conta de recebimento, pedidos com
+   retenção, prova de envio, avaliação e punições.
+5. `supabase/patrocinio.sql` — planos e patrocínios (Impulsionar).
+
+Regras: nunca colocar chave `service_role` nem senha no site/chat; no
+site só URL + chave anon (pública), com RLS ligado. Pedido de verdade só
+nasce depois do webhook do gateway confirmar o pagamento — sem gateway,
+o site registra só interesse, sem criar pedido nem cobrar nada.

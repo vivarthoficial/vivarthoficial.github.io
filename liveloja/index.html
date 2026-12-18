@@ -857,6 +857,14 @@ html[data-theme="dark"] .conta-toggle input{background:#444}
 html[data-theme="dark"] .ll-seg{background:#222}
 html[data-theme="dark"] .ll-seg button{color:#aaa}
 html[data-theme="dark"] .ll-seg button.sel{background:#fff;color:#000}
+/* contraste no tema branco: texto claro inline vira escuro fora do palco */
+html[data-theme="light"] .page [style*="color:#fff"],html[data-theme="light"] .page [style*="color: #fff"],
+html[data-theme="light"] #sheetBody [style*="color:#fff"],html[data-theme="light"] #sheetBody [style*="color: #fff"]{color:#111!important}
+html[data-theme="light"] .page [style*="color:#ffe9a8"],html[data-theme="light"] #sheetBody [style*="color:#ffe9a8"]{color:#8a6d00!important}
+html[data-theme="light"] .page [style*="color:#7ee787"],html[data-theme="light"] #sheetBody [style*="color:#7ee787"]{color:#137333!important}
+html[data-theme="light"] .page [style*="color:#ffb3c0"],html[data-theme="light"] #sheetBody [style*="color:#ffb3c0"]{color:#b3261e!important}
+#filtroAtivo{display:none;align-items:center;gap:8px;margin:0 0 10px;font-size:13.5px;font-weight:700}
+#filtroAtivo button{border:1px solid var(--line,#ddd);background:var(--card,#fff);color:inherit;border-radius:999px;padding:6px 12px;font-weight:800;cursor:pointer}
 </style>
 </head>
 <body>
@@ -905,6 +913,7 @@ html[data-theme="dark"] .ll-seg button.sel{background:#fff;color:#000}
       <button data-alcf="estado" onclick="setAlcFiltro('estado')">Meu estado</button>
       <button data-alcf="brasil" onclick="setAlcFiltro('brasil')">Brasil inteiro</button>
     </div>
+    <div id="filtroAtivo" role="status"></div>
     <div class="grid" id="gridReal"></div>
     <div id="semReal"></div>
     <div class="grid" id="grid"></div>
@@ -1104,11 +1113,11 @@ html[data-theme="dark"] .ll-seg button.sel{background:#fff;color:#000}
     <button class="menurow" onclick="go('atividade')"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-2-1.6L14 21l-2-1.6L10 21l-2-1.6L6 21Z"/><path d="M9 8h6M9 12h6"/></svg>Meus pedidos<span>Compras feitas nas lives</span></div>›</button>
     <button class="menurow" onclick="verSeguindo()"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12.6 12 21l-8.5-8.4A5.2 5.2 0 0 1 12 6.2a5.2 5.2 0 0 1 8.5 6.4Z"/></svg>Lojas que sigo<span id="seguindoQtd">Nenhuma ainda</span></div>›</button>
     <button class="menurow" onclick="abrirVender()"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="8.5"/></svg>Vender ao vivo<span>Abra a live da sua loja</span></div>›</button>
-    <button class="menurow" onclick="abrirPainelDono()"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 11.6 2.1 2.1L15.4 9.4"/></svg>Painel do dono<span>Verificar vendedores: documento e foto do rosto</span></div>›</button>
+    <button class="menurow" id="menuPainelDono" onclick="abrirPainelDono()"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 11.6 2.1 2.1L15.4 9.4"/></svg>Painel do dono<span>Verificar vendedores: documento e foto do rosto</span></div>›</button>
     <div class="sec" id="sec-indicacao"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>Indique e ganhe comissão</h2></div>
     <div class="card"><div id="indicacaoBox"></div></div>
     <div class="sec" id="sec-saldo"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6.5" width="18" height="12" rx="3"/><path d="M16.5 12.5h.01M3 10h18"/></svg>Saldo LiveLoja</h2></div>
-    <div class="card">
+    <div class="card" id="cardSaldo">
       <div class="row"><span>Saldo reservado na conta</span><b id="saldoValor">R$ 0,00</b></div>
       <p style="color:var(--mut);font-size:13.5px;line-height:1.5;margin-top:8px">O saldo LiveLoja será ativado junto com o pagamento oficial. Até lá, nenhum valor é cobrado nesta tela.</p>
       <label style="display:block;margin-top:16px">Forma de pagamento preferida</label>
@@ -1387,6 +1396,8 @@ function renderTiles(){
  $('tiles').innerHTML=tiles.map(t=>
   `<button class="tile ${filtro===t.id?'sel':''} ${t.light?'light':''}" onclick="setFiltro('${t.id}')" aria-pressed="${filtro===t.id}">${t.name}</button>`).join('');
 }
+function limparFiltro(){filtro='para-voce';const b=$('busca');if(b)b.value='';renderTiles();renderHome();}
+function mostrarFiltroAtivo(){const el=$('filtroAtivo');if(!el)return;const q=($('busca')&&$('busca').value||'').trim();const cat=CATS.find(c=>c.id===filtro);const nome=cat?cat.name:(filtro==='seguindo'?'Seguindo':'');if(nome||q){el.style.display='flex';el.innerHTML='<span>🔎 '+(nome?'Categoria: '+nome:'')+(nome&&q?' · ':'')+(q?'Busca: “'+q.replace(/</g,'&lt;')+'”':'')+'</span><button onclick="limparFiltro()">Limpar filtro ✕</button>';}else{el.style.display='none';el.innerHTML='';}}
 function setFiltro(id){if(id==='todas'){go('categorias');return;}if(id==='favoritos'){go('atividade');return;}filtro=id;renderTiles();renderHome();}
 function storeOf(l){return stores.find(s=>s.id===l.store)}
 function renderHome(){
@@ -1409,6 +1420,7 @@ function renderHome(){
    <h3>${esc(l.title)}</h3>
    <p><b>${esc(catName(s.cat))}</b>${seguindo.includes(s.id)?' · seguindo':''} · ${esc(p.name)} · ${s.products.length>1?'a partir de '+BRL(Math.min(...s.products.map(x=>x.price))):BRL(p.price)}</p>
   </button>`}).join('');
+ mostrarFiltroAtivo();
  $('semResultado').innerHTML=list.length?'':`<div class="empty">${
    filtro==='seguindo'?'Você ainda não segue nenhuma loja.<br>Entre numa live e toque em <b>Seguir</b>.':
    'Nenhuma live encontrada aqui.<br>Tente outra categoria ou busca.'}</div>`;
@@ -1420,7 +1432,7 @@ function renderHome(){
 function renderCats(){
  $('catgrid').innerHTML=CATS.map(c=>{
   let esp=0,tem=false;
-  try{realLives.forEach(info=>{if(info.store&&info.store.cat===c.id){tem=true;esp+=Math.max(0,+info.viewers||0);}});}catch(e){}
+  try{realLives.forEach(info=>{if(info.store&&info.store.cat===c.id){tem=true;esp+=Math.max(0,+info.viewers||0);}});lives.forEach(l=>{const st=storeOf(l);if(st&&st.cat===c.id){tem=true;esp+=Math.max(0,+l.viewers||0);}});}catch(e){}
   return `<button class="catcard" onclick="filtro='${c.id}';renderTiles();renderHome();go('inicio')">
    <b>${c.name}</b>${catImg(c.id)}
    <span class="catview ${tem?'on':''}">${tem?'<span class="dot"></span>'+esp.toLocaleString('pt-BR')+' espectador'+(esp===1?'':'es'):'Sem live agora'}</span></button>`}).join('');
@@ -2674,7 +2686,10 @@ async function enviarVerificacaoVendedor(){
 }
 /* ===== Painel do dono: conferir documento e rosto, aprovar/recusar ===== */
 let dpToken=sessionStorage.getItem('liveloja-dono-token')||'';
+function temCadastroLocal(){const a=account();return !!((a.name&&a.email)||minhaLoja||store('liveloja-vendedor',null)||store('liveloja-comprador',null));}
+function aplicarTravaDono(){const ok=temCadastroLocal();const m=$('menuPainelDono');if(m)m.style.display=ok?'':'none';const sec=$('sec-saldo');if(sec)sec.style.display=ok?'':'none';const card=$('cardSaldo');if(card)card.style.display=ok?'':'none';}
 function abrirPainelDono(){
+ if(!temCadastroLocal()){toast('Faça seu cadastro primeiro para acessar o painel do dono.');go('conta');return;}
  closeSheet();
  $('donoPanel').classList.add('on');
  document.querySelectorAll('#donoPanel .logoimg-t').forEach(i=>i.src=LOGO_T);
@@ -2886,7 +2901,7 @@ function go(v){
  if(pg&&v!=='inicio')pg.scrollTop=0;
  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('sel',b.dataset.nav===v));
  if(v==='atividade'){renderOrders();renderAvisos();}
- if(v==='conta')loadAccount();
+ if(v==='conta'){loadAccount();aplicarTravaDono();}
  if(v==='inicio')renderHome();
  if(v==='vender')renderVender();
 }
@@ -4043,7 +4058,7 @@ function abrirAfiliado(lojaFoco){
     <div class="pr"><b>${BRL(p.price)}</b><br><button class="mini" onclick="toggleAfiliadoProd('${s.id}','${p.id}')">${!on?'Pedir autorização à loja':(e.status==='pendente'?'⏳ Aguardando a loja':(e.status==='recusado'?'Pedir de novo':'Tirar'))}</button></div></div>`;}).join('')}
   <button class="cta gold" onclick="abrirLiveAfiliado(false)">🔴 Abrir minha live de afiliado </button>
   <button class="ghost" onclick="abrirLiveAfiliado(true)">🎥 Abrir live de afiliado com câmera</button>
-  <p class="note">LiveLoja: comissão , nenhum dinheiro de verdade. Na operação oficial, a comissão libera depois da entrega e cai na sua conta/Pix no mesmo CPF. Maior de 18 anos.</p>
+  <p class="note">LiveLoja: a comissão da plataforma ainda está a definir e nenhum dinheiro de verdade é movimentado nesta versão. Na operação oficial, a comissão libera depois da entrega e cai na sua conta/Pix no mesmo CPF. Maior de 18 anos.</p>
   <button class="ghost" onclick="closeSheet()">Voltar</button>`;
  $('sheetWrap').classList.add('on');
 }
@@ -4577,8 +4592,11 @@ function editarPerfilAfiliado(){
 }
 function salvarPerfilAfiliado(){
  const a=afiliadoState();
+ const nomeAf=$('afpNome').value.trim();
+ if(nomeAf.length<2){toast('Escreva seu nome de apresentador para salvar o perfil.');return;}
  const nasc=($('afpNasc')||{}).value||'';
- if(nasc){if(!maiorDeIdade(nasc)){toast('Afiliado precisa ter 18 anos ou mais.');return;}a.nascimento=nasc;}
+ if(!nasc){toast('Informe sua data de nascimento (afiliado é 18+).');return;}
+ if(!maiorDeIdade(nasc)){toast('Afiliado precisa ter 18 anos ou mais.');return;}a.nascimento=nasc;
  const cpfAf=(($('afpCpf')||{}).value||'').trim();
  if(cpfAf){if(!cpfValido(cpfAf)){toast('Confira o CPF: número inválido.');return;}a.documentoOk=true;}
  a.nome=$('afpNome').value.trim().slice(0,40);
@@ -5491,9 +5509,9 @@ showSheet=function(){
   <div class="row"><span>Frete</span><b>calculado no pagamento oficial</b></div>
   <div class="row" style="border:0"><span>Total do produto</span><b>${BRL(p.price)}</b></div>
   <p class="note">🛡️ <b>Compra protegida:</b> no pagamento oficial, o valor fica retido na LiveLoja, a loja envia com prova (foto/vídeo), você avalia em 48h e o pagamento só é liberado <b>7 dias depois da entrega confirmada</b>, na conta/Pix do mesmo titular.</p>
-  <p class="note">◆ <b>Pix e cartão</b> serão cobrados na tela oficial do gateway. A ativação do pagamento ainda está pendente: ao registrar o pedido agora, <b>nenhum valor é cobrado</b>.</p>
+  <p class="note">◆ <b>Pix e cartão</b> serão cobrados na tela oficial do gateway. A ativação do pagamento ainda está pendente: ao deixar seu interesse agora, <b>nenhum pedido é criado e nenhum valor é cobrado</b>.</p>
   <div class="sheetCta">
-   <button class="cta" style="margin-top:0" onclick="confirmBuy()">Registrar pedido · ${BRL(p.price)}</button>
+   <button class="cta" style="margin-top:0" onclick="confirmBuy()">Pagamento em ativação · quero ser avisado</button>
    <button class="ghost" onclick="closeSheet()">${curLive?'Voltar para a live':'Voltar'}</button>
   </div>`;
  $('sheetWrap').classList.add('on','paying');document.body.classList.add('paying');
@@ -5512,21 +5530,12 @@ confirmBuy=function(){
  if(restam!=null&&restam<=0){toast('Este produto esgotou nesta live.');return;}
  llComprando=true;setTimeout(()=>{llComprando=false;},3000);
  const cupom=couponPayload({code:(($('buyCoupon')||{}).value||buyDraft.coupon||'')}).code;
- const ordersRaw=store('liveloja-pedidos',[]);const orders=Array.isArray(ordersRaw)?ordersRaw:[];
- const numero='LL-'+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,5).toUpperCase();
- orders.unshift({n:numero,store:p.lojaOrigem||compra.store.name,product:p.name,price:p.price,...(cupom?{coupon:cupom}:{}),
-  pay:'Aguardando pagamento oficial',date:new Date().toLocaleString('pt-BR'),
-  status:'Aguardando ativação do pagamento · nenhum valor cobrado'});
- save('liveloja-pedidos',orders);
- const reg=registrarVenda(compra,numero,'Aguardando pagamento oficial');
- if(reg){const todos=registroVendas();const item=todos.find(r=>r.id===numero);
-  if(item){item.status='Aguardando pagamento · comissão prevista, libera após a entrega';save('liveloja-registro-vendas',todos);}}
- if(curLive&&curLive.real&&!curLive.host)
-  mqPub(TOPIC+'/orders/'+curLive.code,{from:myId,buyer:nome.split(' ')[0],product:p.name,productId:prodKey(p),price:p.price,coupon:cupom,afiliado:curLive.afiliado?curLive.afiliado.nome:'',comissaoAfiliado:p.lojaOrigem?(p.comissao||0):0,lojaOrigem:p.lojaOrigem||''});
- if(curLive){curLive.soldCounts=curLive.soldCounts||{};curLive.soldCounts[prodKey(p)]=vendidosDe(p)+1;renderPin();}
+ const interesses=store('liveloja-interesses',[]);const lista=Array.isArray(interesses)?interesses:[];
+ lista.unshift({store:p.lojaOrigem||compra.store.name,product:p.name,price:p.price,...(cupom?{coupon:cupom}:{}),
+  date:new Date().toLocaleString('pt-BR'),status:'Interesse registrado · aguardando ativação do pagamento'});
+ save('liveloja-interesses',lista.slice(0,50));
  closeSheet();renderOrders();renderAvisos();
- toast('✅ Pedido '+numero+' registrado'+(cupom?' com cupom '+cupom:'')+'. Nenhum valor foi cobrado.');
- if(curLive)pushChat('LiveLoja','🧾 Pedido '+numero+' registrado · aguardando pagamento oficial.');
+ toast('🔔 Interesse registrado! Avisamos quando o pagamento abrir. Nenhum pedido foi criado e nada foi cobrado.');
 };
 
 /* --- Agenda, lembretes e roteiro (estudo de live commerce) --- */
@@ -7187,6 +7196,24 @@ document.querySelectorAll('#nav button').forEach(function(b){
   setTimeout(function(){b.classList.remove('tap')},460);
  });
 });
+</script>
+<script>
+/* voltar interno consistente + folha sempre abre no topo */
+(function(){
+  var atual='inicio';
+  var goOrig=window.go;
+  window.go=function(v){atual=v;try{history.pushState({llView:v},'', '#'+v);}catch(e){}goOrig(v);};
+  window.addEventListener('popstate',function(e){
+    var v=(e.state&&e.state.llView)||(location.hash||'').slice(1)||'inicio';
+    if(document.getElementById('v-'+v)){atual=v;goOrig(v);}
+  });
+  var sheet=document.getElementById('sheetWrap');
+  if(sheet&&window.MutationObserver){
+    new MutationObserver(function(){
+      if(sheet.classList.contains('on')){sheet.scrollTop=0;var b=document.getElementById('sheetBody');if(b)b.scrollTop=0;}
+    }).observe(sheet,{attributes:true,attributeFilter:['class']});
+  }
+})();
 </script>
 </body>
 </html>
