@@ -899,6 +899,12 @@ html[data-theme="dark"] .ll-seg button.sel{background:#fff;color:#000}
     <div id="liveSummary"></div>
     <div class="tiles" id="tiles"></div>
     <div class="sec"><h2><span class="livedot"></span>Ao vivo agora</h2></div>
+    <div class="chips" id="alcFiltro" style="margin:0 0 10px">
+      <button data-alcf="todas" class="sel" onclick="setAlcFiltro('todas')">Todas</button>
+      <button data-alcf="cidade" onclick="setAlcFiltro('cidade')">📍 Minha cidade</button>
+      <button data-alcf="estado" onclick="setAlcFiltro('estado')">Meu estado</button>
+      <button data-alcf="brasil" onclick="setAlcFiltro('brasil')">Brasil inteiro</button>
+    </div>
     <div class="grid" id="gridReal"></div>
     <div id="semReal"></div>
     <div class="grid" id="grid"></div>
@@ -985,6 +991,17 @@ html[data-theme="dark"] .ll-seg button.sel{background:#fff;color:#000}
       <div class="prodpick" id="prodPick"></div>
       <p class="selcount" id="selCount"></p>
       <label>Título da live (opcional)</label><input id="sTitle" placeholder="Ex.: Novidades de hoje ao vivo">
+      <label>Para onde vai sua live?</label>
+      <div class="seg" id="alcSeg">
+        <button id="alcCidade" onclick="setAlcance('cidade')">Minha cidade</button>
+        <button id="alcEstado" onclick="setAlcance('estado')">Meu estado</button>
+        <button id="alcBrasil" onclick="setAlcance('brasil')">Brasil inteiro</button>
+      </div>
+      <div class="sfgrid2" style="display:grid;grid-template-columns:1fr 90px;gap:8px;margin-top:8px">
+        <input id="sCidade" placeholder="Sua cidade (ex.: Joinville)" oninput="salvarAlcance()">
+        <input id="sUf" placeholder="UF" maxlength="2" style="text-transform:uppercase" oninput="salvarAlcance()">
+      </div>
+      <p class="note" id="alcNota"></p>
       <label>Câmera da live</label>
       <div class="seg" id="camSeg">
         <button id="camFrente" onclick="setCamFacing('user')">Câmera da frente</button>
@@ -2200,12 +2217,20 @@ function setCamFacing(f,silent){
  if(b)b.classList.toggle('sel',camFacing==='environment');
  if(!silent)toast(camFacing==='environment'?'📷 Câmera de trás (melhor qualidade)':'🤳 Câmera da frente');
 }
+let alcanceLive=store('liveloja-alcance',{tipo:'brasil',cidade:'',uf:''});
+let alcFiltro='todas';
+function alcanceTexto(a){if(!a||a.tipo==='brasil')return 'Brasil inteiro';if(a.tipo==='estado')return 'Só '+(a.uf||'meu estado');return 'Só '+(a.cidade||'minha cidade')+(a.uf?'/'+a.uf:'');}
+function setAlcance(t){alcanceLive.tipo=t;salvarAlcance();}
+function salvarAlcance(){const c=$('sCidade'),u=$('sUf');if(c)alcanceLive.cidade=c.value.trim();if(u)alcanceLive.uf=u.value.trim().toUpperCase();save('liveloja-alcance',alcanceLive);
+ ['cidade','estado','brasil'].forEach(t=>{const b=$('alc'+t[0].toUpperCase()+t.slice(1));if(b)b.classList.toggle('sel',alcanceLive.tipo===t);});
+ const n=$('alcNota');if(n)n.textContent=alcanceLive.tipo==='brasil'?'Sua live aparece para todo o Brasil.':('Sua live aparece para quem está em: '+alcanceTexto(alcanceLive)+'. Quem receber seu link também entra.');}
+function setAlcFiltro(f){alcFiltro=f;document.querySelectorAll('#alcFiltro button').forEach(b=>b.classList.toggle('sel',b.dataset.alcf===f));renderReal();}
 async function abrirLiveLoja(){
  if(!minhaLoja||lojaSelId!==minhaLoja.id){toast('Cadastre sua loja para vender na sua live 🏪');const c=$('cadastroLoja');if(c)c.style.display='block';return;}
  const s=lojaAtual(),sel=selecaoAtual();
  const produtos=s.products.filter(p=>sel.includes(p.id));
  if(!produtos.length){toast('Escolha pelo menos 1 produto para a live 🙂');return;}
- const lojaLive={...s,products:produtos,catalog:s.products};
+ salvarAlcance();const lojaLive={...s,products:produtos,catalog:s.products,alcance:{...alcanceLive}};
  const title=$('sTitle').value.trim()||s.name+' ao vivo';
  await startHostLive(lojaLive,title,camFacing);
 }
@@ -2998,12 +3023,12 @@ function cleanInfo(m,code){
   soldCounts:(()=>{const o={};const src=(m.soldCounts&&typeof m.soldCounts==='object')?m.soldCounts:{};for(const k of Object.keys(src).slice(0,60))o[String(k).slice(0,90)]=Math.min(100000,Math.max(0,+src[k]|0));return o;})(),
   store:{id:(()=>{const id=String(st.id||('real-'+code)).replace(/[^a-zA-Z0-9_-]/g,'').slice(0,40)||('real-'+code);return (id==='vivarth'||id==='minha-loja'||id.startsWith('vitrine-'))?('real-'+code):id;})(),
    name:String(st.name||'Loja').slice(0,60)+((String(st.id||'')==='vivarth'||String(st.id||'')==='minha-loja'||String(st.id||'').startsWith('vitrine-'))?' · live externa':''),cat:CATS.some(c=>c.id===st.cat)?st.cat:'beleza',
-   emoji:[...String(st.emoji||'🛍️')].slice(0,2).join(''),color:hexOk(st.color),demo:false,afiliado:!!st.afiliado,...(imgOk(st.logo)?{logo:imgOk(st.logo)}:{}),products}};
+   emoji:[...String(st.emoji||'🛍️')].slice(0,2).join(''),color:hexOk(st.color),demo:false,afiliado:!!st.afiliado,alcance:(st.alcance&&['cidade','estado','brasil'].includes(st.alcance.tipo)?{tipo:st.alcance.tipo,cidade:String(st.alcance.cidade||'').slice(0,40),uf:String(st.alcance.uf||'').slice(0,2).toUpperCase()}:null),...(imgOk(st.logo)?{logo:imgOk(st.logo)}:{}),products}};
 }
 function pruneReal(){const now=Date.now();for(const[k,v]of realLives)if(now-v.seen>16000)realLives.delete(k);}
 function renderReal(){
  const g=$('gridReal');if(!g)return;pruneReal();
- const list=[...realLives.values()].sort((a,b)=>b.seen-a.seen);
+ const list=[...realLives.values()].filter(info=>alcFiltro==='todas'||((info.store.alcance&&info.store.alcance.tipo)||'brasil')===alcFiltro).sort((a,b)=>b.seen-a.seen);
  g.innerHTML=list.map(info=>{const s=info.store,p=s.products[info.prod];return `
   <button class="livecard" onclick="abrirLiveReal('${info.code}')">
    <span class="who"><span class="av" style="background:${p.bg}">${avatarHTML(s)}</span>${esc(s.name)} <span class="realbadge"></span></span>
@@ -3013,7 +3038,7 @@ function renderReal(){
      <span class="fmt">${info.flash?'Oferta agora':'Câmera ao vivo'}</span>
    </span>
    <h3>${esc(info.title)}</h3>
-   <p><b>${esc(catName(s.cat))}</b> · ${esc(p.name)} · ${BRL(p.price)}</p>
+   <p><b>${esc(catName(s.cat))}</b> · ${esc(p.name)} · ${BRL(p.price)}</p><p>📍 ${esc(alcanceTexto(s.alcance))}</p>
   </button>`}).join('');
  $('semReal').innerHTML=list.length?'':'<div class="empty" style="padding:20px 16px 8px">Nenhuma live agora.<br>Quando uma loja abrir uma live, ela aparece aqui sozinha — sem código, é só tocar e assistir.</div>';
 }
@@ -3330,7 +3355,7 @@ document.addEventListener('visibilitychange',async()=>{
 function hostInfo(){
  const s=storeOf(curLive);
  return{code:host.code,ts:Date.now(),title:host.title,phase:host.phase||'live',startsAt:host.startsAt||0,liveStartedAt:host.liveStartedAt||0,sessionId:host.sessionId||'',prod:curLive.prod,viewers:curLive.viewers,likes:host.likes,afiliado:host.afiliado||null,prev:(curLive.prev&&graceActive(curLive.prev,Date.now())?{idx:curLive.prev.idx,expiresAt:curLive.prev.expiresAt}:null),liveCoupon:host.liveCoupon||null,flash:(host.flash&&host.flash.endsAt>Date.now())?host.flash:null,pinned:host.pinned||null,soldCounts:curLive.soldCounts||{},
-  store:{id:s.id,name:s.name,cat:s.cat,emoji:s.emoji,color:s.color,afiliado:!!s.afiliado,
+  store:{id:s.id,name:s.name,cat:s.cat,emoji:s.emoji,color:s.color,afiliado:!!s.afiliado,alcance:s.alcance||host.store.alcance||null,
    ...(imgOk(s.logo)?{logo:s.logo}:{}),products:s.products.map(p=>({id:p.id||'',name:p.name,price:p.price,emoji:p.emoji,bg:p.bg,tipo:p.tipo||'',variacoes:p.variacoes||'',palavras:p.palavras||'',...(p.lojaOrigem?{lojaOrigem:p.lojaOrigem,lojaOrigemId:p.lojaOrigemId||'',comissao:p.comissao||0,temProduto:!!p.temProduto}:{}),notas:p.notas||'',...(p.video?{video:p.video}:{}),...(p.fotos?{fotos:p.fotos}:{}),...(p.stock!=null?{stock:+p.stock|0}:{}),...(imgOk(p.img)?{img:p.img}:{})}))}};
 }
 function announceLive(){if(!host)return;const info=hostInfo();
@@ -7133,7 +7158,7 @@ abrirPreferenciasConta=function(){
 };
 const _abrirAjudaRef=abrirAjudaConta;
 abrirAjudaConta=function(tipo){_abrirAjudaRef(tipo);llSheetTitulo();};
-try{renderCats();llAtividade('compras');}catch(e){}
+try{renderCats();llAtividade('compras');const _ac=$('sCidade'),_au=$('sUf');if(_ac)_ac.value=alcanceLive.cidade||'';if(_au)_au.value=alcanceLive.uf||'';salvarAlcance();}catch(e){}
 </script>
 <script>
 document.querySelectorAll('#nav button').forEach(function(b){
