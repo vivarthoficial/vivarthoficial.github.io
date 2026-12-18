@@ -1004,6 +1004,32 @@ html[data-theme="dark"] .lpmenu .ic{background:#262626}
 .lpmenu .ic.perigo{background:#e8112d;color:#fff}
 .lpmenu .chev{margin-left:auto;color:var(--mut);font-size:19px}
 .lpmenu small{display:block;color:var(--mut);font-size:12.5px;font-weight:400;margin-top:1px}
+/* Chat direto com a loja, com trava anti-contato (18/12/2026) */
+.lpchathead{display:flex;align-items:center;gap:11px}
+.lpchatback{width:38px;height:38px;border-radius:50%;background:#f1f1f1;display:grid;place-items:center;flex:none}
+html[data-theme="dark"] .lpchatback{background:#262626}
+.lpchatback svg{width:19px;height:19px}
+.lpchatwho{flex:1;min-width:0;display:flex;align-items:center;gap:11px;text-align:left}
+.lpchatav{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:21px;overflow:hidden;flex:none;background:#222}
+.lpchatav img{width:100%;height:100%;object-fit:cover}
+.lpchatwho .nm{font-weight:900;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lpchatwho .sb{color:var(--mut);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lpchatwarn{margin:13px 0 0;background:#fff7d6;border:1px solid #e6c34d;color:#6b5500;border-radius:12px;padding:9px 12px;font-size:13px;font-weight:700;line-height:1.45}
+html[data-theme="dark"] .lpchatwarn{background:#2a2303;border-color:#6b5500;color:#ffe9a8}
+.lpchatmsgs{margin-top:12px;display:flex;flex-direction:column;gap:8px;max-height:42dvh;overflow-y:auto;padding:2px;scrollbar-width:thin}
+.lpbolha{max-width:82%;padding:10px 13px;border-radius:16px;font-size:14.5px;line-height:1.45;word-break:break-word;white-space:pre-wrap}
+.lpbolha.eu{align-self:flex-end;background:var(--gold,#ffd60a);color:#000;border-bottom-right-radius:5px}
+.lpbolha.loja{align-self:flex-start;background:#f1f1f1;color:#111;border-bottom-left-radius:5px}
+html[data-theme="dark"] .lpbolha.loja{background:#262626;color:#fff}
+.lpbolha small{display:block;font-size:11px;opacity:.65;margin-top:4px;text-align:right}
+.lpchatvazio{text-align:center;color:var(--mut);padding:26px 18px;font-size:14px;line-height:1.55}
+.lpchatalert{display:none;margin-top:10px;background:#fde8ea;border:1px solid #e8112d;color:#8f0a1f;border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:700;line-height:1.45}
+html[data-theme="dark"] .lpchatalert{background:#2b0a10;color:#ffb3c0}
+.lpchatalert.on{display:block}
+.lpchatbar{display:flex;gap:9px;margin-top:12px;align-items:center}
+.lpchatbar input{flex:1;min-width:0;border-radius:999px;padding:13px 16px;font-size:15px;border:1px solid var(--line);color:inherit}
+.lpchatsend{width:48px;height:48px;border-radius:50%;background:var(--gold,#ffd60a);color:#000;display:grid;place-items:center;flex:none}
+.lpchatsend svg{width:21px;height:21px}
 </style>
 </head>
 <body>
@@ -7455,9 +7481,134 @@ function lpSeguir(sid){
  if($('sheetWrap').classList.contains('on'))lpFolha(sid);
  else if(lpSid===sid)renderPaginaLoja();
 }
+/* ===== Chat direto com a loja, com trava anti-contato (18/12/2026) =====
+   Vale para os dois lados: nada de telefone, e-mail, link ou rede social
+   para falar fora do aplicativo. Conversa normal de produto (tamanho,
+   preço, quantidade, prazo) passa. */
+/*CHAT-TRAVA-START*/
+function llContatoProibido(texto){
+ const t=String(texto||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ if(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/.test(t))return'e-mail';
+ if(/\b(gmail|hotmail|outlook|yahoo|icloud|bol|uol)\b/.test(t))return'e-mail';
+ if(/\barroba\b/.test(t)&&/\bponto\b/.test(t))return'e-mail';
+ if(/https?:\/\//.test(t)||/\bwww\./.test(t))return'link';
+ if(/\b[a-z0-9-]+\.(com|br|net|org|io|me|link|shop|store|online|site|app|xyz)\b/.test(t))return'link';
+ if(/\b(bit\.ly|tinyurl|wa\.me|t\.me|linktr\.ee|goo\.gl|encurtador)\b/.test(t))return'link';
+ if(/@[a-z0-9._]{2,}/.test(t))return'rede social';
+ const frases=['whatsapp','whats','zap','telegram','instagram','insta','facebook','tiktok','tik tok',
+  'direct','messenger','snapchat','twitter','kwai','chama no','chamar no','me chama','fala comigo no',
+  'fora do app','fora do aplicativo','fora daqui','meu numero','meu telefone','meu celular','meu email',
+  'meu e-mail','meu contato','seu numero','seu telefone','seu celular','seu email','seu e-mail','seu contato',
+  'passa o numero','passa seu numero','passa o telefone','passa o contato','chave pix','meu pix',
+  'me liga','te ligo','ligar pra voce','ligar para voce'];
+ for(const w of frases){
+  if(new RegExp('(^|[^a-z0-9])'+w.replace(/ /g,'\\s+')+'([^a-z0-9]|$)').test(t))return'contato fora do aplicativo';
+ }
+ /* Telefone/CPF/CNPJ/chave: sequência longa de dígitos, com ou sem
+    DDD, espaços, traços e parênteses. Tamanho/preço não bloqueia:
+    lista de tamanhos (38 40 42 44) e data (18.12.2026) passam. */
+ const runs=t.match(/\+?\d[\d\s().+-]*\d|\d/g)||[];
+ for(const r of runs){
+  const digitos=r.replace(/\D/g,'');
+  if(digitos.length<8)continue;
+  if(/^\d{2}[.\-]\d{2}[.\-]\d{4}$/.test(r.trim()))continue;
+  const grupos=r.split(/[^0-9]+/).filter(Boolean);
+  if(grupos.length>=2&&grupos.length<=5&&grupos.every(g=>g.length===2))continue;
+  return'número de telefone ou documento';
+ }
+ /* Número escrito por extenso: "nove oito sete seis cinco..." */
+ const nums={zero:1,um:1,uma:1,dois:1,duas:1,tres:1,quatro:1,cinco:1,seis:1,sete:1,oito:1,nove:1,meia:1};
+ const palavras=t.replace(/[^a-z\s]/g,' ').split(/\s+/).filter(Boolean);
+ let seguidos=0;
+ for(const p of palavras){
+  if(nums[p]){seguidos++;if(seguidos>=5)return'número de telefone';}
+  else if(p!=='e')seguidos=0;
+ }
+ return null;
+}
+/*CHAT-TRAVA-END*/
+function llChatMsgs(sid){
+ const todas=store('liveloja-chat-lojas',{});
+ return Array.isArray(todas[sid])?todas[sid]:[];
+}
+function llChatSalvar(sid,msgs){
+ const todas=store('liveloja-chat-lojas',{});
+ todas[sid]=msgs.slice(-200);save('liveloja-chat-lojas',todas);
+}
+function llChatHora(em){
+ try{return new Date(em).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});}catch(e){return'';}
+}
+function llChatRender(sid){
+ const box=$('lpChatMsgs');if(!box)return;
+ const msgs=llChatMsgs(sid);
+ box.innerHTML=msgs.length?msgs.map(m=>
+  '<div class="lpbolha '+(m.de==='eu'?'eu':'loja')+'">'+esc(m.texto)
+  +'<small>'+llChatHora(m.em)+'</small></div>').join('')
+  :'<div class="lpchatvazio">💬 Pergunte sobre tamanhos, pedidos, prazos e produtos.<br>A loja responde por aqui mesmo.</div>';
+ box.scrollTop=box.scrollHeight;
+}
 function lpMensagem(sid){
  const s=lpLoja(sid);if(!s)return;
- toast('💬 As mensagens com '+s.name+' abrem junto com as contas oficiais da LiveLoja.');
+ $('sheetBody').innerHTML=
+  '<div class="lpchathead">'
+  +'<button class="lpchatback" onclick="lpFolha(\''+s.id+'\')" aria-label="Voltar">'+LPICO.voltar+'</button>'
+  +'<button class="lpchatwho" onclick="abrirPaginaLoja(\''+s.id+'\')" aria-label="Ver perfil da loja">'
+  +lpAvatar(s,'lpchatav')
+  +'<span style="min-width:0"><span class="nm">'+esc(nomeTopoLoja(s))
+  +(lpVerificada(s)?'<span class="lpverif" title="Loja verificada">✓</span>':'')+'</span>'
+  +'<span class="sb" style="display:block">'+esc(s.name)+' · toque para ver o perfil</span></span>'
+  +'</button></div>'
+  +'<div class="lpchatwarn">🔒 Converse só por aqui. Não compartilhe telefone, e-mail ou redes sociais.</div>'
+  +'<div class="lpchatmsgs" id="lpChatMsgs"></div>'
+  +'<div class="lpchatalert" id="lpChatAlerta" role="alert"></div>'
+  +'<div class="lpchatbar">'
+  +'<input id="lpChatInput" aria-label="Mensagem para a loja" enterkeyhint="send" maxlength="600" '
+  +'placeholder="Mensagem para '+esc(s.name)+'… " '
+  +'onkeydown="if(event.key===\'Enter\')llEnviarChatLoja(\''+s.id+'\')">'
+  +'<button class="lpchatsend" onclick="llEnviarChatLoja(\''+s.id+'\')" aria-label="Enviar mensagem">'
+  +'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4 21.8 12 3.4 3.6l2.7 6.9L16 12l-9.9 1.5Z"/></svg>'
+  +'</button></div>';
+ $('sheetWrap').classList.add('on');
+ if(curLive){$('sheetWrap').classList.add('paying');document.body.classList.add('paying');}
+ const sh=$('sheet');if(sh)sh.scrollTop=0;
+ llChatRender(sid);
+ const inp=$('lpChatInput');if(inp)inp.focus();
+}
+function llEnviarChatLoja(sid){
+ const s=lpLoja(sid),inp=$('lpChatInput'),alerta=$('lpChatAlerta');
+ if(!s||!inp)return;
+ const texto=inp.value.trim();
+ if(!texto)return;
+ if(llContatoProibido(texto)){
+  if(alerta){
+   alerta.textContent='🔒 Por segurança, não é permitido compartilhar telefone, e-mail ou redes sociais. '
+    +'Sua mensagem não foi enviada. Apague o contato e converse só por aqui, sobre os produtos.';
+   alerta.classList.add('on');
+  }
+  inp.focus();
+  return;
+ }
+ if(alerta)alerta.classList.remove('on');
+ const msgs=llChatMsgs(sid);
+ msgs.push({de:'eu',texto:texto,em:new Date().toISOString()});
+ llChatSalvar(sid,msgs);
+ inp.value='';
+ llChatRender(sid);
+ inp.focus();
+ /* Loja de vitrine responde uma vez, sem fingir pessoa real. Loja real
+    responde de verdade quando o backend estiver ligado. */
+ if(s.vitrine&&!msgs.some(m=>m.de==='loja')){
+  setTimeout(()=>{
+   const atuais=llChatMsgs(sid);
+   if(atuais.some(m=>m.de==='loja'))return;
+   atuais.push({de:'loja',em:new Date().toISOString(),
+    texto:'Olá! Obrigado pela mensagem 💛 Esta é uma loja de vitrine da LiveLoja: '
+     +'respondemos por aqui mesmo, no horário comercial, assim que as contas oficiais abrirem. '
+     +'Pode perguntar sobre tamanhos, pedidos e prazos!'});
+   llChatSalvar(sid,atuais);
+   llChatRender(sid);
+  },900);
+ }
 }
 function lpGorjeta(sid){
  const s=lpLoja(sid);if(!s)return;
