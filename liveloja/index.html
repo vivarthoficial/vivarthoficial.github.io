@@ -123,20 +123,23 @@ h1{font-size:26px;margin:8px 0 4px}.sub{color:var(--mut);font-size:14px;margin-b
 .catcard .em{font-size:42px;display:block;margin-bottom:10px}
 .catcard b{font-size:16px;display:block}
 .catcard span{color:var(--mut);font-size:13px}
-#v-live{background:#000;z-index:40}
+#v-live{background:#000;z-index:40;color:#fff}
 .stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .stage .glow{position:absolute;width:135%;height:60%;border-radius:50%;filter:blur(72px);opacity:.55;animation:pulse 4s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.15);opacity:.8}}
 .stage .big{font-size:118px;z-index:1;filter:drop-shadow(0 18px 40px #000a);animation:float 3.5s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-14px) rotate(-3deg)}}
 .stage .ring{position:absolute;width:260px;height:260px;border:2px solid #ffffff33;border-radius:50%;animation:pulse 4s ease-in-out infinite}
-.liveTop{position:absolute;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;gap:9px;padding:calc(12px + env(safe-area-inset-top)) 14px 22px;background:linear-gradient(#000d,transparent)}
+.liveTop{position:absolute;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;gap:8px;padding:calc(12px + env(safe-area-inset-top)) 12px 26px;color:#fff;background:linear-gradient(#000e,#00000073 58%,transparent)}
+.liveWho{display:flex;align-items:center;gap:9px;flex:1;min-width:0;text-align:left;color:#fff;padding:4px 2px;border-radius:16px}
+.liveWho:active{background:#ffffff2b}
+.liveTop .av{width:42px;height:42px;font-size:20px;border:2px solid #ffffffd9;flex:none;box-shadow:0 2px 10px #0009}
 .liveTop .who{flex:1;min-width:0}
-.liveTop .who b{display:block;font-size:17px;font-weight:800;text-shadow:0 1px 6px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.liveTop .who span{font-size:12.5px;color:#e8e8e8;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 6px #000}
+.liveTop .who b{display:block;color:#fff;font-size:17px;font-weight:800;line-height:1.2;text-shadow:0 1px 3px #000,0 2px 10px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.liveTop .who>span{display:block;font-size:12.5px;color:#fff;opacity:.94;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px #000,0 2px 10px #000}
 .follow{background:var(--gold);color:#000;font-weight:900;border-radius:99px;padding:10px 18px;font-size:14px;flex:none}
 .follow.on{background:#ffffff40;color:#fff}
-.closeLive{width:44px;height:44px;border-radius:50%;background:transparent;font-size:20px;display:grid;place-items:center;flex:none;text-shadow:0 1px 6px #000}
+.closeLive{width:44px;height:44px;border-radius:50%;background:transparent;color:#fff;font-size:20px;display:grid;place-items:center;flex:none;text-shadow:0 1px 6px #000}
 .aovivo{background:var(--red);font-weight:800;font-size:12px;letter-spacing:1px;padding:5px 10px;border-radius:7px;display:inline-flex;gap:6px;align-items:center}
 .aovivo i{width:8px;height:8px;background:#fff;border-radius:50%;animation:blink 1.2s infinite}
 @keyframes blink{50%{opacity:.25}}
@@ -1283,8 +1286,10 @@ html[data-theme="dark"] .lpmenu .ic{background:#262626}
   <section class="view" id="v-live">
     <div class="stage" id="stage"></div>
     <div class="liveTop">
-      <span class="av" id="liveAv">✨</span>
-      <div class="who"><b id="liveStore"></b><span id="liveCat"></span></div>
+      <button class="liveWho" id="liveWho" onclick="abrirPerfilTopoLive()" aria-label="Ver perfil da loja">
+        <span class="av" id="liveAv">✨</span>
+        <span class="who"><b id="liveStore"></b><span id="liveCat"></span></span>
+      </button>
       <button class="follow" id="followBtn" onclick="toggleFollow()">Seguir</button>
       <span class="viewers2" id="liveViewers"></span>
       <button class="closeLive" onclick="fecharLive()" aria-label="Fechar live">⌄</button>
@@ -1538,6 +1543,13 @@ function limparFiltro(){filtro='para-voce';const b=$('busca');if(b)b.value='';re
 function mostrarFiltroAtivo(){const el=$('filtroAtivo');if(!el)return;const q=($('busca')&&$('busca').value||'').trim();const cat=CATS.find(c=>c.id===filtro);const nome=cat?cat.name:(filtro==='seguindo'?'Seguindo':'');if(nome||q){el.style.display='flex';el.innerHTML='<span>🔎 '+(nome?'Categoria: '+nome:'')+(nome&&q?' · ':'')+(q?'Busca: “'+q.replace(/</g,'&lt;')+'”':'')+'</span><button onclick="limparFiltro()">Limpar filtro ✕</button>';}else{el.style.display='none';el.innerHTML='';}}
 function setFiltro(id){if(id==='todas'){go('categorias');return;}if(id==='favoritos'){go('atividade');return;}filtro=id;renderTiles();renderHome();}
 function storeOf(l){return stores.find(s=>s.id===l.store)}
+/* Nome/@ da loja no topo da live: @ se a loja tiver um definido, senão o nome. */
+function nomeTopoLoja(s){if(!s)return'Loja';const a=String(s.arroba||s.handle||s.username||'').trim().replace(/^@/,'');return a?'@'+a:(s.name||'Loja');}
+function abrirPerfilTopoLive(){
+ if(!curLive)return;
+ if(curLive.afiliado){abrirPerfilAfiliado(curLive.afiliado.id||'meu-perfil');return;}
+ const s=storeOf(curLive);if(s)abrirPerfilLoja(s.id);
+}
 function renderHome(){
  renderLiveSummary();renderReal();
  const q=($('busca').value||'').trim().toLowerCase();
@@ -1606,7 +1618,7 @@ function renderLiveRoom(){
   $('stage').innerHTML=`<div class="glow" style="background:${s.color}"></div><div class="ring"></div><div class="big">${p.emoji}</div>`;
  }
  $('liveAv').innerHTML=avatarHTML(s);$('liveAv').style.background=p.bg;
- $('liveStore').innerHTML=esc(s.name)+(s.demo?' <span class="teste"></span>':'');
+ $('liveStore').innerHTML=esc(nomeTopoLoja(s))+(s.demo?' <span class="teste"></span>':'');
  $('liveCat').textContent=l.title||(catName(s.cat)+' · '+l.fmt);
  $('liveViewers').textContent='👁 '+l.viewers.toLocaleString('pt-BR');
  $('liveTitle').textContent=l.title;
@@ -3876,7 +3888,7 @@ function applyRemoteInfo(m){
  if(changed){
   const s=info.store,p=s.products[info.prod];
   $('liveAv').innerHTML=avatarHTML(s);$('liveAv').style.background=p.bg;
-  $('liveStore').textContent=s.name;$('liveCat').textContent=info.title;
+  $('liveStore').textContent=nomeTopoLoja(s);$('liveCat').textContent=info.title;
   $('liveTitle').textContent=info.title;renderCouponBanner();renderPinned();if(curLive.prev)ensurePrevTicker();if(curLive.flash)ensureFlashTicker();renderPin();
  }
 }
@@ -5939,7 +5951,7 @@ renderLiveRoom=function(){
  $('stage').style.background=`radial-gradient(120% 90% at 50% 20%,${p.bg},#000 78%)`;
  $('stage').innerHTML=`<div class="glow" style="background:${s.color}"></div><div class="ring"></div>${catImg(p.imgCat||s.cat,'catimg coverimg')}`;
  $('liveAv').innerHTML=catImg(s.cat);$('liveAv').style.background='#fff';
- $('liveStore').textContent=s.name;
+ $('liveStore').textContent=nomeTopoLoja(s);
  $('liveViewers').textContent='● AO VIVO';
  if(!curLive._entrou){curLive._entrou=true;$('likes').textContent='0';}
 };
