@@ -5506,7 +5506,8 @@ showSheet=function(){
   ${buyDraft.coupon?`<label>Cupom da live</label><input id="buyCoupon" value="${esc(buyDraft.coupon)}" placeholder="Código do cupom"><p class="note">🎟️ Cupom registrado no pedido; o desconto é conferido no pagamento oficial.</p>`:''}
   <label>CEP</label><input id="buyCep" autocomplete="postal-code" inputmode="numeric" placeholder="00000-000" value="${esc(a.cep||'')}">
   <div class="row"><span>Produto</span><b>${BRL(p.price)}</b></div>
-  <div class="row"><span>Frete</span><b>calculado no pagamento oficial</b></div>
+  <div class="row"><span>Frete</span><b>calculado no pagamento oficial, pelo peso do produto</b></div>
+  <div class="row"><span>Envio</span><b>loja envia em até 2 dias úteis, com etiqueta</b></div>
   <div class="row" style="border:0"><span>Total do produto</span><b>${BRL(p.price)}</b></div>
   <p class="note">🛡️ <b>Compra protegida:</b> no pagamento oficial, o valor fica retido na LiveLoja, a loja envia com prova (foto/vídeo), você avalia em 48h e o pagamento só é liberado <b>7 dias depois da entrega confirmada</b>, na conta/Pix do mesmo titular.</p>
   <p class="note">◆ <b>Pix e cartão</b> serão cobrados na tela oficial do gateway. A ativação do pagamento ainda está pendente: ao deixar seu interesse agora, <b>nenhum pedido é criado e nenhum valor é cobrado</b>.</p>
