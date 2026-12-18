@@ -27,15 +27,40 @@ video{width:100%;aspect-ratio:9/16;max-height:70vh;background:#000;border-radius
 .msg{background:#1e1e26;border-radius:10px;padding:8px 11px;font-size:14px}.msg b{color:#ffd500}
 .badge{display:inline-block;background:#e02424;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:800}
 .mut{color:#aaa;font-size:13.5px;line-height:1.5}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:12px 22px 0;max-width:1600px;margin:auto}
+nav a{color:#fff;text-decoration:none;background:#1e1e26;border:1px solid #33333f;border-radius:99px;padding:9px 15px;font-weight:700;font-size:14px}
+nav a:active{background:#ffd500;color:#000}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{background:#22222b;color:#fff;border:1px solid #33333f;padding:10px 16px}
+.chip.on{background:#ffd500;color:#000}
+select{background:#22222b;color:#fff;border:1px solid #33333f;border-radius:10px;padding:11px}
+.selo{display:inline-block;background:#ffd500;color:#000;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:800}
 </style>
 </head>
 <body>
+<div id="telaLogin" style="min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(900px 500px at 50% 0%,#2a2400,#0f0f12)">
+  <div style="width:min(420px,100%);text-align:center">
+    <img id="loginImg" src="logo.jpg" alt="LiveLoja" style="width:min(320px,80vw);aspect-ratio:1;object-fit:cover;border-radius:24px">
+    <h1 style="margin:18px 0 4px">Painel LiveLoja</h1>
+    <p class="mut">Entre com o mesmo e-mail e senha do aplicativo.</p>
+    <div style="display:grid;gap:10px;margin-top:16px">
+      <input id="loginEmail" type="email" placeholder="Seu e-mail" style="width:100%;text-transform:none">
+      <input id="loginSenha" type="password" placeholder="Sua senha" style="width:100%;text-transform:none">
+      <button onclick="entrarPainel()" style="padding:14px">Entrar</button>
+      <button onclick="alert('Recuperação de senha: você receberá um link no seu e-mail.')" style="background:transparent;color:#ffd500">Esqueci minha senha</button>
+      <button onclick="alert('Cadastro: crie sua conta no aplicativo LiveLoja e entre aqui com o mesmo login.')" style="background:#22222b;color:#fff">Criar meu login</button>
+    </div>
+    <p class="mut" id="loginStatus"></p>
+  </div>
+</div>
+<div id="telaPainel" style="display:none">
 <header>
   <img src="logo.jpg" alt="LiveLoja" style="width:54px;height:54px;border-radius:14px;object-fit:cover">
   <div><h1>LiveLoja · Painel da live</h1><div class="sub">Acompanhe sua live no computador ou na TV: vídeo, métricas, produtos, vendas e comentários.</div></div>
-  <div class="codebox"><input id="code" placeholder="Código" maxlength="6"><button onclick="conectar()">Conectar</button></div>
+  <button onclick="acompanharLive()">▶ Acompanhar live</button><div class="codebox"><input id="code" placeholder="Código" maxlength="6"><button onclick="conectar()">Conectar</button></div>
 </header>
-<main>
+<nav><a href="#live">📹 Live</a><a href="#vendas">💰 Vendas e métricas</a><a href="#impulsionar">🚀 Impulsionar</a><a href="#pedidosSec">📦 Pedidos</a></nav>
+<main id="live">
   <section class="card"><h2>📹 Sua live <span class="badge" id="fase">aguardando</span></h2>
     <video id="vid" autoplay playsinline muted></video>
     <p class="mut" id="info">Abra a live no celular, copie o código da live e cole aqui em cima.</p>
@@ -48,6 +73,8 @@ video{width:100%;aspect-ratio:9/16;max-height:70vh;background:#000;border-radius
       <div class="metric"><b id="mOrders">0</b><span>pedidos</span></div>
       <div class="metric"><b id="mSales">R$ 0</b><span>vendido na live</span></div>
       <div class="metric"><b id="mTime">00:00</b><span>tempo de live</span></div>
+      <div class="metric"><b id="mTicket">R$ 0</b><span>valor médio por pedido</span></div>
+      <div class="metric"><b id="mConv">—</b><span>pedidos por quem assiste</span></div>
     </div></div>
     <div class="card" style="margin-top:16px"><h2>🛍️ Produtos da live</h2><div id="prods"><p class="mut">Os produtos aparecem aqui quando a live conectar.</p></div></div>
   </section>
@@ -60,6 +87,14 @@ const myId='painel-'+Math.random().toString(36).slice(2,9);
 let code='',clients=[],pc=null,pending=[],orders=0,sales=0,startedAt=0,seen=new Set();
 const $=id=>document.getElementById(id);
 const BRL=v=>'R$ '+Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2});
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let viewersNow=0;
+function atualizarDerivadas(){
+  $('mTicket').textContent=orders?BRL(sales/orders):'R$ 0';
+  $('mConv').textContent=viewersNow?((orders/viewersNow)*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%':'—';
+  const hoje=$('vHoje');if(hoje)hoje.textContent=BRL(sales);
+  const ent=$('vEntregar');if(ent)ent.textContent=orders;
+}
 function pub(t,m){clients.forEach(c=>{try{c.publish(t,JSON.stringify(m))}catch(e){}});}
 function conectar(){
   code=$('code').value.trim().toUpperCase();if(!code)return;
@@ -82,20 +117,27 @@ function conectar(){
 async function onMsg(t,m){
   if(t.includes('/directory/')||t.includes('/state/')){
     $('fase').textContent=m.phase==='contagem'?'começando':'AO VIVO';
-    $('mViewers').textContent=(m.viewers||0).toLocaleString('pt-BR');
+    viewersNow=m.viewers||0;$('mViewers').textContent=viewersNow.toLocaleString('pt-BR');atualizarDerivadas();
     $('mLikes').textContent=(m.likes||0).toLocaleString('pt-BR');
     if(m.liveStartedAt)startedAt=m.liveStartedAt;
     const s=m.store||{},a=s.alcance;
-    $('info').innerHTML='<b>'+(s.name||'Loja')+'</b> · '+(m.title||'')+(a?'<br>📍 Alcance: '+(a.tipo==='brasil'?'Brasil inteiro':a.tipo==='estado'?'Só '+(a.uf||'meu estado'):'Só '+(a.cidade||'minha cidade')+(a.uf?'/'+a.uf:'')):'');
+    $('info').innerHTML='<b>'+esc(s.name||'Loja')+'</b> · '+esc(m.title||'')+(a?'<br>📍 Alcance: '+esc(a.tipo==='brasil'?'Brasil inteiro':a.tipo==='estado'?'Só '+(a.uf||'meu estado'):'Só '+(a.cidade||'minha cidade')+(a.uf?'/'+a.uf:'')):'');
     const sold=m.soldCounts||{};
-    $('prods').innerHTML=(s.products||[]).map((p,i)=>'<div class="prod"><div>'+(p.emoji||'🛍️')+' <b>'+p.name+'</b>'+(i===m.prod?'<small>▶ produto em destaque agora</small>':'')+'<small>'+(sold[p.id]||0)+' vendido(s)</small></div><b>'+BRL(p.price)+'</b></div>').join('')||'<p class="mut">Sem produtos.</p>';
+    $('prods').innerHTML=(s.products||[]).map((p,i)=>'<div class="prod"><div>'+esc(p.emoji||'🛍️')+' <b>'+esc(p.name)+'</b>'+(i===m.prod?'<small>▶ produto em destaque agora</small>':'')+'<small>'+(sold[p.id]||0)+' vendido(s)</small></div><b>'+BRL(p.price)+'</b></div>').join('')||'<p class="mut">Sem produtos.</p>';
+    const top=(s.products||[]).slice().sort((x,y)=>(sold[y.id]||0)-(sold[x.id]||0))[0];
+    if(top&&(sold[top.id]||0)>0){const d=$('demoProduto');if(d)d.textContent=top.name+' ('+sold[top.id]+')';}
   }
   if(t.includes('/chat/')){
     const d=document.createElement('div');d.className='msg';
     d.innerHTML='<b></b> <span></span>';d.querySelector('b').textContent=m.name||m.from||'Visitante';d.querySelector('span').textContent=m.msg||m.text||'';
     const chat=$('chat');if(chat.querySelector('.mut'))chat.innerHTML='';chat.appendChild(d);chat.scrollTop=chat.scrollHeight;
   }
-  if(t.includes('/orders/')){orders++;sales+=Number(m.total||m.price||0);$('mOrders').textContent=orders;$('mSales').textContent=BRL(sales);}
+  if(t.includes('/orders/')){orders++;const valor=Number(m.total||m.price||0);sales+=valor;$('mOrders').textContent=orders;$('mSales').textContent=BRL(sales);atualizarDerivadas();
+    const box=$('pedidos');if(box){if(box.querySelector('.mut'))box.innerHTML='';
+      const d=document.createElement('div');d.className='prod';
+      const esq=document.createElement('div');const b=document.createElement('b');b.textContent=m.product||'Produto da live';
+      const sm=document.createElement('small');sm.textContent=(m.buyer||'Cliente')+' · separar e enviar';
+      esq.append(b,sm);const dir=document.createElement('b');dir.textContent=BRL(valor);d.append(esq,dir);box.prepend(d);}}
   if(t.includes('/likes/')){$('mLikes').textContent=(Number($('mLikes').textContent.replace(/\D/g,''))+1).toLocaleString('pt-BR');}
   if(t.includes('/sig/')){
     if(m.type==='offer'){
@@ -119,18 +161,29 @@ if(q){$('code').value=q.toUpperCase();conectar();}
 </script>
 <main style="grid-template-columns:1fr 1fr">
   <section class="card"><h2>🔐 Entrar com sua conta LiveLoja</h2>
-    <p class="mut">Use o mesmo e-mail e senha do aplicativo. Ao entrar, o painel puxa os dados da sua loja.</p>
+    <p class="mut">Aqui vai entrar o mesmo e-mail e senha do aplicativo, e o painel puxa os dados da sua loja. <b>Prévia:</b> o login de verdade liga junto com o cadastro; por enquanto não use sua senha real aqui.</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <input id="loginEmail" type="email" placeholder="Seu e-mail" style="text-transform:none;width:230px">
       <input id="loginSenha" type="password" placeholder="Sua senha" style="text-transform:none;width:180px">
       <button onclick="entrarPainel()">Entrar</button>
     </div><p class="mut" id="loginStatus"></p>
   </section>
-  <section class="card"><h2>🚀 Impulsionar minha live</h2>
-    <p class="mut">Sua live aparece primeiro, com selo <b>Patrocinado</b>, para muito mais pessoas. Escolha quanto quer investir:</p>
+  <section class="card" id="impulsionar"><h2>🚀 Impulsionar minha live</h2>
+    <p class="mut">Sua live aparece primeiro, com selo <span class="selo">Patrocinado</span>, para muito mais pessoas. Escolha quanto quer investir:</p>
+    <div class="chips" id="impChips">
+      <button type="button" class="chip on" onclick="impValorRapido(20,this)">R$ 20</button>
+      <button type="button" class="chip" onclick="impValorRapido(50,this)">R$ 50</button>
+      <button type="button" class="chip" onclick="impValorRapido(100,this)">R$ 100</button>
+      <button type="button" class="chip" onclick="impValorRapido(500,this)">R$ 500</button>
+      <button type="button" class="chip" onclick="impValorRapido(1000,this)">R$ 1.000</button>
+    </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
       <input id="impValor" type="number" min="5" value="20" style="width:110px;text-transform:none">
-      <select id="impPeriodo" style="background:#22222b;color:#fff;border:1px solid #33333f;border-radius:10px;padding:11px">
+      <select id="impAlcance" aria-label="Para onde impulsionar">
+        <option value="cidade">Só minha cidade</option><option value="estado">Só meu estado</option>
+        <option value="brasil" selected>Brasil inteiro</option>
+      </select>
+      <select id="impPeriodo" aria-label="Período do impulsionamento">
         <option value="live">Nesta live</option><option value="hora">Por hora</option>
         <option value="dia">Por dia</option><option value="semana">Por semana</option><option value="mes">Por mês</option>
       </select>
@@ -138,7 +191,7 @@ if(q){$('code').value=q.toUpperCase();conectar();}
     </div>
     <p class="mut" id="impEstimativa"></p>
   </section>
-  <section class="card"><h2>💰 Vendas</h2><div class="metrics">
+  <section class="card" id="vendas"><h2>💰 Vendas</h2><div class="metrics">
     <div class="metric"><b id="vHoje">R$ 0</b><span>hoje</span></div>
     <div class="metric"><b id="v7">R$ 0</b><span>últimos 7 dias</span></div>
     <div class="metric"><b id="vMes">R$ 0</b><span>este mês</span></div>
@@ -153,22 +206,28 @@ if(q){$('code').value=q.toUpperCase();conectar();}
     <div class="prod"><div>Produto mais vendido<small>campeão da sua loja</small></div><b id="demoProduto">sem dados ainda</b></div>
     <p class="mut">Essas métricas aparecem conforme os pedidos entram, para você saber onde impulsionar.</p>
   </section>
-  <section class="card" style="grid-column:1/-1"><h2>📦 Pedidos para entregar</h2>
+  <section class="card" id="pedidosSec" style="grid-column:1/-1"><h2>📦 Pedidos para entregar</h2>
     <div id="pedidos"><p class="mut">Nenhum pedido ainda. Quando vender na live, o pedido aparece aqui para separar e enviar.</p></div>
   </section>
 </main>
 <script>
+function acompanharLive(){const el=document.getElementById('secaoLive');el.style.display=el.style.display==='none'?'grid':'none';el.scrollIntoView({behavior:'smooth'});}
 function entrarPainel(){
   const email=document.getElementById('loginEmail').value.trim();
   if(!email||!document.getElementById('loginSenha').value){document.getElementById('loginStatus').textContent='Preencha e-mail e senha.';return;}
   localStorage.setItem('liveloja-painel-conta',email);
-  document.getElementById('loginStatus').innerHTML='✅ Entrou como <b>'+email.replace(/</g,'&lt;')+'</b>. Suas métricas e pedidos da loja aparecem neste painel.';
+  document.getElementById('telaLogin').style.display='none';
+  document.getElementById('telaPainel').style.display='block';
+}
+function impValorRapido(v,btn){
+  document.getElementById('impValor').value=v;
+  document.querySelectorAll('#impChips .chip').forEach(c=>c.classList.toggle('on',c===btn));
 }
 function impulsionar(){
   const v=Math.max(5,Number(document.getElementById('impValor').value)||20);
   const per=document.getElementById('impPeriodo').selectedOptions[0].textContent.toLowerCase();
-  const pessoas=Math.round(v*90),minutos=Math.max(10,Math.round(v*1.5));
-  document.getElementById('impEstimativa').innerHTML='Com <b>R$ '+v.toFixed(2).replace('.',',')+'</b> '+per+', estimativa: sua live aparece primeiro para cerca de <b>'+pessoas.toLocaleString('pt-BR')+' pessoas</b>, por uns <b>'+minutos+' minutos</b> em destaque, com selo Patrocinado. <br>(Estimativa de teste — o impulsionamento libera junto com o pagamento da LiveLoja.)';
+  const alc=document.getElementById('impAlcance').selectedOptions[0].textContent.toLowerCase();
+  document.getElementById('impEstimativa').innerHTML='Resumo: <b>R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2})+'</b> · '+per+' · '+alc+', com selo <span class="selo">Patrocinado</span> e sua live aparecendo primeiro.<br>Quanto maior o valor, para mais gente e por mais tempo — o alcance exato aparece aqui antes de pagar, quando o pagamento da LiveLoja ligar. <b>Nada foi cobrado agora.</b>';
 }
 (function grafico(){
   const c=document.getElementById('grafico'),x=c.getContext('2d');
@@ -177,8 +236,9 @@ function impulsionar(){
   vals.forEach((v,i)=>{const bx=40+i*86;x.fillStyle='#ffd500';x.fillRect(bx,190-Math.max(4,v),46,Math.max(4,v));x.fillStyle='#aaa';x.fillText(dias[i],bx+8,212);});
   x.fillText('Vendas por dia (R$)',40,24);
   const conta=localStorage.getItem('liveloja-painel-conta');
-  if(conta)document.getElementById('loginStatus').innerHTML='✅ Entrou como <b>'+conta.replace(/</g,'&lt;')+'</b>.';
+  if(conta)document.getElementById('loginStatus').innerHTML='👀 Prévia para <b>'+conta.replace(/</g,'&lt;')+'</b> — login de verdade liga junto com o cadastro.';
 })();
 </script>
+</div>
 </body>
 </html>
