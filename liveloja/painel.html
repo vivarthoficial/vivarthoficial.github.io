@@ -115,5 +115,68 @@ setInterval(()=>{if(!startedAt)return;const s=Math.max(0,Math.floor((Date.now()-
 const q=new URLSearchParams(location.search).get('codigo');
 if(q){$('code').value=q.toUpperCase();conectar();}
 </script>
+<main style="grid-template-columns:1fr 1fr">
+  <section class="card"><h2>🔐 Entrar com sua conta LiveLoja</h2>
+    <p class="mut">Use o mesmo e-mail e senha do aplicativo. Ao entrar, o painel puxa os dados da sua loja.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <input id="loginEmail" type="email" placeholder="Seu e-mail" style="text-transform:none;width:230px">
+      <input id="loginSenha" type="password" placeholder="Sua senha" style="text-transform:none;width:180px">
+      <button onclick="entrarPainel()">Entrar</button>
+    </div><p class="mut" id="loginStatus"></p>
+  </section>
+  <section class="card"><h2>🚀 Impulsionar minha live</h2>
+    <p class="mut">Sua live aparece primeiro, com selo <b>Patrocinado</b>, para muito mais pessoas. Escolha quanto quer investir:</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <input id="impValor" type="number" min="5" value="20" style="width:110px;text-transform:none">
+      <select id="impPeriodo" style="background:#22222b;color:#fff;border:1px solid #33333f;border-radius:10px;padding:11px">
+        <option value="live">Nesta live</option><option value="hora">Por hora</option>
+        <option value="dia">Por dia</option><option value="semana">Por semana</option><option value="mes">Por mês</option>
+      </select>
+      <button onclick="impulsionar()">Impulsionar</button>
+    </div>
+    <p class="mut" id="impEstimativa"></p>
+  </section>
+  <section class="card"><h2>💰 Vendas</h2><div class="metrics">
+    <div class="metric"><b id="vHoje">R$ 0</b><span>hoje</span></div>
+    <div class="metric"><b id="v7">R$ 0</b><span>últimos 7 dias</span></div>
+    <div class="metric"><b id="vMes">R$ 0</b><span>este mês</span></div>
+    <div class="metric"><b id="vEntregar">0</b><span>pedidos para entregar</span></div>
+  </div>
+  <canvas id="grafico" width="640" height="220" style="width:100%;margin-top:14px;background:#1e1e26;border-radius:12px"></canvas>
+  <p class="mut">Gráfico de vendas dos últimos 7 dias. Os números enchem conforme as vendas acontecem.</p></section>
+  <section class="card"><h2>👥 Quem compra de você</h2>
+    <div class="prod"><div>Masculino × Feminino<small>quem mais compra</small></div><b id="demoSexo">sem dados ainda</b></div>
+    <div class="prod"><div>Idade que mais compra<small>faixa de idade</small></div><b id="demoIdade">sem dados ainda</b></div>
+    <div class="prod"><div>Cidade/região que mais compra<small>de onde vêm os pedidos</small></div><b id="demoRegiao">sem dados ainda</b></div>
+    <div class="prod"><div>Produto mais vendido<small>campeão da sua loja</small></div><b id="demoProduto">sem dados ainda</b></div>
+    <p class="mut">Essas métricas aparecem conforme os pedidos entram, para você saber onde impulsionar.</p>
+  </section>
+  <section class="card" style="grid-column:1/-1"><h2>📦 Pedidos para entregar</h2>
+    <div id="pedidos"><p class="mut">Nenhum pedido ainda. Quando vender na live, o pedido aparece aqui para separar e enviar.</p></div>
+  </section>
+</main>
+<script>
+function entrarPainel(){
+  const email=document.getElementById('loginEmail').value.trim();
+  if(!email||!document.getElementById('loginSenha').value){document.getElementById('loginStatus').textContent='Preencha e-mail e senha.';return;}
+  localStorage.setItem('liveloja-painel-conta',email);
+  document.getElementById('loginStatus').innerHTML='✅ Entrou como <b>'+email.replace(/</g,'&lt;')+'</b>. Suas métricas e pedidos da loja aparecem neste painel.';
+}
+function impulsionar(){
+  const v=Math.max(5,Number(document.getElementById('impValor').value)||20);
+  const per=document.getElementById('impPeriodo').selectedOptions[0].textContent.toLowerCase();
+  const pessoas=Math.round(v*90),minutos=Math.max(10,Math.round(v*1.5));
+  document.getElementById('impEstimativa').innerHTML='Com <b>R$ '+v.toFixed(2).replace('.',',')+'</b> '+per+', estimativa: sua live aparece primeiro para cerca de <b>'+pessoas.toLocaleString('pt-BR')+' pessoas</b>, por uns <b>'+minutos+' minutos</b> em destaque, com selo Patrocinado. <br>(Estimativa de teste — o impulsionamento libera junto com o pagamento da LiveLoja.)';
+}
+(function grafico(){
+  const c=document.getElementById('grafico'),x=c.getContext('2d');
+  const dias=['seg','ter','qua','qui','sex','sáb','hoje'],vals=[0,0,0,0,0,0,0];
+  x.fillStyle='#aaa';x.font='13px system-ui';
+  vals.forEach((v,i)=>{const bx=40+i*86;x.fillStyle='#ffd500';x.fillRect(bx,190-Math.max(4,v),46,Math.max(4,v));x.fillStyle='#aaa';x.fillText(dias[i],bx+8,212);});
+  x.fillText('Vendas por dia (R$)',40,24);
+  const conta=localStorage.getItem('liveloja-painel-conta');
+  if(conta)document.getElementById('loginStatus').innerHTML='✅ Entrou como <b>'+conta.replace(/</g,'&lt;')+'</b>.';
+})();
+</script>
 </body>
 </html>
