@@ -208,8 +208,8 @@ if(q){$('code').value=q.toUpperCase();conectar();}
 function acompanharLive(){const el=document.getElementById('secaoLive');el.style.display=el.style.display==='none'?'grid':'none';el.scrollIntoView({behavior:'smooth'});}
 function entrarPainel(){
   const email=document.getElementById('loginEmail').value.trim();
-  if(!email||!document.getElementById('loginSenha').value){document.getElementById('loginStatus').textContent='Preencha e-mail e senha.';return;}
-  localStorage.setItem('liveloja-painel-conta',email);
+  /* modo teste: qualquer e-mail/senha entra */
+  localStorage.setItem('liveloja-painel-conta',email||'teste@liveloja.app');
   document.getElementById('telaLogin').style.display='none';
   document.getElementById('telaPainel').style.display='block';
 }
