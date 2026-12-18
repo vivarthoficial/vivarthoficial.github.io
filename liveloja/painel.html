@@ -160,14 +160,7 @@ const q=new URLSearchParams(location.search).get('codigo');
 if(q){$('code').value=q.toUpperCase();conectar();}
 </script>
 <main style="grid-template-columns:1fr 1fr">
-  <section class="card"><h2>🔐 Entrar com sua conta LiveLoja</h2>
-    <p class="mut">Aqui vai entrar o mesmo e-mail e senha do aplicativo, e o painel puxa os dados da sua loja. <b>Prévia:</b> o login de verdade liga junto com o cadastro; por enquanto não use sua senha real aqui.</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <input id="loginEmail" type="email" placeholder="Seu e-mail" style="text-transform:none;width:230px">
-      <input id="loginSenha" type="password" placeholder="Sua senha" style="text-transform:none;width:180px">
-      <button onclick="entrarPainel()">Entrar</button>
-    </div><p class="mut" id="loginStatus"></p>
-  </section>
+  
   <section class="card" id="impulsionar"><h2>🚀 Impulsionar minha live</h2>
     <p class="mut">Sua live aparece primeiro, com selo <span class="selo">Patrocinado</span>, para muito mais pessoas. Escolha quanto quer investir:</p>
     <div class="chips" id="impChips">
