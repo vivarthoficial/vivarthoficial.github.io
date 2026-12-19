@@ -2502,29 +2502,14 @@ async function payOrderWithCard(orderNo,ctx){
 // (polling a cada 5 s). Confirmado: a função já mandou o e-mail de
 // aprovado. Se a criação falhar, mostra o erro sem QR e sem fallback.
 async function payOrderWithPix(orderNo,ctx){
+  // Pix manual (Banco do Brasil): QR/copia-e-cola gerados no site com
+  // valor e numero do pedido; cliente avisa que pagou e o pedido fica
+  // aguardando confirmacao do administrador (pix-admin.html).
   var el=document.getElementById('ckOk');
-  if(el) el.innerHTML='<p style="font-size:18px"><b>Pedido registrado!</b></p><p style="font-size:22px">Número do pedido: <b>'+esc(orderNo)+'</b></p><p>Gerando o QR Code do Pix…</p>';
-  try{
-    var charge=await pixCreateCharge(orderNo,ctx.customer);
-    charge.label='Pedido '+orderNo;
-    if(charge.paid){
-      markLocalOrderPaid(orderNo);
-      sendSiteMail('pagamento-aprovado',orderMailData(orderNo,ctx.nome,ctx.email,ctx.addr,ctx.totalFreight,ctx.items,ctx.disc,'Pix',ctx.freightVal));
-      if(el) el.innerHTML='<p style="font-size:18px"><b>Pagamento confirmado!</b></p><p>Pedido <b>'+esc(orderNo)+'</b> pago no Pix. Acompanhe em <a href="#/rastrear"><b>Rastrear Pedido</b></a>.</p>';
-      if(session)renderOffice();
-      return;
-    }
-    if(!charge.copia_e_cola) throw new Error('Não foi possível gerar o código do Pix. Tente novamente.');
-    var onPixClose=function(){ var e2=document.getElementById('ckOk'); if(e2) e2.innerHTML=ctx.confirmHtml; };
-    showPixQr(charge,function(){
-      markLocalOrderPaid(orderNo);
-      sendSiteMail('pagamento-aprovado',orderMailData(orderNo,ctx.nome,ctx.email,ctx.addr,ctx.totalFreight,ctx.items,ctx.disc,'Pix',ctx.freightVal));
-      if(el) el.innerHTML='<p style="font-size:18px"><b>Pagamento confirmado!</b></p><p>Pedido <b>'+esc(orderNo)+'</b> pago no Pix. Acompanhe em <a href="#/rastrear"><b>Rastrear Pedido</b></a>.</p>';
-      if(session)renderOffice();
-    },onPixClose,orderMailData(orderNo,ctx.nome,ctx.email,ctx.addr,ctx.totalFreight,ctx.items,ctx.disc,'Pix',ctx.freightVal));
-  }catch(e){
-    if(el) el.innerHTML=ctx.confirmHtml+'<p style="color:#b3261e">Não foi possível gerar o Pix: '+esc(e.message||'erro')+'. Tente de novo ou pague com cartão.</p>';
-  }
+  var itemsText=(ctx.items||[]).map(function(i){ var p=(typeof PRODUCTS!=='undefined')?PRODUCTS.find(function(x){return x.id===i.id;}):null; return (i.qty||1)+'x '+(p?p.name:(i.name||'Produto Vivarth')); }).join(', ');
+  vivarthPixManualShow({id:orderNo,label:'Pedido '+orderNo,total:ctx.totalFreight,
+    nome:ctx.nome,email:ctx.email,whatsapp:ctx.whatsapp||'',itemsText:itemsText,
+    onWaiting:function(){ if(el) el.innerHTML='<p style="font-size:18px"><b>Aguardando confirmação do Pix.</b></p><p>Pedido <b>'+esc(orderNo)+'</b> — assim que o pagamento for confirmado na nossa conta, você recebe a confirmação por WhatsApp e e-mail. Acompanhe em <a href="#/rastrear"><b>Rastrear Pedido</b></a>.</p>'; }});
 }
 function retryCardOrder(orderNo){
   var r=window._cardRetry;
@@ -5563,7 +5548,7 @@ if(sb){
   // não há QR nem fallback — o pedido continua registrado e o erro
   // aparece na tela.
   if(document.getElementById('ckPay').value==='Pix'){
-    payOrderWithPix(r.data.order_no,{nome:nome,email:email,addr:addr,totalFreight:totalFreight,items:items,disc:disc,freightVal:freightVal,confirmHtml:confirmHtml(r.data.order_no,document.getElementById('ckPay').value,totalFreight),customer:{name:nome,identity:cpf}});
+    payOrderWithPix(r.data.order_no,{nome:nome,email:email,addr:addr,totalFreight:totalFreight,items:items,disc:disc,freightVal:freightVal,confirmHtml:confirmHtml(r.data.order_no,document.getElementById('ckPay').value,totalFreight),customer:{name:nome,identity:cpf},whatsapp:fone});
     ckDone();
     return;
   }
@@ -5890,19 +5875,12 @@ async function payKitCurrent(method){
   // confirmar, o ID já foi emitido no banco.
   if(method==='Pix'){
     const po2=document.getElementById('payOk');
-    if(po2) po2.textContent='Gerando o QR Code do Pix…';
-    try{
-      const charge=await pixCreateKitCharge();
-      charge.label='Kit '+(document.getElementById('payKitName')?document.getElementById('payKitName').textContent:'');
-      if(charge.paid){ const prof=await sbRefreshProfile(); if(prof) kitPaidUI(prof); return; }
-      if(!charge.copia_e_cola) throw new Error('Não foi possível gerar o código do Pix. Tente novamente.');
-      showPixQr(charge,async function(){
-        const prof=await sbRefreshProfile();
-        if(prof) kitPaidUI(prof);
-      },null,{order_no:'Kit '+(selectedKit||''),nome:(sbProfile&&sbProfile.nome)||'',email:(sbUser&&sbUser.email)||'',address:'',total:charge.total,items:[{name:'Kit '+(selectedKit||''),qty:1,price:charge.total}],discount:0,coupon:null,payment:'Pix'});
-    }catch(e){
-      if(po2) po2.textContent='Não foi possível gerar o Pix: '+(e.message||'erro')+'. Tente de novo ou pague com cartão.';
-    }
+    var kitNome=(sbProfile&&sbProfile.nome)||'';
+    var kitLabel='Kit '+(selectedKit||'');
+    vivarthPixManualShow({id:'KIT-'+Date.now().toString(36).toUpperCase(),label:kitLabel,
+      total:kitOf(selectedKit).price,nome:kitNome,email:(sbUser&&sbUser.email)||'',
+      whatsapp:(sbProfile&&(sbProfile.celular||sbProfile.telefone))||'',itemsText:kitLabel,
+      onWaiting:function(){ if(po2) po2.textContent='Aguardando confirmação do Pix do kit. Assim que o pagamento for confirmado na nossa conta, você recebe a confirmação por WhatsApp e e-mail.'; }});
     return;
   }
   // Cartão de crédito (Cielo): abre o formulário, tokeniza e cobra.
@@ -7878,5 +7856,6 @@ document.addEventListener('dragstart',function(e){ if(e.target&&e.target.tagName
 document.addEventListener('DOMContentLoaded',function(){ document.querySelectorAll('img').forEach(function(i){ i.draggable=false; }); });
 new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(function(n){ if(n.nodeType===1){ if(n.tagName==='IMG') n.draggable=false; if(n.querySelectorAll) n.querySelectorAll('img').forEach(function(i){ i.draggable=false; }); } }); }); }).observe(document.documentElement,{childList:true,subtree:true});
 </script>
+<script src="pix-manual.js"></script>
 </body>
 </html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Vivarth — Painel Pix (administrador)</title>
+<style>
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#111;color:#f5f5f5}
+  .wrap{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+  h1{font-size:22px;letter-spacing:2px;color:#e6c65c;margin:8px 0 2px}
+  .sub{color:#bbb;font-size:14px;margin:0 0 18px}
+  .card{background:#1c1c1c;border:1px solid #333;border-radius:14px;padding:16px;margin:0 0 12px}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+  .badge{font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px}
+  .pendente{background:#5a4a00;color:#ffd600}.aguardando_confirmacao{background:#003da5;color:#fff}.aprovado{background:#137333;color:#fff}
+  button,a.btn{background:#e6c65c;color:#111;border:none;border-radius:10px;padding:10px 14px;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+  a.btn.ghost{background:#2a2a2a;color:#f5f5f5}
+  input{width:100%;padding:12px;border-radius:10px;border:1px solid #444;background:#000;color:#fff;font-size:16px;box-sizing:border-box}
+  .muted{color:#aaa;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>VIVARTH</h1>
+  <p class="sub">Painel do administrador — confirmação de Pix manual</p>
+  <div id="loginBox" class="card">
+    <p id="loginMsg" style="margin-top:0">Digite sua senha de administrador.</p>
+    <input id="pin" type="password" inputmode="numeric" placeholder="Senha" autocomplete="current-password">
+    <p><button id="loginBtn" style="width:100%">Entrar</button></p>
+    <p class="muted">Protótipo sem servidor: a senha e os pedidos ficam só neste aparelho. Não é proteção de verdade contra quem tem acesso ao aparelho — a proteção real vem com o banco de dados (Supabase) ligado.</p>
+  </div>
+  <div id="panel" style="display:none">
+    <div class="row" style="margin-bottom:12px">
+      <b id="counts"></b>
+      <span><button id="refreshBtn" class="btn ghost" style="background:#2a2a2a;color:#fff">Atualizar</button>
+      <button id="logoutBtn" style="background:#2a2a2a;color:#fff">Sair</button></span>
+    </div>
+    <div id="list"></div>
+    <p class="muted">Confira no extrato do Banco do Brasil se o Pix caiu, pelo nome e valor. Só então toque em “Confirmar pagamento”. Depois avise o cliente pelo WhatsApp ou e-mail nos botões do pedido.</p>
+  </div>
+</div>
+<script>
+var KEY='vivarth_pix_manual_orders', PINKEY='vivarth_pix_admin_pin_hash';
+function ls(k,d){ try{ return JSON.parse(localStorage.getItem(k)||JSON.stringify(d)); }catch(e){ return d; } }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function br(v){ return Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); }
+async function hashPin(pin){
+  var buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('vivarth-pix-admin:'+pin));
+  return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');
+}
+var first=!localStorage.getItem(PINKEY);
+if(first) document.getElementById('loginMsg').textContent='Primeiro acesso neste aparelho: crie sua senha de administrador.';
+document.getElementById('loginBtn').addEventListener('click',async function(){
+  var pin=document.getElementById('pin').value.trim();
+  if(pin.length<4){ alert('Senha com pelo menos 4 números.'); return; }
+  var h=await hashPin(pin);
+  if(first){ localStorage.setItem(PINKEY,h); first=false; }
+  else if(h!==localStorage.getItem(PINKEY)){ alert('Senha incorreta.'); return; }
+  sessionStorage.setItem('vivarth_pix_admin_ok','1');
+  showPanel();
+});
+document.getElementById('logoutBtn').addEventListener('click',function(){
+  sessionStorage.removeItem('vivarth_pix_admin_ok'); location.reload();
+});
+document.getElementById('refreshBtn').addEventListener('click',render);
+function statusLabel(s){ return s==='aprovado'?'Pagamento aprovado':s==='aguardando_confirmacao'?'Aguardando confirmação':'Pendente'; }
+function notifyLinks(o){
+  var msg='Olá'+(o.nome?', '+o.nome.split(' ')[0]:'')+'! Aqui é a Vivarth. Seu pagamento via Pix foi confirmado e seu pedido está aprovado: '+(o.label||o.id)+' — '+br(o.total)+'. Obrigado pela compra! Qualquer dúvida, fale com a gente por aqui.';
+  var out='';
+  var digits=String(o.whatsapp||'').replace(/\D/g,'');
+  if(digits.length>=10){ if(digits.length<=11) digits='55'+digits;
+    out+='<a class="btn" target="_blank" rel="noopener" href="https://wa.me/'+digits+'?text='+encodeURIComponent(msg)+'">Avisar no WhatsApp</a> '; }
+  if(o.email) out+='<a class="btn ghost" href="mailto:'+encodeURIComponent(o.email)+'?subject='+encodeURIComponent('Vivarth — pagamento confirmado ('+(o.label||o.id)+')')+'&body='+encodeURIComponent(msg)+'">Avisar por e-mail</a>';
+  return out||'<span class="muted">Sem WhatsApp/e-mail neste pedido.</span>';
+}
+function render(){
+  var list=ls(KEY,[]).slice().reverse();
+  var pend=list.filter(function(o){return o.status!=='aprovado';}).length;
+  document.getElementById('counts').textContent=pend+' aguardando · '+list.length+' no total (neste aparelho)';
+  var box=document.getElementById('list');
+  if(!list.length){ box.innerHTML='<div class="card">Nenhum pedido Pix neste aparelho ainda.</div>'; return; }
+  box.innerHTML=list.map(function(o){
+    return '<div class="card"><div class="row"><b>'+esc(o.label||o.id)+'</b>'
+      +'<span class="badge '+esc(o.status)+'">'+statusLabel(o.status)+'</span></div>'
+      +'<p style="margin:8px 0">'+esc(o.nome||'Cliente')+' · <b>'+br(o.total)+'</b>'
+      +(o.items?'<br><span class="muted">'+esc(o.items)+'</span>':'')
+      +'<br><span class="muted">'+new Date(o.created_at).toLocaleString('pt-BR')+'</span></p>'
+      +(o.status!=='aprovado'
+        ? '<button data-confirm="'+esc(o.id)+'">Confirmar pagamento</button>'
+        : notifyLinks(o))
+      +'</div>';
+  }).join('');
+  box.querySelectorAll('[data-confirm]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var orders=ls(KEY,[]); var o=orders.find(function(x){return x.id===b.getAttribute('data-confirm');});
+      if(!o) return;
+      if(!confirm('Confirmar que o Pix de '+br(o.total)+' de '+(o.nome||'cliente')+' caiu na conta?')) return;
+      o.status='aprovado'; o.updated_at=new Date().toISOString();
+      localStorage.setItem(KEY,JSON.stringify(orders)); render();
+    });
+  });
+}
+function showPanel(){
+  document.getElementById('loginBox').style.display='none';
+  document.getElementById('panel').style.display='block'; render();
+}
+if(sessionStorage.getItem('vivarth_pix_admin_ok')==='1'&&localStorage.getItem(PINKEY)) showPanel();
+</script>
+</body>
+</html>
