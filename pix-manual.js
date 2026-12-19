@@ -4,7 +4,7 @@
    ficam no localStorage deste aparelho (protótipo). */
 window.VIVARTH_PIX_MANUAL = {
   chave: '31aaeed5-1303-4d94-8d52-a0afb752fdce',
-  nome: 'VIVARTH',
+  nome: '41.993.477_MAICON_AURELIO',
   cidade: 'JOINVILLE'
 };
 (function(){
