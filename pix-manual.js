@@ -34,11 +34,18 @@ window.VIVARTH_PIX_MANUAL = {
     if(o){ o.status=status; o.updated_at=new Date().toISOString(); lsSet(KEY,list); }
     return o;
   }
-  function loadQrLib(cb){
-    if(window.QRCode) return cb();
-    var s=document.createElement('script');
-    s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
-    s.onload=cb; s.onerror=cb; document.head.appendChild(s);
+  function drawQr(box,code){
+    if(!box) return;
+    try{
+      if(!window.QRCode) throw new Error('qr');
+      box.innerHTML='';
+      new QRCode(box,{text:code,width:232,height:232,correctLevel:QRCode.CorrectLevel.M});
+      var img=box.querySelector('img,canvas,table,svg');
+      if(img){ img.style.maxWidth='100%'; img.style.height='auto'; }
+    }catch(e){
+      var wrap=document.getElementById('pixManualQrWrap');
+      if(wrap) wrap.style.display='none';
+    }
   }
   /* opts: {id,label,total,nome,email,whatsapp,itemsText,onWaiting} */
   window.vivarthPixManualShow=function(opts){
@@ -49,38 +56,40 @@ window.VIVARTH_PIX_MANUAL = {
       nome:opts.nome||'',email:opts.email||'',whatsapp:opts.whatsapp||'',
       items:opts.itemsText||'',status:'pendente',created_at:new Date().toISOString()});
     var old=document.getElementById('pixManualModal'); if(old) old.remove();
+    document.body.style.overflow='hidden';
     var m=document.createElement('div'); m.id='pixManualModal';
-    m.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto';
-    m.innerHTML='<div style="background:#fff;border-radius:18px;max-width:460px;width:100%;padding:26px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.35)">'
-      +'<p style="margin:0;font-size:14px;letter-spacing:3px;color:#8a6d00;font-weight:800">VIVARTH</p>'
-      +'<h3 style="margin:6px 0 2px;font-size:24px">Pagamento via Pix</h3>'
-      +'<p style="margin:0 0 12px"><span style="display:inline-block;background:#ffd600;color:#003da5;font-weight:800;font-size:14px;padding:4px 12px;border-radius:999px">Pix</span></p>'
-      +'<p style="font-size:15px;margin:0 0 2px">'+esc(opts.label||'')+'</p>'
-      +'<p style="font-size:26px;margin:0 0 14px">Total: <b>'+br(opts.total)+'</b></p>'
-      +(placeholder?'<p style="background:#fff3cd;border:1px solid #e6c65c;border-radius:10px;padding:10px;font-size:14px;margin:0 0 14px"><b>Pix em ativação:</b> esta é a tela de teste. Não pague este código ainda.</p>':'')
-      +'<p style="font-size:16px;font-weight:700;margin:0 0 8px">Copie o código e cole no aplicativo do seu banco:</p>'
-      +'<p id="pixManualCode" style="font-size:14px;word-break:break-all;background:#fffaf0;border:2px solid #e6c65c;padding:14px;border-radius:12px;text-align:left;margin:0 0 12px">'+esc(code)+'</p>'
-      +'<p style="margin:0 0 8px"><button class="btn gold" id="pixManualCopy" style="width:100%;padding:18px;font-size:18px;font-weight:800;border-radius:12px">Copiar código Pix</button></p>'
-      +'<p id="pixManualCopyOk" style="font-size:15px;color:#137333;font-weight:700;min-height:20px;margin:0 0 14px"></p>'
-      +'<p style="font-size:14px;color:#555;margin:0 0 8px">Está no computador? Escaneie o QR Code com o celular:</p>'
-      +'<div id="pixManualQr" style="display:flex;justify-content:center;margin:0 auto 16px;min-height:220px;align-items:center"></div>'
-      +'<p style="margin:0 0 8px"><button class="btn" id="pixManualPaid" style="width:100%;padding:16px;font-size:17px;font-weight:800;background:#137333;color:#fff;border:none;border-radius:12px;cursor:pointer">Realizei o pagamento</button></p>'
-      +'<p style="margin:0"><button class="btn" id="pixManualClose">Fechar</button></p></div>';
+    m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true'); m.setAttribute('aria-label','Pagamento via Pix');
+    m.style.cssText='position:fixed;inset:0;background:rgba(12,10,6,.78);backdrop-filter:blur(3px);z-index:9999;display:flex;align-items:flex-start;justify-content:center;padding:14px;overflow-y:auto;-webkit-overflow-scrolling:touch';
+    m.innerHTML='<div style="background:#fff;border-radius:22px;max-width:440px;width:100%;margin:auto;padding:28px 24px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.4);box-sizing:border-box">'
+      +'<p style="margin:0;font-size:13px;letter-spacing:4px;color:#8a6d00;font-weight:800">VIVARTH</p>'
+      +'<h3 style="margin:8px 0 4px;font-size:26px;line-height:1.2;color:#141414">Pagamento via Pix</h3>'
+      +'<p style="font-size:15px;color:#555;margin:0 0 2px">'+esc(opts.label||'')+'</p>'
+      +'<p style="font-size:30px;margin:0 0 18px;color:#141414"><b>'+br(opts.total)+'</b></p>'
+      +(placeholder?'<p style="background:#fff8e6;border:1px solid #e6c65c;border-radius:12px;padding:10px;font-size:14px;margin:0 0 14px">Pagamento em configuração. Não pague este código ainda.</p>':'')
+      +'<div style="text-align:left;background:#faf7ef;border:1px solid #ece2c8;border-radius:16px;padding:16px;margin:0 0 14px">'
+      +'<p style="margin:0 0 10px;font-size:15px;color:#333"><b>1.</b> Copie o código de pagamento</p>'
+      +'<button type="button" id="pixManualCopy" style="width:100%;padding:17px;font-size:17px;font-weight:800;border:none;border-radius:13px;background:#141414;color:#f5c400;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.18)">Copiar código Pix</button>'
+      +'<p id="pixManualCopyOk" aria-live="polite" style="font-size:14px;color:#137333;font-weight:700;min-height:19px;margin:9px 0 0;text-align:center"></p>'
+      +'<p style="margin:2px 0 0;font-size:14px;color:#555"><b>2.</b> Cole no aplicativo do seu banco e confirme o pagamento</p>'
+      +'</div>'
+      +'<div id="pixManualQrWrap" style="margin:0 0 16px">'
+      +'<p style="font-size:14px;color:#666;margin:0 0 10px">Ou escaneie o QR Code</p>'
+      +'<div id="pixManualQr" style="display:flex;justify-content:center;align-items:center;width:248px;height:248px;max-width:100%;margin:0 auto;padding:8px;border:1px solid #eee;border-radius:16px;background:#fff;box-sizing:border-box"></div>'
+      +'</div>'
+      +'<p style="margin:0 0 10px;font-size:14px;color:#555"><b>3.</b> Depois de pagar, confirme aqui</p>'
+      +'<p style="margin:0 0 8px"><button type="button" id="pixManualPaid" style="width:100%;padding:17px;font-size:17px;font-weight:800;background:#137333;color:#fff;border:none;border-radius:13px;cursor:pointer;box-shadow:0 8px 20px rgba(19,115,51,.25)">Realizei o pagamento</button></p>'
+      +'<p style="margin:0"><button type="button" id="pixManualClose" style="background:none;border:none;color:#666;font-size:15px;padding:10px;cursor:pointer;text-decoration:underline">Pagar depois</button></p></div>';
     document.body.appendChild(m);
-    loadQrLib(function(){
-      var box=document.getElementById('pixManualQr'); if(!box) return;
-      if(window.QRCode){ box.innerHTML=''; new QRCode(box,{text:code,width:240,height:240,correctLevel:QRCode.CorrectLevel.M}); }
-      else box.innerHTML='<p style="font-size:14px;color:#666">QR Code indisponível — use o código copia e cola abaixo.</p>';
-    });
+    drawQr(document.getElementById('pixManualQr'),code);
     document.getElementById('pixManualCopy').addEventListener('click',function(){
       var done=function(){ document.getElementById('pixManualCopyOk').textContent='Código copiado. Cole no aplicativo do seu banco.'; };
       if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done,done);
       else { var ta=document.createElement('textarea'); ta.value=code; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); done(); }
     });
-    document.getElementById('pixManualClose').addEventListener('click',function(){ m.remove(); });
+    document.getElementById('pixManualClose').addEventListener('click',function(){ m.remove(); document.body.style.overflow=''; });
     document.getElementById('pixManualPaid').addEventListener('click',function(){
       setStatus(opts.id,'aguardando_confirmacao');
-      m.innerHTML='<div style="background:#fff;border-radius:18px;max-width:460px;width:100%;padding:30px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.35)">'
+      m.innerHTML='<div style="background:#fff;border-radius:22px;max-width:440px;width:100%;margin:auto;padding:30px 24px;box-sizing:border-box;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.35)">'
         +'<p style="margin:0;font-size:14px;letter-spacing:3px;color:#8a6d00;font-weight:800">VIVARTH</p>'
         +'<div style="font-size:52px;margin:14px 0 4px">⏳</div>'
         +'<h3 style="margin:0 0 8px;font-size:24px">Aguardando confirmação</h3>'
@@ -88,8 +97,8 @@ window.VIVARTH_PIX_MANUAL = {
         +'<p style="font-size:15px;color:#444;margin:0 0 18px">Recebemos seu aviso de pagamento. Assim que o Pix for confirmado na nossa conta, seu pedido é aprovado e você recebe a confirmação por WhatsApp e e-mail.</p>'
         +'<p style="margin:0 0 8px"><button class="btn gold" id="pixManualMyOrders" style="width:100%;padding:16px;font-size:17px;font-weight:800">Ver Minhas compras</button></p>'
         +'<p style="margin:0"><button class="btn" id="pixManualDone" style="width:100%;padding:14px;font-size:16px">Entendi</button></p></div>';
-      document.getElementById('pixManualDone').addEventListener('click',function(){ m.remove(); if(opts.onWaiting) opts.onWaiting(); });
-      document.getElementById('pixManualMyOrders').addEventListener('click',function(){ m.remove(); if(opts.onWaiting) opts.onWaiting(); if(typeof toggleCart==='function') toggleCart(false); location.hash='#/minhas-compras'; });
+      document.getElementById('pixManualDone').addEventListener('click',function(){ m.remove(); document.body.style.overflow=''; if(opts.onWaiting) opts.onWaiting(); });
+      document.getElementById('pixManualMyOrders').addEventListener('click',function(){ m.remove(); document.body.style.overflow=''; if(opts.onWaiting) opts.onWaiting(); if(typeof toggleCart==='function') toggleCart(false); location.hash='#/minhas-compras'; });
     });
   };
   window.vivarthPixManualPayload=payload;

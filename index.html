@@ -1199,6 +1199,42 @@ footer .foot b{letter-spacing:2px;font-weight:600}
 .topbar{letter-spacing:.4px}
 input,select,textarea{letter-spacing:.2px}
 @media(max-width:700px){.shelfHead h2,.homeHeading{font-size:28px}}
+
+/* Acabamento profissional da loja e do checkout (19/12/2026) */
+html{scroll-behavior:smooth}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+header{backdrop-filter:saturate(1.2) blur(10px);background:rgba(255,255,255,.96)}
+.hero{margin-top:0}
+.shelfHead{margin-top:34px}
+.shelfHead h2{font-size:clamp(22px,4vw,32px)}
+.card{border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 2px 10px rgba(20,16,4,.06);transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(20,16,4,.14)}
+.card:active{transform:scale(.985)}
+.card img{transition:transform .45s ease}
+.card:hover img{transform:scale(1.04)}
+.buy,.btn{transition:transform .15s ease,box-shadow .2s ease,filter .2s ease}
+.buy:hover,.btn:hover{filter:brightness(1.04);box-shadow:0 10px 24px rgba(20,16,4,.16)}
+.buy:active,.btn:active{transform:scale(.97)}
+.benefitItem{transition:transform .2s ease,border-color .2s ease}
+.benefitItem:hover{transform:translateY(-2px);border-color:#d9c27a}
+.catShort{transition:transform .2s ease}
+.catShort:hover{transform:translateY(-3px)}
+.drawer{width:min(440px,100vw);max-width:100vw;border-radius:22px 0 0 22px;padding:22px 20px 110px}
+@media(max-width:700px){.drawer{border-radius:0}}
+.drawer input,.drawer select,.drawer textarea{border-radius:12px;border-color:#ddd6c4;background:#fffdf8;padding:14px}
+.drawer input:focus,.drawer select:focus,.drawer textarea:focus{outline:2px solid #f5c400;outline-offset:1px;border-color:#c9a227;background:#fff}
+.ckPayCards{gap:12px}
+.ckPayCard{position:relative;border-radius:16px;padding:18px 16px;transition:border-color .2s ease,background .2s ease,transform .15s ease,box-shadow .2s ease}
+.ckPayCard:active{transform:scale(.98)}
+.ckPayCard.on{border-color:#141414;background:#fffaf0;box-shadow:0 10px 26px rgba(20,16,4,.10)}
+.ckPayCard.on::after{content:"✓";position:absolute;top:10px;right:12px;width:24px;height:24px;border-radius:50%;background:#141414;color:#f5c400;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px}
+.ckPayCard b{font-size:17px;padding-right:28px}
+.ckBigBtn{border-radius:14px;padding:18px;box-shadow:0 12px 28px rgba(20,16,4,.18)}
+.ckResume{border-radius:16px;background:#faf7ef;padding:16px}
+.cartItem img{border-radius:14px}
+@keyframes vivFadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.view.on main,.view.on .shelfHead{animation:vivFadeUp .45s ease both}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -1963,16 +1999,16 @@ input,select,textarea{letter-spacing:.2px}
 <div class="ckResume"><div><b>Entregar em</b><p id="ckResumeAddr"></p><p id="ckResumeShip"></p></div><button type="button" class="hbtn" onclick="ckGoSub(2)">Trocar</button></div>
 <input type="hidden" id="ckPay" value="Pix">
 <div class="ckPayCards">
-<button type="button" class="ckPayCard on" id="ckPayPix" onclick="setPayMethod('Pix')"><b>Pix à vista</b><small>Código copia e cola e QR Code após confirmar</small></button>
-<button type="button" class="ckPayCard" id="ckPayCardBtn" onclick="setPayMethod('Cartão de crédito')"><b>Cartão de crédito</b><small>Em ativação — em breve até 3x sem juros</small></button>
+<button type="button" class="ckPayCard on" id="ckPayPix" onclick="setPayMethod('Pix')"><b>Pix à vista</b><small>Aprovação após a confirmação do pagamento</small></button>
+<button type="button" class="ckPayCard" id="ckPayCardBtn" onclick="setPayMethod('Cartão de crédito')"><b>Cartão de crédito</b><small>Até 3x sem juros</small></button>
 </div>
 <input type="radio" name="ckPayRadio" value="Pix" checked style="display:none" onchange="setPayMethod('Pix')">
 <input type="radio" name="ckPayRadio" value="Cartão de crédito" style="display:none" onchange="setPayMethod('Cartão de crédito')">
 <div id="ckCardPreview" style="display:none">
 <label>Parcelas<select id="ckInstPreview"></select></label>
-<p style="font-size:15px;color:#7a5b00;background:#fff3cd;border:1px solid #e6c65c;border-radius:10px;padding:10px"><b>Cartão em ativação:</b> ainda não estamos cobrando no cartão. Para concluir agora, escolha <b>Pix à vista</b> aqui em cima — o código copia e cola aparece na tela seguinte.</p>
+<p style="font-size:14px;color:#555;background:#faf7ef;border:1px solid #ece2c8;border-radius:12px;padding:12px;margin:12px 0 0">O pagamento com cartão estará disponível em breve. Para concluir sua compra agora, selecione <b>Pix à vista</b>.</p>
 </div>
-<p class="note" id="ckPayNote">Pagamento: <b>Pix</b> — QR Code e código copia-e-cola aparecem após confirmar o pedido.</p>
+<p class="note" id="ckPayNote" style="font-size:14px;color:#666">Na próxima etapa, você receberá os dados para concluir o pagamento.</p>
 <p><label>Cupom de desconto<br><input id="ckCoupon2" placeholder="Digite seu cupom" style="margin-top:4px"></label> <button type="button" class="hbtn" onclick="applyCoupon2()">Aplicar</button></p>
 <div id="ckReview"></div>
 <button class="btn gold ckBigBtn" id="ckConfirmBtn" onclick="checkout()">Confirmar pedido</button>
@@ -2343,8 +2379,8 @@ function setPayMethod(m){
   document.querySelectorAll('input[name=ckPayRadio]').forEach(function(r){ r.checked=r.value===m; });
   var n=document.getElementById('ckPayNote');
   if(n) n.innerHTML = m==='Pix'
-    ? 'Pagamento: <b>Pix à vista</b> — o código copia e cola e o QR Code aparecem após confirmar o pedido.'
-    : 'Pagamento: <b>Cartão de crédito</b> — em ativação, ainda não estamos cobrando no cartão. Escolha Pix à vista para concluir agora.';
+    ? 'Na próxima etapa, você receberá os dados para concluir o pagamento.'
+    : 'O pagamento com cartão estará disponível em breve. Para concluir sua compra agora, selecione <b>Pix à vista</b>.';
 }
 async function cardSopToken(){
   const r=await fetch(CARD_FUNCTION_URL+'?action=sop-token',{headers:{'apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY}});
@@ -2630,8 +2666,8 @@ function showPixQr(charge,onPaid,onClose,mail){
     +'<p style="margin:0 0 10px"><span style="display:inline-block;background:#ffd600;color:#003da5;font-weight:800;font-size:14px;padding:4px 10px;border-radius:999px">Pix</span></p>'
     +(label?'<p style="font-size:15px;margin:0 0 2px">'+esc(label)+'</p>':'')
     +'<p style="font-size:22px;margin:0 0 10px">Total: <b>'+total+'</b></p>'
-    +(charge.qr_image?'<img src="data:image/png;base64,'+charge.qr_image+'" alt="QR Code Pix" style="max-width:280px;width:100%;border:1px solid #eee;border-radius:8px">':'<p style="font-size:14px;color:#666">QR Code indisponível — use o código copia-e-cola abaixo.</p>')
-    +(charge.qr_image?'<p id="pixQrFallback" style="display:none;font-size:14px;color:#666">QR Code indisponível — use o código copia-e-cola abaixo.</p>':'')
+    +(charge.qr_image?'<img src="data:image/png;base64,'+charge.qr_image+'" alt="QR Code Pix" style="max-width:280px;width:100%;border:1px solid #eee;border-radius:8px">':'')
+    
     +'<p style="font-size:14px;margin:12px 0 4px">Escaneie o QR Code com o aplicativo do seu banco, ou copie o código abaixo:</p>'
     +'<p style="font-size:14px;word-break:break-all;background:#f5f5f5;padding:10px;border-radius:8px;text-align:left" id="pixCopiaCola">'+esc(charge.copia_e_cola||'')+'</p>'
     +'<p><button class="btn gold" id="pixQrCopyBtn" onclick="pixQrCopyCode()">Copiar código Pix</button></p>'
@@ -2643,7 +2679,7 @@ function showPixQr(charge,onPaid,onClose,mail){
   m.addEventListener('click',function(e){ if(e.target===m) closePixQr(); });
   document.body.appendChild(m);
   var qri=m.querySelector('img[alt="QR Code Pix"]');
-  if(qri){ qri.addEventListener('error',function(){ qri.style.display='none'; var f=document.getElementById('pixQrFallback'); if(f) f.style.display='block'; }); }
+  if(qri){ qri.addEventListener('error',function(){ qri.style.display='none';  }); }
   if(expiresAt){
     var tick=function(){
       var left=expiresAt-Date.now();
@@ -5488,14 +5524,14 @@ document.addEventListener('visibilitychange',function(){
 });
 async function checkout(){
   if(!cart.length){document.getElementById('ckOk').textContent='Adicione produtos à sacola.';return;}
-  if(document.getElementById('ckPay').value==='Cartão de crédito'){document.getElementById('ckOk').innerHTML='<b>Cartão em ativação:</b> ainda não estamos cobrando no cartão, então nenhum pedido foi registrado e nada foi cobrado. Escolha <b>Pix à vista</b> aqui em cima para concluir sua compra agora.';return;}
+  if(document.getElementById('ckPay').value==='Cartão de crédito'){document.getElementById('ckOk').innerHTML='O pagamento com cartão estará disponível em breve e nada foi cobrado. Selecione <b>Pix à vista</b> para concluir sua compra agora.';return;}
   // Compra com cadastro obrigatório: sem login não conclui — abre o
   // cadastro/login. No modo demonstração (sem Supabase) segue o fluxo
   // antigo, com os campos obrigatórios no formulário.
   if(sb&&!sbUser){ cartStep=2; cartApplyStep(); showAuthModal('login'); document.getElementById('ckOk').textContent='Para concluir a compra, entre com seu login ou crie sua conta — é rápido e seus dados ficam salvos para as próximas compras.'; return; }
   prefillCheckout();
   const nome=document.getElementById('ckNome').value.trim();const end=document.getElementById('ckEnd').value.trim();const cep=onlyDigits(document.getElementById('ckCep').value);const email=(document.getElementById('ckEmail')?document.getElementById('ckEmail').value:'').trim();const fone=(document.getElementById('ckFone')?document.getElementById('ckFone').value:'').trim();const cpf=onlyDigits(document.getElementById('ckCpf').value);if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){document.getElementById('ckOk').textContent='Informe um e-mail válido.';return;}if(!fone||onlyDigits(fone).length<10){document.getElementById('ckOk').textContent='Informe um telefone/WhatsApp válido, com DDD.';return;}if(!validCpf(cpf)){document.getElementById('ckOk').textContent='Informe um CPF válido.';return;}if(!nome||!end||!cep||cep.length!==8||!cart.length){document.getElementById('ckOk').textContent='Informe seu nome, o endereço e o CEP de entrega (8 números) e adicione produtos à sacola.';return;}
-var _faltaEnd=ckAddressMissing();if(_faltaEnd){ckGoSub(3);return;}
+var _faltaEnd=ckAddressMissing();if(_faltaEnd){ckShowSub(2);var _e2=document.getElementById('ckSub2Err');if(_e2)_e2.textContent=_faltaEnd.msg;var _f=document.getElementById(_faltaEnd.id);if(_f){_f.focus();_f.scrollIntoView({behavior:'smooth',block:'center'});}return;}
 var ckBtn=document.getElementById('ckConfirmBtn'); if(ckBtn){ ckBtn.disabled=true; ckBtn.textContent='Enviando…'; }
 var ckDone=function(){ if(ckBtn){ ckBtn.disabled=false; ckBtn.textContent='Confirmar pedido'; } };
 // Frete: ViaCEP (cidade/UF) com fallback offline por faixa de CEP.
@@ -5508,7 +5544,7 @@ let addr=end+(_num.trim()?', '+_num.trim():'')+(_compl.trim()?' - '+_compl.trim(
 // o patrocinador do pedido fica vazio e o pedido é marcado como próprio.
 const sponsor=(session&&sponsorRaw===session.code)?null:sponsorRaw;
 const selfPurchase=!!(session&&sponsorRaw===session.code);
-const confirmHtml=function(orderNo,pay,tot){ return '<p style="font-size:18px"><b>Pedido registrado!</b></p><p style="font-size:22px">Número do pedido: <b>'+esc(orderNo)+'</b></p><p>Total '+br(tot)+' (inclui frete '+(freightVal>0?br(freightVal):'grátis')+') — pagamento escolhido: '+esc(pay)+(pay==='Pix'?' — pague pelo código copia e cola ou QR Code e toque em Realizei o pagamento.':pay==='Cartão de crédito'?' — cartão em ativação.':'')+'</p><p><b>Próximo passo:</b> guarde o número do pedido e acompanhe o status em <a href="#/minhas-compras"><b>Minhas compras</b></a>.</p>'; };
+const confirmHtml=function(orderNo,pay,tot){ return '<p style="font-size:18px"><b>Pedido registrado!</b></p><p style="font-size:22px">Número do pedido: <b>'+esc(orderNo)+'</b></p><p>Total '+br(tot)+' (inclui frete '+(freightVal>0?br(freightVal):'grátis')+') — pagamento escolhido: '+esc(pay)+(pay==='Pix'?' — conclua o pagamento na tela seguinte.':'')+'</p><p><b>Próximo passo:</b> guarde o número do pedido e acompanhe o status em <a href="#/minhas-compras"><b>Minhas compras</b></a>.</p>'; };
 if(sb){
   // Frete no total do pedido: o create_order com frete (sobrecarga em
   // supabase/order-freight.sql) soma o frete no orders.total, para o
@@ -5890,7 +5926,7 @@ async function payKitCurrent(method){
   // Confirmado: o ID é emitido pela função.
   if(method==='Cartão de crédito'){
     const po3=document.getElementById('payOk');
-    if(po3) po3.textContent='Cartão em ativação: ainda não estamos cobrando no cartão, nada foi cobrado. Pague o kit com Pix para concluir agora.';
+    if(po3) po3.textContent='O pagamento com cartão estará disponível em breve e nada foi cobrado. Conclua o pagamento do kit com Pix.';
     return;
   }
   const po=document.getElementById('payOk'); if(po) po.textContent='Escolha Pix ou cartão para pagar o kit.';
@@ -7528,7 +7564,7 @@ async function officeChooseCombo(kit){
   selectedKit=kit;
   const k=kitOf(kit);
   box.style.display='block';
-  box.innerHTML='<div class="note"><b>Combo '+esc(kit)+' — '+br(k.price)+' ('+k.pv+' PV)</b><br>Pague para ativar seu cadastro e liberar '+Math.round(k.disc*100)+'% de desconto em todos os produtos.<br><br><button class="btn gold" onclick="officePayCombo(\'Pix\')">Pagar com Pix</button><p style="font-size:14px;color:#666;margin:8px 0 0">Pagamento por Pix: o QR Code aparece após confirmar.</p></div>';
+  box.innerHTML='<div class="note"><b>Combo '+esc(kit)+' — '+br(k.price)+' ('+k.pv+' PV)</b><br>Pague para ativar seu cadastro e liberar '+Math.round(k.disc*100)+'% de desconto em todos os produtos.<br><br><button class="btn gold" onclick="officePayCombo(\'Pix\')">Pagar com Pix</button></div>';
 }
 async function officePayCombo(method){
   const me=myConsultant(); if(!me) return;
@@ -7863,6 +7899,6 @@ document.addEventListener('dragstart',function(e){ if(e.target&&e.target.tagName
 document.addEventListener('DOMContentLoaded',function(){ document.querySelectorAll('img').forEach(function(i){ i.draggable=false; }); });
 new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(function(n){ if(n.nodeType===1){ if(n.tagName==='IMG') n.draggable=false; if(n.querySelectorAll) n.querySelectorAll('img').forEach(function(i){ i.draggable=false; }); } }); }); }).observe(document.documentElement,{childList:true,subtree:true});
 </script>
-<script src="pix-manual.js"></script>
+<script src="qrcode.min.js?v=20261219c"></script><script src="pix-manual.js?v=20261219c"></script>
 </body>
 </html>
