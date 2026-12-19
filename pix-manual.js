@@ -1,10 +1,9 @@
 /* Vivarth — Pix manual (Banco do Brasil), confirmação pelo administrador.
-   CONFIGURAÇÃO: preencher chave/nome/cidade reais quando Maicon passar.
-   Enquanto a chave for o placeholder, a tela avisa que está em ativação
-   e o código gerado NÃO deve ser pago. Sem backend: pedidos e status
+   Chave Pix real (aleatória, Banco do Brasil) configurada em 19/12/2026:
+   o código copia e cola/QR gerados são pagáveis de verdade. Sem backend: pedidos e status
    ficam no localStorage deste aparelho (protótipo). */
 window.VIVARTH_PIX_MANUAL = {
-  chave: 'CHAVE-PIX-A-CONFIGURAR',
+  chave: '31aaeed5-1303-4d94-8d52-a0afb752fdce',
   nome: 'VIVARTH',
   cidade: 'JOINVILLE'
 };
