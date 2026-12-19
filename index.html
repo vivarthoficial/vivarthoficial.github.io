@@ -1209,7 +1209,7 @@ input,select,textarea{letter-spacing:.2px}
 <div class="hActions"><button type="button" class="accountBtn" onclick="headerAccount()" aria-label="Entre ou cadastre-se"><small id="accountSmall">Olá, entre ou</small><b id="accountBig">cadastre-se</b></button><button type="button" class="hIconBtn favBtn" onclick="showFavs()" aria-label="Favoritos">♡ <span class="hlab">Favoritos</span> <span class="badge" id="favN" style="display:none">0</span></button><button type="button" class="hIconBtn cart" onclick="toggleCart(true)" aria-label="Sacola"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg> <span class="badge" id="cartN" style="display:none">0</span></button></div>
 </header>
 <nav><div>
-<a class="menuOnly" href="#" onclick="closeMenu();return false;" aria-label="Fechar menu">✕ Fechar</a><a class="menuOnly" href="#" onclick="overlayForget('menu');document.querySelector('nav').classList.remove('open');headerAccount();return false;">Entre ou Cadastre-se</a><a class="menuOnly" href="#/consultor">Quero ser consultor</a><a class="menuOnly" href="#/escritorio">Escritório Virtual</a><a href="#/lancamentos">Lançamentos</a><span class="navGroup" id="navPerfumes"><button type="button" class="navGroupBtn" aria-expanded="false" onclick="toggleNavGroup(this)">Perfumes <span aria-hidden="true">▾</span></button><span class="navSub"><a href="#/perfumes-autorais">Viva Art — Autorais</a><a href="#/linha-gold">Linha Gold 00–99</a><a href="#/body-splash">Body Splash Collection</a><a href="#/todos-os-produtos">Ver todos os produtos</a></span></span><a href="#/rastrear">Rastrear Pedido</a>
+<a class="menuOnly" href="#" onclick="closeMenu();return false;" aria-label="Fechar menu">✕ Fechar</a><a class="menuOnly" href="#" onclick="overlayForget('menu');document.querySelector('nav').classList.remove('open');headerAccount();return false;">Entre ou Cadastre-se</a><a class="menuOnly" href="#/consultor">Quero ser consultor</a><a class="menuOnly" href="#/escritorio">Escritório Virtual</a><a href="#/lancamentos">Lançamentos</a><span class="navGroup" id="navPerfumes"><button type="button" class="navGroupBtn" aria-expanded="false" onclick="toggleNavGroup(this)">Perfumes <span aria-hidden="true">▾</span></button><span class="navSub"><a href="#/perfumes-autorais">Viva Art — Autorais</a><a href="#/linha-gold">Linha Gold 00–99</a><a href="#/body-splash">Body Splash Collection</a><a href="#/todos-os-produtos">Ver todos os produtos</a></span></span><a href="#/rastrear">Rastrear Pedido</a><a href="#/minhas-compras">Minhas compras</a>
 </div></nav>
 <div id="sponsorBanner" style="display:none"><div class="sp-bar"><span class="sp-avatar" id="sponsorAvatarBar">V</span><div class="sp-main"><span id="sponsorText"></span><div class="sp-ship"><div class="sp-shipbar"><div id="sponsorShipBar" style="width:0%"></div></div><span id="sponsorShipText"></span></div></div><a class="sp-cta" href="#/consultor">SEJA UM CONSULTOR</a><button class="sp-close" onclick="clearSponsor()" aria-label="Fechar faixa do consultor">✕</button></div></div>
 
@@ -1900,6 +1900,7 @@ input,select,textarea{letter-spacing:.2px}
 <div id="view-termos" class="view"><main><h1>Termos de Uso</h1><p><b>Quem vende:</b> Vivarth — CNPJ 41.993.477/0001-00. Contato: vivarthoficial@gmail.com ou WhatsApp (51) 92001-2441.</p><p>Ao comprar ou se cadastrar neste site, você concorda com os preços, prazos e condições informados na finalização do pedido.</p><p><b>Preços e pagamento:</b> os preços estão em reais e são os exibidos no site. O pagamento é feito por Pix ou cartão de crédito, sem boleto.</p><p><b>Entrega:</b> o prazo estimado aparece após calcular o frete com o seu CEP, na sacola. Frete grátis a partir de R$ 149,99.</p><p><b>Trocas e devoluções:</b> você pode solicitar a troca ou a devolução em até 7 dias corridos após o recebimento, desde que o produto esteja lacrado e sem sinais de uso. Para solicitar, fale com a Vivarth pelo WhatsApp informando o número do pedido.</p><p><b>Consultor:</b> quem se cadastra escolhe um kit de entrada, recebe um código Vivarth (ID) e um link de indicação. Os descontos e bônus seguem o kit escolhido. Os ganhos dependem das vendas e não são garantidos.</p></main></div>
 <div id="view-trocas" class="view"><main><h1>Trocas e Devoluções</h1><p>Você pode solicitar a troca ou a devolução em até 7 dias corridos após o recebimento, desde que o produto esteja lacrado e sem sinais de uso. Para solicitar, fale com a Vivarth pelo WhatsApp informando o número do pedido. As regras completas serão atualizadas pelo dono da Vivarth.</p></main></div>
 <div id="view-rastrear" class="view"><main><h1>Rastrear Pedido</h1><p>Digite o número do pedido. Mostramos o status do seu pedido aqui na loja.</p><form onsubmit="return trackOrder(event)" novalidate><input placeholder="Número do pedido — ex.: VIV-1001" id="trcInput" autocomplete="off"><button class="btn">Rastrear</button><p id="trcOk"></p></form></main></div>
+<div id="view-minhas-compras" class="view"><main><h1>Minhas compras</h1><p>Seus pedidos e o status do pagamento. Depois de pagar com Pix e tocar em “Realizei o pagamento”, o pedido fica <b>aguardando confirmação</b>; quando o Pix é confirmado na nossa conta, muda para <b>pagamento aprovado</b>.</p><div id="minhasComprasList"></div><p><button type="button" class="btn gold" onclick="renderMinhasCompras()">Atualizar status</button> <a class="btn" href="#/">Continuar comprando</a></p></main></div>
 
 <footer class="siteFooter">
 <div class="footMain">
@@ -1962,14 +1963,14 @@ input,select,textarea{letter-spacing:.2px}
 <div class="ckResume"><div><b>Entregar em</b><p id="ckResumeAddr"></p><p id="ckResumeShip"></p></div><button type="button" class="hbtn" onclick="ckGoSub(2)">Trocar</button></div>
 <input type="hidden" id="ckPay" value="Pix">
 <div class="ckPayCards">
-<button type="button" class="ckPayCard on" id="ckPayPix" onclick="setPayMethod('Pix')"><b>Pix</b><small>QR Code e código copia-e-cola após confirmar</small></button>
-<button type="button" class="ckPayCard" id="ckPayCardBtn" onclick="setPayMethod('Cartão de crédito')"><b>Cartão de crédito</b><small>Até 3x sem juros</small></button>
+<button type="button" class="ckPayCard on" id="ckPayPix" onclick="setPayMethod('Pix')"><b>Pix à vista</b><small>Código copia e cola e QR Code após confirmar</small></button>
+<button type="button" class="ckPayCard" id="ckPayCardBtn" onclick="setPayMethod('Cartão de crédito')"><b>Cartão de crédito</b><small>Em ativação — em breve até 3x sem juros</small></button>
 </div>
 <input type="radio" name="ckPayRadio" value="Pix" checked style="display:none" onchange="setPayMethod('Pix')">
 <input type="radio" name="ckPayRadio" value="Cartão de crédito" style="display:none" onchange="setPayMethod('Cartão de crédito')">
 <div id="ckCardPreview" style="display:none">
 <label>Parcelas<select id="ckInstPreview"></select></label>
-<p style="font-size:14px;color:#555">Os dados do cartão (número, validade e CVV) são preenchidos na tela segura seguinte, direto com a operadora de pagamento, sem passar pelo site da Vivarth.</p>
+<p style="font-size:15px;color:#7a5b00;background:#fff3cd;border:1px solid #e6c65c;border-radius:10px;padding:10px"><b>Cartão em ativação:</b> ainda não estamos cobrando no cartão. Para concluir agora, escolha <b>Pix à vista</b> aqui em cima — o código copia e cola aparece na tela seguinte.</p>
 </div>
 <p class="note" id="ckPayNote">Pagamento: <b>Pix</b> — QR Code e código copia-e-cola aparecem após confirmar o pedido.</p>
 <p><label>Cupom de desconto<br><input id="ckCoupon2" placeholder="Digite seu cupom" style="margin-top:4px"></label> <button type="button" class="hbtn" onclick="applyCoupon2()">Aplicar</button></p>
@@ -2342,8 +2343,8 @@ function setPayMethod(m){
   document.querySelectorAll('input[name=ckPayRadio]').forEach(function(r){ r.checked=r.value===m; });
   var n=document.getElementById('ckPayNote');
   if(n) n.innerHTML = m==='Pix'
-    ? 'Pagamento: <b>Pix</b> — QR Code e código copia-e-cola aparecem após confirmar o pedido.'
-    : 'Pagamento: <b>Cartão de crédito</b> — à vista ou em até 3x sem juros. Preencha os dados do cartão após confirmar o pedido.';
+    ? 'Pagamento: <b>Pix à vista</b> — o código copia e cola e o QR Code aparecem após confirmar o pedido.'
+    : 'Pagamento: <b>Cartão de crédito</b> — em ativação, ainda não estamos cobrando no cartão. Escolha Pix à vista para concluir agora.';
 }
 async function cardSopToken(){
   const r=await fetch(CARD_FUNCTION_URL+'?action=sop-token',{headers:{'apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY}});
@@ -2509,7 +2510,7 @@ async function payOrderWithPix(orderNo,ctx){
   var itemsText=(ctx.items||[]).map(function(i){ var p=(typeof PRODUCTS!=='undefined')?PRODUCTS.find(function(x){return x.id===i.id;}):null; return (i.qty||1)+'x '+(p?p.name:(i.name||'Produto Vivarth')); }).join(', ');
   vivarthPixManualShow({id:orderNo,label:'Pedido '+orderNo,total:ctx.totalFreight,
     nome:ctx.nome,email:ctx.email,whatsapp:ctx.whatsapp||'',itemsText:itemsText,
-    onWaiting:function(){ if(el) el.innerHTML='<p style="font-size:18px"><b>Aguardando confirmação do Pix.</b></p><p>Pedido <b>'+esc(orderNo)+'</b> — assim que o pagamento for confirmado na nossa conta, você recebe a confirmação por WhatsApp e e-mail. Acompanhe em <a href="#/rastrear"><b>Rastrear Pedido</b></a>.</p>'; }});
+    onWaiting:function(){ if(el) el.innerHTML='<p style="font-size:18px"><b>Aguardando confirmação do Pix.</b></p><p>Pedido <b>'+esc(orderNo)+'</b> — assim que o pagamento for confirmado na nossa conta, você recebe a confirmação por WhatsApp e e-mail. Acompanhe em <a href="#/minhas-compras"><b>Minhas compras</b></a>.</p>'; }});
 }
 function retryCardOrder(orderNo){
   var r=window._cardRetry;
@@ -5487,6 +5488,7 @@ document.addEventListener('visibilitychange',function(){
 });
 async function checkout(){
   if(!cart.length){document.getElementById('ckOk').textContent='Adicione produtos à sacola.';return;}
+  if(document.getElementById('ckPay').value==='Cartão de crédito'){document.getElementById('ckOk').innerHTML='<b>Cartão em ativação:</b> ainda não estamos cobrando no cartão, então nenhum pedido foi registrado e nada foi cobrado. Escolha <b>Pix à vista</b> aqui em cima para concluir sua compra agora.';return;}
   // Compra com cadastro obrigatório: sem login não conclui — abre o
   // cadastro/login. No modo demonstração (sem Supabase) segue o fluxo
   // antigo, com os campos obrigatórios no formulário.
@@ -5506,7 +5508,7 @@ let addr=end+(_num.trim()?', '+_num.trim():'')+(_compl.trim()?' - '+_compl.trim(
 // o patrocinador do pedido fica vazio e o pedido é marcado como próprio.
 const sponsor=(session&&sponsorRaw===session.code)?null:sponsorRaw;
 const selfPurchase=!!(session&&sponsorRaw===session.code);
-const confirmHtml=function(orderNo,pay,tot){ return '<p style="font-size:18px"><b>Pedido registrado!</b></p><p style="font-size:22px">Número do pedido: <b>'+esc(orderNo)+'</b></p><p>Total '+br(tot)+' (inclui frete '+(freightVal>0?br(freightVal):'grátis')+') — pagamento escolhido: '+esc(pay)+(pay==='Pix'?' — pague pelo QR Code ou código copia-e-cola; a confirmação é automática.':pay==='Cartão de crédito'?' — pagamento com cartão aguardando confirmação do pagamento.':'')+'</p><p><b>Próximo passo:</b> guarde o número do pedido. Você também pode acompanhar o pedido em <a href="#/rastrear"><b>Rastrear Pedido</b></a> com este número.</p>'; };
+const confirmHtml=function(orderNo,pay,tot){ return '<p style="font-size:18px"><b>Pedido registrado!</b></p><p style="font-size:22px">Número do pedido: <b>'+esc(orderNo)+'</b></p><p>Total '+br(tot)+' (inclui frete '+(freightVal>0?br(freightVal):'grátis')+') — pagamento escolhido: '+esc(pay)+(pay==='Pix'?' — pague pelo código copia e cola ou QR Code e toque em Realizei o pagamento.':pay==='Cartão de crédito'?' — cartão em ativação.':'')+'</p><p><b>Próximo passo:</b> guarde o número do pedido e acompanhe o status em <a href="#/minhas-compras"><b>Minhas compras</b></a>.</p>'; };
 if(sb){
   // Frete no total do pedido: o create_order com frete (sobrecarga em
   // supabase/order-freight.sql) soma o frete no orders.total, para o
@@ -5566,9 +5568,10 @@ if(sb){
   return;
 }
 const orderNo='VIV-'+Date.now().toString(36).toUpperCase();await saveRecord('orders',{order_no:orderNo,customer_name:nome,address:addr,cep:cep,customer_email:email||null,customer_phone:fone||null,payment:document.getElementById('ckPay').value,total:totalFreight,items:items,consultant_code:(session?session.code:sponsor),sponsor_code:sponsor,visitor_id:visitorId(),buyer_code:(session?session.code:null),self_purchase:selfPurchase,coupon:couponState?couponState.code:null,discount:disc,freight:freightVal,freight_origin_cep:FREIGHT_ORIGIN_CEP,freight_dest_cep:cep,freight_uf:(fr&&fr.uf)||null,status:'aguardando pagamento'});if(sponsor) markClickConverted(sponsor,'compra',{order_no:orderNo,total:totalFreight,nome:nome});sendSiteMail('pedido-registrado',orderMailData(orderNo,nome,email,addr,totalFreight,items,disc,document.getElementById('ckPay').value,freightVal));if(document.getElementById('ckPay').value==='Pix'){
-  // Sem conexão com o banco não dá para gerar o Pix (a cobrança precisa
-  // do pedido no Supabase): o pedido fica registrado e nada é cobrado.
-  document.getElementById('ckOk').innerHTML=confirmHtml(orderNo,document.getElementById('ckPay').value,totalFreight)+'<p style="color:#b3261e">Pagamento com Pix precisa da conexão com a Vivarth. O pedido foi registrado — tente de novo quando a conexão voltar.</p>';
+  // Sem banco ligado, o Pix manual funciona do mesmo jeito: a tela
+  // gera o copia e cola/QR Code com valor e número do pedido, e o
+  // pedido fica aguardando confirmação do administrador.
+  payOrderWithPix(orderNo,{nome:nome,email:email,addr:addr,totalFreight:totalFreight,items:items,disc:disc,freightVal:freightVal,confirmHtml:confirmHtml(orderNo,document.getElementById('ckPay').value,totalFreight),customer:{name:nome,identity:cpf},whatsapp:fone});
 }else if(document.getElementById('ckPay').value==='Cartão de crédito'){document.getElementById('ckOk').innerHTML=confirmHtml(orderNo,document.getElementById('ckPay').value,totalFreight)+'<p style="color:#b3261e">Pagamento com cartão precisa da conexão com a Vivarth. O pedido foi registrado — tente de novo quando a conexão voltar.</p>';}else{document.getElementById('ckOk').innerHTML=confirmHtml(orderNo,document.getElementById('ckPay').value,totalFreight);}if(couponState&&couponState.code==='VIVARTH10')lsSet('vivarth_coupon_used',true);cart=[];lsSet('vivarth_cart',[]);couponState=null;render();if(session)renderOffice();ckDone();}
 // Marca o pedido como pago na cópia local (localStorage), usada pelo
 // #/rastrear e por "Seus pedidos" no Escritório. Chamado sempre que o
@@ -5887,8 +5890,7 @@ async function payKitCurrent(method){
   // Confirmado: o ID é emitido pela função.
   if(method==='Cartão de crédito'){
     const po3=document.getElementById('payOk');
-    if(po3) po3.textContent='Preencha os dados do cartão…';
-    payKitWithCard();
+    if(po3) po3.textContent='Cartão em ativação: ainda não estamos cobrando no cartão, nada foi cobrado. Pague o kit com Pix para concluir agora.';
     return;
   }
   const po=document.getElementById('payOk'); if(po) po.textContent='Escolha Pix ou cartão para pagar o kit.';
@@ -7784,6 +7786,11 @@ let testiIndex=0;
 function testiShow(){ const tr=document.getElementById('testiTrack'); if(!tr) return; const per=window.innerWidth>700?3:1; const max=Math.max(0,3-per); testiIndex=Math.max(0,Math.min(max,testiIndex)); tr.style.transform='translateX(-'+(testiIndex*(100/per))+'%)'; document.querySelectorAll('#testiDots button').forEach(function(b,i){ b.classList.toggle('on',i===testiIndex); }); }
 function testiGo(d){ testiIndex+=d; testiShow(); }
 function testiGoTo(i){ testiIndex=i; testiShow(); }
+function renderMinhasCompras(){
+  var email=(typeof sbUser!=='undefined'&&sbUser&&sbUser.email)||'';
+  if(!email){ var e=document.getElementById('ckEmail'); if(e&&e.value) email=e.value.trim(); }
+  if(typeof vivarthMinhasComprasRender==='function') vivarthMinhasComprasRender(email);
+}
 function route(){document.querySelectorAll('.navGroup.open').forEach(function(g){g.classList.remove('open'); var b=g.querySelector('.navGroupBtn'); if(b) b.setAttribute('aria-expanded','false');}); const h=location.hash||'#/';const prodMatch=h.match(/^#\/produto\/([a-z0-9-]+)/i);
  // Link direto de produto (ex.: compartilhado pelo consultor): troca a
  // entrada atual pela aba de origem e deixa o openModal registrar a
@@ -7794,7 +7801,7 @@ function route(){document.querySelectorAll('.navGroup.open').forEach(function(g)
    overlayBaseHash=(_prod&&_prod.goldNum!=null)?'#/linha-gold':(_prod&&isBodySplashCollection(_prod))?'#/body-splash':(_prod&&isSuplemento(_prod))?'#/suplementacao':(_prod&&isCuidado(_prod))?'#/cuidados-pessoais':(_prod&&_prod.autoral)?'#/perfumes-autorais':'#/';
    try{ history.replaceState(null,'',overlayBaseHash); }catch(e){}
  }
- let view=prodMatch?((_prod&&_prod.goldNum!=null)?'gold':(_prod&&isBodySplashCollection(_prod))?'bodysplash':(_prod&&isSuplemento(_prod))?'suplementacao':(_prod&&isCuidado(_prod))?'cuidados':(_prod&&_prod.autoral)?'autorais':'loja'):h.startsWith('#/nova-senha')?'nova-senha':h.startsWith('#/perfumes-autorais')?'autorais':h.startsWith('#/linha-gold')?'gold':h.startsWith('#/body-splash')?'bodysplash':h.startsWith('#/suplementacao')?'suplementacao':h.startsWith('#/cuidados-pessoais')?'cuidados':h.startsWith('#/todos-os-produtos')?'todos':h.startsWith('#/lancamentos')?'lancamentos':h.startsWith('#/consultor')?'consultor':(h.startsWith('#/area-do-dono')||h.startsWith('#/admin'))?'dono':h.startsWith('#/escritorio')?'escritorio':h.startsWith('#/divulgador')?'divulgador':h.startsWith('#/trabalhe')?'trabalho':h.startsWith('#/faq')?'faq':h.startsWith('#/privacidade')?'privacidade':h.startsWith('#/termos')?'termos':h.startsWith('#/trocas')?'trocas':h.startsWith('#/rastrear')?'rastrear':'loja';document.body.classList.toggle('lp-mode',view==='consultor');document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));document.getElementById('view-'+view).classList.add('on');
+ let view=prodMatch?((_prod&&_prod.goldNum!=null)?'gold':(_prod&&isBodySplashCollection(_prod))?'bodysplash':(_prod&&isSuplemento(_prod))?'suplementacao':(_prod&&isCuidado(_prod))?'cuidados':(_prod&&_prod.autoral)?'autorais':'loja'):h.startsWith('#/nova-senha')?'nova-senha':h.startsWith('#/perfumes-autorais')?'autorais':h.startsWith('#/linha-gold')?'gold':h.startsWith('#/body-splash')?'bodysplash':h.startsWith('#/suplementacao')?'suplementacao':h.startsWith('#/cuidados-pessoais')?'cuidados':h.startsWith('#/todos-os-produtos')?'todos':h.startsWith('#/lancamentos')?'lancamentos':h.startsWith('#/consultor')?'consultor':(h.startsWith('#/area-do-dono')||h.startsWith('#/admin'))?'dono':h.startsWith('#/escritorio')?'escritorio':h.startsWith('#/divulgador')?'divulgador':h.startsWith('#/trabalhe')?'trabalho':h.startsWith('#/faq')?'faq':h.startsWith('#/privacidade')?'privacidade':h.startsWith('#/termos')?'termos':h.startsWith('#/trocas')?'trocas':h.startsWith('#/rastrear')?'rastrear':h.startsWith('#/minhas-compras')?'minhas-compras':'loja';document.body.classList.toggle('lp-mode',view==='consultor');document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));document.getElementById('view-'+view).classList.add('on');
  const ind=parseIndicador();
  if(ind){ const banner=document.getElementById('sponsorBanner'); const avBar=document.getElementById('sponsorAvatarBar'); if(avBar) avBar.textContent='V'; document.getElementById('sponsorText').innerHTML='Consultor(a): <b>'+esc(ind)+'</b>'; updateSponsorBar();
   // A faixa só aparece depois que o nome do patrocinador resolve — o
@@ -7807,8 +7814,8 @@ function route(){document.querySelectorAll('.navGroup.open').forEach(function(g)
   const li=document.getElementById('leadIndicador'); if(li) li.value=ind; }
  if(!prodMatch&&h.indexOf('#/')===0&&h!=='#/'&&h.indexOf('#/?')!==0){ var _qEl=document.getElementById('q'); if(_qEl) _qEl.value=''; }
  document.querySelectorAll('nav a').forEach(function(a){ var href=a.getAttribute('href')||''; a.classList.toggle('on', href===h || (view==='gold'&&href==='#/linha-gold') || (view==='bodysplash'&&href==='#/body-splash') || (view==='autorais'&&href==='#/perfumes-autorais') || (view==='suplementacao'&&href==='#/suplementacao') || (view==='cuidados'&&href==='#/cuidados-pessoais') || (view==='lancamentos'&&href==='#/lancamentos') || (view==='consultor'&&href==='#/consultor') || (view==='escritorio'&&href==='#/escritorio')); });
- var _titles={loja:'Vivarth — Sua fragrância, sua marca, seu negócio.',autorais:'Viva Art — Perfumes Autorais | Vivarth',gold:'Coleção Vivarth Gold | Vivarth',bodysplash:'Body Splash Collection | Vivarth',suplementacao:'Suplementação | Vivarth',cuidados:'Cuidados Pessoais | Vivarth',todos:'Todos os Produtos | Vivarth',lancamentos:'Lançamentos | Vivarth',consultor:'Seja um Consultor Vivarth',escritorio:'Escritório Virtual | Vivarth',rastrear:'Rastrear Pedido | Vivarth',faq:'Perguntas Frequentes | Vivarth',termos:'Termos de Uso | Vivarth',privacidade:'Política de Privacidade | Vivarth',trocas:'Trocas e Devoluções | Vivarth'}; if(_titles[view]) document.title=_titles[view];
- render(); if(view==='autorais') renderAutorais(); if(view==='gold') renderGold(); if(view==='bodysplash') renderBodySplash(); if(view==='suplementacao') renderSuplementacao(); if(view==='cuidados') renderCuidados(); if(view==='todos') renderTodos(); if(view==='lancamentos') renderLancamentos(); if(view==='escritorio') renderOffice(); if(view==='dono') renderOwner(); if(view==='consultor'){ renderKits(); renderSim(); sim(); restoreLeadDraft(); prefillLeadFromCustomer(); if(ind) lookupSponsor(ind); }
+ var _titles={loja:'Vivarth — Sua fragrância, sua marca, seu negócio.',autorais:'Viva Art — Perfumes Autorais | Vivarth',gold:'Coleção Vivarth Gold | Vivarth',bodysplash:'Body Splash Collection | Vivarth',suplementacao:'Suplementação | Vivarth',cuidados:'Cuidados Pessoais | Vivarth',todos:'Todos os Produtos | Vivarth',lancamentos:'Lançamentos | Vivarth',consultor:'Seja um Consultor Vivarth',escritorio:'Escritório Virtual | Vivarth',rastrear:'Rastrear Pedido | Vivarth',"minhas-compras":'Minhas compras | Vivarth',faq:'Perguntas Frequentes | Vivarth',termos:'Termos de Uso | Vivarth',privacidade:'Política de Privacidade | Vivarth',trocas:'Trocas e Devoluções | Vivarth'}; if(_titles[view]) document.title=_titles[view];
+ render(); if(view==='autorais') renderAutorais(); if(view==='gold') renderGold(); if(view==='bodysplash') renderBodySplash(); if(view==='suplementacao') renderSuplementacao(); if(view==='cuidados') renderCuidados(); if(view==='todos') renderTodos(); if(view==='lancamentos') renderLancamentos(); if(view==='escritorio') renderOffice(); if(view==='minhas-compras') renderMinhasCompras(); if(view==='dono') renderOwner(); if(view==='consultor'){ renderKits(); renderSim(); sim(); restoreLeadDraft(); prefillLeadFromCustomer(); if(ind) lookupSponsor(ind); }
  var anchorMatch=h.match(/^#(sec[A-Za-z0-9_-]+)$/);
  if(anchorMatch){ var aEl=document.getElementById(anchorMatch[1]); if(aEl&&aEl.scrollIntoView) aEl.scrollIntoView(); }
  else if(overlaySkipScroll){ overlaySkipScroll=false; }

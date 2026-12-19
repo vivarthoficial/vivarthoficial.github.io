@@ -59,12 +59,13 @@ window.VIVARTH_PIX_MANUAL = {
       +'<p style="font-size:15px;margin:0 0 2px">'+esc(opts.label||'')+'</p>'
       +'<p style="font-size:26px;margin:0 0 14px">Total: <b>'+br(opts.total)+'</b></p>'
       +(placeholder?'<p style="background:#fff3cd;border:1px solid #e6c65c;border-radius:10px;padding:10px;font-size:14px;margin:0 0 14px"><b>Pix em ativação:</b> esta é a tela de teste. Não pague este código ainda.</p>':'')
-      +'<div id="pixManualQr" style="display:flex;justify-content:center;margin:0 auto 12px;min-height:220px;align-items:center"></div>'
-      +'<p style="font-size:14px;margin:0 0 6px">Escaneie o QR Code com o aplicativo do seu banco, ou copie o código abaixo:</p>'
-      +'<p id="pixManualCode" style="font-size:13px;word-break:break-all;background:#f5f5f5;padding:12px;border-radius:10px;text-align:left;margin:0 0 12px">'+esc(code)+'</p>'
-      +'<p style="margin:0 0 8px"><button class="btn gold" id="pixManualCopy" style="width:100%;padding:14px;font-size:16px">Copiar código Pix</button></p>'
-      +'<p id="pixManualCopyOk" style="font-size:14px;color:#137333;min-height:18px;margin:0 0 8px"></p>'
-      +'<p style="margin:0 0 8px"><button class="btn" id="pixManualPaid" style="width:100%;padding:14px;font-size:16px;background:#137333;color:#fff;border:none;border-radius:10px;cursor:pointer">Já realizei meu pagamento</button></p>'
+      +'<p style="font-size:16px;font-weight:700;margin:0 0 8px">Copie o código e cole no aplicativo do seu banco:</p>'
+      +'<p id="pixManualCode" style="font-size:14px;word-break:break-all;background:#fffaf0;border:2px solid #e6c65c;padding:14px;border-radius:12px;text-align:left;margin:0 0 12px">'+esc(code)+'</p>'
+      +'<p style="margin:0 0 8px"><button class="btn gold" id="pixManualCopy" style="width:100%;padding:18px;font-size:18px;font-weight:800;border-radius:12px">Copiar código Pix</button></p>'
+      +'<p id="pixManualCopyOk" style="font-size:15px;color:#137333;font-weight:700;min-height:20px;margin:0 0 14px"></p>'
+      +'<p style="font-size:14px;color:#555;margin:0 0 8px">Está no computador? Escaneie o QR Code com o celular:</p>'
+      +'<div id="pixManualQr" style="display:flex;justify-content:center;margin:0 auto 16px;min-height:220px;align-items:center"></div>'
+      +'<p style="margin:0 0 8px"><button class="btn" id="pixManualPaid" style="width:100%;padding:16px;font-size:17px;font-weight:800;background:#137333;color:#fff;border:none;border-radius:12px;cursor:pointer">Realizei o pagamento</button></p>'
       +'<p style="margin:0"><button class="btn" id="pixManualClose">Fechar</button></p></div>';
     document.body.appendChild(m);
     loadQrLib(function(){
@@ -86,9 +87,31 @@ window.VIVARTH_PIX_MANUAL = {
         +'<h3 style="margin:0 0 8px;font-size:24px">Aguardando confirmação</h3>'
         +'<p style="font-size:16px;margin:0 0 6px">'+esc(opts.label||'')+' · <b>'+br(opts.total)+'</b></p>'
         +'<p style="font-size:15px;color:#444;margin:0 0 18px">Recebemos seu aviso de pagamento. Assim que o Pix for confirmado na nossa conta, seu pedido é aprovado e você recebe a confirmação por WhatsApp e e-mail.</p>'
-        +'<p style="margin:0"><button class="btn gold" id="pixManualDone" style="width:100%;padding:14px;font-size:16px">Entendi</button></p></div>';
+        +'<p style="margin:0 0 8px"><button class="btn gold" id="pixManualMyOrders" style="width:100%;padding:16px;font-size:17px;font-weight:800">Ver Minhas compras</button></p>'
+        +'<p style="margin:0"><button class="btn" id="pixManualDone" style="width:100%;padding:14px;font-size:16px">Entendi</button></p></div>';
       document.getElementById('pixManualDone').addEventListener('click',function(){ m.remove(); if(opts.onWaiting) opts.onWaiting(); });
+      document.getElementById('pixManualMyOrders').addEventListener('click',function(){ m.remove(); if(opts.onWaiting) opts.onWaiting(); if(typeof toggleCart==='function') toggleCart(false); location.hash='#/minhas-compras'; });
     });
   };
   window.vivarthPixManualPayload=payload;
+  /* Minhas compras: lista os pedidos Pix deste aparelho. Se houver
+     e-mail da conta, mostra só os pedidos daquele e-mail. */
+  window.vivarthMinhasComprasRender=function(email){
+    var box=document.getElementById('minhasComprasList'); if(!box) return;
+    var list=ls(KEY,[]).slice().reverse();
+    if(email) list=list.filter(function(o){ return String(o.email||'').toLowerCase()===String(email).toLowerCase(); });
+    if(!list.length){ box.innerHTML='<p class="note">Você ainda não tem compras aqui. Quando fizer um pedido e pagar com Pix, ele aparece nesta lista com o status.</p>'; return; }
+    var label=function(s){ return s==='aprovado'?'Pagamento aprovado':s==='aguardando_confirmacao'?'Aguardando confirmação':'Aguardando pagamento'; };
+    var color=function(s){ return s==='aprovado'?'background:#137333;color:#fff':s==='aguardando_confirmacao'?'background:#003da5;color:#fff':'background:#fff3cd;color:#7a5b00'; };
+    box.innerHTML=list.map(function(o){
+      return '<div style="border:1px solid #e5e0d0;border-radius:14px;padding:16px;margin:0 0 12px;background:#fff">'
+        +'<p style="margin:0 0 4px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>'+esc(o.label||o.id)+'</b>'
+        +'<span style="font-size:13px;font-weight:800;padding:3px 12px;border-radius:999px;'+color(o.status)+'">'+label(o.status)+'</span></p>'
+        +(o.items?'<p style="margin:0 0 4px">'+esc(o.items)+'</p>':'')
+        +'<p style="margin:0">Total: <b>'+br(o.total)+'</b> · Pix</p>'
+        +(o.created_at?'<p style="margin:4px 0 0;font-size:14px;color:#666">'+new Date(o.created_at).toLocaleString('pt-BR')+'</p>':'')
+        +(o.status==='aguardando_confirmacao'?'<p style="margin:8px 0 0;font-size:14px;color:#444">Assim que o Pix for confirmado na nossa conta, o status muda para <b>Pagamento aprovado</b> e você recebe a confirmação por WhatsApp e e-mail.</p>':'')
+        +'</div>';
+    }).join('');
+  };
 })();
