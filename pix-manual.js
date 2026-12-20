@@ -64,7 +64,9 @@ window.VIVARTH_PIX_MANUAL = {
       +'<p style="margin:0;font-size:13px;letter-spacing:4px;color:#8a6d00;font-weight:800">VIVARTH</p>'
       +'<h3 style="margin:8px 0 4px;font-size:26px;line-height:1.2;color:#141414">Pagamento via Pix</h3>'
       +'<p style="font-size:15px;color:#555;margin:0 0 2px">'+esc(opts.label||'')+'</p>'
-      +'<p style="font-size:30px;margin:0 0 18px;color:#141414"><b>'+br(opts.total)+'</b></p>'
+      +'<p style="font-size:30px;margin:0 0 6px;color:#141414"><b>'+br(opts.total)+'</b></p>'
+      +'<p style="margin:0 0 16px"><span style="background:#fff3cd;color:#7a5b00;font-size:13px;font-weight:800;padding:4px 14px;border-radius:999px">Aguardando pagamento</span></p>'
+      +'<p style="font-size:13px;color:#777;margin:0 0 16px">Recebedor: '+esc(cfg.nome)+'</p>'
       +(placeholder?'<p style="background:#fff8e6;border:1px solid #e6c65c;border-radius:12px;padding:10px;font-size:14px;margin:0 0 14px">Pagamento em configuração. Não pague este código ainda.</p>':'')
       +'<div style="text-align:left;background:#faf7ef;border:1px solid #ece2c8;border-radius:16px;padding:16px;margin:0 0 14px">'
       +'<p style="margin:0 0 10px;font-size:15px;color:#333"><b>1.</b> Copie o código de pagamento</p>'
@@ -94,7 +96,7 @@ window.VIVARTH_PIX_MANUAL = {
         +'<div style="font-size:52px;margin:14px 0 4px">⏳</div>'
         +'<h3 style="margin:0 0 8px;font-size:24px">Aguardando confirmação</h3>'
         +'<p style="font-size:16px;margin:0 0 6px">'+esc(opts.label||'')+' · <b>'+br(opts.total)+'</b></p>'
-        +'<p style="font-size:15px;color:#444;margin:0 0 18px">Recebemos seu aviso de pagamento. Assim que o Pix for confirmado na nossa conta, seu pedido é aprovado e você recebe a confirmação por WhatsApp e e-mail.</p>'
+        +'<p style="font-size:15px;color:#444;margin:0 0 18px">Recebemos seu aviso de pagamento. Assim que o pagamento for confirmado, seu pedido é aprovado e você recebe a confirmação por WhatsApp e e-mail.</p>'
         +'<p style="margin:0 0 8px"><button class="btn gold" id="pixManualMyOrders" style="width:100%;padding:16px;font-size:17px;font-weight:800">Ver Minhas compras</button></p>'
         +'<p style="margin:0"><button class="btn" id="pixManualDone" style="width:100%;padding:14px;font-size:16px">Entendi</button></p></div>';
       document.getElementById('pixManualDone').addEventListener('click',function(){ m.remove(); document.body.style.overflow=''; if(opts.onWaiting) opts.onWaiting(); });
@@ -107,7 +109,7 @@ window.VIVARTH_PIX_MANUAL = {
   window.vivarthMinhasComprasRender=function(email){
     var box=document.getElementById('minhasComprasList'); if(!box) return;
     var list=ls(KEY,[]).slice().reverse();
-    if(email) list=list.filter(function(o){ return String(o.email||'').toLowerCase()===String(email).toLowerCase(); });
+    if(email){ var f=list.filter(function(o){ return String(o.email||'').toLowerCase()===String(email).toLowerCase(); }); if(f.length) list=f; }
     if(!list.length){ box.innerHTML='<p class="note">Você ainda não tem compras aqui. Quando fizer um pedido e pagar com Pix, ele aparece nesta lista com o status.</p>'; return; }
     var label=function(s){ return s==='aprovado'?'Pagamento aprovado':s==='aguardando_confirmacao'?'Aguardando confirmação':'Aguardando pagamento'; };
     var color=function(s){ return s==='aprovado'?'background:#137333;color:#fff':s==='aguardando_confirmacao'?'background:#003da5;color:#fff':'background:#fff3cd;color:#7a5b00'; };
@@ -118,7 +120,7 @@ window.VIVARTH_PIX_MANUAL = {
         +(o.items?'<p style="margin:0 0 4px">'+esc(o.items)+'</p>':'')
         +'<p style="margin:0">Total: <b>'+br(o.total)+'</b> · Pix</p>'
         +(o.created_at?'<p style="margin:4px 0 0;font-size:14px;color:#666">'+new Date(o.created_at).toLocaleString('pt-BR')+'</p>':'')
-        +(o.status==='aguardando_confirmacao'?'<p style="margin:8px 0 0;font-size:14px;color:#444">Assim que o Pix for confirmado na nossa conta, o status muda para <b>Pagamento aprovado</b> e você recebe a confirmação por WhatsApp e e-mail.</p>':'')
+        +(o.status==='aguardando_confirmacao'?'<p style="margin:8px 0 0;font-size:14px;color:#444">Assim que o pagamento for confirmado, o status muda para <b>Pagamento aprovado</b> e você recebe a confirmação por WhatsApp e e-mail.</p>':'')
         +'</div>';
     }).join('');
   };
