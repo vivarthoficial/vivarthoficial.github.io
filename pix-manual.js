@@ -91,6 +91,7 @@ window.VIVARTH_PIX_MANUAL = {
     document.getElementById('pixManualClose').addEventListener('click',function(){ m.remove(); document.body.style.overflow=''; });
     document.getElementById('pixManualPaid').addEventListener('click',function(){
       setStatus(opts.id,'aguardando_confirmacao');
+      try{ if(window.sb&&sb.rpc){ sb.rpc('customer_claim_pix_paid',{p_order_no:opts.id}).catch(function(){}); sb.rpc('customer_claim_kit_pix_paid').catch(function(){}); } }catch(e){}
       m.innerHTML='<div style="background:#fff;border-radius:22px;max-width:440px;width:100%;margin:auto;padding:30px 24px;box-sizing:border-box;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.35)">'
         +'<p style="margin:0;font-size:14px;letter-spacing:3px;color:#8a6d00;font-weight:800">VIVARTH</p>'
         +'<div style="font-size:52px;margin:14px 0 4px">⏳</div>'
@@ -106,7 +107,7 @@ window.VIVARTH_PIX_MANUAL = {
   window.vivarthPixManualPayload=payload;
   /* Minhas compras: lista os pedidos Pix deste aparelho. Se houver
      e-mail da conta, mostra só os pedidos daquele e-mail. */
-  window.vivarthMinhasComprasRender=function(email){
+  window.vivarthMinhasComprasRender=function(email){ try{ if(window.sb&&sb.rpc){ sb.rpc('my_orders').then(function(r){ if(r&&r.data&&r.data.length){ var list=ls(KEY,[]); r.data.forEach(function(o){ var i=list.findIndex(function(x){return x.id===o.order_no;}); var st=o.status==='pago'?'aprovado':o.status==='aguardando confirmação'?'aguardando_confirmacao':'pendente'; var rec={id:o.order_no,label:'Pedido '+o.order_no,total:o.total,items:'',status:st,created_at:o.created_at,email:email||''}; if(i>=0) list[i]=Object.assign(list[i],rec); else list.push(rec); }); lsSet(KEY,list); window.__vivarthMcAgain&&window.__vivarthMcAgain(); } }).catch(function(){}); } }catch(e){}
     var box=document.getElementById('minhasComprasList'); if(!box) return;
     var list=ls(KEY,[]).slice().reverse();
     if(email){ var f=list.filter(function(o){ return String(o.email||'').toLowerCase()===String(email).toLowerCase(); }); if(f.length) list=f; }
