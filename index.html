@@ -1977,7 +1977,7 @@ header{backdrop-filter:saturate(1.2) blur(10px);background:rgba(255,255,255,.96)
 <button type="button" class="btn" style="flex:1;min-width:140px" onclick="showAuthModal('register')">Criar cadastro</button>
 </div></div>
 <div class="ckStepNav"><button type="button" class="btn gold" id="ckStep2Next" onclick="cartGoStep(3)">Continuar para o pagamento</button><button type="button" class="btn" onclick="cartGoStep(1)">Voltar à sacola</button></div></div><div id="ckStep3" style="display:none"><div id="ckWrap"><p id="cartTotal" style="display:none"></p>
-<div class="ckProg"><div class="ckProgBar"><div id="ckProgFill" style="width:33%"></div></div><p id="ckProgTxt">Etapa 1 de 3 · Dados pessoais</p></div>
+<div class="ckProg"><div class="ckProgBar"><div id="ckProgFill" style="width:33%"></div></div><p id="ckProgTxt">Dados pessoais</p></div>
 <p class="note" id="cartSponsor" style="display:none"></p>
 <div id="ckSub1">
 <h3>Dados pessoais</h3>
@@ -2351,7 +2351,7 @@ function ckShowSub(n){ ckSub=n;
   [1,2,3].forEach(function(i){ var el=document.getElementById('ckSub'+i); if(el) el.style.display=i===n?'block':'none'; });
   var fill=document.getElementById('ckProgFill'),txt=document.getElementById('ckProgTxt');
   if(fill) fill.style.width=(n*33.33)+'%';
-  if(txt) txt.textContent='Etapa '+n+' de 3 \u00b7 '+['','Dados pessoais','Entrega','Pagamento'][n];
+  if(txt) txt.textContent=+['','Dados pessoais','Entrega','Pagamento'][n];
 }
 function ckGoSub(n){
   var err1=document.getElementById('ckSub1Err'),err2=document.getElementById('ckSub2Err');
@@ -2367,7 +2367,7 @@ function ckGoSub(n){
   [1,2,3].forEach(function(i){ var el=document.getElementById('ckSub'+i); if(el) el.style.display=i===n?'block':'none'; });
   var fill=document.getElementById('ckProgFill'),txt=document.getElementById('ckProgTxt');
   if(fill) fill.style.width=(n*33.33)+'%';
-  if(txt) txt.textContent='Etapa '+n+' de 3 · '+['','Dados pessoais','Entrega','Pagamento'][n];
+  if(txt) txt.textContent=+['','Dados pessoais','Entrega','Pagamento'][n];
   if(n===3&&typeof renderCheckoutReview==='function') renderCheckoutReview();
   var d=document.getElementById('drawer'); if(d) d.scrollTop=0;
 }
