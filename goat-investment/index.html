@@ -1,11 +1,11 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GOAT INVESTMENT</title><style>
-*{box-sizing:border-box}body{margin:0;background:#191d26;color:#fff;font-family:Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#1b1f28;color:#fff;font-family:Arial,sans-serif}
 #splash{position:fixed;inset:0;background:radial-gradient(circle at 50% 35%,#2b6cb0,#173a5e 55%,#0d1f33);z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:out .7s ease 3.8s forwards}
 #splash{perspective:900px}#splash img{position:absolute;mix-blend-mode:screen;will-change:transform,opacity,filter}#bode{width:min(86vw,520px);animation:bode 3.4s ease both}#nomeLogo{width:min(78vw,460px);opacity:0;animation:nome 3.4s ease both}@keyframes bode{0%{opacity:0;transform:scale(.65) rotateY(70deg);filter:blur(20px) brightness(.5)}30%{opacity:1;transform:scale(1) rotateY(0);filter:brightness(1.7)}55%{opacity:1;transform:scale(1.04)}78%{opacity:.75;transform:scale(1.1) rotateY(-35deg) rotate(-3deg);filter:blur(6px) brightness(2)}100%{opacity:0;transform:scale(1.25) rotateY(-80deg) rotate(-6deg);filter:blur(22px) brightness(2.4)}}@keyframes nome{0%,68%{opacity:0;transform:scale(.8) rotateY(55deg);filter:blur(18px) brightness(2)}88%{opacity:1;transform:scale(1.05) rotateY(0);filter:brightness(1.8)}100%{opacity:1;transform:scale(1);filter:brightness(1.25)}}#splash i{font-family:Georgia,serif;font-size:28px;animation:in 2s .4s ease both}
 @keyframes in{from{opacity:0;transform:translateY(18px) scale(.9);filter:blur(12px) brightness(.6)}55%{filter:brightness(1.7)}to{opacity:1;transform:none;filter:none}}
 @keyframes out{to{opacity:0;visibility:hidden}}
 .wrap{max-width:520px;margin:auto;min-height:100vh;display:flex;flex-direction:column;padding:28px 18px 0}
-.top{text-align:center;padding:18px 0 8px}.top img{width:230px}.top h1{font-family:Georgia,serif;font-style:italic;font-size:38px;margin:14px 0 6px}.top p{color:#aeb6c4;margin:0}
+.top{text-align:center;padding:18px 0 8px}.top img{width:260px;mix-blend-mode:screen}.top h1{font-family:Georgia,serif;font-style:italic;font-size:38px;margin:14px 0 6px}.top p{color:#aeb6c4;margin:0}
 .card{background:#fff;color:#111;border-radius:30px 30px 0 0;padding:24px 22px 34px;margin-top:28px;flex:1}
 .tabs{display:flex;background:#eef0f4;border-radius:15px;padding:4px}.tabs span{flex:1;text-align:center;padding:12px;border-radius:12px;color:#666}.tabs .on{background:#151922;color:#fff;font-weight:700}
 input{width:100%;padding:16px;margin-top:14px;border:0;border-radius:15px;background:#eef0f4;font-size:16px}
@@ -18,11 +18,11 @@ input{width:100%;padding:16px;margin-top:14px;border:0;border-radius:15px;backgr
 @media(max-width:700px){#app{grid-template-columns:1fr}aside{display:flex;overflow:auto;gap:8px}aside button{min-width:150px}}
 </style></head><body>
 <div id="splash"><img id="bode" src="bode.png"><img id="nomeLogo" src="logo.png"></div>
-<section class="wrap" id="home"><div class="top"><img src="logo.png"><h1>Bem-vindo de volta.</h1><p>Acompanhe o mercado ao vivo, onde estiver.</p></div>
-<div class="card"><div class="tabs"><span>Entrar</span><span class="on">Cadastrar</span></div>
-<input id="nome" placeholder="👤  Nome completo"><input id="email" placeholder="✉  E-mail"><input id="tel" placeholder="📱  Telefone / WhatsApp"><input id="senha" type="password" placeholder="🔒  Senha">
+<section class="wrap" id="home"><div class="top"><img src="logo.png"><h1>Bem-vindo de volta.</h1><p>Continue de onde parou — o mercado está te esperando.</p></div>
+<div class="card"><div class="tabs"><span class="on">Entrar</span><span>Cadastrar</span></div>
+<input id="email" placeholder="✉  Endereço de e-mail"><input id="senha" type="password" placeholder="🔒  Senha">
 <div class="row"><label><input type="checkbox" checked style="width:auto;margin:0"> Manter conectado</label><a href="#">Esqueceu a senha?</a></div>
-<button class="blue" onclick="entrar()">Criar conta e entrar</button><div class="or">OU CONTINUE COM</div>
+<button class="blue" onclick="entrar()">Entrar</button><div class="or">OU CONTINUE COM</div>
 <div class="social"><button>G&nbsp; Google</button><button>&nbsp; Apple</button></div>
 <p class="new">Novo na GOAT INVESTMENT? <b>Crie uma conta</b></p>
 <p style="font-size:12px;color:#999;text-align:center">Somente acompanhar gráficos ao vivo. Sem depósito, sem saldo e sem operação.</p></div></section>
@@ -30,6 +30,6 @@ input{width:100%;padding:16px;margin-top:14px;border:0;border-radius:15px;backgr
 <script>
 const assets=[["🇧🇷 Dólar / Real","FX_IDC:USDBRL"],["🇺🇸 Euro / Dólar","FX:EURUSD"],["🇬🇧 Libra / Dólar","FX:GBPUSD"],["🇯🇵 Dólar / Iene","FX:USDJPY"],["₿ Bitcoin","BITSTAMP:BTCUSD"],["Ξ Ethereum","BITSTAMP:ETHUSD"],["◎ Solana","BINANCE:SOLUSDT"],["🥇 Ouro","TVC:GOLD"],["🛢 Petróleo","TVC:USOIL"],["🇺🇸 S&P 500","SP:SPX"],["🇧🇷 Ibovespa","BMFBOVESPA:IBOV"],["🍎 Apple","NASDAQ:AAPL"],["🚗 Tesla","NASDAQ:TSLA"]];
 function load(sym){document.getElementById('chart').innerHTML='<div id="tv" style="height:100%"></div>';const s=document.createElement('script');s.src='https://s3.tradingview.com/tv.js';s.onload=()=>new TradingView.widget({autosize:true,symbol:sym,interval:'1',timezone:'America/Sao_Paulo',theme:'dark',style:'3',locale:'br',allow_symbol_change:true,container_id:'tv'});document.body.appendChild(s)}
-function entrar(){if(!nome.value||!email.value){alert('Preencha nome e e-mail');return}home.style.display='none';app.style.display='grid';load(assets[0][1])}
+function entrar(){if(!email.value){alert('Preencha o e-mail');return}home.style.display='none';app.style.display='grid';load(assets[0][1])}
 assets.forEach(([n,s])=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>load(s);document.getElementById('assets').appendChild(b)});
 </script></body></html>
