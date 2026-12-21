@@ -18,18 +18,18 @@ input{width:100%;padding:16px;margin-top:14px;border:0;border-radius:15px;backgr
 @media(max-width:700px){#app{grid-template-columns:1fr}aside{display:flex;overflow:auto;gap:8px}aside button{min-width:150px}}
 </style></head><body>
 <div id="splash"><img id="bode" src="bode.png"><img id="nomeLogo" src="logo.png"></div>
-<section class="wrap" id="home"><div class="top"><img src="logo.png"><h1>Bem-vindo de volta.</h1><p>Continue de onde parou — o mercado está te esperando.</p></div>
-<div class="card"><div class="tabs"><span class="on">Entrar</span><span>Cadastrar</span></div>
-<input id="email" placeholder="✉  Endereço de e-mail"><input id="senha" type="password" placeholder="🔒  Senha">
-<div class="row"><label><input type="checkbox" checked style="width:auto;margin:0"> Manter conectado</label><a href="#">Esqueceu a senha?</a></div>
-<button class="blue" onclick="entrar()">Entrar</button><div class="or">OU CONTINUE COM</div>
+<section class="wrap" id="home"><div class="top"><img src="logo.png"><h1>Welcome back.</h1><p>Pick up where you left off — the market is waiting.</p></div>
+<div class="card"><div class="tabs"><span class="on">Sign In</span><span>Sign Up</span></div>
+<input id="email" placeholder="✉  Email address"><input id="senha" type="password" placeholder="🔒  Password">
+<div class="row"><label><input type="checkbox" checked style="width:auto;margin:0"> Keep me signed in</label><a href="#">Forgot Password?</a></div>
+<button class="blue" onclick="entrar()">Sign in</button><div class="or">OR CONTINUE WITH</div>
 <div class="social"><button>G&nbsp; Google</button><button>&nbsp; Apple</button></div>
-<p class="new">Novo na GOAT INVESTMENT? <b>Crie uma conta</b></p>
-<p style="font-size:12px;color:#999;text-align:center">Somente acompanhar gráficos ao vivo. Sem depósito, sem saldo e sem operação.</p></div></section>
+<p class="new">New to GOAT INVESTMENT? <b>Create an account</b></p>
+<p style="font-size:12px;color:#999;text-align:center">Live charts only. No deposits, no balance, no trading.</p></div><div style="position:fixed;right:14px;bottom:14px;z-index:50"><select id="lang" onchange="troca(this.value)" style="padding:8px;border-radius:10px;border:1px solid #ccc;background:#fff"><option value="en">🇺🇸 EN</option><option value="pt">🇧🇷 PT</option><option value="es">🇪🇸 ES</option></select></div></section>
 <main id="app"><aside id="assets"><h3>Ativos ao vivo</h3></aside><section id="chart"></section></main>
 <script>
 const assets=[["🇧🇷 Dólar / Real","FX_IDC:USDBRL"],["🇺🇸 Euro / Dólar","FX:EURUSD"],["🇬🇧 Libra / Dólar","FX:GBPUSD"],["🇯🇵 Dólar / Iene","FX:USDJPY"],["₿ Bitcoin","BITSTAMP:BTCUSD"],["Ξ Ethereum","BITSTAMP:ETHUSD"],["◎ Solana","BINANCE:SOLUSDT"],["🥇 Ouro","TVC:GOLD"],["🛢 Petróleo","TVC:USOIL"],["🇺🇸 S&P 500","SP:SPX"],["🇧🇷 Ibovespa","BMFBOVESPA:IBOV"],["🍎 Apple","NASDAQ:AAPL"],["🚗 Tesla","NASDAQ:TSLA"]];
 function load(sym){document.getElementById('chart').innerHTML='<div id="tv" style="height:100%"></div>';const s=document.createElement('script');s.src='https://s3.tradingview.com/tv.js';s.onload=()=>new TradingView.widget({autosize:true,symbol:sym,interval:'1',timezone:'America/Sao_Paulo',theme:'dark',style:'3',locale:'br',allow_symbol_change:true,container_id:'tv'});document.body.appendChild(s)}
 function entrar(){if(!email.value){alert('Preencha o e-mail');return}home.style.display='none';app.style.display='grid';load(assets[0][1])}
 assets.forEach(([n,s])=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>load(s);document.getElementById('assets').appendChild(b)});
-</script></body></html>
+const T={en:{w:'Welcome back.',s:'Pick up where you left off — the market is waiting.'},pt:{w:'Bem-vindo de volta.',s:'Continue de onde parou — o mercado está te esperando.'},es:{w:'Bienvenido de nuevo.',s:'Continúa donde lo dejaste — el mercado te espera.'}};function troca(l){document.querySelector('.top h1').textContent=T[l].w;document.querySelector('.top p').textContent=T[l].s}</script></body></html>
