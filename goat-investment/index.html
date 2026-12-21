@@ -26,7 +26,11 @@ input{width:100%;padding:16px;margin-top:14px;border:0;border-radius:15px;backgr
 <div class="social"><button>G&nbsp; Google</button><button>&nbsp; Apple</button></div>
 <p class="new" id="newText">New to GOAT INVESTMENT? <b>Create an account</b></p>
 <p id="note" style="font-size:12px;color:#999;text-align:center">Live charts only. No deposits, no balance, no trading.</p></div></section>
-<main id="app"><aside id="assets"><h3 id="assetsTitle">Live assets</h3></aside><section id="chart"></section></main><div style="position:fixed;right:14px;bottom:14px;z-index:50"><select id="lang" onchange="troca(this.value)" style="padding:8px;border-radius:10px;border:1px solid #ccc;background:#fff"><option value="en">🇺🇸 EN</option><option value="pt">🇧🇷 PT</option><option value="es">🇪🇸 ES</option></select></div>
+<main id="app"><aside id="assets"><h3 id="assetsTitle">Live assets</h3></aside><section id="chart"></section></main><button id="flagBtn" onclick="document.getElementById('sheet').style.display='flex'" style="position:fixed;right:16px;bottom:16px;z-index:60;border:0;background:#fff;border-radius:999px;padding:10px 14px;box-shadow:0 10px 30px #0006;font-size:18px">🇺🇸</button>
+<div id="sheet" style="display:none;position:fixed;inset:0;z-index:70;background:#0008;align-items:flex-end" onclick="if(event.target==this)this.style.display='none'"><div style="background:#fff;color:#111;width:100%;border-radius:28px 28px 0 0;padding:22px"><h3 style="margin:0 0 14px">Choose your country</h3>
+<button onclick="pick('en','🇺🇸')" style="width:100%;padding:16px;margin:6px 0;border:0;border-radius:16px;background:#eef0f4;font-size:17px;text-align:left">🇺🇸&nbsp; United States · English</button>
+<button onclick="pick('pt','🇧🇷')" style="width:100%;padding:16px;margin:6px 0;border:0;border-radius:16px;background:#eef0f4;font-size:17px;text-align:left">🇧🇷&nbsp; Brasil · Português</button>
+<button onclick="pick('es','🇪🇸')" style="width:100%;padding:16px;margin:6px 0;border:0;border-radius:16px;background:#eef0f4;font-size:17px;text-align:left">🇪🇸&nbsp; España · Español</button></div></div>
 <script>
 const SYMS=["FX_IDC:USDBRL","FX:EURUSD","FX:GBPUSD","FX:USDJPY","BITSTAMP:BTCUSD","BITSTAMP:ETHUSD","BINANCE:SOLUSDT","TVC:GOLD","TVC:USOIL","SP:SPX","BMFBOVESPA:IBOV","NASDAQ:AAPL","NASDAQ:TSLA"];
 const T={
@@ -38,4 +42,4 @@ function load(sym){cur=sym;document.getElementById('chart').innerHTML='<div id="
 function entrar(){if(!email.value){alert(T[lang].alert);return}home.style.display='none';app.style.display='grid';load(cur)}
 function troca(l){lang=l;const t=T[l];document.documentElement.lang=l==='pt'?'pt-BR':l;document.querySelector('.top h1').textContent=t.w;sub.textContent=t.s;tabIn.textContent=t.tabIn;tabUp.textContent=t.tabUp;email.placeholder=t.email;senha.placeholder=t.pass;keep.textContent=t.keep;forgot.textContent=t.forgot;signBtn.textContent=t.sign;orText.textContent=t.or;newText.innerHTML=t.new;note.textContent=t.note;assetsTitle.textContent=t.assets;document.querySelectorAll('#assets button').forEach((b,i)=>b.textContent=t.names[i]);if(app.style.display==='grid')load(cur)}
 SYMS.forEach((sym,i)=>{const b=document.createElement('button');b.textContent=T.en.names[i];b.onclick=()=>load(sym);document.getElementById('assets').appendChild(b)});
-</script></body></html>
+function pick(l,f){troca(l);document.getElementById("flagBtn").textContent=f;document.getElementById("sheet").style.display="none"}</script></body></html>
